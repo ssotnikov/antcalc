@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="references_title">References</string>
+    <string name="references_contents">Contents</string>
     <string name="references_language_en">English</string>
     <string name="references_language_ru">Russian</string>
     <string name="references_fundamentals">Wavelength and starting dimensions</string>

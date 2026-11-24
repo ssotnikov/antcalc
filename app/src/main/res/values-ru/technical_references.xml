@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="references_title">Материалы и источники</string>
+    <string name="references_contents">Оглавление</string>
     <string name="references_language_en">Английский</string>
     <string name="references_language_ru">Русский</string>
     <string name="references_fundamentals">Длина волны и начальные размеры</string>

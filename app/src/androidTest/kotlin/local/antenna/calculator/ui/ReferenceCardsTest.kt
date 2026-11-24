@@ -9,6 +9,7 @@ import androidx.compose.ui.test.*
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.util.Locale
+import local.antenna.calculator.R
 import local.antenna.calculator.state.AppLanguage
 import local.antenna.calculator.state.AppTheme
 import local.antenna.calculator.state.CalculatorDraft
@@ -18,6 +19,26 @@ import org.junit.Test
 class ReferenceCardsTest : CalculatorUiFixture() {
     @Test fun russianDarkCardsPreserveDescriptionsAndSourceActions() = exercise(AppLanguage.RUSSIAN, AppTheme.DARK)
     @Test fun englishLightCardsPreserveDescriptionsAndSourceActions() = exercise(AppLanguage.ENGLISH, AppTheme.LIGHT)
+
+    @Test fun contentsCanCollapseAndJumpToSections() {
+        start(CalculatorDraft.defaults())
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("open-references").performClick()
+        val toggle = compose.onNodeWithTag("references-contents-toggle")
+        val firstTopic = compose.onNodeWithTag("references-contents-${R.string.cantenna_sources}")
+        firstTopic.assertIsDisplayed()
+        toggle.performClick()
+        firstTopic.assertDoesNotExist()
+        toggle.performClick()
+        firstTopic.assertIsDisplayed()
+
+        for (section in listOf(R.string.moxon_title, R.string.references_cable)) {
+            compose.onNodeWithTag("references-contents-$section").performScrollTo().performClick()
+            compose.onNodeWithTag("references-heading-$section").assertIsDisplayed()
+            compose.onNodeWithTag("screen-title").performClick()
+            firstTopic.assertIsDisplayed()
+        }
+    }
 
     private fun exercise(language: AppLanguage, theme: AppTheme) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()

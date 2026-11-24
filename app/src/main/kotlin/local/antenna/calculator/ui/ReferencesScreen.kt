@@ -1,33 +1,59 @@
 package local.antenna.calculator.ui
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import local.antenna.calculator.R
 import local.antenna.calculator.state.AppLanguage
 
 @Composable
 internal fun ReferencesScreen(language: AppLanguage) {
     val scroll = rememberPageScrollState()
+    val scope = rememberCoroutineScope()
+    val sections = remember(language) { visibleReferenceGroups(language) }
+    val contents = remember(sections) {
+        listOf(R.string.cantenna_sources, R.string.hb9cv_sources_heading, R.string.moxon_title) + sections.map { it.title }
+    }
+    val sectionOffsets = remember { mutableMapOf<Int, Int>() }
+    val recordOffset: (Int, Int) -> Unit = { title, offset -> sectionOffsets[title] = offset }
     Column(
         Modifier.widthIn(max = 680.dp).fillMaxSize().cardListBounce(scroll.isScrollInProgress)
             .verticalScroll(scroll, overscrollEffect = null)
             .padding(20.dp).testTag("references-screen"),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        ReferencesContents(contents) { title ->
+            sectionOffsets[title]?.let { offset ->
+                scope.launch { scroll.animateScrollTo(offset.coerceIn(0, scroll.maxValue)) }
+            }
+        }
         HelpText(R.string.materials_note)
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ReferenceSectionHeading(R.string.cantenna_sources)
+        ReferenceSection(R.string.cantenna_sources, recordOffset) {
             CantennaSource.entries.forEach { source ->
                 ReferenceCard(
                     id = "cantenna-${source.name.lowercase()}",
@@ -37,8 +63,7 @@ internal fun ReferencesScreen(language: AppLanguage) {
                 )
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ReferenceSectionHeading(R.string.hb9cv_sources_heading)
+        ReferenceSection(R.string.hb9cv_sources_heading, recordOffset) {
             hb9cvReferenceSources.forEach { source ->
                 ReferenceCard(
                     id = "hb9cv-${source.name.lowercase()}",
@@ -47,8 +72,7 @@ internal fun ReferencesScreen(language: AppLanguage) {
                 )
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ReferenceSectionHeading(R.string.moxon_title)
+        ReferenceSection(R.string.moxon_title, recordOffset) {
             MoxonSource.entries.forEach { source ->
                 ReferenceCard(
                     id = "moxon-${source.name.lowercase()}",
@@ -57,20 +81,8 @@ internal fun ReferencesScreen(language: AppLanguage) {
                 )
             }
         }
-        referenceGroups.forEach { group ->
-            val eligible = group.materials.filter { !it.interfaceLanguageOnly || it.language == language }
-            val materials = if (group.interfaceLanguageOnly ||
-                (language == AppLanguage.ENGLISH && !group.showAllSourceLanguages)
-            ) {
-                eligible.filter { it.language == language }
-            } else if (group.preferRussianSources) {
-                eligible.sortedBy { it.language != AppLanguage.RUSSIAN }
-            } else {
-                eligible
-            }
-            if (materials.isEmpty()) return@forEach
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ReferenceSectionHeading(group.title)
+        sections.forEach { group ->
+            ReferenceSection(group.title, recordOffset) {
                 if (group.title == R.string.slim_jim_title) {
                     listOf(
                         Triple(R.string.slim_jim_ok1ike_source, "OK1IKE", SLIM_JIM_OK1IKE_URL),
@@ -83,8 +95,8 @@ internal fun ReferencesScreen(language: AppLanguage) {
                         )
                     }
                 }
-                materials.forEachIndexed { index, material ->
-                    material.subsection?.takeIf { it != materials.getOrNull(index - 1)?.subsection }?.let { subsection ->
+                group.materials.forEachIndexed { index, material ->
+                    material.subsection?.takeIf { it != group.materials.getOrNull(index - 1)?.subsection }?.let { subsection ->
                         ReferenceSectionHeading(subsection)
                     }
                     ReferenceCard(material)
@@ -94,10 +106,88 @@ internal fun ReferencesScreen(language: AppLanguage) {
     }
 }
 
+private fun visibleReferenceGroups(language: AppLanguage): List<ReferenceGroup> =
+    referenceGroups.mapNotNull { group ->
+        val eligible = group.materials.filter { !it.interfaceLanguageOnly || it.language == language }
+        val materials = when {
+            group.interfaceLanguageOnly || (language == AppLanguage.ENGLISH && !group.showAllSourceLanguages) ->
+                eligible.filter { it.language == language }
+            group.preferRussianSources -> eligible.sortedBy { it.language != AppLanguage.RUSSIAN }
+            else -> eligible
+        }
+        group.copy(materials = materials).takeIf { materials.isNotEmpty() }
+    }
+
+@Composable
+private fun ReferencesContents(titles: List<Int>, onSectionClick: (Int) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(true) }
+    val rows = remember(titles) { titles.chunked(2) }
+    Surface(
+        Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Column {
+            PanelButton(
+                expanded = expanded,
+                onClick = { expanded = !expanded },
+                modifier = Modifier.fillMaxWidth().testTag("references-contents-toggle").semantics { heading() },
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+            ) {
+                Text(
+                    stringResource(R.string.references_contents),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+            if (expanded) {
+                Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 8.dp)) {
+                    rows.forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            row.forEach { title ->
+                                Box(
+                                    Modifier.weight(1f).heightIn(min = 48.dp)
+                                        .testTag("references-contents-$title")
+                                        .clickable(role = Role.Button) { onSectionClick(title) }
+                                        .padding(horizontal = 6.dp, vertical = 5.dp),
+                                    contentAlignment = Alignment.CenterStart,
+                                ) {
+                                    Text(
+                                        stringResource(title),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+                            if (row.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReferenceSection(
+    @StringRes title: Int,
+    recordOffset: (Int, Int) -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        Modifier.onPlaced { recordOffset(title, it.positionInParent().y.roundToInt()) },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        ReferenceSectionHeading(title)
+        content()
+    }
+}
+
 @Composable
 private fun ReferenceSectionHeading(title: Int) {
     Text(stringResource(title), color = MaterialTheme.colorScheme.secondary,
-        style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("references-heading-$title").semantics { heading() })
 }
 
 @Composable
