@@ -77,6 +77,9 @@ def verify_bundle(project, folder, plan, sdk, environ):
     origin = dict(repository=prepare.REPOSITORY, workflow_sha=plan["prepared_workflow_sha"],
                   run_id=plan["prepared_run_id"], run_attempt=plan["prepared_run_attempt"])
     manifest = reproduction.verify_signed(project, folder, expected, origin, sdk)
+    update = json.loads((folder / "update-manifest.json").read_text(encoding="utf-8"))
+    if update != reproduction.update_manifest(project, manifest):
+        raise ValueError("Update metadata differs from the verified GitHub Direct APK or release notes")
     comparison = json.loads((folder / "reproducibility.json").read_text(encoding="utf-8"))
     if (manifest.get("publication_ready") is not True or manifest.get("reproducibility") != "passed"
             or comparison.get("result") != "passed" or comparison.get("ci") != origin
@@ -135,7 +138,7 @@ def require_ci(sha):
 
 def publish(project, folder, plan, sdk, environ):
     manifest = verify_bundle(project, folder, plan, sdk, environ)
-    tag, sha = "v" + manifest["versionName"], manifest["source_commit"]
+    tag, sha = manifest["intended_tag"], manifest["source_commit"]
     prepare.semver(manifest["versionName"])
     require_ci(sha)
     current = tag_commit(tag)
@@ -170,7 +173,7 @@ def publish(project, folder, plan, sdk, environ):
     verify_remote_assets(remote, tag, folder, complete=True)
     if tag_commit(tag) != sha:
         raise ValueError("Release tag changed during upload")
-    prepare.checked(["gh", "release", "edit", tag, "--repo", prepare.REPOSITORY, "--draft=false"])
+    prepare.checked(["gh", "release", "edit", tag, "--repo", prepare.REPOSITORY, "--draft=false", "--latest"])
     remote = optional_api(f"{API}/releases/tags/{tag}")
     if remote is None or remote.get("draft"):
         raise ValueError("Publication status is uncertain; retry to inspect server state")

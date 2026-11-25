@@ -97,7 +97,7 @@ def validate_history(name, code, history, certificate):
 def preflight(project, sha, expected_version, mode, environ):
     identity = context(environ)
     if mode != "prepare":
-        raise ValueError("Only prepare is available; publication is not implemented yet")
+        raise ValueError("Preflight requires prepare mode")
     if not re.fullmatch(r"[a-f0-9]{40}", sha):
         raise ValueError("Source must be a full lowercase commit SHA")
     semver(expected_version)
@@ -127,6 +127,8 @@ def validate_candidate(project, unsigned, plan, environ):
     if plan.get("certificate_sha256") != release.signing_policy(release.ROOT)["certificate_sha256"]:
         raise ValueError("Candidate certificate differs from the trusted signing policy")
     manifest = json.loads((unsigned.parent / "unsigned-manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("channel") != release.DIRECT_CHANNEL:
+        raise ValueError("Unsigned artifact is not a GitHub Direct APK")
     for field in ("source_commit", "versionName", "versionCode", "package"):
         if manifest.get(field) != plan.get(field):
             raise ValueError("Unsigned artifact does not match the approved plan")
@@ -161,9 +163,12 @@ def sign(project, unsigned, output, sdk, plan, environ):
         env = {k: v for k, v in environ.items() if k not in ("ANTCALC_KEYSTORE_BASE64", "GH_TOKEN", "GITHUB_TOKEN", "RELEASE_PLAN")}
         env["ANTCALC_RELEASE_KEYSTORE"] = str(key)
         checked([sys.executable, Path(__file__).with_name("build_release.py"), "sign",
-                 "--project", project, "--sdk", sdk, "--unsigned", unsigned, "--output", output], env=env)
+                 "--project", project, "--sdk", sdk, "--channel", release.DIRECT_CHANNEL,
+                 "--unsigned", unsigned, "--output", output], env=env)
     report_path = output / "release-manifest.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report.get("channel") != release.DIRECT_CHANNEL:
+        raise ValueError("Signed artifact is not a GitHub Direct APK")
     for field in ("source_commit", "versionName", "versionCode", "package", "certificate_sha256"):
         if report.get(field) != plan.get(field):
             raise ValueError("Signed release manifest differs from the approved plan")

@@ -16,6 +16,8 @@ import reproduce_release as reproduction
 
 
 class PublicationTest(unittest.TestCase):
+    tag = "github-direct-v0.15.0"
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="antcalc-publication-test-")
         self.addCleanup(self.directory.cleanup)
@@ -46,13 +48,13 @@ class PublicationTest(unittest.TestCase):
         self.independent.parent.mkdir()
         self.independent.write_bytes(b"unsigned fixture")
         unsigned = {k: self.plan[k] for k in ("source_commit", "versionName", "versionCode", "package")}
-        unsigned["sha256"] = release.sha256(self.independent)
+        unsigned.update(channel=release.DIRECT_CHANNEL, sha256=release.sha256(self.independent))
         self.independent.with_name("unsigned-manifest.json").write_text(json.dumps(unsigned))
         self.actual = dict(package=release.PACKAGE, versionName="0.15.0", versionCode=17,
                            certificate_sha256=self.plan["certificate_sha256"], sha256=release.sha256(self.signed / "antcalc.apk"),
                            bytes=14, debuggable=False, allowBackup=False, usesCleartextTraffic=False,
-                           permissions=[], signature_verification="passed")
-        self.manifest = dict(self.actual, source_commit=self.plan["source_commit"], intended_tag="v0.15.0",
+                           permissions=[], signature_verification="passed", channel=release.DIRECT_CHANNEL, minSdk=26)
+        self.manifest = dict(self.actual, source_commit=self.plan["source_commit"], intended_tag=self.tag,
                              unsigned_sha256=unsigned["sha256"], ci=prepare.context(self.env), publication_ready=False)
         (self.signed / "release-manifest.json").write_text(json.dumps(self.manifest))
         self.bundle = self.root / "ready"
@@ -80,11 +82,13 @@ class PublicationTest(unittest.TestCase):
         if args[0] == "git":
             return self.git(args, **kwargs)
         if args[:4] == ["gh", "api", "--method", "POST"]:
+            self.assertIn(f"ref=refs/tags/{self.tag}", args)
             self.mutations.append("tag"); self.tag_sha = args[-1].removeprefix("sha="); return ""
         operation = args[2]
         if operation == "create":
             self.mutations.append("create")
-            self.remote = dict(tag_name="v0.15.0", draft=True, assets=[],
+            self.assertEqual(self.tag, args[3])
+            self.remote = dict(tag_name=self.tag, draft=True, assets=[],
                                body=(self.bundle / "release-notes.md").read_text(encoding="utf-8"))
         elif operation == "upload":
             self.mutations.append("upload")
@@ -94,6 +98,7 @@ class PublicationTest(unittest.TestCase):
             name = args[args.index("--pattern") + 1]
             (Path(args[args.index("--dir") + 1]) / name).write_bytes(self.remote_bytes[name])
         elif operation == "edit":
+            self.assertIn("--latest", args)
             self.mutations.append("publish"); self.remote["draft"] = False
         else:
             raise AssertionError(args)
@@ -114,6 +119,10 @@ class PublicationTest(unittest.TestCase):
         report = json.loads((self.bundle / "release-manifest.json").read_text())
         self.assertTrue(report["publication_ready"])
         self.assertEqual("passed", report["reproducibility"])
+        update = json.loads((self.bundle / "update-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.tag, update["tag"])
+        self.assertEqual(report["sha256"], update["apk"]["sha256"])
+        self.assertEqual({"ru": "Release notes fixture", "en": "Release notes fixture"}, update["notes"])
         self.assertEqual(reproduction.checksums(self.bundle), (self.bundle / "SHA256SUMS").read_text())
         self.assertIn(self.plan["source_commit"], (self.bundle / "release-notes.md").read_text())
         self.assertFalse(json.loads((self.signed / "release-manifest.json").read_text())["publication_ready"])
@@ -137,19 +146,19 @@ class PublicationTest(unittest.TestCase):
         self.assertFalse((self.root / "bad").exists())
 
     def test_new_release_then_noop_repeat(self):
-        self.assertTrue(self.publish().endswith("v0.15.0"))
-        self.assertEqual(["tag", "create"] + ["upload"] * 5 + ["publish"], self.mutations)
+        self.assertTrue(self.publish().endswith(self.tag))
+        self.assertEqual(["tag", "create"] + ["upload"] * len(reproduction.ASSETS) + ["publish"], self.mutations)
         self.mutations.clear()
         self.publish()
         self.assertEqual([], self.mutations)
 
     def test_partial_draft_resumes_without_replacing_assets(self):
         self.tag_sha = self.plan["source_commit"]
-        self.command(["gh", "release", "create", "v0.15.0"])
-        self.command(["gh", "release", "upload", "v0.15.0", self.bundle / "antcalc.apk"])
+        self.command(["gh", "release", "create", self.tag])
+        self.command(["gh", "release", "upload", self.tag, self.bundle / "antcalc.apk"])
         self.mutations.clear()
         self.publish()
-        self.assertEqual(["upload"] * 4 + ["publish"], self.mutations)
+        self.assertEqual(["upload"] * (len(reproduction.ASSETS) - 1) + ["publish"], self.mutations)
 
     def test_upload_timeout_after_server_acceptance_can_be_resumed(self):
         original = self.command
@@ -164,7 +173,7 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(1, len(self.remote["assets"]))
         self.mutations.clear()
         self.publish()
-        self.assertEqual(["upload"] * 4 + ["publish"], self.mutations)
+        self.assertEqual(["upload"] * (len(reproduction.ASSETS) - 1) + ["publish"], self.mutations)
 
     def test_publication_timeout_is_resolved_without_republishing(self):
         original = self.command
@@ -202,6 +211,16 @@ class PublicationTest(unittest.TestCase):
     def test_tampered_local_bundle_is_rejected(self):
         (self.bundle / "antcalc.apk").write_bytes(b"tampered APK")
         with self.assertRaisesRegex(ValueError, "checksums"):
+            self.publish()
+        self.assertEqual([], self.mutations)
+
+    def test_changed_update_manifest_is_rejected_even_with_matching_checksums(self):
+        path = self.bundle / "update-manifest.json"
+        update = json.loads(path.read_text(encoding="utf-8"))
+        update["apk"]["sha256"] = "0" * 64
+        path.write_text(json.dumps(update), encoding="utf-8")
+        (self.bundle / "SHA256SUMS").write_text(reproduction.checksums(self.bundle), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Update metadata"):
             self.publish()
         self.assertEqual([], self.mutations)
 

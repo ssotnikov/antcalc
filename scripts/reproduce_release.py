@@ -11,7 +11,8 @@ import sys
 import build_release as release
 import prepare_release as prepare
 
-ASSETS = ("antcalc.apk", "release-manifest.json", "reproducibility.json", "release-notes.md", "SHA256SUMS")
+ASSETS = ("antcalc.apk", "release-manifest.json", "update-manifest.json",
+          "reproducibility.json", "release-notes.md", "SHA256SUMS")
 CI_FIELDS = ("repository", "workflow_sha", "run_id", "run_attempt")
 
 
@@ -27,11 +28,14 @@ def verify_signed(project, folder, expected, identity, sdk):
     for field in ("source_commit", "versionName", "versionCode", "package", "certificate_sha256"):
         if manifest.get(field) != expected.get(field):
             raise ValueError("Signed candidate differs from the approved plan")
-    if manifest.get("intended_tag") != "v" + expected["versionName"]:
+    if manifest.get("channel") != release.DIRECT_CHANNEL:
+        raise ValueError("Signed candidate is not a GitHub Direct APK")
+    if manifest.get("intended_tag") != release.release_tag(expected["versionName"], release.DIRECT_CHANNEL):
         raise ValueError("Signed candidate tag differs from the approved version")
     if manifest.get("ci") != identity:
         raise ValueError("Signed candidate belongs to another preparation run")
-    actual = release.inspect_apk(folder / "antcalc.apk", project, sdk, signed=True)
+    actual = release.inspect_apk(folder / "antcalc.apk", project, sdk, signed=True,
+                                 channel=release.DIRECT_CHANNEL)
     if any(manifest.get(key) != value for key, value in actual.items()):
         raise ValueError("Signed candidate metadata or bytes changed")
     if not re.fullmatch(r"[a-f0-9]{64}", manifest.get("unsigned_sha256", "")):
@@ -43,12 +47,20 @@ def checksums(folder):
     return "".join(f"{release.sha256(folder / name)}  {name}\n" for name in ASSETS if name != "SHA256SUMS")
 
 
+def update_manifest(project, manifest):
+    update = release.direct_update_manifest(manifest)
+    update["notes"] = release.direct_update_notes(project, manifest["versionCode"])
+    return update
+
+
 def reproduce(project, independent, signed, output, sdk, plan, environ):
     identity = prepare.context(environ)
     if any(plan.get(key) != value for key, value in identity.items()):
         raise ValueError("Rebuild plan belongs to another workflow run")
     manifest = verify_signed(project, signed, plan, identity, sdk)
     rebuilt = json.loads(independent.with_name("unsigned-manifest.json").read_text(encoding="utf-8"))
+    if rebuilt.get("channel") != release.DIRECT_CHANNEL:
+        raise ValueError("Independent rebuild is not a GitHub Direct APK")
     for field in ("source_commit", "versionName", "versionCode", "package"):
         if rebuilt.get(field) != plan.get(field):
             raise ValueError("Independent rebuild differs from the approved source/version")
@@ -70,6 +82,8 @@ def reproduce(project, independent, signed, output, sdk, plan, environ):
                       official_fdroid_build=False)
     manifest.update(publication_ready=True, reproducibility="passed")
     (output / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (output / "update-manifest.json").write_text(
+        json.dumps(update_manifest(project, manifest), indent=2) + "\n", encoding="utf-8")
     (output / "reproducibility.json").write_text(json.dumps(comparison, indent=2) + "\n", encoding="utf-8")
     notes = [f"# {plan['versionName']}\n", f"Source: `{plan['source_commit']}`\n"]
     for locale, heading in (("en-US", "English"), ("ru", "Русский")):

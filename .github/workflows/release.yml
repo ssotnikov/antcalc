@@ -1,4 +1,4 @@
-name: Release
+name: GitHub Direct release
 
 on:
   workflow_dispatch:
@@ -116,7 +116,7 @@ jobs:
       - name: Install project SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"'
       - name: Build the unsigned candidate
-        run: python tooling/scripts/build_release.py build --project source --output unsigned
+        run: python tooling/scripts/build_release.py build --project source --channel github-direct --output unsigned
       - name: Bind unsigned artifact to this run
         env:
           RELEASE_PLAN: ${{ needs.preflight.outputs.plan }}
@@ -138,9 +138,9 @@ jobs:
           name: release-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             source/calculator-core/build/test-results/test/*.xml
-            source/app/build/test-results/testDebugUnitTest/*.xml
-            source/app/build/reports/lint-results-release.html
-            source/app/build/reports/lint-results-release.xml
+            source/app/build/test-results/testGithubDirectDebugUnitTest/*.xml
+            source/app/build/reports/lint-results-githubDirectRelease.html
+            source/app/build/reports/lint-results-githubDirectRelease.xml
             source/app/build/reports/release-dependencies.txt
           if-no-files-found: warn
           retention-days: 14
@@ -230,7 +230,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
       - name: Rebuild without caches in a fresh runner
-        run: python tooling/scripts/build_release.py build --project source --output independent
+        run: python tooling/scripts/build_release.py build --project source --channel github-direct --output independent
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.sign.outputs.artifact_id }}
@@ -247,6 +247,7 @@ jobs:
           path: |
             ready/antcalc.apk
             ready/release-manifest.json
+            ready/update-manifest.json
             ready/reproducibility.json
             ready/release-notes.md
             ready/SHA256SUMS

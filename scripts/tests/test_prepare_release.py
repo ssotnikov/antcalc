@@ -38,7 +38,8 @@ class PrepareReleaseTest(unittest.TestCase):
         self.unsigned.parent.mkdir()
         self.unsigned.write_bytes(b"unsigned fixture")
         self.manifest = {k: self.plan[k] for k in ("source_commit", "versionName", "versionCode", "package")}
-        self.manifest.update(sha256=release.sha256(self.unsigned), ci=prepare.context(self.env))
+        self.manifest.update(channel=release.DIRECT_CHANNEL, sha256=release.sha256(self.unsigned),
+                             ci=prepare.context(self.env))
         self.write_manifest()
 
     def write_manifest(self):
@@ -161,6 +162,12 @@ class PrepareReleaseTest(unittest.TestCase):
         with patch.object(prepare, "checked", side_effect=self.git), self.assertRaisesRegex(ValueError, "another run"):
             prepare.sign(self.project, self.unsigned, self.root / "signed", self.root, self.plan, self.env)
 
+    def test_sign_rejects_store_artifact_before_key_access(self):
+        self.manifest.pop("channel")
+        self.write_manifest()
+        with patch.object(prepare, "checked", side_effect=self.git), self.assertRaisesRegex(ValueError, "GitHub Direct"):
+            prepare.sign(self.project, self.unsigned, self.root / "signed", self.root, self.plan, self.env)
+
     def test_sign_requires_valid_key_secrets(self):
         for secrets in ({}, dict(ANTCALC_KEYSTORE_BASE64="not base64", ANTCALC_STORE_PASSWORD="fixture-password")):
             with self.subTest(secrets=bool(secrets)), patch.object(prepare, "checked", side_effect=self.git), self.assertRaises(ValueError):
@@ -180,13 +187,14 @@ class PrepareReleaseTest(unittest.TestCase):
                 self.assertEqual(b"synthetic keystore", key.read_bytes())
                 self.assertNotIn("ANTCALC_KEYSTORE_BASE64", child_env)
                 self.assertNotIn("GH_TOKEN", child_env)
+                self.assertEqual(release.DIRECT_CHANNEL, args[args.index("--channel") + 1])
                 if os.name != "nt":
                     self.assertEqual(0, key.stat().st_mode & 0o077)
                 if fail:
                     raise ValueError("Signing failed")
                 output.mkdir()
                 (output / "antcalc.apk").write_bytes(b"signed fixture")
-                report = dict(self.plan, sha256=release.sha256(output / "antcalc.apk"))
+                report = dict(self.plan, channel=release.DIRECT_CHANNEL, sha256=release.sha256(output / "antcalc.apk"))
                 (output / "release-manifest.json").write_text(json.dumps(report))
                 return ""
             env = dict(self.env, ANTCALC_KEYSTORE_BASE64=base64.b64encode(b"synthetic keystore").decode(),
@@ -211,6 +219,8 @@ class PrepareReleaseTest(unittest.TestCase):
             self.assertNotIn("fixture-private", str(raised.exception))
 
     def test_existing_signer_rejects_an_unapproved_key_without_fallback(self):
+        self.manifest.pop("channel")
+        self.write_manifest()
         key = self.root / "wrong.p12"; key.write_bytes(b"synthetic keystore")
         args = argparse.Namespace(project=self.project, sdk=self.root, unsigned=self.unsigned,
                                   output=self.root / "signed", channel=release.STORE_CHANNEL)

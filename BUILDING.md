@@ -24,7 +24,7 @@ The engine source is included in the repository and builds without downloading n
 | --- | --- | --- |
 | Локальная установка / Local testing | `./build.ps1` → `artifacts/antcalc.apk` и / and `apk-metadata.json` | JVM, lint, debug signature. Android UI tests with `-ConnectedTests`. |
 | Выпуск в GitHub / GitHub release | `gh workflow run release.yml` с / with `mode=prepare`, затем / then `mode=publish` → подписанный APK и материалы выпуска / signed APK and release evidence | CI для того же SHA, подпись, версия, контрольные суммы и отчёт независимой пересборки / CI for the same SHA, signature, version, hashes and independent rebuild report. |
-| Поставка в магазины / Store delivery | F-Droid использует исходники и тот же подписанный upstream APK. Для RuStore см. `gh workflow run rustore.yml` и порядок ниже. / F-Droid uses the source and the same signed upstream APK. For RuStore, see `gh workflow run rustore.yml` and the procedure below. | Для общей подписи F-Droid нужна независимая воспроизводимая сборка. Статусы модерации и публикации RuStore проверяются отдельно. / Shared signing requires an independent reproducible F-Droid build. Check RuStore moderation and publication separately. |
+| Поставка в магазины / Store delivery | RuStore — вручную через VK Console с магазинным APK. F-Droid использует исходники и подписанный магазинный APK. / Upload the store APK manually in VK Console for RuStore. F-Droid uses source and a signed store APK. | Проверить подпись и канал APK. Для F-Droid отдельно подтвердить воспроизводимость. / Verify the APK signature and channel. Confirm reproducibility for F-Droid separately. |
 
 Для выпуска, опубликованного из локальной production-сборки, фиксируйте
 контрольную сумму, подпись и SHA исходников. Воспроизводимость указывайте
@@ -129,21 +129,19 @@ not cover every shell check performed by Linux CI.
 
 ## Подготовка выпуска / Release preparation
 
-`.github/workflows/release.yml` подготовлен для ручного запуска из `main`.
+`.github/workflows/release.yml` готовит и публикует GitHub Direct по ручному запуску из `main`.
 Входы: полный `source_sha`, уже записанная в исходниках `expected_version` и
 `mode=prepare`. Команда не меняет версию. SHA должен принадлежать истории main;
 версия и versionCode должны превышать все опубликованные production-выпуски.
 История читается через gh вместе с `release-manifest.json`; отсутствие истории
 или manifest блокирует операцию. Начальная точка — проверенный v0.14.0/code 16.
-Текущий уже опубликованный 0.14.0 повторно подготовить как новый выпуск нельзя.
 
-The release workflow is prepared for manual runs from `main`. Inputs are the
+The GitHub Direct workflow runs on manual dispatch from `main`. Inputs are the
 full `source_sha`, the `expected_version` already committed in that source, and
 `mode=prepare`. It does not change versions. The commit must belong to main;
 both version and versionCode must exceed every published production release.
 It reads GitHub release manifests through gh and fails closed if history or a
-manifest is unavailable. The verified baseline is v0.14.0/code 16. The current
-published 0.14.0 cannot be prepared again as a new release.
+manifest is unavailable. The verified baseline is v0.14.0/code 16.
 
 Перед активацией владелец отдельно настраивает Environment `production-signing`
 только для ветки `main`. В нём нужны два environment secrets:
@@ -160,37 +158,13 @@ not portable to a Linux runner. Preserve the independent encrypted key backup.
 Environment protection and real access restrictions must be verified during
 activation; workflow files alone do not configure repository settings.
 
-Состояние активации на 5 ноября 2026 года: `production-signing` настроен
-с единственным deployment-правилом `main` (branch); оба секрета переданы
-по разрешению владельца после успешного CI. Сертификат существующего ключа
-сверен с `distribution/signing.json`. Окружение `rustore` также ограничено
-веткой `main`; API-секреты нового ключа переданы после отзыва прежнего.
-Локальная авторизация и чтение статуса `MODERATION` проверены. Диагностика
-облачного отказа выявила проблему доверия TLS к public-api-m.rustore.ru:
-цепочка Russian Trusted Sub CA не принимается обычным набором корневых CA.
-Клиент сохраняет документированный public-api-m.rustore.ru и добавляет
-официальный Russian Trusted Root CA в собственный TLS-контекст после проверки
-DER SHA-256. Проверка с Mozilla CA bundle и этим корнем прошла; системные
-хранилища и Android не меняются. Для облачной приёмки используется отдельный
-workflow `operation=status`.
-Обычный CI не подключает эти окружения; repository-level секреты отсутствуют.
-Облачные prepare/publish и реальная доставка обновления в RuStore ещё не приняты.
+Окружение `production-signing` ранее настроено для ветки `main`.
+Обычный CI не получает доступ к нему. Для новой схемы выпуска нужны облачные
+прогоны `prepare` и `publish` на согласованной версии GitHub Direct.
 
-Activation status on 5 November 2026: `production-signing` is restricted to the
-`main` branch, and both existing signing credentials were uploaded with owner
-authorization after CI passed. The certificate matches `distribution/signing.json`.
-The `rustore` environment is also restricted to `main`; the new API credentials
-were uploaded after the previous key was revoked. Local authentication and
-reading the `MODERATION` status passed. A TLS trust difference was reproduced:
-public-api-m.rustore.ru serves a Russian Trusted Sub CA chain that a standard
-Mozilla root bundle rejects. The client retains that documented endpoint and
-loads the official Russian Trusted Root CA into its own TLS context after
-checking the DER SHA-256. A Mozilla-plus-root check passed; system trust stores
-and Android are unchanged. Cloud acceptance uses the separate read-only
-`operation=status` workflow.
-Ordinary CI uses neither environment, and there are no
-repository-level secrets. Cloud prepare/publish and real RuStore update delivery
-have not yet passed acceptance.
+The `production-signing` environment was previously configured for `main`.
+Ordinary CI cannot access it. The revised workflow still requires cloud
+`prepare` and `publish` runs for an agreed GitHub Direct version.
 
 Сборка и подпись выполняются на разных временных runners. Сборка не получает
 секретов. Подпись скачивает artifact по ID из задачи сборки текущего run,
@@ -210,7 +184,8 @@ never uploaded. Missing or incorrect credentials fail without a debug fallback.
 и `publication_ready=false`. Затем отдельный Linux runner делает чистую пересборку
 без кэша, проверяет подпись и сравнивает APK через apksigcopier 1.1.1. Только после
 успеха создаётся `release-ready-<run ID>-<attempt>`: `antcalc.apk`,
-`release-manifest.json`, `reproducibility.json`, `release-notes.md` и `SHA256SUMS`.
+`release-manifest.json`, `update-manifest.json`, `reproducibility.json`,
+`release-notes.md` и `SHA256SUMS`. Манифест автообновления содержит заметки RU/EN.
 Его manifest содержит `publication_ready=true`; срок хранения — 14 дней.
 Сравнение выполняется на Linux: результат не подменяет официальную сборку F-Droid.
 В режиме prepare теги, GitHub Releases и записи магазинов не создаются.
@@ -219,11 +194,9 @@ The intermediate signed candidate has `publication_ready=false`. A separate
 Linux runner performs a clean rebuild without caches and verifies signature
 reproduction using apksigcopier 1.1.1. Only after success does it upload
 `release-ready-<run ID>-<attempt>` with the APK, release manifest, reproduction
-report, bilingual notes and SHA256SUMS. This manifest has `publication_ready=true`;
+report, bilingual notes, update manifest and SHA256SUMS. This manifest has `publication_ready=true`;
 artifacts expire after 14 days. Comparison runs on Linux and does not replace the
 official F-Droid build. Prepare creates no tags, Releases or store entries.
-Cloud signing remains untested until the owner authorizes activation and configures
-the environment secrets.
 
 После отправки workflow и отдельной настройки secrets можно запустить его:
 After committing the workflow to main and configuring secrets separately:
@@ -235,7 +208,7 @@ gh workflow run release.yml --repo ssotnikov/antcalc --ref main -f source_sha=FU
 Это пример с заполнителями: замените SHA и версию на согласованный новый выпуск.
 This example uses placeholders; supply the agreed new source SHA and version.
 
-## Публикация GitHub / GitHub publication
+## Публикация GitHub Direct / GitHub Direct publication
 
 После успешного prepare отдельно запускается `mode=publish` с теми же SHA/версией
 и идентификатором/номером попытки подготовки:
@@ -257,15 +230,15 @@ A successful ci.yml run for the exact source SHA is required. It never rebuilds
 or resigns the APK and needs no signing secrets. Only the publish job has contents:
 write. Push events cannot publish a release; versions are never auto-committed.
 
-Порядок: создать/проверить тег `vMAJOR.MINOR.PATCH` → создать/проверить черновик →
+Порядок: создать/проверить тег `github-direct-vMAJOR.MINOR.PATCH` → создать/проверить черновик →
 догрузить отсутствующие файлы → скачать и побайтно проверить все assets → открыть
-Release. Существующий тег на другом SHA, отличающийся файл, описание или неполный
+Release как Latest. Существующий тег на другом SHA, отличающийся файл, описание или неполный
 публичный Release блокируют операцию. `--clobber`, перезапись тегов и автоматическое
 удаление черновиков запрещены. Повтор для полностью совпадающего публичного выпуска
 завершается без изменений.
 
-The workflow verifies or creates the tag and draft, uploads missing assets,
-downloads every asset to verify its bytes, then publishes the draft. A conflicting
+The workflow verifies or creates the `github-direct-vMAJOR.MINOR.PATCH` tag and draft,
+uploads missing assets, verifies their bytes, then publishes the draft as Latest. A conflicting
 tag, asset or description blocks publication. An incomplete public release is
 never modified. There is no clobber, tag rewriting or automatic draft deletion.
 Repeating publication of an identical public release makes no changes.
@@ -344,159 +317,17 @@ the tool's fallback list may be outdated. Calculator is an official category.
 Keep versioned Binaries, tag-based updates and the approved developer certificate.
 F-Droid maintainers control recipe acceptance, builds and catalog publication.
 
-## Доставка RuStore / RuStore delivery
+## Ручная публикация в RuStore / Manual RuStore publication
 
-`rustore.yml` подготовлен для отдельных ручных операций `draft`, `submit`,
-`publish`, `status` из upstream main. Он использует публичный GitHub APK с явно
-указанным SHA-256, проверяет подпись/версию и сохраняет описание до выдачи секретов.
-APK не пересобирается. Создание новых версий через API требует уже активной
-бесплатной версии приложения; первую публикацию следует завершить в Console.
+Подготовьте отдельный магазинный APK через стандартный маршрут сборки и подписи.
+Сверьте подпись, версию и SHA-256, загрузите файл в VK Console, отправьте его на
+модерацию и опубликуйте вручную после одобрения. Для ручной поставки
+используйте магазинный APK без GitHub-обновлений.
 
-The RuStore workflow exposes separate draft, submit, publish and status operations
-from upstream main. It uses the public GitHub APK with an explicit expected hash,
-verifies identity/signature and freezes the listing before exposing API secrets.
-It never rebuilds the APK. API updates require an active free production version;
-complete initial publication in the Console first.
-
-Владелец создаёт API-ключ: Console → приложение antcalc → API RuStore →
-«Создать ключ»; альтернативный путь — Разработчик → API RuStore для физлица.
-Область доступа — только antcalc. В интерфейсе, проверенном 5 ноября 2026 года,
-нужны пять групп методов: «Загрузка APK/AAB файлов», «Получение статуса версий
-приложений», «Отправка на модерацию черновика версии приложения», «Создание
-и редактирование черновика версии», «Ручная публикация и архивирование».
-Последняя группа объединяет публикацию с архивированием; отдельно выбрать
-только публикацию интерфейс не позволяет. Workflow архивирование не вызывает.
-Не выбирайте «Все методы», удаление черновика, платежи, управление пользователями,
-другие приложения или ненужные методы работы с медиа.
-В Environment `rustore`, ограниченном main, нужны `RUSTORE_KEY_ID` и
-`RUSTORE_API_PRIVATE_KEY_BASE64`. Это отдельный API-ключ, не Android PKCS#12.
-Не передавайте значения в чат и не добавляйте их в Git. Приватный ключ показывается
-один раз: сохраните его и ID вне проекта в каталоге с доступом только владельца.
-Транспортное Base64-кодирование не заменяет шифрование или ограничение доступа.
-
-Create the key under the antcalc app → RuStore API → Create key, or Developer →
-RuStore API for an individual account. Scope it only to antcalc and the five
-method groups listed above. The Console combines manual publication and archiving
-in one permission; the workflow never calls archiving. Do not grant all methods,
-draft deletion, payments, user management, other apps or unused media methods.
-Save the one-time private key and its ID outside the project in an owner-only
-directory. Store the ID and Base64 private RSA key as the two environment secrets
-above, restricted to main. Base64 is encoding, not encryption. This is a separate
-RuStore API key, not the Android signing keystore. Authentication follows
-SHA512withRSA using keyId plus the current timestamp; generated tokens remain
-in memory and are not logged.
-
-При ошибке API CLI сообщает только фиксированный этап authentication/metadata/upload,
-HTTP-код, если он известен, и разрешённый тип сбоя. Тело ответа, URL, подпись,
-ключ, токен и исходное сообщение исключения не выводятся. Блокировка redirect
-и правила повторов остаются прежними. Наличие HTTP-кода помогает различать
-отказ авторизации, ограничение доступа и сетевой сбой; конкретную причину
-нельзя приписывать неуспешному запуску без этих данных.
-
-On API failure, the CLI reports only an allowlisted phase, the HTTP status when
-available, and a fixed failure category. Response bodies, URLs, signatures, keys,
-tokens and original exception messages remain hidden. Redirect blocking and
-retry rules are unchanged. Diagnose the actual cloud response before assigning
-a cause to a failed run.
-
-Для metadata/auth сохраняется фиксированный `https://public-api-m.rustore.ru`
-из [документации RuStore](https://www.rustore.ru/help/work-with-rustore-api/api-authorization-token).
-Корневой сертификат Минцифры получен из официального источника Госуслуг и
-сохранён в `distribution/certificates/russian_trusted_root_ca.pem`;
-[происхождение и DER SHA-256](distribution/certificates/README.md) проверяются
-до создания HTTP-клиента. Изменённый/неизвестный сертификат блокирует запросы.
-Промежуточный Russian Trusted Sub CA передаёт сервер; отдельным доверенным
-корнем он не устанавливается. Дополнительное доверие действует только в
-SSLContext этого клиента. Системные корни, глобальный HTTPS-контекст Python
-и Android-приложение не изменяются. Проверка hostname, срока и цепочки остаётся
-включённой; insecure TLS и fallback на другой host не применяются.
-Запись в магазин проверяется отдельно.
-
-Metadata/auth keep the fixed `https://public-api-m.rustore.ru` endpoint documented
-by RuStore. The official Ministry root certificate from Gosuslugi is bundled at
-`distribution/certificates/russian_trusted_root_ca.pem`; its provenance and DER
-SHA-256 are recorded in the linked certificate README. A changed or unknown
-certificate blocks requests before the HTTP client is created. The server
-supplies Russian Trusted Sub CA; it is not installed as a trust anchor. Added
-trust is limited to this client's SSLContext. System roots, Python's global
-HTTPS context and the Android app are unchanged. Certificate-chain, expiry and
-hostname checks remain enabled, without insecure TLS or alternate-host fallback.
-Store writes still require separate acceptance checks.
-
-Первая команда `draft` создаёт принадлежащий workflow черновик и загружает APK:
-The draft operation creates an owned draft and uploads the verified APK:
-
-```shell
-gh workflow run rustore.yml --repo ssotnikov/antcalc --ref main -f operation=draft -f version_name=MAJOR.MINOR.PATCH -f apk_sha256=EXPECTED_SIGNED_APK_SHA256
-```
-
-Сохраните номер run/attempt и version_id из checkpoint. Последующие операции
-восстанавливают его из артефакта `rustore-checkpoint-<run ID>-<attempt>`:
-Keep its run/attempt and version ID. Subsequent operations restore that checkpoint:
-
-```shell
-gh workflow run rustore.yml --repo ssotnikov/antcalc --ref main -f operation=submit -f version_name=MAJOR.MINOR.PATCH -f apk_sha256=EXPECTED_SIGNED_APK_SHA256 -f version_id=RUSTORE_VERSION_ID -f resume_run_id=PREVIOUS_RUSTORE_RUN_ID -f resume_attempt=1
-```
-
-Для статуса используйте `operation=status`; для публикации после одобрения —
-отдельный `operation=publish` с теми же version/hash/id и последним checkpoint.
-Каждый запуск сохраняет checkpoint и доступный отчёт на 90 дней, включая ошибки.
-Только `ACTIVE` означает полную публикацию; ожидание модерации, отказ и частичная
-публикация отражаются фактическими статусами, без обещания завершения.
-
-Use status to inspect progress. After approval, explicitly run publish with the
-same version/hash/ID and latest checkpoint. Checkpoints and available reports
-are retained for 90 days, including after failures. Only ACTIVE means complete
-publication; review, rejection and partial publication retain their actual status.
-
-API может удалить прежний черновик при создании нового. Поэтому наличие чужого
-черновика блокирует создание: workflow его не присваивает и не удаляет. Выполняйте
-изменяющие команды без параллельного редактирования в Console; GitHub concurrency
-сериализует workflows, но не действия человека или другого API-клиента.
-Отправка использует MANUAL/100% и один основной APK без HMS. Незнакомое состояние,
-смена данных карточки, APK UID или version ID блокируют дальнейшие записи.
-
-Creating a draft can delete its predecessor. An unknown draft therefore blocks
-creation; it is never adopted or deleted. Avoid concurrent Console/API edits:
-GitHub concurrency covers these workflows only. Delivery requests manual publication
-to all users with one main non-HMS APK. Conflicting listing, APK UID, version ID
-or unsupported server state blocks further writes.
-
-После таймаута сначала читается состояние. Повторы submit/publish продолжаются
-без новой записи, если сервер уже перешёл в ожидаемое состояние. Неоднозначный
-create/upload оставляет pending для ручного разбора: API не предоставляет hash
-APK, поэтому совпадения версии и размера недостаточно для подтверждения байтов.
-Проверяется hash скачанного GitHub APK; `remote_apk_hash_verified=false` не скрывается.
-Не удаляйте checkpoint ради обхода конфликта. Если он утрачен или истёк, сначала
-разберите состояние в Console; автоматической замены или слепого POST нет.
-
-After a timeout, the workflow reads server state first. Submit/publish can reconcile
-an observed transition without another write. Uncertain create/upload remains
-pending for manual inspection: the API exposes version/size/UID, not an APK hash.
-The upstream GitHub hash is verified; remote_apk_hash_verified remains false.
-Never discard a checkpoint to bypass a conflict. A lost or expired checkpoint
-requires explicit Console inspection; there is no automatic replacement or blind retry.
-
-Явный отказ API и подтверждённое отсутствие перехода состояния сохраняются как
-ошибка, но допускают новую команду владельца после исправления причины. Сам
-сценарий повторный POST не выполняет. При таймауте или противоречивом ответе
-pending остаётся до проверки; одной версии/размера файла для снятия его недостаточно.
-
-A definitive API rejection followed by a confirmed unchanged state permits a new
-explicit command after fixing the cause. The workflow never retries the POST itself.
-Timeouts or contradictory observations remain pending for inspection; matching
-version and file size alone cannot establish the identity of an uncertain upload.
-
-Методы и ограничения проверены по официальной документации 2026-11-05:
-Methods and constraints were checked against official documentation on 2026-11-05:
-
-- [Авторизация / Authentication](https://www.rustore.ru/help/work-with-rustore-api/api-authorization-token)
-- [Создание черновика / Draft creation](https://www.rustore.ru/help/work-with-rustore-api/api-upload-publication-app/create-draft-version)
-- [APK upload](https://www.rustore.ru/help/work-with-rustore-api/api-upload-publication-app/apk-file-upload/file-upload-apk)
-- [Версии / Version status](https://www.rustore.ru/help/work-with-rustore-api/api-upload-publication-app/get-version-status)
-- [Детали / Version details](https://www.rustore.ru/help/en/work-with-rustore-api/api-upload-publication-app/app-version-detail)
-- [Модерация / Submission](https://www.rustore.ru/help/en/work-with-rustore-api/api-upload-publication-app/send-draft-app-for-moderation)
-- [Публикация / Publication](https://www.rustore.ru/help/work-with-rustore-api/api-upload-publication-app/manual-publishing)
+Build and sign the separate store APK using the default distribution channel.
+Verify the signature, version and SHA-256. Upload it in VK Console, submit it
+for review, and publish it manually after approval. Use the store APK without
+GitHub updates for this handoff.
 
 ## Unsigned release
 
@@ -521,12 +352,12 @@ code shrinking and embedded VCS metadata. Version literals are in `app/build.gra
 ## Каналы APK / APK distribution channels
 
 По умолчанию Gradle и скрипты выпуска собирают магазинный APK. F-Droid и
-RuStore используют этот вариант и теги `v<versionName>`. Прямой вариант
+RuStore используют этот вариант. Теги `v<versionName>` относятся к F-Droid. Прямой вариант
 включается через `-PdistributionChannel=github-direct`. Его теги
 `github-direct-v<versionName>` находятся вне фильтра F-Droid.
 
 The default Gradle and release-script route builds the store APK. F-Droid
-and RuStore use that APK and `v<versionName>` tags. Use the default store verification for any Google Play APK handoff. The direct variant uses
+and RuStore use the store APK. F-Droid uses `v<versionName>` tags. The direct variant uses
 `-PdistributionChannel=github-direct` and `github-direct-v<versionName>` tags.
 
 Обычный CI проверяет оба варианта и выгружает два неподписанных артефакта.
