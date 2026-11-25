@@ -121,35 +121,6 @@ internal fun FeedlineScreen(
         ChoicePicker(stringResource(R.string.feed_task), FeedlineTask.entries, draft.task,
             { stringResource(if (it == FeedlineTask.LOSS) R.string.feed_task_loss else R.string.feed_task_max) },
             { task -> if (enabled) edit { it.copy(task = task) } }, "feedline-task")
-        if (maximumMode) ChoicePicker(stringResource(R.string.feed_limit_view), FeedlineIllustration.entries, illustration,
-            { stringResource(it.title) }, { illustration = it }, "feedline-illustration")
-        fun watts(value: Double?) = value?.let {
-            val shown = if (it > 0 && it < .01) "< " + number(context, .01, 2) else number(context, it, 2)
-            resources.getString(R.string.feedline_watts, shown)
-        } ?: "—"
-        val status = when {
-            previewFrequency != null -> stringResource(R.string.feedline_preview_result, previewFrequency)
-            provisional -> stringResource(R.string.feedline_provisional_label)
-            else -> null
-        }
-        val caption = when {
-            maximumMode -> R.string.feed_limit_legend
-            draft.metres() == null -> R.string.feedline_enter_length
-            result != null && draft.power.isBlank() -> R.string.feedline_enter_power
-            else -> R.string.hero_feed_legend
-        }
-        if (maximumMode && illustration != FeedlineIllustration.CABLE) {
-            FeedlineLimitIllustration(illustration, maximum, draft.allowedDecibels(), draft.connectionDecibels(), status)
-        } else {
-        if (maximumMode) Text(maximumLengthValue(context, maximum),
-            style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.testTag("feedline-diagram-length"))
-        TransmissionDiagram(TransmissionIllustration.POWER,
-            stringResource(R.string.hero_power_in) + "\n" + watts(draft.watts()?.toDouble()),
-            stringResource(R.string.hero_power_out) + "\n" + watts(result?.outputWatts),
-            result?.lostWatts?.let { stringResource(R.string.hero_dissipated, watts(it)) },
-            result?.transmittedFraction, caption, status)
-        }
         HelpText(if (maximumMode) R.string.feed_limit_screen_intro else R.string.feedline_screen_intro)
         FeedlineHeading(R.string.feedline_inputs)
         ChoicePicker(stringResource(R.string.feedline_method), listOf(true, false), draft.profileId != null,
@@ -237,7 +208,38 @@ internal fun FeedlineScreen(
             if (draft.power.isNotBlank() && draft.watts() == null) R.string.feedline_power_error else null) {
             edit { value -> value.copy(power = it.boundedNumericText()) }
         }
-        FeedlineHeading(R.string.feedline_result)
+        FeedlineHeading(R.string.feedline_result, Modifier.testTag("feedline-result-heading"))
+        if (maximumMode) {
+            ChoicePicker(stringResource(R.string.feed_limit_view), FeedlineIllustration.entries, illustration,
+                { stringResource(it.title) }, { illustration = it }, "feedline-illustration")
+        }
+        val status = when {
+            previewFrequency != null -> stringResource(R.string.feedline_preview_result, previewFrequency)
+            provisional -> stringResource(R.string.feedline_provisional_label)
+            else -> null
+        }
+        if (maximumMode && illustration != FeedlineIllustration.CABLE) {
+            FeedlineLimitIllustration(illustration, maximum, draft.allowedDecibels(), draft.connectionDecibels(), status)
+        } else {
+            fun watts(value: Double?) = value?.let {
+                val shown = if (it > 0 && it < .01) "< " + number(context, .01, 2) else number(context, it, 2)
+                resources.getString(R.string.feedline_watts, shown)
+            } ?: "—"
+            val caption = when {
+                maximumMode -> R.string.feed_limit_legend
+                draft.metres() == null -> R.string.feedline_enter_length
+                result != null && draft.power.isBlank() -> R.string.feedline_enter_power
+                else -> R.string.hero_feed_legend
+            }
+            if (maximumMode) Text(maximumLengthValue(context, maximum),
+                style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("feedline-diagram-length"))
+            TransmissionDiagram(TransmissionIllustration.POWER,
+                stringResource(R.string.hero_power_in) + "\n" + watts(draft.watts()?.toDouble()),
+                stringResource(R.string.hero_power_out) + "\n" + watts(result?.outputWatts),
+                result?.lostWatts?.let { stringResource(R.string.hero_dissipated, watts(it)) },
+                result?.transmittedFraction, caption, status)
+        }
         if (provisional && result != null) HelpText(R.string.feed_provisional)
         if (maximum?.limit == FeedlineLengthLimit.Exceeded) {
             Text(stringResource(R.string.feed_limit_exceeded), color = MaterialTheme.colorScheme.error,
@@ -314,8 +316,8 @@ internal fun FeedlineScreen(
 }
 
 @Composable
-private fun FeedlineHeading(resource: Int) {
-    Text(stringResource(resource), Modifier.semantics { heading() }, color = MaterialTheme.colorScheme.secondary,
+private fun FeedlineHeading(resource: Int, modifier: Modifier = Modifier) {
+    Text(stringResource(resource), modifier.semantics { heading() }, color = MaterialTheme.colorScheme.secondary,
         style = MaterialTheme.typography.titleMedium)
 }
 

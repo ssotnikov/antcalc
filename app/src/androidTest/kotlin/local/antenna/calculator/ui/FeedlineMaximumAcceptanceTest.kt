@@ -78,13 +78,29 @@ class FeedlineMaximumAcceptanceTest {
 
     @Test fun illustrationsAndModeSwitchKeepDraftsSeparate() {
         prepare()
+        val heading = compose.onNodeWithTag("feedline-result-heading")
+        val values = compose.onNodeWithTag("feedline-result")
+        val power = compose.onNodeWithTag("feedline-power")
         for (view in listOf("CABLE", "LINK", "CHART")) {
-            compose.onNodeWithTag("feedline-illustration-$view").performScrollTo().performClick()
-            compose.onNodeWithTag("feedline-illustration-$view").assertIsSelected()
+            val choice = compose.onNodeWithTag("feedline-illustration-$view").performScrollTo().performClick()
+            choice.assertIsSelected()
+            val illustration = compose.onNodeWithTag(
+                if (view == "CABLE") "feedline-diagram-length" else "feedline-limit-illustration"
+            )
+            assertTrue(power.getUnclippedBoundsInRoot().bottom < heading.getUnclippedBoundsInRoot().top)
+            assertTrue(heading.getUnclippedBoundsInRoot().bottom < choice.getUnclippedBoundsInRoot().top)
+            assertTrue(choice.getUnclippedBoundsInRoot().bottom < illustration.getUnclippedBoundsInRoot().top)
+            assertTrue(illustration.getUnclippedBoundsInRoot().bottom < values.getUnclippedBoundsInRoot().top)
         }
         compose.onNodeWithTag("feedline-task-LOSS").performScrollTo().performClick()
         compose.onNodeWithTag("feedline-length").performScrollTo().assertTextContains("11")
         compose.onNodeWithTag("feedline-allowed-loss").assertDoesNotExist()
+        compose.onNodeWithTag("feedline-illustration-CHART").assertDoesNotExist()
+        heading.performScrollTo()
+        val explanation = compose.onNodeWithText("Согласованная линия.", substring = true, useUnmergedTree = true)
+        assertTrue(power.getUnclippedBoundsInRoot().bottom < heading.getUnclippedBoundsInRoot().top)
+        assertTrue(heading.getUnclippedBoundsInRoot().bottom < explanation.getUnclippedBoundsInRoot().top)
+        assertTrue(explanation.getUnclippedBoundsInRoot().bottom < values.getUnclippedBoundsInRoot().top)
         compose.onNodeWithTag("feedline-task-MAXIMUM_LENGTH").performScrollTo().performClick()
         compose.onNodeWithTag("feedline-allowed-loss").performScrollTo().assertTextContains("3")
         compose.onNodeWithTag("feedline-max-length").performScrollTo().assertTextContains("47,61", substring = true)
@@ -104,9 +120,12 @@ class FeedlineMaximumAcceptanceTest {
                 capture("${language.name}-${theme.name}-definitions")
                 compose.onNodeWithTag("screen-title").performClick()
                 compose.waitForIdle()
-                compose.onNodeWithTag("feedline-illustration-CHART").assertIsDisplayed()
+                compose.onNodeWithTag("feedline-task-MAXIMUM_LENGTH").assertIsDisplayed()
+                compose.onNodeWithTag("feedline-illustration-CHART").assertIsNotDisplayed()
+                compose.onNodeWithTag("feedline-limit-illustration").performScrollTo().assertIsDisplayed()
                 capture("${language.name}-${theme.name}-maximum")
-                compose.onNodeWithTag("feedline-task-LOSS").performClick()
+                compose.onNodeWithTag("feedline-task-LOSS").performScrollTo().performClick()
+                compose.onNodeWithTag("feedline-result-heading").performScrollTo()
                 capture("${language.name}-${theme.name}-loss")
             }
         }
