@@ -78,6 +78,18 @@ class FeedlineMaximumAcceptanceTest {
 
     @Test fun illustrationsAndModeSwitchKeepDraftsSeparate() {
         prepare()
+        val guide = compose.onNodeWithTag("open-tool-guide")
+        val lossMode = compose.onNodeWithTag("feedline-task-LOSS")
+        val maximumModel = compose.onNodeWithText("Оценка по затуханию", substring = true, useUnmergedTree = true)
+        val lossModel = compose.onNodeWithText("Модель согласованной линии.", substring = true, useUnmergedTree = true)
+        fun assertModelUnderGuide(model: SemanticsNodeInteraction) {
+            model.performScrollTo().assertIsDisplayed()
+            val modelBounds = model.getUnclippedBoundsInRoot()
+            assertTrue(guide.getUnclippedBoundsInRoot().bottom <= modelBounds.top)
+            assertTrue(modelBounds.bottom < lossMode.getUnclippedBoundsInRoot().top)
+        }
+        assertModelUnderGuide(maximumModel)
+        lossModel.assertDoesNotExist()
         val heading = compose.onNodeWithTag("feedline-result-heading")
         val values = compose.onNodeWithTag("feedline-result")
         val power = compose.onNodeWithTag("feedline-power")
@@ -92,7 +104,9 @@ class FeedlineMaximumAcceptanceTest {
             assertTrue(choice.getUnclippedBoundsInRoot().bottom < illustration.getUnclippedBoundsInRoot().top)
             assertTrue(illustration.getUnclippedBoundsInRoot().bottom < values.getUnclippedBoundsInRoot().top)
         }
-        compose.onNodeWithTag("feedline-task-LOSS").performScrollTo().performClick()
+        lossMode.performScrollTo().performClick()
+        assertModelUnderGuide(lossModel)
+        maximumModel.assertDoesNotExist()
         compose.onNodeWithTag("feedline-length").performScrollTo().assertTextContains("11")
         compose.onNodeWithTag("feedline-allowed-loss").assertDoesNotExist()
         compose.onNodeWithTag("feedline-illustration-CHART").assertDoesNotExist()

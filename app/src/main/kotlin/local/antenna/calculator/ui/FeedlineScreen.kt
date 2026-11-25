@@ -117,6 +117,7 @@ internal fun FeedlineScreen(
             .testTag("feedline-scroll"),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        HelpText(if (maximumMode) R.string.feed_limit_limits else R.string.feedline_limits)
         StorageNotice(state, onEvent)
         ChoicePicker(stringResource(R.string.feed_task), FeedlineTask.entries, draft.task,
             { stringResource(if (it == FeedlineTask.LOSS) R.string.feed_task_loss else R.string.feed_task_max) },
@@ -311,7 +312,6 @@ internal fun FeedlineScreen(
                 Text(stringResource(R.string.feed_limit_source))
             }
         }
-        HelpText(if (maximumMode) R.string.feed_limit_limits else R.string.feedline_limits)
     }
 }
 

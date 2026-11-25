@@ -59,6 +59,32 @@ class CableAcceptanceTest {
         compose.onNodeWithTag("cable-result-1").performScrollTo().assertTextContains("450°")
         compose.onNodeWithTag("cable-result-2").performScrollTo().assertTextContains("90°")
     }
+
+    @Test fun wavelengthsFollowVelocityInBothDirections() {
+        prepare()
+        val diagramStart = compose.onNodeWithText("λ₀ в свободном пространстве ·", substring = true)
+        val diagramEnd = compose.onNodeWithText("λ₀ — длина волны", substring = true, useUnmergedTree = true)
+        fun assertDiagramBetween(velocity: SemanticsNodeInteraction, input: CableField) {
+            diagramStart.performScrollTo().assertIsDisplayed()
+            assertTrue(velocity.getUnclippedBoundsInRoot().bottom < diagramStart.getUnclippedBoundsInRoot().top)
+            val inputTop = compose.onNodeWithTag("cable-${input.name}").getUnclippedBoundsInRoot().top
+            assertTrue(diagramEnd.getUnclippedBoundsInRoot().bottom < inputTop)
+        }
+        val manualVelocity = compose.onNodeWithTag("cable-VELOCITY")
+        assertDiagramBetween(manualVelocity, CableField.ANGLE)
+        selectMode(CableMode.LENGTH_TO_ANGLE)
+        assertDiagramBetween(manualVelocity, CableField.LENGTH)
+
+        compose.onNodeWithTag("cable-profile").performScrollTo().performClick()
+        compose.onNodeWithText("Times Microwave LMR-400").performClick()
+        val datasheet = compose.onNodeWithText("Источник данных · Times Microwave LMR-400")
+        val profileVelocity = compose.onNodeWithTag("cable-profile-vf")
+        assertTrue(profileVelocity.getUnclippedBoundsInRoot().bottom < datasheet.getUnclippedBoundsInRoot().top)
+        assertDiagramBetween(datasheet, CableField.LENGTH)
+        selectMode(CableMode.ANGLE_TO_LENGTH)
+        assertDiagramBetween(datasheet, CableField.ANGLE)
+    }
+
     private fun selectMode(mode: CableMode) {
         val chip = compose.onNodeWithTag("cable-mode-${mode.name}")
         chip.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)

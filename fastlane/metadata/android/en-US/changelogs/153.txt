@@ -1,0 +1,1 @@
+On Feedline loss, the model limitations now appear below the user guide link. Illustrations and the loss chart are at the top of Result. On Cable length, the wavelength diagram now follows the velocity factor. Materials and sources has a collapsible table of contents with links to sections.
