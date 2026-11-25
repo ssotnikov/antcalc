@@ -1,0 +1,1 @@
+On the Feedline loss screen, illustrations, the loss chart and their explanations now appear at the top of Result. The Maximum length view selector has moved there too. Materials and sources now has a collapsible table of contents with links to sections. The offline user guide has been updated.

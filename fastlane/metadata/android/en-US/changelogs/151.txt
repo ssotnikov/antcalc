@@ -1,0 +1,1 @@
+The Materials and sources screen now has a collapsible table of contents. Tap a section title to jump to it. The offline user guide has been updated.
