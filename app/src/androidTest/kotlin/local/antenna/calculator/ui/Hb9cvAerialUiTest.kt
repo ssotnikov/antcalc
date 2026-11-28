@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 class Hb9cvAerialUiTest : CalculatorUiFixture() {
     @Test fun opensFromAntennaToolsAndRetainsProfileInput() {
         start(fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
         compose.scrollToAntennaTool("open-hb9cv").performClick()
         chooseAerial()

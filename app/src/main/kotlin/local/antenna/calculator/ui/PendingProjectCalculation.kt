@@ -35,6 +35,7 @@ internal enum class TransferSource(
     CANTENNA("cantenna", Page.CANTENNA, R.string.cantenna_title),
     HALO(HALO_CB_MODEL, Page.HALO_CB, R.string.halo_title),
     TRAP(TRAP_DIPOLE_MODEL, Page.TRAP_DIPOLE, R.string.trap_title),
+    COAX_DIPOLE(COAX_DIPOLE_MODEL, Page.CONSTRUCTION_COAX_DIPOLE, R.string.coax_guide_title),
     J_POLE("j_pole", Page.J_POLE, R.string.jpole_title),
     YAGI_SCALING(local.antenna.calculator.core.layout.YagiScaling.MODEL, Page.YAGI_SCALING, R.string.ys_title),
     YAGI("yagi_r3udk", Page.YAGI_CALCULATOR, R.string.yagi_title),
@@ -70,13 +71,13 @@ internal class PendingProjectCalculation(
         outputLengthNanometers("new_length") else null
 
     val hasInitialLength get() = when (source) {
-        TransferSource.YAGI, TransferSource.YAGI_SCALING, TransferSource.SLIM_JIM, TransferSource.MOXON, TransferSource.HB9CV, TransferSource.CANTENNA, TransferSource.HALO, TransferSource.TRAP -> false
+        TransferSource.YAGI, TransferSource.YAGI_SCALING, TransferSource.SLIM_JIM, TransferSource.MOXON, TransferSource.HB9CV, TransferSource.CANTENNA, TransferSource.HALO, TransferSource.TRAP, TransferSource.COAX_DIPOLE -> false
         else -> true
     }
 
     fun initialLength(type: AntennaType): PhysicalLength? {
         val nanometers = when (source) {
-            TransferSource.YAGI, TransferSource.YAGI_SCALING, TransferSource.SLIM_JIM, TransferSource.MOXON, TransferSource.HB9CV, TransferSource.CANTENNA, TransferSource.HALO, TransferSource.TRAP -> return null
+            TransferSource.YAGI, TransferSource.YAGI_SCALING, TransferSource.SLIM_JIM, TransferSource.MOXON, TransferSource.HB9CV, TransferSource.CANTENNA, TransferSource.HALO, TransferSource.TRAP, TransferSource.COAX_DIPOLE -> return null
             TransferSource.J_POLE -> outputLengthNanometers("jpole_long")
             TransferSource.GROUND_PLANE -> outputLengthNanometers("gp_whip")
             TransferSource.FULL_WAVE_LOOP -> outputLengthNanometers("loop_perimeter")
@@ -92,7 +93,7 @@ internal class PendingProjectCalculation(
         (snapshot.outputs.first { it.key == key }.value * 1_000_000_000).roundToLong()
 
     private fun targetFrequency(): Frequency? {
-        if (snapshot.model == YagiProfile.DUO.design.model ||
+        if (source == TransferSource.COAX_DIPOLE || snapshot.model == YagiProfile.DUO.design.model ||
             snapshot.inputs.any { it.key == "moxon_second_frequency" }) return null
 
         val fromOutput = source == TransferSource.FULL_WAVE_LOOP

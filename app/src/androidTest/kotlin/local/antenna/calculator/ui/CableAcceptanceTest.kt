@@ -109,13 +109,18 @@ class CableAcceptanceTest {
     }
     @Test fun incompleteCableDraftSurvivesRotationAndRecreation() {
         prepare()
-        compose.onNodeWithTag("cable-ANGLE").performScrollTo().performTextReplacement("90,")
-        compose.runOnUiThread { compose.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
-        compose.waitUntil(15000) { compose.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
-        compose.activityRule.scenario.recreate()
-        compose.onNodeWithTag("cable-ANGLE").performScrollTo().assertTextContains("90,")
-        compose.onNodeWithTag("cable-copy").performScrollTo().assertIsNotEnabled()
-        compose.runOnUiThread { compose.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+        val angle = compose.onNodeWithTag("cable-ANGLE")
+        angle.performScrollTo().performTextReplacement("90,")
+        angle.assertTextContains("90,")
+        try {
+            compose.runOnUiThread { compose.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+            compose.waitUntil(15000) { compose.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
+            compose.activityRule.scenario.recreate()
+            angle.performScrollTo().assertTextContains("90,")
+            compose.onNodeWithTag("cable-copy").performScrollTo().assertIsNotEnabled()
+        } finally {
+            compose.runOnUiThread { compose.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+        }
     }
     @Test fun cableRecalculationP95() {
         val model = prepare()

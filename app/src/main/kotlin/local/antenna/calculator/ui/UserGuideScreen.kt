@@ -67,6 +67,7 @@ internal enum class GuideDestination(
     TRAP_DIPOLE("trap-dipole", Page.TRAP_DIPOLE),
     CONSTRUCTION("construction", Page.ANTENNA_CONSTRUCTION),
     R3UDK_GUIDE("r3udk-guide", Page.CONSTRUCTION_YAGI),
+    COAX_DIPOLE_GUIDE("coax-dipole-guide", Page.CONSTRUCTION_COAX_DIPOLE),
     R3UDK_CALCULATOR("r3udk-calculator", Page.YAGI_CALCULATOR),
     SWR("swr", Page.MATCHING),
     SMITH("smith", Page.SMITH_CHART),
@@ -108,6 +109,7 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     Page.TRAP_DIPOLE -> GuideDestination.TRAP_DIPOLE
     Page.YAGI_CALCULATOR -> GuideDestination.YAGI
     Page.CONSTRUCTION_YAGI -> GuideDestination.R3UDK_GUIDE
+    Page.CONSTRUCTION_COAX_DIPOLE -> GuideDestination.COAX_DIPOLE_GUIDE
     Page.YAGI_SCALING -> GuideDestination.YAGI_SCALING
     Page.YAGI_SEGMENTATION -> GuideDestination.YAGI_SEGMENTATION
     Page.MEASUREMENTS -> GuideDestination.VNA
@@ -116,7 +118,11 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     else -> null
 }
 
-private const val SEGMENTATION_GUIDE_IMAGE = "images/yagi-segmentation.svg"
+private val guideVectorImages = setOf(
+    "images/yagi-segmentation.svg",
+    "images/en/coax-dipole-layout.svg",
+    "images/ru/coax-dipole-layout.svg",
+)
 private val guideImage = Regex("""images/(en|ru)/(light/)?[a-z0-9-]+\.webp""")
 private val guideImageReference = Regex("""((?:href|src)="images/(?:en|ru)/)([a-z0-9-]+\.webp")""")
 
@@ -127,7 +133,7 @@ internal fun guideAssetPath(address: String): String? {
     guideSearchRequest(address)?.let { return it.document }
     if (!address.startsWith(GUIDE_DIRECTORY)) return null
     return address.removePrefix(GUIDE_DIRECTORY).takeIf {
-        it == "en.html" || it == "ru.html" || it == SEGMENTATION_GUIDE_IMAGE || guideImage.matches(it)
+        it == "en.html" || it == "ru.html" || it in guideVectorImages || guideImage.matches(it)
     }
 }
 
@@ -216,7 +222,7 @@ private fun createGuideView(
                 val asset = guideAssetPath(request.url.toString())
                 if (request.method == "GET" && asset != null) {
                     try {
-                                                if (asset == SEGMENTATION_GUIDE_IMAGE) {
+                        if (asset in guideVectorImages) {
                             return WebResourceResponse("image/svg+xml", "UTF-8", assets.open(asset))
                         }
                         return if (guideImage.matches(asset)) {

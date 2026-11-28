@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -343,7 +344,11 @@ internal fun JournalScreen(
                     if (reopen != null && onOpenCalculator != null && scaling == null && trap == null && halo == null) {
                         TextButton(onClick = { onOpenCalculator(record) }, enabled = enabled,
                             modifier = Modifier.testTag("journal-open-calculator")) {
-                            Text(stringResource(R.string.journal_open_calculator, stringResource(reopen.title)))
+                            Text(if (reopen.page == local.antenna.calculator.ui.Page.CONSTRUCTION_COAX_DIPOLE) {
+                                stringResource(R.string.coax_guide_reopen)
+                            } else {
+                                stringResource(R.string.journal_open_calculator, stringResource(reopen.title))
+                            })
                         }
                     }
                     if (scaling != null && onOpenYagiScaling != null) {
@@ -688,31 +693,45 @@ private fun JournalCalculationTable(
         )
         HorizontalDivider(thickness = 2.dp, color = titleDividerColor)
         JournalSelection(selectable) {
-            Column {
-                for ((label, value) in details) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = 8.dp)
-                            .semantics(mergeDescendants = true) {},
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            label,
-                            Modifier.weight(3f).alignByBaseline(),
-                            color = labelColor,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        JournalLinkedText(
-                            value,
-                            Modifier.weight(2f).alignByBaseline(),
-                            textAlign = TextAlign.End,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val stacked = maxWidth < 340.dp || LocalDensity.current.fontScale > 1.3f
+                val style = MaterialTheme.typography.bodyMedium
+                val units = setOf(
+                    stringResource(R.string.mm), stringResource(R.string.cm), stringResource(R.string.m),
+                    stringResource(R.string.khz), stringResource(R.string.mhz), stringResource(R.string.ghz),
+                )
+                Column {
+                    for ((label, value) in details) {
+                        val row = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+                            .semantics(mergeDescendants = true) {}
+                        if (stacked) {
+                            Column(row, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(label, color = labelColor, style = style)
+                                JournalLinkedText(calculationValueOnNarrowScreen(value, units), style = style)
+                            }
+                        } else {
+                            Row(row, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text(label, Modifier.weight(3f).alignByBaseline(), color = labelColor, style = style)
+                                JournalLinkedText(
+                                    value, Modifier.weight(2f).alignByBaseline(),
+                                    textAlign = TextAlign.End, style = style,
+                                )
+                            }
+                        }
+                        HorizontalDivider()
                     }
-                    HorizontalDivider()
                 }
             }
         }
     }
+}
+
+private fun calculationValueOnNarrowScreen(value: String, units: Set<String>): String {
+    val number = value.substringBeforeLast(' ')
+    val unit = value.substringAfterLast(' ', missingDelimiterValue = "")
+    return if (unit in units && number.lastOrNull()?.isDigit() == true && !number.contains("://")) {
+        "$number\u00a0$unit"
+    } else value
 }
 
 @Composable

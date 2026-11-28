@@ -82,7 +82,7 @@ class SmithChartScreenTest : CalculatorUiFixture() {
     }
 
     private fun openTool() {
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-smith-chart").performScrollTo().performClick()
     }
 }

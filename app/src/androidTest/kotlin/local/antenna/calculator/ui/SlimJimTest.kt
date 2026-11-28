@@ -69,7 +69,7 @@ class SlimJimTest : CalculatorUiFixture() {
                 val theme = if (russian) AppTheme.DARK else AppTheme.LIGHT
                 model.onEvent(CalculatorEvent.Settings(settings.copy(language = language, theme = theme)))
             }
-            compose.onNodeWithTag("nav-TOOLS").performClick()
+            openToolsSection()
             compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
             compose.scrollToAntennaTool("open-slim-jim").performClick()
             compose.onNodeWithText(if (russian) "просвету E = 25 мм" else "25 mm gap (E)", substring = true)
@@ -87,7 +87,7 @@ class SlimJimTest : CalculatorUiFixture() {
 
     @Test fun opensAtLargeFontAndScrollsToTop() {
         start(fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
         compose.scrollToAntennaTool("open-slim-jim").performClick()
         compose.onNodeWithTag("slim-jim-copy").performScrollTo().assertIsDisplayed()

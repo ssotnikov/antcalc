@@ -1,5 +1,10 @@
 package local.antenna.calculator.ui
 
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import android.content.ClipboardManager
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -121,7 +126,7 @@ class CantennaUiTest : CalculatorUiFixture() {
     }
     @Test fun opensFromToolsWithLargeTextAndCanExpandModel() {
         start(fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
         compose.scrollToAntennaTool("open-cantenna").performClick()
         compose.onNodeWithTag("cantenna-screen").assertIsDisplayed()
@@ -157,5 +162,73 @@ class CantennaUiTest : CalculatorUiFixture() {
             setLocale(Locale.forLanguageTag(language.tag))
         }
         return compose.activity.createConfigurationContext(configuration).getString(id)
+    }
+
+    @Test fun comparesAvailableMeasurementsWithoutRequiringTheSameFrequencyGrid() {
+        val before = MeasurementTrace(
+            "before.s1p",
+            S11Sweep(50.0, listOf(S11Point(1.25e9, .1, 0.0), S11Point(1.35e9, .2, 0.0))),
+            SweepPlane.FEED_POINT,
+        )
+        val after = MeasurementTrace(
+            "after.s1p",
+            S11Sweep(50.0, listOf(
+                S11Point(1.26e9, .15, 0.0),
+                S11Point(1.30e9, .08, 0.0),
+                S11Point(1.34e9, .18, 0.0),
+            )),
+            SweepPlane.FEED_POINT,
+        )
+        val traces = mutableStateOf<Pair<MeasurementTrace?, MeasurementTrace?>>(before to null)
+        compose.setContent {
+            LocalizedContent(AppLanguage.ENGLISH) {
+                MaterialTheme {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        BeforeAfterBandwidth(traces.value.first, traces.value.second, null) {}
+                    }
+                }
+            }
+        }
+
+        val missing = compose.onNodeWithText(localizedLabel(AppLanguage.ENGLISH, R.string.cantenna_second_needed))
+        val grid = compose.onNodeWithText(localizedLabel(AppLanguage.ENGLISH, R.string.cantenna_measurement_grid))
+        val copy = compose.onNodeWithTag("cantenna-copy-before-after")
+        missing.assertIsDisplayed()
+        copy.assertDoesNotExist()
+        compose.runOnIdle { traces.value = null to after }
+        missing.assertIsDisplayed()
+        copy.assertDoesNotExist()
+
+        compose.runOnIdle { traces.value = before to after }
+        missing.assertDoesNotExist()
+        grid.assertIsDisplayed()
+        compose.onNodeWithText(before.name, substring = true).assertExists()
+        compose.onNodeWithText(after.name, substring = true).assertExists()
+        copy.performScrollTo().performClick()
+        compose.runOnIdle {
+            val clipboard = compose.activity.getSystemService(ClipboardManager::class.java)
+            val report = checkNotNull(clipboard.primaryClip).getItemAt(0).text.toString()
+            assertTrue(report.contains(before.name))
+            assertTrue(report.contains(after.name))
+            assertTrue(report.contains(localizedLabel(AppLanguage.ENGLISH, R.string.cantenna_measurement_grid)))
+        }
+    }
+
+    @Test fun navigationTabsPreserveTheCantennaDraftAtLargeText() {
+        compose.activity.getSharedPreferences("cantenna_calculator", 0).edit().clear().commit()
+        start(fontScale = 2f)
+        fun openCantenna() {
+            compose.onNodeWithTag("nav-TOOLS").performClick()
+            compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
+            compose.scrollToAntennaTool("open-cantenna").performClick()
+        }
+        openCantenna()
+        val diameter = compose.onNodeWithTag("cantenna-input-${R.string.cantenna_diameter}")
+        diameter.performScrollTo().performTextReplacement("96")
+        compose.onNodeWithTag("nav-SIZING").performClick().assertIsSelected()
+        compose.onNodeWithTag("nav-TRIMMING").performClick().assertIsSelected()
+        openCantenna()
+        compose.onNodeWithTag("nav-TOOLS").assertIsSelected()
+        diameter.performScrollTo().assertTextContains("96")
     }
 }

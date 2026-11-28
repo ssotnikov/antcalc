@@ -417,8 +417,13 @@ internal fun CantennaDiagram(d: Double, l: Double, a: Double, p: Double, throat:
         label("P", axis + 5.dp.toPx(), top)
         line(left, bottom + 5.dp.toPx(), axis, bottom + 5.dp.toPx())
         label("A", (left + axis) / 2, bottom + 4.dp.toPx())
-        line(left, top - 12.dp.toPx(), right, top - 12.dp.toPx())
-        label("L", (left + right) / 2, top - 26.dp.toPx())
+        val lengthLine = top - 12.dp.toPx()
+        line(left, lengthLine, right, lengthLine)
+        val lengthLabel = labels.measure("L", textStyle)
+        drawText(lengthLabel, topLeft = Offset(
+            (left + right - lengthLabel.size.width) / 2,
+            lengthLine - lengthLabel.size.height - 4.dp.toPx(),
+        ))
         if (mouth != null && throat != null) {
             val far = size.width * .88f
             val start = ((throat / d - 1) * (bottom - top) / 2).toFloat().coerceIn(-top * .75f, top * .75f)

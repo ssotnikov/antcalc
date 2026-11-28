@@ -11,6 +11,7 @@ import local.antenna.calculator.ui.CantennaSource
 import local.antenna.calculator.ui.CantennaText
 import local.antenna.calculator.ui.HALO_CB_MODEL
 import local.antenna.calculator.ui.TRAP_DIPOLE_MODEL
+import local.antenna.calculator.ui.COAX_DIPOLE_MODEL
 import local.antenna.calculator.core.layout.YagiScaling
 import local.antenna.calculator.ui.YAGI_SCALING_URL
 import local.antenna.calculator.ui.YAGI_SCALING_BOOK
@@ -59,6 +60,7 @@ internal fun AntennaType.journalLabel(): Int = when (this) {
     AntennaType.CANTENNA -> R.string.cantenna_title
     AntennaType.HALO_CB -> R.string.halo_title
     AntennaType.TRAP_DIPOLE -> R.string.trap_title
+    AntennaType.COAX_DIPOLE -> R.string.coax_guide_title
     AntennaType.YAGI -> R.string.yagi_title
     AntennaType.J_POLE -> R.string.jpole_title
     AntennaType.FULL_WAVE_LOOP -> R.string.loop_title
@@ -170,6 +172,7 @@ internal class JournalPresentation(private val context: Context) {
             "cantenna_calculated" -> text(R.string.cantenna_title)
             HALO_CB_MODEL -> text(R.string.halo_estimate)
             TRAP_DIPOLE_MODEL -> text(R.string.trap_title)
+            COAX_DIPOLE_MODEL -> text(R.string.coax_guide_title)
             YagiScaling.MODEL -> text(R.string.ys_title)
             "cantenna_mit", "cantenna_ve4ma", "cantenna_flare" -> cantenna?.let { text(it.title) } ?: s.model
             else -> yagi?.label ?: moxon?.name ?: if (s.model.startsWith("hb9cv_")) text(R.string.hb9cv_title) else s.model
@@ -181,6 +184,20 @@ internal class JournalPresentation(private val context: Context) {
         fun fieldLabel(key: String): String? {
             if (yagi == YagiProfile.NT1K && key == "frequency") return text(R.string.yagi_nt1k_measure_frequency)
             if (yagi?.dualPlane == true) return yagiMetricLabel(key, dualPlane = true)
+            if (s.model == COAX_DIPOLE_MODEL) {
+                val labelResource = when (key) {
+                    "second_frequency" -> R.string.coax_guide_second_band
+                    "tip_length" -> R.string.coax_guide_tip_length
+                    "unshielded_length" -> R.string.coax_guide_unshielded
+                    "shielded_length" -> R.string.coax_guide_shielded
+                    "upper_turns" -> R.string.coax_guide_upper_turns
+                    "lower_turns" -> R.string.coax_guide_lower_turns
+                    "former_diameter" -> R.string.coax_guide_former_diameter
+                    "former_length" -> R.string.coax_guide_former_length
+                    else -> return null
+                }
+                return text(labelResource)
+            }
             if (s.model != YagiScaling.MODEL) return null
             val simple = when (key) {
                 "ys_source" -> R.string.ys_source_hz
@@ -237,6 +254,9 @@ internal class JournalPresentation(private val context: Context) {
             if (cantennaText != null) {
                 if (metric.key == "cantenna_objective") return text(if (metric.value == 1.0) R.string.cantenna_gain else R.string.cantenna_noise)
                 if (metric.unit == SnapshotUnit.METERS) return cantennaText.mm(metric.value)
+            }
+            if (s.model == COAX_DIPOLE_MODEL && metric.unit == SnapshotUnit.METERS) {
+                return CantennaText(context.resources).mm(metric.value)
             }
             return metricValue(metric, aerialMhz)
         }

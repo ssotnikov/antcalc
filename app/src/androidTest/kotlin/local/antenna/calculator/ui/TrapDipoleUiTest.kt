@@ -75,10 +75,13 @@ class TrapDipoleUiTest {
         click("open-journal")
         val project = hasTestTag("journal-project") and hasText(name)
         compose.onNodeWithTag("journal-projects").performScrollToNode(project)
-        compose.onNode(project).performClick()
+        compose.onNode(project).performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("journal-history")
         val row = hasText(record.title) and hasClickAction()
         compose.onNodeWithTag("journal-history").performScrollToNode(row)
-        compose.onAllNodes(row).onFirst().performClick()
+        // The saved row can be only partly visible above the navigation bar at 320 dp.
+        compose.onAllNodes(row).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("journal-record-details")
         click("journal-open-trap-dipole")
         compose.onNodeWithTag("trap-target").performScrollTo().assertTextContains("7.155")
     }

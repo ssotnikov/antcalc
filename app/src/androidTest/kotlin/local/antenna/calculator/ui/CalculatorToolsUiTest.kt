@@ -25,7 +25,7 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
     @Test fun cableEnglishDarkLargeTextKeepsActionsReachable() {
         val draft = CalculatorDraft.defaults()
         start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH, theme = AppTheme.DARK)), fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-cable").performScrollTo().performClick()
         compose.onNodeWithTag("cable-vf-reciprocal").assertDoesNotExist()
         compose.onNodeWithTag("cable-copy").performScrollTo().assertIsEnabled()
@@ -39,7 +39,7 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
     @Test fun cableRussianLightLargeTextKeepsInputsReachable() {
         val draft = CalculatorDraft.defaults()
         start(draft.copy(settings = draft.settings.copy(language = AppLanguage.RUSSIAN, theme = AppTheme.LIGHT)), fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-cable").performScrollTo().performClick()
         compose.onNodeWithText("Длина кабеля").assertIsDisplayed()
         compose.onNodeWithTag("cable-VELOCITY").performScrollTo().assertTextContains("0,66")
@@ -92,7 +92,7 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
     @Test fun matchingLargeFontEnglishAndDetailsRemainReachable() {
         val draft = CalculatorDraft.defaults()
         start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)), fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-matching").performClick()
         compose.onNodeWithTag("matching-copy").performScrollTo().assertIsEnabled()
         compose.onNodeWithTag("matching-details").performScrollTo().performClick()

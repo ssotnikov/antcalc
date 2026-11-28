@@ -121,15 +121,22 @@ internal fun HaloDiagram(type: HaloDiagramType) {
                 label(core, .55f, .92f)
             }
             HaloDiagramType.ROOF -> {
-                line(.14f, .22f, .78f, .22f)
-                line(.24f, .22f, .24f, .65f, amber, 2f)
-                line(.68f, .22f, .68f, .65f, amber, 2f)
-                line(.12f, .65f, .88f, .65f, colors.outline, 2f)
-                line(.83f, .22f, .83f, .65f, colors.outline, 1f)
-                line(.81f, .22f, .85f, .22f, colors.outline, 1f)
-                line(.81f, .65f, .85f, .65f, colors.outline, 1f)
-                label(cap, .64f, .44f)
-                label(roof, .50f, .80f)
+                val top = .30f
+                val bottom = .69f
+                line(.14f, top, .78f, top)
+                line(.24f, top, .24f, bottom, amber, 2f)
+                line(.68f, top, .68f, bottom, amber, 2f)
+                line(.12f, bottom, .88f, bottom, colors.outline, 2f)
+                line(.83f, top, .83f, bottom, colors.outline, 1f)
+                line(.81f, top, .85f, top, colors.outline, 1f)
+                line(.81f, bottom, .85f, bottom, colors.outline, 1f)
+                val heightLabel = measure.measure(cap, TextStyle(color = labelColor, fontSize = 12.sp))
+                val labelRight = size.width * .91f
+                drawText(heightLabel, topLeft = Offset(
+                    (labelRight - heightLabel.size.width).coerceAtLeast(0f),
+                    (size.height * top - heightLabel.size.height - 6.dp.toPx()).coerceAtLeast(0f),
+                ))
+                label(roof, .50f, .84f)
             }
             HaloDiagramType.SHUNT -> {
                 line(.12f, .27f, .37f, .27f)

@@ -1,0 +1,1 @@
+Added R3UDK’s illustrated double coaxial dipole guide for 145 and 433 MHz with project saving. At large text sizes, the bottom bar shows three icons with full names on long press. Refined the Halo CB, HF trap dipole and Cantenna drawings, help and tool labels.

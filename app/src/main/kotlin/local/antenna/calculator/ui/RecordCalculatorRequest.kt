@@ -31,6 +31,7 @@ internal data class RecordCalculatorRequest(
         AntennaType.CANTENNA -> Page.CANTENNA
         AntennaType.HALO_CB -> Page.HALO_CB
         AntennaType.TRAP_DIPOLE -> Page.TRAP_DIPOLE
+        AntennaType.COAX_DIPOLE -> Page.CONSTRUCTION_COAX_DIPOLE
     }
     val title: Int get() = source?.title ?: when (page) {
         Page.CALCULATOR -> if (lengthNm != null && resonanceHz != null) R.string.trimming else R.string.sizes
@@ -43,6 +44,7 @@ internal data class RecordCalculatorRequest(
         Page.CANTENNA -> R.string.cantenna_title
         Page.HALO_CB -> R.string.halo_title
         Page.TRAP_DIPOLE -> R.string.trap_title
+        Page.CONSTRUCTION_COAX_DIPOLE -> R.string.coax_guide_title
         else -> error("Unsupported record calculator")
     }
 

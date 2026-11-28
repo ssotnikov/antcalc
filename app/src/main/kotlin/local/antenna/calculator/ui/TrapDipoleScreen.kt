@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -32,6 +33,7 @@ import local.antenna.calculator.core.TrapDipole.Quantity
 import local.antenna.calculator.core.journal.CalculationSnapshot
 import local.antenna.calculator.state.boundedNumericText
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TrapDipoleScreen(
     initial: CalculationSnapshot?,
@@ -91,10 +93,11 @@ internal fun TrapDipoleScreen(
         HelpText(trapInstallation[profile.ordinal])
         HelpText(trapMeasurements[profile.ordinal])
         TrapHeading(R.string.trap_general)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Band.entries.forEach {
-                FilterChip(band == it, { band = it }, { Text(stringResource(R.string.trap_band, it.meters)) },
-                    modifier = Modifier.testTag("trap-band-${it.meters}"))
+                FilterChip(band == it, { band = it }, {
+                    Text(stringResource(R.string.trap_band, it.meters).replace(' ', '\u00a0'), softWrap = false)
+                }, modifier = Modifier.testTag("trap-band-${it.meters}"))
             }
         }
         TrapDiagram(profile, band)
@@ -212,39 +215,54 @@ private fun TrapDiagram(profile: Profile, band: Band) {
     val inactive = MaterialTheme.colorScheme.outline
     val trap = MaterialTheme.colorScheme.tertiary
     val segments = listOf(2, 1, 0, 0, 1, 2)
+    val labelStyle = MaterialTheme.typography.labelSmall
+    val labelHeight = with(LocalDensity.current) { labelStyle.lineHeight.toDp() } + 2.dp
+    val wireOffset = labelHeight * 2 + 12.dp
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val half = .46f
         val total = profile.sections.sum()
         val t20 = half * (profile.sections[0] / total).toFloat()
         val t40 = half * (profile.sections.take(2).sum() / total).toFloat()
         val marks = listOf(.5f - half, .5f - t40, .5f - t20, .488f, .512f, .5f + t20, .5f + t40, .5f + half)
-        BoxWithConstraints(Modifier.fillMaxWidth().height(30.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(wireOffset + 6.dp + labelHeight).testTag("trap-diagram")) {
             val width = maxWidth
-            val labels = listOf(
-                "C" to (marks[0] + marks[1]) / 2, "T40" to marks[1], "B" to (marks[1] + marks[2]) / 2,
-                "T20" to marks[2], "A" to (marks[2] + marks[3]) / 2, "A" to (marks[4] + marks[5]) / 2,
-                "T20" to marks[5], "B" to (marks[5] + marks[6]) / 2, "T40" to marks[6], "C" to (marks[6] + marks[7]) / 2,
-            )
-            labels.forEach { (label, x) ->
-                val trapLabel = label.startsWith("T")
-                Box(Modifier.offset(x = width * x - 17.dp, y = if (trapLabel) 0.dp else 14.dp).width(34.dp),
-                    contentAlignment = Alignment.Center) {
-                    Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1,
-                        color = if (trapLabel) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface)
+            val endpoints = listOf(0 to 1, 1 to 2, 2 to 3, 4 to 5, 5 to 6, 6 to 7)
+            val traps = listOf(1 to "T40", 2 to "T20", 5 to "T20", 6 to "T40")
+            Canvas(Modifier.matchParentSize()) {
+                val y = wireOffset.toPx()
+                for ((index, label) in traps) {
+                    val x = size.width * marks[index]
+                    val lead = if (label == "T40") labelHeight else labelHeight * 2
+                    drawLine(trap, Offset(x, lead.toPx()), Offset(x, y), 1.dp.toPx())
+                }
+                endpoints.forEachIndexed { index, (start, end) ->
+                    val engaged = segments[index] <= band.ordinal
+                    drawLine(if (engaged) active else inactive,
+                        Offset(size.width * marks[start], y), Offset(size.width * marks[end], y),
+                        if (engaged) 3.dp.toPx() else 1.5.dp.toPx(),
+                        pathEffect = if (engaged) null else PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
+                }
+                for ((index, _) in traps) drawCircle(trap, 4.dp.toPx(), Offset(size.width * marks[index], y))
+                for (index in 3..4) {
+                    val x = size.width * marks[index]
+                    drawLine(active, Offset(x, y), Offset(x, y + 16.dp.toPx()), 2.dp.toPx())
                 }
             }
-        }
-        Canvas(Modifier.fillMaxWidth().height(46.dp).testTag("trap-diagram")) {
-            val y = size.height * .3f
-            val endpoints = listOf(0 to 1, 1 to 2, 2 to 3, 4 to 5, 5 to 6, 6 to 7)
-            endpoints.forEachIndexed { index, (start, end) ->
-                val engaged = segments[index] <= band.ordinal
-                drawLine(if (engaged) active else inactive, Offset(size.width * marks[start], y), Offset(size.width * marks[end], y),
-                    if (engaged) 3.dp.toPx() else 1.5.dp.toPx(),
-                    pathEffect = if (engaged) null else PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
+            val labelWidth = 54.dp
+            for ((index, label) in traps) {
+                val row = if (label == "T40") 0.dp else labelHeight
+                Box(Modifier.offset(x = width * marks[index] - labelWidth / 2, y = row).width(labelWidth),
+                    contentAlignment = Alignment.Center) {
+                    Text(label, color = trap, style = labelStyle, softWrap = false)
+                }
             }
-            for (at in listOf(marks[1], marks[2], marks[5], marks[6])) drawCircle(trap, 4.dp.toPx(), Offset(size.width * at, y))
-            for (at in listOf(marks[3], marks[4])) drawLine(active, Offset(size.width * at, y), Offset(size.width * at, size.height * .82f), 2.dp.toPx())
+            endpoints.forEachIndexed { index, (start, end) ->
+                val center = (marks[start] + marks[end]) / 2
+                Box(Modifier.offset(x = width * center - labelWidth / 2, y = wireOffset + 6.dp).width(labelWidth),
+                    contentAlignment = Alignment.Center) {
+                    Text(trapSectionNames[segments[index]], style = labelStyle, softWrap = false)
+                }
+            }
         }
         Text(stringResource(R.string.trap_feed), style = MaterialTheme.typography.labelSmall)
     }

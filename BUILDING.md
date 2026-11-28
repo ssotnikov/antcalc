@@ -255,6 +255,10 @@ artifacts or conflicting drafts require explicit recovery using the original
 bundle; they are never silently replaced. Fixing a public APK requires a new
 release and versionCode. GitHub publication does not imply store publication.
 
+Если после загрузки файлов publish остановился, запрос релиза через REST по тегу может вернуть 404 для черновика. Найдите точный тег в списке релизов под учетной записью владельца и проверьте черновик по его идентификатору. Сверьте тег с исходным SHA, описание и все шесть файлов с исходным комплектом prepare. Скачивайте закрытые файлы по идентификаторам. При полном совпадении откройте допущенный черновик как Latest, затем скачайте публичные файлы и проверьте манифест по адресу автообновления Latest. См. [выпуск 2.8.2](https://github.com/ssotnikov/antcalc/releases/tag/github-direct-v2.8.2).
+
+The REST lookup by tag can return 404 for a draft after publish has uploaded the files. Find the exact tag in the release list while authenticated as the repository owner, then inspect the draft by ID. Verify the tag against the source SHA, the release body, and all six assets against the original prepare bundle. Download draft assets by ID. If every check passes and publication is authorized, publish the existing draft as Latest, then download its public assets and check the Latest update-manifest URL.
+
 ## Наблюдение F-Droid / F-Droid observation
 
 Для опубликованного GitHub выпуска подготовлен отдельный read-only workflow:

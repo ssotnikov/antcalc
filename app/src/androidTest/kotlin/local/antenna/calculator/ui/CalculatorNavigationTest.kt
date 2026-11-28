@@ -1,6 +1,11 @@
 package local.antenna.calculator.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableIntStateOf
@@ -23,6 +28,72 @@ import androidx.core.view.WindowInsetsCompat
 
 @RunWith(AndroidJUnit4::class)
 class CalculatorNavigationTest : CalculatorUiFixture() {
+    @Test fun compactTabsMarkTheCurrentSectionAndKeepDrafts() {
+        start(fontScale = 2f, maxWidth = 320.dp)
+        field(FieldKey.SIZING_FREQUENCY).performTextReplacement("437,125")
+        selectSection(Section.TRIMMING)
+        assertSelectedSection(Section.TRIMMING)
+        field(FieldKey.ACTUAL_LENGTH).assertExists()
+        selectSection(Section.SIZING)
+        assertSelectedSection(Section.SIZING)
+        field(FieldKey.SIZING_FREQUENCY).assertTextContains("437,125")
+    }
+
+    @Test fun compactNavigationKeepsNamesAndLongPressDoesNotSwitchTabs() {
+        val scale = mutableStateOf(1f)
+        val language = mutableStateOf(AppLanguage.RUSSIAN)
+        val theme = mutableStateOf(AppTheme.LIGHT)
+        val section = mutableStateOf(Section.TOOLS)
+        compose.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(currentDensity.density, scale.value)) {
+                LocalizedContent(language.value) {
+                    CalculatorTheme(theme.value) {
+                        Box(Modifier.width(320.dp)) {
+                            CalculatorBottomNavigation(section.value) { section.value = it }
+                        }
+                    }
+                }
+            }
+        }
+        val sizes = compose.onNodeWithTag("nav-SIZING")
+        val tune = compose.onNodeWithTag("nav-TRIMMING")
+        val tools = compose.onNodeWithTag("nav-TOOLS")
+        val labels = mapOf(
+            AppLanguage.RUSSIAN to listOf("Расчет размеров", "Подстройка антенны", "Инструменты"),
+            AppLanguage.ENGLISH to listOf("Antenna dimensions", "Antenna tuning", "Tools"),
+        )
+        for ((locale, names) in labels) {
+            for (scheme in listOf(AppTheme.LIGHT, AppTheme.DARK)) {
+                compose.runOnIdle {
+                    language.value = locale
+                    theme.value = scheme
+                    scale.value = 1f
+                }
+                sizes.assertTextContains(names[0])
+                tune.assertTextContains(names[1])
+                tools.assertTextContains(names[2])
+
+                compose.runOnIdle { scale.value = 2f }
+                listOf(sizes, tune, tools).forEachIndexed { index, tab ->
+                    tab.assertContentDescriptionEquals(names[index]).assertWidthIsAtLeast(48.dp).assertHeightIsEqualTo(64.dp).assertHasClickAction()
+                    compose.onNodeWithText(names[index]).assertDoesNotExist()
+                }
+                tune.performTouchInput { longClick() }
+                compose.onNodeWithText(names[1]).assertIsDisplayed()
+                tools.assertIsSelected()
+                tools.performTouchInput { click() }
+                compose.onNodeWithText(names[1]).assertDoesNotExist()
+                tune.performTouchInput { click() }
+                tune.assertIsSelected()
+                sizes.performClick()
+                sizes.assertIsSelected()
+                tools.performClick()
+                tools.assertIsSelected()
+            }
+        }
+    }
+
     private fun swipeCalculation(right: Boolean) {
         compose.onNodeWithTag("page-content").performTouchInput {
             val start = Offset(width * if (right) 0.15f else 0.85f, height * 0.85f)
@@ -71,7 +142,7 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
         node.performTouchInput { swipeUp() }
         val after = node.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
         assertTrue("Vertical content should scroll", after > before)
-        compose.onNodeWithTag("nav-SIZING").assertIsSelected()
+        assertSelectedSection(Section.SIZING)
     }
 
     @Test fun tappingTitleResetsOnlyTheCurrentScreenScroll() {
@@ -90,10 +161,10 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
         scrollDown()
         title.performClick()
         assertEquals(0f, position(), 0f)
-        compose.onNodeWithTag("nav-SIZING").performClick()
+        selectSection(Section.SIZING)
         assertEquals(sizingPosition, position(), 0f)
 
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        selectSection(Section.TOOLS)
         compose.onNodeWithTag("open-antenna-construction").performScrollTo().performClick()
         compose.onNodeWithTag("open-construction-yagi").performClick()
         val list = compose.onNodeWithTag("yagi-guide")
@@ -110,7 +181,7 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
 
     @Test fun menuPagesReturnToTheOriginAndRestoreScroll() {
         start(fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        selectSection(Section.TOOLS)
         compose.onNodeWithTag("open-cable").performScrollTo().performClick()
         val cable = compose.onNodeWithTag("cable-scroll")
         cable.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 420f) }
@@ -156,12 +227,12 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
         val tuning = position()
         assertTrue(tuning > sizing)
         swipeCalculation(right = true)
-        compose.onNodeWithTag("nav-SIZING").assertIsSelected()
+        assertSelectedSection(Section.SIZING)
         assertEquals(sizing, position(), 0f)
         swipeCalculation(right = false)
-        compose.onNodeWithTag("nav-TRIMMING").assertIsSelected()
+        assertSelectedSection(Section.TRIMMING)
         assertEquals(tuning, position(), 0f)
-        compose.onNodeWithTag("nav-SIZING").performClick()
+        selectSection(Section.SIZING)
         assertEquals(sizing, position(), 0f)
     }
 
@@ -187,7 +258,7 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
     }
 
     @Test fun settingsBannerUsesViewportHeightAndRemainsReachableWhenContentOverflows() {
-        val height = mutableIntStateOf(700)
+        val height = mutableIntStateOf(800)
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.size(320.dp, height.intValue.dp).testTag("settings-viewport")) {
@@ -199,9 +270,9 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
         val banner = compose.onNodeWithTag("lizaalert-banner")
         val report = compose.onNodeWithTag("report-bug")
 
-        for ((heightDp, gap) in listOf(700 to 17.5f, 420 to 12f)) {
+        for ((heightDp, gap) in listOf(800 to 20f, 420 to 12f)) {
             compose.runOnIdle { height.intValue = heightDp }
-            if (heightDp == 700) banner.assertIsDisplayed()
+            if (heightDp == 800) banner.assertIsDisplayed()
             else {
                 banner.assertIsNotDisplayed()
                 compose.onNodeWithTag("settings-scroll").performSemanticsAction(SemanticsActions.ScrollBy) {

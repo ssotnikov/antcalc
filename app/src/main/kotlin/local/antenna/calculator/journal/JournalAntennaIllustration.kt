@@ -21,6 +21,7 @@ import local.antenna.calculator.ui.MoxonAntennaArt
 import local.antenna.calculator.ui.MoxonView
 import local.antenna.calculator.ui.RotatingAntenna
 import local.antenna.calculator.ui.cantennaVector
+import local.antenna.calculator.ui.coaxGuideLayout
 import local.antenna.calculator.ui.HaloVariant
 import local.antenna.calculator.ui.haloVector
 import local.antenna.calculator.ui.trapDipoleVector
@@ -55,6 +56,7 @@ internal fun JournalAntennaIllustration(type: AntennaType, modifier: Modifier = 
         return
     }
     val painter = when (type) {
+        AntennaType.COAX_DIPOLE -> painterResource(coaxGuideLayout())
         AntennaType.TRAP_DIPOLE -> error("Trap dipole is drawn directly")
         AntennaType.HB9CV -> error("HB9CV is drawn directly")
         AntennaType.CANTENNA -> error("Cantenna is drawn directly")

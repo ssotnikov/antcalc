@@ -171,6 +171,10 @@ class WebSourcesTest {
     @Test fun guideRoutesAndAssetsRequireExactBundledAddresses() {
         assertEquals(GuideDestination.YAGI_SEGMENTATION, guideDestination("$GUIDE_ORIGIN/open/yagi-segmentation"))
         assertEquals("images/yagi-segmentation.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/yagi-segmentation.svg"))
+        assertEquals(GuideDestination.COAX_DIPOLE_GUIDE, guideDestination("$GUIDE_ORIGIN/open/coax-dipole-guide"))
+        assertEquals("images/en/coax-dipole-layout.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/en/coax-dipole-layout.svg"))
+        assertEquals("images/ru/coax-dipole-layout.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/ru/coax-dipole-layout.svg"))
+        assertNull(guideAssetPath("$GUIDE_ORIGIN/userguide/images/ru/other.svg"))
         assertNull(guideAssetPath("$GUIDE_ORIGIN/userguide/images/other.svg"))
         assertEquals(DK7ZB_SEGMENTATION_SOURCE, validatedSourceAddress(DK7ZB_SEGMENTATION_SOURCE))
         assertEquals(GuideDestination.MOXON, guideDestination("$GUIDE_ORIGIN/open/moxon"))

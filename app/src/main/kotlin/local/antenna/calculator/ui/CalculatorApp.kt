@@ -15,12 +15,12 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -32,6 +32,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import java.io.Serializable
 import java.util.UUID
@@ -53,12 +55,11 @@ import local.antenna.calculator.measurements.SwrBandwidthScreen
 import local.antenna.calculator.core.TrapDipole.Band
 
 // Keep ABOUT as the persisted route identifier for Help.
-internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE }
+internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE }
 
 private data class GuideVisit(val page: Page, val menuDepth: Int, val previousSection: Section?) : Serializable
 private data class ToolGuideEntry(val menuDepth: Int, val destination: GuideDestination) : Serializable
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CalculatorApp(
     state: CalculatorUiState,
@@ -97,6 +98,7 @@ private fun LocalizedCalculatorApp(
     var toolGuideEntries by rememberSaveable { mutableStateOf<List<ToolGuideEntry>>(emptyList()) }
     var menu by remember { mutableStateOf(false) }
     var cableParent by rememberSaveable { mutableStateOf(Page.CALCULATOR) }
+    var feedlineParent by rememberSaveable { mutableStateOf(Page.CALCULATOR) }
     var measurementsParent by rememberSaveable { mutableStateOf(Page.ADDITIONAL_TOOLS) }
     var savedCantennaProject by rememberSaveable { mutableStateOf<String?>(null) }
     var yagiLinkOrigin by rememberSaveable { mutableStateOf<Page?>(null) }
@@ -198,7 +200,9 @@ private fun LocalizedCalculatorApp(
             Page.YAGI_SCALING -> page = if (scalingRestore != null) Page.JOURNAL else Page.ADDITIONAL_TOOLS
             Page.TRAP_DIPOLE -> page = if (trapRestore != null) Page.JOURNAL else Page.ANTENNA_PARAMETER_TOOLS
             Page.HALO_CB -> page = if (haloRestore != null) Page.JOURNAL else Page.ANTENNA_PARAMETER_TOOLS
+            Page.CONSTRUCTION_COAX_DIPOLE -> page = Page.ANTENNA_CONSTRUCTION
             Page.CABLE -> page = cableParent
+            Page.FEEDLINE -> page = feedlineParent
             Page.MEASUREMENTS -> page = measurementsParent
             Page.SWR_BANDWIDTH -> page = if (bandwidthFromMeasurements) Page.MEASUREMENTS else bandwidthParent
             Page.TRANSFER_NEW -> page = Page.TRANSFER_PICKER
@@ -292,6 +296,7 @@ private fun LocalizedCalculatorApp(
             Page.YAGI_SCALING -> scalingRestore = null
             Page.TRAP_DIPOLE -> trapRestore = null
             Page.CABLE -> cableParent = Page.CALCULATOR
+            Page.FEEDLINE -> feedlineParent = Page.CALCULATOR
             Page.MEASUREMENTS -> {
                 measurementsParent = Page.ADDITIONAL_TOOLS
                 measurements?.showWorkspace()
@@ -338,6 +343,7 @@ private fun LocalizedCalculatorApp(
         val title = when (page) {
             Page.ANTENNA_CONSTRUCTION -> R.string.construction_title
             Page.CONSTRUCTION_YAGI -> R.string.construction_yagi_title
+            Page.CONSTRUCTION_COAX_DIPOLE -> R.string.coax_guide_title
             Page.ANTENNA_PARAMETER_TOOLS -> R.string.antenna_parameter_tools
             Page.ADDITIONAL_TOOLS -> R.string.additional_tools
             Page.MEASUREMENTS -> R.string.sweep_title
@@ -374,11 +380,20 @@ private fun LocalizedCalculatorApp(
                 Section.TOOLS -> R.string.tools
             }
         }
+        val titleText = stringResource(title)
+        val titleStyle = MaterialTheme.typography.titleLarge
+        val density = LocalDensity.current
+        val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+        val titleWidth = rememberTextMeasurer().measure(
+            AnnotatedString(titleText), style = titleStyle, softWrap = false,
+        ).size.width
+        val separateTitle = density.fontScale > 1.3f &&
+            with(density) { titleWidth.toDp() > screenWidth - 112.dp }
         Scaffold(
             modifier = Modifier.fillMaxSize().imePadding(),
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = { Column {
-                TopAppBar(title = {
+                val screenTitle: @Composable () -> Unit = {
                     val action = scrollToTop.action
                     val sweep = remember(page, title) { Animatable(1f) }
                     val titleScope = rememberCoroutineScope()
@@ -404,7 +419,7 @@ private fun LocalizedCalculatorApp(
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Text(
-                            stringResource(title),
+                            titleText,
                             modifier = Modifier.drawBehind {
                                 val progress = sweep.value
                                 if (progress >= 1f) return@drawBehind
@@ -423,11 +438,13 @@ private fun LocalizedCalculatorApp(
                                     cornerRadius = CornerRadius(10.dp.toPx()),
                                 )
                             },
-                            style = MaterialTheme.typography.titleLarge,
+                            style = titleStyle,
                         )
                     }
-                },
-                    expandedHeight = 64.dp * LocalDensity.current.fontScale,
+                }
+                TopAppBar(
+                    title = { if (!separateTitle) screenTitle() },
+                    expandedHeight = if (separateTitle) 52.dp else 64.dp * density.fontScale,
                     navigationIcon = {
                         if (page != Page.CALCULATOR || returnToGuide != null || recordRestore?.page == page) IconButton(onClick = ::goBack,
                             modifier = Modifier.testTag("back")) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
@@ -485,6 +502,9 @@ private fun LocalizedCalculatorApp(
                             }
                         }
                     })
+                if (separateTitle) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) { screenTitle() }
+                }
                 if (toolGuide != null) {
                     TextButton(
                         onClick = {
@@ -492,20 +512,16 @@ private fun LocalizedCalculatorApp(
                             openMenuPage(Page.USER_GUIDE)
                             toolGuideEntries = toolGuideEntries + ToolGuideEntry(menuParents.size, toolGuide)
                         },
-                        modifier = Modifier.padding(start = 20.dp).heightIn(min = 48.dp).testTag("open-tool-guide"),
-                        contentPadding = PaddingValues(0.dp),
+                        modifier = Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp).testTag("open-tool-guide"),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     ) {
                         Text(stringResource(R.string.user_guide), textDecoration = TextDecoration.Underline)
                     }
                 }
             } },
             bottomBar = {
-                if (page == Page.CALCULATOR || page == Page.MATCHING || page == Page.SMITH_CHART || page == Page.CABLE || page == Page.FEEDLINE || page == Page.INVERTED_V || page == Page.GROUND_PLANE || page == Page.FULL_WAVE_LOOP || page == Page.J_POLE || page == Page.SLIM_JIM || page == Page.MOXON || page == Page.HB9CV || page == Page.YAGI_CALCULATOR || page == Page.JOURNAL || page == Page.ANTENNA_PARAMETER_TOOLS || page == Page.ANTENNA_CONSTRUCTION || page == Page.CONSTRUCTION_YAGI || page == Page.ADDITIONAL_TOOLS || page == Page.MEASUREMENTS || page == Page.SWR_BANDWIDTH || page == Page.CANTENNA || page == Page.HALO_CB || page == Page.TRAP_DIPOLE || page == Page.YAGI_SCALING || page == Page.YAGI_SEGMENTATION) NavigationBar(Modifier.heightIn(min =
-                    80.dp * LocalDensity.current.fontScale.coerceAtLeast(1f) +
-                        NavigationBarDefaults.windowInsets.asPaddingValues().calculateBottomPadding()).testTag("bottom-navigation")) {
-                    for (section in Section.entries) {
-                        val label = when (section) { Section.SIZING -> R.string.sizes; Section.TRIMMING -> R.string.trimming; Section.TOOLS -> R.string.tools }
-                        NavigationBarItem(selected = settings.section == section, onClick = {
+                if (page == Page.CALCULATOR || page == Page.MATCHING || page == Page.SMITH_CHART || page == Page.CABLE || page == Page.FEEDLINE || page == Page.INVERTED_V || page == Page.GROUND_PLANE || page == Page.FULL_WAVE_LOOP || page == Page.J_POLE || page == Page.SLIM_JIM || page == Page.MOXON || page == Page.HB9CV || page == Page.YAGI_CALCULATOR || page == Page.JOURNAL || page == Page.ANTENNA_PARAMETER_TOOLS || page == Page.ANTENNA_CONSTRUCTION || page == Page.CONSTRUCTION_YAGI || page == Page.CONSTRUCTION_COAX_DIPOLE || page == Page.ADDITIONAL_TOOLS || page == Page.MEASUREMENTS || page == Page.SWR_BANDWIDTH || page == Page.CANTENNA || page == Page.HALO_CB || page == Page.TRAP_DIPOLE || page == Page.YAGI_SCALING || page == Page.YAGI_SEGMENTATION) {
+                    CalculatorBottomNavigation(settings.section) { section ->
                             if (guideVisits.isNotEmpty()) {
                                 guideVisits = emptyList()
                                 toolGuideEntries.forEach { screenStates.removeState("tool-guide-${it.menuDepth}") }
@@ -513,19 +529,6 @@ private fun LocalizedCalculatorApp(
                                 menuParents = arrayListOf()
                             }
                             leaveInput(); recordRestore = null; page = Page.CALCULATOR; onEvent(CalculatorEvent.Settings(settings.copy(section = section)))
-                        }, icon = {
-                            val icon = when (section) {
-                                Section.SIZING -> R.drawable.ic_wavelength
-                                Section.TRIMMING -> R.drawable.ic_delta
-                                Section.TOOLS -> R.drawable.ic_menu
-                            }
-                            Icon(
-                                painterResource(icon),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp).rotate(if (section == Section.TOOLS) 90f else 0f),
-                            )
-                        },
-                            label = { Text(stringResource(label)) }, modifier = Modifier.testTag("nav-${section.name}"))
                     }
                 }
             },
@@ -567,10 +570,13 @@ private fun LocalizedCalculatorApp(
                         )
                     }
                     Page.ANTENNA_CONSTRUCTION -> screenStates.SaveableStateProvider("antenna-construction") {
-                        AntennaConstructionScreen {
-                            yagiLinkOrigin = null
-                            page = Page.CONSTRUCTION_YAGI
-                        }
+                        AntennaConstructionScreen(
+                            onOpenYagi = {
+                                yagiLinkOrigin = null
+                                page = Page.CONSTRUCTION_YAGI
+                            },
+                            onOpenCoaxDipole = { page = Page.CONSTRUCTION_COAX_DIPOLE },
+                        )
                     }
                     Page.CONSTRUCTION_YAGI -> screenStates.SaveableStateProvider("construction-yagi") {
                         YagiConstructionScreen(
@@ -584,6 +590,24 @@ private fun LocalizedCalculatorApp(
                                     model.showWorkspace()
                                     page = Page.MEASUREMENTS
                                 }
+                            },
+                        )
+                    }
+                    Page.CONSTRUCTION_COAX_DIPOLE -> screenStates.SaveableStateProvider(recordKey("construction-coax-dipole")) {
+                        CoaxDipoleConstructionScreen(
+                            onOpenMeasurements = measurements?.let { model ->
+                                {
+                                    measurementsParent = Page.CONSTRUCTION_COAX_DIPOLE
+                                    model.showWorkspace()
+                                    page = Page.MEASUREMENTS
+                                }
+                            },
+                            onOpenFeedline = {
+                                feedlineParent = Page.CONSTRUCTION_COAX_DIPOLE
+                                page = Page.FEEDLINE
+                            },
+                            onAddToProject = if (journal == null || recordRestore?.page == page) null else {
+                                { startTransfer(coaxDipoleProjectCalculation(), AntennaType.COAX_DIPOLE) }
                             },
                         )
                     }
@@ -928,7 +952,7 @@ private fun LocalizedCalculatorApp(
                                 onOpenCalculator = { record ->
                                     RecordCalculatorRequest.from(record)?.let { request ->
                                         leaveInput()
-                                        for (key in listOf("inverted-v", "ground-plane", "full-wave-loop", "j-pole", "slim-jim", "moxon", "hb9cv", "cantenna", "yagi-calculator", "halo-cb", "trap-dipole", "calculator-results-SIZING", "calculator-results-TRIMMING")) {
+                                        for (key in listOf("inverted-v", "ground-plane", "full-wave-loop", "j-pole", "slim-jim", "moxon", "hb9cv", "cantenna", "yagi-calculator", "halo-cb", "trap-dipole", "construction-coax-dipole", "calculator-results-SIZING", "calculator-results-TRIMMING")) {
                                             listOfNotNull(previousCalculatorRecordId, request.id).distinct().forEach { id ->
                                                 screenStates.removeState("$key-record-$id")
                                             }
@@ -978,7 +1002,11 @@ private fun LocalizedCalculatorApp(
                                     onOpenSmithChart = { leaveInput(); page = Page.SMITH_CHART },
                                     onOpenMatching = { leaveInput(); page = Page.MATCHING },
                                     onOpenCable = { leaveInput(); cableParent = Page.CALCULATOR; page = Page.CABLE },
-                                    onOpenFeedline = { leaveInput(); page = Page.FEEDLINE },
+                                    onOpenFeedline = {
+                                        leaveInput()
+                                        feedlineParent = Page.CALCULATOR
+                                        page = Page.FEEDLINE
+                                    },
                                     onOpenAdditional = { leaveInput(); page = Page.ADDITIONAL_TOOLS },
                                     onOpenConstruction = { leaveInput(); page = Page.ANTENNA_CONSTRUCTION },
                                     onOpenAntennaCalculations = { leaveInput(); page = Page.ANTENNA_PARAMETER_TOOLS },

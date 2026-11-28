@@ -113,7 +113,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
       <li><a href="#start">Getting started</a></li>
       <li><a href="#sizing">Sizing and tuning</a></li>
       <li><a href="#calculators">Antenna calculators</a></li>
-      <li><a href="#construction">Building the Yagi–Uda</a></li>
+      <li><a href="#construction">Building the Yagi–Uda</a><ul><li><a href="#coax-dipole-guide">Double coaxial dipole</a></li></ul></li>
       <li><a href="#swr">SWR and reflection</a></li>
       <li><a href="#smith">Smith Chart</a></li>
       <li><a href="#cables">Cable length and feedline loss</a></li>
@@ -128,6 +128,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
       <div class="with-images">
         <div class="prose">
 <p>The app helps you estimate dimensions, tune a built antenna and save measurement results. It runs on Android 8.0 or later. Calculations, models and built-in guides work offline.</p>
+<p>If the full tab names do not fit, the bottom bar shows three icons. Tap an icon to open its section. Press and hold to see the section name.</p>
         </div>
 </div>
     </section>
@@ -267,6 +268,23 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 </div>
       </div>
     </section>
+    <section class="chapter" id="coax-dipole-guide" aria-labelledby="coax-dipole-title">
+      <h2 id="coax-dipole-title">Double coaxial dipole</h2>
+      <div class="app-links"><a href="https://appassets.androidplatform.net/open/coax-dipole-guide">Open the dipole guide</a></div>
+      <div class="with-images">
+        <div class="prose">
+          <p>Open <strong>Tools → Antenna construction → Double coaxial dipole</strong>. Also known as the Hobo Dipole, this R3UDK design uses RG-58 for 145 and 433 MHz.</p>
+          <ol>
+            <li>Check the dimensions in the drawing and expand the build steps in order. The illustrations show how to strip the cable, wind the seven- and nine-turn coils and secure the feed line.</li>
+            <li>Open the tuning step to reach S1P measurements or Feeder loss. Returning restores the open steps and scroll position.</li>
+            <li>Tap <strong>Add to project</strong> to save the reference dimensions for both bands. You can reopen the guide from the saved entry.</li>
+          </ol>
+        </div>
+        <div class="gallery">
+          <figure><img src="images/en/coax-dipole-layout.svg" width="420" height="490" alt="R3UDK double coaxial dipole, with both coils and cable dimensions" loading="lazy" decoding="async"><figcaption>R3UDK double coaxial dipole layout</figcaption></figure>
+        </div>
+      </div>
+    </section>
     <section class="chapter" id="swr" aria-labelledby="swr-title">
       <h2 id="swr-title">SWR and reflection</h2>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/swr">Open SWR and reflection</a></div>
@@ -343,7 +361,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 <p>Tap <strong>New project</strong> on the Projects screen. Enter a name and choose an antenna type. You can fill in the target frequency, feedline details and notes later. To change these details, open the project and choose <strong>Edit project</strong> from the journal menu.</p>
 <h3>Saving a calculation</h3><ol><li>Tap <strong>Copy to project</strong> in the calculator. In the Yagi guide, the button is labelled <strong>Add to project</strong>.</li><li>Choose a compatible project and tap <strong>Save to selected project</strong>, or choose <strong>Create a new project</strong> and enter a name.</li></ol>
 <p>If the calculator asks for an antenna type, select it before opening the project list. The search field on the save screen searches compatible projects. If the target frequency differs, the record keeps the calculation frequency. When creating a project from a calculation, the summary and first journal record appear below the name field.</p>
-<p>Open a saved calculation from the project journal to see <strong>Calculation inputs</strong> and <strong>Calculation results</strong> in separate tables, with labels on the left and values on the right.</p>
+<p>Open a saved calculation from the project journal to see <strong>Calculation inputs</strong> and <strong>Calculation results</strong> in separate tables. Labels and values appear side by side when there is enough space. On a narrow screen or with large text, values appear below their labels.</p>
 <p>Tap <strong>Open in calculator</strong> at the bottom of a record to load its saved calculation in the corresponding tool. The model or published design and its recorded parameters are restored. Editing calculator values does not change the original record. Back returns to the record; opening it again reloads its saved values. Measurement-only records transfer known values; you must provide the missing parameters.</p>
 <p>HTTPS links in record details and notes, including original antenna publications, are underlined and open in the external browser when tapped. They also work when comparing records. You can still select and copy the record text and the complete link address.</p>
 <p>In Changes, differences appear in parentheses: “+” means an increase from the initial record and “−” a decrease. Matching values show “unchanged”. Small length corrections are displayed in millimeters. Copied data uses the same notation. An unavailable difference does not mean that values are unchanged.</p>

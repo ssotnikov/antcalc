@@ -7,8 +7,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import local.antenna.calculator.R
 import local.antenna.calculator.core.layout.YagiScaling.Element
@@ -127,21 +130,43 @@ internal fun SegmentTable(elements: List<Element>, counts: List<Int>, wavelength
     Text(stringResource(R.string.seg_feed_caption, counts[feed] / 2 + 1, feed + 1))
     Text(stringResource(R.string.seg_total, counts.sum(), number(wavelength)), style = MaterialTheme.typography.bodySmall)
     val heads = listOf(stringResource(R.string.seg_element_short), "N", stringResource(R.string.seg_step_mm), "Δ/λ", "Δ/a")
-    SegmentRow(heads)
-    elements.forEachIndexed { index, element ->
+    val rows = elements.mapIndexed { index, element ->
         val step = element.length / counts[index]
-        HorizontalDivider()
-        SegmentRow(listOf((index + 1).toString(), counts[index].toString(),
-            number(step * 1000), number(step / wavelength), number(step * 2 / element.diameter)))
+        listOf((index + 1).toString(), counts[index].toString(),
+            number(step * 1000), number(step / wavelength), number(step * 2 / element.diameter))
     }
+    SegmentationNumericTable(heads, rows)
     Text(stringResource(R.string.seg_table_key), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
-internal fun SegmentRow(values: List<String>) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        values.forEach { value -> Text(value, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium) }
+private fun SegmentationNumericTable(
+    headers: List<String>,
+    rows: List<List<String>>,
+    rowLabels: List<String> = emptyList(),
+) {
+    val style = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val gap = 4.dp
+    val widestCell = (headers + rows.flatten()).maxOf { text ->
+        measurer.measure(AnnotatedString(text), style = style, softWrap = false).size.width
+    }
+    val minimumWidth = (with(density) { widestCell.toDp() } + 2.dp) * headers.size + gap * (headers.size - 1)
+    val data = listOf(headers) + rows
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        ScrollableTable(Modifier.width(maxOf(maxWidth, minimumWidth)).testTag("seg-numeric-table")) {
+            data.forEachIndexed { index, values ->
+                if (index > 0) HorizontalDivider()
+                rowLabels.getOrNull(index - 1)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    values.forEach { value ->
+                        Text(value, Modifier.weight(1f), style = style, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -156,19 +181,16 @@ private fun SegmentationReference(openSource: () -> Unit) {
     GroundConditions()
     HelpText(R.string.seg_reference_conditions)
     HelpText(R.string.seg_reference_results)
-    SegmentRow(listOf("N", "R", "X", "G", "F/B", "AGT"))
     val context = LocalContext.current
     fun number(value: Double) = matchingNumber(context, value, 3)
-    listOf(
+    val referenceRows = listOf(
         listOf(5.0, 31.474, -3.763, 6.28, 14.49, 0.97709),
         listOf(11.0, 28.642, 1.081, 6.55, 14.39, 0.99615),
         listOf(21.0, 27.597, 3.278, 6.65, 14.17, 0.99903),
         listOf(41.0, 27.029, 4.627, 6.71, 13.97, 0.99982),
         listOf(81.0, 26.670, 5.469, 6.74, 13.81, 1.0),
-    ).forEach { row ->
-        HorizontalDivider()
-        SegmentRow(row.map(::number))
-    }
+    ).map { row -> row.map(::number) }
+    SegmentationNumericTable(listOf("N", "R", "X", "G", "F/B", "AGT"), referenceRows)
     WebLinkButton(openSource) { Text(stringResource(R.string.seg_source)) }
     var groundExpanded by rememberSaveable { mutableStateOf(false) }
     PanelButton(groundExpanded, { groundExpanded = !groundExpanded }, Modifier.testTag("seg-ground-example")) {
@@ -185,12 +207,11 @@ private fun SegmentationReference(openSource: () -> Unit) {
     values.chunked(3).forEachIndexed { index, group ->
         Text(stringResource(R.string.seg_ground_height, number(if (index == 0) 1.03 else 2.07)),
             style = MaterialTheme.typography.titleSmall)
-        SegmentRow(listOf("R (Ω)", "X (Ω)", "G (dBi)", stringResource(R.string.seg_elevation)))
-        group.forEachIndexed { ground, row ->
-            HorizontalDivider()
-            Text(stringResource(models[ground]), style = MaterialTheme.typography.bodySmall)
-            SegmentRow(row.dropLast(1).map(::number) + "${row.last().toInt()}°")
-        }
+        SegmentationNumericTable(
+            listOf("R (Ω)", "X (Ω)", "G (dBi)", stringResource(R.string.seg_elevation)),
+            group.map { row -> row.dropLast(1).map(::number) + "${row.last().toInt()}°" },
+            models.map { model -> stringResource(model) },
+        )
     }
     HelpText(R.string.seg_ground_table_key)
 }

@@ -26,7 +26,7 @@ class MoxonTest : CalculatorUiFixture() {
 
     @Test fun navigatesAndScrollsToTheIllustrationAtLargeFont() {
         start(fontScale = 2f)
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
         compose.scrollToAntennaTool("open-moxon").performClick()
         compose.onNodeWithTag("moxon-copy").performScrollTo().assertIsEnabled()

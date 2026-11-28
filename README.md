@@ -24,7 +24,7 @@
 
 - **Размеры и подстройка.** Рассчитывайте начальную длину штыря и диполя и оценивайте изменение длины по измеренному резонансу.
 - **Калькуляторы антенн.** «Перевёрнутая V», Ground Plane, полно-волновая рамка (Quad и Delta Loop), J-антенна, Slim Jim и каталоги конструкций Яги — Уда, Моксон и HB9CV. Для Моксона доступен расчёт по частоте и диаметру, для HB9CV — по частоте 100–1500 МГц. Общий вид можно вращать пальцем и открывать на весь экран двойным касанием.
-- **Конструирование.** Иллюстрированное руководство по сборке четырёхэлементной Яги — Уда.
+- **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и двойного коаксиального диполя R3UDK.
 - **КСВ и диаграмма Смита.** Пересчитывайте КСВ, отражение и возвратные потери. Изучайте влияние нагрузки на мощность передатчика и перемещайте маркеры на интерактивной диаграмме.
 - **Масштабирование Яги — Уда.** Переносите геометрию на новую частоту, оценивайте длины при смене диаметра и сохраняйте расчёт в проект.
 - **Фидер.** Рассчитывайте электрическую длину, задержку и затухание кабеля по встроенному каталогу или своим данным.
@@ -49,6 +49,7 @@
 - **R3UDK** — [Изготовление антенны «Волновой канал»](https://wiki.app.lizaalert.ru/s/8a0ac7fb-4e86-4453-8778-5a45f9f0ca3e)
 
   По условиям публикации материалы предназначены для некоммерческого использования. Права на 3D-модели сохраняются за R3UDK.
+- **R3UDK** — инструкция по сборке двойного коаксиального диполя. Права на эти материалы сохраняются за автором (R3UDK).
 
 - **Хартмут Клювер (DG7YBN)** — [DUBUS 4/2012, рис. 17](https://www.ok2kkw.com/next/dubus412w.pdf) · [Гибка вибратора GTV](https://dg7ybn.de/Bent_DE/Bent_DE.htm#Online_Calc) · [YBN 2-5m](https://www.dg7ybn.de/144MHz/144_5elem.htm) · [GTV 2-6m](https://www.dg7ybn.de/144MHz/144_GTV2_6m.htm) · [Scaling Yagi Elements](https://www.dg7ybn.de/Scaling/Scaling_Yagis.htm)
 
@@ -187,7 +188,7 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 
 - **Antenna sizing and tuning.** Estimate monopole and dipole lengths and work out how much to adjust an antenna using its measured resonance.
 - **Antenna calculators.** Inverted-V dipole, ground plane, full-wave loop (Quad and Delta Loop), J-pole, Slim Jim, and Yagi–Uda, Moxon and HB9CV design catalogs. Calculate Moxon dimensions by frequency and conductor diameter, and HB9CV dimensions from 100 to 1500 MHz. Drag to rotate the antenna model and double-tap to view it full-screen.
-- **Antenna construction.** An illustrated guide to building a four-element Yagi–Uda.
+- **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK double coaxial dipole.
 - **SWR and Smith chart.** Convert between SWR, reflection and return loss. Explore how the load affects transmitter power and drag markers on the interactive chart.
 - **Yagi–Uda scaling.** Move a design to a new frequency, estimate element lengths for new tubing diameters and save the calculation to a project.
 - **Feedlines.** Calculate cable electrical length, delay and attenuation using the built-in cable catalog or your own data.
@@ -209,6 +210,7 @@ Calculations, formulas and diagrams are available offline. Choose English or Rus
 
 The project draws on materials from the following authors and publishers.
 
+- **R3UDK** — Double coaxial dipole build instructions. Rights to these materials remain with the author (R3UDK).
 - **R3UDK** — [Building a Yagi–Uda Antenna (Russian original)](https://wiki.app.lizaalert.ru/s/8a0ac7fb-4e86-4453-8778-5a45f9f0ca3e)
 
   The published terms limit use of the materials to non-commercial purposes. R3UDK retains the rights to the 3D models.

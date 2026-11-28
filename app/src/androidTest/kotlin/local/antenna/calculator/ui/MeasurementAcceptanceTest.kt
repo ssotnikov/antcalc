@@ -34,6 +34,10 @@ class MeasurementAcceptanceTest {
     @Test fun toolNavigationReturnsThroughAdditionalTools() {
         openMeasurements()
         compose.onNode(
+            hasText("Формат и условия измерений") or
+                hasText("File format and measurement conditions"),
+        ).performScrollTo().performClick()
+        compose.onNode(
             hasText("Трасса S1P показывает отражение", substring = true) or
                 hasText("An S1P trace shows reflection", substring = true),
         ).performScrollTo().assertIsDisplayed()

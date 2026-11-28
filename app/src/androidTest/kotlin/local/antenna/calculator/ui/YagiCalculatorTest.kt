@@ -65,7 +65,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         prefs.edit().putString("profile", "r3udk").commit()
         try {
             start(fontScale = 2f)
-            compose.onNodeWithTag("nav-TOOLS").performClick()
+            openToolsSection()
             compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
             compose.scrollToAntennaTool("open-yagi-calculator").performClick()
             compose.onNodeWithTag("yagi-calculator").assertExists()

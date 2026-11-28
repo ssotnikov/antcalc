@@ -47,7 +47,10 @@ private val publicationCredits = listOf(
     )),
     PublicationCredit(R.string.licenses_author_1, listOf(
         CreditedPublication(R.string.licenses_work_1_1, LIZAALERT_YAGI_URL),
-    ), PublicationTerms(R.string.licenses_r3udk_terms, LIZAALERT_YAGI_URL)),
+    ), PublicationTerms(R.string.licenses_r3udk_terms, LIZAALERT_YAGI_URL), callout = {
+        LicenseHelpText(R.string.coax_guide_source)
+        LicenseHelpText(R.string.coax_guide_rights)
+    }),
     PublicationCredit(R.string.licenses_author_2, listOf(
         CreditedPublication(R.string.licenses_work_2_1, "https://www.dg7ybn.de/144MHz/144_5elem.htm"),
         CreditedPublication(R.string.ys_article, YAGI_SCALING_URL),

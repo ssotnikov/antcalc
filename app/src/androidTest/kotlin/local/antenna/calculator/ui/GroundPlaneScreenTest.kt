@@ -60,7 +60,7 @@ class GroundPlaneScreenTest : CalculatorUiFixture() {
     }
 
     private fun openTool() {
-        compose.onNodeWithTag("nav-TOOLS").performClick()
+        openToolsSection()
         compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
         compose.scrollToAntennaTool("open-ground-plane").performClick()
     }

@@ -50,10 +50,12 @@ internal fun ToolsScreen(
 }
 
 @Composable
-internal fun AntennaConstructionScreen(onOpenYagi: () -> Unit) {
+internal fun AntennaConstructionScreen(onOpenYagi: () -> Unit, onOpenCoaxDipole: () -> Unit) {
     AntennaToolsList("antenna-construction-tools", listOf(
         AntennaTool(R.string.construction_yagi_card_title, R.string.construction_yagi_intro,
             "open-construction-yagi", onOpenYagi),
+        AntennaTool(R.string.coax_guide_title, R.string.coax_guide_card,
+            "open-construction-coax-dipole", onOpenCoaxDipole, subtitle = R.string.coax_guide_alias),
     ))
 }
 
@@ -86,14 +88,21 @@ internal fun AntennaParameterToolsScreen(
     ))
 }
 
-private data class AntennaTool(val title: Int, val description: Int, val id: String, val open: () -> Unit)
+private data class AntennaTool(
+    val title: Int,
+    val description: Int,
+    val id: String,
+    val open: () -> Unit,
+    val subtitle: Int? = null,
+)
 
 @Composable
 private fun AntennaToolsList(listId: String, cards: List<AntennaTool>) {
     val byId = cards.associateBy { it.id }
     ReorderableToolCards(listId, cards.map { it.id }) { id, modifier, lifted ->
         val card = byId.getValue(id)
-        ToolCard(card.title, card.description, card.id, card.open, modifier = modifier, lifted = lifted)
+        ToolCard(card.title, card.description, card.id, card.open,
+            modifier = modifier, lifted = lifted, subtitle = card.subtitle)
     }
 }
 
