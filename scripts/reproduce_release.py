@@ -65,11 +65,16 @@ def reproduce(project, independent, signed, output, sdk, plan, environ):
         if rebuilt.get(field) != plan.get(field):
             raise ValueError("Independent rebuild differs from the approved source/version")
     rebuilt_hash = release.sha256(independent)
-    if rebuilt.get("sha256") != rebuilt_hash or manifest["unsigned_sha256"] != rebuilt_hash:
-        raise ValueError("Independent unsigned APK differs from the original build")
+    if rebuilt.get("sha256") != rebuilt_hash:
+        raise ValueError("Independent unsigned APK does not match its own manifest")
+    if manifest["unsigned_sha256"] != rebuilt_hash:
+        raise ValueError(
+            "Independent unsigned APK differs from the original build "
+            f"(original SHA-256 {manifest['unsigned_sha256']}, independent SHA-256 {rebuilt_hash})"
+        )
     if importlib.metadata.version("apksigcopier") != "1.1.1":
         raise ValueError("Unexpected apksigcopier version")
-    prepare.checked([sys.executable, "-m", "apksigcopier", "compare", "--unsigned",
+    prepare.checked([sys.executable, "-c", "from apksigcopier import main; main()", "compare", "--unsigned",
                      signed / "antcalc.apk", independent])
     # Nothing is marked ready until both comparison and signature verification pass.
     output.mkdir(parents=True, exist_ok=False)
@@ -107,6 +112,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, KeyError, TypeError, importlib.metadata.PackageNotFoundError):
+    except ValueError as error:
+        print(f"Independent reproduction failed: {error}; publication is blocked", file=sys.stderr)
+        sys.exit(1)
+    except (OSError, KeyError, TypeError, importlib.metadata.PackageNotFoundError):
         print("Independent reproduction failed; publication is blocked", file=sys.stderr)
         sys.exit(1)

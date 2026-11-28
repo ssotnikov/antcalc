@@ -135,6 +135,30 @@ class PublicationTest(unittest.TestCase):
                 reproduction.reproduce(self.project, self.independent, self.signed, self.root / "bad", self.root, self.plan, self.env)
         self.assertFalse((self.root / "bad").exists())
 
+    def test_reproduction_uses_the_apksigcopier_console_entry_point(self):
+        package = self.root / "apksigcopier"
+        package.mkdir()
+        (package / "__init__.py").write_text(
+            "import json, sys\ndef main():\n    print(json.dumps(sys.argv[1:]))\n", encoding="utf-8"
+        )
+        check = prepare.checked
+        comparison = []
+
+        def run_comparison(command, **kwargs):
+            if command[0] == "git":
+                return self.git(command, **kwargs)
+            comparison.extend(json.loads(check(command, **kwargs)))
+            return ""
+
+        with patch.dict(os.environ, {"PYTHONPATH": str(self.root)}), \
+                patch.object(prepare, "checked", side_effect=run_comparison), \
+                patch.object(release, "inspect_apk", return_value=self.actual), \
+                patch.object(reproduction.importlib.metadata, "version", return_value="1.1.1"):
+            reproduction.reproduce(self.project, self.independent, self.signed, self.root / "console",
+                                   self.root, self.plan, self.env)
+        self.assertEqual(["compare", "--unsigned", str(self.signed / "antcalc.apk"), str(self.independent)],
+                         comparison)
+
     def test_failed_signature_copy_never_marks_ready(self):
         def fail_compare(args, **kwargs):
             if args[0] != "git":
