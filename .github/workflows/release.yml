@@ -223,14 +223,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install pinned comparison tools and SDK
+      - name: Install project SDK packages
         run: |
-          python -m venv "$RUNNER_TEMP/reproduction-venv"
-          "$RUNNER_TEMP/reproduction-venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r tooling/scripts/reproduction-requirements.txt
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
       - name: Rebuild without caches in a fresh runner
         run: python tooling/scripts/build_release.py build --project source --channel github-direct --output independent
+      - name: Set up Python for APK signature comparison
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # Python 3.13.18 zipfile clears the UTF-8 flag on the ASCII v1 signature entries.
+          python-version: '3.12'
+      - name: Install pinned comparison tools
+        run: |
+          python -m venv "$RUNNER_TEMP/reproduction-venv"
+          "$RUNNER_TEMP/reproduction-venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r tooling/scripts/reproduction-requirements.txt
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.sign.outputs.artifact_id }}
