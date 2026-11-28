@@ -9,6 +9,24 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 
 @RunWith(AndroidJUnit4::class)
 class CalculatorToolsUiTest : CalculatorUiFixture() {
+    @Test fun haloOpensWithRussianPercentHint() {
+        assertHaloPercentHint(AppLanguage.RUSSIAN, "2% больше")
+    }
+
+    @Test fun haloOpensWithEnglishPercentHint() {
+        assertHaloPercentHint(AppLanguage.ENGLISH, "2% longer")
+    }
+
+    private fun assertHaloPercentHint(language: AppLanguage, hint: String) {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(language = language)))
+        openToolsSection()
+        compose.onNodeWithTag("open-antenna-parameter-tools").performScrollTo().performClick()
+        compose.scrollToAntennaTool("open-halo").performClick()
+        compose.onNodeWithTag("halo-cb-screen").assertExists()
+        compose.onNodeWithText(hint, substring = true).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun jPoleCableExampleReturnsToConstructionVariants() {
         start()
         compose.onNodeWithTag("nav-TOOLS").performClick()
