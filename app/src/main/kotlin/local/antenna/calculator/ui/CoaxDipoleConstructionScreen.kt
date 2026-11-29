@@ -108,8 +108,7 @@ internal fun CoaxDipoleConstructionScreen(
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(stringResource(R.string.coax_guide_intro))
-                CoaxGuideIllustration(coaxGuideLayout(), R.string.coax_guide_layout_description,
-                    R.string.coax_guide_layout_caption, 420f / 490)
+                CoaxGuideIllustration(coaxGuideLayout(), R.string.coax_guide_layout_description, 420f / 490)
             }
         }
         CoaxGuideSection.entries.forEach { section ->
@@ -149,7 +148,7 @@ internal fun CoaxDipoleConstructionScreen(
                         else -> Unit
                     }
                     if (section.illustration != null && section.caption != null) {
-                        CoaxGuideIllustration(section.illustration, section.caption, section.caption, 2f)
+                        CoaxGuideIllustration(section.illustration, section.caption, 2f, caption = section.caption)
                     }
                 }
             }
@@ -179,8 +178,8 @@ internal fun coaxGuideLayout(): Int =
 private fun CoaxGuideIllustration(
     @DrawableRes illustration: Int,
     @StringRes description: Int,
-    @StringRes caption: Int,
     aspectRatio: Float,
+    @StringRes caption: Int? = null,
 ) {
     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -189,7 +188,7 @@ private fun CoaxGuideIllustration(
                 contentDescription = if (description == caption) null else stringResource(description),
                 modifier = Modifier.fillMaxWidth().aspectRatio(aspectRatio),
             )
-            HelpText(caption)
+            if (caption != null) HelpText(caption)
         }
     }
 }

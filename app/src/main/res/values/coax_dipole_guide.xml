@@ -6,7 +6,6 @@
     <string name="coax_guide_credit">Design by R3UDK</string>
     <string name="coax_guide_intro">A portable coaxial antenna on a non-conductive pole. Use the dimensions as the starting point for this build and tune it in its installed position.</string>
     <string name="coax_guide_layout_description">Double coaxial dipole laid out as in the source photo, showing both coils, the stripped sections and the feed line.</string>
-    <string name="coax_guide_layout_caption">Antenna laid out as in the source photo. Dimensions follow the cable.</string>
     <string name="coax_guide_dimensions">Dimensions</string>
     <string name="coax_guide_dimension_note">457 mm (A–B) runs between the shield edges. 447 mm (B–C) runs from the second shield edge to the start of the nine-turn winding. Follow the cable when measuring. Confirm these reference points on a trial build.</string>
     <string name="coax_guide_dimension_labels">Total cable stock for antenna, plus feed line\nFree end, starting length\nTwo plastic coil formers\nUpper and lower coils, fully shielded\nUnshielded section after upper coil\nShielded section before lower coil</string>
@@ -36,7 +35,7 @@
     <string name="coax_guide_caption_7">Plastic tip fitting and feed-line strain relief below the lower coil.</string>
     <string name="coax_guide_step_8">8. Tune and record the measurements</string>
     <string name="coax_guide_tune_1">Before transmitting, check the connector, the continuity of the center conductor where accessible, and that the shield and center conductor are isolated. Mount the antenna in its operating position and keep the feed-line route fixed.</string>
-    <string name="coax_guide_tune_2">Connect a 50-ohm antenna analyzer or VNA to the feed-line connector. Calibrate at the antenna connection if you can access it. Record the calibration plane, cable and mounting height. Sweep around 145 and 433 MHz and save the initial S1P traces if the instrument supports it.</string>
+    <string name="coax_guide_tune_2">Connect a 50-ohm antenna analyzer to the feed-line connector. Calibrate at the antenna connection if you can access it. Record the calibration plane, cable and mounting height. Sweep around 145 and 433 MHz and save the initial S1P traces if the instrument supports it.</string>
     <string name="coax_guide_tune_3">Locate the SWR minimum near 145 MHz. If it is below the target and you need to raise it, trim the free unshielded end a little at a time. Recheck both bands after every cut. If the minimum is already at or above the target, leave the free end as it is. If the match still needs work, check the build dimensions, mounting and feed-line route first. The final free end on the author’s build was about 880 mm.</string>
     <string name="coax_guide_tune_4">Record final SWR and R + jX at the intended operating frequencies. The author reported SWR 1.15–1.20 at 145 MHz and below 2.5 near 433 MHz. These are results for one build.</string>
     <string name="coax_guide_tune_note">SWR shows the input match. Antenna gain requires a separate measurement. Feeder attenuation depends on cable length and frequency.</string>
