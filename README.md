@@ -50,6 +50,7 @@
 
   По условиям публикации материалы предназначены для некоммерческого использования. Права на 3D-модели сохраняются за R3UDK.
 - **R3UDK** — инструкция по сборке двойного коаксиального диполя. Права на эти материалы сохраняются за автором (R3UDK).
+- **И. В. Гончаренко (DL2KQ)** — [«Диполь на 145 МГц»](https://dl2kq.de/ant/3-93.htm), [копия на RadioAlert](https://wiki.radioalert.ru/index.php/%D0%91%D0%BE%D0%BC%D0%B6-%D0%94%D0%B8%D0%BF%D0%BE%D0%BB%D1%8C). Справочный источник о принципе работы коаксиального диполя.
 
 - **Хартмут Клювер (DG7YBN)** — [DUBUS 4/2012, рис. 17](https://www.ok2kkw.com/next/dubus412w.pdf) · [Гибка вибратора GTV](https://dg7ybn.de/Bent_DE/Bent_DE.htm#Online_Calc) · [YBN 2-5m](https://www.dg7ybn.de/144MHz/144_5elem.htm) · [GTV 2-6m](https://www.dg7ybn.de/144MHz/144_GTV2_6m.htm) · [Scaling Yagi Elements](https://www.dg7ybn.de/Scaling/Scaling_Yagis.htm)
 
@@ -211,6 +212,7 @@ Calculations, formulas and diagrams are available offline. Choose English or Rus
 The project draws on materials from the following authors and publishers.
 
 - **R3UDK** — Double coaxial dipole build instructions. Rights to these materials remain with the author (R3UDK).
+- **Igor Goncharenko (DL2KQ)** — [145 MHz dipole](https://dl2kq.de/ant/3-93.htm), [copy on RadioAlert](https://wiki.radioalert.ru/index.php/%D0%91%D0%BE%D0%BC%D0%B6-%D0%94%D0%B8%D0%BF%D0%BE%D0%BB%D1%8C). Background on the operating principle of a coaxial dipole.
 - **R3UDK** — [Building a Yagi–Uda Antenna (Russian original)](https://wiki.app.lizaalert.ru/s/8a0ac7fb-4e86-4453-8778-5a45f9f0ca3e)
 
   The published terms limit use of the materials to non-commercial purposes. R3UDK retains the rights to the 3D models.

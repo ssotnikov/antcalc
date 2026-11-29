@@ -5,6 +5,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebSourcesTest {
+    @Test fun coaxGuideOpensOnlyItsApprovedSourcePages() {
+        for (url in listOf(COAX_DL2KQ_URL, COAX_RADIOALERT_URL)) {
+            assertEquals(url, validatedSourceAddress(url))
+            assertNull(validatedSourceAddress(url.replace("https:", "http:")))
+            assertNull(validatedSourceAddress(url + "/other"))
+        }
+    }
+
     @Test fun feedlineMethodUsesOnlyTheApprovedArticle() {
         assertEquals(FEEDLINE_LOSS_METHOD_URL, validatedSourceAddress(FEEDLINE_LOSS_METHOD_URL))
         assertNull(validatedSourceAddress(FEEDLINE_LOSS_METHOD_URL.replace("https:", "http:")))

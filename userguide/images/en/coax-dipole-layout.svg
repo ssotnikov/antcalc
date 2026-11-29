@@ -34,6 +34,7 @@
     <path d="M-12-3h-5v6h5m4-8v10m3-10v10" fill="#dae8ed" stroke="#35576a" stroke-width="1" />
   </g>
   <g class="rig-leaders"><path d="M75 35v45l-8 11 M243 32h-32l-11 15 M188 190v15l42 12 M109 348v-21l27-5 M321 327v-38l-21-36 M153 462v-17" /></g>
+  <g class="rig-leaders" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M279 238L248 223v-8 M57 272L78 252h9 M174 64L143 78v10 M245 211l4-10 4 10m-7-3h6 M91 247v10h4q5-2 0-5q4-3 0-5z M147 90q-8-4-8 4t8 4"/><path d="M279 238h.01 M57 272h.01 M174 64h.01" stroke-width="5"/></g>
   <g class="rig-labels">
     <text x="18" y="18">447 mm shielded</text>
     <text x="243" y="26">9 turns · Ø25 mm</text>

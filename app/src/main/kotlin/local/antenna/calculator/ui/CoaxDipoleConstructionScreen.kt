@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -69,6 +70,7 @@ private enum class CoaxGuideSection(
     @param:DrawableRes val illustration: Int? = null,
     @param:StringRes val caption: Int? = null,
 ) {
+    HOW_IT_WORKS(R.string.coax_guide_how_title, R.string.coax_guide_how_current),
     DIMENSIONS(R.string.coax_guide_dimensions, R.string.coax_guide_dimension_note),
     MATERIALS(R.string.coax_guide_materials, R.string.coax_guide_material_list),
     FORMERS(R.string.coax_guide_step_1, R.string.coax_guide_body_1, R.drawable.coax_guide_formers, R.string.coax_guide_caption_1),
@@ -79,6 +81,7 @@ private enum class CoaxGuideSection(
     LOWER(R.string.coax_guide_step_6, R.string.coax_guide_body_6, R.drawable.coax_guide_lower, R.string.coax_guide_caption_6),
     MOUNT(R.string.coax_guide_step_7, R.string.coax_guide_body_7, R.drawable.coax_guide_mount, R.string.coax_guide_caption_7),
     TUNE(R.string.coax_guide_step_8, R.string.coax_guide_tune_note),
+    REFERENCES(R.string.coax_guide_references_title, R.string.coax_guide_references_desc),
 }
 
 @Composable
@@ -139,6 +142,12 @@ internal fun CoaxDipoleConstructionScreen(
                         else -> Unit
                     }
                     Text(stringResource(section.body), style = MaterialTheme.typography.bodyMedium)
+                    when (section) {
+                        CoaxGuideSection.HOW_IT_WORKS -> HelpText(R.string.coax_guide_how_velocity)
+                        CoaxGuideSection.MOUNT -> HelpText(R.string.coax_guide_mount_extra)
+                        CoaxGuideSection.REFERENCES -> CoaxGuideSources()
+                        else -> Unit
+                    }
                     if (section.illustration != null && section.caption != null) {
                         CoaxGuideIllustration(section.illustration, section.caption, section.caption, 2f)
                     }
@@ -201,9 +210,10 @@ private fun CoaxGuideDimensions() {
 @Composable
 private fun CoaxGuideTuning(onOpenMeasurements: (() -> Unit)?, onOpenFeedline: () -> Unit) {
     listOf(R.string.coax_guide_tune_1, R.string.coax_guide_tune_2,
-        R.string.coax_guide_tune_3, R.string.coax_guide_tune_4).forEachIndexed { index, step ->
+        R.string.coax_guide_tune_3, R.string.coax_guide_tune_seal, R.string.coax_guide_tune_4).forEachIndexed { index, step ->
         Text("${index + 1}. ${stringResource(step)}", style = MaterialTheme.typography.bodyMedium)
     }
+    HelpText(R.string.coax_guide_tune_feeder_check)
     if (onOpenMeasurements != null) {
         TextButton(onOpenMeasurements, Modifier.testTag("coax-guide-open-measurements")) {
             Text(stringResource(R.string.sweep_tool_title))
@@ -211,5 +221,16 @@ private fun CoaxGuideTuning(onOpenMeasurements: (() -> Unit)?, onOpenFeedline: (
     }
     TextButton(onOpenFeedline, Modifier.testTag("coax-guide-open-feedline")) {
         Text(stringResource(R.string.feedline_title))
+    }
+}
+
+@Composable
+private fun CoaxGuideSources() {
+    val context = LocalContext.current
+    TextButton(onClick = { openSourceWithFeedback(context, COAX_DL2KQ_URL) }) {
+        Text(stringResource(R.string.coax_guide_dl2kq_link))
+    }
+    TextButton(onClick = { openSourceWithFeedback(context, COAX_RADIOALERT_URL) }) {
+        Text(stringResource(R.string.coax_guide_radioalert_link))
     }
 }

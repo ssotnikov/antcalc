@@ -1,0 +1,1 @@
+Clarified dimensions, mounting and tuning of the double coaxial dipole. Added a short explanation of how it works.

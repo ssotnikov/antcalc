@@ -157,6 +157,10 @@ private fun showSourceOpenResult(context: Context, result: SourceOpenResult) {
     if (message != null) Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 }
 
+internal const val COAX_DL2KQ_URL = "https://dl2kq.de/ant/3-93.htm"
+internal const val COAX_RADIOALERT_URL =
+    "https://wiki.radioalert.ru/index.php/%D0%91%D0%BE%D0%BC%D0%B6-%D0%94%D0%B8%D0%BF%D0%BE%D0%BB%D1%8C"
+
 /** Strict parsing avoids discrepancies between permissive URI parsers and browser routing. */
 internal fun validatedSourceAddress(address: String): String? {
     if (address.length > 2048) return null
@@ -174,7 +178,7 @@ internal fun validatedSourceAddress(address: String): String? {
     if (url == PRIVACY_POLICY_URL) return url
     if (url == NEC2_URL || url == OpenNec.SOURCE || url == ARCHIVED_OPENNEC_SOURCE ||
         url == NGSOLVE_PML_SOURCE || url in licenseSourceAddresses) return url
-    if (url in guideExampleUrls) return url
+    if (url in guideExampleUrls || url == COAX_DL2KQ_URL || url == COAX_RADIOALERT_URL) return url
     return when (url) {
         YAGI_SCALING_URL, YAGI_SCALING_BOOK, BUG_REPORT_URL, LIZAALERT_URL, GITHUB_RELEASES_URL, AUTHOR_TELEGRAM_WEB, INVERTED_V_SOURCE_RU, RFI_DIELECTRICS_URL, RADIOLAB_CABLES_URL -> url
         else -> url.takeIf { it in additionalSourceAddresses || it in moxonSourceAddresses || it in hb9cvSourceAddresses ||

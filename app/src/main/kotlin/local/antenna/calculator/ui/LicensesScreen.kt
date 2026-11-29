@@ -36,6 +36,10 @@ private data class PublicationCredit(
 )
 
 private val publicationCredits = listOf(
+    PublicationCredit(R.string.coax_guide_dl2kq_author, listOf(
+        CreditedPublication(R.string.coax_guide_dl2kq_link, COAX_DL2KQ_URL),
+        CreditedPublication(R.string.coax_guide_radioalert_link, COAX_RADIOALERT_URL),
+    )),
     PublicationCredit(R.string.slim_jim_ok1ike_author, listOf(
         CreditedPublication(R.string.slim_jim_ok1ike_source, SLIM_JIM_OK1IKE_URL),
     )),
