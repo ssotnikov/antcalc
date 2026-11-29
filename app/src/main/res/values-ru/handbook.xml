@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="antenna_handbook_title">Справочник антенн</string>
+    <string name="antenna_handbook_dipole_title">Полуволновый диполь</string>
+    <string name="handbook_search">Поиск по названию</string>
+    <string name="handbook_family">Семейство</string>
+    <string name="handbook_band">Диапазон</string>
+    <string name="handbook_use">Назначение</string>
+    <string name="handbook_all_families">Все семейства</string>
+    <string name="handbook_wire">Диполи и проволочные</string>
+    <string name="handbook_vertical">Вертикальные и шлейфовые</string>
+    <string name="handbook_loop">Рамочные</string>
+    <string name="handbook_directional">Направленные и решетки</string>
+    <string name="handbook_broadband">Широкополосные</string>
+    <string name="handbook_special">Приемные и специальные</string>
+    <string name="handbook_all_bands">Все диапазоны</string>
+    <string name="handbook_hf">КВ</string>
+    <string name="handbook_vhf">УКВ (VHF)</string>
+    <string name="handbook_uhf">ДМВ (UHF)</string>
+    <string name="handbook_all_uses">Любое назначение</string>
+    <string name="handbook_receive">Прием</string>
+    <string name="handbook_transmit">Передача</string>
+    <string name="handbook_mobile">Мобильная связь</string>
+    <string name="handbook_no_results">По выбранным условиям карточек нет.</string>
+    <string name="handbook_layout">Устройство и питание</string>
+    <string name="handbook_dimensions">Размеры и пример</string>
+    <string name="handbook_pattern">Диаграмма направленности</string>
+    <string name="handbook_assembly">Сборка и настройка</string>
+    <string name="handbook_limits">Что влияет на работу</string>
+    <string name="handbook_open_sizing">Открыть расчет</string>
+    <string name="handbook_hide_sources">Скрыть источники</string>
+    <string name="handbook_rothammel">Карл Ротхаммель. «Антенны». 11-е исправленное издание в переработке Алоиза Кришке.</string>
+    <string name="handbook_dipole_search">Диполь, симметричный диполь, разрезной вибратор, half-wave dipole</string>
+    <string name="handbook_dipole_summary">Два равных плеча, питание в центре</string>
+    <string name="handbook_dipole_intro">Простой симметричный излучатель на один рабочий диапазон. Два плеча имеют длину порядка четверти волны каждое и питаются в центре.</string>
+    <string name="handbook_dipole_feed">Подключите по одному проводнику фидера к каждому плечу. При питании коаксиальным кабелем токовый дроссель у центра помогает уменьшить ток по наружной стороне оплетки.</string>
+    <string name="handbook_dipole_dimensions">Начальная длина двух плеч без зазора L ≈ kλ/2, одного плеча — L/2. Длина волны в метрах λ ≈ 300/f, где f в МГц. Для тонкого проволочного КВ диполя начните с k ≈ 0,95 и оставьте припуск на подстройку.</string>
+    <string name="handbook_dipole_example">Книжный пример на 145 МГц. При диаметре алюминиевой трубки 25 мм полная резонансная длина около 960 мм, при диаметре 10 мм — около 977 мм. Ориентиры относятся к одиночному неизолированному вибратору вдали от окружающих предметов.</string>
+    <string name="handbook_dipole_pattern">Схематический вид сверху для горизонтального диполя в свободном пространстве. Горизонтальная линия показывает ось провода. Излучение сильнее всего поперек провода, слабее всего вдоль него.</string>
+    <string name="handbook_dipole_step_one">1. На КВ сделайте два равных плеча из провода, на УКВ можно использовать трубки. Закрепите плечи на центральном изоляторе. У проволочного диполя поставьте концевые изоляторы и разгрузите фидер от натяжения.</string>
+    <string name="handbook_dipole_step_two">2. Отведите кабель от центра поперек плеч, затем закрепите и защитите соединения от воды. Поднимите антенну на рабочую высоту для проверки.</string>
+    <string name="handbook_dipole_step_three">3. Измерьте КСВ и реактивную часть входного импеданса в нужной полосе. Если резонанс ниже рабочей частоты, понемногу укорачивайте оба плеча одинаково. Если выше — увеличьте длину плеч. После каждого изменения повторяйте измерение.</string>
+    <string name="handbook_dipole_limits">У горизонтального диполя горизонтальная поляризация. Высота, угол между плечами, изоляция провода и близкий металл влияют на резонанс и входной импеданс.</string>
+    <string name="handbook_dipole_swr">Проверяйте резонанс и согласование отдельно. При 73 + j0 Ом реактивность равна нулю, а КСВ относительно 50 Ом составляет 1,46. Разница активных сопротивлений объясняет этот КСВ. Подрезка плеч сдвинет резонанс.</string>
+    <string name="handbook_dipole_pages">Том 1, §§ 3.1–3.1.5, с. 43–49, рис. 3.7 и § 3.2.2, с. 52–57.</string>
+    <string name="handbook_dipole_wikipedia">Википедия. Статья «Dipole antenna», раздел об импедансе диполей.</string>
+</resources>

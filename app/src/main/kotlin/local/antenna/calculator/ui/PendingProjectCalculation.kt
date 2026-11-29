@@ -110,9 +110,9 @@ internal class PendingProjectCalculation(
         JournalRecord(recordId, title, time, type, note = note, calculation = snapshot.copy(outputs = snapshot.outputsForAntenna(type)))
 
     companion object {
-        fun capture(state: CalculatorUiState, section: Section, type: AntennaType): PendingProjectCalculation? {
+        fun capture(state: CalculatorUiState, section: Section, type: AntennaType, returnPage: Page? = null): PendingProjectCalculation? {
             val snapshot = if (section == Section.SIZING) sizingSnapshot(state) else journalSnapshot(state, type, section)
-            return snapshot?.let { PendingProjectCalculation(it) }
+            return snapshot?.let { PendingProjectCalculation(it, returnPageOverride = returnPage) }
         }
 
         val saver = Saver<PendingProjectCalculation?, Bundle>(

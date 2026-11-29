@@ -1,0 +1,1 @@
+Added the antenna handbook. Its first card covers the half-wave dipole, with feed, assembly and tuning guidance and a shortcut to the size calculator.

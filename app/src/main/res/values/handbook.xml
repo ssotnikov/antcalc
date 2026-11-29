@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="antenna_handbook_title">Antenna handbook</string>
+    <string name="antenna_handbook_dipole_title">Half-wave dipole</string>
+    <string name="handbook_search">Search by name</string>
+    <string name="handbook_family">Family</string>
+    <string name="handbook_band">Band</string>
+    <string name="handbook_use">Use</string>
+    <string name="handbook_all_families">All families</string>
+    <string name="handbook_wire">Dipoles and wire antennas</string>
+    <string name="handbook_vertical">Vertical and stub-fed</string>
+    <string name="handbook_loop">Loops</string>
+    <string name="handbook_directional">Directional and arrays</string>
+    <string name="handbook_broadband">Broadband</string>
+    <string name="handbook_special">Receive and special-purpose</string>
+    <string name="handbook_all_bands">All bands</string>
+    <string name="handbook_hf">HF</string>
+    <string name="handbook_vhf">VHF</string>
+    <string name="handbook_uhf">UHF</string>
+    <string name="handbook_all_uses">All uses</string>
+    <string name="handbook_receive">Receive</string>
+    <string name="handbook_transmit">Transmit</string>
+    <string name="handbook_mobile">Mobile</string>
+    <string name="handbook_no_results">No cards match the search and filters.</string>
+    <string name="handbook_layout">Layout and feed</string>
+    <string name="handbook_dimensions">Dimensions and example</string>
+    <string name="handbook_pattern">Radiation pattern</string>
+    <string name="handbook_assembly">Assembly and tuning</string>
+    <string name="handbook_limits">What affects performance</string>
+    <string name="handbook_open_sizing">Open calculator</string>
+    <string name="handbook_hide_sources">Hide sources</string>
+    <string name="handbook_rothammel">Karl Rothammel. Antennas. 11th revised edition, edited by Alois Krischke.</string>
+    <string name="handbook_dipole_search">Dipole, symmetric dipole, centre-fed dipole, полуволновый диполь</string>
+    <string name="handbook_dipole_summary">Two equal arms, center feed</string>
+    <string name="handbook_dipole_intro">A simple balanced radiator for one operating band. Its two arms are each about a quarter wavelength long, with the feedpoint at the center.</string>
+    <string name="handbook_dipole_feed">Connect one feed conductor to each arm. With a coaxial feedline, a current choke near the center helps reduce RF current on the outside of the shield.</string>
+    <string name="handbook_dipole_dimensions">Start with L ≈ kλ/2 for the two arms, excluding the feed gap, and L/2 for each arm. Wavelength in metres is approximately 300/f, with f in MHz. For a thin-wire HF dipole, start around k ≈ 0.95 and leave a trimming allowance.</string>
+    <string name="handbook_dipole_example">Book example at 145 MHz. The total resonant length is about 960 mm for a 25 mm aluminium tube and 977 mm for a 10 mm tube. These values are for a single bare element clear of nearby objects.</string>
+    <string name="handbook_dipole_pattern">Schematic top view of a horizontal dipole in free space. The horizontal line marks the wire axis. Radiation is strongest across the wire and weakest along it.</string>
+    <string name="handbook_dipole_step_one">1. Make two equal wire arms for HF or use tubes for VHF. Mount them on a center insulator. For a wire dipole, fit end insulators and give the feedline strain relief.</string>
+    <string name="handbook_dipole_step_two">2. Route the cable away from the center at right angles to the arms. Secure it, weatherproof the connections and raise the antenna to its operating height before testing.</string>
+    <string name="handbook_dipole_step_three">3. Measure SWR and the reactive part of the input impedance across the intended band. If resonance is below the target, trim both arms equally in small steps. If it is above, lengthen them. Measure again after every change.</string>
+    <string name="handbook_dipole_limits">A horizontal dipole is horizontally polarized. Height, arm angle, insulation and nearby metal affect resonance and feed impedance.</string>
+    <string name="handbook_dipole_swr">Check resonance and matching separately. At 73 + j0 Ω the reactance is zero and the SWR relative to 50 Ω is 1.46. The difference in active resistance explains the SWR. Shortening the arms will move the resonant frequency.</string>
+    <string name="handbook_dipole_pages">Volume 1, §§ 3.1–3.1.5, pp. 43–49, fig. 3.7, and § 3.2.2, pp. 52–57.</string>
+    <string name="handbook_dipole_wikipedia">Wikipedia. Dipole antenna, section on dipole impedance.</string>
+</resources>
