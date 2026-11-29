@@ -5,6 +5,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebSourcesTest {
+    @Test fun handbookSourcesRequireTheExactHttpsAddress() {
+        assertEquals(3, handbookSourceAddresses.size)
+        for (url in handbookSourceAddresses) {
+            assertEquals(url, validatedSourceAddress(url))
+            assertNull(validatedSourceAddress(url.replaceFirst("https:", "http:")))
+            assertNull(validatedSourceAddress(url + "/other"))
+        }
+    }
+
     @Test fun coaxGuideOpensOnlyItsApprovedSourcePages() {
         for (url in listOf(COAX_DL2KQ_URL, COAX_RADIOALERT_URL)) {
             assertEquals(url, validatedSourceAddress(url))

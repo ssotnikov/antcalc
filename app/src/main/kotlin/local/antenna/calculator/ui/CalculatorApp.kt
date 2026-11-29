@@ -56,7 +56,7 @@ import local.antenna.calculator.measurements.SwrBandwidthScreen
 import local.antenna.calculator.core.TrapDipole.Band
 
 // Keep ABOUT as the persisted route identifier for Help.
-internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING }
+internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING, HANDBOOK_GROUND_PLANE }
 
 private data class GuideVisit(
     val page: Page,
@@ -198,7 +198,7 @@ private fun LocalizedCalculatorApp(
                 page = menuParents.lastOrNull()?.let(Page::valueOf) ?: Page.CALCULATOR
                 menuParents = ArrayList(menuParents.dropLast(1))
             }
-            Page.HANDBOOK_DIPOLE -> page = Page.ANTENNA_HANDBOOK
+            Page.HANDBOOK_DIPOLE, Page.HANDBOOK_GROUND_PLANE -> page = Page.ANTENNA_HANDBOOK
             Page.HANDBOOK_SIZING -> page = Page.HANDBOOK_DIPOLE
             Page.ANTENNA_PARAMETER_TOOLS, Page.ANTENNA_CONSTRUCTION, Page.ADDITIONAL_TOOLS -> page = Page.CALCULATOR
             Page.CONSTRUCTION_YAGI, Page.YAGI_CALCULATOR -> {
@@ -368,6 +368,7 @@ private fun LocalizedCalculatorApp(
             Page.USER_GUIDE -> R.string.user_guide
             Page.ANTENNA_HANDBOOK -> R.string.antenna_handbook_title
             Page.HANDBOOK_DIPOLE -> R.string.antenna_handbook_dipole_title
+            Page.HANDBOOK_GROUND_PLANE -> R.string.handbook_ground_plane_title
             Page.HANDBOOK_SIZING -> R.string.sizes
             Page.REFERENCES -> R.string.references_title
             Page.LICENSES -> R.string.licenses_title
@@ -487,11 +488,6 @@ private fun LocalizedCalculatorApp(
                                     openMenuPage(Page.REFERENCES)
                                 }, modifier = Modifier.testTag("open-references"))
                                 DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.antenna_handbook_title)) },
-                                    onClick = { openMenuPage(Page.ANTENNA_HANDBOOK) },
-                                    modifier = Modifier.testTag("open-antenna-handbook"),
-                                )
-                                DropdownMenuItem(
                                     text = { Text(stringResource(R.string.licenses_title)) },
                                     onClick = { openMenuPage(Page.LICENSES) },
                                     modifier = Modifier.testTag("open-licenses"),
@@ -567,16 +563,28 @@ private fun LocalizedCalculatorApp(
                 RecordCalculatorContent(recordRestore?.takeIf { it.page == page }) {
                 when (page) {
                     Page.ANTENNA_HANDBOOK -> screenStates.SaveableStateProvider("antenna-handbook") {
-                        AntennaHandbookScreen(onOpenDipole = { leaveInput(); page = Page.HANDBOOK_DIPOLE })
+                        AntennaHandbookScreen(
+                            onOpenDipole = { leaveInput(); page = Page.HANDBOOK_DIPOLE },
+                            onOpenGroundPlane = { leaveInput(); page = Page.HANDBOOK_GROUND_PLANE },
+                        )
                     }
                     Page.HANDBOOK_DIPOLE -> screenStates.SaveableStateProvider("handbook-dipole") {
-                        HandbookDipoleScreen(onOpenSizing = {
+                        HandbookCardScreen(HandbookAntenna.DIPOLE, onOpenCalculator = {
                             leaveInput()
                             guideVisits = guideVisits + GuideVisit(
                                 Page.HANDBOOK_SIZING, menuParents.size, settings.section, Page.HANDBOOK_DIPOLE,
                             )
                             onEvent(CalculatorEvent.Settings(settings.copy(section = Section.SIZING)))
                             page = Page.HANDBOOK_SIZING
+                        })
+                    }
+                    Page.HANDBOOK_GROUND_PLANE -> screenStates.SaveableStateProvider("handbook-ground-plane") {
+                        HandbookCardScreen(HandbookAntenna.GROUND_PLANE, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.GROUND_PLANE, menuParents.size, null, Page.HANDBOOK_GROUND_PLANE,
+                            )
+                            page = Page.GROUND_PLANE
                         })
                     }
                     Page.HANDBOOK_SIZING -> screenStates.SaveableStateProvider("handbook-sizing") {
@@ -1076,6 +1084,7 @@ private fun LocalizedCalculatorApp(
                                         page = Page.FEEDLINE
                                     },
                                     onOpenAdditional = { leaveInput(); page = Page.ADDITIONAL_TOOLS },
+                                    onOpenHandbook = { leaveInput(); openMenuPage(Page.ANTENNA_HANDBOOK) },
                                     onOpenConstruction = { leaveInput(); page = Page.ANTENNA_CONSTRUCTION },
                                     onOpenAntennaCalculations = { leaveInput(); page = Page.ANTENNA_PARAMETER_TOOLS },
                                     onOpenJournal = journal?.let { { leaveInput(); linkedProjectId = null; journalPage = JournalPage.PROJECTS; page = Page.JOURNAL } },
