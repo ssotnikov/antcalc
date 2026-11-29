@@ -18,6 +18,26 @@ import org.junit.runner.RunWith
 class CoaxDipoleConstructionTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Test fun displaysBothAuthorSwrRegionsAndKeepsTheSelectedBand() {
+        openGuide()
+        scrollTo("coax-section-TUNE").performClick()
+        scrollTo("coax-smith-toggle").performClick()
+        scrollTo("coax-smith-145").assertIsSelected()
+        scrollTo("coax-smith-chart").assert(
+            hasContentDescription("SWR 1.15–1.20", substring = true) or
+                hasContentDescription("КСВ 1,15–1,20", substring = true),
+        )
+        scrollTo("coax-smith-433").performClick().assertIsSelected()
+        scrollTo("coax-smith-zoom").performClick().assertIsSelected()
+        scrollTo("coax-smith-chart").assert(
+            hasContentDescription("SWR below 2.5", substring = true) or hasContentDescription("КСВ ниже 2,5", substring = true),
+        )
+        compose.activityRule.scenario.recreate()
+        waitFor("coax-guide")
+        scrollTo("coax-smith-433").assertIsSelected()
+        scrollTo("coax-smith-zoom").assertIsSelected()
+    }
+
     @Test fun opensToolsAndReturnsToTheExpandedTuningSection() {
         openGuide()
         scrollTo("coax-section-TUNE").performClick()

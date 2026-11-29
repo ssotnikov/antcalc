@@ -65,6 +65,31 @@ internal data class SmithDiagram(
 }
 
 @Composable
+internal fun SmithSwrRegionGraphic(
+    minimumSwr: Double?,
+    maximumSwr: Double,
+    zoomed: Boolean,
+    description: String,
+) {
+    val palette = smithPalette()
+    Canvas(
+        Modifier.widthIn(max = 440.dp).fillMaxWidth().aspectRatio(WIDTH / HEIGHT)
+            .testTag("coax-smith-chart").semantics { contentDescription = description },
+    ) {
+        val canvas = drawContext.canvas.nativeCanvas
+        canvas.save()
+        canvas.scale(size.width / WIDTH, size.height / HEIGHT)
+        canvas.clipRect(0f, 0f, WIDTH, HEIGHT)
+        if (zoomed) canvas.scale(2.3f, 2.3f, CENTER_X, CENTER_Y)
+        SmithDrawing(canvas, palette).apply {
+            grid(labels = false)
+            swrRegion(minimumSwr, maximumSwr)
+        }
+        canvas.restore()
+    }
+}
+
+@Composable
 internal fun SmithChartGraphic(
     diagram: SmithDiagram,
     palette: SmithPalette,
@@ -352,6 +377,29 @@ private class SmithDrawing(private val canvas: AndroidCanvas, private val palett
         val magnitude = ((swr - 1) / (swr + 1)).toFloat()
         if (magnitude > 0f) dashedCircle(RADIUS * magnitude, palette.load)
         circle(CENTER_X, CENTER_Y, 2.5f, palette.load)
+    }
+
+    fun swrRegion(minimum: Double?, maximum: Double) {
+        fun radius(swr: Double) = RADIUS * ((swr - 1.0) / (swr + 1.0)).toFloat()
+        val outer = radius(maximum)
+        val inner = minimum?.let(::radius)
+        val region = Path().apply {
+            fillType = Path.FillType.EVEN_ODD
+            addCircle(CENTER_X, CENTER_Y, outer, Path.Direction.CW)
+            if (inner != null) addCircle(CENTER_X, CENTER_Y, inner, Path.Direction.CW)
+        }
+        paint.style = Paint.Style.FILL
+        paint.color = (palette.guide and 0x00FFFFFF) or 0x40000000
+        canvas.drawPath(region, paint)
+        if (inner == null) {
+            dashedCircle(outer, palette.guide)
+        } else {
+            circle(CENTER_X, CENTER_Y, outer, palette.guide, 1.3f)
+            circle(CENTER_X, CENTER_Y, inner, palette.guide, 1.3f)
+        }
+        line(Offset(CENTER_X - 3, CENTER_Y), Offset(CENTER_X + 3, CENTER_Y), palette.muted, 1f)
+        line(Offset(CENTER_X, CENTER_Y - 3), Offset(CENTER_X, CENTER_Y + 3), palette.muted, 1f)
+        label("Γ = 0", CENTER_X + 14, CENTER_Y - 8, 10f, palette.ink, Paint.Align.LEFT)
     }
 
     fun sweep(series: SmithSweepPath, color: Int, active: Boolean) {

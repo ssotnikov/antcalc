@@ -27,6 +27,8 @@ import local.antenna.calculator.ui.rememberPageScrollState
 import local.antenna.calculator.core.measurements.S11Point
 import local.antenna.calculator.ui.SmithSweepGraphic
 import local.antenna.calculator.ui.HelpText
+import local.antenna.calculator.core.matching.LNetwork
+import local.antenna.calculator.ui.LNetworkPoint
 
 internal enum class SweepMetric(val title: Int, val axis: String) {
     SWR(R.string.sweep_swr, ""), MAGNITUDE(R.string.sweep_magnitude, "|S11|"),
@@ -48,6 +50,7 @@ internal fun MeasurementScreen(
     onOpenBandwidth: ((Int) -> Unit)? = null,
     showBeforeAfter: Boolean = false,
     beforeAfterProject: String? = null,
+    onMatchPoint: ((LNetworkPoint) -> Unit)? = null,
     onMessage: (String) -> Unit,
 ) {
     val state by model.state.collectAsState()
@@ -249,6 +252,23 @@ internal fun MeasurementScreen(
                 OutlinedButton(onClick = { onOpenBandwidth(activeSlot) }, modifier = Modifier.testTag("sweep-open-bandwidth")) {
                     Text(stringResource(R.string.bandwidth_title))
                 }
+            }
+            if (onMatchPoint != null) {
+                val point = points[index]
+                val reference = activeTrace.sweep.referenceOhms
+                val impedance = point.impedance(reference)
+                val invalid = stringResource(if (point.isOpen) R.string.sweep_open_load else R.string.l_network_transfer_invalid)
+                OutlinedButton(
+                    onClick = {
+                        if (impedance == null || !LNetwork.acceptsLoad(point.hertz, impedance.first, impedance.second)) {
+                            onMessage(invalid)
+                        } else {
+                            onMatchPoint(LNetworkPoint(point.hertz, impedance.first, impedance.second,
+                                reference, activeTrace.plane, activeTrace.name.take(160)))
+                        }
+                    },
+                    modifier = Modifier.testTag("sweep-match-point"),
+                ) { Text(stringResource(R.string.l_network_transfer)) }
             }
             MeasurementSummaries(entries, selected, display, ::frequencyText)
             if (onSaveToProject != null) Button(onClick = onSaveToProject, modifier = Modifier.fillMaxWidth().testTag("sweep-save-project")) {

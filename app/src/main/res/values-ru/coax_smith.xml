@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coax_smith_title">Диаграмма Смита · области по КСВ R3UDK</string>
+    <string name="coax_smith_145">145 МГц</string>
+    <string name="coax_smith_433">Около 433 МГц</string>
+    <string name="coax_smith_zoom">Увеличить центр</string>
+    <string name="coax_smith_145_note">145 МГц · КСВ 1,15–1,20. Кольцо показывает возможные положения для этого диапазона КСВ.</string>
+    <string name="coax_smith_433_note">Около 433 МГц · КСВ ниже 2,5. Возможные положения лежат внутри пунктирной границы.</string>
+    <string name="coax_smith_phase">КСВ задает расстояние от центра (|Γ|). Фаза отражения в описании автора отсутствует.</string>
+</resources>

@@ -28,6 +28,7 @@ internal fun ToolsScreen(
     onOpenFeedline: (() -> Unit)? = null,
     onOpenAdditional: (() -> Unit)? = null,
     onOpenConstruction: (() -> Unit)? = null,
+    onOpenLNetwork: (() -> Unit)? = null,
 ) {
     val scroll = rememberPageScrollState()
     Box(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("tools-viewport")) {
@@ -40,6 +41,9 @@ internal fun ToolsScreen(
             if (onOpenConstruction != null) ToolCard(R.string.construction_title, R.string.construction_hint,
                 "open-antenna-construction", onOpenConstruction, opensChildCards = true)
             ToolCard(R.string.matching_title, R.string.matching_description, "open-matching", onOpenMatching)
+            if (onOpenLNetwork != null) {
+                ToolCard(R.string.l_network_title, R.string.l_network_tool, "open-l-network", onOpenLNetwork)
+            }
             ToolCard(R.string.smith_title, R.string.smith_description, "open-smith-chart", onOpenSmithChart)
             ToolCard(R.string.cable_title, R.string.cable_description, "open-cable", onOpenCable)
             if (onOpenFeedline != null) ToolCard(R.string.feedline_title, R.string.feedline_intro, "open-feedline", onOpenFeedline)

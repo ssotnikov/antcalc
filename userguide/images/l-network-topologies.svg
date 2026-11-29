@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img">
+  <title>L-network shunt positions</title>
+  <rect x="1" y="1" width="478" height="218" rx="16" fill="#f3f8fa" stroke="#a5bcc9"/>
+  <defs>
+    <path id="series" d="M0 0h16q6-14 12 0q6-14 12 0q6-14 12 0q6-14 12 0h16"/>
+    <path id="shunt" d="M0 0v19m-12 0h24m-24 7h24m-12 0v24"/>
+    <path id="load" d="M0 0v9m-8 0h16v32h-16z M0 41v9"/>
+  </defs>
+  <g fill="none" stroke="#1e5368" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 37)">
+      <path d="M50 0h150m80 0h150 M50 50h380"/>
+      <use href="#series" x="200"/><use href="#shunt" x="145"/><use href="#load" x="430"/>
+      <circle cx="145" cy="0" r="3" fill="#1e5368"/>
+      <circle cx="50" cy="0" r="3" fill="#f3f8fa"/>
+      <circle cx="50" cy="50" r="3" fill="#f3f8fa"/>
+    </g>
+    <g transform="translate(0 132)">
+      <path d="M50 0h150m80 0h150 M50 50h380"/>
+      <use href="#series" x="200"/><use href="#shunt" x="335"/><use href="#load" x="430"/>
+      <circle cx="335" cy="0" r="3" fill="#1e5368"/>
+      <circle cx="50" cy="0" r="3" fill="#f3f8fa"/>
+      <circle cx="50" cy="50" r="3" fill="#f3f8fa"/>
+    </g>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 package local.antenna.calculator.ui
 
+import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -55,7 +56,7 @@ import local.antenna.calculator.measurements.SwrBandwidthScreen
 import local.antenna.calculator.core.TrapDipole.Band
 
 // Keep ABOUT as the persisted route identifier for Help.
-internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE }
+internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK }
 
 private data class GuideVisit(val page: Page, val menuDepth: Int, val previousSection: Section?) : Serializable
 private data class ToolGuideEntry(val menuDepth: Int, val destination: GuideDestination) : Serializable
@@ -105,6 +106,8 @@ private fun LocalizedCalculatorApp(
     var bandwidthFromMeasurements by rememberSaveable { mutableStateOf(false) }
     var bandwidthParent by rememberSaveable { mutableStateOf(Page.ADDITIONAL_TOOLS) }
     var bandwidthEntrySlot by rememberSaveable { mutableStateOf<Int?>(null) }
+    var lNetworkPoint by rememberSaveable { mutableStateOf<Bundle?>(null) }
+    var lNetworkFromMeasurements by rememberSaveable { mutableStateOf(false) }
     var journalPage by rememberSaveable { mutableStateOf(JournalPage.PROJECTS) }
     val screenStates = rememberSaveableStateHolder()
     var pending by rememberSaveable(stateSaver = PendingProjectCalculation.saver) { mutableStateOf<PendingProjectCalculation?>(null) }
@@ -204,6 +207,10 @@ private fun LocalizedCalculatorApp(
             Page.CABLE -> page = cableParent
             Page.FEEDLINE -> page = feedlineParent
             Page.MEASUREMENTS -> page = measurementsParent
+            Page.L_NETWORK -> {
+                lNetworkPoint = null
+                page = if (lNetworkFromMeasurements) Page.MEASUREMENTS else Page.CALCULATOR
+            }
             Page.SWR_BANDWIDTH -> page = if (bandwidthFromMeasurements) Page.MEASUREMENTS else bandwidthParent
             Page.TRANSFER_NEW -> page = Page.TRANSFER_PICKER
             Page.TRANSFER_PICKER -> if (pending?.needsAntennaChoice == true) page = Page.TRANSFER_TYPE else finishTransfer()
@@ -354,6 +361,7 @@ private fun LocalizedCalculatorApp(
             Page.REFERENCES -> R.string.references_title
             Page.LICENSES -> R.string.licenses_title
             Page.MATCHING -> R.string.matching_title
+            Page.L_NETWORK -> R.string.l_network_title
             Page.SMITH_CHART -> R.string.smith_title
             Page.CABLE -> R.string.cable_screen_title
             Page.FEEDLINE -> R.string.feedline_title
@@ -520,7 +528,7 @@ private fun LocalizedCalculatorApp(
                 }
             } },
             bottomBar = {
-                if (page == Page.CALCULATOR || page == Page.MATCHING || page == Page.SMITH_CHART || page == Page.CABLE || page == Page.FEEDLINE || page == Page.INVERTED_V || page == Page.GROUND_PLANE || page == Page.FULL_WAVE_LOOP || page == Page.J_POLE || page == Page.SLIM_JIM || page == Page.MOXON || page == Page.HB9CV || page == Page.YAGI_CALCULATOR || page == Page.JOURNAL || page == Page.ANTENNA_PARAMETER_TOOLS || page == Page.ANTENNA_CONSTRUCTION || page == Page.CONSTRUCTION_YAGI || page == Page.CONSTRUCTION_COAX_DIPOLE || page == Page.ADDITIONAL_TOOLS || page == Page.MEASUREMENTS || page == Page.SWR_BANDWIDTH || page == Page.CANTENNA || page == Page.HALO_CB || page == Page.TRAP_DIPOLE || page == Page.YAGI_SCALING || page == Page.YAGI_SEGMENTATION) {
+                if (page == Page.CALCULATOR || page == Page.MATCHING || page == Page.L_NETWORK || page == Page.SMITH_CHART || page == Page.CABLE || page == Page.FEEDLINE || page == Page.INVERTED_V || page == Page.GROUND_PLANE || page == Page.FULL_WAVE_LOOP || page == Page.J_POLE || page == Page.SLIM_JIM || page == Page.MOXON || page == Page.HB9CV || page == Page.YAGI_CALCULATOR || page == Page.JOURNAL || page == Page.ANTENNA_PARAMETER_TOOLS || page == Page.ANTENNA_CONSTRUCTION || page == Page.CONSTRUCTION_YAGI || page == Page.CONSTRUCTION_COAX_DIPOLE || page == Page.ADDITIONAL_TOOLS || page == Page.MEASUREMENTS || page == Page.SWR_BANDWIDTH || page == Page.CANTENNA || page == Page.HALO_CB || page == Page.TRAP_DIPOLE || page == Page.YAGI_SCALING || page == Page.YAGI_SEGMENTATION) {
                     CalculatorBottomNavigation(settings.section) { section ->
                             if (guideVisits.isNotEmpty()) {
                                 guideVisits = emptyList()
@@ -665,6 +673,12 @@ private fun LocalizedCalculatorApp(
                                 bandwidthEntrySlot = slot
                                 page = Page.SWR_BANDWIDTH
                             },
+                            onMatchPoint = { point ->
+                                leaveInput()
+                                lNetworkFromMeasurements = measurementsParent != Page.L_NETWORK
+                                lNetworkPoint = point.save()
+                                page = Page.L_NETWORK
+                            },
                             onSaveToProject = if (journal == null) null else {
                                 {
                                     snackbar.currentSnackbarData?.dismiss()
@@ -697,6 +711,19 @@ private fun LocalizedCalculatorApp(
                     Page.LICENSES -> screenStates.SaveableStateProvider("licenses-${menuParents.size}") { LicensesScreen() }
                     Page.MATCHING -> screenStates.SaveableStateProvider("matching") {
                         MatchingScreen(state, onEvent, currentState) { scope.launch { snackbar.showSnackbar(copiedMessage) } }
+                    }
+                    Page.L_NETWORK -> screenStates.SaveableStateProvider("l-network") {
+                        LNetworkScreen(
+                            pending = LNetworkPoint.restore(lNetworkPoint),
+                            onResolveTransfer = { lNetworkPoint = null },
+                            onOpenMeasurements = measurements?.let {
+                                {
+                                    leaveInput()
+                                    if (!lNetworkFromMeasurements) measurementsParent = Page.L_NETWORK
+                                    page = Page.MEASUREMENTS
+                                }
+                            },
+                        )
                     }
                     Page.SMITH_CHART -> screenStates.SaveableStateProvider("smith-chart") {
                         SmithChartScreen { message -> scope.launch { snackbar.showSnackbar(message) } }
@@ -1001,6 +1028,12 @@ private fun LocalizedCalculatorApp(
                                 ToolsScreen(
                                     onOpenSmithChart = { leaveInput(); page = Page.SMITH_CHART },
                                     onOpenMatching = { leaveInput(); page = Page.MATCHING },
+                                    onOpenLNetwork = {
+                                        leaveInput()
+                                        lNetworkPoint = null
+                                        lNetworkFromMeasurements = false
+                                        page = Page.L_NETWORK
+                                    },
                                     onOpenCable = { leaveInput(); cableParent = Page.CALCULATOR; page = Page.CABLE },
                                     onOpenFeedline = {
                                         leaveInput()

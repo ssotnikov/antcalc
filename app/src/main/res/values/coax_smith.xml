@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coax_smith_title">Smith chart · regions from R3UDK’s SWR readings</string>
+    <string name="coax_smith_145">145 MHz</string>
+    <string name="coax_smith_433">Around 433 MHz</string>
+    <string name="coax_smith_zoom">Zoom to center</string>
+    <string name="coax_smith_145_note">145 MHz · SWR 1.15–1.20. The ring shows the possible positions for that SWR range.</string>
+    <string name="coax_smith_433_note">Around 433 MHz · SWR below 2.5. The possible positions lie inside the dashed boundary.</string>
+    <string name="coax_smith_phase">SWR gives the distance from the center (|Γ|). The author’s description gives no reflection phase.</string>
+</resources>

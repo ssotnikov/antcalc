@@ -114,6 +114,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
       <li><a href="#sizing">Sizing and tuning</a></li>
       <li><a href="#calculators">Antenna calculators</a></li>
       <li><a href="#construction">Building the Yagi–Uda</a><ul><li><a href="#coax-dipole-guide">Double coaxial dipole</a></li></ul></li>
+      <li><a href="#l-network">L-network matching</a></li>
       <li><a href="#swr">SWR and reflection</a></li>
       <li><a href="#smith">Smith Chart</a></li>
       <li><a href="#cables">Cable length and feedline loss</a></li>
@@ -279,11 +280,23 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
             <li>Open the tuning step. Measure SWR at 145 and 433 MHz before trimming and check both bands after every adjustment. The step links to S1P measurements and Feeder loss. Returning restores the open steps and scroll position.</li>
             <li>Tap <strong>Add to project</strong> to save the reference dimensions for both bands. You can reopen the guide from the saved entry.</li>
           </ol>
+          <p>In the tuning step, expand “Smith chart · regions from R3UDK’s SWR readings.” At 145 MHz, the ring represents SWR 1.15–1.20. Near 433 MHz, the region represents SWR below 2.5. SWR gives the distance from the center. The author did not report the reflection phase.</p>
         </div>
         <div class="gallery">
           <figure><img src="images/en/coax-dipole-layout.svg" width="420" height="490" alt="R3UDK double coaxial dipole, with both coils and cable dimensions" loading="lazy" decoding="async"><figcaption>R3UDK double coaxial dipole layout</figcaption></figure>
         </div>
       </div>
+    </section>
+    <section class="chapter" id="l-network" aria-labelledby="l-network-title">
+      <h2 id="l-network-title">L-network matching</h2>
+      <p>Open <strong>Tools → L-network matching</strong>. Calculate an ideal network to match a complex load at one operating frequency, for example to a 50 Ω feed line.</p>
+      <ol>
+        <li>Enter the frequency, load resistance R, signed reactance X, and target resistance. Tap Calculate. Each result shows which component is in series and which side carries the shunt.</li>
+        <li>In S1P measurements, select a point on the active trace and tap Match this point with an L-network. Confirm replacing the frequency and load. The target resistance stays as entered. If the plane is unknown, the calculation still refers to the plane where the reading was taken.</li>
+        <li>For a 36 Ω load at 14.15 MHz and a 50 Ω target, the choices are 0.25251 µH / 140.28 pF or 501.01 pF / 0.90182 µH. For 13.36 − j5.88 Ω at 28.5 MHz and the same target, the choices are 0.15639 µH / 184.96 pF or 343.76 pF / 0.16861 µH. Each pair lists the series component first. The shunt is on the input side in both examples.</li>
+        <li>The calculation assumes ideal components at the operating frequency. Check the built network at the same measurement plane.</li>
+      </ol>
+      <figure><img src="images/l-network-topologies.svg" width="480" height="220" alt="Two circuits from input on the left to load on the right. The upper shunt is before the series component, the lower shunt is after it." loading="lazy"><figcaption>Shunt on the input side or load side</figcaption></figure>
     </section>
     <section class="chapter" id="swr" aria-labelledby="swr-title">
       <h2 id="swr-title">SWR and reflection</h2>

@@ -6,6 +6,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -23,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -212,6 +216,7 @@ private fun CoaxGuideTuning(onOpenMeasurements: (() -> Unit)?, onOpenFeedline: (
         R.string.coax_guide_tune_3, R.string.coax_guide_tune_seal, R.string.coax_guide_tune_4).forEachIndexed { index, step ->
         Text("${index + 1}. ${stringResource(step)}", style = MaterialTheme.typography.bodyMedium)
     }
+    CoaxGuideSmithRegions()
     HelpText(R.string.coax_guide_tune_feeder_check)
     if (onOpenMeasurements != null) {
         TextButton(onOpenMeasurements, Modifier.testTag("coax-guide-open-measurements")) {
@@ -220,6 +225,52 @@ private fun CoaxGuideTuning(onOpenMeasurements: (() -> Unit)?, onOpenFeedline: (
     }
     TextButton(onOpenFeedline, Modifier.testTag("coax-guide-open-feedline")) {
         Text(stringResource(R.string.feedline_title))
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CoaxGuideSmithRegions() {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var select433 by rememberSaveable { mutableStateOf(false) }
+    var zoomed by rememberSaveable { mutableStateOf(false) }
+    val disclosure = stringResource(if (expanded) R.string.jpole_expanded else R.string.jpole_collapsed)
+    TextButton(
+        onClick = { expanded = !expanded },
+        modifier = Modifier.fillMaxWidth().testTag("coax-smith-toggle").semantics {
+            heading()
+            stateDescription = disclosure
+        },
+    ) { Text(stringResource(R.string.coax_smith_title)) }
+    if (expanded) {
+        val legend = if (select433) R.string.coax_smith_433_note else R.string.coax_smith_145_note
+        SmithPanel {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !select433, onClick = { select433 = false },
+                    modifier = Modifier.testTag("coax-smith-145"),
+                    label = { Text(stringResource(R.string.coax_smith_145)) },
+                )
+                FilterChip(
+                    selected = select433, onClick = { select433 = true },
+                    modifier = Modifier.testTag("coax-smith-433"),
+                    label = { Text(stringResource(R.string.coax_smith_433)) },
+                )
+                FilterChip(
+                    selected = zoomed, onClick = { zoomed = !zoomed },
+                    modifier = Modifier.testTag("coax-smith-zoom"),
+                    label = { Text(stringResource(R.string.coax_smith_zoom)) },
+                )
+            }
+            SmithSwrRegionGraphic(
+                minimumSwr = if (select433) null else 1.15,
+                maximumSwr = if (select433) 2.5 else 1.20,
+                zoomed = zoomed,
+                description = stringResource(legend),
+            )
+            HelpText(legend)
+            HelpText(R.string.coax_smith_phase)
+        }
     }
 }
 
