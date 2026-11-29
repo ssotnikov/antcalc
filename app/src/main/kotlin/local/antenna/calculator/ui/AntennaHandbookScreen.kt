@@ -15,7 +15,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,10 +59,12 @@ internal fun AntennaHandbookScreen(onOpenDipole: () -> Unit) {
             .padding(20.dp).testTag("antenna-handbook"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        OutlinedTextField(
-            value = query, onValueChange = { query = it.take(100) },
+        ProjectSearchField(
+            query = query,
+            onQueryChange = { query = it },
+            label = R.string.handbook_search,
             modifier = Modifier.fillMaxWidth().testTag("handbook-search"),
-            label = { Text(stringResource(R.string.handbook_search)) }, singleLine = true,
+            maxLength = 32,
         )
         HandbookFilter(R.string.handbook_family, families, family) { family = it }
         HandbookFilter(R.string.handbook_band, bands, band) { band = it }

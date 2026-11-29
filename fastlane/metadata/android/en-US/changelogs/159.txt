@@ -1,0 +1,1 @@
+The antenna handbook now uses the same search field as Projects, with a button to clear the query.
