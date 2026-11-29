@@ -33,6 +33,7 @@
     <string name="handbook_dipole_search">Dipole, symmetric dipole, centre-fed dipole, полуволновый диполь</string>
     <string name="handbook_dipole_summary">Two equal arms, center feed</string>
     <string name="handbook_dipole_intro">A simple balanced radiator for one operating band. Its two arms are each about a quarter wavelength long, with the feedpoint at the center.</string>
+    <string name="handbook_dipole_illustration_description">A horizontal wire dipole outdoors. Two arms extend from the center feedpoint, with a feedline descending from it.</string>
     <string name="handbook_dipole_feed">Connect one feed conductor to each arm. With a coaxial feedline, a current choke near the center helps reduce RF current on the outside of the shield.</string>
     <string name="handbook_dipole_dimensions">Start with L ≈ kλ/2 for the two arms, excluding the feed gap, and L/2 for each arm. Wavelength in metres is approximately 300/f, with f in MHz. For a thin-wire HF dipole, start around k ≈ 0.95 and leave a trimming allowance.</string>
     <string name="handbook_dipole_example">Book example at 145 MHz. The total resonant length is about 960 mm for a 25 mm aluminium tube and 977 mm for a 10 mm tube. These values are for a single bare element clear of nearby objects.</string>

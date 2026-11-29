@@ -1,5 +1,6 @@
 package local.antenna.calculator.ui
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -33,6 +34,7 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         search.performTextReplacement("диполь")
         compose.onNodeWithTag("handbook-open-dipole").performScrollTo().performClick()
 
+        compose.onNodeWithTag("handbook-dipole-illustration").assertIsDisplayed()
         compose.onNodeWithTag("handbook-toggle-sources").performScrollTo().performClick()
         compose.onNodeWithTag("handbook-book-source").performScrollTo().assertTextContains("Ротхаммель", substring = true)
         compose.onNodeWithTag("handbook-open-sizing").performScrollTo().performClick()
