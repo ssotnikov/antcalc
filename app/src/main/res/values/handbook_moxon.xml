@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_moxon_title">Moxon antenna</string>
+    <string name="handbook_moxon_summary">Two bent elements and two side gaps</string>
+    <string name="handbook_moxon_search">moxon rectangle les moxon g6xn vk2abq</string>
+    <string name="handbook_moxon_illustration_description">A two-element Moxon antenna on a mast above a rocky coast.</string>
+    <string name="handbook_moxon_intro">A directional antenna with two parallel elements. The driven element is fed at the center and couples to a passive reflector. Their ends bend towards each other and are separated by two small gaps. Together they form an almost closed rectangle.</string>
+    <string name="handbook_moxon_scenarios">Use it for directional links at fixed or portable stations where rotation clearance is limited. HF builds can use wire on insulating spreaders, while VHF builds can use rigid rods on insulated mounts.</string>
+    <string name="handbook_moxon_frequencies">Example frequencies for separate builds include 14.2 and 28.5 MHz on HF, 50 and 146 MHz on VHF, and 435 MHz on the 70 cm band. Choose dimensions and element diameter for the intended frequency.</string>
+    <string name="handbook_moxon_advantages">Bent ends reduce the span compared with a straight-element two-element Yagi. The geometry can be designed for a 50-ohm coax feed and rearward rejection.</string>
+    <string name="handbook_moxon_drawbacks">The support must keep the two gaps equal. Gap size, conductor diameter and nearby metal affect feedpoint impedance and rear rejection. The lowest SWR and strongest rear rejection may occur at different frequencies.</string>
+    <string name="handbook_moxon_geometry">Top view. A is the width, B the driven-element tail, C each tip gap, D the reflector tail and E the overall depth. The arrow points from reflector to driven element, in the direction of the main lobe.</string>
+    <string name="handbook_moxon_feed">Connect the coax across the split at the center of the driven element. The reflector is electrically continuous. Fit a 1:1 current choke intended for the operating frequency near the feedpoint to reduce current on the outside of the shield.</string>
+    <string name="handbook_moxon_dimensions">Depth E = B + C + D. The conductor paths are approximately A + 2B for the driven element and A + 2D for the reflector. Allow for the center feed gap and bend radius when marking stock, especially rigid rod.</string>
+    <string name="handbook_moxon_example">Example. For 146 MHz and a round 4.7625 mm conductor, the app’s calculator gives A ≈ 737.4 mm, B ≈ 96.6 mm, C ≈ 35.5 mm, D ≈ 142.0 mm and E ≈ 274.1 mm. These are starting dimensions from a model with constant conductor diameter.</string>
+    <string name="handbook_moxon_material">Recheck the geometry if you change the diameter, cross section or use telescoping tubing. Published designs for the same frequency can have different dimensions.</string>
+    <string name="handbook_moxon_pattern">Conceptual pattern cut with the main lobe on the driven-element side. Compare forward and rear signal levels on the same frequency and with the same polarization. SWR describes the match and does not determine rear rejection.</string>
+    <string name="handbook_moxon_step_one">Mark the driven element and reflector from the chosen calculation or design. Make both bends symmetrical on each element and secure the two elements parallel in the same plane.</string>
+    <string name="handbook_moxon_step_two">Hold both gaps equal with insulating spacers. Connect the feedline at the driven-element center, provide strain relief, and check the gaps after tightening the mounts.</string>
+    <string name="handbook_moxon_step_three">Once mounted, measure SWR and feedpoint impedance across the band. Check reception of a stable signal after turning the antenna 180°. Change one dimension at a time, symmetrically on both sides.</string>
+    <string name="handbook_moxon_limits">Calculated dimensions depend on the conductor model. A nearby mast, roof or antenna can change the result. For vertical polarization, orient the elements vertically and check the effects of the mast and cable routing.</string>
+    <string name="handbook_moxon_practical">The VK2ABQ square was a predecessor of the Moxon rectangle. The rectangular proportions and separately chosen tip gaps give a different coupling geometry.</string>
+    <string name="handbook_moxon_wikipedia">Wikipedia, “Moxon antenna”, layout and relation to VK2ABQ</string>
+    <string name="handbook_moxon_cebik_review">L. B. Cebik (W4RNL). The Moxon Rectangle: A Review, origins and directional pattern</string>
+    <string name="handbook_moxon_cebik_model">L. B. Cebik (W4RNL). Designing Moxon Rectangles by Equation and by Model, geometry calculation</string>
+    <string name="handbook_moxon_cebik_build">L. B. Cebik (W4RNL). Building a 2-Meter Moxon, construction for the 2 m band</string>
+    <string name="handbook_moxon_pages">Vol. 1, § 18.8.4, pp. 321–323, fig. 18.41, the predecessor VK2ABQ design.</string>
+</resources>

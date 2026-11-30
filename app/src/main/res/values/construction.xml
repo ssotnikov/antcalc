@@ -31,7 +31,7 @@
     <string name="construction_yagi_assembly_title">Assemble on the boom</string>
     <string name="construction_yagi_assembly">Slide the mounts onto the tube and place the elements at the positions in the table. Loosen the knobs to fit or remove elements. Keep the rods centred, retain the cable in its holders and place the rear mast bracket roughly 20 cm behind the reflector. Leave the element mounts movable for the first measurement.</string>
     <string name="construction_yagi_check_title">Check with a NanoVNA</string>
-    <string name="construction_yagi_check">Check the connections before transmitting. Before drilling the boom, measure SWR and impedance near 145 MHz in the intended mounting configuration. The source shows the author’s measurements. In AntCalc, you can open an exported S1P trace with the “%1$s” tool.</string>
+    <string name="construction_yagi_check">Check the connections before transmitting. Before drilling the boom, measure SWR and impedance near 145 MHz in the intended mounting configuration. The source shows the author’s measurements. In the app, you can open an exported S1P trace with the “%1$s” tool.</string>
     <string name="construction_yagi_finish_title">Secure and pack the antenna</string>
     <string name="construction_yagi_finish">After checking the measurements, drill through the holder holes and secure the holders with the printed pins. Leave only 1–1.5 mm of pin protruding inside the tube so that the elements can be stored in it. Fit the short front cap and the tethered rear cap. Remove the centre clamps when they are unused.</string>
     <string name="construction_yagi_variants_title">Other versions</string>

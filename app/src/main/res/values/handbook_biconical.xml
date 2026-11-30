@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_biconical_title">Biconical antenna</string>
+    <string name="handbook_biconical_search">bicone bicon cage dipole</string>
+    <string name="handbook_biconical_summary">Two conical arms fed at their tips</string>
+    <string name="handbook_biconical_illustration_description">A vertical biconical antenna on a test pad next to a birch grove.</string>
+    <string name="handbook_biconical_intro">Two conductive cones face tip to tip. Feed connects across an insulated gap between the tips. The flared dipole arms can make the input impedance more consistent over a band than in a thin dipole.</string>
+    <string name="handbook_biconical_scenarios">Applications include broadband monitoring, radiated emissions measurements, and immunity testing with a suitable power-rated antenna. A vertical installation can receive signals from different azimuths.</string>
+    <string name="handbook_biconical_frequencies">The usable band is design-specific. For example, the ETS-Lindgren 3110C is a 30–300 MHz measurement antenna for reception. HF designs are larger, and UHF builds generally use shorter cone arms.</string>
+    <string name="handbook_biconical_advantages">Broad coverage with one feedpoint. Identical arms simplify symmetric mounting. Rod cages reduce weight and wind loading compared to solid shells.</string>
+    <string name="handbook_biconical_drawbacks">Wide rims take up space, while feed gap, cable routing and supports affect the result. Field strength at the low end can be limited for a given input power. Measurements require a calibrated antenna factor.</string>
+    <string name="handbook_biconical_pages">Vol. 1, § 10.6.1, pp. 193–195, Figs. 10.40–10.41, biconical dipole.\nVol. 1, § 19.7.3, pp. 402–403, related W5WEU vertical construction.</string>
+    <string name="handbook_biconical_wikipedia">Wikipedia, “Biconical antenna”, structure and applications</string>
+    <string name="handbook_biconical_ets">ETS-Lindgren. 3110C measurement antenna, frequency range and calibration</string>
+    <string name="handbook_biconical_nist">National Bureau of Standards. Capacitor Type Biconical Antennas, impedance analysis</string>
+    <string name="handbook_biconical_geometry">Side view. The two conical arms are identical. h is one cone’s axial height, and g is the tip gap. The dot between the tips marks the feedpoint. A rod cage may use a continuous rim at its wide end.</string>
+    <string name="handbook_biconical_connections">Feed connects between the cone tips. The coax entry is shown to the right. Place the transition at the gap and keep the mast or transition housing from shorting the arms.</string>
+    <string name="handbook_biconical_feed">For a coaxial feed use a broadband balanced transition. Choose any impedance transformation ratio from the antenna impedance over the working band. Secure the cable near the center and route it away from the axis where practical.</string>
+    <string name="handbook_biconical_dimensions">Specify each cone’s axial height h, rim radius r, full opening angle α, and tip gap g. Geometry gives r = h × tan(α/2). The overall axial span is 2h + g. For cages, also specify rod count, diameter and spacing, plus rim shape.</string>
+    <string name="handbook_biconical_example">Geometry example. With h = 350 mm and full angle α = 90°, rim radius is 350 mm, diameter is 700 mm, and slant length is about 495 mm. A 10 mm gap gives an overall axial span of 710 mm. This example checks the geometry. Determine the operating band separately.</string>
+    <string name="handbook_biconical_impedance">In the ideal infinite-cone model, the characteristic impedance depends on opening angle. Arm length, tip gap and feed structure affect the measured impedance of a real antenna. Use a finite-cone model or measurements to assess bandwidth.</string>
+    <string name="handbook_biconical_pattern">Conceptual elevation view for a symmetric installation near the low end of the operating band. Radiation is stronger broadside. With a vertical axis, polarization near the horizon is vertical. The pattern can change at higher frequencies.</string>
+    <string name="handbook_biconical_step_one">Build two matching cages from conductive rods. Space the rods evenly around each rim and check continuity to the corresponding feed terminal.</string>
+    <string name="handbook_biconical_step_two">Bring the tips together on a rigid insulating support, set the gap, and connect the feed transition. Secure the antenna and feedline so their relationship stays fixed when rotating or changing polarization.</string>
+    <string name="handbook_biconical_step_three">Sweep SWR and impedance over the intended band in the working setup. Then move the cable near the antenna. A noticeable change in the trace calls for a check of routing, balance and supports.</string>
+    <string name="handbook_biconical_limits">Check match, pattern and antenna factor separately. Good SWR alone does not establish the receiving system’s sensitivity or the field produced when transmitting.</string>
+    <string name="handbook_biconical_practical">A discone replaces one cone with a disk. A conical monopole uses ground or radials as the other feed terminal. The diagram here is for a balanced antenna with two separate arms.</string>
+</resources>

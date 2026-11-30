@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hb9cv_summary">Two driven elements with phased feeding</string>
+    <string name="handbook_hb9cv_search">hb9cv baumgartner swiss beam phased array</string>
+    <string name="handbook_hb9cv_illustration_description">Two parallel aluminium elements of unequal length on a short boom against an alpine backdrop.</string>
+    <string name="handbook_hb9cv_intro">A directional antenna developed by Rudolf Baumgartner (HB9CV). Two elements of unequal length share a short boom. A phasing line feeds both, reinforcing forward radiation and reducing rearward radiation.</string>
+    <string name="handbook_hb9cv_scenarios">Use it for directional VHF/UHF links, radio direction finding and portable operation. The short boom is convenient to point by hand. Separate HF builds can serve fixed long-distance stations.</string>
+    <string name="handbook_hb9cv_frequencies">Typical VHF and UHF designs are around 145 and 435 MHz. Separate versions exist for 50 MHz and HF, for example at 28.5 MHz. Choose dimensions and a feed arrangement for the target frequency.</string>
+    <string name="handbook_hb9cv_advantages">A short boom provides directivity with two elements. Rotating the antenna changes the polarization set by the orientation of the elements.</string>
+    <string name="handbook_hb9cv_drawbacks">Element spacing, tap positions and phasing-line clearances need care. Nearby metal and changes to the feed can affect matching and rear rejection.</string>
+    <string name="handbook_hb9cv_pages">Vol. 1, § 14.2.2, pp. 248–251, figs. 14.12–14.13.\nVol. 2, § 23.1.2, pp. 42–44, figs. 23.2–23.3.</string>
+    <string name="handbook_hb9cv_wikipedia">Wikipedia, “HB9CV-Antenne” (German)</string>
+    <string name="handbook_hb9cv_geometry">Top view. The shorter front element is above the longer rear element. The arrow points along the main lobe. Dots mark where the phasing line joins the two elements. The sketch illustrates the phasing principle.</string>
+    <string name="handbook_hb9cv_feed">The classic design spaces the element centers about λ/8 apart. Crossing the connections reverses phase by 180°, and an electrically λ/8 phasing line contributes about 45° of delay. This gives about 225° of rear-element delay relative to the front under that convention. In the coax-fed gamma-matched version, a series capacitor compensates residual inductance.</string>
+    <string name="handbook_hb9cv_two_meter">In one 2 m design, the coax center goes through a trimmer to the feed junction and the shield connects to the metal boom. About 12 pF is an example for the adjusted version. Other layouts can need different tap lengths and capacitance.</string>
+    <string name="handbook_hb9cv_seventy_centimeter">In a separate 70 cm design, width is about 350 mm. The phasing conductor runs about 3 mm clear of the elements and boom, and the series capacitance is around 4 pF. These values belong to that build.</string>
+    <string name="handbook_hb9cv_example">Example from the app’s 3G‑Aerial model at 145 MHz. The rear element is 1018.9 mm, the front is 906.7 mm and center spacing is 206.6 mm. Gamma arms are 186.7 and 176.8 mm, the surface clearance is 6.3 mm and the starting capacitance is 15.9 pF. Changing the frequency scales lengths, diameters and clearance.</string>
+    <string name="handbook_hb9cv_pattern">Conceptual azimuth pattern with horizontal elements. Forward is to the right, toward the shorter element. The rear pattern depends on the build, frequency and surroundings. The sketch has no gain scale.</string>
+    <string name="handbook_hb9cv_step_one">Choose one design and make both elements from the same drawing. Mark center-to-center spacing on the boom and locate the gamma contacts.</string>
+    <string name="handbook_hb9cv_step_two">Build the phasing line and feed using the same plan. Secure the insulating supports, maintain the specified clearance and relieve feedline strain.</string>
+    <string name="handbook_hb9cv_step_three">After mounting, measure SWR and complex impedance at the target frequency and across the required band. On a gamma-matched version, adjust the contacts and series capacitor using measurements. Then compare forward and rear reception separately with the same polarization and source distance.</string>
+    <string name="handbook_hb9cv_limits">SWR describes matching. Gain and front-to-back ratio require separate measurements or a verified model. Compare with a Yagi under the same conditions and with the same gain reference.</string>
+    <string name="handbook_hb9cv_practical">Recheck the match and pattern if the tube diameter, clearance, phasing-line routing or mast position changes. Choose the profile that matches your build in the app’s calculator.</string>
+    <string name="handbook_hb9cv_baumgartner">Rudolf Baumgartner (HB9CV). Die HB9CV Richtstrahlantenne, Czech translation of the author’s guide</string>
+    <string name="handbook_hb9cv_aerial">3G‑Aerial. HB9CV calculator and HFSS model plots</string>
+    <string name="handbook_hb9cv_cebik">L. B. Cebik (W4RNL). The HB9CV Phased Array and Gain Comparisons</string>
+</resources>

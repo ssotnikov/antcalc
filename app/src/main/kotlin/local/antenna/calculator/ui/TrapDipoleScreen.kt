@@ -269,7 +269,7 @@ private fun TrapDiagram(profile: Profile, band: Band) {
 }
 
 @Composable
-private fun TrapCircuitDiagram(coaxial: Boolean) {
+internal fun TrapCircuitDiagram(coaxial: Boolean) {
     val conductor = MaterialTheme.colorScheme.secondary
     val accent = MaterialTheme.colorScheme.tertiary
     val description = stringResource(if (coaxial) R.string.trap_coax_wiring else R.string.trap_lc_wiring)

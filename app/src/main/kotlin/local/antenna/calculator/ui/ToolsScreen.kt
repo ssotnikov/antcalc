@@ -8,8 +8,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
@@ -37,6 +41,7 @@ internal fun ToolsScreen(
             .verticalScroll(scroll, overscrollEffect = null).padding(20.dp).testTag("tools-cards"),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (onOpenJournal != null) ProjectsToolCard(onOpenJournal)
+            if (onOpenHandbook != null) HandbookToolCard(onOpenHandbook)
             ToolCard(R.string.antenna_parameter_tools, R.string.antenna_parameter_tools_hint,
                 "open-antenna-parameter-tools", onOpenAntennaCalculations, opensChildCards = true)
             if (onOpenConstruction != null) ToolCard(R.string.construction_title, R.string.construction_hint,
@@ -48,8 +53,6 @@ internal fun ToolsScreen(
             ToolCard(R.string.smith_title, R.string.smith_description, "open-smith-chart", onOpenSmithChart)
             ToolCard(R.string.cable_title, R.string.cable_description, "open-cable", onOpenCable)
             if (onOpenFeedline != null) ToolCard(R.string.feedline_title, R.string.feedline_intro, "open-feedline", onOpenFeedline)
-            if (onOpenHandbook != null) ToolCard(R.string.antenna_handbook_title, R.string.handbook_tool_description,
-                "open-antenna-handbook", onOpenHandbook, opensChildCards = true)
             if (onOpenAdditional != null) ToolCard(R.string.additional_tools, R.string.bandwidth_additional_tools,
                 "open-additional-tools", onOpenAdditional, opensChildCards = true, highlighted = true)
         }
@@ -164,6 +167,66 @@ private fun ProjectsToolCard(onClick: () -> Unit) {
                 Text(stringResource(R.string.journal_tools_hint), style = MaterialTheme.typography.bodyMedium)
             }
             Icon(painterResource(R.drawable.ic_chevron_end), contentDescription = null, tint = colors.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun HandbookToolCard(onClick: () -> Unit) {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val start = if (dark) Color(0xFF24243A) else Color(0xFFF4F1FC)
+    val end = if (dark) Color(0xFF342C4F) else Color(0xFFE5DFF7)
+    val border = if (dark) Color(0xFF746595) else Color(0xFF9D8DC3)
+    val title = if (dark) Color(0xFFE0D3FF) else Color(0xFF3C286A)
+    val body = if (dark) Color(0xFFE0D8ED) else Color(0xFF3D3451)
+    val wave = if (dark) Color(0xFFC7B0FF).copy(alpha = 0.22f)
+        else Color(0xFF5B3E9A).copy(alpha = 0.19f)
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.outlinedCardColors(containerColor = start),
+        border = BorderStroke(1.dp, border),
+    ) {
+        Row(
+            Modifier.fillMaxWidth()
+                .drawWithCache {
+                    val gradient = Brush.linearGradient(
+                        listOf(start, end),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.width * 0.364f),
+                    )
+                    val waveWidth = minOf(size.width * 0.54f, 190.dp.toPx())
+                    val waveLeft = size.width - waveWidth
+                    val waveFade = Brush.horizontalGradient(
+                        listOf(Color.Transparent, wave),
+                        startX = waveLeft,
+                        endX = waveLeft + waveWidth * 0.65f,
+                    )
+                    val center = Offset(size.width, size.height * 0.8f)
+                    val spacing = 25.dp.toPx()
+                    val waveStroke = Stroke(2.dp.toPx())
+                    onDrawBehind {
+                        drawRect(gradient)
+                        var radius = 16.5.dp.toPx()
+                        val maxRadius = Offset(waveWidth, center.y).getDistance()
+                        while (radius <= maxRadius + waveStroke.width) {
+                            drawCircle(waveFade, radius, center, style = waveStroke)
+                            radius += spacing
+                        }
+                    }
+                }
+                .testTag("open-antenna-handbook")
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.antenna_handbook_title), style = MaterialTheme.typography.titleLarge,
+                    color = title)
+                Text(stringResource(R.string.handbook_tool_description), style = MaterialTheme.typography.bodyMedium,
+                    color = body)
+            }
+            Icon(painterResource(R.drawable.ic_chevron_end), contentDescription = null, tint = title)
         }
     }
 }

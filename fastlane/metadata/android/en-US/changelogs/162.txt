@@ -1,0 +1,1 @@
+The antenna handbook now covers 33 designs, up from 2. Cards are grouped by family and include thumbnails, illustrations, feed diagrams and tuning examples. The handbook entry now sits after Projects and tuning journals in Tools.

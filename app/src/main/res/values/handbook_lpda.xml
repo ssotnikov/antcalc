@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_lpda_title">Log-periodic dipole array (LPDA)</string>
+    <string name="handbook_lpda_search">log periodic dipole array lpda log periodic aerial</string>
+    <string name="handbook_lpda_summary">Dipole array with scaled lengths and spacing</string>
+    <string name="handbook_lpda_illustration_description">Tubular log-periodic array on a mast above the Baltic coast.</string>
+    <string name="handbook_lpda_intro">A row of parallel dipoles on a two-conductor boom. Their lengths and spacing decrease towards the front. All dipoles are connected to the feed line. As frequency increases, the active region moves towards the shorter elements.</string>
+    <string name="handbook_lpda_scenarios">Useful for broadband directional reception or transmission, including measurements, monitoring and communication across several nearby bands with one antenna. Orient the elements for the desired polarization.</string>
+    <string name="handbook_lpda_frequencies">LPDAs are used at HF, VHF and UHF. Design the antenna for a specified band. HF builds need room for the longest elements. A VHF design example for 140–148 MHz appears below.</string>
+    <string name="handbook_lpda_advantages">One directional antenna can retain a useful match and similar pattern over a wide band. The active region moves with frequency without mechanical adjustment.</string>
+    <string name="handbook_lpda_drawbacks">The geometry, alternating dipole connections and insulation between the two boom conductors require care. The low end determines the overall size. Match or pattern can degrade at the band edges.</string>
+    <string name="handbook_lpda_pages">Vol. 1, § 18.12.2, pp. 341–347, log-periodic dipole arrays.\nVol. 2, § 26.6, pp. 155–158, Figs. 26.40–26.43.</string>
+    <string name="handbook_lpda_wikipedia">Wikipedia, “Log-periodic antenna”, LPDA construction</string>
+    <string name="handbook_lpda_carrel">Robert L. Carrel. The Design of Log-Periodic Dipole Antennas, active region and design</string>
+    <string name="handbook_lpda_isbell">D. E. Isbell. Log Periodic Dipole Arrays, original paper and measurements</string>
+    <string name="handbook_lpda_geometry">Top view. Long elements are on the left. Short elements, the feedpoint and the main radiation direction are on the right. The outline shows the decreasing span. Element count is schematic.</string>
+    <string name="handbook_lpda_connections">Connections for three adjacent dipoles. The middle element’s arms connect to opposite boom conductors relative to its neighbors. The two dots at right mark the line input. The crossing is not an electrical junction.</string>
+    <string name="handbook_lpda_feed">Feed at the short-element end. In a metal build the two boom tubes form a balanced transmission line. Coax can run inside one tube and connect at the front according to the chosen design. Boom impedance depends on tube cross section and spacing. Select the coax transition for the input impedance of the complete antenna.</string>
+    <string name="handbook_lpda_ratios">Let Lₙ be the full dipole length and Sₙ the spacing to the next, shorter element. Then Lₙ₊₁ = τ × Lₙ and, for the same geometry, Sₙ = 2σ × Lₙ. The scale factor τ is below one. The relative spacing σ affects the boom length and pattern.</string>
+    <string name="handbook_lpda_example">Example for 140–148 MHz. A design with τ = 0.963 and σ = 0.178 uses eight dipoles. The first and last are 1072 mm and 822 mm long. First and last spacings are 381 mm and 304 mm. The span between the end element axes is 2.389 m. These are dimensions of the design example.</string>
+    <string name="handbook_lpda_active_region">The active region spans several dipoles. Allow a margin beyond the operating band edges when selecting the number of elements. The longest-to-shortest element length ratio describes geometry and does not by itself specify usable bandwidth.</string>
+    <string name="handbook_lpda_pattern">Conceptual cut. The main lobe points along the boom towards the short end. Dipole orientation sets polarization. At the band edges compare beamwidth, back radiation and match.</string>
+    <string name="handbook_lpda_step_one">Mark element axis locations and lengths. Make two equal halves at each position. Build the boom with insulating spacers and maintain the specified spacing.</string>
+    <string name="handbook_lpda_step_two">Connect the halves alternately and check the connections against the layout. Secure the feedline and avoid accidental contact between the boom conductors and mast.</string>
+    <string name="handbook_lpda_step_three">Sweep SWR across the band. Compare front and back signals at the low, middle and high frequencies without changing the test setup. Repeat after changing the feed or mounting.</string>
+    <string name="handbook_lpda_limits">Element ratios define the starting geometry. Actual SWR, gain and pattern also depend on element diameter, boom line, feedpoint, mount and surroundings.</string>
+    <string name="handbook_lpda_practical">If SWR looks acceptable but the forward signal shows little advantage, check the alternating connections, polarization and mast placement. Estimating gain requires a separate model or comparison with a reference antenna.</string>
+</resources>

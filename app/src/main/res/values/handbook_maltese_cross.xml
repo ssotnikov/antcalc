@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_maltese_cross_title">Maltese cross antenna</string>
+    <string name="handbook_maltese_cross_search">maltese cross square loop brown square radiator shorted stub</string>
+    <string name="handbook_maltese_cross_summary">Four sides of a square and four tuning stubs</string>
+    <string name="handbook_maltese_cross_illustration_description">A horizontal square radiator with four diagonal stubs above frozen Lake Baikal.</string>
+    <string name="handbook_maltese_cross_intro">A horizontal square made of four half-wave radiator sides. At the corners, adjacent sides are coupled through shorted quarter-wave two-wire stubs. The arrangement produces a nearly omnidirectional azimuth pattern with horizontal polarization near the horizon.</string>
+    <string name="handbook_maltese_cross_scenarios">For terrestrial reception and VHF or UHF contacts with horizontally polarized stations on multiple bearings. Stacked broadcast designs were used for coverage around the mast with radiation concentrated near the horizon.</string>
+    <string name="handbook_maltese_cross_frequencies">VHF and UHF. Separate amateur-band designs are published for 145 MHz (2 m) and 432 MHz (70 cm). Measure the usable bandwidth after tuning the assembled antenna.</string>
+    <string name="handbook_maltese_cross_advantages">Covers bearings around the mast without rotation. Sliding bars let you adjust the stubs’ electrical lengths. A tap on one stub can be selected for a balanced feedline.</string>
+    <string name="handbook_maltese_cross_drawbacks">The four stubs are coupled. Moving one shorting bar affects the other elements and can change the azimuth pattern. Rigid mounting and repeatable gaps are needed.</string>
+    <string name="handbook_maltese_cross_pages">Vol. 2, § 25.2.5, pp. 120–122, Figs. 25.22–25.24.</string>
+    <string name="handbook_maltese_cross_wikipedia">Wikipedia, “Stub (electronics)”, shorted transmission-line behavior</string>
+    <string name="handbook_maltese_cross_patent">George H. Brown, U.S. patent US2207781A, square radiator and phasing</string>
+    <string name="handbook_maltese_cross_taylor">John P. Taylor, Electronics, March 1945, measuring and tuning the WBRL square array</string>
+    <string name="handbook_maltese_cross_geometry">Top view. Four outer sides form the square. At each corner the adjacent sides continue as a separate pair of parallel conductors pointing towards the mast. The short line across the pair is the shorting bar. The center square denotes the mast. Beyond the bars the conductors continue to the mast.</string>
+    <string name="handbook_maltese_cross_connections">One stub enlarged. At left the conductors continue to two sides of the square. The bar on the right shorts the stub. Two dots at the same position along the conductors show the balanced feed tap.</string>
+    <string name="handbook_maltese_cross_feed">The shorted stubs set the current phase in adjacent sides of the square. Adjust the stub lengths to the shorting bars for resonance. Connect the balanced feedline to the two conductors of one stub, at equal distances from its shorting bar. Starting tap positions are published for a 240 Ω line.</string>
+    <string name="handbook_maltese_cross_dimensions">145 MHz example. The outer square side is 1015 mm. The 20 mm stub conductor spacing is a guide. For 240 Ω feedline, the initial tap is approximately midway along the tuned stub.</string>
+    <string name="handbook_maltese_cross_example">432 MHz example. The outer square side is 330 mm and the stub spacing guide is 20 mm. The published 240 Ω feed tap is about 100 mm from the shorting bar. Refine it on the finished antenna.</string>
+    <string name="handbook_maltese_cross_scaling">Both drawings show a 10 mm bend radius. The construction describes 6 mm copper rod. The 2 m version can also use 8–12 mm aluminum rod.</string>
+    <string name="handbook_maltese_cross_pattern">Conceptual azimuth cut. Geometric symmetry helps keep the pattern even. Check shorting-bar settings both for resonance and for level variation on different bearings.</string>
+    <string name="handbook_maltese_cross_step_one">Choose one dimension set. Bend four identical sides and align the outer square. Check that all four stubs have equal conductor gaps.</string>
+    <string name="handbook_maltese_cross_step_two">Set the shorting bars at equal distances from their corresponding corners. Move them symmetrically while tuning and check resonance of the assembled square after each change.</string>
+    <string name="handbook_maltese_cross_step_three">Find the tap position for the selected balanced line. Secure the feedline and measure SWR and levels on several bearings at the installation site.</string>
+    <string name="handbook_maltese_cross_limits">A coaxial feed must account for both balance and impedance transformation. The 240 Ω line tap is a starting point for the published configuration.</string>
+    <string name="handbook_maltese_cross_practical">The two-bay 432 MHz version has its own interconnecting line and feed junction. Check spacing, coupling and elevation pattern for the complete stack.</string>
+</resources>

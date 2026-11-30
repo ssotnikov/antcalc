@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_zs6bkw_title">ZS6BKW multiband antenna</string>
+    <string name="handbook_zs6bkw_search">zs6bkw g0gsf brian austin g5rv variant</string>
+    <string name="handbook_zs6bkw_summary">Wire doublet with a matching section for 50-ohm coax</string>
+    <string name="handbook_zs6bkw_illustration_description">ZS6BKW wire antenna with a vertical matching section over grassland in South Africa.</string>
+    <string name="handbook_zs6bkw_intro">Brian Austin’s ZS6BKW develops the G5RV layout. A two-wire section feeds two equal wire arms at their center. The span, the section’s electrical length and its characteristic impedance are chosen together for use with 50-ohm coax.</string>
+    <string name="handbook_zs6bkw_scenarios">Useful for a fixed HF station with room for about 29 m of wire and a clear route for the matching section. It can reduce the number of bands that need a tuner. Even with acceptable SWR, pattern and signal level depend on mounting height and band.</string>
+    <string name="handbook_zs6bkw_frequencies">The original design targets 40, 20, 17, 12 and 10 m. Measure SWR over the part of each band you intend to use. On 80, 30 and 15 m a tuner may be needed, subject to its impedance range and the system losses.</string>
+    <string name="handbook_zs6bkw_advantages">Five HF bands with one wire span and one feedline. The span is shorter than a full-size G5RV. Parts of the bands may be used without a tuner after checking SWR.</string>
+    <string name="handbook_zs6bkw_drawbacks">Matching depends on the paired lengths, line impedance, height and surroundings. Changing one dimension shifts the minima on several bands.</string>
+    <string name="handbook_zs6bkw_pages">Vol. 1, § 10.2.6, pp. 182–183, Fig. 10.21c</string>
+    <string name="handbook_zs6bkw_wikipedia">Wikipedia, “G5RV antenna”, impedance and variants</string>
+    <string name="handbook_zs6bkw_austin">Brian Austin, G0GSF (ZS6BKW). The ZS6BKW Antenna – from the horse’s mouth, the designer’s dimensions and results</string>
+    <string name="handbook_zs6bkw_cebik">L. B. Cebik, W4RNL. The G5RV Antenna System Re-Visited, Part 3, ZS6BKW modeling</string>
+    <string name="handbook_zs6bkw_geometry">L₁ is the full wire span. Each arm is L₁/2 and connects to one conductor of the two-wire line. The center gap separates the arms.</string>
+    <string name="handbook_zs6bkw_line">L₂ is the physical length of the two-wire section from the antenna terminals to the transition. A 50-ohm coax feedline continues from there. A 1:1 current choke can be fitted at the transition as needed.</string>
+    <string name="handbook_zs6bkw_feed">The two-wire section transforms impedance differently on each band. To substitute a line, consider both characteristic impedance and velocity factor. Correcting length for velocity factor preserves electrical length, while changing characteristic impedance also changes the match.</string>
+    <string name="handbook_zs6bkw_sizes">Brian Austin’s published example uses a 28.5 m span, or 14.25 m per arm. Target characteristic impedance is 400 ohms and physical length L₂ = 13.3 m × VF. With VF = 0.90, use 11.97 m as the starting length. Measure along the line to the terminals.</string>
+    <string name="handbook_zs6bkw_velocity">For this combination, Austin reported a horizontal installation 10 m above typical urban ground. SWR minima were near 7.10, 14.20, 18.10, 24.92 and 28.97 MHz. A minimum at these frequencies does not imply SWR below 2 over every entire band.</string>
+    <string name="handbook_zs6bkw_example">Other versions use a different span and matching-section length. Select one published combination and verify your cable parameters before cutting. Leave adjustment allowance when using a different line.</string>
+    <string name="handbook_zs6bkw_step_one">Prepare equal arms and insulators. Install clear of power lines and relieve terminal strain. Start with a horizontal installation to compare with Austin’s example.</string>
+    <string name="handbook_zs6bkw_step_two">Route the two-wire line down from the center and away from metal. Avoid coiling any excess. Secure the transition, weatherproof the connections and attach 50-ohm coax.</string>
+    <string name="handbook_zs6bkw_step_three">Before transmitting, sweep SWR across all bands of interest. Record lengths, height and measurement plane. After changing the line or span, repeat each sweep to see how the minima shift on the other bands.</string>
+    <string name="handbook_zs6bkw_limits">SWR at the transmitter can be lower because of cable attenuation. When SWR is high near the transition, check feedline losses and tuner capability. Compare readings at the same measurement plane.</string>
+    <string name="handbook_zs6bkw_practical">Radiation directions change with frequency. When choosing height and orientation, check signal levels on the desired paths, especially on the higher bands.</string>
+</resources>

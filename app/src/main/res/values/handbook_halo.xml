@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_halo_summary">A half-wave dipole bent into a circle or square</string>
+    <string name="handbook_halo_search">halo cb squalo csq-11 square round</string>
+    <string name="handbook_halo_illustration_description">A square Halo CB on low mounts above a modern camper van roof.</string>
+    <string name="handbook_halo_intro">A Halo is a half-wave dipole bent into a circle or square. Its ends sit close together with a gap between them. The feedpoint is usually on the opposite side. Halo CB is the version for the CB band.</string>
+    <string name="handbook_halo_scenarios">Mount it horizontally on a mast for contacts in several directions with horizontally polarized stations. Square Halos were also made for mounting above vehicle roofs. For local contacts with stations using vertical whips, account for the polarization mismatch.</string>
+    <string name="handbook_halo_frequencies">This card covers the 11 m band around 27 MHz. The example uses 27.185 MHz. The calculator accepts 26–28 MHz for geometry estimates. Separate Halo designs exist for 50 and 145 MHz.</string>
+    <string name="handbook_halo_advantages">Bending reduces the footprint compared with a straight dipole. A horizontal Halo is horizontally polarized and can cover several azimuths without a rotator.</string>
+    <string name="handbook_halo_drawbacks">Signal level depends on azimuth, height and nearby metal. The gap and feed assembly are sensitive to mechanical changes. Check the final match after installation.</string>
+    <string name="handbook_halo_geometry">Top view. Round Halo on the left and square Halo on the right. Measure gap g in a straight line between the tip centers. The dot opposite the gap marks the feedpoint, with the continuous radiator there representing a gamma-fed design.</string>
+    <string name="handbook_halo_gamma">Conceptual gamma-match circuit. The center conductor connects through capacitor C to the gamma rod. A shorting strap connects the rod to the radiator. The shield connects to the radiator center.</string>
+    <string name="handbook_halo_feed">The radiator remains continuous at the feedpoint in a gamma-fed design. Matching dimensions depend on tube diameter, center-to-center spacing and measured impedance. A feedline choke can reduce current on the outside of the coax shield.</string>
+    <string name="handbook_halo_dimensions">The geometry starts at about half a wavelength. The calculator uses the full centerline perimeter P including the break. For a square, side S = P/4 and conductor length L ≈ P − g. For a circle, diameter D = P/π. Subtract the arc corresponding to the gap from the circumference.</string>
+    <string name="handbook_halo_example">Example at 27.185 MHz with k = 1.02 and a 30 mm gap. Wavelength is about 11.028 m and perimeter is about 5.624 m. The square measures about 1.406 m per side, with about 5.594 m of conductor. The round version is about 1.790 m in diameter. Check the actual resonance by measurement.</string>
+    <string name="handbook_halo_material">Historical example. Cush Craft listed a 50 in (1270 mm) side for the Squalo CSQ‑11. This is the overall size of a particular factory design. Reproducing it also requires the gap, radiator details and matching dimensions.</string>
+    <string name="handbook_halo_pattern">Conceptual azimuth pattern for a horizontally mounted Halo. Radiation is spread around the plane of the element and the level varies with direction. Ground, the mast and the roof change the pattern.</string>
+    <string name="handbook_halo_step_one">Choose the shape and estimate the starting geometry. Form the radiator, check its centerline dimensions and secure the tips so they cannot touch.</string>
+    <string name="handbook_halo_step_two">Install the antenna horizontally in its operating position. Provide separate strain relief for the feedline. For mobile use, fit hardware rated for loads while driving.</string>
+    <string name="handbook_halo_step_three">Measure SWR and complex impedance across the intended band. Adjust one parameter at a time: gap, strap position or capacitance. Record the result of each adjustment.</string>
+    <string name="handbook_halo_limits">Perimeter is a marking aid. Conductor diameter, corner radius, capacitance at the gap and mounting affect electrical length. Perimeter alone cannot determine feedpoint impedance or predict SWR.</string>
+    <string name="handbook_halo_practical">RF voltage is high at the tips. Use suitable insulators and keep the gap dry and clear. Measure again after changing roof clearance, cable routing or mounting hardware.</string>
+    <string name="handbook_halo_wikipedia">Wikipedia, “Halo antenna”, arm current and comparison with loops</string>
+    <string name="handbook_halo_cebik">L. B. Cebik (W4RNL). Half-Wavelength Interrupted Loops: Their Evolution and Uses</string>
+    <string name="handbook_halo_patent">L. M. Leeds and M. W. Scheldorf. US Patent US2324462A, the bent dipole</string>
+    <string name="handbook_halo_cushcraft">Cush Craft. Squalo CSQ‑11, manufacturer advertisement in 73 magazine, August 1964, p. 13</string>
+    <string name="handbook_halo_pages">Vol. 2, § 25.2.1, pp. 116–117, figs. 25.16–25.17, Halo antenna.</string>
+</resources>

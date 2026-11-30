@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_double_quad_title">Two-element cubical quad</string>
+    <string name="handbook_double_quad_search">two element cubical quad directional square loop reflector</string>
+    <string name="handbook_double_quad_summary">Driven square loop and passive reflector</string>
+    <string name="handbook_double_quad_illustration_description">Two square wire loops on a short boom above a Karelian gorge.</string>
+    <string name="handbook_double_quad_intro">A directional antenna made of two parallel square loops. The front loop connects to the feedline. The closed rear loop acts as a reflector. The main beam follows the boom from the reflector towards the driven loop.</string>
+    <string name="handbook_double_quad_scenarios">Used for directional communication and reception on amateur bands. A 2 m version can be mounted on a portable mast. On HF, allow for loop size and wind load when choosing a support and rotator.</string>
+    <string name="handbook_double_quad_frequencies">HF and VHF. HF versions are found on the 20, 15 and 10 m bands. The sizing example below is for 144.5 MHz on the 2 m band. Determine usable bandwidth for the actual build.</string>
+    <string name="handbook_double_quad_advantages">Two loops produce a directional beam with a short boom. The elements can be made from wire. For a square loop with horizontal and vertical sides, the feedpoint position selects polarization.</string>
+    <string name="handbook_double_quad_drawbacks">Loops need rigid spreaders and accurate placement. Conductor diameter, element spacing and nearby metal affect the match. The SWR bandwidth and the bandwidth over which the desired rear rejection is maintained may differ.</string>
+    <string name="handbook_double_quad_pages">Vol. 2, § 27.3.1, pp. 168–169, Fig. 27.8.\nVol. 1, § 15.1, square loop and polarization, § 15.4.1, two-element antenna.</string>
+    <string name="handbook_double_quad_wikipedia">Wikipedia, “Quad antenna”, construction and polarization</string>
+    <string name="handbook_double_quad_cebik">L. B. Cebik, W4RNL. Common-Feed Quads, Part 1, geometry, bandwidth and pattern</string>
+    <string name="handbook_double_quad_geometry">Side view along the boom layout. The loop planes are opened out for readability. R is the closed reflector and S is the driven loop. Measure separation along the boom between the loop planes.</string>
+    <string name="handbook_double_quad_connections">Driven loop viewed from the forward direction. A feed gap at the center of the bottom side gives horizontal polarization. For vertical polarization, feed at the center of a side or rotate the assembly 90° about the boom axis.</string>
+    <string name="handbook_double_quad_feed">The 2 m example has an input resistance of about 70 Ω and uses a 75 Ω feedline with a balun. With a 50 Ω feedline, measure R and X at the feedpoint and match as needed. Balancing and impedance transformation serve different purposes.</string>
+    <string name="handbook_double_quad_dimensions">144.5 MHz example. The driven loop has a 2108 mm perimeter and 527 mm sides. The reflector has a 2312 mm perimeter and 578 mm sides. Loop spacing is 178 mm.</string>
+    <string name="handbook_double_quad_example">The published design is reported at 5 dBd gain and a 13 dB front-to-back ratio. These figures apply to that particular build.</string>
+    <string name="handbook_double_quad_scaling">For an initial rescale of this geometry to a nearby frequency f in MHz, multiply linear dimensions by 144.5/f. Account for relative conductor diameter and mounting. After construction, check impedance and SWR and measure the pattern when needed.</string>
+    <string name="handbook_double_quad_pattern">Conceptual cut through the boom axis. A rear lobe remains behind the reflector. Measure SWR and front-to-back ratio separately during tuning. Minimum SWR alone does not establish beam shape.</string>
+    <string name="handbook_double_quad_step_one">Mark the sides of both loops and bend the wire. Join the reflector ends. Leave a gap at the center of the chosen side of the driven loop and secure its terminals on an insulator.</string>
+    <string name="handbook_double_quad_step_two">Fit the loops on insulating spreaders and align the planes parallel. Check the spacing. Secure the feedline near the feedpoint, provide strain relief and route it clear of the elements.</string>
+    <string name="handbook_double_quad_step_three">Set the antenna up in its working position and sweep SWR. If adjustment is needed, change one dimension at a time. After changing reflector length or spacing, recheck both the match and the beam direction.</string>
+    <string name="handbook_double_quad_limits">Spacing affects both input impedance and pattern. Compare designs at the same height, with the same surroundings, frequency and polarization. Wire sag and flexing spreaders can change performance.</string>
+    <string name="handbook_double_quad_practical">A single full-wave quad describes one loop. A two-element quad needs dimensions for both loops and their relative placement.</string>
+</resources>

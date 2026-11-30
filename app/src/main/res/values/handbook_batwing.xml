@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_batwing_title">Batwing (superturnstile antenna)</string>
+    <string name="handbook_batwing_search">batwing superturnstile super turnstile masters rca broadcasting tv fm</string>
+    <string name="handbook_batwing_summary">Broadband wings on two orthogonal axes</string>
+    <string name="handbook_batwing_illustration_description">Three bays of a framework Batwing antenna on a mast above Saxon Switzerland’s forests and cliffs.</string>
+    <string name="handbook_batwing_intro">A broadband form of the turnstile antenna with widened planar wings. Each bay has two perpendicular radiators driven 90° apart. Near the horizon, the result is nearly omnidirectional coverage with horizontal polarization.</string>
+    <string name="handbook_batwing_scenarios">Used primarily for terrestrial television and VHF broadcasting. A single bay is the starting point for modeling. Multiple bays concentrate radiation into the desired range of elevation angles.</string>
+    <string name="handbook_batwing_frequencies">VHF and UHF. An early commercial RCA version covered the 88–108 MHz FM band. VHF and UHF television use separate designs with dimensions and phasing networks appropriate to their bands.</string>
+    <string name="handbook_batwing_advantages">Wide wings help maintain a match across a broader band than a thin dipole. An open framework of tubes and cross members reduces wind loading compared with solid panels.</string>
+    <string name="handbook_batwing_drawbacks">The design needs symmetrical geometry, accurate phasing and allowance for the mast. Unequal levels or incorrect phase between the two axes make azimuth coverage less uniform. A stack also introduces inter-bay coupling and power distribution requirements.</string>
+    <string name="handbook_batwing_pages">Vol. 2, § 25.2.7, pp. 125–126, Fig. 25.30.</string>
+    <string name="handbook_batwing_wikipedia">Wikipedia, “Batwing antenna”, construction and broadcast use</string>
+    <string name="handbook_batwing_masters_rca">R. W. Masters, RCA Broadcast News, The Super Turnstile, framework radiators and broadcast design</string>
+    <string name="handbook_batwing_patent">R. W. Masters, U.S. patent US2511931A, broadband radiator</string>
+    <string name="handbook_batwing_geometry">Front view of one planar radiator. Two wide framework wings define a central vertical slot. The conceptual feedpoint is at the slot midpoint. The second radiator uses the same geometry rotated 90° about the mast.</string>
+    <string name="handbook_batwing_connections">Top view of one bay. X and Y mark the two perpendicular radiators. The feed network supplies equal levels and a 90° phase difference.</string>
+    <string name="handbook_batwing_feed">The described planar radiator is about 70 Ω, with impedance depending on slot width. The common input also depends on the divider, matching and phasing. In a vertical stack, corresponding axes are phased between bays for the desired main-beam elevation.</string>
+    <string name="handbook_batwing_dimensions">Phasing-line example at 100 MHz. The free-space wavelength is about 3.00 m. A quarter wavelength in coax with a velocity factor of 0.66 corresponds to about 0.495 m.</string>
+    <string name="handbook_batwing_example">This length gives a quarter-wave delay at the design frequency. Check phase and amplitude at the assembled network outputs across the intended band, including connectors, the divider and the load.</string>
+    <string name="handbook_batwing_scaling">Wing dimensions, slot width and bay spacing belong to a specific design. The diagrams show relative element positions.</string>
+    <string name="handbook_batwing_pattern">Left: conceptual azimuth pattern. Right: conceptual elevation cut for an in-phase stack radiating mainly near the horizon. Bay count, spacing and phase distribution determine beamwidth and tilt.</string>
+    <string name="handbook_batwing_step_one">Choose the operating band and a single-radiator geometry. Define the wing outline, slot, materials and attachment points.</string>
+    <string name="handbook_batwing_step_two">Assemble one bay with two perpendicular axes. Measure each axis impedance and check levels and phase difference with the divider connected.</string>
+    <string name="handbook_batwing_step_three">For a multi-bay system, check bay spacing, coupling and the radiation pattern of the entire assembly. Repeat measurements with the final mast and phasing network.</string>
+    <string name="handbook_batwing_limits">Check SWR, azimuth uniformity and beam tilt separately. A favorable center-frequency measurement does not characterize the band edges.</string>
+    <string name="handbook_batwing_practical">Compare with a conventional turnstile at the same frequency and height under equivalent measurement conditions. Wide wings change input impedance, while a vertical stack changes how energy is distributed with elevation.</string>
+</resources>

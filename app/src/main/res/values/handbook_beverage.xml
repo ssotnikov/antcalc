@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_beverage_title">Beverage antenna</string>
+    <string name="handbook_beverage_search">beverage wave antenna traveling wave travelling wave long wire</string>
+    <string name="handbook_beverage_summary">Low wire for directional reception</string>
+    <string name="handbook_beverage_illustration_description">A single long Beverage wire on low posts in a meadow by Lake Ladoga.</string>
+    <string name="handbook_beverage_intro">A single long wire on low supports. The near end connects to the receiver feedline through a transformer. The far end connects to ground through a resistor. Reception is strongest for signals arriving along the wire from the resistor end.</string>
+    <string name="handbook_beverage_scenarios">For receiving distant stations on the lower HF bands when noise and wanted signals arrive from different bearings. Compare signal-to-noise ratio, for example by switching quickly between the Beverage and a reference antenna.</string>
+    <string name="handbook_beverage_frequencies">Common amateur applications are 160 and 80 m, with use also on 40 m. Some versions are used for medium-wave monitoring. Size the wire with the low end in mind and check directivity on every band of interest.</string>
+    <string name="handbook_beverage_advantages">Directional reception with low supports. One wire and load can cover several bands. Reduced interference from other bearings can help recover a weak signal.</string>
+    <string name="handbook_beverage_drawbacks">Needs a long, straight route. Signal levels can be low, and ground connections, feedline and nearby conductors affect directivity. Ground and termination losses make the design poorly suited for transmitting.</string>
+    <string name="handbook_beverage_pages">Vol. 1, § 12.2, pp. 218–220, Figs. 12.3–12.5.</string>
+    <string name="handbook_beverage_wikipedia">Wikipedia, “Beverage antenna”, receiving principle</string>
+    <string name="handbook_beverage_paper">H. Beverage, C. Rice, E. Kellogg. The Wave Antenna, 1923, theory and measurements</string>
+    <string name="handbook_beverage_w8ji">Tom Rauch, W8JI. Beverage Antenna Construction, installation and receiving comparisons</string>
+    <string name="handbook_beverage_geometry">Side view along the route. L is wire length and h is height above ground. Feed is on the left and termination on the right. The arrow shows signal travel from a station on the right, beyond the far end. The vertical scale is exaggerated.</string>
+    <string name="handbook_beverage_connections">The matching transformer is on the left. Its antenna side connects to the wire and local RF ground, and its receiver side connects to coax. At right, resistor R connects the wire to a separate RF ground.</string>
+    <string name="handbook_beverage_feed">Select the termination with the wire impedance over the local soil and the ground connection in mind. For example, transforming 450 Ω on the antenna side to 50 Ω on the receiver side takes a 9:1 impedance ratio and a 3:1 turns ratio. Check the chosen transformer over the entire operating band.</string>
+    <string name="handbook_beverage_dimensions">For sizing, use λ ≈ 299.8/f m, with f in MHz. A wire about one wavelength at the low end indicates the site length needed. Shorter wires can still be directional. Actual results depend on soil, height and termination.</string>
+    <string name="handbook_beverage_example">At 1.83 MHz, wavelength is 163.8 m. The published W8HHS 160 m antenna used a 460 m wire 3 m above ground, about 2.8 wavelengths at 1.83 MHz. These figures show how much site space that design needs.</string>
+    <string name="handbook_beverage_short_example">Another published investigation used a 100 m wire 1 m high at 2 MHz, about 0.67 wavelengths. This gives a shorter reference case for modeling or a trial installation.</string>
+    <string name="handbook_beverage_pattern">Conceptual receive pattern in azimuth. The resistor and main lobe are on the right. A vertically polarized wave over finite-conductivity ground develops a longitudinal electric-field component that can drive current in the horizontal wire. Lobe shape depends on the installation.</string>
+    <string name="handbook_beverage_step_one">Mark a straight route with its far end on the desired receiving bearing. Hang the wire on low insulated supports and mark any crossings used by people or equipment.</string>
+    <string name="handbook_beverage_step_two">Fit the transformer and termination with RF grounds at the two ends. Weatherproof the connections and take the coax away from the wire to limit its contribution to reception.</string>
+    <string name="handbook_beverage_step_three">Compare reception from the target and reverse bearings on the selected frequencies. Use a reference antenna or signals from known bearings when possible. Repeat after changing the termination or feed routing.</string>
+    <string name="handbook_beverage_limits">An S-meter reading alone does not measure reception quality. Compare the wanted signal against noise. SWR can reveal matching problems, while the directional response needs on-air checks or modeling.</string>
+    <string name="handbook_beverage_practical">The terminated single-wire version has one principal receiving bearing. Reversible two-wire systems use a different feed arrangement to receive from opposite bearings.</string>
+</resources>

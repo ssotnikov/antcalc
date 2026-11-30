@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_jpole_illustration_description">A copper J-pole beside a snowy railway. A bottom bridge joins the long and short tubes.</string>
+    <string name="handbook_jpole_intro">A vertical half-wave radiator with a matching stub. The tap position is selected during tuning.</string>
+    <string name="handbook_jpole_scenarios">Local VHF and repeater operation. Roll-up twin-lead builds suit portable use, while tubular builds suit fixed installations.</string>
+    <string name="handbook_jpole_frequencies">A typical example is around 145 MHz. For a separate 435 MHz build, size the stub and choose the tap for that frequency.</string>
+    <string name="handbook_jpole_advantages">Vertical build with a feed near the bottom. It does not need the sloping radials used on a ground plane antenna.</string>
+    <string name="handbook_jpole_drawbacks">The match is sensitive to the tap, mounting and feedline routing. Recheck after installation.</string>
+    <string name="handbook_jpole_feed">Connect the coax center conductor and shield to separate legs as shown in the design you are building. Place both contacts at the same height above the bridge. Impedance is low near the short. Move both contacts up or down to find a match for the feedline, typically 50 Ω.</string>
+    <string name="handbook_jpole_geometry">The stub is open at the top and shorted at the bottom. The two dots mark the feed connections.</string>
+    <string name="handbook_jpole_pattern">Conceptual azimuth cut, seen from above. A vertical installation clear of nearby conductors is nearly omnidirectional. The sketch has no gain scale.</string>
+    <string name="handbook_jpole_limits">A clear installation is vertically polarized with a nearly omnidirectional azimuth pattern. Conductor spacing, twin-lead properties, a nearby mast and feedline routing affect the result.</string>
+    <string name="handbook_jpole_practical">The bottom bridge shorts the stub conductors. If it is bonded directly to a metal mast, RF current can flow on the mast and change the pattern. Check the match with the final mounting and feedline routing. If moving the feedline changes SWR markedly, check for common-mode current on the shield and test an RF choke near the feedpoint. A 145 MHz antenna can have low SWR near 435 MHz and still have pattern nulls in useful directions. For both bands, choose a purpose-built dual-band design.</string>
+    <string name="handbook_jpole_wikipedia">Wikipedia, “J-pole antenna”, Environment section</string>
+    <string name="handbook_jpole_dims">The long leg includes a matching section about λ/4 long, followed by a roughly λ/2 radiator. The short leg forms the other side of the stub. Parallel tubes held at fixed spacing and bridged at the bottom suit a rigid build.</string>
+    <string name="handbook_jpole_example">Example at 145 MHz using flat 240–300 Ω twin-lead: overall length 1427 mm, radiator 998 mm and stub 429 mm. The 50 Ω tap is 28 mm above the shorted bottom end. Recalculate them for a tubular build.</string>
+    <string name="handbook_jpole_shortening">The radiator and stub in a twin-lead build shorten by different amounts. In the example they are approximately 0.483λ and 0.208λ long. The app’s calculator gives starting dimensions for its own model. Refine them after building and mounting the antenna.</string>
+    <string name="handbook_jpole_step_one">Assemble the antenna and check the bottom short for continuity. On a rigid build, make both feed taps adjustable along the stub.</string>
+    <string name="handbook_jpole_step_two">Mount the antenna vertically. Keep the radiator and stub clear of a metal mast. Secure the feedline at the base so it does not pull on the contacts.</string>
+    <string name="handbook_jpole_step_three">Locate the SWR minimum. Adjust lengths if needed, then move both taps equally for an acceptable match at the working frequency. Check SWR across the required band.</string>
+    <string name="handbook_jpole_huggins">John S. Huggins. Have your J-Pole and ground it too, measurement report, 2015</string>
+    <string name="handbook_jpole_dbj">Edison Fong (WB6IQN). The DBJ-1: A VHF-UHF Dual-Band J-Pole, QST, February 2003</string>
+    <string name="handbook_jpole_summary">Half-wave radiator and matching stub</string>
+    <string name="handbook_jpole_search">J-антенна J pole J aerial Zepp stub-fed</string>
+    <string name="handbook_jpole_pages">Vol. 2, § 25.1.2, pp. 103–106, fig. 25.4.</string>
+</resources>

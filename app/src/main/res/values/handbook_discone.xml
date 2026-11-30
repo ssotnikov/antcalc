@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_discone_title">Discone antenna</string>
+    <string name="handbook_discone_search">discone disk cone radial skeleton antenna</string>
+    <string name="handbook_discone_summary">Horizontal disc and cone for broadband coverage</string>
+    <string name="handbook_discone_illustration_description">Rod discone antenna on a mast by a misty lake.</string>
+    <string name="handbook_discone_intro">A broadband antenna with a horizontal metal disc above a cone. An insulator separates the two elements. Mounted vertically, it receives and transmits vertically polarized signals almost equally in every azimuth direction.</string>
+    <string name="handbook_discone_scenarios">Useful for scanner and SDR reception and communication on several VHF and UHF bands with one fixed antenna. Before transmitting, check the match, power rating and pattern suitability on each intended frequency.</string>
+    <string name="handbook_discone_frequencies">Typical applications are at VHF and UHF. One sheet-metal design for 144–600 MHz covers the 2 m and 70 cm bands. The cone dimensions affect the lower limit. The feed gap, feed assembly and pattern also affect the upper usable frequency.</string>
+    <string name="handbook_discone_advantages">Broad matching bandwidth with 50-ohm coax and omnidirectional reception in azimuth. Rod construction reduces weight and wind load.</string>
+    <string name="handbook_discone_drawbacks">Lower design frequencies require larger elements. At higher frequencies the strongest radiation can tilt away from the horizon even when SWR remains low.</string>
+    <string name="handbook_discone_pages">Vol. 1, § 19.7.2, pp. 397–402, Figs. 19.68–19.72.\nVol. 2, § 25.1.7, pp. 115–116, Figs. 25.14–25.15.</string>
+    <string name="handbook_discone_wikipedia">Wikipedia, “Discone antenna”, solid and rod construction</string>
+    <string name="handbook_discone_patent">Armig G. Kandoian. Broad Band Antenna, US patent 2368663A</string>
+    <string name="handbook_discone_research">N. I. Yannopoulou, P. E. Zimourtopoulos, E. T. Sarris. Broadband radial discone antenna: Design, application and measurements</string>
+    <string name="handbook_discone_geometry">Axial section. d is the disc diameter, D the cone base diameter, L the slant length, α the full cone angle and g the gap between the disc and cone apex.</string>
+    <string name="handbook_discone_feed">Route 50-ohm coax up through the cone. Connect the shield to the cone apex and the center conductor to the disc center. An insulator holds the feed gap mechanically. The disc and cone can be made of sheet metal or evenly spaced conductive rods. A solid disc and rod cone can also be combined.</string>
+    <string name="handbook_discone_starting">Starting dimensions for a classic cone: base diameter D ≈ λ/3 and disc diameter d ≈ 0.7D. With a 60° full cone angle, slant length L equals D. Use the wavelength λ at the chosen lower frequency. At 144 MHz, D and L are about 694 mm and d is about 486 mm. Refine the gap and apex dimensions for the particular design and measure the antenna.</string>
+    <string name="handbook_discone_example">Rod example. In a research prototype the disc rod length was 44 mm, cone rod length 125 mm, feed gap 6 mm, rod diameter 1.5 mm and full cone angle 60°. These values apply to the published prototype geometry and its N-type feed.</string>
+    <string name="handbook_discone_measurements">The model for that prototype gave 50-ohm SWR below 2 across 800–3000 MHz and included a separate criterion for radiation near the horizon. Measurements covered 600–1300 MHz, and the measured pattern was compared with the model at 950 MHz.</string>
+    <string name="handbook_discone_pattern">Conceptual cuts. H is the azimuth cut. E is the elevation cut near the low end, where radiation is concentrated near the horizon. The elevation pattern changes with frequency. Check the signal at the desired angle when working near the upper end.</string>
+    <string name="handbook_discone_step_one">Choose the lower frequency and construction type. Lay out the disc and cone. For a rod build, keep lengths, angular spacing and the slope of the cone rods uniform.</string>
+    <string name="handbook_discone_step_two">Mount the two hubs on the insulator, connect the coax and check electrical contact between the rods and their hubs. Check for shorts between disc and cone. Secure the cable and weatherproof the connections.</string>
+    <string name="handbook_discone_step_three">Mount the antenna vertically with clearance from nearby metal objects. Sweep SWR over the intended band. After installation compare signal levels in several directions and at the low and high frequencies.</string>
+    <string name="handbook_discone_limits">The lower usable frequency depends on the chosen SWR threshold and geometry. The radiation pattern is another constraint on the upper limit. Dimensions, rod count and gap depend on the particular build.</string>
+    <string name="handbook_discone_practical">Compare builds with the same feedline under comparable conditions. For an installed antenna, record the mount, height and analyzer calibration plane.</string>
+</resources>

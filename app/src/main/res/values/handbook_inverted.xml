@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_inverted_title">Inverted-V dipole</string>
+    <string name="handbook_inverted_summary">One high support and two sloping arms</string>
+    <string name="handbook_inverted_search">inverted vee inverted v sloping dipole</string>
+    <string name="handbook_inverted_illustration_description">Two sloping dipole arms, a single central support and a feedline in a forest clearing.</string>
+    <string name="handbook_inverted_intro">A half-wave dipole whose two arms slope down from the upper feedpoint. A center insulator holds two equal arms, and the free ends are tensioned through end insulators.</string>
+    <string name="handbook_inverted_scenarios">Use it for a portable HF station with one mast or for a fixed site with one tall support and two lower anchor points. Sloping the arms reduces the horizontal separation of the wire ends.</string>
+    <string name="handbook_inverted_frequencies">Typical HF bands for separate builds are 80, 40 and 20 m. Start with the arm length for the target frequency and refine it with the antenna installed.</string>
+    <string name="handbook_inverted_advantages">Only one tall support is needed for the apex. Two equal arms are easy to mark and adjust symmetrically. The installation needs less horizontal span than a flat dipole made from the same wire.</string>
+    <string name="handbook_inverted_drawbacks">Steeper arms bring the ends closer to ground. End height and included angle affect resonance, matching and the pattern. Measure again after moving the anchors.</string>
+    <string name="handbook_inverted_geometry">Side view. The included angle α is measured between the arms at the apex. End height is measured to the wire. Span is the horizontal distance between the wire ends.</string>
+    <string name="handbook_inverted_feed">Connect the feedline across the gap between the arms. With coax, a 1:1 current choke at the apex can reduce current on the outside of the shield. Secure the cable so it does not pull on the terminals.</string>
+    <string name="handbook_inverted_formula">Start with an arm length L ≈ kλ/4, where k is a shortening factor and λ is the wavelength. For two equal straight arms the span is 2L·sin(α/2) and end height is H − L·cos(α/2), where H is apex height.</string>
+    <string name="handbook_inverted_example">At 7.1 MHz with k = 0.95, each arm starts at about 10.03 m. With the apex 8 m up and an included angle of 120°, the horizontal span is about 17.37 m. On level ground the ends are about 2.99 m high before allowing for sag.</string>
+    <string name="handbook_inverted_angle">At 180° both arms are horizontal. Closing the angle shortens the span and lowers the ends. The app’s calculator works out this geometry. Measure the actual resonance and feedpoint impedance.</string>
+    <string name="handbook_inverted_pattern">Conceptual azimuth cut. A symmetric installation typically radiates broadside to the projected wire. The depth of the nulls along the wire depends on arm angle, height and ground.</string>
+    <string name="handbook_inverted_step_one">Prepare two equal wires with a trimming allowance. Attach them to the center insulator and fit end insulators. Provide separate strain relief for the feedline.</string>
+    <string name="handbook_inverted_step_two">Raise the apex and tension the two arms evenly. Check the actual angle and end clearance, allowing for terrain and sag. Measure SWR and feedpoint impedance with the antenna in its operating position.</string>
+    <string name="handbook_inverted_step_three">If resonance is below the target, shorten both arms equally in small increments. If it is above, lengthen them. Measure again after each adjustment and after final feedline routing.</string>
+    <string name="handbook_inverted_limits">The geometry assumes straight, equal arms. Sag, insulation, nearby conductors and unequal end heights change the actual result. Closing the angle can lower feedpoint resistance, but measure the actual value after mounting.</string>
+    <string name="handbook_inverted_practical">Tune resonance with arm length and assess matching from the measured complex impedance. Check both after changing the angle or height.</string>
+    <string name="handbook_inverted_wikipedia">Wikipedia, “Inverted vee antenna”, installation section</string>
+    <string name="handbook_inverted_cebik_slope">L. B. Cebik (W4RNL). Making a Dipole Fit the Space Available, comparing arm slopes</string>
+    <string name="handbook_inverted_cebik_patterns">L. B. Cebik (W4RNL). A Collection of Inverted-Vee Patterns</string>
+    <string name="handbook_inverted_pages">Vol. 1, § 10.5, p. 194. Vol. 1, §§ 3.1–3.1.5, pp. 43–49, half-wave element.</string>
+</resources>

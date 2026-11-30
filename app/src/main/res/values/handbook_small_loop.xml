@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_small_loop_title">Small tuned loop</string>
+    <string name="handbook_small_loop_search">magloop magnetic loop stl small transmitting loop</string>
+    <string name="handbook_small_loop_summary">Single-turn ring with a tuning capacitor</string>
+    <string name="handbook_small_loop_illustration_description">A vertical tubular loop with its capacitor and coupling loop above the Volga riverbank.</string>
+    <string name="handbook_small_loop_intro">An RF circuit formed by one turn of tubing and a variable capacitor. The loop circumference is much smaller than the operating wavelength. The capacitor tunes it to resonance. A separate small loop can couple the feedline to the main loop.</string>
+    <string name="handbook_small_loop_scenarios">Useful for HF operation when there is little room to hang a larger antenna, including portable use. On receive, turn a vertical loop to reduce interference. For transmission, losses in the loop and capacitor voltage rating matter.</string>
+    <string name="handbook_small_loop_frequencies">This is an HF design. Tuning coverage depends on the ring and capacitor range. The 0.8 m AMA-3 example tunes from 13.8 to 30 MHz. Bandwidth at a fixed capacitor setting is much narrower.</string>
+    <string name="handbook_small_loop_advantages">Compact size and tuning without altering the conductor. A vertical installation has two directions of reduced reception that can help reject interference.</string>
+    <string name="handbook_small_loop_drawbacks">Narrow bandwidth at any one setting and sensitivity to connector and capacitor losses. Transmitting produces substantial RF current in the loop and high RF voltage across the capacitor.</string>
+    <string name="handbook_small_loop_pages">Vol. 2, §§ 20.1–20.2, pp. 11–18, Figs. 20.1–20.7, Table 20.1.\nVol. 2, §§ 20.5–20.6, pp. 22–24, patterns and design.</string>
+    <string name="handbook_small_loop_wikipedia">Wikipedia, “Loop antenna”, small loops and coupling</string>
+    <string name="handbook_small_loop_aa5tb">Steve Yates, AA5TB. Small Loop Antennas, calculations and feed coupling</string>
+    <string name="handbook_small_loop_vk5br">Lloyd Butler, VK5BR. A Small Transmitting Loop Antenna for 14MHz and 21MHz, construction and tuning</string>
+    <string name="handbook_small_loop_geometry">Front view. D is the main ring diameter measured along the tubing centerline. C is the tuning capacitor across the ring gap. The feedline connects to the small bottom loop. The loops have no conductive connection.</string>
+    <string name="handbook_small_loop_connections">Resonance diagram. Inductance L and capacitance C complete the circuit on the left. The separate coupling loop feeds it from the right. Changing capacitance moves the resonance, while changing coupling affects SWR.</string>
+    <string name="handbook_small_loop_feed">Find main-loop resonance first, then adjust coupling. A small-loop diameter around one fifth of the main loop is a starting point. Adjust position, tilt or size using measured SWR, then recheck resonance.</string>
+    <string name="handbook_small_loop_dimensions">Record ring diameter, tube diameter, capacitor gap and coupling loop dimensions. Circular tubing length along its centerline is approximately πD minus the gap. Compare circumference to wavelength at the highest operating frequency.</string>
+    <string name="handbook_small_loop_example">Example. A 0.8 m ring has a circumference of about 2.51 m, or 0.084 wavelengths at 10 MHz. If assembled loop inductance is 2.5 µH at that frequency, C ≈ 1/(4π²f²L) gives about 101 pF total resonance capacitance.</string>
+    <string name="handbook_small_loop_mounting_capacity">The equation uses hertz, henries and farads. Total capacitance includes mounting and stray capacitance. Verify the required capacitor range by measurement, especially at the high end.</string>
+    <string name="handbook_small_loop_pattern">Conceptual top view of an electrically small vertical loop. The horizontal line marks its plane. Maxima lie in that plane and nulls are perpendicular to it. Nearby metal and current on the feedline can make the nulls shallower.</string>
+    <string name="handbook_small_loop_step_one">Form the loop from copper or aluminum tubing. Attach it to an insulating support and connect the capacitor with short, wide contacts.</string>
+    <string name="handbook_small_loop_step_two">Fit the coupling loop inside the main ring. Use a low-signal analyzer to find resonance and adjust coupling in the operating position. Check both ends of the tuning range.</string>
+    <string name="handbook_small_loop_step_three">Measure bandwidth using the chosen SWR threshold. Before transmitting, verify the capacitor ratings and enclose exposed RF conductors. Disable transmission before touching or manually changing the tuning assembly.</string>
+    <string name="handbook_small_loop_limits">As the loop becomes smaller relative to wavelength, loss has a greater effect on radiation. Narrow bandwidth alone does not establish efficiency. Compare against a reference antenna under the same conditions or calculate with losses included.</string>
+    <string name="handbook_small_loop_practical">A small loop is tuned with a capacitor. A full-wave loop uses a different perimeter and current distribution, so square and delta loop dimensions do not apply to this design.</string>
+</resources>

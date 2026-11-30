@@ -44,7 +44,7 @@
     <string name="handbook_dipole_swr">Check resonance and matching separately. At 73 + j0 Ω the reactance is zero and the SWR relative to 50 Ω is 1.46. The difference in active resistance explains the SWR. Shortening the arms will move the resonant frequency.</string>
     <string name="handbook_dipole_pages">Volume 1, §§ 3.1–3.1.5, pp. 43–49, fig. 3.7, and § 3.2.2, pp. 52–57.</string>
     <string name="handbook_dipole_wikipedia">Wikipedia. Dipole antenna, section on dipole impedance.</string>
-    <string name="handbook_tool_description">Antenna designs, feed diagrams and tuning</string>
+    <string name="handbook_tool_description">Antenna types, feed diagrams and tuning</string>
     <string name="handbook_ground_plane_title">Quarter-wave ground plane</string>
     <string name="handbook_ground_plane_search">Ground plane, quarter-wave whip, vertical monopole</string>
     <string name="handbook_open_artwork">Open illustration full screen</string>

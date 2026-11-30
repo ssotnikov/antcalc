@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_big_wheel_title">Big Wheel antenna</string>
+    <string name="handbook_big_wheel_search">big wheel cloverleaf three loop horizontal omni w1ijd w1fvy</string>
+    <string name="handbook_big_wheel_summary">Three horizontal loops, omnidirectional pattern</string>
+    <string name="handbook_big_wheel_illustration_description">Three horizontal tubular Big Wheel loops on a mast above a black-sand beach in Iceland.</string>
+    <string name="handbook_big_wheel_intro">A VHF antenna with three nominally full-wave loops in one horizontal plane. The loops are connected in parallel, and their outer sections are excited in phase. The azimuth pattern is nearly omnidirectional, with horizontal polarization near the horizon.</string>
+    <string name="handbook_big_wheel_scenarios">Useful for terrestrial VHF contacts with horizontally polarized stations on different bearings, such as monitoring a band before aiming a directional antenna. A single bay was also tested on a vehicle. A two-bay version is available for fixed installations.</string>
+    <string name="handbook_big_wheel_frequencies">The main example is the 2 m band, around 145 MHz. The published build is reported to have SWR below 1.5 from 142 to 150 MHz. A separate 70 cm design has its own element and matching dimensions.</string>
+    <string name="handbook_big_wheel_advantages">The antenna can transmit and receive on different bearings without turning the mast. Adjacent sections carry opposing currents and contribute less to radiation than the outer arcs.</string>
+    <string name="handbook_big_wheel_drawbacks">The three loops take up space across the mast. Asymmetric mounts, bent loops and a nearby metal roof can alter SWR and pattern. Polarization mismatch can weaken signals from vertically polarized stations.</string>
+    <string name="handbook_big_wheel_pages">Vol. 2, § 25.2.6, pp. 122–125, Figs. 25.25–25.29.</string>
+    <string name="handbook_big_wheel_wikipedia">Wikipedia, “Omnidirectional antenna”, azimuth and elevation</string>
+    <string name="handbook_big_wheel_original_qst">W1IJD and W1FVY. The Big Wheel on Two, QST, September 1961, original design</string>
+    <string name="handbook_big_wheel_cebik">L. B. Cebik, W4RNL. Horizontally Polarized Omni-Directional Antennas, Big Wheel model</string>
+    <string name="handbook_big_wheel_geometry">Top view. The three identical loops are rotated 120° apart. Two neighboring legs run along each radial direction, with a gap between them. They terminate at the center hub.</string>
+    <string name="handbook_big_wheel_connections">Connection schematic. The upper A bus joins the first ends of all three loops to the coax center conductor. The lower E bus joins the other ends to the shield. The stub across the buses is shown at right. The rectangles represent the loops.</string>
+    <string name="handbook_big_wheel_feed">With nominal full-wave dimensions, the three parallel loops have a resistance on the order of 10 Ω. The published design shortens the loops slightly. An inductive feedpoint stub compensates for capacitive reactance and the resulting network matches the coax. Loop and stub dimensions are chosen together.</string>
+    <string name="handbook_big_wheel_dimensions">2 m example. Each loop blank is 2050 mm long. The free legs form a 110° angle, and the bend radius is 152 mm. Form all three blanks on the same jig.</string>
+    <string name="handbook_big_wheel_example">The unfolded stub length is 127 mm for the basic installation and 153 mm in the published low roof-mount example. The stub is made from 20 × 1.5 mm aluminum strip.</string>
+    <string name="handbook_big_wheel_scaling">Two bays require a phased feedline and a separate mutual-coupling check. The physical length of each coax section depends on its electrical length and specified velocity factor.</string>
+    <string name="handbook_big_wheel_pattern">Conceptual azimuth pattern. The published single-bay design has dips of up to 3 dB in the directions of the paired legs. Elevation behavior is different. Omnidirectional coverage and horizontal polarization describe separate properties.</string>
+    <string name="handbook_big_wheel_step_one">Make one jig, bend three tubes to the same shape and check that they lie flat. Mark three directions 120° apart on the hub.</string>
+    <string name="handbook_big_wheel_step_two">Connect all A ends to one bus and all E ends to the other. Insulate the buses from each other and retain the gaps between neighboring legs. Connect the stub and provide strain relief for the coax connector.</string>
+    <string name="handbook_big_wheel_step_three">Mount the antenna horizontally and sweep SWR at its working location. Keep all three loops geometrically identical when tuning. Remeasure after moving it closer to a metal surface.</string>
+    <string name="handbook_big_wheel_limits">An SWR plot shows the feedline match. To check coverage uniformity, compare levels on different bearings with the same reference-antenna height and polarization.</string>
+    <string name="handbook_big_wheel_practical">Preserve the terminal assignment during construction. Swapping A and E on one loop reverses its excitation phase and upsets pattern symmetry.</string>
+</resources>

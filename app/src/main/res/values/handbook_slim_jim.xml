@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_slim_jim_summary">Folded radiator and matching stub</string>
+    <string name="handbook_slim_jim_search">SlimJim folded stub</string>
+    <string name="handbook_slim_jim_illustration_description">A copper Slim Jim against sandstone cliffs. The legs join at the top and bottom, with a gap in the right leg.</string>
+    <string name="handbook_slim_jim_intro">A vertical antenna with a folded half-wave radiator and a quarter-wave matching stub. The upper bridge and the gap in one leg distinguish it from a conventional J-pole.</string>
+    <string name="handbook_slim_jim_scenarios">Use it for local VHF contacts and repeater operation. A twin-lead version rolls up for portable use, while a tubular build can be fixed to a nonconductive support.</string>
+    <string name="handbook_slim_jim_frequencies">Common builds are sized for 145 MHz on 2 m or 435 MHz on 70 cm. Fred Judd also published a separate 28 MHz design for 10 m. Choose dimensions and materials for the particular build.</string>
+    <string name="handbook_slim_jim_advantages">A narrow profile, a low feedpoint and no separate radials. A flexible build takes little space when packed.</string>
+    <string name="handbook_slim_jim_drawbacks">The gap, spacing and tap height all need attention. An enclosure, mast or change in cable routing can affect the match.</string>
+    <string name="handbook_slim_jim_pages">Vol. 2, § 25.1.2, pp. 105–106, fig. 25.3.</string>
+    <string name="handbook_slim_jim_wikipedia">Wikipedia, “J-pole antenna”, Slim Jim section</string>
+    <string name="handbook_slim_jim_geometry">One leg is continuous and the other has a gap. The top bridge joins the folded radiator and the bottom bridge shorts the stub. The dots mark the feed contacts. The sketch is not to scale.</string>
+    <string name="handbook_slim_jim_feed">For the illustrated version, connect the coax center conductor to the continuous leg and the shield to the leg with the gap. Both contacts are at the same height above the lower bridge. Move them together to match a 50 Ω feedline.</string>
+    <string name="handbook_slim_jim_original">Fred Judd\'s 2 m design stands about 1.52 m tall.</string>
+    <string name="handbook_slim_jim_example">The app’s DU1ANV example at 145 MHz uses a height of 1496 mm, a stub of 498 mm measured from the bottom, a 25 mm gap and 25 mm center-to-center spacing. Both taps start at 76.2 mm from the bottom. This is a separate build using bare AWG 12 copper wire.</string>
+    <string name="handbook_slim_jim_dimensions">In this example the return leg has a vertical projection of 1496 − 498 − 25 = 973 mm. The wire cut length differs because of the bends. For a twin-lead build, start with dimensions for the actual line and adjust after assembly.</string>
+    <string name="handbook_slim_jim_pattern">Conceptual top view. A vertical build clear of metal provides near-omnidirectional coverage in azimuth. The installed pattern depends on its surroundings.</string>
+    <string name="handbook_slim_jim_step_one">Bend or assemble two parallel legs. Set the spacing and gap with nonconductive spacers. Before soldering, check which surfaces or centerlines the design uses for each dimension.</string>
+    <string name="handbook_slim_jim_step_two">Mount the antenna vertically and provide feedline strain relief. Leave both taps adjustable for initial measurements. Measure SWR and impedance around the target frequency with the antenna in its intended installation.</string>
+    <string name="handbook_slim_jim_step_three">If resonance is displaced, adjust the radiating section while keeping the design gap. Then move both taps together in small increments and recheck SWR. Repeat the measurement with the enclosure fitted and the cable in its final position.</string>
+    <string name="handbook_slim_jim_limits">Radiation is vertically polarized. In John Huggins\'s comparison, measured patterns of scale-model Slim Jim and conventional J-pole antennas at 1 GHz were similar within measurement uncertainty. Actual performance depends on height, the mast and RF current on the feedline.</string>
+    <string name="handbook_slim_jim_practical">If SWR changes markedly when you move the cable, check the feedline routing and the effectiveness of an RF choke near the feedpoint. Compare designs at the same height and with the same cable routing.</string>
+    <string name="handbook_slim_jim_judd_vhf">Fred Judd (G2BCX). Slim Jim — 2-metre aerial, Practical Wireless, April 1978</string>
+    <string name="handbook_slim_jim_judd_hf">Fred Judd (G2BCX). Slim Jim for 28 MHz, Practical Wireless, November 1980</string>
+    <string name="handbook_slim_jim_du1anv">Jose I. Calderon (DU1ANV). Build the Slim JIM Antenna, wire construction dimensions</string>
+    <string name="handbook_slim_jim_huggins">John Huggins. Slim Jim vs. Traditional J-pole Antenna, measurements and modelling</string>
+</resources>

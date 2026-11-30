@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cantenna_title">Cantenna (can antenna)</string>
+    <string name="handbook_cantenna_search">cantenna can antenna circular waveguide</string>
+    <string name="handbook_cantenna_summary">Circular waveguide with an open end and side probe</string>
+    <string name="handbook_cantenna_illustration_description">Cylindrical can antenna with an open end and side feed on a tripod in rocky terrain.</string>
+    <string name="handbook_cantenna_intro">A directional microwave antenna made from a metal cylinder with a closed back and an open end. A short probe through the side excites a wave inside the cylinder. The open end is the radiating aperture.</string>
+    <string name="handbook_cantenna_scenarios">Use it to experiment with directional 2.4 GHz links, point towards a remote station or compare signal levels as it turns. A circular waveguide with a different diameter can serve as a reflector feed.</string>
+    <string name="handbook_cantenna_frequencies">A typical build is for 2.4 GHz. A 5 GHz build needs a different diameter and recalculated dimensions. The app also includes a separate reflector-feed example for 1420.4 MHz.</string>
+    <string name="handbook_cantenna_advantages">The cylinder and back can be made from simple metal parts. Aim the open end towards the other station and rotate the body about its axis to change polarization.</string>
+    <string name="handbook_cantenna_drawbacks">Inner diameter and probe position are critical. Body contact, seams and feedline losses matter as well. Near cutoff the calculated dimensions are especially sensitive to diameter and frequency.</string>
+    <string name="handbook_cantenna_pages">Vol. 1, § 4.6.2, p. 73, radiation from an open-ended waveguide</string>
+    <string name="handbook_cantenna_wikipedia">Wikipedia, “Cantenna”, construction and use</string>
+    <string name="handbook_cantenna_mit">Alan J. Fenn (MIT Lincoln Laboratory). Antenna Design for the Laptop Radar Project, a circular-waveguide build</string>
+    <string name="handbook_cantenna_chang">Changpuak. Cantenna Calculator, cutoff frequencies and starting geometry</string>
+    <string name="handbook_cantenna_geometry">Longitudinal section. Closed back on the left, aperture on the right. D is the inner diameter, L the inner depth and s the distance from the inside of the back to the probe axis. p is how far the probe conductor projects into the cylinder.</string>
+    <string name="handbook_cantenna_feed">Bond the coax connector body electrically to the wall. Extend the center contact with a straight radial probe. Include any center contact already protruding into the cylinder in the total probe length.</string>
+    <string name="handbook_cantenna_modes">Choose an operating frequency above the TE₁₁ cutoff. For the single-mode estimate it must remain below the TM₀₁ cutoff. Check both conditions at the band edges if a range of frequencies is needed.</string>
+    <string name="handbook_cantenna_starting">Start with a probe about one quarter of the free-space wavelength. Place it about one quarter of the guided wavelength from the back. Calculate these two lengths separately.</string>
+    <string name="handbook_cantenna_example">Example. At 2437 MHz and 85 mm inner diameter, the calculator gives a 30.8 mm probe, a 58.1 mm setback and a suggested 174.2 mm inner depth. If the connector pin already projects 6 mm, add about 24.8 mm of conductor. Measure the actual match and bandwidth.</string>
+    <string name="handbook_cantenna_pattern">Conceptual pattern cut. The main direction is along the axis towards the aperture. For a linearly polarized link, rotate the cylinder about its axis and check signal level.</string>
+    <string name="handbook_cantenna_step_one">Measure the inside diameter, check the cutoff limits and mark the hole from the inside of the back. Check that the conductive back is connected to the wall around the perimeter.</string>
+    <string name="handbook_cantenna_step_two">Secure the connector, check its electrical contact with the wall and verify the probe length. Provide strain relief for the feedline.</string>
+    <string name="handbook_cantenna_step_three">Measure S11 or SWR across the intended band and record the calibration plane. Once mounted, check aiming and polarization by signal level. Recheck after changing the mount or aperture cover.</string>
+    <string name="handbook_cantenna_limits">The TE₁₁ condition describes a circular waveguide. Actual SWR, gain and usable bandwidth depend on the probe, body length, aperture, feedline and surroundings.</string>
+    <string name="handbook_cantenna_practical">The app’s calculator shows cutoff frequencies and starting dimensions. Compare builds using the same measurement setup and calibration plane.</string>
+</resources>

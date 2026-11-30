@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_summary">Driven element, reflector and one or more directors</string>
+    <string name="handbook_yagi_search">yagi uda yagi-uda beam wave channel волновой канал</string>
+    <string name="handbook_yagi_illustration_description">Portable three-element Yagi on the steppe at dawn.</string>
+    <string name="handbook_yagi_intro">A directional antenna with one driven element and parallel parasitic elements. The reflector sits behind the driven element and the directors are in front. Coupling between the elements forms a main lobe along the boom toward the directors.</string>
+    <string name="handbook_yagi_scenarios">Uses include directional HF, VHF and UHF links, radio direction finding, terrestrial TV reception and amateur satellite operation. Handheld builds favor low weight and easy pointing. Fixed stations benefit from height and the ability to rotate the antenna.</string>
+    <string name="handbook_yagi_frequencies">Example frequencies for separate designs are 14.2 and 28.5 MHz on HF, 50 and 145 MHz on VHF, and 435 MHz on UHF. The usable bandwidth depends on the geometry and matching of the particular build.</string>
+    <string name="handbook_yagi_advantages">Gain in the intended direction and rejection of unwanted signals from the sides and rear. Boom length and element count can be chosen for the application.</string>
+    <string name="handbook_yagi_drawbacks">The antenna needs to be pointed. A long boom adds load to the mast. Dimensions, element diameter, mounting and feedline routing affect matching and the pattern.</string>
+    <string name="handbook_yagi_pages">Vol. 1, ch. 16, §§ 16.2–16.6, pp. 278–282.\nVol. 2, §§ 23.2–23.3, pp. 44–68, fig. 23.12.</string>
+    <string name="handbook_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna”, theory of operation</string>
+    <string name="handbook_yagi_geometry">Top view of a three-element design. The reflector is on the left, the split driven element in the middle and the director on the right. The arrow points along the main lobe.</string>
+    <string name="handbook_yagi_feed">Connect the feedline to the driven element. The reflector and directors are excited by coupling. Split and folded dipoles need matching suited to their input impedance. With coax, account separately for feed balance and current on the outside of the shield.</string>
+    <string name="handbook_yagi_dimensions">Record each element’s tip-to-tip length, diameter and center position on the boom. Keep the driven-element gap and cut lengths separate. Frequency and element count alone do not specify a complete antenna.</string>
+    <string name="handbook_yagi_folded_example">A 145 MHz example uses three elements and a folded driven element. The element diameter is 5–10 mm, the longitudinal length about 580 mm and the feedpoint impedance about 240 Ω. Use a suitable balun or matching section with coax.</string>
+    <string name="handbook_yagi_r3udk_example">The app includes R3UDK’s 145 MHz design: a 25 mm PVC boom and 2.4 mm aluminium rods. The reflector, split driven element and two directors measure 1016, 990, 955 and 929 mm. Their axes are 0, 211, 389 and 868 mm from the reflector axis. The 868 mm span excludes the boom overhangs.</string>
+    <string name="handbook_yagi_pattern">Conceptual azimuth pattern with horizontal elements. Forward is to the right, toward the director. The sketch has no gain scale. Beamwidth and front-to-back ratio depend on the design.</string>
+    <string name="handbook_yagi_step_one">Choose one design. Check boom material and cross-section and whether the elements are mounted through or above the boom, insulated or bonded. Use a mounting correction only for the selected build.</string>
+    <string name="handbook_yagi_step_two">Measure all positions from the same axis, center the elements across the boom and assemble the feed for the chosen driven element. Relieve cable strain and secure it in its intended position.</string>
+    <string name="handbook_yagi_step_three">Measure SWR and complex impedance across the band with the antenna in its operating position. Check forward direction and rear rejection separately. Repeat both checks after changing mounting or geometry.</string>
+    <string name="handbook_yagi_limits">Changing the boom, element diameter or the type of driven element changes the design conditions. Geometric scaling is closer to similarity when diameters and gaps scale along with lengths. If they remain fixed, verify the result again.</string>
+    <string name="handbook_yagi_practical">Compare gain, front-to-back ratio and beamwidth at the same frequency, polarization, height and pattern plane. In the app, select the profile for the actual build and check how its model treats the boom and mounting.</string>
+    <string name="handbook_yagi_original">Hidetsugu Yagi, Shintaro Uda. Projector of the Sharpest Beam of Electric Waves, 1926</string>
+    <string name="handbook_yagi_r3udk">R3UDK. Building the Yagi–Uda antenna, LizaAlert Wiki</string>
+</resources>

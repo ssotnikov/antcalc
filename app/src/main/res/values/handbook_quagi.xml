@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_quagi_title">Quagi antenna</string>
+    <string name="handbook_quagi_search">quagi quad yagi k6ynb n6nb loop and rod</string>
+    <string name="handbook_quagi_summary">Two square loops and rod directors</string>
+    <string name="handbook_quagi_illustration_description">Two loops and six rods of a Quagi antenna on a boom against the Patagonian landscape.</string>
+    <string name="handbook_quagi_intro">A directional antenna with two square loops and straight directors. The closed rear loop is the reflector. The next loop connects to the feedline. Passive rods on the same boom ahead of it form the end-fire beam.</string>
+    <string name="handbook_quagi_scenarios">For directional VHF and UHF links, including portable operation and contests. Turning the antenna helps reject signals from other bearings. Choose the polarization and allow space for the element span before mounting.</string>
+    <string name="handbook_quagi_frequencies">Typical builds are designed for VHF or UHF. Eight-element examples are described for 144.5 and 432 MHz. They use different element sizes and positions. Measure the operating band of the finished assembly.</string>
+    <string name="handbook_quagi_advantages">The driven loop can provide a convenient input impedance in a particular design, and rod directors are easier to fabricate than a series of additional loops. The main beam follows the boom.</string>
+    <string name="handbook_quagi_drawbacks">Needs accurate element spacing and mechanically stable loops. Changes to the boom, element thickness or mounting can affect SWR and pattern. Aim the antenna to work a different bearing.</string>
+    <string name="handbook_quagi_pages">Vol. 2, § 23.4, pp. 69–71, Fig. 23.30, Table 23.7.\nVol. 2, § 27.5.1, p. 177, alternate 70 cm design.</string>
+    <string name="handbook_quagi_wikipedia">Wikipedia, “Yagi–Uda antenna”, the role of passive directors</string>
+    <string name="handbook_quagi_overbeck_qst">Wayne Overbeck, K6YNB. The VHF Quagi, QST, April 1977, construction and dimensions</string>
+    <string name="handbook_quagi_overbeck_retrospective">Wayne Overbeck, N6NB. The Quagi Antenna Turns 30, mounting and construction notes</string>
+    <string name="handbook_quagi_geometry">Boom layout. R is the rear reflector loop, S is the driven loop, and D1–D6 are the six straight directors. The loops are opened out in the drawing for clarity. All elements are transverse to the boom. The arrow marks the forward beam.</string>
+    <string name="handbook_quagi_connections">Driven loop seen along the boom. The feed connects to the two terminals at a break in the middle of the bottom side. With this side horizontal, the antenna is horizontally polarized.</string>
+    <string name="handbook_quagi_feed">In the published K6YNB design the feedline connects directly at the driven loop gap. Input resistance in this version is about 60 Ω. With coax, check a 1:1 balun or choke by measuring SWR and whether it changes when the cable route is moved.</string>
+    <string name="handbook_quagi_dimensions">144.5 MHz example. Reflector and driven loop perimeters are 2200 and 2083 mm. Director lengths from D1 to D6 are 913, 908, 903, 899, 894 and 889 mm.</string>
+    <string name="handbook_quagi_example">The center-to-center spacings from the reflector to D6 are 533, 400, 838, 445 and then three intervals of 663 mm. The end-to-end element-center span is 4205 mm. Allow room beyond the end elements for mounting.</string>
+    <string name="handbook_quagi_uhf_example">A separate 432 MHz version uses loop perimeters of 711 and 676 mm, directors from 299 to 291 mm, and a 1405 mm end-to-end element-center span. Another 70 cm version uses different spacings. Build from one complete set of dimensions.</string>
+    <string name="handbook_quagi_pattern">Conceptual pattern cut along the boom. The main lobe points towards the directors. The shown bottom-fed loop and horizontal directors produce horizontal polarization. Rotating the entire assembly through 90° gives vertical polarization.</string>
+    <string name="handbook_quagi_step_one">Choose a design and mark the element centers starting at the reflector. Bend the two loops to the specified perimeters and close the reflector. Leave a feed gap in the driven loop.</string>
+    <string name="handbook_quagi_step_two">Support the loops on insulating spreaders and align the directors across the boom. Follow the chosen design for boom material and element insulation. Secure the feedline so it does not pull on the connector.</string>
+    <string name="handbook_quagi_step_three">Sweep SWR with the feedline in its working position. Check forward direction and front-to-back ratio at the desired frequency. Repeat after changing the boom, mount or an element length.</string>
+    <string name="handbook_quagi_limits">Gain depends on geometry, frequency and mounting. Assess the pattern using a model that represents the loops or measurements with a reference antenna. SWR checks the match; it does not establish beam shape.</string>
+    <string name="handbook_quagi_practical">Quagi loop perimeters and rod lengths describe different elements. Dimensions from a conventional Yagi cannot simply be assigned to its two rear loops. Keep the directors in their specified order and positions.</string>
+</resources>

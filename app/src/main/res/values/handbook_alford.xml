@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_alford_title">Alford loop antenna</string>
+    <string name="handbook_alford_search">alford loop square omnidirectional horizontal two z shaped dipoles</string>
+    <string name="handbook_alford_summary">Horizontal square with four radiating sides</string>
+    <string name="handbook_alford_illustration_description">A horizontal square Alford loop against the autumn Blue Ridge Mountains.</string>
+    <string name="handbook_alford_intro">A horizontal frame made of two perpendicular Z-shaped radiators. Four outer sections form a square. The central feed sets the current directions so that near the horizon the antenna radiates horizontal polarization over nearly all bearings.</string>
+    <string name="handbook_alford_scenarios">For terrestrial reception and contacts with horizontally polarized stations on different bearings. Historically, variants were used in aviation radio navigation and broadcasting. An amateur station can use the loop to monitor a band without a rotator.</string>
+    <string name="handbook_alford_frequencies">Classic designs were used at VHF, and UHF variants exist. The geometry example below uses 145 MHz on the 2 m amateur band. For another frequency, validate dimensions and feed together.</string>
+    <string name="handbook_alford_advantages">Provides horizontal polarization across a wide range of bearings. One flat assembly fits on a central support. Capacitive end loading provides a way to adjust current distribution along the outer sections.</string>
+    <string name="handbook_alford_drawbacks">Pattern shape is sensitive to the lengths and gaps of the bent ends, feed balance and nearby metal. Tuning requires impedance measurements and comparison of levels on several bearings.</string>
+    <string name="handbook_alford_pages">Vol. 2, § 25.2.4, pp. 119–120, Fig. 25.21.</string>
+    <string name="handbook_alford_wikipedia">Wikipedia, “Alford-Loop-Antenne”, construction and history</string>
+    <string name="handbook_alford_patent">Andrew Alford, U.S. patent US2283897A, construction variants</string>
+    <string name="handbook_alford_original_paper">A. Alford and A. G. Kandoian, Ultra-High Frequency Loop Antennae, original paper</string>
+    <string name="handbook_alford_geometry">Top view. The four outer radiating sections are shown with conceptual instantaneous current arrows. Currents run in the same sense around the square. The light outline marks its extent, and the center dot marks the feed assembly. Electrical connections are simplified.</string>
+    <string name="handbook_alford_connections">Conceptual feed symbols. At left are two distinct conductors and a crossover without a junction. The matching section is shown separately at right. Follow the selected design’s connections to obtain the intended current directions.</string>
+    <string name="handbook_alford_feed">The loop is center-fed. Opposing currents on the nearby bent ends make those sections primarily capacitive loads. Radiation resistance is reported at about 25 Ω for the described design. Measure actual input impedance separately because it includes reactance.</string>
+    <string name="handbook_alford_dimensions">Geometry reference at 145 MHz. The free-space wavelength is about 2.07 m and a quarter wavelength is about 517 mm. The outer radiating sections in this design are shorter because the ends are capacitively loaded.</string>
+    <string name="handbook_alford_example">If 25 + j0 Ω is measured at the operating frequency, the calculated characteristic impedance of a quarter-wave section for a 50 Ω feedline is about 35.4 Ω. If reactance is significant, account for it or tune the loop first.</string>
+    <string name="handbook_alford_scaling">Final lengths, gaps and matching-section dimensions depend on the build. Check the starting geometry on an installed prototype with its support and feedline in working position.</string>
+    <string name="handbook_alford_pattern">Conceptual azimuth cut. Signal level can vary by bearing. Near-omnidirectional coverage describes where the antenna radiates; horizontal polarization describes the electric field orientation.</string>
+    <string name="handbook_alford_step_one">Assemble a symmetric square with an insulating support. Make the paired end gaps equal and secure them so that mounting does not move them.</string>
+    <string name="handbook_alford_step_two">Check the central connections for opens and shorts against the selected schematic. Mount the antenna horizontally and measure the resistive and reactive impedance components.</string>
+    <string name="handbook_alford_step_three">Adjust the end sections symmetrically, then match the feedline. Sweep SWR across the band and compare levels on several bearings with consistent reference antenna polarization.</string>
+    <string name="handbook_alford_limits">Changes to the metal mast, cable or brackets can affect SWR and pattern ripple. Keep frequency, height and feedline position fixed when comparing two configurations.</string>
+    <string name="handbook_alford_practical">Horizontal mounting and correct wiring are separate requirements. Feed wiring errors can change pattern shape even when the dimensions are unchanged.</string>
+</resources>

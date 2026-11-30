@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_quad_title">Full-wave square loop</string>
+    <string name="handbook_quad_summary">Four sides, perimeter about one wavelength</string>
+    <string name="handbook_quad_search">quad square loop полноволновой квадрат</string>
+    <string name="handbook_quad_illustration_description">A single square wire loop on spreaders, fed in the middle of its bottom side, against an urban rooftop.</string>
+    <string name="handbook_quad_intro">A wire loop with four equal sides and a perimeter close to one wavelength. The feedline connects to the wire ends across a small break in the loop.</string>
+    <string name="handbook_quad_scenarios">Use it for fixed HF operation where there is room to suspend a vertical loop. A smaller square can be built on rigid spreaders for VHF. A single loop radiates on both sides of its plane. A separate array with a reflector is used for predominantly one-way radiation.</string>
+    <string name="handbook_quad_frequencies">Example design frequencies for individual loops are 7.1 and 14.2 MHz on HF, 50 and 145 MHz on VHF, and 435 MHz on UHF. Measure each installed loop to determine its usable bandwidth.</string>
+    <string name="handbook_quad_advantages">Simple geometry. The feed position selects the polarization of an upright square. Wire and nonconductive spreaders can form the loop.</string>
+    <string name="handbook_quad_drawbacks">Lower HF bands require substantial width and height. Changing the mounting can alter resonance, matching and the pattern. A 50 Ω feedline often needs a matching section.</string>
+    <string name="handbook_quad_pages">Vol. 1, § 15.1, pp. 253–255, figs. 15.1–15.4.</string>
+    <string name="handbook_quad_wikipedia">Wikipedia, “Loop antenna”, section on large self-resonant loops</string>
+    <string name="handbook_quad_geometry">Front view of an upright square. The feed is at the middle of the bottom side. Spreaders and mast are omitted.</string>
+    <string name="handbook_quad_feed">For horizontal polarization, feed the midpoint of the lower or upper side. For vertical polarization, feed the middle of a vertical side. With coax, address shield current and matching the measured impedance separately.</string>
+    <string name="handbook_quad_dimensions">The perimeter P is the sum of four sides, each P/4. The free-space starting estimate is P ≈ 299.792458/f. The app provides a practical estimate P ≈ 306.324/f for thin-wire HF loops. Use MHz for f and metres for dimensions.</string>
+    <string name="handbook_quad_example">Example at 14.2 MHz. The app’s practical estimate gives about 21.57 m of perimeter and 5.39 m per side. These are starting dimensions. Allow separately for joints and adjustment.</string>
+    <string name="handbook_quad_book_dimensions">For a simple wire square, start with a perimeter of about 1.02–1.03λ. Feedpoint resistance at different heights can be around 80–120 Ω. Wire diameter, insulation, support and ground affect the result. For VHF or UHF, start with the wavelength or dimensions from a verified design.</string>
+    <string name="handbook_quad_pattern">Conceptual top view of an upright single loop with horizontal polarization. Its main lobes point normal to the plane of the loop. This sketch has no gain scale. Ground and nearby objects change the pattern.</string>
+    <string name="handbook_quad_step_one">Mark four equal wire sides and support the square with nonconductive spreaders. Leave a way to adjust the length symmetrically near the feedpoint. Adjustable wire jumpers on insulators can be used to tune the loop.</string>
+    <string name="handbook_quad_step_two">Fit a feedpoint insulator and relieve it of feedline tension. Route the cable away from the loop. Put the antenna in its operating position and measure SWR and complex impedance at the frequencies of interest.</string>
+    <string name="handbook_quad_step_three">If resonance is below the target, shorten the perimeter slightly. If it is above, lengthen it. After tuning the length, choose a match from the measured impedance and repeat the measurement with the final feedline.</string>
+    <string name="handbook_quad_limits">Impedance depends on height, feed position and surroundings. A single square has no separate reflector. Directional cubical quad figures apply to an array of several loops.</string>
+    <string name="handbook_quad_practical">Single-frequency matching example. If the feedpoint measures about 120 + j0 Ω, an ideal quarter-wave section for a 50 Ω line has an impedance of about 77 Ω. Standard 75 Ω cable is close. The physical length is λ/4 times the cable\'s velocity factor. If reactance is significant, tune the loop or choose a different matching network.</string>
+    <string name="handbook_quad_cebik_layout">L. B. Cebik (W4RNL). Multiple-Feedpoint Loop Modeling, single square loop model</string>
+    <string name="handbook_quad_cebik_matching">L. B. Cebik (W4RNL). Some Interesting Antennas and Matching Systems, HF loop matching</string>
+</resources>

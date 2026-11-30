@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_delta_title">Delta loop</string>
+    <string name="handbook_delta_summary">Three sides, perimeter about one wavelength</string>
+    <string name="handbook_delta_search">Delta triangular loop треугольная рамка</string>
+    <string name="handbook_delta_illustration_description">A single triangular wire loop hung from its apex and fed at the middle of the base, against an open floodplain.</string>
+    <string name="handbook_delta_intro">A full-wave loop made of wire or tubing in a triangular shape. A wire build can hang from one high support at the apex, with the lower corners tensioned through insulators.</string>
+    <string name="handbook_delta_scenarios">Use it for fixed or portable HF operation when there is one high suspension point and room for the base. On an upright loop, choose horizontal or vertical polarization by selecting the feedpoint.</string>
+    <string name="handbook_delta_frequencies">Wire loops are suitable for the 80 m and 40 m bands. A rigid frame is an option on 15 m and 10 m. Example frequencies for separately sized loops are 7.1, 14.2, 21.2 and 28.5 MHz. For VHF, use dimensions and mounting verified for the chosen frequency.</string>
+    <string name="handbook_delta_advantages">A wire version needs one high support. An equilateral triangle is easy to mark out, and the feedpoint can be chosen for the intended polarization.</string>
+    <string name="handbook_delta_drawbacks">The base needs room, especially on 80 and 40 m. Height, shape and feedline routing affect the impedance. Measure again after changing the mounting.</string>
+    <string name="handbook_delta_pages">Vol. 1, § 15.3, pp. 256–257, figs. 15.6–15.7.</string>
+    <string name="handbook_delta_wikipedia">Wikipedia, “Loop antenna”, section on large self-resonant loops</string>
+    <string name="handbook_delta_geometry">Horizontal polarization. The feedpoint is at the midpoint of the horizontal base of the upright loop.</string>
+    <string name="handbook_delta_geometry_side">Predominantly vertical polarization. The feedpoint is on a sloping side, roughly λ/4 from the upper apex when measured along the wire.</string>
+    <string name="handbook_delta_feed">Choose a feed position before hanging the loop. Moving it changes both impedance and polarization. A lower corner is suitable for some builds, but behaves differently from a tap on the sloping side. With coax, check the match and the effect of current on the outside of the shield.</string>
+    <string name="handbook_delta_dimensions">For an equilateral loop, side a = P/3 and height h = a × √3/2. Estimate the starting perimeter P from the wavelength, or use the app’s practical HF thin-wire formula P ≈ 306.324/f, with f in MHz and P in metres.</string>
+    <string name="handbook_delta_example">Example at 7.1 MHz. The practical formula gives about 43.14 m of perimeter, 14.38 m per side and 12.45 m of triangle height. That is the loop’s own height, excluding its clearance above ground. Allow extra wire for joints and tuning.</string>
+    <string name="handbook_delta_book_dimensions">For a rigid triangle fed at its lower apex, the estimate P ≈ 306.3/f assumes the element is at least λ/2 above ground. Refine the dimensions of a low-mounted wire loop after installation, including a shorter isosceles version.</string>
+    <string name="handbook_delta_pattern">Conceptual top view for an upright triangle fed at the center of its base. The main lobes extend on both sides of the loop plane. This sketch has no gain scale. Other feed positions and mounting conditions change the pattern.</string>
+    <string name="handbook_delta_step_one">Mark out the sides and fit insulators at the suspension points. Secure the feedpoint and leave spare wire for perimeter adjustment after hanging.</string>
+    <string name="handbook_delta_step_two">Raise the apex, tension the base and keep cable weight off the connector. Measure SWR and complex impedance in the operating position.</string>
+    <string name="handbook_delta_step_three">If resonance is below the target, shorten the perimeter in small steps. If it is above, lengthen it. Keep the shape and relative tap location. Then match the loop to the feedline using the measured impedance and check it again.</string>
+    <string name="handbook_delta_limits">Cebik compared free-space models at 14 MHz using AWG 12 wire. With base-center feeding, he found 117.6 + j0.9 Ω for an equilateral loop and 196.5 + j0.7 Ω for a loop with a right angle at the apex. These results apply to those models and illustrate the effect of proportions.</string>
+    <string name="handbook_delta_practical">The app’s calculator gives the dimensions of an equilateral loop. Measure the impedance again after adapting the loop to the support height. Moving the feedpoint in the calculator marks its location. Find the impedance at that location by measurement or with a separate model.</string>
+    <string name="handbook_delta_cebik_cutting">L. B. Cebik (W4RNL). Cutting Formulas, 14 MHz delta loop models</string>
+    <string name="handbook_delta_cebik_feed">L. B. Cebik (W4RNL). Vertically Oriented, Vertically Polarized 1 wl Loops, effects of feedpoint and height</string>
+</resources>

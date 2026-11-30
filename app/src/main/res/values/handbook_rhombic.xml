@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_rhombic_title">Terminated rhombic antenna</string>
+    <string name="handbook_rhombic_search">rhombic diamond bruce traveling wave travelling wave</string>
+    <string name="handbook_rhombic_summary">Wire rhombus beaming from the feed towards the load</string>
+    <string name="handbook_rhombic_illustration_description">Horizontal rhombic antenna on four supports on the Ural plain.</string>
+    <string name="handbook_rhombic_intro">Two wire branches run from one tip of the rhombus to the other, each via a side support. Feed at one tip and terminate the other with a resistor. The load reduces reflections from the far ends, favoring radiation along the rhombus towards the load.</string>
+    <string name="handbook_rhombic_scenarios">Useful for fixed long-distance HF links or monitoring along a chosen bearing where four supports can be installed. Smaller variants serve directional VHF reception.</string>
+    <string name="handbook_rhombic_frequencies">HF is the usual application. VHF and UHF designs also exist. One receiving rhombic designed at 185 MHz is described for 130–260 MHz. Assess the usable band of a particular installation by its match and pattern.</string>
+    <string name="handbook_rhombic_advantages">A pronounced end-fire direction and useful operation at multiple frequencies. The load reduces rearward radiation, and the wire structure is straightforward to lay out using equal sides.</string>
+    <string name="handbook_rhombic_drawbacks">An HF build needs a large footprint, tall supports and space for guys. The load dissipates some transmitter power. Strong sidelobes can occur at band edges even when the SWR is good.</string>
+    <string name="handbook_rhombic_pages">Vol. 1, § 12.4, pp. 221–225, Figs. 12.8–12.10, Table 12.1.\nVol. 2, § 27.2, pp. 166–168, Figs. 27.3–27.5.</string>
+    <string name="handbook_rhombic_wikipedia">Wikipedia, “Rhombic antenna”, construction and termination</string>
+    <string name="handbook_rhombic_bell">E. Bruce, A. C. Beck, L. R. Lowry. Horizontal Rhombic Antennas, dimensions, height and pattern</string>
+    <string name="handbook_rhombic_cebik">L. B. Cebik, W4RNL. Long-Wire Antennas, rhombic geometry and models</string>
+    <string name="handbook_rhombic_geometry">Top view. L is one side length and α is the full angle between the branches at the feed. R is the resistor at the far tip. The arrow shows the main direction. The wires span four supports in one horizontal plane.</string>
+    <string name="handbook_rhombic_connections">Electrical layout. Balanced feed terminals are on the left and the low-inductance termination bridges the branches on the right. The load stays connected to both branches for reception and transmission.</string>
+    <string name="handbook_rhombic_feed">A classic HF design uses a load of about 750–800 Ω. Use a high-impedance balanced feedline or a broadband balun for coax. Check the termination and transition for the actual antenna using measurements across its working band.</string>
+    <string name="handbook_rhombic_dimensions">For a specified side L and full angle α, the long-axis span is 2L × cos(α/2), and the transverse span is 2L × sin(α/2). Set height above ground separately. These formulas give wire spans between vertices. Allow additional space for guys, insulators and sag.</string>
+    <string name="handbook_rhombic_example">20 m band example: 42 m sides and a 76° included angle give approximately 66 × 52 m diagonals. The four sides require 168 m of wire before installation allowance. This example shows the scale of the site needed.</string>
+    <string name="handbook_rhombic_vhf_example">The 185 MHz receiving example uses sides about six wavelengths long, a 44° included angle and a 650 Ω termination. Its feed parameters are specific to that design.</string>
+    <string name="handbook_rhombic_pattern">Conceptual azimuth cut of a terminated rhombic. The main beam points at the far apex and some rear radiation remains. Check sidelobes and elevation for the actual dimensions, frequency and mounting height.</string>
+    <string name="handbook_rhombic_step_one">Set the long axis on the desired bearing and mark the four vertices from the diagonals. Prepare four equal wire sides, supports, end insulators and guys.</string>
+    <string name="handbook_rhombic_step_two">Hang both branches at the same height. Attach the feedline at the near tip and a weatherproof load at the far tip. For transmit, account for power dissipation and cooling at the load.</string>
+    <string name="handbook_rhombic_step_three">Sweep impedance and SWR, then compare forward and rear directions. Repeat the measurements after changing the feed routing, resistor or mounting height.</string>
+    <string name="handbook_rhombic_limits">Height in wavelengths, ground and surroundings change the elevation of the main beam. Side length and included angle affect sidelobe positions. Assess these at the operating frequencies.</string>
+    <string name="handbook_rhombic_practical">Removing the termination changes the input impedance and produces appreciable beams in opposite directions. Evaluate that version separately. To quantify gain, model the actual ground or measure against a reference antenna.</string>
+</resources>

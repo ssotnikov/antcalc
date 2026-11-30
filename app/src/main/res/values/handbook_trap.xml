@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_trap_summary">Two symmetrical arms with resonant traps</string>
+    <string name="handbook_trap_search">trap trapped dipole w3dzz g8kw multiband</string>
+    <string name="handbook_trap_illustration_description">A horizontal W3DZZ dipole with two traps and a center feed against the mountains of Karachay-Cherkessia.</string>
+    <string name="handbook_trap_intro">A center-fed wire dipole with one or more traps in each arm. A trap is a parallel inductor-capacitor circuit that changes how much the outer wire sections contribute at different frequencies.</string>
+    <string name="handbook_trap_scenarios">Use it at a fixed or portable HF station where a single balanced antenna and feedline can serve several bands. A horizontal installation uses two supports.</string>
+    <string name="handbook_trap_frequencies">The W3DZZ uses half-wave modes on 40 and 80 m. The original design also showed operation on 20, 15 and 10 m. Three-band designs for 20, 40 and 80 m can use two traps per arm. Check operating frequencies and SWR after installation.</string>
+    <string name="handbook_trap_advantages">One wire antenna serves several bands. Trap loading permits a shorter span than a straight half-wave dipole on 80 m. Matched, functioning traps keep the two arms symmetrical.</string>
+    <string name="handbook_trap_drawbacks">Traps add weight and loss. Moisture and stray capacitance can shift their resonance. The lowest band may have narrow SWR bandwidth. Changing one pair of sections calls for rechecking the other bands.</string>
+    <string name="handbook_trap_geometry">Original W3DZZ dimensions in meters. From the center towards either end there is a 9.75 m inner section, a trap, then a 6.71 m outer section. The traps are symmetrical. The diagram shows the component layout.</string>
+    <string name="handbook_trap_circuit">One trap. The inductor L and capacitor C are in parallel. The complete circuit is inserted in a break in the arm.</string>
+    <string name="handbook_trap_feed">The author center-fed both arms with a balanced 75-ohm twin-lead. If using coax, check impedance and SWR for the chosen line. A current choke at the feedpoint can reduce current on the outside of the shield.</string>
+    <string name="handbook_trap_example">W3DZZ example. Each inner section is 9.75 m and each outer section is 6.71 m. Total wire length is about 32.92 m, excluding trap bodies, end connections and trimming allowance. The schematic gives 60 pF and about 8.2 μH per trap. The author adjusted the coils to resonate at 7.20 MHz.</string>
+    <string name="handbook_trap_modes">Near trap resonance, impedance is high, so the sections between the traps do most of the radiating on 40 m. On 80 m the traps act inductively and the outer sections contribute. Above resonance the traps act capacitively, and additional lobes appear as electrical length increases.</string>
+    <string name="handbook_trap_variant">Comparison of versions. Another W3DZZ variant uses 10.07 m from the center to each trap and a 7.05 MHz trap frequency. Use a complete set of dimensions and trap parameters from one design.</string>
+    <string name="handbook_trap_pattern">Conceptual azimuth cut for half-wave operation with a horizontal wire. The strongest directions are broadside to the wire. The pattern changes on the higher bands and with installation height and shape.</string>
+    <string name="handbook_trap_step_one">Mark two equal inner and two equal outer sections with a trimming allowance. Build two identical traps and measure each resonance before installation.</string>
+    <string name="handbook_trap_step_two">Install the traps symmetrically and keep tension off electrical connections. Protect the housings from moisture, secure the feedline and raise the antenna into its operating position.</string>
+    <string name="handbook_trap_step_three">Measure SWR and complex impedance on all intended bands. Check 40 m operation and the inner sections first, then 80 m and the outer sections. Recheck the other bands after each symmetrical adjustment.</string>
+    <string name="handbook_trap_limits">SWR depends on height, ground, suspension geometry and feedline. The original article shows measurements for a particular 75-ohm installation. With a 50-ohm system, measure your own sweep before judging usable bandwidth.</string>
+    <string name="handbook_trap_practical">The app’s calculator can help check cut lengths and estimate a standalone parallel LC circuit. Measure the actual trap and antenna resonances. The capacitor must withstand the RF voltage across the trap.</string>
+    <string name="handbook_trap_wikipedia">Wikipedia, “W3DZZ-Antenne”</string>
+    <string name="handbook_trap_original">Chester L. Buchanan (W3DZZ). The Multimatch Antenna System, QST, March 1955, figs. 1–2</string>
+    <string name="handbook_trap_title">HF trap dipole</string>
+    <string name="handbook_trap_inner_mark">9.75 m</string>
+    <string name="handbook_trap_outer_mark">6.71 m</string>
+    <string name="handbook_trap_pages">Vol. 1, § 10.2.7, pp. 184–185, fig. 10.22, a wire W3DZZ variant.</string>
+</resources>

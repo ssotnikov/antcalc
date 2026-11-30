@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_directional_delta_title">Directional two-element Delta Loop</string>
+    <string name="handbook_directional_delta_search">delta loop beam two element triangular loop hrh k8anv</string>
+    <string name="handbook_directional_delta_summary">Two triangular loops on one boom</string>
+    <string name="handbook_directional_delta_illustration_description">Two inverted triangular loops above a fjord in the Lofoten Islands.</string>
+    <string name="handbook_directional_delta_intro">A directional HF antenna with two triangular loops, each roughly one wavelength in perimeter. The feedline connects to the front loop. The rear loop acts as a passive reflector. The main beam points along the boom from the reflector towards the driver.</string>
+    <string name="handbook_directional_delta_scenarios">For directional HF communications, including DX and contests. On the upper HF bands both loops can be installed on one rotatable mast. Lower HF bands also have wire versions supported by ropes.</string>
+    <string name="handbook_directional_delta_frequencies">HF. Tabulated designs cover the 20, 17, 15, 12 and 10 m bands. Separate dimension sets for 28.50 and 21.20 MHz are shown below. A distinct vertically polarized beam-switching system is described for 3.5 MHz.</string>
+    <string name="handbook_directional_delta_advantages">A triangle can be built from two sloping tubes and one tensioned wire. Both loops in the pictured design are supported at their lower tips, and the passive reflector needs no second feedline.</string>
+    <string name="handbook_directional_delta_drawbacks">Wide loops twist the boom under load. On lower HF bands the footprint and support requirements grow considerably. Changes in height and geometry can affect SWR, elevation angle and rear rejection.</string>
+    <string name="handbook_directional_delta_pages">Vol. 1, § 15.4.5, pp. 269–272, Fig. 15.24, Table 15.4.\nVol. 1, § 19.9.3, pp. 409–411, a separate 3.5 MHz design by DL6WD.</string>
+    <string name="handbook_directional_delta_wikipedia">Wikipedia, “Loop antenna”, triangular full-wave loops</string>
+    <string name="handbook_directional_delta_habig_qst">Harry Habig, K8ANV. The HRH Delta-Loop Beam, QST, January 1969, construction and gamma matching</string>
+    <string name="handbook_directional_delta_geometry">Boom layout. R is the reflector and S is the driver. The loops are opened out for readability. In the build their planes are parallel and their lower tips attach to the boom. The arrow marks the main beam direction.</string>
+    <string name="handbook_directional_delta_connections">Front view of the driven loop. A horizontal wire spans the top and tubes form the sloping sides. The Γ label identifies the gamma match near the lower tip. With this symmetric geometry and excitation near the lower tip, the principal polarization is horizontal.</string>
+    <string name="handbook_directional_delta_feed">The HRH design uses 50 Ω coax and a gamma match. The shield connects to the boom and the center conductor feeds the gamma rod through a series capacitor. Adjust the shorting bar and capacitance while measuring at the antenna. Use matching dimensions from the chosen design.</string>
+    <string name="handbook_directional_delta_dimensions">28.50 MHz example. Driven loop: top 4.07 m, sloping sides 3.34 m each. Reflector: top 4.18 m, sloping sides 3.42 m each. The loops are spaced 2.00 m apart.</string>
+    <string name="handbook_directional_delta_example">21.20 MHz example. Driven loop: top 5.47 m, sloping sides 4.49 m each. Reflector: top 5.61 m, sloping sides 4.60 m each. The loops are spaced 2.69 m apart.</string>
+    <string name="handbook_directional_delta_scaling">These two versions use a spacing of about 0.19 wavelength. Treat the geometry as a starting point when changing frequency, allowing for tubing diameter, mounting and height.</string>
+    <string name="handbook_directional_delta_pattern">Conceptual pattern cut along the boom. A rear lobe remains behind the reflector. For long-distance paths, the beam elevation angle also matters and depends on mounting height and ground.</string>
+    <string name="handbook_directional_delta_step_one">Choose one set of dimensions and mark the loop mount positions. Assemble the sloping tubes, tension the top wires and check electrical joints.</string>
+    <string name="handbook_directional_delta_step_two">Check that the loop planes are parallel and the boom is rigid. Fit the gamma match to the driver. Secure the feedline and weatherproof the connections after tuning.</string>
+    <string name="handbook_directional_delta_step_three">Tune the match in the operating configuration. Sweep SWR across the band, then check beam bearing and front-to-back ratio separately. Retest after changes to geometry or mounting.</string>
+    <string name="handbook_directional_delta_limits">Minimum SWR does not establish gain or rear rejection. Nearby conductors, height and ground also affect the pattern. Hold frequency, polarization and mounting conditions constant when comparing builds.</string>
+    <string name="handbook_directional_delta_practical">A single Delta Loop has one loop. Modeling the directional version requires both geometries, their spacing and the feed arrangement.</string>
+</resources>

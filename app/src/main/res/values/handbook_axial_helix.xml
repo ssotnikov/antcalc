@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_axial_helix_title">Axial-mode helical antenna</string>
+    <string name="handbook_axial_helix_search">axial mode helix helical beam kraus rhcp lhcp</string>
+    <string name="handbook_axial_helix_summary">A cylindrical helix beams along its axis</string>
+    <string name="handbook_axial_helix_illustration_description">Axial-mode helical antenna with a disk reflector on the Baltic coast.</string>
+    <string name="handbook_axial_helix_intro">One conductor forms a cylindrical helix. It is fed near a flat reflector and beams along the axis toward the free end. When the turn circumference is close to one wavelength and pitch is chosen for axial operation, polarization near the axis is nearly circular.</string>
+    <string name="handbook_axial_helix_scenarios">Useful for directional reception and transmission with circular polarization, including satellite radio. Choose the handedness and beamwidth for the link. Longer helices generally require more precise pointing.</string>
+    <string name="handbook_axial_helix_frequencies">Axial helices are used at VHF, UHF and higher frequencies. Dimensions scale with wavelength. The example below uses 435 MHz in the 70 cm band. Assess bandwidth from matching, pattern and polarization quality.</string>
+    <string name="handbook_axial_helix_advantages">The main beam follows the mechanical axis. The helix produces polarization without phasing two separate dipoles. Choose turn count to fit available space and the desired beamwidth.</string>
+    <string name="handbook_axial_helix_drawbacks">Diameter and length grow quickly as frequency decreases. Changing the pitch, first turn or reflector can alter input impedance and pattern. Opposite circular handedness weakens the wanted signal.</string>
+    <string name="handbook_axial_helix_pages">Vol. 2, § 26.5.1, pp. 144–149, Figs. 26.23–26.28, Table 26.2.\nVol. 2, § 26.7, pp. 161–162, short helices for comparison.</string>
+    <string name="handbook_axial_helix_wikipedia">Wikipedia, “Helical antenna”, axial and normal modes</string>
+    <string name="handbook_axial_helix_kraus">J. D. Kraus. The Helical Antenna, 1949, geometry and radiation modes</string>
+    <string name="handbook_axial_helix_cebik">L. B. Cebik, W4RNL. Circularly Polarized Aimed Satellite Antennas, axial helix modeling</string>
+    <string name="handbook_axial_helix_geometry">Side view. The reflector and feed are on the left. D is the helix diameter measured to the conductor centerline, S is the axial distance between corresponding points on adjacent turns, and A is the axial winding length. The arrow shows the main beam. The number of turns is schematic.</string>
+    <string name="handbook_axial_helix_connections">Conceptual feed cross-section. The coax shield bonds to the reflector. The insulated center conductor connects to the start of the winding through the matching section. Choose the transition geometry for the measured impedance.</string>
+    <string name="handbook_axial_helix_feed">The feed is unbalanced. A quarter-wave transformer may use a characteristic impedance near √(Z₁ × Z₂) when both impedances are nearly resistive at the design frequency. For example, a 60-to-125 Ω transition calls for 86.6 Ω. Refine the length for velocity factor and measured matching.</string>
+    <string name="handbook_axial_helix_dimensions">Let C be the turn circumference, α the pitch angle and N the number of full turns. Then D = C/π, S = C × tan α and A = N × S. One turn uses √(C² + S²) of conductor. Allow extra material for feed and fastening.</string>
+    <string name="handbook_axial_helix_example">Example at 435 MHz. With C = λ and α = 13°, C ≈ 689 mm, D ≈ 219 mm and S ≈ 159 mm. Six turns span about 955 mm axially, excluding the reflector gap, and use about 4.24 m of conductor before allowance.</string>
+    <string name="handbook_axial_helix_reflector">A first flat-disc design at about 0.62λ would use a diameter of roughly 427 mm at 435 MHz. The gap between winding and disc is part of the feed layout. Recheck match and back radiation if the disc or gap changes.</string>
+    <string name="handbook_axial_helix_pattern">Conceptual side cut. The main lobe points from the reflector toward the open end. Beamwidth, rear radiation and polarization axial ratio depend on geometry and frequency. Winding handedness sets the polarization sense.</string>
+    <string name="handbook_axial_helix_step_one">Mark a constant diameter and pitch on a jig. Choose the winding sense for the required polarization, form the turns and secure them on insulating supports.</string>
+    <string name="handbook_axial_helix_step_two">Install the reflector and connector with the helix axis perpendicular to the reflector. Bond the shield to the reflector, connect the winding through the transition and relieve mechanical load at the feed.</string>
+    <string name="handbook_axial_helix_step_three">Sweep impedance and SWR across the band. Separately check beam direction and polarization with a reference antenna. Repeat after mounting on the mast or fitting a radome.</string>
+    <string name="handbook_axial_helix_limits">Performance estimates apply to the chosen helix and reflector geometry. Check gain and axial ratio through modeling or measurement. Low SWR shows input matching; directivity and polarization require their own checks.</string>
+    <string name="handbook_axial_helix_practical">A handheld radio’s short helical antenna has a much smaller turn circumference than a wavelength and radiates mainly broadside. It uses different sizing criteria.</string>
+</resources>

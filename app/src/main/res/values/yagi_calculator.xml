@@ -110,8 +110,8 @@
     <string name="reference_dk7zb_pvc_url" translatable="false">https://dk7zb.darc.de/PVC-Yagis/PVC-details.htm</string>
     <string name="reference_dk7zb_five_url" translatable="false">https://dk7zb.darc.de/70cm/5.htm</string>
     <string name="reference_nuxcom_dk7zb_url" translatable="false">https://web.archive.org/web/20241110203403id_/http://www.nuxcom.de/pdf/nuxcom_bauanweisungen_144_430_50hm.pdf</string>
-    <string name="yagi_dg_no_transfer">DG7YBN design materials can be viewed within AntCalc.</string>
-    <string name="yagi_dg_export_notice">Select the records to export. This list contains records available for transfer outside AntCalc.</string>
+    <string name="yagi_dg_no_transfer">DG7YBN design materials can be viewed in the app.</string>
+    <string name="yagi_dg_export_notice">Select the records to export. This list contains records available for transfer outside the app.</string>
     <string name="yagi_dg_notice" translatable="false">Design by DG7YBN, no republishing or distribution outside this app, not for commercial use.</string>
     <string name="yagi_tape_width">Tape width</string>
     <string name="yagi_nt1k_mount">½″ Schedule 40 PVC pipe, three cross fittings, and six hose clamps. The steel tape is 25.4 mm wide. Check the center-to-center spacing after assembling the boom.</string>

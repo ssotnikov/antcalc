@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_t2fd_title">Tilted terminated folded dipole (T2FD)</string>
+    <string name="handbook_t2fd_search">ttfd t²fd btfd w3hh w1rbk terminated wire sloper</string>
+    <string name="handbook_t2fd_summary">Two parallel wires with a load opposite the feed</string>
+    <string name="handbook_t2fd_illustration_description">A sloping T2FD wire antenna with an Antarctic research station and glaciers in the background.</string>
+    <string name="handbook_t2fd_intro">Two parallel wires join at their ends. The lower wire has a center feedpoint, and a resistor bridges the break in the upper wire directly opposite it. The resistor reduces variations in input impedance with frequency and dissipates some of the power delivered by the transmitter.</string>
+    <string name="handbook_t2fd_scenarios">Useful for HF monitoring and multiband operation when frequent changes of operating frequency are needed. For transmitting, check whether radiation at the low end is adequate and whether the termination can handle the intended duty cycle.</string>
+    <string name="handbook_t2fd_frequencies">HF. The historical W3HH design starting at 7 MHz was described for 7–35 MHz. Check signal transfer and matching at the frequencies you use. Substantially shortening the wire can reduce low-frequency performance even when SWR stays low.</string>
+    <string name="handbook_t2fd_advantages">One antenna covers several bands. Resistive termination reduces abrupt impedance changes between resonances. A sloping installation can use supports of different heights.</string>
+    <string name="handbook_t2fd_drawbacks">The load dissipates some power and the pattern changes with frequency. The geometry requires two long parallel wires, spacers, weather protection for the load, and a match to the chosen feedline.</string>
+    <string name="handbook_t2fd_pages">Vol. 1, § 10.6.2, pp. 195–197, Fig. 10.42, tilted W3HH design.\nVol. 1, § 19.7.1, p. 397, Fig. 19.67, vertical version.</string>
+    <string name="handbook_t2fd_wikipedia">Wikipedia, “T2FD antenna”, construction and mounting variations</string>
+    <string name="handbook_t2fd_countryman">G. L. Countryman, W3HH. Original article in QST, June 1949, pp. 54–55</string>
+    <string name="handbook_t2fd_cebik">L. B. Cebik, W4RNL. Modeling the T2FD, matching and loss simulations</string>
+    <string name="handbook_t2fd_geometry">Sloping installation, side view. Measure L along one long wire between the end connections and D across the two wires. R marks the resistor in the upper branch. The colored dot marks the feedpoint in the lower branch.</string>
+    <string name="handbook_t2fd_connections">The antenna is shown flat for clarity. The wires connect electrically at both ends. The resistor and transformer input each bridge their own gap. The spacers between the long wires are insulating.</string>
+    <string name="handbook_t2fd_feed">Feed options include a 300–600 Ω balanced line or coax through a broadband balun. Select the transformation from the measured impedance across the working band. Load resistance and antenna input impedance describe two different points in the circuit.</string>
+    <string name="handbook_t2fd_dimensions">W3HH starting dimensions for a lower frequency f in MHz are span L ≈ 100/f m and wire spacing D ≈ 3/f m. Each half of a long branch is L/2 to the central connection.</string>
+    <string name="handbook_t2fd_example">Example at 7 MHz. Starting span is 14.29 m and the wires are about 0.43 m apart. At a 30° tilt, the end-to-end rise is 7.14 m and the horizontal projection is 12.37 m. Allow for support ropes and sag when setting pole heights.</string>
+    <string name="handbook_t2fd_published">The published W3HH example for 7–35 MHz has two 7.14 m halves per long branch and approximately 0.46 m wire spacing, converted to metric. It uses a 600 Ω balanced feedline.</string>
+    <string name="handbook_t2fd_step_one">Measure two identical antenna wires. Join them at the ends and fit insulating spreaders. Leave room for the resistor and feed assembly opposite each other.</string>
+    <string name="handbook_t2fd_step_two">Fit a noninductive resistor with low stray capacitance. Carry mechanical tension through insulators and fittings, relieve strain on the component leads, protect the assemblies from water and route the feedline away from the wires.</string>
+    <string name="handbook_t2fd_step_three">After mounting, sweep SWR and impedance at low power. For transmitting, check the resistor and transformer temperatures at the intended duty cycle. Compare performance with a reference antenna at the same power and in several directions.</string>
+    <string name="handbook_t2fd_limits">The pattern depends on frequency, wire height and tilt, ground, and feedline. Tilting can change relative lobe strengths. Check bandwidth for both SWR and usable radiation or reception.</string>
+    <string name="handbook_t2fd_practical">For a transmitting version, select the load for the frequency, average delivered power, transmission duration and cooling inside its housing. The fraction of power in the load varies across the band. For reception, resistance and reliable connections matter more.</string>
+</resources>

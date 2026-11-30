@@ -54,9 +54,10 @@ import local.antenna.calculator.measurements.MeasurementScreen
 import local.antenna.calculator.measurements.MeasurementViewModel
 import local.antenna.calculator.measurements.SwrBandwidthScreen
 import local.antenna.calculator.core.TrapDipole.Band
+import local.antenna.calculator.core.layout.LoopShape
 
 // Keep ABOUT as the persisted route identifier for Help.
-internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING, HANDBOOK_GROUND_PLANE }
+internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING, HANDBOOK_GROUND_PLANE, HANDBOOK_J_POLE, HANDBOOK_SLIM_JIM, HANDBOOK_QUAD, HANDBOOK_DELTA, HANDBOOK_HB9CV, HANDBOOK_YAGI, HANDBOOK_INVERTED_V, HANDBOOK_MOXON, HANDBOOK_HALO, HANDBOOK_TRAP, HANDBOOK_CANTENNA, HANDBOOK_DISCONE, HANDBOOK_FOLDED, HANDBOOK_G5RV, HANDBOOK_ZS6BKW, HANDBOOK_LPDA, HANDBOOK_BICONICAL, HANDBOOK_T2FD, HANDBOOK_RHOMBIC, HANDBOOK_BEVERAGE, HANDBOOK_SMALL_LOOP, HANDBOOK_TURNSTILE, HANDBOOK_AXIAL_HELIX, HANDBOOK_QUAGI, HANDBOOK_DOUBLE_QUAD, HANDBOOK_DIRECTIONAL_DELTA, HANDBOOK_BIG_WHEEL, HANDBOOK_BATWING, HANDBOOK_ALFORD, HANDBOOK_MALTESE_CROSS, HANDBOOK_PAIRED_HELIX }
 
 private data class GuideVisit(
     val page: Page,
@@ -198,7 +199,9 @@ private fun LocalizedCalculatorApp(
                 page = menuParents.lastOrNull()?.let(Page::valueOf) ?: Page.CALCULATOR
                 menuParents = ArrayList(menuParents.dropLast(1))
             }
-            Page.HANDBOOK_DIPOLE, Page.HANDBOOK_GROUND_PLANE -> page = Page.ANTENNA_HANDBOOK
+            Page.HANDBOOK_DIPOLE, Page.HANDBOOK_GROUND_PLANE, Page.HANDBOOK_J_POLE, Page.HANDBOOK_SLIM_JIM,
+            Page.HANDBOOK_QUAD, Page.HANDBOOK_DELTA, Page.HANDBOOK_HB9CV, Page.HANDBOOK_YAGI, Page.HANDBOOK_INVERTED_V, Page.HANDBOOK_MOXON, Page.HANDBOOK_HALO, Page.HANDBOOK_TRAP, Page.HANDBOOK_CANTENNA, Page.HANDBOOK_DISCONE, Page.HANDBOOK_FOLDED, Page.HANDBOOK_G5RV, Page.HANDBOOK_ZS6BKW, Page.HANDBOOK_LPDA, Page.HANDBOOK_BICONICAL, Page.HANDBOOK_T2FD, Page.HANDBOOK_RHOMBIC, Page.HANDBOOK_BEVERAGE, Page.HANDBOOK_SMALL_LOOP, Page.HANDBOOK_TURNSTILE, Page.HANDBOOK_AXIAL_HELIX, Page.HANDBOOK_QUAGI, Page.HANDBOOK_DOUBLE_QUAD, Page.HANDBOOK_DIRECTIONAL_DELTA, Page.HANDBOOK_BIG_WHEEL, Page.HANDBOOK_BATWING, Page.HANDBOOK_ALFORD, Page.HANDBOOK_MALTESE_CROSS, Page.HANDBOOK_PAIRED_HELIX ->
+                page = Page.ANTENNA_HANDBOOK
             Page.HANDBOOK_SIZING -> page = Page.HANDBOOK_DIPOLE
             Page.ANTENNA_PARAMETER_TOOLS, Page.ANTENNA_CONSTRUCTION, Page.ADDITIONAL_TOOLS -> page = Page.CALCULATOR
             Page.CONSTRUCTION_YAGI, Page.YAGI_CALCULATOR -> {
@@ -369,6 +372,37 @@ private fun LocalizedCalculatorApp(
             Page.ANTENNA_HANDBOOK -> R.string.antenna_handbook_title
             Page.HANDBOOK_DIPOLE -> R.string.antenna_handbook_dipole_title
             Page.HANDBOOK_GROUND_PLANE -> R.string.handbook_ground_plane_title
+            Page.HANDBOOK_J_POLE -> R.string.jpole_title
+            Page.HANDBOOK_SLIM_JIM -> R.string.slim_jim_title
+            Page.HANDBOOK_QUAD -> R.string.handbook_quad_title
+            Page.HANDBOOK_DELTA -> R.string.handbook_delta_title
+            Page.HANDBOOK_HB9CV -> R.string.hb9cv_title
+            Page.HANDBOOK_YAGI -> R.string.yagi_title
+            Page.HANDBOOK_INVERTED_V -> R.string.handbook_inverted_title
+            Page.HANDBOOK_MOXON -> R.string.handbook_moxon_title
+            Page.HANDBOOK_HALO -> R.string.halo_title
+            Page.HANDBOOK_TRAP -> R.string.handbook_trap_title
+            Page.HANDBOOK_CANTENNA -> R.string.handbook_cantenna_title
+            Page.HANDBOOK_DISCONE -> R.string.handbook_discone_title
+            Page.HANDBOOK_FOLDED -> R.string.handbook_folded_title
+            Page.HANDBOOK_G5RV -> R.string.handbook_g5rv_title
+            Page.HANDBOOK_ZS6BKW -> R.string.handbook_zs6bkw_title
+            Page.HANDBOOK_LPDA -> R.string.handbook_lpda_title
+            Page.HANDBOOK_BICONICAL -> R.string.handbook_biconical_title
+            Page.HANDBOOK_T2FD -> R.string.handbook_t2fd_title
+            Page.HANDBOOK_RHOMBIC -> R.string.handbook_rhombic_title
+            Page.HANDBOOK_BEVERAGE -> R.string.handbook_beverage_title
+            Page.HANDBOOK_SMALL_LOOP -> R.string.handbook_small_loop_title
+            Page.HANDBOOK_TURNSTILE -> R.string.handbook_turnstile_title
+            Page.HANDBOOK_AXIAL_HELIX -> R.string.handbook_axial_helix_title
+            Page.HANDBOOK_QUAGI -> R.string.handbook_quagi_title
+            Page.HANDBOOK_DOUBLE_QUAD -> R.string.handbook_double_quad_title
+            Page.HANDBOOK_DIRECTIONAL_DELTA -> R.string.handbook_directional_delta_title
+            Page.HANDBOOK_BIG_WHEEL -> R.string.handbook_big_wheel_title
+            Page.HANDBOOK_BATWING -> R.string.handbook_batwing_title
+            Page.HANDBOOK_ALFORD -> R.string.handbook_alford_title
+            Page.HANDBOOK_MALTESE_CROSS -> R.string.handbook_maltese_cross_title
+            Page.HANDBOOK_PAIRED_HELIX -> R.string.handbook_paired_helix_title
             Page.HANDBOOK_SIZING -> R.string.sizes
             Page.REFERENCES -> R.string.references_title
             Page.LICENSES -> R.string.licenses_title
@@ -563,10 +597,44 @@ private fun LocalizedCalculatorApp(
                 RecordCalculatorContent(recordRestore?.takeIf { it.page == page }) {
                 when (page) {
                     Page.ANTENNA_HANDBOOK -> screenStates.SaveableStateProvider("antenna-handbook") {
-                        AntennaHandbookScreen(
-                            onOpenDipole = { leaveInput(); page = Page.HANDBOOK_DIPOLE },
-                            onOpenGroundPlane = { leaveInput(); page = Page.HANDBOOK_GROUND_PLANE },
-                        )
+                        AntennaHandbookScreen { antenna ->
+                            leaveInput()
+                            page = when (antenna) {
+                                HandbookAntenna.DIPOLE -> Page.HANDBOOK_DIPOLE
+                                HandbookAntenna.GROUND_PLANE -> Page.HANDBOOK_GROUND_PLANE
+                                HandbookAntenna.J_POLE -> Page.HANDBOOK_J_POLE
+                                HandbookAntenna.SLIM_JIM -> Page.HANDBOOK_SLIM_JIM
+                                HandbookAntenna.QUAD -> Page.HANDBOOK_QUAD
+                                HandbookAntenna.DELTA -> Page.HANDBOOK_DELTA
+                                HandbookAntenna.HB9CV -> Page.HANDBOOK_HB9CV
+                                HandbookAntenna.YAGI -> Page.HANDBOOK_YAGI
+                                HandbookAntenna.INVERTED_V -> Page.HANDBOOK_INVERTED_V
+                                HandbookAntenna.MOXON -> Page.HANDBOOK_MOXON
+                                HandbookAntenna.HALO -> Page.HANDBOOK_HALO
+                                HandbookAntenna.TRAP -> Page.HANDBOOK_TRAP
+                                HandbookAntenna.CANTENNA -> Page.HANDBOOK_CANTENNA
+                                HandbookAntenna.DISCONE -> Page.HANDBOOK_DISCONE
+                                HandbookAntenna.FOLDED -> Page.HANDBOOK_FOLDED
+                                HandbookAntenna.G5RV -> Page.HANDBOOK_G5RV
+                                HandbookAntenna.ZS6BKW -> Page.HANDBOOK_ZS6BKW
+                                HandbookAntenna.LPDA -> Page.HANDBOOK_LPDA
+                                HandbookAntenna.BICONICAL -> Page.HANDBOOK_BICONICAL
+                                HandbookAntenna.T2FD -> Page.HANDBOOK_T2FD
+                                HandbookAntenna.RHOMBIC -> Page.HANDBOOK_RHOMBIC
+                                HandbookAntenna.BEVERAGE -> Page.HANDBOOK_BEVERAGE
+                                HandbookAntenna.SMALL_LOOP -> Page.HANDBOOK_SMALL_LOOP
+                                HandbookAntenna.TURNSTILE -> Page.HANDBOOK_TURNSTILE
+                                HandbookAntenna.AXIAL_HELIX -> Page.HANDBOOK_AXIAL_HELIX
+                                HandbookAntenna.QUAGI -> Page.HANDBOOK_QUAGI
+                                HandbookAntenna.DOUBLE_QUAD -> Page.HANDBOOK_DOUBLE_QUAD
+                                HandbookAntenna.DIRECTIONAL_DELTA -> Page.HANDBOOK_DIRECTIONAL_DELTA
+                                HandbookAntenna.BIG_WHEEL -> Page.HANDBOOK_BIG_WHEEL
+                                HandbookAntenna.BATWING -> Page.HANDBOOK_BATWING
+                                HandbookAntenna.ALFORD -> Page.HANDBOOK_ALFORD
+                                HandbookAntenna.MALTESE_CROSS -> Page.HANDBOOK_MALTESE_CROSS
+                                HandbookAntenna.PAIRED_HELIX -> Page.HANDBOOK_PAIRED_HELIX
+                            }
+                        }
                     }
                     Page.HANDBOOK_DIPOLE -> screenStates.SaveableStateProvider("handbook-dipole") {
                         HandbookCardScreen(HandbookAntenna.DIPOLE, onOpenCalculator = {
@@ -586,6 +654,168 @@ private fun LocalizedCalculatorApp(
                             )
                             page = Page.GROUND_PLANE
                         })
+                    }
+                    Page.HANDBOOK_J_POLE -> screenStates.SaveableStateProvider("handbook-j-pole") {
+                        HandbookCardScreen(HandbookAntenna.J_POLE, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.J_POLE, menuParents.size, null, Page.HANDBOOK_J_POLE,
+                            )
+                            page = Page.J_POLE
+                        })
+                    }
+                    Page.HANDBOOK_SLIM_JIM -> screenStates.SaveableStateProvider("handbook-slim-jim") {
+                        HandbookCardScreen(HandbookAntenna.SLIM_JIM, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.SLIM_JIM, menuParents.size, null, Page.HANDBOOK_SLIM_JIM,
+                            )
+                            page = Page.SLIM_JIM
+                        })
+                    }
+                    Page.HANDBOOK_QUAD, Page.HANDBOOK_DELTA -> {
+                        val cardPage = page
+                        val isSquare = cardPage == Page.HANDBOOK_QUAD
+                        val antenna = if (isSquare) HandbookAntenna.QUAD else HandbookAntenna.DELTA
+                        val shape = if (isSquare) LoopShape.SQUARE else LoopShape.TRIANGLE
+                        screenStates.SaveableStateProvider("handbook-${antenna.id}") {
+                            HandbookCardScreen(antenna, onOpenCalculator = {
+                                leaveInput()
+                                guideVisits = guideVisits + GuideVisit(
+                                    Page.FULL_WAVE_LOOP, menuParents.size, null, cardPage,
+                                )
+                                val draft = currentState().draft.fullWaveLoop
+                                if (draft.shape != shape) {
+                                    onEvent(CalculatorEvent.FullWaveLoop(draft.chooseShape(shape)))
+                                }
+                                page = Page.FULL_WAVE_LOOP
+                            })
+                        }
+                    }
+                    Page.HANDBOOK_HB9CV -> screenStates.SaveableStateProvider("handbook-hb9cv") {
+                        HandbookCardScreen(HandbookAntenna.HB9CV, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.HB9CV, menuParents.size, null, Page.HANDBOOK_HB9CV,
+                            )
+                            page = Page.HB9CV
+                        })
+                    }
+                    Page.HANDBOOK_YAGI -> screenStates.SaveableStateProvider("handbook-yagi") {
+                        HandbookCardScreen(HandbookAntenna.YAGI, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.YAGI_CALCULATOR, menuParents.size, null, Page.HANDBOOK_YAGI,
+                            )
+                            page = Page.YAGI_CALCULATOR
+                        })
+                    }
+                    Page.HANDBOOK_INVERTED_V -> screenStates.SaveableStateProvider("handbook-inverted-v") {
+                        HandbookCardScreen(HandbookAntenna.INVERTED_V, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.INVERTED_V, menuParents.size, null, Page.HANDBOOK_INVERTED_V,
+                            )
+                            page = Page.INVERTED_V
+                        })
+                    }
+                    Page.HANDBOOK_MOXON -> screenStates.SaveableStateProvider("handbook-moxon") {
+                        HandbookCardScreen(HandbookAntenna.MOXON, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.MOXON, menuParents.size, null, Page.HANDBOOK_MOXON,
+                            )
+                            page = Page.MOXON
+                        })
+                    }
+                    Page.HANDBOOK_HALO -> screenStates.SaveableStateProvider("handbook-halo") {
+                        HandbookCardScreen(HandbookAntenna.HALO, onOpenCalculator = {
+                            leaveInput()
+                            haloRestore = null
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.HALO_CB, menuParents.size, null, Page.HANDBOOK_HALO,
+                            )
+                            page = Page.HALO_CB
+                        })
+                    }
+                    Page.HANDBOOK_TRAP -> screenStates.SaveableStateProvider("handbook-trap") {
+                        HandbookCardScreen(HandbookAntenna.TRAP, onOpenCalculator = {
+                            leaveInput()
+                            trapRestore = null
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.TRAP_DIPOLE, menuParents.size, null, Page.HANDBOOK_TRAP,
+                            )
+                            page = Page.TRAP_DIPOLE
+                        })
+                    }
+                    Page.HANDBOOK_CANTENNA -> screenStates.SaveableStateProvider("handbook-cantenna") {
+                        HandbookCardScreen(HandbookAntenna.CANTENNA, onOpenCalculator = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.CANTENNA, menuParents.size, null, Page.HANDBOOK_CANTENNA,
+                            )
+                            page = Page.CANTENNA
+                        })
+                    }
+                    Page.HANDBOOK_DISCONE -> screenStates.SaveableStateProvider("handbook-discone") {
+                        HandbookCardScreen(HandbookAntenna.DISCONE)
+                    }
+                    Page.HANDBOOK_FOLDED -> screenStates.SaveableStateProvider("handbook-folded") {
+                        HandbookCardScreen(HandbookAntenna.FOLDED)
+                    }
+                    Page.HANDBOOK_G5RV -> screenStates.SaveableStateProvider("handbook-g5rv") {
+                        HandbookCardScreen(HandbookAntenna.G5RV)
+                    }
+                    Page.HANDBOOK_ZS6BKW -> screenStates.SaveableStateProvider("handbook-zs6bkw") {
+                        HandbookCardScreen(HandbookAntenna.ZS6BKW)
+                    }
+                    Page.HANDBOOK_LPDA -> screenStates.SaveableStateProvider("handbook-lpda") {
+                        HandbookCardScreen(HandbookAntenna.LPDA)
+                    }
+                    Page.HANDBOOK_BICONICAL -> screenStates.SaveableStateProvider("handbook-biconical") {
+                        HandbookCardScreen(HandbookAntenna.BICONICAL)
+                    }
+                    Page.HANDBOOK_T2FD -> screenStates.SaveableStateProvider("handbook-t2fd") {
+                        HandbookCardScreen(HandbookAntenna.T2FD)
+                    }
+                    Page.HANDBOOK_RHOMBIC -> screenStates.SaveableStateProvider("handbook-rhombic") {
+                        HandbookCardScreen(HandbookAntenna.RHOMBIC)
+                    }
+                    Page.HANDBOOK_BEVERAGE -> screenStates.SaveableStateProvider("handbook-beverage") {
+                        HandbookCardScreen(HandbookAntenna.BEVERAGE)
+                    }
+                    Page.HANDBOOK_SMALL_LOOP -> screenStates.SaveableStateProvider("handbook-small-loop") {
+                        HandbookCardScreen(HandbookAntenna.SMALL_LOOP)
+                    }
+                    Page.HANDBOOK_TURNSTILE -> screenStates.SaveableStateProvider("handbook-turnstile") {
+                        HandbookCardScreen(HandbookAntenna.TURNSTILE)
+                    }
+                    Page.HANDBOOK_AXIAL_HELIX -> screenStates.SaveableStateProvider("handbook-axial-helix") {
+                        HandbookCardScreen(HandbookAntenna.AXIAL_HELIX)
+                    }
+                    Page.HANDBOOK_QUAGI -> screenStates.SaveableStateProvider("handbook-quagi") {
+                        HandbookCardScreen(HandbookAntenna.QUAGI)
+                    }
+                    Page.HANDBOOK_DOUBLE_QUAD -> screenStates.SaveableStateProvider("handbook-double-quad") {
+                        HandbookCardScreen(HandbookAntenna.DOUBLE_QUAD)
+                    }
+                    Page.HANDBOOK_DIRECTIONAL_DELTA -> screenStates.SaveableStateProvider("handbook-directional-delta") {
+                        HandbookCardScreen(HandbookAntenna.DIRECTIONAL_DELTA)
+                    }
+                    Page.HANDBOOK_BIG_WHEEL -> screenStates.SaveableStateProvider("handbook-big-wheel") {
+                        HandbookCardScreen(HandbookAntenna.BIG_WHEEL)
+                    }
+                    Page.HANDBOOK_BATWING -> screenStates.SaveableStateProvider("handbook-batwing") {
+                        HandbookCardScreen(HandbookAntenna.BATWING)
+                    }
+                    Page.HANDBOOK_ALFORD -> screenStates.SaveableStateProvider("handbook-alford") {
+                        HandbookCardScreen(HandbookAntenna.ALFORD)
+                    }
+                    Page.HANDBOOK_MALTESE_CROSS -> screenStates.SaveableStateProvider("handbook-maltese-cross") {
+                        HandbookCardScreen(HandbookAntenna.MALTESE_CROSS)
+                    }
+                    Page.HANDBOOK_PAIRED_HELIX -> screenStates.SaveableStateProvider("handbook-paired-helix") {
+                        HandbookCardScreen(HandbookAntenna.PAIRED_HELIX)
                     }
                     Page.HANDBOOK_SIZING -> screenStates.SaveableStateProvider("handbook-sizing") {
                         CalculationScreen(state, onEvent, currentState, ::leaveInput,

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g5rv_title">G5RV multiband antenna</string>
+    <string name="handbook_g5rv_search">g5rv varney multiband dipole</string>
+    <string name="handbook_g5rv_summary">Center-fed wire with a two-wire matching section</string>
+    <string name="handbook_g5rv_illustration_description">G5RV wire antenna with an open-wire matching section against the Ural Mountains.</string>
+    <string name="handbook_g5rv_intro">A center-fed wire antenna with two equal arms. A balanced matching section of a specified electrical length descends from the center. A feedline or balanced matching unit connects to its lower end.</string>
+    <string name="handbook_g5rv_scenarios">Useful for several HF bands from one fixed antenna when there is room for roughly 31 m of wire and a clear route for the matching section. A horizontal installation retains equal arms and lets the line hang clear of the supports.</string>
+    <string name="handbook_g5rv_frequencies">The full-size design is centered on the 20 m band, near 14.2 MHz. Check the other amateur bands from 80 m to 10 m individually for SWR, tuner range and feedline loss.</string>
+    <string name="handbook_g5rv_advantages">One simple wire span with no traps. The balanced section provides a useful starting point on 20 m and transforms the input impedance on other bands.</string>
+    <string name="handbook_g5rv_drawbacks">The balanced line needs a clear descent. Some bands may require a tuner, and high SWR on a long coax run increases losses.</string>
+    <string name="handbook_g5rv_pages">Vol. 1, § 10.2.6, pp. 181–183, Fig. 10.21</string>
+    <string name="handbook_g5rv_wikipedia">Wikipedia, “G5RV antenna”, construction and variants</string>
+    <string name="handbook_g5rv_varney">Louis Varney, G5RV. G5RV Multi-Band Antenna, the designer’s description</string>
+    <string name="handbook_g5rv_cebik">L. B. Cebik, W4RNL. The G5RV Antenna System Re-Visited, Part 2, modeling and feedline loss</string>
+    <string name="handbook_g5rv_geometry">The wire span consists of two equal arms L/2. Each conductor of the matching section connects to its own arm. The box at the bottom marks the feedline transition.</string>
+    <string name="handbook_g5rv_line">The two-wire section of length ℓ ends at the transition. With coax, a 1:1 current choke can be installed here to suppress common-mode current.</string>
+    <string name="handbook_g5rv_feed">Near 14.2 MHz the matching section is electrically close to half a wavelength and approximately repeats the antenna impedance at its lower end. On other bands its electrical length changes and it transforms the impedance differently. A 1:1 choke suppresses current on the outside of the coax shield. Select any impedance transformation from measurements.</string>
+    <string name="handbook_g5rv_sizes">Full-size example. The total span is 31.1–31.2 m, with two arms of 15.55–15.60 m. The open-wire line with insulating spacers is about 10.3–10.4 m. Measure the arms along the wire from the center insulator terminals.</string>
+    <string name="handbook_g5rv_velocity">Use the replacement line’s velocity factor VF. At 14.2 MHz, ℓ ≈ VF × 10.56 m. For example, VF 0.975 gives 10.29 m, VF 0.88 gives 9.29 m and VF 0.83 gives 8.76 m. Characteristic impedance and VF are different parameters. Values for one type of twin-lead do not automatically apply to another.</string>
+    <string name="handbook_g5rv_example">On 20 m the span is electrically close to three half-waves. If the matching section measures about 100 ohms with negligible reactance, theoretical SWR is about 1.33 on 75-ohm line and 2.0 on 50-ohm line. This example assumes the stated impedance, which depends on installation.</string>
+    <string name="handbook_g5rv_pattern">Conceptual current distribution along the wire on 20 m. Three half-waves produce multiple azimuth lobes. Changing band, height or suspension geometry changes the main directions.</string>
+    <string name="handbook_g5rv_pattern_heading">Current and directivity</string>
+    <string name="handbook_g5rv_step_one">Measure equal arms and install center and end insulators. Place the supports away from power lines and relieve mechanical strain at the terminals.</string>
+    <string name="handbook_g5rv_step_two">Connect the two-wire section and route it downward, preferably perpendicular to the antenna wire. Keep it away from the mast, gutters and other conductors. Weatherproof the coax transition.</string>
+    <string name="handbook_g5rv_step_three">Before transmitting, measure SWR and, where possible, R + jX on each intended band. Compare the transition and shack-end readings with their calibration planes in mind. Check that the tuner can handle the load at operating power.</string>
+    <string name="handbook_g5rv_limits">Low SWR after tuning describes the impedance seen by the transmitter. Losses in the coax between the tuner and antenna remain. If SWR is substantially lower at the shack end than at the antenna, check feedline loss.</string>
+    <string name="handbook_g5rv_practical">ZS6BKW uses its own wire and matching-section lengths, chosen together. When reproducing a design, keep its paired dimensions and line type.</string>
+</resources>

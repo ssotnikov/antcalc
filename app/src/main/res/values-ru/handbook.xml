@@ -44,7 +44,7 @@
     <string name="handbook_dipole_swr">Проверяйте резонанс и согласование отдельно. При 73 + j0 Ом реактивность равна нулю, а КСВ относительно 50 Ом составляет 1,46. Разница активных сопротивлений объясняет этот КСВ. Подрезка плеч сдвинет резонанс.</string>
     <string name="handbook_dipole_pages">Том 1, §§ 3.1–3.1.5, с. 43–49, рис. 3.7 и § 3.2.2, с. 52–57.</string>
     <string name="handbook_dipole_wikipedia">Википедия. Статья «Dipole antenna», раздел об импедансе диполей.</string>
-    <string name="handbook_tool_description">Устройство антенн, схемы питания и настройка</string>
+    <string name="handbook_tool_description">Виды антенн, схемы питания и настройка</string>
     <string name="handbook_ground_plane_title">Ground Plane (четвертьволновый штырь)</string>
     <string name="handbook_ground_plane_search">Ground Plane, четвертьволновый штырь, вертикальный монополь</string>
     <string name="handbook_open_artwork">Открыть иллюстрацию на весь экран</string>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_paired_helix_title">Center-fed paired helical antenna</string>
+    <string name="handbook_paired_helix_search">paired helix double helix center fed contrawound broadcast broadside</string>
+    <string name="handbook_paired_helix_summary">Two opposed helices for omnidirectional horizon coverage</string>
+    <string name="handbook_paired_helix_illustration_description">Two helices on a conducting tube above the Uyuni salt flat.</string>
+    <string name="handbook_paired_helix_intro">Two oppositely wound helices extend up and down from a center feed. A metal tube serves as support and reflector. When mounted vertically, most radiation is broadside near the horizon and horizontally polarized.</string>
+    <string name="handbook_paired_helix_scenarios">Used in terrestrial VHF and UHF broadcast systems. It can also be considered for links with horizontally polarized stations on different bearings where the site can accommodate a tall radiator.</string>
+    <string name="handbook_paired_helix_frequencies">VHF and UHF. The geometry below is scaled to 432 MHz to illustrate the size. Usable bandwidth depends on turn count, feed construction and installation.</string>
+    <string name="handbook_paired_helix_advantages">One vertical assembly provides coverage around the mast. The long radiating section concentrates energy near the horizon. The coaxial feedline can run inside the tube.</string>
+    <string name="handbook_paired_helix_drawbacks">Even at 432 MHz the ten-turn version is about 3.47 m tall. More turns can narrow the usable band. Consistent pitch, winding position around the tube and feed symmetry matter.</string>
+    <string name="handbook_paired_helix_pages">Vol. 2, § 25.2.8, pp. 126–127, Fig. 25.31.</string>
+    <string name="handbook_paired_helix_wikipedia">Wikipedia, “Helical antenna”, broadside and axial radiation</string>
+    <string name="handbook_paired_helix_broadcast">Broadcast Engineering, January 1964, General Electric’s oppositely wound helices</string>
+    <string name="handbook_paired_helix_geometry">Side view. Five turns are shown schematically on either side of the central feed. The arrows indicate broadside radiation. A conducting tube follows the common winding axis. Fainter lines show the far side of the windings.</string>
+    <string name="handbook_paired_helix_connections">End view. The outer circle shows the winding diameter and the inner circle shows the metal tube diameter. The central dot denotes the feedline route inside the tube.</string>
+    <string name="handbook_paired_helix_feed">Coax rises inside the tube to the input between the helices. Use a verified design for winding connections, the feed transition and end terminations. One published geometry reports 50–100 Ω input resistance. Measure actual R and X at the central feed.</string>
+    <string name="handbook_paired_helix_dimensions">Dimensions in wavelengths λ. Winding diameter D ≈ 0.63λ and pitch S ≈ 0.50λ. With two five-turn windings, tube outside diameter is about 0.23λ and the radiating section is about 5λ tall.</string>
+    <string name="handbook_paired_helix_example">Scaling example at 432 MHz. A wavelength of about 694 mm gives a 437 mm winding diameter, 347 mm pitch, 160 mm tube diameter and a height of about 3.47 m.</string>
+    <string name="handbook_paired_helix_scaling">These ratios give a starting geometry. Account for actual supports, spacing from the tube and the feed transition when building.</string>
+    <string name="handbook_paired_helix_pattern">Left: conceptual azimuth pattern. Right: elevation cut with the main radiation near the horizon. Elevation beamwidth and sidelobe levels depend on geometry and feed.</string>
+    <string name="handbook_paired_helix_step_one">Mark the center feed and equal support spacing in both directions. Set equal winding radii and check insulation from the tube at the supports.</string>
+    <string name="handbook_paired_helix_step_two">Assemble both windings using the selected design. Route the feedline inside the tube, secure the transition and check connections and wire terminations.</string>
+    <string name="handbook_paired_helix_step_three">Measure impedance and SWR in the working position. Compare levels at several bearings and elevations with a horizontally polarized reference antenna. Repeat after changes to the mounting or feed.</string>
+    <string name="handbook_paired_helix_limits">Define usable bandwidth using both match and pattern. If more turns are added, check both at the band edges.</string>
+    <string name="handbook_paired_helix_practical">The metal support tube acts along the windings. Include its diameter, the central feed and nearby metal when assessing the pattern.</string>
+</resources>

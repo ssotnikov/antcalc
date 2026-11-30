@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_turnstile_title">Turnstile antenna</string>
+    <string name="handbook_turnstile_search">turnstile crossed dipole quadrature brown</string>
+    <string name="handbook_turnstile_summary">Two crossed dipoles driven 90° apart</string>
+    <string name="handbook_turnstile_illustration_description">Two horizontal dipoles of a turnstile antenna on a mast above an Altai plateau.</string>
+    <string name="handbook_turnstile_intro">Two identical dipoles cross at right angles in nearly the same plane. Their current magnitudes are equal and their phases differ by 90°. For horizontally mounted dipoles, polarization is linear in their plane and circular along the perpendicular axis.</string>
+    <string name="handbook_turnstile_scenarios">Useful for nearly omnidirectional horizontally polarized reception or radiation in azimuth. For satellite reception, use its axial response and account for handedness, signal angle and the effect of any reflector.</string>
+    <string name="handbook_turnstile_frequencies">Typical applications are VHF and UHF. Size the dipoles and phasing line for the chosen frequency. Check the usable band for SWR as well as amplitude and phase balance. A 145 MHz sizing example appears below.</string>
+    <string name="handbook_turnstile_advantages">Two simple elements fill the horizontal nulls of a single dipole. With equal currents and accurate phasing, the same geometry provides circular polarization along the axis.</string>
+    <string name="handbook_turnstile_drawbacks">Requires a splitting and phasing network. A low common-input SWR can coexist with unequal branch currents. The mast, feedline, mounting gap and reflector can change the pattern and polarization.</string>
+    <string name="handbook_turnstile_pages">Vol. 2, § 25.2.3, pp. 119–120, Fig. 25.20 and Table 25.1.</string>
+    <string name="handbook_turnstile_wikipedia">Wikipedia, “Turnstile antenna”, polarization and feed</string>
+    <string name="handbook_turnstile_brown">George Brown. US2086976, design and phasing</string>
+    <string name="handbook_turnstile_mathworks">MathWorks. Crossed-Dipole (Turnstile) Antenna and Array, model and axial ratio</string>
+    <string name="handbook_turnstile_geometry">Top view. Dipole A runs left to right and dipole B is perpendicular. Each has its own terminal pair. Mount the centers close together and insulate the dipoles from each other at the hub.</string>
+    <string name="handbook_turnstile_connections">Conceptual feed with a splitter. Branch B has 90° more electrical delay. The drawing shows signal paths. Wire the conductors and shields according to the chosen splitter and balancing circuit.</string>
+    <string name="handbook_turnstile_feed">Obtain quadrature with an electrical length difference or a quadrature hybrid. In one published arrangement the interconnecting line has impedance close to the element resistance: about 60 Ω for split dipoles or 240 Ω for folded dipoles. Its combined input is about 30 or 120 Ω respectively. Check the transition to a 50 Ω feedline separately.</string>
+    <string name="handbook_turnstile_dimensions">Start with two equal half-wave dipoles. The free-space half-wavelength is about 149.9/f m for f in MHz. Refine the physical length for tube diameter, feed gap, mast and the nearby second element.</string>
+    <string name="handbook_turnstile_example">At 145 MHz the free-space half-wavelength is about 1034 mm and the free-space quarter-wave difference is about 517 mm. With a cable velocity factor of 0.66, the additional physical length is about 341 mm. This estimate precedes connector and transition corrections.</string>
+    <string name="handbook_turnstile_reference_planes">Measure phase difference between the dipole feed reference planes with the branches normally loaded. Mechanically equal lengths can yield different delays if their cable types or transitions differ.</string>
+    <string name="handbook_turnstile_pattern">Conceptual cut in the dipole plane: the azimuthal pattern is nearly circular and the field is linearly polarized. Normal to that plane, equal amplitudes and a 90° phase difference produce circular polarization. In free space the two axial directions have opposite handedness.</string>
+    <string name="handbook_turnstile_step_one">Build two matching dipoles, check that the mount does not short them, and set their axes at right angles. Install the actual mast before final tuning.</string>
+    <string name="handbook_turnstile_step_two">Connect the splitter, phasing line and balancing arrangement according to the chosen layout. Check each branch and the combined input. If phase measurements are available, verify relative phase and levels at both outputs.</string>
+    <string name="handbook_turnstile_step_three">Sweep SWR and compare reception or field strength at several azimuths. For axial use, also verify handedness and check level variation as a linear reference antenna is rotated about the line of sight.</string>
+    <string name="handbook_turnstile_limits">A 90° shift at one frequency does not establish circular polarization throughout the band. Assess polarization with the axial ratio of the polarization ellipse. A single SWR reading cannot determine it.</string>
+    <string name="handbook_turnstile_practical">An axial reflector and a stacked system for azimuthal coverage alter the pattern and can change input impedance. Recheck the complete assembly after adding a reflector or changing its support.</string>
+</resources>
