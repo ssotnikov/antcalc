@@ -48,6 +48,10 @@ internal const val NUXCOM_DK7ZB_URL = "https://web.archive.org/web/2024111020340
 
 private val additionalSourceAddresses = setOf(
     FEEDLINE_LOSS_METHOD_URL,
+    "https://practicalantennas.com/designs/verticals/5eights/",
+    "https://practicalantennas.com/theory/loop/full-wave/",
+    "https://practicalantennas.com/designs/loops/loop-sizes/",
+    "https://practicalantennas.com/construction/wireloop/",
     NUXCOM_DK7ZB_URL,
     "https://github.com/jopecl/wifi-antenna-design-nec",
     "https://www.ieice.org/cs/isap/ISAP_Archives/2010/pdf/91.pdf",
@@ -169,7 +173,7 @@ internal fun validatedSourceAddress(address: String): String? {
         "physics.nist.gov", "rsgb.org", "www.arrl.org", "www.n1fd.org", "ssotnikov.pro",
         "www.itu.int", "www.rigexpert.com", "www.kadamm.com", "scdn.rohde-schwarz.com",
         "eng.libretexts.org", "www.analog.com", "helpfiles.keysight.com",
-        "radiojove.gsfc.nasa.gov", "practicalantennas.com",
+        "radiojove.gsfc.nasa.gov",
     )
     if (!uri.scheme.equals("https", ignoreCase = true) || uri.isOpaque || uri.rawUserInfo != null ||
         uri.port !in setOf(-1, 443)) return null

@@ -6,7 +6,7 @@ import org.junit.Test
 
 class WebSourcesTest {
     @Test fun handbookSourcesRequireTheExactHttpsAddress() {
-        assertEquals(83, handbookSourceAddresses.size)
+        assertEquals(97, handbookSourceAddresses.size)
         for (url in handbookSourceAddresses) {
             assertEquals(url, validatedSourceAddress(url))
             assertNull(validatedSourceAddress(url.replaceFirst("https:", "http:")))
@@ -57,6 +57,9 @@ class WebSourcesTest {
             "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-WET-2007-PDF-R.pdf#page=115",
             "https://radiojove.gsfc.nasa.gov/radio_telescope/manuals/RJ_ant_manual_2.0.pdf#page=8",
             "https://practicalantennas.com/designs/verticals/5eights/",
+            "https://practicalantennas.com/theory/loop/full-wave/",
+            "https://practicalantennas.com/designs/loops/loop-sizes/",
+            "https://practicalantennas.com/construction/wireloop/",
             "https://www.rigexpert.com/files/product_documentation/aa170/aa-170-manual_ru.pdf#page=19",
             "https://www.kadamm.com/ru/blog/ksvn-poteri-i-razvyazka-kak-chitat-kharakteristiki/",
             "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_application/application_notes/1gp77/1GP77_8e_dB_Calculator.pdf#page=22",
@@ -189,6 +192,9 @@ class WebSourcesTest {
         assertEquals(GuideDestination.YAGI_SEGMENTATION, guideDestination("$GUIDE_ORIGIN/open/yagi-segmentation"))
         assertEquals("images/yagi-segmentation.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/yagi-segmentation.svg"))
         assertEquals(GuideDestination.COAX_DIPOLE_GUIDE, guideDestination("$GUIDE_ORIGIN/open/coax-dipole-guide"))
+        val handbook = guideDestination("$GUIDE_ORIGIN/open/antenna-handbook")
+        assertEquals(Page.ANTENNA_HANDBOOK, handbook?.page)
+        assertNull(guideDestination("$GUIDE_ORIGIN/open/antenna-handbook/extra"))
         assertEquals("images/en/coax-dipole-layout.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/en/coax-dipole-layout.svg"))
         assertEquals("images/ru/coax-dipole-layout.svg", guideAssetPath("$GUIDE_ORIGIN/userguide/images/ru/coax-dipole-layout.svg"))
         assertNull(guideAssetPath("$GUIDE_ORIGIN/userguide/images/ru/other.svg"))

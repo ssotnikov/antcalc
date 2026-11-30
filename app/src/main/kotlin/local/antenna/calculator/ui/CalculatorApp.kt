@@ -57,7 +57,7 @@ import local.antenna.calculator.core.TrapDipole.Band
 import local.antenna.calculator.core.layout.LoopShape
 
 // Keep ABOUT as the persisted route identifier for Help.
-internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING, HANDBOOK_GROUND_PLANE, HANDBOOK_J_POLE, HANDBOOK_SLIM_JIM, HANDBOOK_QUAD, HANDBOOK_DELTA, HANDBOOK_HB9CV, HANDBOOK_YAGI, HANDBOOK_INVERTED_V, HANDBOOK_MOXON, HANDBOOK_HALO, HANDBOOK_TRAP, HANDBOOK_CANTENNA, HANDBOOK_DISCONE, HANDBOOK_FOLDED, HANDBOOK_G5RV, HANDBOOK_ZS6BKW, HANDBOOK_LPDA, HANDBOOK_BICONICAL, HANDBOOK_T2FD, HANDBOOK_RHOMBIC, HANDBOOK_BEVERAGE, HANDBOOK_SMALL_LOOP, HANDBOOK_TURNSTILE, HANDBOOK_AXIAL_HELIX, HANDBOOK_QUAGI, HANDBOOK_DOUBLE_QUAD, HANDBOOK_DIRECTIONAL_DELTA, HANDBOOK_BIG_WHEEL, HANDBOOK_BATWING, HANDBOOK_ALFORD, HANDBOOK_MALTESE_CROSS, HANDBOOK_PAIRED_HELIX }
+internal enum class Page { CALCULATOR, MATCHING, SMITH_CHART, CABLE, FEEDLINE, INVERTED_V, GROUND_PLANE, FULL_WAVE_LOOP, J_POLE, SLIM_JIM, MOXON, HB9CV, YAGI_CALCULATOR, TRANSFER_TYPE, TRANSFER_PICKER, TRANSFER_NEW, SETTINGS, ABOUT, REFERENCES, LICENSES, JOURNAL, ANTENNA_PARAMETER_TOOLS, ANTENNA_CONSTRUCTION, CONSTRUCTION_YAGI, CONSTRUCTION_COAX_DIPOLE, ADDITIONAL_TOOLS, MEASUREMENTS, SWR_BANDWIDTH, CANTENNA, HALO_CB, TRAP_DIPOLE, YAGI_SCALING, YAGI_SEGMENTATION, USER_GUIDE, L_NETWORK, ANTENNA_HANDBOOK, HANDBOOK_DIPOLE, HANDBOOK_SIZING, HANDBOOK_GROUND_PLANE, HANDBOOK_J_POLE, HANDBOOK_SLIM_JIM, HANDBOOK_QUAD, HANDBOOK_DELTA, HANDBOOK_HB9CV, HANDBOOK_YAGI, HANDBOOK_INVERTED_V, HANDBOOK_MOXON, HANDBOOK_HALO, HANDBOOK_TRAP, HANDBOOK_CANTENNA, HANDBOOK_DISCONE, HANDBOOK_FOLDED, HANDBOOK_G5RV, HANDBOOK_ZS6BKW, HANDBOOK_LPDA, HANDBOOK_BICONICAL, HANDBOOK_T2FD, HANDBOOK_RHOMBIC, HANDBOOK_BEVERAGE, HANDBOOK_SMALL_LOOP, HANDBOOK_TURNSTILE, HANDBOOK_AXIAL_HELIX, HANDBOOK_QUAGI, HANDBOOK_DOUBLE_QUAD, HANDBOOK_DIRECTIONAL_DELTA, HANDBOOK_BIG_WHEEL, HANDBOOK_BATWING, HANDBOOK_ALFORD, HANDBOOK_MALTESE_CROSS, HANDBOOK_PAIRED_HELIX, HANDBOOK_DL7QZ, HANDBOOK_BOW_TIE, HANDBOOK_ROD_FAN, HANDBOOK_ANGLED_PLANAR, HANDBOOK_FLAT_REFLECTOR, HANDBOOK_STACKED_REFLECTOR, HANDBOOK_CORNER_REFLECTOR, HANDBOOK_LONG_BACKFIRE, HANDBOOK_SHORT_BACKFIRE, HANDBOOK_PLANAR_SLOT, HANDBOOK_FOLDED_SLOT }
 
 private data class GuideVisit(
     val page: Page,
@@ -200,7 +200,7 @@ private fun LocalizedCalculatorApp(
                 menuParents = ArrayList(menuParents.dropLast(1))
             }
             Page.HANDBOOK_DIPOLE, Page.HANDBOOK_GROUND_PLANE, Page.HANDBOOK_J_POLE, Page.HANDBOOK_SLIM_JIM,
-            Page.HANDBOOK_QUAD, Page.HANDBOOK_DELTA, Page.HANDBOOK_HB9CV, Page.HANDBOOK_YAGI, Page.HANDBOOK_INVERTED_V, Page.HANDBOOK_MOXON, Page.HANDBOOK_HALO, Page.HANDBOOK_TRAP, Page.HANDBOOK_CANTENNA, Page.HANDBOOK_DISCONE, Page.HANDBOOK_FOLDED, Page.HANDBOOK_G5RV, Page.HANDBOOK_ZS6BKW, Page.HANDBOOK_LPDA, Page.HANDBOOK_BICONICAL, Page.HANDBOOK_T2FD, Page.HANDBOOK_RHOMBIC, Page.HANDBOOK_BEVERAGE, Page.HANDBOOK_SMALL_LOOP, Page.HANDBOOK_TURNSTILE, Page.HANDBOOK_AXIAL_HELIX, Page.HANDBOOK_QUAGI, Page.HANDBOOK_DOUBLE_QUAD, Page.HANDBOOK_DIRECTIONAL_DELTA, Page.HANDBOOK_BIG_WHEEL, Page.HANDBOOK_BATWING, Page.HANDBOOK_ALFORD, Page.HANDBOOK_MALTESE_CROSS, Page.HANDBOOK_PAIRED_HELIX ->
+            Page.HANDBOOK_QUAD, Page.HANDBOOK_DELTA, Page.HANDBOOK_HB9CV, Page.HANDBOOK_YAGI, Page.HANDBOOK_INVERTED_V, Page.HANDBOOK_MOXON, Page.HANDBOOK_HALO, Page.HANDBOOK_TRAP, Page.HANDBOOK_CANTENNA, Page.HANDBOOK_DISCONE, Page.HANDBOOK_FOLDED, Page.HANDBOOK_G5RV, Page.HANDBOOK_ZS6BKW, Page.HANDBOOK_LPDA, Page.HANDBOOK_BICONICAL, Page.HANDBOOK_T2FD, Page.HANDBOOK_RHOMBIC, Page.HANDBOOK_BEVERAGE, Page.HANDBOOK_SMALL_LOOP, Page.HANDBOOK_TURNSTILE, Page.HANDBOOK_AXIAL_HELIX, Page.HANDBOOK_QUAGI, Page.HANDBOOK_DOUBLE_QUAD, Page.HANDBOOK_DIRECTIONAL_DELTA, Page.HANDBOOK_BIG_WHEEL, Page.HANDBOOK_BATWING, Page.HANDBOOK_ALFORD, Page.HANDBOOK_MALTESE_CROSS, Page.HANDBOOK_PAIRED_HELIX, Page.HANDBOOK_DL7QZ, Page.HANDBOOK_BOW_TIE, Page.HANDBOOK_ROD_FAN, Page.HANDBOOK_ANGLED_PLANAR, Page.HANDBOOK_FLAT_REFLECTOR, Page.HANDBOOK_STACKED_REFLECTOR, Page.HANDBOOK_CORNER_REFLECTOR, Page.HANDBOOK_LONG_BACKFIRE, Page.HANDBOOK_SHORT_BACKFIRE, Page.HANDBOOK_PLANAR_SLOT, Page.HANDBOOK_FOLDED_SLOT ->
                 page = Page.ANTENNA_HANDBOOK
             Page.HANDBOOK_SIZING -> page = Page.HANDBOOK_DIPOLE
             Page.ANTENNA_PARAMETER_TOOLS, Page.ANTENNA_CONSTRUCTION, Page.ADDITIONAL_TOOLS -> page = Page.CALCULATOR
@@ -403,6 +403,17 @@ private fun LocalizedCalculatorApp(
             Page.HANDBOOK_ALFORD -> R.string.handbook_alford_title
             Page.HANDBOOK_MALTESE_CROSS -> R.string.handbook_maltese_cross_title
             Page.HANDBOOK_PAIRED_HELIX -> R.string.handbook_paired_helix_title
+            Page.HANDBOOK_DL7QZ -> R.string.handbook_dl7qz_title
+            Page.HANDBOOK_BOW_TIE -> R.string.handbook_bow_tie_title
+            Page.HANDBOOK_ROD_FAN -> R.string.handbook_rod_fan_title
+            Page.HANDBOOK_ANGLED_PLANAR -> R.string.handbook_angled_planar_title
+            Page.HANDBOOK_FLAT_REFLECTOR -> R.string.handbook_flat_reflector_title
+            Page.HANDBOOK_STACKED_REFLECTOR -> R.string.handbook_stacked_reflector_title
+            Page.HANDBOOK_CORNER_REFLECTOR -> R.string.handbook_corner_reflector_title
+            Page.HANDBOOK_LONG_BACKFIRE -> R.string.handbook_long_backfire_title
+            Page.HANDBOOK_SHORT_BACKFIRE -> R.string.handbook_short_backfire_title
+            Page.HANDBOOK_PLANAR_SLOT -> R.string.handbook_planar_slot_title
+            Page.HANDBOOK_FOLDED_SLOT -> R.string.handbook_folded_slot_title
             Page.HANDBOOK_SIZING -> R.string.sizes
             Page.REFERENCES -> R.string.references_title
             Page.LICENSES -> R.string.licenses_title
@@ -633,6 +644,17 @@ private fun LocalizedCalculatorApp(
                                 HandbookAntenna.ALFORD -> Page.HANDBOOK_ALFORD
                                 HandbookAntenna.MALTESE_CROSS -> Page.HANDBOOK_MALTESE_CROSS
                                 HandbookAntenna.PAIRED_HELIX -> Page.HANDBOOK_PAIRED_HELIX
+                                HandbookAntenna.DL7QZ -> Page.HANDBOOK_DL7QZ
+                                HandbookAntenna.BOW_TIE -> Page.HANDBOOK_BOW_TIE
+                                HandbookAntenna.ROD_FAN -> Page.HANDBOOK_ROD_FAN
+                                HandbookAntenna.ANGLED_PLANAR -> Page.HANDBOOK_ANGLED_PLANAR
+                                HandbookAntenna.FLAT_REFLECTOR -> Page.HANDBOOK_FLAT_REFLECTOR
+                                HandbookAntenna.STACKED_REFLECTOR -> Page.HANDBOOK_STACKED_REFLECTOR
+                                HandbookAntenna.CORNER_REFLECTOR -> Page.HANDBOOK_CORNER_REFLECTOR
+                                HandbookAntenna.LONG_BACKFIRE -> Page.HANDBOOK_LONG_BACKFIRE
+                                HandbookAntenna.SHORT_BACKFIRE -> Page.HANDBOOK_SHORT_BACKFIRE
+                                HandbookAntenna.PLANAR_SLOT -> Page.HANDBOOK_PLANAR_SLOT
+                                HandbookAntenna.FOLDED_SLOT -> Page.HANDBOOK_FOLDED_SLOT
                             }
                         }
                     }
@@ -813,6 +835,39 @@ private fun LocalizedCalculatorApp(
                     }
                     Page.HANDBOOK_MALTESE_CROSS -> screenStates.SaveableStateProvider("handbook-maltese-cross") {
                         HandbookCardScreen(HandbookAntenna.MALTESE_CROSS)
+                    }
+                    Page.HANDBOOK_SHORT_BACKFIRE -> screenStates.SaveableStateProvider("handbook-short-backfire") {
+                        HandbookCardScreen(HandbookAntenna.SHORT_BACKFIRE)
+                    }
+                    Page.HANDBOOK_PLANAR_SLOT -> screenStates.SaveableStateProvider("handbook-planar-slot") {
+                        HandbookCardScreen(HandbookAntenna.PLANAR_SLOT)
+                    }
+                    Page.HANDBOOK_FOLDED_SLOT -> screenStates.SaveableStateProvider("handbook-folded-slot") {
+                        HandbookCardScreen(HandbookAntenna.FOLDED_SLOT)
+                    }
+                    Page.HANDBOOK_LONG_BACKFIRE -> screenStates.SaveableStateProvider("handbook-long-backfire") {
+                        HandbookCardScreen(HandbookAntenna.LONG_BACKFIRE)
+                    }
+                    Page.HANDBOOK_CORNER_REFLECTOR -> screenStates.SaveableStateProvider("handbook-corner-reflector") {
+                        HandbookCardScreen(HandbookAntenna.CORNER_REFLECTOR)
+                    }
+                    Page.HANDBOOK_STACKED_REFLECTOR -> screenStates.SaveableStateProvider("handbook-stacked-reflector") {
+                        HandbookCardScreen(HandbookAntenna.STACKED_REFLECTOR)
+                    }
+                    Page.HANDBOOK_FLAT_REFLECTOR -> screenStates.SaveableStateProvider("handbook-flat-reflector") {
+                        HandbookCardScreen(HandbookAntenna.FLAT_REFLECTOR)
+                    }
+                    Page.HANDBOOK_ANGLED_PLANAR -> screenStates.SaveableStateProvider("handbook-angled-planar") {
+                        HandbookCardScreen(HandbookAntenna.ANGLED_PLANAR)
+                    }
+                    Page.HANDBOOK_ROD_FAN -> screenStates.SaveableStateProvider("handbook-rod-fan") {
+                        HandbookCardScreen(HandbookAntenna.ROD_FAN)
+                    }
+                    Page.HANDBOOK_BOW_TIE -> screenStates.SaveableStateProvider("handbook-bow-tie") {
+                        HandbookCardScreen(HandbookAntenna.BOW_TIE)
+                    }
+                    Page.HANDBOOK_DL7QZ -> screenStates.SaveableStateProvider("handbook-dl7qz") {
+                        HandbookCardScreen(HandbookAntenna.DL7QZ)
                     }
                     Page.HANDBOOK_PAIRED_HELIX -> screenStates.SaveableStateProvider("handbook-paired-helix") {
                         HandbookCardScreen(HandbookAntenna.PAIRED_HELIX)

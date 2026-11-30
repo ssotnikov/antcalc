@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7qz_title">DL7QZ omnidirectional antenna</string>
+    <string name="handbook_dl7qz_search">double loop double quad omnidirectional DL7QZ DL7KM DL2RSX</string>
+    <string name="handbook_dl7qz_summary">Four double-loop elements and horizontal polarization</string>
+    <string name="handbook_dl7qz_illustration_description">Four upright double-loop elements on a square frame above the Curonian Lagoon.</string>
+    <string name="handbook_dl7qz_intro">Four vertical radiators occupy the sides of a square frame. Each has two loops stacked vertically. Opposite radiators are fed out of phase. Near the horizon the antenna covers different bearings with horizontal polarization.</string>
+    <string name="handbook_dl7qz_scenarios">For fixed 2 m stations working horizontally polarized stations on different bearings. It can be used to experiment with omnidirectional coverage and compare it with turnstile or Big Wheel antennas.</string>
+    <string name="handbook_dl7qz_frequencies">VHF, 2 m band. The DL2RSX test antenna pattern was measured from 142.5 to 146.5 MHz. This interval refers to the pattern measurements.</string>
+    <string name="handbook_dl7qz_advantages">One fixed structure serves several bearings. A common feed supplies both tiers within each double loop. Four lines meet at an accessible central junction.</string>
+    <string name="handbook_dl7qz_drawbacks">Four identical radiators require a rigid frame and careful phasing. The test antenna varied by up to 3 dB with bearing. Gain estimated from its measured pattern was about 1 dBd.</string>
+    <string name="handbook_dl7qz_pages">Vol. 2, § 25.2.9, pp. 127–129, Figs. 25.32–25.34; § 27.3.4, Fig. 27.11.</string>
+    <string name="handbook_dl7qz_wikipedia">Wikipedia, “Quadantenne”, loop element geometry</string>
+    <string name="handbook_dl7qz_geometry">Top view. Four double loops stand on the sides of a square. Thin lines indicate branches to the two central terminals. The drawing shows the layout.</string>
+    <string name="handbook_dl7qz_connections">Side view of one face. Two loops meet at the shared feed. This section is repeated on all four faces.</string>
+    <string name="handbook_dl7qz_feed">Balanced lines of equal electrical length run from the common terminals to the four sections. Opposite pairs A–C and B–D are driven out of phase. The A and B branches are reversed relative to the sections opposite them. Four nominal 300 Ω branches in parallel give an indicative 75 Ω at the common input.</string>
+    <string name="handbook_dl7qz_dimensions">The DL7QZ frame is 850 mm wide in plan. The wooden supports can be made from treated 25 × 25 mm battens.</string>
+    <string name="handbook_dl7qz_example">DL2RSX example. The test antenna used 1 m separation between opposite sections, four equal lengths of 300 Ω flat line and a common 75 Ω feedline.</string>
+    <string name="handbook_dl7qz_results">In the test geometry, SWR on 2 m was at most 1.1 against 75 Ω. Elevation beamwidth was 50–65°. These results apply to the tested geometry with 1 m separation.</string>
+    <string name="handbook_dl7qz_step_one">Build a square frame and make four identical double-loop sections from the drawing for the chosen version. Mount them vertically with all feedpoints at the same height.</string>
+    <string name="handbook_dl7qz_step_two">Prepare four matching lines and mark their conductors. Check their wiring and reverse the polarity at two adjacent sections before attaching the main feed.</string>
+    <string name="handbook_dl7qz_step_three">Secure and weatherproof the central junction. Measure R, X and SWR at the chosen reference impedance. Then compare signal levels at several bearings using horizontal polarization.</string>
+    <string name="handbook_dl7qz_limits">For a 50 Ω system, check the measured impedance and select a match. SWR alone does not measure coverage uniformity. Reversing the wrong branch can alter the pattern even when SWR looks acceptable.</string>
+    <string name="handbook_dl7qz_practical">When comparing with a directional double quad, look at the feed arrangement. All four DL7QZ sections are driven by a common phasing network. A directional quad can use parasitic elements to form its main lobe.</string>
+</resources>

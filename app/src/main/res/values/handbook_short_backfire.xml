@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_short_backfire_title">Short backfire antenna</string>
+    <string name="handbook_short_backfire_search">short backfire sba sbfa ehrenspeck 1296 23 cm</string>
+    <string name="handbook_short_backfire_summary">Two flat reflectors with a dipole between them</string>
+    <string name="handbook_short_backfire_intro">Two coaxial flat reflectors form an open cavity. A dipole sits between them. The large rimmed reflector is behind the dipole and the main beam points along the axis toward the small disc.</string>
+    <string name="handbook_short_backfire_scenarios">For directional UHF reception and communication where antenna depth is limited. The dipole orientation sets linear polarization. Circular polarization uses a different feed and requires phase verification.</string>
+    <string name="handbook_short_backfire_frequencies">The geometry example below uses 1296 MHz in the 23 cm band. Check usable bandwidth after assembly using both the match and the pattern. It depends on the feed and reflector spacing.</string>
+    <string name="handbook_short_backfire_advantages">A typical design is about half a wavelength deep. One driven dipole and two reflectors form a directional antenna without a long boom. The rim helps suppress rear radiation.</string>
+    <string name="handbook_short_backfire_drawbacks">The main disc is still large at about two wavelengths across. Bandwidth and front-to-back ratio depend on the rim, spacing and feed arrangement.</string>
+    <string name="handbook_short_backfire_geometry">Side view. The large rimmed disc is on the left, the driven dipole in the middle and the smaller disc on the right. The lower line marks the reflector spacing and the arrow points forward.</string>
+    <string name="handbook_short_backfire_connections">Axial view from the front. The small disc is centered over the main reflector. The outer circles mark its edge and rim. The guide lines show its symmetry axes.</string>
+    <string name="handbook_short_backfire_feed">In the classic layout, a balanced dipole sits approximately midway between the discs. For coaxial feed, select balancing and matching using the complete antenna’s measured complex impedance. Include the subreflector supports and feed routing when tuning.</string>
+    <string name="handbook_short_backfire_limits">Published gain and rear rejection apply to a specific design. The proportions provide starting geometry. Verify the match and pattern on the assembled antenna.</string>
+    <string name="handbook_short_backfire_practical">The short backfire has closely spaced reflectors and a driven element between them. A long backfire uses an extended director structure between its reflectors.</string>
+    <string name="handbook_short_backfire_illustration_description">A round rimmed reflector, a smaller disc and a driven dipole against the Icelandic basalt coast.</string>
+    <string name="handbook_short_backfire_pages">Vol. 2, § 26.3.2, pp. 140–142, Fig. 26.18.</string>
+    <string name="handbook_short_backfire_wikipedia">Wikipedia, “Short backfire antenna”, cavity layout</string>
+    <string name="handbook_short_backfire_patent">Hermann Ehrenspeck, patent US3508278A, Short backfire antenna</string>
+    <string name="handbook_short_backfire_dimensions">Ehrenspeck reference layout. The large reflector is 2λ in diameter, the small one 0.5λ and the rim 0.2λ high. Reflector spacing is about 0.5λ, with the dipole about 0.25λ from each.</string>
+    <string name="handbook_short_backfire_example">1296 MHz example. With λ about 231 mm, the disc diameters are 463 and 116 mm, the rim height is 46 mm, reflector spacing is 116 mm and dipole clearance from either disc is about 58 mm.</string>
+    <string name="handbook_short_backfire_results">Another published version uses 0.59λ between reflectors. Build from one consistent set of dimensions. Use its drawing and tuning to establish the dipole shape and length.</string>
+    <string name="handbook_short_backfire_step_one">Make the flat main disc and rim and the smaller disc. Check electrical contact at the rim and flatness of both reflectors.</string>
+    <string name="handbook_short_backfire_step_two">Mount the small disc coaxially and parallel to the main reflector. Secure the dipole between them and route the feed to avoid mechanical strain.</string>
+    <string name="handbook_short_backfire_step_three">Measure impedance and SWR at several frequencies. Check the peak direction and rear response using the same polarization. Repeat after adjusting spacing.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_long_backfire_title">Long backfire antenna</string>
+    <string name="handbook_long_backfire_search">long backfire ehrenspeck yagi director reflector 435</string>
+    <string name="handbook_long_backfire_summary">Director structure between two reflectors</string>
+    <string name="handbook_long_backfire_intro">Two reflectors of different sizes stand across a common axis. A driven dipole and a row of directors lie between them. The large screen reflects energy back along the structure, so the main beam points toward the small reflector.</string>
+    <string name="handbook_long_backfire_scenarios">For fixed directional reception or communication where a narrow beam is needed and a large screen can be accommodated. The reference design uses directors on a long boom.</string>
+    <string name="handbook_long_backfire_frequencies">Versions are used at VHF and UHF. The example below scales the geometry to 435 MHz. Determine usable bandwidth from both impedance and pattern for the specific antenna.</string>
+    <string name="handbook_long_backfire_advantages">The director structure and large screen can produce a narrow beam. Conventional tubular directors provide a mechanical starting point for modeling a variant.</string>
+    <string name="handbook_long_backfire_drawbacks">The large reflector adds wind loading. Reflector positions and element lengths matter to tuning. Adding a screen to an existing Yagi changes its resonance and pattern.</string>
+    <string name="handbook_long_backfire_geometry">Side view. The large screen is on the left. The split dipole and small reflector are on the right, with directors between the screen and dipole. Element count and dimensions are schematic.</string>
+    <string name="handbook_long_backfire_connections">The top arrow shows travel toward the large screen. The lower arrow shows the main beam after reflection. Aim this configuration toward the end with the small reflector.</string>
+    <string name="handbook_long_backfire_feed">Only the driven dipole is fed. Measure its impedance with both reflectors and all directors mounted, then choose balancing and matching as needed. Include the feed position and coax routing in the model.</string>
+    <string name="handbook_long_backfire_limits">Wavelength ratios provide starting dimensions. Verify gain, sidelobes and impedance match using a complete model or measurements that include both reflectors and the mount.</string>
+    <string name="handbook_long_backfire_practical">The long version has an extended director or other surface-wave structure between reflectors. The short backfire uses a spacing around half a wavelength and has a separate feed design.</string>
+    <string name="handbook_long_backfire_illustration_description">A long backfire antenna above the Sayano-Shushenskoye Reservoir.</string>
+    <string name="handbook_long_backfire_pages">Vol. 2, § 26.3.1, pp. 139–140, Fig. 26.16.</string>
+    <string name="handbook_long_backfire_wikipedia">Wikipedia, “Backfire-Antenne”, geometry and beam direction</string>
+    <string name="handbook_long_backfire_study">G. Kirov and H. Hristov, Study of backfire antennas, geometry and feed variants</string>
+    <string name="handbook_long_backfire_dimensions">Reference geometry. One documented design uses a 1.5λ director structure and a large square reflector 2λ on a side. These are two dimensions of that design.</string>
+    <string name="handbook_long_backfire_example">435 MHz example. With λ about 689 mm, the corresponding dimensions are about 1.03 m and 1.38 m. A build also requires director positions and lengths, small-reflector dimensions and feed details.</string>
+    <string name="handbook_long_backfire_results">The reference configuration reports beamwidths of 28° horizontally and 35° vertically. These values depend on the tuned structure and both reflectors.</string>
+    <string name="handbook_long_backfire_step_one">Start with a verified drawing for the chosen version. Mark reflector, director and driven-element positions on the boom from one datum.</string>
+    <string name="handbook_long_backfire_step_two">Mount both screens across the axis and check alignment. Secure the insulated feed and relieve strain at its terminals.</string>
+    <string name="handbook_long_backfire_step_three">Check impedance on the assembled antenna. Measure on-axis levels in both directions and at nearby angles. Repeat after adjustment.</string>
+</resources>

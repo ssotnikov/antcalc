@@ -50,6 +50,7 @@ internal enum class GuideDestination(
     TUNING("tuning", Page.CALCULATOR, Section.TRIMMING),
     TOOLS("tools", Page.CALCULATOR, Section.TOOLS),
     ANTENNA_CALCULATORS("antenna-calculators", Page.ANTENNA_PARAMETER_TOOLS),
+    ANTENNA_HANDBOOK("antenna-handbook", Page.ANTENNA_HANDBOOK),
     INVERTED_V("inverted-v", Page.INVERTED_V),
     GROUND_PLANE("ground-plane", Page.GROUND_PLANE),
     FULL_WAVE_LOOP("full-wave-loop", Page.FULL_WAVE_LOOP),

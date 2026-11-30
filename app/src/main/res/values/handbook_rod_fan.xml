@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_rod_fan_practical_antennas">Dale Hunt, WB6BYU, “The original fan dipole”, two meanings of the name</string>
+    <string name="handbook_rod_fan_title">Rod fan dipole</string>
+    <string name="handbook_rod_fan_search">fan dipole rod fan broadband fan vee fächerdipol</string>
+    <string name="handbook_rod_fan_summary">Two rod fans with a common balanced feed</string>
+    <string name="handbook_rod_fan_illustration_description">Two fans of three rods on an insulated support above the white cliffs of Dover.</string>
+    <string name="handbook_rod_fan_intro">Each arm consists of several conducting rods spreading from a single terminal. The arms are mirrored and fed across the two separate terminals. The open fan behaves in some respects like a dipole made with a large-diameter conductor.</string>
+    <string name="handbook_rod_fan_scenarios">For reception across several parts of VHF and experiments with a broadband dipole. Straight and swept-back arms produce different patterns. A transmitting version should be checked with its own feedline and matching network.</string>
+    <string name="handbook_rod_fan_frequencies">VHF. The published V-shaped version was used for reception in historical broadcast bands I, II and III. Select dimensions for the frequencies and bearings needed.</string>
+    <string name="handbook_rod_fan_advantages">Rods require less material and catch less wind than solid triangular plates. Each arm needs one common terminal. Sweeping the arms in plan changes the pattern.</string>
+    <string name="handbook_rod_fan_drawbacks">Input impedance can vary considerably across the band. When the dipole becomes electrically long, sidelobes appear and peak directions can move. More rods make the mounting more complex.</string>
+    <string name="handbook_rod_fan_pages">Vol. 2, § 26.1.2, pp. 131–132, Figs. 26.4–26.5.</string>
+    <string name="handbook_rod_fan_wikipedia">Wikipedia, “Schmetterlingsantenne”, rod fans and planar dipoles</string>
+    <string name="handbook_rod_fan_geometry">Front view. Three rods on each side meet at their own terminal. One axial and two outer rods are shown in each arm. An insulator separates the terminals.</string>
+    <string name="handbook_rod_fan_connections">Top view of a V-shaped installation. The lines represent the fan axes. Their angle is measured in the horizontal plane and the arrow marks the bisector. This is separate from the rod spread within each fan.</string>
+    <string name="handbook_rod_fan_feed">Join the rods of each arm at one terminal and connect a balanced line across the two terminals. For coax, select balancing and impedance transformation using measured input impedance. In the published receive design the resistive part varied from roughly 60 to 600 Ω and reactance was present.</string>
+    <string name="handbook_rod_fan_dimensions">For layout, specify each rod length and diameter, the angles from the arm axis, feed gap and angle between the fan axes in plan. Mirror the layout for the second side.</string>
+    <string name="handbook_rod_fan_example">Layout example. A 500 mm rod at 20° to the arm axis projects about 470 mm along the arm and 171 mm across it. These are geometric dimensions. Determine operating frequency separately.</string>
+    <string name="handbook_rod_fan_results">Published example. One V configuration has a 114° angle between arms in plan. On two television channels in band III, its input resistance was about 240–300 Ω with little reactance.</string>
+    <string name="handbook_rod_fan_step_one">Make two matching fans using a template. Verify electrical contact from all rods to their own terminal and install both arms on an insulating mount.</string>
+    <string name="handbook_rod_fan_step_two">Set the fans in a mirrored straight configuration or at the specified angle in plan. Secure the feedline, relieve connector strain and weatherproof the connections.</string>
+    <string name="handbook_rod_fan_step_three">Measure impedance across the band and check the best reception bearing at several frequencies. Repeat after changing the angle or mounting.</string>
+    <string name="handbook_rod_fan_limits">The 114° angle applies to one configuration. In another layout, the number and directions of major lobes depend on electrical arm length. SWR alone cannot show pattern shape.</string>
+    <string name="handbook_rod_fan_practical">Here the rods form two broad arms. A multiband wire fan dipole instead shares a feed between separate pairs of different lengths, each with its own operating region.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_flat_reflector_title">Broadband antenna with a flat reflector</string>
+    <string name="handbook_flat_reflector_search">flat reflector reflector screen bow tie uhf broadside 450 900</string>
+    <string name="handbook_flat_reflector_summary">One planar dipole in front of a metal screen</string>
+    <string name="handbook_flat_reflector_illustration_description">Triangular dipole arms in front of a flat wire screen against a forest village.</string>
+    <string name="handbook_flat_reflector_intro">Two broad dipole arms sit parallel to a passive metal screen. The reflected field alters the pattern and strengthens reception from the dipole side. Spacing from the screen affects both the pattern and input impedance.</string>
+    <string name="handbook_flat_reflector_scenarios">For directional UHF reception when signals come from a common sector. It also allows comparison with an unbacked planar dipole. Transmission requires separate match and feed power checks.</string>
+    <string name="handbook_flat_reflector_frequencies">UHF. The published design was intended for reception over 450–900 MHz. This range applies to its dipole, screen and feed geometry.</string>
+    <string name="handbook_flat_reflector_advantages">A single driven element is fed at the center. A sufficiently large, closely spaced flat screen directs reception forward over a wide band.</string>
+    <string name="handbook_flat_reflector_drawbacks">The screen adds mass and wind loading. A coarse mesh or undersized screen reflects less effectively. Changing the spacing can worsen impedance or split the main lobe over part of the band.</string>
+    <string name="handbook_flat_reflector_pages">Vol. 2, § 26.2.1, pp. 134–135, Figs. 26.9–26.10.</string>
+    <string name="handbook_flat_reflector_wikipedia">Wikipedia, “Reflector (antenna)”, integrated reflectors</string>
+    <string name="handbook_flat_reflector_geometry">Front view. The broad arms are in front of the screen and their tips approach two feed terminals. The mesh is shown schematically.</string>
+    <string name="handbook_flat_reflector_connections">Side view. Measure spacing from the screen to the dipole plane along the normal. The arrow marks the front of the antenna.</string>
+    <string name="handbook_flat_reflector_feed">The published 70° design gives an input resistance of about 170 Ω. SWR stayed at or below 2 with a 240 Ω balanced line. For coaxial feed, choose balancing and transformation from measured impedance over the intended band.</string>
+    <string name="handbook_flat_reflector_dimensions">Published version. Each arm has a 70° flare and the dipole plane is 120 mm in front of the reflector. To reproduce it, also use the drawing for radiator and screen dimensions.</string>
+    <string name="handbook_flat_reflector_example">Scaling example. A spacing of 120 mm is about 0.18λ at 450 MHz and 0.36λ at 900 MHz. The same fixed spacing has different effects at the band edges.</string>
+    <string name="handbook_flat_reflector_results">Measured sample. Relative to a tuned half-wave dipole, gain increased from about 5 to 10 dB at the cited television-band test points. This frequency response is specific to the tested antenna.</string>
+    <string name="handbook_flat_reflector_step_one">Make a rigid flat screen from sheet metal or conductive mesh. Form two equal broad arms and attach separate terminals.</string>
+    <string name="handbook_flat_reflector_step_two">Use insulating standoffs to mount the dipole parallel to the screen. Check equal spacing on both sides, secure the feedline and weatherproof the junction.</string>
+    <string name="handbook_flat_reflector_step_three">Measure SWR and input impedance at the low, middle and high ends of the intended band. Compare signal levels with the antenna aimed forwards and backwards. Repeat after adjusting the spacing.</string>
+    <string name="handbook_flat_reflector_limits">Low SWR alone does not establish the required directivity. When choosing screen size and mesh pitch, check the front-to-back ratio and peak direction throughout the intended band.</string>
+    <string name="handbook_flat_reflector_practical">This design has one driven dipole and one flat screen. A stacked array adds driven elements and their feed lines, while a corner reflector uses two angled surfaces.</string>
+</resources>

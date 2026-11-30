@@ -163,6 +163,20 @@ private const val MALTESE_CROSS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Stub_
 private const val MALTESE_CROSS_PATENT = "https://patents.google.com/patent/US2207781A/en"
 private const val MALTESE_CROSS_TAYLOR = "https://www.worldradiohistory.com/Archive-Electronics/40s/Electronics-1945-03.pdf"
 
+private const val FOLDED_SLOT_BOOKER = "https://doi.org/10.1049/ji-3a-1.1946.0150"
+private const val PLANAR_SLOT_WIKIPEDIA = "https://en.wikipedia.org/wiki/Slot_antenna#Structure"
+private const val SHORT_BACKFIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Short_backfire_antenna"
+private const val SHORT_BACKFIRE_PATENT = "https://patents.google.com/patent/US3508278A/en"
+private const val LONG_BACKFIRE_WIKIPEDIA = "https://de.wikipedia.org/wiki/Backfire-Antenne"
+private const val LONG_BACKFIRE_STUDY = "https://doi.org/10.1590/S2179-10742011000100001"
+private const val CORNER_REFLECTOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Corner_reflector_antenna#Physical_design"
+private const val CORNER_REFLECTOR_PATENT = "https://patents.google.com/patent/US2270314A/en"
+private const val STACKED_REFLECTOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Reflective_array_antenna#Array_phasing"
+private const val FLAT_REFLECTOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Reflector_(antenna)#Integrated_reflectors"
+private const val ANGLED_PLANAR_FUNKSCHAU = "https://www.worldradiohistory.com/INTERNATIONAL/Funkschau/1965/Funkschau-1965-05.pdf"
+private const val ROD_FAN_PRACTICAL = "https://practicalantennas.com/designs/dipole/fan/"
+private const val BOW_TIE_WIKIPEDIA = "https://de.wikipedia.org/wiki/Schmetterlingsantenne"
+private const val DL7QZ_WIKIPEDIA = "https://de.wikipedia.org/wiki/Quadantenne"
 private const val PAIRED_HELIX_BROADCAST = "https://www.worldradiohistory.com/Archive-All-BC-Engineering/BE/60s/BE-1964-01.pdf"
 
 internal val handbookSourceAddresses = setOf(
@@ -193,7 +207,10 @@ internal val handbookSourceAddresses = setOf(
     BATWING_WIKIPEDIA, BATWING_MASTERS_RCA, BATWING_PATENT,
     ALFORD_WIKIPEDIA, ALFORD_PATENT, ALFORD_ORIGINAL_PAPER,
     MALTESE_CROSS_WIKIPEDIA, MALTESE_CROSS_PATENT, MALTESE_CROSS_TAYLOR,
-    PAIRED_HELIX_BROADCAST,
+    PAIRED_HELIX_BROADCAST, DL7QZ_WIKIPEDIA, BOW_TIE_WIKIPEDIA, ROD_FAN_PRACTICAL, ANGLED_PLANAR_FUNKSCHAU, FLAT_REFLECTOR_WIKIPEDIA, STACKED_REFLECTOR_WIKIPEDIA,
+    CORNER_REFLECTOR_WIKIPEDIA, CORNER_REFLECTOR_PATENT,
+    LONG_BACKFIRE_WIKIPEDIA, LONG_BACKFIRE_STUDY,
+    SHORT_BACKFIRE_WIKIPEDIA, SHORT_BACKFIRE_PATENT, PLANAR_SLOT_WIKIPEDIA, FOLDED_SLOT_BOOKER,
 )
 
 internal enum class HandbookAntenna(
@@ -445,6 +462,83 @@ internal enum class HandbookAntenna(
         R.string.handbook_paired_helix_scenarios, R.string.handbook_paired_helix_frequencies,
         R.string.handbook_paired_helix_advantages, R.string.handbook_paired_helix_drawbacks,
         R.string.handbook_paired_helix_pages, R.string.handbook_paired_helix_wikipedia, AXIAL_HELIX_WIKIPEDIA),
+    DL7QZ("dl7qz", R.string.handbook_dl7qz_title, R.string.handbook_special,
+        R.string.handbook_dl7qz_search, R.string.handbook_dl7qz_summary,
+        R.drawable.handbook_thumbnail_dl7qz, R.drawable.handbook_dl7qz_illustration,
+        R.string.handbook_dl7qz_illustration_description, R.string.handbook_dl7qz_intro,
+        R.string.handbook_dl7qz_scenarios, R.string.handbook_dl7qz_frequencies,
+        R.string.handbook_dl7qz_advantages, R.string.handbook_dl7qz_drawbacks,
+        R.string.handbook_dl7qz_pages, R.string.handbook_dl7qz_wikipedia, DL7QZ_WIKIPEDIA),
+    BOW_TIE("bow-tie", R.string.handbook_bow_tie_title, R.string.handbook_broadband,
+        R.string.handbook_bow_tie_search, R.string.handbook_bow_tie_summary,
+        R.drawable.handbook_thumbnail_bow_tie, R.drawable.handbook_bow_tie_illustration,
+        R.string.handbook_bow_tie_illustration_description, R.string.handbook_bow_tie_intro,
+        R.string.handbook_bow_tie_scenarios, R.string.handbook_bow_tie_frequencies,
+        R.string.handbook_bow_tie_advantages, R.string.handbook_bow_tie_drawbacks,
+        R.string.handbook_bow_tie_pages, R.string.handbook_bow_tie_wikipedia, BOW_TIE_WIKIPEDIA),
+    ROD_FAN("rod-fan", R.string.handbook_rod_fan_title, R.string.handbook_broadband,
+        R.string.handbook_rod_fan_search, R.string.handbook_rod_fan_summary,
+        R.drawable.handbook_thumbnail_rod_fan, R.drawable.handbook_rod_fan_illustration,
+        R.string.handbook_rod_fan_illustration_description, R.string.handbook_rod_fan_intro,
+        R.string.handbook_rod_fan_scenarios, R.string.handbook_rod_fan_frequencies,
+        R.string.handbook_rod_fan_advantages, R.string.handbook_rod_fan_drawbacks,
+        R.string.handbook_rod_fan_pages, R.string.handbook_rod_fan_wikipedia, BOW_TIE_WIKIPEDIA),
+    ANGLED_PLANAR("angled-planar", R.string.handbook_angled_planar_title, R.string.handbook_broadband,
+        R.string.handbook_angled_planar_search, R.string.handbook_angled_planar_summary,
+        R.drawable.handbook_thumbnail_angled_planar, R.drawable.handbook_angled_planar_illustration,
+        R.string.handbook_angled_planar_illustration_description, R.string.handbook_angled_planar_intro,
+        R.string.handbook_angled_planar_scenarios, R.string.handbook_angled_planar_frequencies,
+        R.string.handbook_angled_planar_advantages, R.string.handbook_angled_planar_drawbacks,
+        R.string.handbook_angled_planar_pages, R.string.handbook_angled_planar_wikipedia, BOW_TIE_WIKIPEDIA),
+    FLAT_REFLECTOR("flat-reflector", R.string.handbook_flat_reflector_title, R.string.handbook_directional,
+        R.string.handbook_flat_reflector_search, R.string.handbook_flat_reflector_summary,
+        R.drawable.handbook_thumbnail_flat_reflector, R.drawable.handbook_flat_reflector_illustration,
+        R.string.handbook_flat_reflector_illustration_description, R.string.handbook_flat_reflector_intro,
+        R.string.handbook_flat_reflector_scenarios, R.string.handbook_flat_reflector_frequencies,
+        R.string.handbook_flat_reflector_advantages, R.string.handbook_flat_reflector_drawbacks,
+        R.string.handbook_flat_reflector_pages, R.string.handbook_flat_reflector_wikipedia, FLAT_REFLECTOR_WIKIPEDIA),
+    STACKED_REFLECTOR("stacked-reflector", R.string.handbook_stacked_reflector_title, R.string.handbook_directional,
+        R.string.handbook_stacked_reflector_search, R.string.handbook_stacked_reflector_summary,
+        R.drawable.handbook_thumbnail_stacked_reflector, R.drawable.handbook_stacked_reflector_illustration,
+        R.string.handbook_stacked_reflector_illustration_description, R.string.handbook_stacked_reflector_intro,
+        R.string.handbook_stacked_reflector_scenarios, R.string.handbook_stacked_reflector_frequencies,
+        R.string.handbook_stacked_reflector_advantages, R.string.handbook_stacked_reflector_drawbacks,
+        R.string.handbook_stacked_reflector_pages, R.string.handbook_stacked_reflector_wikipedia, STACKED_REFLECTOR_WIKIPEDIA),
+    CORNER_REFLECTOR("corner-reflector", R.string.handbook_corner_reflector_title, R.string.handbook_directional,
+        R.string.handbook_corner_reflector_search, R.string.handbook_corner_reflector_summary,
+        R.drawable.handbook_thumbnail_corner_reflector, R.drawable.handbook_corner_reflector_illustration,
+        R.string.handbook_corner_reflector_illustration_description, R.string.handbook_corner_reflector_intro,
+        R.string.handbook_corner_reflector_scenarios, R.string.handbook_corner_reflector_frequencies,
+        R.string.handbook_corner_reflector_advantages, R.string.handbook_corner_reflector_drawbacks,
+        R.string.handbook_corner_reflector_pages, R.string.handbook_corner_reflector_wikipedia, CORNER_REFLECTOR_WIKIPEDIA),
+    LONG_BACKFIRE("long-backfire", R.string.handbook_long_backfire_title, R.string.handbook_directional,
+        R.string.handbook_long_backfire_search, R.string.handbook_long_backfire_summary,
+        R.drawable.handbook_thumbnail_long_backfire, R.drawable.handbook_long_backfire_illustration,
+        R.string.handbook_long_backfire_illustration_description, R.string.handbook_long_backfire_intro,
+        R.string.handbook_long_backfire_scenarios, R.string.handbook_long_backfire_frequencies,
+        R.string.handbook_long_backfire_advantages, R.string.handbook_long_backfire_drawbacks,
+        R.string.handbook_long_backfire_pages, R.string.handbook_long_backfire_wikipedia, LONG_BACKFIRE_WIKIPEDIA),
+    SHORT_BACKFIRE("short-backfire", R.string.handbook_short_backfire_title, R.string.handbook_directional,
+        R.string.handbook_short_backfire_search, R.string.handbook_short_backfire_summary,
+        R.drawable.handbook_thumbnail_short_backfire, R.drawable.handbook_short_backfire_illustration,
+        R.string.handbook_short_backfire_illustration_description, R.string.handbook_short_backfire_intro,
+        R.string.handbook_short_backfire_scenarios, R.string.handbook_short_backfire_frequencies,
+        R.string.handbook_short_backfire_advantages, R.string.handbook_short_backfire_drawbacks,
+        R.string.handbook_short_backfire_pages, R.string.handbook_short_backfire_wikipedia, SHORT_BACKFIRE_WIKIPEDIA),
+    PLANAR_SLOT("planar-slot", R.string.handbook_planar_slot_title, R.string.handbook_special,
+        R.string.handbook_planar_slot_search, R.string.handbook_planar_slot_summary,
+        R.drawable.handbook_thumbnail_planar_slot, R.drawable.handbook_planar_slot_illustration,
+        R.string.handbook_planar_slot_illustration_description, R.string.handbook_planar_slot_intro,
+        R.string.handbook_planar_slot_scenarios, R.string.handbook_planar_slot_frequencies,
+        R.string.handbook_planar_slot_advantages, R.string.handbook_planar_slot_drawbacks,
+        R.string.handbook_planar_slot_pages, R.string.handbook_planar_slot_wikipedia, PLANAR_SLOT_WIKIPEDIA),
+    FOLDED_SLOT("folded-slot", R.string.handbook_folded_slot_title, R.string.handbook_special,
+        R.string.handbook_folded_slot_search, R.string.handbook_folded_slot_summary,
+        R.drawable.handbook_thumbnail_folded_slot, R.drawable.handbook_folded_slot_illustration,
+        R.string.handbook_folded_slot_illustration_description, R.string.handbook_folded_slot_intro,
+        R.string.handbook_folded_slot_scenarios, R.string.handbook_folded_slot_frequencies,
+        R.string.handbook_folded_slot_advantages, R.string.handbook_folded_slot_drawbacks,
+        R.string.handbook_folded_slot_pages, R.string.handbook_folded_slot_wikipedia, PLANAR_SLOT_WIKIPEDIA),
 }
 
 @Composable
@@ -481,15 +575,22 @@ internal fun AntennaHandbookScreen(onOpenCard: (HandbookAntenna) -> Unit) {
                 else -> true
             }
             val matchesBand = when (antenna) {
+                HandbookAntenna.DL7QZ, HandbookAntenna.ROD_FAN ->
+                    band == 0 || selectedBand == R.string.handbook_vhf
                 HandbookAntenna.J_POLE -> selectedBand != R.string.handbook_hf
                 HandbookAntenna.DELTA, HandbookAntenna.DOUBLE_QUAD -> selectedBand != R.string.handbook_uhf
                 HandbookAntenna.DIRECTIONAL_DELTA -> band == 0 || selectedBand == R.string.handbook_hf
                 HandbookAntenna.INVERTED_V, HandbookAntenna.HALO, HandbookAntenna.TRAP ->
                     band == 0 || selectedBand == R.string.handbook_hf
-                HandbookAntenna.CANTENNA -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.CORNER_REFLECTOR, HandbookAntenna.LONG_BACKFIRE ->
+                    band == 0 || selectedBand != R.string.handbook_hf
+                HandbookAntenna.CANTENNA, HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR,
+                HandbookAntenna.SHORT_BACKFIRE, HandbookAntenna.PLANAR_SLOT, HandbookAntenna.FOLDED_SLOT ->
+                    band == 0 || selectedBand == R.string.handbook_uhf
                 HandbookAntenna.DISCONE, HandbookAntenna.TURNSTILE, HandbookAntenna.AXIAL_HELIX,
                 HandbookAntenna.QUAGI, HandbookAntenna.BIG_WHEEL, HandbookAntenna.BATWING,
-                HandbookAntenna.ALFORD, HandbookAntenna.MALTESE_CROSS, HandbookAntenna.PAIRED_HELIX ->
+                HandbookAntenna.ALFORD, HandbookAntenna.MALTESE_CROSS, HandbookAntenna.PAIRED_HELIX,
+                HandbookAntenna.BOW_TIE, HandbookAntenna.ANGLED_PLANAR ->
                     selectedBand != R.string.handbook_hf
                 HandbookAntenna.T2FD, HandbookAntenna.BEVERAGE, HandbookAntenna.SMALL_LOOP ->
                     band == 0 || selectedBand == R.string.handbook_hf
@@ -643,6 +744,17 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                             HandbookAntenna.ALFORD -> AlfordHandbookDetails()
                             HandbookAntenna.MALTESE_CROSS -> MalteseCrossHandbookDetails()
                             HandbookAntenna.PAIRED_HELIX -> PairedHelixHandbookDetails()
+                            HandbookAntenna.DL7QZ -> Dl7qzHandbookDetails()
+                            HandbookAntenna.BOW_TIE -> BowTieHandbookDetails()
+                            HandbookAntenna.ROD_FAN -> RodFanHandbookDetails()
+                            HandbookAntenna.ANGLED_PLANAR -> AngledPlanarHandbookDetails()
+                            HandbookAntenna.FLAT_REFLECTOR -> FlatReflectorHandbookDetails()
+                            HandbookAntenna.STACKED_REFLECTOR -> StackedReflectorHandbookDetails()
+                            HandbookAntenna.CORNER_REFLECTOR -> CornerReflectorHandbookDetails()
+                            HandbookAntenna.LONG_BACKFIRE -> LongBackfireHandbookDetails()
+                            HandbookAntenna.SHORT_BACKFIRE -> ShortBackfireHandbookDetails()
+                            HandbookAntenna.PLANAR_SLOT -> PlanarSlotHandbookDetails()
+                            HandbookAntenna.FOLDED_SLOT -> FoldedSlotHandbookDetails()
                         }
                     }
                 }
@@ -662,7 +774,26 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                         modifier = Modifier.testTag("handbook-book-source"))
                     HandbookSourceLink(antenna.wikipediaLabel, antenna.wikipediaUrl, "handbook-wikipedia")
                     when (antenna) {
-                        HandbookAntenna.DIPOLE -> Unit
+                        HandbookAntenna.DIPOLE, HandbookAntenna.DL7QZ, HandbookAntenna.BOW_TIE,
+                        HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR, HandbookAntenna.PLANAR_SLOT -> Unit
+                        HandbookAntenna.FOLDED_SLOT -> HandbookSourceLink(
+                            R.string.handbook_folded_slot_booker, FOLDED_SLOT_BOOKER, "handbook-folded-slot-booker",
+                        )
+                        HandbookAntenna.SHORT_BACKFIRE -> HandbookSourceLink(
+                            R.string.handbook_short_backfire_patent, SHORT_BACKFIRE_PATENT, "handbook-short-backfire-patent",
+                        )
+                        HandbookAntenna.LONG_BACKFIRE -> HandbookSourceLink(
+                            R.string.handbook_long_backfire_study, LONG_BACKFIRE_STUDY, "handbook-long-backfire-study",
+                        )
+                        HandbookAntenna.CORNER_REFLECTOR -> HandbookSourceLink(
+                            R.string.handbook_corner_reflector_patent, CORNER_REFLECTOR_PATENT, "handbook-corner-reflector-patent",
+                        )
+                        HandbookAntenna.ANGLED_PLANAR -> HandbookSourceLink(
+                            R.string.handbook_angled_planar_funkschau, ANGLED_PLANAR_FUNKSCHAU, "handbook-angled-planar-funkschau",
+                        )
+                        HandbookAntenna.ROD_FAN -> HandbookSourceLink(
+                            R.string.handbook_rod_fan_practical_antennas, ROD_FAN_PRACTICAL, "handbook-rod-fan-practical",
+                        )
                         HandbookAntenna.GROUND_PLANE ->
                             HandbookSourceLink(R.string.handbook_gp_nij, NIJ_ANTENNA_GUIDE, "handbook-nij")
                         HandbookAntenna.J_POLE -> {
@@ -1391,6 +1522,279 @@ private fun HaloHandbookGeometry() {
         val mark = labels.measure("g", labelStyle)
         drawText(mark, topLeft = origin + Offset(73f, 12f) * factor - Offset(mark.size.width / 2f, mark.size.height / 2f))
         drawText(mark, topLeft = origin + Offset(242f, 12f) * factor - Offset(mark.size.width / 2f, mark.size.height / 2f))
+    }
+}
+
+@Composable
+private fun FoldedSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_folded_slot_layout)
+        Text(stringResource(R.string.handbook_folded_slot_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_folded_slot_connections)
+        Text(stringResource(R.string.handbook_folded_slot_connections))
+        Text(stringResource(R.string.handbook_folded_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_folded_slot_dimensions))
+        Text(stringResource(R.string.handbook_folded_slot_example))
+        Text(stringResource(R.string.handbook_folded_slot_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_folded_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_folded_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_folded_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_folded_slot_limits))
+        Text(stringResource(R.string.handbook_folded_slot_practical))
+    }
+}
+
+@Composable
+private fun PlanarSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_planar_slot_layout)
+        Text(stringResource(R.string.handbook_planar_slot_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_planar_slot_connections)
+        Text(stringResource(R.string.handbook_planar_slot_connections))
+        Text(stringResource(R.string.handbook_planar_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_planar_slot_dimensions))
+        Text(stringResource(R.string.handbook_planar_slot_example))
+        Text(stringResource(R.string.handbook_planar_slot_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_planar_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_planar_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_planar_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_planar_slot_limits))
+        Text(stringResource(R.string.handbook_planar_slot_practical))
+    }
+}
+
+@Composable
+private fun ShortBackfireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_short_backfire_layout)
+        Text(stringResource(R.string.handbook_short_backfire_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_short_backfire_connections)
+        Text(stringResource(R.string.handbook_short_backfire_connections))
+        Text(stringResource(R.string.handbook_short_backfire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_short_backfire_dimensions))
+        Text(stringResource(R.string.handbook_short_backfire_example))
+        Text(stringResource(R.string.handbook_short_backfire_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_short_backfire_step_one))
+        Text("2. " + stringResource(R.string.handbook_short_backfire_step_two))
+        Text("3. " + stringResource(R.string.handbook_short_backfire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_short_backfire_limits))
+        Text(stringResource(R.string.handbook_short_backfire_practical))
+    }
+}
+
+@Composable
+private fun LongBackfireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_long_backfire_layout)
+        Text(stringResource(R.string.handbook_long_backfire_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_long_backfire_connections)
+        Text(stringResource(R.string.handbook_long_backfire_connections))
+        Text(stringResource(R.string.handbook_long_backfire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_long_backfire_dimensions))
+        Text(stringResource(R.string.handbook_long_backfire_example))
+        Text(stringResource(R.string.handbook_long_backfire_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_long_backfire_step_one))
+        Text("2. " + stringResource(R.string.handbook_long_backfire_step_two))
+        Text("3. " + stringResource(R.string.handbook_long_backfire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_long_backfire_limits))
+        Text(stringResource(R.string.handbook_long_backfire_practical))
+    }
+}
+
+@Composable
+private fun CornerReflectorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_corner_reflector_layout)
+        Text(stringResource(R.string.handbook_corner_reflector_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_corner_reflector_connections)
+        Text(stringResource(R.string.handbook_corner_reflector_connections))
+        Text(stringResource(R.string.handbook_corner_reflector_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_corner_reflector_dimensions))
+        Text(stringResource(R.string.handbook_corner_reflector_example))
+        Text(stringResource(R.string.handbook_corner_reflector_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_corner_reflector_step_one))
+        Text("2. " + stringResource(R.string.handbook_corner_reflector_step_two))
+        Text("3. " + stringResource(R.string.handbook_corner_reflector_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_corner_reflector_limits))
+        Text(stringResource(R.string.handbook_corner_reflector_practical))
+    }
+}
+
+@Composable
+private fun StackedReflectorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_stacked_reflector_layout)
+        Text(stringResource(R.string.handbook_stacked_reflector_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_stacked_reflector_connections)
+        Text(stringResource(R.string.handbook_stacked_reflector_connections))
+        Text(stringResource(R.string.handbook_stacked_reflector_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_stacked_reflector_dimensions))
+        Text(stringResource(R.string.handbook_stacked_reflector_example))
+        Text(stringResource(R.string.handbook_stacked_reflector_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_stacked_reflector_step_one))
+        Text("2. " + stringResource(R.string.handbook_stacked_reflector_step_two))
+        Text("3. " + stringResource(R.string.handbook_stacked_reflector_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_stacked_reflector_limits))
+        Text(stringResource(R.string.handbook_stacked_reflector_practical))
+    }
+}
+
+@Composable
+private fun FlatReflectorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_flat_reflector_layout)
+        Text(stringResource(R.string.handbook_flat_reflector_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_flat_reflector_connections)
+        Text(stringResource(R.string.handbook_flat_reflector_connections))
+        Text(stringResource(R.string.handbook_flat_reflector_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_flat_reflector_dimensions))
+        Text(stringResource(R.string.handbook_flat_reflector_example))
+        Text(stringResource(R.string.handbook_flat_reflector_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_flat_reflector_step_one))
+        Text("2. " + stringResource(R.string.handbook_flat_reflector_step_two))
+        Text("3. " + stringResource(R.string.handbook_flat_reflector_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_flat_reflector_limits))
+        Text(stringResource(R.string.handbook_flat_reflector_practical))
+    }
+}
+
+@Composable
+private fun AngledPlanarHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_angled_planar_layout)
+        Text(stringResource(R.string.handbook_angled_planar_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_angled_planar_connections)
+        Text(stringResource(R.string.handbook_angled_planar_connections))
+        Text(stringResource(R.string.handbook_angled_planar_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_angled_planar_dimensions))
+        Text(stringResource(R.string.handbook_angled_planar_example))
+        Text(stringResource(R.string.handbook_angled_planar_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_angled_planar_step_one))
+        Text("2. " + stringResource(R.string.handbook_angled_planar_step_two))
+        Text("3. " + stringResource(R.string.handbook_angled_planar_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_angled_planar_limits))
+        Text(stringResource(R.string.handbook_angled_planar_practical))
+    }
+}
+
+@Composable
+private fun RodFanHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_rod_fan_layout)
+        Text(stringResource(R.string.handbook_rod_fan_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_rod_fan_connections)
+        Text(stringResource(R.string.handbook_rod_fan_connections))
+        Text(stringResource(R.string.handbook_rod_fan_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_rod_fan_dimensions))
+        Text(stringResource(R.string.handbook_rod_fan_example))
+        Text(stringResource(R.string.handbook_rod_fan_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_rod_fan_step_one))
+        Text("2. " + stringResource(R.string.handbook_rod_fan_step_two))
+        Text("3. " + stringResource(R.string.handbook_rod_fan_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_rod_fan_limits))
+        Text(stringResource(R.string.handbook_rod_fan_practical))
+    }
+}
+
+@Composable
+private fun BowTieHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_bow_tie_layout)
+        Text(stringResource(R.string.handbook_bow_tie_geometry))
+        Text(stringResource(R.string.handbook_bow_tie_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_bow_tie_dimensions))
+        Text(stringResource(R.string.handbook_bow_tie_example))
+        Text(stringResource(R.string.handbook_bow_tie_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_bow_tie_step_one))
+        Text("2. " + stringResource(R.string.handbook_bow_tie_step_two))
+        Text("3. " + stringResource(R.string.handbook_bow_tie_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_bow_tie_limits))
+        Text(stringResource(R.string.handbook_bow_tie_practical))
+    }
+}
+
+@Composable
+private fun Dl7qzHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7qz_layout)
+        Text(stringResource(R.string.handbook_dl7qz_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7qz_connections)
+        Text(stringResource(R.string.handbook_dl7qz_connections))
+        Text(stringResource(R.string.handbook_dl7qz_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7qz_dimensions))
+        Text(stringResource(R.string.handbook_dl7qz_example))
+        Text(stringResource(R.string.handbook_dl7qz_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7qz_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7qz_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7qz_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7qz_limits))
+        Text(stringResource(R.string.handbook_dl7qz_practical))
     }
 }
 

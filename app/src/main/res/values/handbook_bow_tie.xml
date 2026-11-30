@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_bow_tie_title">Bow-tie dipole</string>
+    <string name="handbook_bow_tie_search">bowtie bow tie butterfly flat dipole planar dipole</string>
+    <string name="handbook_bow_tie_summary">Two wide triangular arms with a center feed</string>
+    <string name="handbook_bow_tie_illustration_description">Triangular aluminum arms of a bow-tie dipole against the Colorado Plateau.</string>
+    <string name="handbook_bow_tie_intro">Two conducting triangles lie in the same plane. Their tips face one another, with a balanced feed across the gap. The broad arms can maintain a usable match over a wider band than a thin wire dipole of similar size.</string>
+    <string name="handbook_bow_tie_scenarios">For broadband VHF and UHF reception, as a stand-alone antenna or as the driven element of a system with a reflector. For transmission, verify the match and feed hardware rating first.</string>
+    <string name="handbook_bow_tie_frequencies">VHF and UHF. One 400 mm-wide UHF example with a 70° flare has reported gain measurements from 500 to 900 MHz. That interval is for gain measurements. Determine the usable SWR bandwidth separately.</string>
+    <string name="handbook_bow_tie_advantages">Both arms can be cut using the same template. The flare angle affects how impedance varies with frequency. Perforated sheet or fine conductive mesh reduces weight and wind loading.</string>
+    <string name="handbook_bow_tie_drawbacks">Solid sheet catches the wind. Input impedance can differ substantially from 50 or 75 Ω. Electrical length increases at the upper end of the band, so check the direction of peak radiation separately.</string>
+    <string name="handbook_bow_tie_pages">Vol. 2, § 26.1.1, pp. 130–131, Figs. 26.1–26.3.</string>
+    <string name="handbook_bow_tie_wikipedia">Wikipedia, “Schmetterlingsantenne”, planar dipoles and Batwing</string>
+    <string name="handbook_bow_tie_geometry">Front view. Measure the flare angle between the sloping edges of each triangle. The two feed terminals sit on opposite sides of the center gap. The drawing is schematic.</string>
+    <string name="handbook_bow_tie_feed">Connect one conductor of a balanced line to each arm. With a coaxial feed, choose a balanced transition and any impedance transformation using the measured input impedance. Measure R, X and SWR with the final feed arrangement.</string>
+    <string name="handbook_bow_tie_dimensions">Specify total span, gap and flare. For straight triangular arms, axial arm length is half the span minus half the gap. Base width is twice the axial length multiplied by the tangent of half the flare angle.</string>
+    <string name="handbook_bow_tie_example">Layout example. At 400 mm span, a chosen 10 mm gap and 70° flare give 195 mm axial arm length and about 273 mm base width. The 10 mm gap is an illustrative geometry choice.</string>
+    <string name="handbook_bow_tie_results">Published reference values. A 30° version is described with about 0.8λ length and about 350 Ω input resistance. For 60–80°, the reported reference is 160–200 Ω. These estimates depend on arm shape and apply to the described versions.</string>
+    <string name="handbook_bow_tie_step_one">Mark two identical triangles. Cut them from sheet or prepare a conductive mesh over a rigid template. Deburr sharp edges.</string>
+    <string name="handbook_bow_tie_step_two">Mount both arms in one plane on an insulating support. Set the gap, attach separate terminals and route the feedline away across the dipole axis.</string>
+    <string name="handbook_bow_tie_step_three">Check the match over the intended band and compare reception from different directions. Repeat after installing a reflector or changing the mounting.</string>
+    <string name="handbook_bow_tie_limits">Treat the measured gain range and impedance bandwidth separately. Nearby metal, the support and the feedline can change both. Verify the antenna in its final installation.</string>
+    <string name="handbook_bow_tie_practical">A bow tie has two distinct triangles fed at their tips. In a Batwing the slot and edge connections play a different role. Use the feed diagram and reference dimensions for the specific design.</string>
+</resources>

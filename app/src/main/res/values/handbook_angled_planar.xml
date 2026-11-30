@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_angled_planar_funkschau">Funkschau, 1965, issue 5, DL1FQ design and measurements</string>
+    <string name="handbook_angled_planar_title">Angled planar dipole</string>
+    <string name="handbook_angled_planar_search">angled planar dipole bent bow tie simplified horn DL1FQ DL6MH</string>
+    <string name="handbook_angled_planar_summary">Two triangular mesh panels angled in plan</string>
+    <string name="handbook_angled_planar_illustration_description">Two triangular mesh panels with a common feed above a forested valley in the Harz mountains.</string>
+    <string name="handbook_angled_planar_intro">Two flat triangular arms stand vertically and are angled towards one another in plan. Their adjacent tips form the balanced feed. The panel angle affects how radiation is distributed across bearings.</string>
+    <string name="handbook_angled_planar_scenarios">For fixed broadband receive installations and experiments with VHF directivity. Size and aim the antenna for the frequencies needed. For transmission, verify the match, feed hardware and its power rating separately.</string>
+    <string name="handbook_angled_planar_frequencies">Published examples cover around 60 MHz, FM broadcasting near 90 MHz and the 2 m band. UHF suitability depends on the design. The DL6MH version with 3 m sides proved unsuitable on 70 cm.</string>
+    <string name="handbook_angled_planar_advantages">Broad mesh panels can serve reception across several parts of VHF. Their relative angle gives another way to shape the pattern. Mesh makes large arms lighter.</string>
+    <string name="handbook_angled_planar_drawbacks">Two large panels require rigid supports and guying. Gain and coverage width vary with frequency. Good reception on 2 m still requires separate verification on 70 cm.</string>
+    <string name="handbook_angled_planar_pages">Vol. 2, § 26.1.3, pp. 132–133, Figs. 26.6–26.7.</string>
+    <string name="handbook_angled_planar_wikipedia">Wikipedia, “Schmetterlingsantenne”, flat and angled arrangements</string>
+    <string name="handbook_angled_planar_geometry">View into the opening. The triangles are mirrored. Their inner tips approach separate feed terminals and their outer edges are vertical. The mesh is represented schematically.</string>
+    <string name="handbook_angled_planar_connections">Top view. The panels are 60° apart in the DL1FQ version. The arrow marks the opening bisector for aiming. Check the actual pattern maximum at the operating frequency.</string>
+    <string name="handbook_angled_planar_feed">Connect one conductor of the balanced line to each panel tip. The published design shows a 240 or 300 Ω line. For a coaxial transition, use measured R and X over the operating band to select balancing and impedance transformation.</string>
+    <string name="handbook_angled_planar_dimensions">DL1FQ example. Each equilateral triangle has 2.45 m sides and a 60° apex angle. The panels are also 60° apart in plan. These are independent angles. The steel frames use galvanized mesh with 20 mm openings.</string>
+    <string name="handbook_angled_planar_example">Layout example. For a 2.45 m equilateral triangle, the distance from its tip to the midpoint of the opposite edge is about 2.12 m. Specify feed gap and mounting allowances separately.</string>
+    <string name="handbook_angled_planar_results">DL6MH used 3 m frames and fan rods in place of a continuous mesh panel. Results for this version apply to its own dimensions and feed.</string>
+    <string name="handbook_angled_planar_step_one">Build two equal triangular frames. Attach the mesh with reliable electrical contact around the perimeter. Install the supports and check wind stability.</string>
+    <string name="handbook_angled_planar_step_two">Stand the frames upright, set their plan angle and isolate the terminals from each other. Secure the feedline so its weight does not load the tips.</string>
+    <string name="handbook_angled_planar_step_three">Check input impedance and reception across several bearings and frequencies. Repeat after moving the antenna or changing the panel angle.</string>
+    <string name="handbook_angled_planar_limits">Directivity varies with frequency. At around 60 MHz the published example was nearly omnidirectional in azimuth. Gain data at other frequencies apply to the tested setup and should be verified on a replica.</string>
+    <string name="handbook_angled_planar_practical">Both panels connect to the feed and act as arms of one dipole. A corner-reflector antenna instead places a separate driven element in front of passive angled panels.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_folded_slot_title">Folded-slot antenna</string>
+    <string name="handbook_folded_slot_search">folded slot folded slot dipole 1296 435</string>
+    <string name="handbook_folded_slot_summary">A folded slot surrounding an isolated strip</string>
+    <string name="handbook_folded_slot_intro">An elongated closed slot in a conductive panel surrounds an isolated metal strip. The feed connects between the strip and the panel at the middle of a long edge. This geometry lowers input resistance compared with a center-fed straight slot.</string>
+    <string name="handbook_folded_slot_scenarios">UHF and microwave reception and transmission with a low-profile radiator. Useful for comparing slot designs on a test bench and for installation in a conductive panel when the center strip can be supported by a dielectric.</string>
+    <string name="handbook_folded_slot_frequencies">Example operating frequencies are 435 and 1296 MHz. A horizontal elongated slot produces vertical polarization in the principal plane. The example below uses 1296 MHz.</string>
+    <string name="handbook_folded_slot_advantages">The two long branches form one low-profile radiator. Lower resistance makes coaxial matching easier. Required mounting depth depends on the supports and feed clearance.</string>
+    <string name="handbook_folded_slot_drawbacks">The center strip must be securely supported while preserving clearance around the entire loop. Support dielectric, coax routing and backing affect tuning. Measure the usable bandwidth.</string>
+    <string name="handbook_folded_slot_geometry">Front view. The outer outline marks the panel. The narrow area between the two elongated contours is the slot. The area inside is the metal strip. L is the end-to-end slot length.</string>
+    <string name="handbook_folded_slot_connections">Point 1 is the coax center conductor on the strip. Point 2 is the shield on the panel. Both contacts are across the same long branch of the slot.</string>
+    <string name="handbook_folded_slot_feed">Use dielectric supports behind the panel to hold the strip. Keep the coax leads short. Measure complex impedance before choosing a matching network for the feed line, such as 50 or 75 ohms.</string>
+    <string name="handbook_folded_slot_limits">The 4:1 ratio applies to the classic symmetric case. Finite sheet size, supports, housing and slot width can change the result. Measure operating impedance.</string>
+    <string name="handbook_folded_slot_practical">When comparing with a straight slot, use panels of the same size and keep the long axes aligned. Measure both at the same reference plane.</string>
+    <string name="handbook_folded_slot_illustration_description">A folded slot in an aluminum panel on the shore of a birch-lined lake</string>
+    <string name="handbook_folded_slot_pages">Volume 2, § 26.4, pp. 142–143, fig. 26.20</string>
+    <string name="handbook_folded_slot_wikipedia">Wikipedia, “Slot antenna”, Structure section.</string>
+    <string name="handbook_folded_slot_booker">H. G. Booker. Slot aerials and their relation to complementary wire aerials (Babinet’s principle), 1946, fig. 6.</string>
+    <string name="handbook_folded_slot_example">At 1296 MHz, λ ≈ 231 mm. The end-to-end length starts around λ/2 ≈ 116 mm. Resonance also depends on slot width, the center strip and its supports.</string>
+    <string name="handbook_folded_slot_dimensions">Comparison example. If a narrow straight slot has an input resistance of about 485 ohms, the classic folded-slot estimate is 485/4 ≈ 121 ohms. This is an idealized reference value.</string>
+    <string name="handbook_folded_slot_results">For a prototype, specify a uniform slot width and measure both long branches. Find the actual resistance and resonance with the supports and feed installed.</string>
+    <string name="handbook_folded_slot_step_one">Mark the closed slot with ample metal around the perimeter. Secure the center strip on dielectric supports and keep the gap clear all the way around.</string>
+    <string name="handbook_folded_slot_step_two">Connect the feed as shown. Verify that the strip and panel have no metallic contact before connecting equipment.</string>
+    <string name="handbook_folded_slot_step_three">Sweep R and X at the terminals. Tune the resonance, check SWR against the selected feed impedance and repeat with the panel mounted.</string>
+</resources>

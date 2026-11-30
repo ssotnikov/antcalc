@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_corner_reflector_title">Corner reflector antenna</string>
+    <string name="handbook_corner_reflector_search">corner reflector kraus dipole two screens 435 228</string>
+    <string name="handbook_corner_reflector_summary">One driven dipole on the bisector of two reflecting panels</string>
+    <string name="handbook_corner_reflector_intro">Two passive flat screens meet at an angle. The driven dipole is in front of the reflector seam on the angle bisector and runs parallel to that seam. The main beam points toward the open side.</string>
+    <string name="handbook_corner_reflector_scenarios">For directional VHF or UHF links on a known bearing and UHF reception from a single sector. Rotating the complete antenna changes the dipole orientation and therefore its polarization.</string>
+    <string name="handbook_corner_reflector_frequencies">Reference examples cover 145 and 435 MHz. A commercial UHF version using a broadband planar driver is documented for 470–790 MHz. Size the illustrated rod dipole for its own operating band.</string>
+    <string name="handbook_corner_reflector_advantages">One driven dipole simplifies feeding. The two screens help reject signals from the rear. The angle and dipole-to-seam distance provide control over directivity and input resistance.</string>
+    <string name="handbook_corner_reflector_drawbacks">The reflector becomes large on 2 m. Its mount must hold angle and dipole clearance under wind load. Coarse mesh and asymmetric supports can degrade rear rejection.</string>
+    <string name="handbook_corner_reflector_geometry">Cross-section. The two faces open to 90°, the point marks the dipole in section and the arrow shows the forward direction. Distance D runs along the bisector from the reflector seam to the dipole axis.</string>
+    <string name="handbook_corner_reflector_connections">Front view for vertical polarization. The dipole rods are parallel to the reflector seam. The two points mark the split dipole terminals. The mesh is schematic.</string>
+    <string name="handbook_corner_reflector_feed">Connect the feedline to the two dipole terminals using a suitable balanced transition. The reflector panels are passive. Select the match from the assembled input impedance because moving the dipole changes resistance and reactance.</string>
+    <string name="handbook_corner_reflector_limits">The reference estimate at 90° and D near 0.33λ is about 10 dBi and 60 Ω. Actual values depend on the screens, conductors and mounting. Check gain and rear rejection independently of impedance match.</string>
+    <string name="handbook_corner_reflector_practical">Here the angle is between passive panels. An angled planar dipole places its two driven arms at an angle, so its dimensions and feed arrangement differ.</string>
+    <string name="handbook_corner_reflector_illustration_description">A vertical split dipole in front of two wire screens against the Kola Peninsula tundra.</string>
+    <string name="handbook_corner_reflector_pages">Vol. 2, § 26.2.3, pp. 136–139, Figs. 26.12–26.15, Table 26.1.</string>
+    <string name="handbook_corner_reflector_wikipedia">Wikipedia, “Corner reflector antenna”, physical design</string>
+    <string name="handbook_corner_reflector_patent">John D. Kraus, patent US2270314A, Corner reflector antenna</string>
+    <string name="handbook_corner_reflector_dimensions">435 MHz example at 90°. The dipole axis is 228 mm from the seam, the dipole is about 290 mm long and each panel extends more than 460 mm from the seam. The screen dimension parallel to the dipole exceeds 420 mm and rod spacing is under 40 mm.</string>
+    <string name="handbook_corner_reflector_example">145 MHz example at the same angle. Dipole clearance is 683 mm and its full length is about 885 mm. Each panel extends more than 1370 mm from the seam and exceeds 1250 mm parallel to the dipole.</string>
+    <string name="handbook_corner_reflector_results">At 435 MHz, the reference clearance is 345 mm for 60° and 414 mm for 45°. Reported gain and resistance estimates apply to specific combinations of angle, clearance and screen dimensions.</string>
+    <string name="handbook_corner_reflector_step_one">Make two identical conductive panels. Join their inner edges, brace the opening and verify the angle with a template.</string>
+    <string name="handbook_corner_reflector_step_two">Mount the dipole parallel to the seam on an insulating support, center it on the bisector and set the distance from the seam to its axis. Keep the feedline clear of the active rods.</string>
+    <string name="handbook_corner_reflector_step_three">Measure SWR and impedance. Compare forward and rear signal levels at the same polarization. Repeat both checks after changing the angle or dipole position.</string>
+</resources>
