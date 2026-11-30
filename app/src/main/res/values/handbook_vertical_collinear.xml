@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vertical_collinear_title">Vertical collinear array</string>
+    <string name="handbook_vertical_collinear_search">5/8 wave five eighths vertical-collinear vertical whip 146</string>
+    <string name="handbook_vertical_collinear_summary">Three in-phase half-wave sections on a common axis</string>
+    <string name="handbook_vertical_collinear_intro">Several half-wave sections are stacked end to end on a common vertical axis. With in-phase currents in the sections, their fields add near the horizon. The azimuth pattern is nearly omnidirectional, with vertical polarization.</string>
+    <string name="handbook_vertical_collinear_scenarios">Fixed-site communication with vertically polarized stations in different azimuths. An open three-section array lets you study how phasing and mounting affect the pattern.</string>
+    <string name="handbook_vertical_collinear_frequencies">The example is for the two-meter band, with dimensional references at 145 MHz. At UHF, the phasing sections, mounts, and feed assembly need to be sized for the chosen design.</string>
+    <string name="handbook_vertical_collinear_advantages">An in-phase stack narrows the elevation pattern compared with a single dipole. A center-fed design needs one feed line rather than separate cables to every section.</string>
+    <string name="handbook_vertical_collinear_drawbacks">An array is taller than a single antenna. Phasing section length errors change current phase and can tilt the beam. A metal mast or a feed line routed too close can distort the azimuth pattern.</string>
+    <string name="handbook_vertical_collinear_geometry">Side view. Three sections share one axis. The two bends mark the phasing stubs. Guide lines mark the mast and the feed departing sideways from the center. The drawing shows the layout.</string>
+    <string name="handbook_vertical_collinear_connections">The three arrows show the current directions at the centers of the sections at one instant. The two center dots mark the balanced input terminals.</string>
+    <string name="handbook_vertical_collinear_feed">In the three-section design, short-circuited quarter-wave stubs reverse phase between sections. The input is at the center of the stack. For a 50-ohm coaxial feed, select a balancing and matching arrangement from the measured impedance.</string>
+    <string name="handbook_vertical_collinear_limits">Low SWR verifies matching at the selected frequency. Verify current phase and radiation pattern separately by measurement or by modeling the mast and feed.</string>
+    <string name="handbook_vertical_collinear_practical">When comparing designs, record the number of sections, height of the lowest element, support clearance, and feed routing. Use the feed arrangement appropriate to a four- or five-section version.</string>
+    <string name="handbook_vertical_collinear_illustration_description">A three-section vertical array with two loop-shaped phasing sections against a winter forest and lake</string>
+    <string name="handbook_vertical_collinear_pages">Volume 2, § 25.1.4, pp. 107–108, fig. 25.6. Volume 1, § 13.1.</string>
+    <string name="handbook_vertical_collinear_wikipedia">Wikipedia, “Collinear antenna array”.</string>
+    <string name="handbook_vertical_collinear_dimensions">At 145 MHz, λ ≈ 2.07 m, λ/2 ≈ 1.03 m, and λ/4 ≈ 517 mm. These are electrical reference lengths for the sections and stubs. The physical stub length depends on its geometry.</string>
+    <string name="handbook_vertical_collinear_example">Two-meter example. Form two symmetric halves from 2.46 m lengths of 8–10 mm aluminum wire. Each length is a blank measured before bending and includes the wire that forms its stub.</string>
+    <string name="handbook_vertical_collinear_results">The described three-section array has an input resistance of about 240 ohms. After installation, measure R and X to refine the matching arrangement.</string>
+    <string name="handbook_vertical_collinear_step_one">Make two identical halves. Check symmetry, junction positions, and the geometry of both phasing stubs.</string>
+    <string name="handbook_vertical_collinear_step_two">Attach the stack to a dielectric support. In this design, route the feed sideways from the center for about λ/2 or more before turning downward.</string>
+    <string name="handbook_vertical_collinear_step_three">Measure impedance and SWR. To check the pattern, compare multiple azimuths and confirm that the main elevation lobe suits the intended link.</string>
+</resources>

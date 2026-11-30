@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cylindrical_slot_title">Трубчато-щелевая антенна</string>
+    <string name="handbook_cylindrical_slot_search">трубчатая щелевая цилиндрическая продольная щель Олфорд Алфорд 145 435 1296</string>
+    <string name="handbook_cylindrical_slot_summary">Продольная щель в металлической трубе</string>
+    <string name="handbook_cylindrical_slot_intro">В стенке вертикальной металлической трубы делают продольную щель. Фидер проходит внутри трубы и возбуждает щель поперек ее кромок. У конструкции с достаточно тонкой трубой поляризация горизонтальная, а диаграмма по азимуту близка к круговой.</string>
+    <string name="handbook_cylindrical_slot_scenarios">Прием и передача с горизонтальной поляризацией при охвате разных азимутов. Для более узкого луча по вертикали применяют несколько синфазно питаемых секций, расположенных одна над другой.</string>
+    <string name="handbook_cylindrical_slot_frequencies">Для любительских опытов подходят, например, 145, 435 или 1296 МГц. Ниже приведен ориентир для одиночной щели на 435 МГц.</string>
+    <string name="handbook_cylindrical_slot_advantages">Труба образует жесткий корпус с малой парусностью. Фидер и клеммы можно скрыть внутри. Вертикальная установка дает горизонтальную поляризацию для описанной продольной щели.</string>
+    <string name="handbook_cylindrical_slot_drawbacks">Диаметр трубы, клеммы, торцы и опора меняют сопротивление и диаграмму. Согласование на 50 Ом требует измерений. Диэлектрическая защита щели тоже влияет на резонанс.</string>
+    <string name="handbook_cylindrical_slot_geometry">Вид спереди. Щель заканчивается внутри стенки трубы с обоих концов. L — длина щели, D — наружный диаметр трубы.</string>
+    <string name="handbook_cylindrical_slot_connections">Поперечный разрез у точки питания. Кромки щели сверху, коаксиал внутри трубы. Линия E показывает, что электрическое поле направлено горизонтально, поперек щели.</string>
+    <string name="handbook_cylindrical_slot_feed">Клеммы расположите на противоположных кромках на одной высоте. В выбранном варианте оплетку соединяют с одной кромкой, центральную жилу — с другой. Глубину ввода и схему согласования определяйте при измерениях собранного образца.</string>
+    <string name="handbook_cylindrical_slot_limits">Пропорции 3λ/4 и λ/8 относятся к одному опубликованному варианту. На равномерность азимутальной диаграммы влияют сама труба, опора и расположение крепежа.</string>
+    <string name="handbook_cylindrical_slot_practical">Если щель закрывается наружной диэлектрической накладкой, установите ее до окончательной настройки. Для многоэтажного варианта отдельно проверьте фазу и амплитуду каждой ветви питания.</string>
+    <string name="handbook_cylindrical_slot_illustration_description">Металлическая труба с продольной щелью на фоне норвежской рыбацкой гавани</string>
+    <string name="handbook_cylindrical_slot_pages">Том 2, § 26.4, с. 142–143, рис. 26.21</string>
+    <string name="handbook_cylindrical_slot_wikipedia">Википедия, статья «Slot antenna», раздел Structure.</string>
+    <string name="handbook_cylindrical_slot_patent">Andrew Alford. Slotted cylindrical antennas, патент US2799017, рис. 1.</string>
+    <string name="handbook_cylindrical_slot_pattern">Патент US8779998, рис. 5 и 6A — геометрия и диаграмма одиночной щели.</string>
+    <string name="handbook_cylindrical_slot_dimensions">На 435 МГц длина волны в свободном пространстве около 689 мм. При переносе пропорций одного опубликованного варианта диаметр λ/8 дает около 86 мм, а длина щели 3λ/4 — около 517 мм.</string>
+    <string name="handbook_cylindrical_slot_example">Для близкой к круговой диаграммы у одиночной щели ориентируются на диаметр порядка λ/8 или меньше. Изменение диаметра влияет и на резонанс: длину щели уточняют для выбранной трубы.</string>
+    <string name="handbook_cylindrical_slot_results">Длину щели, ее ширину и отступы от торцов записывают отдельно. Резонанс зависит от всей геометрии, включая защитное покрытие и ввод кабеля.</string>
+    <string name="handbook_cylindrical_slot_step_one">Разметьте щель параллельно оси трубы. Удалите заусенцы и сохраните одинаковый зазор между кромками по длине.</string>
+    <string name="handbook_cylindrical_slot_step_two">Проведите коаксиал внутри, подключите его к кромкам и откалибруйте измеритель у клемм либо учтите подводящий тракт.</string>
+    <string name="handbook_cylindrical_slot_step_three">Измерьте R, X и КСВ. После установки проверьте диаграмму на нескольких азимутах с одной и той же горизонтально поляризованной контрольной антенной.</string>
+</resources>

@@ -163,6 +163,12 @@ private const val MALTESE_CROSS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Stub_
 private const val MALTESE_CROSS_PATENT = "https://patents.google.com/patent/US2207781A/en"
 private const val MALTESE_CROSS_TAYLOR = "https://www.worldradiohistory.com/Archive-Electronics/40s/Electronics-1945-03.pdf"
 
+private const val DDRR_PATENT = "https://patents.google.com/patent/US3151328A/en"
+private const val VERTICAL_COLLINEAR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Collinear_antenna_array"
+private const val FIVE_EIGHTHS_CEBIK = "https://antenna2.github.io/cebik/content/gp/58-2.html"
+private const val CONTOUR_SLOT_PATENT = "https://patents.google.com/patent/US2755465A/en"
+private const val CYLINDRICAL_SLOT_PATENT = "https://patents.google.com/patent/US2799017A/en"
+private const val CYLINDRICAL_SLOT_PATTERN = "https://patents.google.com/patent/US8779998B1/en"
 private const val FOLDED_SLOT_BOOKER = "https://doi.org/10.1049/ji-3a-1.1946.0150"
 private const val PLANAR_SLOT_WIKIPEDIA = "https://en.wikipedia.org/wiki/Slot_antenna#Structure"
 private const val SHORT_BACKFIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Short_backfire_antenna"
@@ -211,6 +217,7 @@ internal val handbookSourceAddresses = setOf(
     CORNER_REFLECTOR_WIKIPEDIA, CORNER_REFLECTOR_PATENT,
     LONG_BACKFIRE_WIKIPEDIA, LONG_BACKFIRE_STUDY,
     SHORT_BACKFIRE_WIKIPEDIA, SHORT_BACKFIRE_PATENT, PLANAR_SLOT_WIKIPEDIA, FOLDED_SLOT_BOOKER,
+    CYLINDRICAL_SLOT_PATENT, CYLINDRICAL_SLOT_PATTERN, CONTOUR_SLOT_PATENT, FIVE_EIGHTHS_CEBIK, VERTICAL_COLLINEAR_WIKIPEDIA, DDRR_PATENT,
 )
 
 internal enum class HandbookAntenna(
@@ -539,6 +546,41 @@ internal enum class HandbookAntenna(
         R.string.handbook_folded_slot_scenarios, R.string.handbook_folded_slot_frequencies,
         R.string.handbook_folded_slot_advantages, R.string.handbook_folded_slot_drawbacks,
         R.string.handbook_folded_slot_pages, R.string.handbook_folded_slot_wikipedia, PLANAR_SLOT_WIKIPEDIA),
+    CYLINDRICAL_SLOT("cylindrical-slot", R.string.handbook_cylindrical_slot_title, R.string.handbook_special,
+        R.string.handbook_cylindrical_slot_search, R.string.handbook_cylindrical_slot_summary,
+        R.drawable.handbook_thumbnail_cylindrical_slot, R.drawable.handbook_cylindrical_slot_illustration,
+        R.string.handbook_cylindrical_slot_illustration_description, R.string.handbook_cylindrical_slot_intro,
+        R.string.handbook_cylindrical_slot_scenarios, R.string.handbook_cylindrical_slot_frequencies,
+        R.string.handbook_cylindrical_slot_advantages, R.string.handbook_cylindrical_slot_drawbacks,
+        R.string.handbook_cylindrical_slot_pages, R.string.handbook_cylindrical_slot_wikipedia, PLANAR_SLOT_WIKIPEDIA),
+    CONTOUR_SLOT("contour-slot", R.string.handbook_contour_slot_title, R.string.handbook_special,
+        R.string.handbook_contour_slot_search, R.string.handbook_contour_slot_summary,
+        R.drawable.handbook_thumbnail_contour_slot, R.drawable.handbook_contour_slot_illustration,
+        R.string.handbook_contour_slot_illustration_description, R.string.handbook_contour_slot_intro,
+        R.string.handbook_contour_slot_scenarios, R.string.handbook_contour_slot_frequencies,
+        R.string.handbook_contour_slot_advantages, R.string.handbook_contour_slot_drawbacks,
+        R.string.handbook_contour_slot_pages, R.string.handbook_contour_slot_wikipedia, PLANAR_SLOT_WIKIPEDIA),
+    FIVE_EIGHTHS("five-eighths", R.string.handbook_five_eighths_title, R.string.handbook_vertical,
+        R.string.handbook_five_eighths_search, R.string.handbook_five_eighths_summary,
+        R.drawable.handbook_thumbnail_five_eighths, R.drawable.handbook_five_eighths_illustration,
+        R.string.handbook_five_eighths_illustration_description, R.string.handbook_five_eighths_intro,
+        R.string.handbook_five_eighths_scenarios, R.string.handbook_five_eighths_frequencies,
+        R.string.handbook_five_eighths_advantages, R.string.handbook_five_eighths_drawbacks,
+        R.string.handbook_five_eighths_pages, R.string.handbook_five_eighths_wikipedia, GROUND_PLANE_WIKIPEDIA),
+    VERTICAL_COLLINEAR("vertical-collinear", R.string.handbook_vertical_collinear_title, R.string.handbook_directional,
+        R.string.handbook_vertical_collinear_search, R.string.handbook_vertical_collinear_summary,
+        R.drawable.handbook_thumbnail_vertical_collinear, R.drawable.handbook_vertical_collinear_illustration,
+        R.string.handbook_vertical_collinear_illustration_description, R.string.handbook_vertical_collinear_intro,
+        R.string.handbook_vertical_collinear_scenarios, R.string.handbook_vertical_collinear_frequencies,
+        R.string.handbook_vertical_collinear_advantages, R.string.handbook_vertical_collinear_drawbacks,
+        R.string.handbook_vertical_collinear_pages, R.string.handbook_vertical_collinear_wikipedia, VERTICAL_COLLINEAR_WIKIPEDIA),
+    DDRR("ddrr", R.string.handbook_ddrr_title, R.string.handbook_special,
+        R.string.handbook_ddrr_search, R.string.handbook_ddrr_summary,
+        R.drawable.handbook_thumbnail_ddrr, R.drawable.handbook_ddrr_illustration,
+        R.string.handbook_ddrr_illustration_description, R.string.handbook_ddrr_intro,
+        R.string.handbook_ddrr_scenarios, R.string.handbook_ddrr_frequencies,
+        R.string.handbook_ddrr_advantages, R.string.handbook_ddrr_drawbacks,
+        R.string.handbook_ddrr_pages, R.string.handbook_ddrr_wikipedia, GROUND_PLANE_WIKIPEDIA),
 }
 
 @Composable
@@ -587,10 +629,13 @@ internal fun AntennaHandbookScreen(onOpenCard: (HandbookAntenna) -> Unit) {
                 HandbookAntenna.CANTENNA, HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR,
                 HandbookAntenna.SHORT_BACKFIRE, HandbookAntenna.PLANAR_SLOT, HandbookAntenna.FOLDED_SLOT ->
                     band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DDRR -> selectedBand != R.string.handbook_uhf
                 HandbookAntenna.DISCONE, HandbookAntenna.TURNSTILE, HandbookAntenna.AXIAL_HELIX,
                 HandbookAntenna.QUAGI, HandbookAntenna.BIG_WHEEL, HandbookAntenna.BATWING,
                 HandbookAntenna.ALFORD, HandbookAntenna.MALTESE_CROSS, HandbookAntenna.PAIRED_HELIX,
-                HandbookAntenna.BOW_TIE, HandbookAntenna.ANGLED_PLANAR ->
+                HandbookAntenna.BOW_TIE, HandbookAntenna.ANGLED_PLANAR,
+                HandbookAntenna.CYLINDRICAL_SLOT, HandbookAntenna.CONTOUR_SLOT,
+                HandbookAntenna.FIVE_EIGHTHS, HandbookAntenna.VERTICAL_COLLINEAR ->
                     selectedBand != R.string.handbook_hf
                 HandbookAntenna.T2FD, HandbookAntenna.BEVERAGE, HandbookAntenna.SMALL_LOOP ->
                     band == 0 || selectedBand == R.string.handbook_hf
@@ -755,6 +800,11 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                             HandbookAntenna.SHORT_BACKFIRE -> ShortBackfireHandbookDetails()
                             HandbookAntenna.PLANAR_SLOT -> PlanarSlotHandbookDetails()
                             HandbookAntenna.FOLDED_SLOT -> FoldedSlotHandbookDetails()
+                            HandbookAntenna.CYLINDRICAL_SLOT -> CylindricalSlotHandbookDetails()
+                            HandbookAntenna.CONTOUR_SLOT -> ContourSlotHandbookDetails()
+                            HandbookAntenna.FIVE_EIGHTHS -> FiveEighthsHandbookDetails()
+                            HandbookAntenna.VERTICAL_COLLINEAR -> VerticalCollinearHandbookDetails()
+                            HandbookAntenna.DDRR -> DdrrHandbookDetails()
                         }
                     }
                 }
@@ -775,7 +825,21 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                     HandbookSourceLink(antenna.wikipediaLabel, antenna.wikipediaUrl, "handbook-wikipedia")
                     when (antenna) {
                         HandbookAntenna.DIPOLE, HandbookAntenna.DL7QZ, HandbookAntenna.BOW_TIE,
-                        HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR, HandbookAntenna.PLANAR_SLOT -> Unit
+                        HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR, HandbookAntenna.PLANAR_SLOT,
+                        HandbookAntenna.VERTICAL_COLLINEAR -> Unit
+                        HandbookAntenna.DDRR -> HandbookSourceLink(
+                            R.string.handbook_ddrr_patent, DDRR_PATENT, "handbook-ddrr-patent",
+                        )
+                        HandbookAntenna.FIVE_EIGHTHS -> HandbookSourceLink(
+                            R.string.handbook_five_eighths_cebik, FIVE_EIGHTHS_CEBIK, "handbook-five-eighths-cebik",
+                        )
+                        HandbookAntenna.CONTOUR_SLOT -> HandbookSourceLink(
+                            R.string.handbook_contour_slot_patent, CONTOUR_SLOT_PATENT, "handbook-contour-slot-patent",
+                        )
+                        HandbookAntenna.CYLINDRICAL_SLOT -> {
+                            HandbookSourceLink(R.string.handbook_cylindrical_slot_patent, CYLINDRICAL_SLOT_PATENT, "handbook-cylindrical-slot-patent")
+                            HandbookSourceLink(R.string.handbook_cylindrical_slot_pattern, CYLINDRICAL_SLOT_PATTERN, "handbook-cylindrical-slot-pattern")
+                        }
                         HandbookAntenna.FOLDED_SLOT -> HandbookSourceLink(
                             R.string.handbook_folded_slot_booker, FOLDED_SLOT_BOOKER, "handbook-folded-slot-booker",
                         )
@@ -1522,6 +1586,131 @@ private fun HaloHandbookGeometry() {
         val mark = labels.measure("g", labelStyle)
         drawText(mark, topLeft = origin + Offset(73f, 12f) * factor - Offset(mark.size.width / 2f, mark.size.height / 2f))
         drawText(mark, topLeft = origin + Offset(242f, 12f) * factor - Offset(mark.size.width / 2f, mark.size.height / 2f))
+    }
+}
+
+@Composable
+private fun DdrrHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_ddrr_layout)
+        Text(stringResource(R.string.handbook_ddrr_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_ddrr_connections)
+        Text(stringResource(R.string.handbook_ddrr_connections))
+        Text(stringResource(R.string.handbook_ddrr_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_ddrr_dimensions))
+        Text(stringResource(R.string.handbook_ddrr_example))
+        Text(stringResource(R.string.handbook_ddrr_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_ddrr_step_one))
+        Text("2. " + stringResource(R.string.handbook_ddrr_step_two))
+        Text("3. " + stringResource(R.string.handbook_ddrr_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_ddrr_limits))
+        Text(stringResource(R.string.handbook_ddrr_practical))
+    }
+}
+
+@Composable
+private fun VerticalCollinearHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vertical_collinear_layout)
+        Text(stringResource(R.string.handbook_vertical_collinear_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_vertical_collinear_connections)
+        Text(stringResource(R.string.handbook_vertical_collinear_connections))
+        Text(stringResource(R.string.handbook_vertical_collinear_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vertical_collinear_dimensions))
+        Text(stringResource(R.string.handbook_vertical_collinear_example))
+        Text(stringResource(R.string.handbook_vertical_collinear_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vertical_collinear_step_one))
+        Text("2. " + stringResource(R.string.handbook_vertical_collinear_step_two))
+        Text("3. " + stringResource(R.string.handbook_vertical_collinear_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vertical_collinear_limits))
+        Text(stringResource(R.string.handbook_vertical_collinear_practical))
+    }
+}
+
+@Composable
+private fun FiveEighthsHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_five_eighths_layout)
+        Text(stringResource(R.string.handbook_five_eighths_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_five_eighths_connections)
+        Text(stringResource(R.string.handbook_five_eighths_connections))
+        Text(stringResource(R.string.handbook_five_eighths_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_five_eighths_dimensions))
+        Text(stringResource(R.string.handbook_five_eighths_example))
+        Text(stringResource(R.string.handbook_five_eighths_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_five_eighths_step_one))
+        Text("2. " + stringResource(R.string.handbook_five_eighths_step_two))
+        Text("3. " + stringResource(R.string.handbook_five_eighths_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_five_eighths_limits))
+        Text(stringResource(R.string.handbook_five_eighths_practical))
+    }
+}
+
+@Composable
+private fun ContourSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_contour_slot_layout)
+        Text(stringResource(R.string.handbook_contour_slot_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_contour_slot_connections)
+        Text(stringResource(R.string.handbook_contour_slot_connections))
+        Text(stringResource(R.string.handbook_contour_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_contour_slot_dimensions))
+        Text(stringResource(R.string.handbook_contour_slot_example))
+        Text(stringResource(R.string.handbook_contour_slot_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_contour_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_contour_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_contour_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_contour_slot_limits))
+        Text(stringResource(R.string.handbook_contour_slot_practical))
+    }
+}
+
+@Composable
+private fun CylindricalSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_cylindrical_slot_layout)
+        Text(stringResource(R.string.handbook_cylindrical_slot_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_cylindrical_slot_connections)
+        Text(stringResource(R.string.handbook_cylindrical_slot_connections))
+        Text(stringResource(R.string.handbook_cylindrical_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_cylindrical_slot_dimensions))
+        Text(stringResource(R.string.handbook_cylindrical_slot_example))
+        Text(stringResource(R.string.handbook_cylindrical_slot_results))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_cylindrical_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_cylindrical_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_cylindrical_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_cylindrical_slot_limits))
+        Text(stringResource(R.string.handbook_cylindrical_slot_practical))
     }
 }
 

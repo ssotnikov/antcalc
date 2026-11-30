@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cylindrical_slot_title">Slotted-cylinder antenna</string>
+    <string name="handbook_cylindrical_slot_search">slotted cylinder alford slot tubular antenna 145 435 1296</string>
+    <string name="handbook_cylindrical_slot_summary">A longitudinal slot in a metal cylinder</string>
+    <string name="handbook_cylindrical_slot_intro">A longitudinal slot is cut into the wall of a vertical metal cylinder. The feed line runs inside the cylinder and excites the slot across its edges. With a sufficiently narrow cylinder, this arrangement has horizontal polarization and a nearly omnidirectional azimuth pattern.</string>
+    <string name="handbook_cylindrical_slot_scenarios">Horizontally polarized reception and transmission with coverage in multiple azimuths. For a narrower elevation beam, several sections can be stacked and fed in phase.</string>
+    <string name="handbook_cylindrical_slot_frequencies">Amateur experiment frequencies include 145, 435 and 1296 MHz. The example below gives starting dimensions for a single slot at 435 MHz.</string>
+    <string name="handbook_cylindrical_slot_advantages">The cylinder provides a rigid, low-profile structure with little wind loading. The feed line and terminals can be housed inside it. A vertical installation produces horizontal polarization for this longitudinal slot.</string>
+    <string name="handbook_cylindrical_slot_drawbacks">Cylinder diameter, terminals, ends and mount affect impedance and pattern. Matching to 50 ohms requires measurement. A dielectric slot cover also shifts resonance.</string>
+    <string name="handbook_cylindrical_slot_geometry">Front view. The slot stops short of both ends of the cylinder wall. L is the slot length and D is the outside diameter of the cylinder.</string>
+    <string name="handbook_cylindrical_slot_connections">Cross section at the feed point. The slot edges are at the top and the coax runs inside the cylinder. The E line marks the horizontal electric-field orientation across the slot.</string>
+    <string name="handbook_cylindrical_slot_feed">Place the terminals on opposite edges at the same height. In this layout, connect the coax shield to one edge and the center conductor to the other. Determine feed position and matching with measurements on the assembled antenna.</string>
+    <string name="handbook_cylindrical_slot_limits">The 3λ/4 and λ/8 proportions describe one published design. Azimuth uniformity depends on the cylinder, support and placement of mounting hardware.</string>
+    <string name="handbook_cylindrical_slot_practical">Fit any external dielectric slot cover before final tuning. For a stacked design, check the phase and amplitude of each feed branch independently.</string>
+    <string name="handbook_cylindrical_slot_illustration_description">A metal cylinder with a longitudinal slot in a Norwegian fishing harbor</string>
+    <string name="handbook_cylindrical_slot_pages">Volume 2, § 26.4, pp. 142–143, fig. 26.21</string>
+    <string name="handbook_cylindrical_slot_wikipedia">Wikipedia, “Slot antenna”, Structure section.</string>
+    <string name="handbook_cylindrical_slot_patent">Andrew Alford. Slotted cylindrical antennas, US2799017, fig. 1.</string>
+    <string name="handbook_cylindrical_slot_pattern">US8779998, figs. 5 and 6A — single-slot geometry and pattern.</string>
+    <string name="handbook_cylindrical_slot_dimensions">At 435 MHz the free-space wavelength is about 689 mm. Scaling the proportions of one published example gives a diameter of λ/8, about 86 mm, and a slot length of 3λ/4, about 517 mm.</string>
+    <string name="handbook_cylindrical_slot_example">A diameter of about λ/8 or smaller is a guide for a nearly omnidirectional single slot. Changing the diameter also affects resonance, so refine the slot length for the selected cylinder.</string>
+    <string name="handbook_cylindrical_slot_results">Record slot length, width and clearances to the cylinder ends separately. Resonance depends on the complete geometry, including the protective cover and cable entry.</string>
+    <string name="handbook_cylindrical_slot_step_one">Mark the slot parallel to the cylinder axis. Remove burrs and keep clearance between the long edges uniform.</string>
+    <string name="handbook_cylindrical_slot_step_two">Route the coax inside, connect it to the edges and calibrate the instrument at the terminals or account for the feed path.</string>
+    <string name="handbook_cylindrical_slot_step_three">Measure R, X and SWR. Once mounted, compare the pattern at several azimuth angles with the same horizontally polarized reference antenna.</string>
+</resources>
