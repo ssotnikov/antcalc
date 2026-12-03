@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g2bzq_top_band_ferriter_title">G2BZQ Top Band Ferriter</string>
+    <string name="handbook_g2bzq_top_band_ferriter_search">g2bzq top band ferriter marris ferrite rod receive loop 160 metres 1.8 mhz</string>
+    <string name="handbook_g2bzq_top_band_ferriter_summary">Rotatable ferrite rod with resonant tuning</string>
+    <string name="handbook_g2bzq_top_band_ferriter_illustration_description">A long horizontal ferrite rod with a central winding on a rotatable desktop support, with a tuning knob and a connected coax cable.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_intro">A passive receiving antenna by Richard Marris (G2BZQ). A coil at the middle of a horizontal ferrite rod is tuned by a variable capacitor. A separate coupling winding feeds the receiver. Rotating the mount can aim a reception null at an interference source.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_scenarios">Indoor reception on 160 m and interference-rejection experiments. Start by pointing one end of the rod toward the interference, then compare how well you can copy the wanted signal at different angles.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_frequencies">Intended primarily for reception around 1.8–2.0 MHz. The reported prototype tuned from approximately 1.61 to 3.00 MHz with a fixed 100 pF capacitor in series with the variable capacitor.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_advantages">The antenna can sit next to the receiver. Rotating the rod helps attenuate interference from one direction, and resonant tuning selects the desired frequency.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_drawbacks">Changing frequency requires retuning. Turning the rod attenuates both wanted signal and interference if they arrive from the same direction. Ferrite is brittle, and nearby objects affect null depth.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_pages">Volume 2, § 20.6, pp. 23–24, 160 m ferrite antenna, reference [20] to a 1994 publication by Richard Marris.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_artwork_caption">A desktop Top Band Ferriter installation. The rod and tuning control rotate together.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_wikipedia">Wikipedia, “Loop antenna,” ferrite loop antennas</string>
+    <string name="handbook_g2bzq_top_band_ferriter_publication">Richard Marris, G2BZQ. The Top Band Ferriter. Amateur Radio, January 1987, pp. 33–35. The card\'s dimensions and schematic follow this article.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_geometry">The rod is horizontal. Both windings sit on an insulating former near its midpoint. The tuning assembly turns with the rod.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_connections">The main winding L1 and the capacitors form a resonant circuit. Coupling winding L2 is wound over the middle of L1 and connects to the receive coax center and shield. The windings are galvanically isolated.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_feed">The original feed line is 50-ohm coax. The resonant circuit uses a variable capacitor up to 100 pF in series with a fixed 100 pF unit. L2 couples inductively, so coupling strength affects sensitivity and bandwidth.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_dimensions">The rod measures about 406 × 8 mm. The original combines two 203 mm ferrite rods end to end. The insulating former is about 76 mm long.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_example">L1 uses 60 turns of approximately 0.7 mm enameled copper wire. L2 uses four turns of insulated wire over the middle of L1.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_adjustment">For reception at 1.85 MHz, for example, tune the receiver to the desired signal and peak the antenna with the capacitor. Then turn the rod for the best readability.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_step_one">Secure the rod to an insulating support. Wind L1 on the former, then place L2 over the middle of L1. Connect the capacitors to L1.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_step_two">Route coax from L2 to the receiver input. Leave enough cable slack for the assembly to turn.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_step_three">Peak reception at the desired frequency with the capacitor. Rotate the rod horizontally to find the direction that attenuates the interference most.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_limits">The tuning limits depend on ferrite material, winding and circuit capacitance. The dimensions and tuning span refer to the author\'s receiving prototype.</string>
+    <string name="handbook_g2bzq_top_band_ferriter_practical">Check tuning at the intended operating position. Move the antenna away from supplies and wiring if the null is shallow or unstable.</string>
+</resources>

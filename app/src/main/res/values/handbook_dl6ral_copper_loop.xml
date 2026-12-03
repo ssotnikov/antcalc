@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl6ral_copper_loop_title">DL6RAL copper magnetic loop</string>
+    <string name="handbook_dl6ral_copper_loop_search">dl6ral harald zisler wicurohr copper magnetic loop hand tuning 20 15 10 m</string>
+    <string name="handbook_dl6ral_copper_loop_summary">Continuous copper-tube loop with manual tuning</string>
+    <string name="handbook_dl6ral_copper_loop_illustration_description">Vertical loop of jacketed copper tubing, with a top tuning capacitor and a coupling loop and connected coax below.</string>
+    <string name="handbook_dl6ral_copper_loop_intro">Harald Zisler’s (DL6RAL) tunable loop is made from one length of soft copper tubing. An air capacitor closes the circuit at the top. One end of the bottom coupling loop connects to the coax shield and the main loop.</string>
+    <string name="handbook_dl6ral_copper_loop_scenarios">HF operation where space is limited and portable use from a temporary site. The author describes vertical and horizontal mounting. The illustration shows the vertical version with the capacitor at the top.</string>
+    <string name="handbook_dl6ral_copper_loop_frequencies">The author describes tuning from 20 m through 10 m. Practical reference points are 14 and 21 MHz. The original build reached 10 m, though the design was not specifically optimized for that band.</string>
+    <string name="handbook_dl6ral_copper_loop_advantages">One continuous tube avoids corner joints. The air capacitor and lower coupling loop are accessible for tuning and inspection.</string>
+    <string name="handbook_dl6ral_copper_loop_drawbacks">Bandwidth is narrow at a fixed setting. Nearby metal and resistance at the bolted joints affect performance. The capacitor terminals develop high RF voltage during transmission.</string>
+    <string name="handbook_dl6ral_copper_loop_pages">Volume 2, chapter 20, p. 24, bibliography entry for Harald Zisler.</string>
+    <string name="handbook_dl6ral_copper_loop_artwork_caption">An air capacitor bridges the flattened tubing ends. The coax feed line connects at the small loop near the base.</string>
+    <string name="handbook_dl6ral_copper_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_dl6ral_copper_loop_publication">Harald Zisler, DL6RAL. Noch eine magnetische Antenne. cq-DL, no. 5, 1990, p. 302, fig. 1.</string>
+    <string name="handbook_dl6ral_copper_loop_geometry">Bend the tube into a ring and flatten both ends to form the capacitor terminals. Expose the bottom section opposite the gap for the coupling loop and coax shield bond.</string>
+    <string name="handbook_dl6ral_copper_loop_connections">The coax center conductor connects to one end of the small loop. The other end and the shield share a bond on the main loop. Route the feed line down from the connection.</string>
+    <string name="handbook_dl6ral_copper_loop_feed">The original feed uses RG-58/U and a separate copper coupling loop. Its perimeter is about one fifth that of the main loop. Verify the match at the operating frequency at the installation site.</string>
+    <string name="handbook_dl6ral_copper_loop_dimensions">The main loop uses 2.14 m of soft copper tubing, 22 mm outside diameter. The coupling loop uses 43 cm of copper conductor of 15 mm² cross-section. Tuning capacitance is 8–75 pF.</string>
+    <string name="handbook_dl6ral_copper_loop_example">Remove about 70 mm of jacket at each end, flatten 50 mm and drill 6 mm holes. Expose about 60 mm at the tube midpoint opposite the tuning gap.</string>
+    <string name="handbook_dl6ral_copper_loop_adjustment">As an estimate, 2.14 m of tubing gives a diameter of about 0.68 m before allowing for the flattened terminals and gap. The finished diameter depends on the ends and the capacitor mount.</string>
+    <string name="handbook_dl6ral_copper_loop_step_one">Bend the soft tube, prepare the flattened terminals and secure the loop to an insulating panel. Bolt the ends to the capacitor terminals.</string>
+    <string name="handbook_dl6ral_copper_loop_step_two">Fit the coupling loop opposite the capacitor. Wire the coax center and shield as shown, then add strain relief to protect the connections.</string>
+    <string name="handbook_dl6ral_copper_loop_step_three">Use an antenna analyzer to find the SWR minimum with the loop installed. Recheck after changing frequency, orientation or cable routing.</string>
+    <string name="handbook_dl6ral_copper_loop_limits">The dimensions refer to the documented build. Keep the capacitor and main loop out of reach during transmission. Protect the assembly from weather for outdoor installation.</string>
+    <string name="handbook_dl6ral_copper_loop_practical">Record capacitor settings for the intended band segments. An insulated adjustment extension keeps the operator farther from the capacitor terminals.</string>
+</resources>

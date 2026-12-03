@@ -1,0 +1,332 @@
+package local.antenna.calculator.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import local.antenna.calculator.R
+import local.antenna.calculator.core.input.PositiveDecimalParser
+import local.antenna.calculator.core.units.RadioUnit
+import local.antenna.calculator.core.units.RadioUnit.*
+import local.antenna.calculator.core.units.RadioUnitConversions
+import local.antenna.calculator.core.units.WireGauge
+import local.antenna.calculator.state.boundedNumericText
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.round
+
+private val frequencyUnits = listOf(MHZ, KHZ, GHZ, HZ)
+private val wavelengthUnits = listOf(M, CM, MM)
+
+private enum class Conversion(val nameId: Int, val fields: List<RadioUnit>, val label: Int) {
+    WAVE(R.string.unit_converter_wave, frequencyUnits, R.string.unit_converter_frequency_value),
+    LENGTH(R.string.unit_converter_length, listOf(FOOT, INCH, FEET_INCHES, M, CM, MM), R.string.unit_converter_length_value),
+    POWER(R.string.unit_converter_power, listOf(WATT, MILLIWATT, DBM, DBW), R.string.unit_converter_power_value),
+    GAIN(R.string.unit_converter_gain, listOf(DBD, DBI), R.string.unit_converter_gain_value),
+    LOSS(R.string.unit_converter_loss, listOf(DB_PER_100_FT, DB_PER_100_M, DB_PER_M), R.string.unit_converter_loss_value),
+    SIGNAL(R.string.unit_converter_signal, listOf(DBM, DB_MICROVOLT, MICROVOLT, MILLIVOLT, VOLT, MILLIWATT, WATT),
+        R.string.unit_converter_voltage_value),
+    WIRE(R.string.unit_converter_wire, listOf(AWG, MM, SQUARE_MM), R.string.unit_converter_wire_value),
+}
+
+private data class ConvertedValue(val unit: RadioUnit, val value: Double, val label: Int? = null)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
+    var conversion by rememberSaveable { mutableStateOf(Conversion.WAVE) }
+    var reverse by rememberSaveable { mutableStateOf(false) }
+    val form = if (conversion != Conversion.WAVE) conversion.name else if (reverse) "wavelength" else "frequency"
+    val fields = if (conversion == Conversion.WAVE && reverse) wavelengthUnits else conversion.fields
+    var values by rememberSaveable { mutableStateOf(arrayListOf("frequency", "145", Conversion.SIGNAL.name, "0")) }
+    var units by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var resistanceText by rememberSaveable { mutableStateOf("50") }
+    val value = values.readEntry(form).orEmpty()
+    val source = units.readEntry(form)?.let(RadioUnit::valueOf) ?: fields.first()
+    val numeric = parseConverterNumber(value, source)
+        ?.takeIf {
+            when (conversion) {
+                Conversion.WAVE -> it > 0
+                Conversion.POWER, Conversion.SIGNAL -> source in listOf(DBM, DBW, DB_MICROVOLT) || it >= 0
+                Conversion.GAIN -> true
+                Conversion.WIRE -> if (source == AWG) it.toInt() in WireGauge.supportedGauges else it > 0
+                else -> it >= 0
+            }
+        }
+    val resistance = if (conversion == Conversion.SIGNAL) {
+        parseConverterNumber(resistanceText, WATT)?.takeIf { it > 0 }
+    } else null
+    val outputs = numeric?.let { converted(conversion, source, it, reverse, resistance) }.orEmpty()
+    val unitLabels = stringArrayResource(R.array.unit_converter_units)
+    val locale = LocalConfiguration.current.locales[0]
+    val context = LocalContext.current
+    val title = stringResource(R.string.unit_converter_title)
+    val copied = stringResource(R.string.unit_converter_copied)
+    val scroll = rememberPageScrollState()
+    val label = when {
+        conversion == Conversion.WAVE && reverse -> R.string.unit_converter_wavelength_value
+        conversion == Conversion.SIGNAL && source in listOf(DBM, MILLIWATT, WATT) -> R.string.unit_converter_power_value
+        conversion == Conversion.WIRE && source == MM -> R.string.unit_converter_wire_diameter
+        conversion == Conversion.WIRE && source == SQUARE_MM -> R.string.unit_converter_wire_area
+        else -> conversion.label
+    }
+
+    Column(
+        Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(scroll).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        ConverterDropdown(
+            stringResource(R.string.unit_converter_pick), stringResource(conversion.nameId),
+            Conversion.entries.map { it to stringResource(it.nameId) }, { conversion = it }, Modifier.fillMaxWidth(),
+        )
+        if (conversion == Conversion.WAVE) {
+            Text(stringResource(R.string.unit_converter_direction), style = MaterialTheme.typography.bodyMedium)
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                listOf(R.string.unit_converter_forward, R.string.unit_converter_reverse).forEachIndexed { index, text ->
+                    SegmentedButton(
+                        selected = reverse == (index == 1),
+                        onClick = { reverse = index == 1 },
+                        shape = SegmentedButtonDefaults.itemShape(index, 2),
+                        icon = {},
+                    ) { Text(stringResource(text)) }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedTextField(
+                value, { values = values.writeEntry(form, it.boundedNumericText()) },
+                modifier = Modifier.weight(1f),
+                label = { Text(stringResource(label)) },
+                singleLine = true,
+                isError = value.isNotBlank() && numeric == null,
+                keyboardOptions = KeyboardOptions(keyboardType = if (source in listOf(FOOT, INCH, FEET_INCHES, DBM, DBW, DBI, DBD, DB_MICROVOLT, AWG))
+                    KeyboardType.Text else KeyboardType.Decimal),
+            )
+            ConverterDropdown(
+                stringResource(R.string.unit_converter_unit), unitLabels[source.ordinal],
+                fields.map { it to unitLabels[it.ordinal] }, { units = units.writeEntry(form, it.name) },
+                Modifier.weight(if (conversion == Conversion.LOSS) 0.95f else 0.65f),
+            )
+        }
+        if (conversion == Conversion.SIGNAL) {
+            OutlinedTextField(
+                resistanceText, { resistanceText = it.boundedNumericText() },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.unit_converter_resistance)) },
+                singleLine = true,
+                isError = resistance == null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            )
+        }
+        val hint = when {
+            conversion == Conversion.SIGNAL && resistance == null -> R.string.unit_converter_resistance_error
+            conversion == Conversion.WIRE && value.isNotBlank() && outputs.isEmpty() -> R.string.unit_converter_wire_range
+            value.isNotBlank() && numeric == null -> if (source == FEET_INCHES) R.string.unit_converter_mixed_hint else R.string.unit_converter_invalid
+            source == FEET_INCHES -> R.string.unit_converter_mixed_hint
+            conversion == Conversion.LOSS -> R.string.unit_converter_loss_hint
+            else -> null
+        }
+        if (hint != null) Text(stringResource(hint), style = MaterialTheme.typography.bodySmall)
+
+        if (outputs.isNotEmpty()) OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp)) {
+                Text(stringResource(R.string.unit_converter_result), style = MaterialTheme.typography.titleMedium)
+                outputs.forEachIndexed { index, result ->
+                    if (index > 0) HorizontalDivider()
+                    val unit = unitLabels[result.unit.ordinal]
+                    val display = when {
+                        result.value.isFinite() && result.unit == FEET_INCHES -> formatMixedLength(result.value, locale)
+                        result.unit == AWG -> "${formatGauge(result.value.toInt())} $unit"
+                        result.value.isFinite() -> "${formatUnitNumber(result.value, locale)} $unit"
+                        result.value == Double.NEGATIVE_INFINITY && numeric == 0.0 &&
+                            conversion in listOf(Conversion.POWER, Conversion.SIGNAL) ->
+                            stringResource(R.string.unit_converter_no_finite)
+                        else -> stringResource(R.string.unit_converter_out_of_range)
+                    }
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(result.label?.let { stringResource(it) } ?: unit, style = MaterialTheme.typography.bodySmall)
+                            Text(display, style = MaterialTheme.typography.bodyLarge)
+                        }
+                        if (result.value.isFinite()) IconButton(onClick = {
+                            context.getSystemService(ClipboardManager::class.java)?.let {
+                                it.setPrimaryClip(ClipData.newPlainText(title, display))
+                                onMessage(copied)
+                            }
+                        }) {
+                            Icon(painterResource(R.drawable.ic_copy_conversion), stringResource(R.string.unit_converter_copy, display))
+                        }
+                    }
+                }
+            }
+        }
+        ConverterExplanation(conversion, source, numeric, outputs, locale, unitLabels)
+    }
+}
+
+private fun parseConverterNumber(value: String, source: RadioUnit): Double? =
+    value.takeIf { it.length <= PositiveDecimalParser.MAX_CHARACTERS }?.let { RadioUnitConversions.parse(it, source) }
+
+private fun formatGauge(gauge: Int): String = if (gauge > 0) gauge.toString() else "${1 - gauge}/0"
+
+private fun ArrayList<String>.readEntry(key: String) =
+    chunked(2).firstOrNull { it.first() == key }?.getOrNull(1)
+
+private fun ArrayList<String>.writeEntry(key: String, value: String): ArrayList<String> =
+    ArrayList(chunked(2).filterNot { it.first() == key }.flatten() + listOf(key, value))
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> ConverterDropdown(
+    label: String, value: String, options: List<Pair<T, String>>, select: (T) -> Unit, modifier: Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }, modifier = modifier) {
+        OutlinedTextField(
+            value = value, onValueChange = {}, readOnly = true, singleLine = true,
+            label = { Text(label) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { (key, text) ->
+                DropdownMenuItem(text = { Text(text) }, onClick = { expanded = false; select(key) })
+            }
+        }
+    }
+}
+
+private fun converted(
+    conversion: Conversion, source: RadioUnit, value: Double, reverse: Boolean, resistance: Double?,
+): List<ConvertedValue> {
+    if (conversion == Conversion.WAVE) {
+        if (reverse) return frequencyUnits.map { ConvertedValue(it, RadioUnitConversions.frequencyWavelength(value, source, it)) }
+        val meters = RadioUnitConversions.frequencyWavelength(value, source, M)
+        val target = when {
+            meters >= 1 -> M
+            meters >= 0.01 -> CM
+            else -> MM
+        }
+        val wave = RadioUnitConversions.frequencyWavelength(value, source, target)
+        return listOf(
+            ConvertedValue(target, wave, R.string.unit_converter_wave_result),
+            ConvertedValue(target, wave / 2, R.string.unit_converter_half_wave),
+            ConvertedValue(target, wave / 4, R.string.unit_converter_quarter_wave),
+        )
+    }
+    if (conversion == Conversion.WIRE) {
+        val gauge = if (source == AWG) value.toInt() else WireGauge.closest(value, source) ?: return emptyList()
+        val diameter = ConvertedValue(MM, WireGauge.diameterMm(gauge),
+            if (source == AWG) R.string.unit_converter_wire_diameter else R.string.unit_converter_gauge_diameter)
+        val area = ConvertedValue(SQUARE_MM, WireGauge.areaSquareMm(gauge),
+            if (source == AWG) R.string.unit_converter_wire_area else R.string.unit_converter_gauge_area)
+        return if (source == AWG) listOf(diameter, area)
+        else listOf(ConvertedValue(AWG, gauge.toDouble(), R.string.unit_converter_closest_gauge), diameter, area)
+    }
+    if (conversion == Conversion.SIGNAL && resistance == null) return emptyList()
+    val targets = when (conversion) {
+        Conversion.LENGTH -> listOf(M, CM, MM, FOOT, INCH, FEET_INCHES)
+        Conversion.SIGNAL -> listOf(MICROVOLT, MILLIVOLT, VOLT, DB_MICROVOLT, DBM, MILLIWATT, WATT)
+        else -> conversion.fields
+    }
+    return targets.filterNot { it == source }.map { target ->
+        val result = when (conversion) {
+            Conversion.LENGTH -> RadioUnitConversions.length(value, source, target)
+            Conversion.POWER -> RadioUnitConversions.power(value, source, target)
+            Conversion.GAIN -> RadioUnitConversions.antennaGain(value, source)
+            Conversion.LOSS -> RadioUnitConversions.cableLoss(value, source, target)
+            Conversion.SIGNAL -> RadioUnitConversions.signalLevel(value, source, target, requireNotNull(resistance))
+            Conversion.WAVE, Conversion.WIRE -> error("Multi-result conversion handled above")
+        }
+        ConvertedValue(target, result)
+    }
+}
+
+@Composable
+private fun ConverterExplanation(
+    conversion: Conversion, source: RadioUnit, value: Double?, outputs: List<ConvertedValue>,
+    locale: Locale, unitLabels: Array<String>,
+) {
+    val header = if (conversion == Conversion.LOSS) R.string.unit_converter_how else R.string.unit_converter_formulas
+    val note = when (conversion) {
+        Conversion.WAVE -> R.string.unit_converter_wave_note
+        Conversion.LENGTH -> R.string.unit_converter_length_note
+        Conversion.POWER -> R.string.unit_converter_power_note
+        Conversion.GAIN -> R.string.unit_converter_gain_note
+        Conversion.LOSS -> R.string.unit_converter_loss_note
+        Conversion.SIGNAL -> R.string.unit_converter_signal_note
+        Conversion.WIRE -> R.string.unit_converter_wire_note
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(header), style = MaterialTheme.typography.titleSmall)
+        if (conversion == Conversion.LOSS) {
+            val perMeter = value?.let { RadioUnitConversions.cableLoss(it, source, DB_PER_M) }?.takeIf(Double::isFinite)
+            val factor = formatUnitNumber(source.factor, locale)
+            val first = when {
+                source == DB_PER_M && perMeter != null -> stringResource(R.string.unit_converter_loss_already, formatUnitNumber(perMeter, locale))
+                source == DB_PER_M -> stringResource(R.string.unit_converter_loss_keep)
+                perMeter != null -> stringResource(R.string.unit_converter_loss_divide_result,
+                    formatUnitNumber(value, locale), factor, formatUnitNumber(perMeter, locale))
+                else -> stringResource(R.string.unit_converter_loss_divide, factor)
+            }
+            Text(first, style = MaterialTheme.typography.bodyMedium)
+            listOf(DB_PER_100_FT, DB_PER_100_M).filterNot { it == source }.forEach { target ->
+                val destination = stringResource(if (target == DB_PER_100_FT)
+                    R.string.unit_converter_loss_100ft else R.string.unit_converter_loss_100m)
+                val length = formatUnitNumber(target.factor, locale)
+                val result = outputs.firstOrNull { it.unit == target }?.value?.takeIf(Double::isFinite)
+                val step = if (perMeter != null && result != null) {
+                    stringResource(R.string.unit_converter_loss_multiply_result, destination, formatUnitNumber(perMeter, locale),
+                        length, formatUnitNumber(result, locale), unitLabels[target.ordinal])
+                } else stringResource(R.string.unit_converter_loss_multiply, destination, length)
+                Text(step, style = MaterialTheme.typography.bodyMedium)
+            }
+        } else {
+            val formulas = when (conversion) {
+                Conversion.WAVE -> R.array.unit_converter_wave_formulas
+                Conversion.LENGTH -> R.array.unit_converter_length_formulas
+                Conversion.POWER -> R.array.unit_converter_power_formulas
+                Conversion.GAIN -> R.array.unit_converter_gain_formulas
+                Conversion.SIGNAL -> R.array.unit_converter_signal_formulas
+                Conversion.WIRE -> R.array.unit_converter_wire_formulas
+                Conversion.LOSS -> error("Loss explanation handled above")
+            }
+            stringArrayResource(formulas).forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        }
+        Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+private fun formatUnitNumber(value: Double, locale: Locale): String {
+    val pattern = if (value != 0.0 && (abs(value) < 0.00001 || abs(value) >= 1e10)) "0.########E0"
+        else "0.#########"
+    return DecimalFormat(pattern, DecimalFormatSymbols.getInstance(locale)).format(value)
+}
+
+@Composable
+private fun formatMixedLength(totalInches: Double, locale: Locale): String {
+    var feet = floor(totalInches / 12)
+    var inches = round((totalInches % 12) * 1e6) / 1e6
+    if (inches == 12.0) {
+        feet++
+        inches = 0.0
+    }
+    val format = DecimalFormat("0.######", DecimalFormatSymbols.getInstance(locale))
+    return stringResource(R.string.unit_converter_mixed_format, format.format(feet), format.format(inches))
+}

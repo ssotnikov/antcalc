@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_window_quad_title">Dual-band window quad</string>
+    <string name="handbook_window_quad_search">5/8 wave five eighths window_quad vertical whip 146</string>
+    <string name="handbook_window_quad_summary">Nested two-meter and 70 cm loops with one feed line</string>
+    <string name="handbook_window_quad_intro">A small 70 cm square loop sits inside the larger two-meter loop. Each is tuned to its own band. One coaxial feed line connects to the two gamma-match branches in parallel.</string>
+    <string name="handbook_window_quad_scenarios">Local communication and reception on two bands where an outdoor antenna cannot be fitted. The flat design can be mounted temporarily on glass, and a folding version travels easily.</string>
+    <string name="handbook_window_quad_frequencies">The tuning example uses 145 and 435 MHz. WiMo lists 144–146 and 430–440 MHz for model 14303.</string>
+    <string name="handbook_window_quad_advantages">Two loops occupy one pane and use one cable. The match can be adjusted separately for each band. Rotating the assembly by 90° changes the linear polarization on both bands.</string>
+    <string name="handbook_window_quad_drawbacks">The proximity of the loops affects tuning. Metal in the window frame and current on the feed shield can change the impedance and pattern. Verify operation on the chosen window.</string>
+    <string name="handbook_window_quad_geometry">Front view. The small loop in the lower corner shares portions of the large loop’s bottom and right sides. The heavy line marks the shared conductor. The dot marks the feed location.</string>
+    <string name="handbook_window_quad_connections">Connection overview. The coax center conductor splits into two branches through adjustable capacitors C₁ and C₂ to the gamma taps. The coax shield (S) connects to the conductor shared by the two loops. Gamma rod size and shape are schematic.</string>
+    <string name="handbook_window_quad_feed">Connect both matching branches to one feed line using the selected design. Bottom feed gives horizontal polarization, and rotating the assembly to side feed gives vertical polarization. Adjust one capacitor at a time and recheck both bands.</string>
+    <string name="handbook_window_quad_limits">Low SWR shows matching in the tested installation. Range depends on the window orientation, building shielding, and path conditions.</string>
+    <string name="handbook_window_quad_practical">Compare SWR at available locations on the glass. Keep the feed at the bottom for horizontal polarization and mark the position after turning it by 90° for vertical polarization.</string>
+    <string name="handbook_window_quad_illustration_description">Two nested square loops on a window with an open view over fields</string>
+    <string name="handbook_window_quad_pages">Volume 2, § 27.7, p. 179.</string>
+    <string name="handbook_window_quad_wikipedia">Wikipedia, “Quad antenna” — general loop geometry and polarization.</string>
+    <string name="handbook_window_quad_dc4fs">Rüdiger, DC4FS. Duoband-Monoquad Fensterantenne für 70 cm und 2 m — build description and drawing.</string>
+    <string name="handbook_window_quad_wimo">WiMo. Window quad Dualband 2m/70cm, model 14303.</string>
+    <string name="handbook_window_quad_dimensions">For a square with λ/4 sides, the geometric references are 517 mm at 145 MHz and 172 mm at 435 MHz. Actual lengths depend on strip width, joints, and the neighboring loop.</string>
+    <string name="handbook_window_quad_example">Example. The WiMo 14303 window quad measures 54 × 54 cm overall and has a BNC connector. These are product dimensions.</string>
+    <string name="handbook_window_quad_results">Use the drawing for the selected design when cutting parts. In the DC4FS version the four outer-loop blanks are each 530 mm long and joined with screws.</string>
+    <string name="handbook_window_quad_step_one">Assemble both loops and position the small one inside the large one according to the chosen drawing. Check corner contacts and the insulation where specified.</string>
+    <string name="handbook_window_quad_step_two">Connect the common feed and mount the antenna on the window. Make sure the connector does not pull on the frame and that both squares retain their shape.</string>
+    <string name="handbook_window_quad_step_three">Tune two meters, then 70 cm. Recheck SWR on both bands with the feed line in its operating position.</string>
+</resources>

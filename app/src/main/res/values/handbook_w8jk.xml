@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w8jk_title">W8JK directional antenna</string>
+    <string name="handbook_w8jk_search">W8JK 8JK Kraus flat-top beam close-spaced array out-of-phase dipoles</string>
+    <string name="handbook_w8jk_summary">Two closely spaced dipoles fed in opposite phase</string>
+    <string name="handbook_w8jk_intro">Two parallel dipoles lie at the same height, roughly one eighth of a wavelength apart. A crossed two-wire connection reverses the polarity of one dipole, so the element currents are 180° apart. The horizontal version radiates in two opposite directions along the axis joining the dipole centers.</string>
+    <string name="handbook_w8jk_scenarios">HF operation on two opposite bearings. For a fixed wire installation, choose the bearing before rigging and run the wires across the desired path. Rotatable versions use rigid elements.</string>
+    <string name="handbook_w8jk_frequencies">Choose a design frequency in the HF range. The classic single-section example is intended for the 20 m band. A multiband version with a balanced line and tuner can cover 20, 17, 15, 12 and 10 m. Verify the match and pattern separately at each frequency.</string>
+    <string name="handbook_w8jk_advantages">The array strengthens signals in two directions with a shallow footprint. The basic geometry can be built from identical wires and insulating spreaders.</string>
+    <string name="handbook_w8jk_drawbacks">Close element coupling makes impedance and loss sensitive to spacing, conductors and matching. The installation needs mechanical symmetry and an insulated crossover. Lobe count and bearings can change at harmonics.</string>
+    <string name="handbook_w8jk_geometry">Top view. Measure spacing A between the dipole axes. The gap in one line indicates an insulated crossing. The arrows show the two principal directions at the design frequency.</string>
+    <string name="handbook_w8jk_connections">Option with a shorted stub S. The upper terminals go to the antenna. Feeder F connects symmetrically at two taps of equal height. Adjust the short and the taps during tuning.</string>
+    <string name="handbook_w8jk_feed">Connect the balanced feeder to the corresponding points on the crossover in the chosen design. Use a tuner for multiband operation. For single-band operation, shorted-stub taps can be set for the feeder impedance. When using coax, select the impedance transformation and balancing from the measured impedance.</string>
+    <string name="handbook_w8jk_limits">Low SWR confirms a match to the feeder. Check current phase and magnitude separately with a model or measurements. Height, nearby conductors and feeder routing affect the pattern.</string>
+    <string name="handbook_w8jk_practical">If the two expected directions differ, check arm and crossover symmetry, equal wire height and nearby metal. Lead the feeder out of the plane of the array while preserving symmetry.</string>
+    <string name="handbook_w8jk_illustration_description">Two parallel center-fed W8JK wire dipoles over a river valley</string>
+    <string name="handbook_w8jk_pages">Volume 1, § 14.1, pp. 243–245, figs. 14.4–14.7 and table 14.1 — geometry, feed and matching options.</string>
+    <string name="handbook_w8jk_wikipedia">Wikipedia, “John D. Kraus” — the designer and his W8JK call sign.</string>
+    <string name="handbook_w8jk_qst">John D. Kraus, W8JK. Directional Antennas with Closely-Spaced Elements. QST, January 1938 — original layout, feed and measurements.</string>
+    <string name="handbook_w8jk_dimensions">Example of a single-section 20 m W8JK. Kraus’s layout spans about 9.75 m along the wires, with about 2.64 m between the dipoles and about 4.57 m for the longitudinal span of each arm. The center allows about 0.61 m for the crossover.</string>
+    <string name="handbook_w8jk_example">At 14.20 MHz, the free-space value of λ/8 is about 2.64 m. This is a geometric reference for the spacing. The conductor path and insulator placement set the actual lengths of the crossover wires.</string>
+    <string name="handbook_w8jk_results">Adding a second section or changing frequency changes electrical dimensions and current distribution. Check matching and directivity separately for the selected layout.</string>
+    <string name="handbook_w8jk_step_one">Choose the design frequency, bearing and feed arrangement. Measure equal arms and prepare insulating spreaders to maintain the spacing.</string>
+    <string name="handbook_w8jk_step_two">Assemble the crossover with the conductors separated. Use an ohmmeter to check continuity along each path and isolation between them. Hang the dipoles in one plane and relieve feedline tension.</string>
+    <string name="handbook_w8jk_step_three">Measure input impedance in the installed configuration. Adjust the match, verify both principal directions and measure usable bandwidth. For multiband use, repeat on each band.</string>
+</resources>

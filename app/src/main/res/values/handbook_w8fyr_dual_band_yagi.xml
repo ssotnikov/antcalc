@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w8fyr_dual_band_yagi_title">W8FYR dual-band Yagi</string>
+    <string name="handbook_w8fyr_dual_band_yagi_search">W8FYR dual-band Yagi interlaced six elements separate feeds 20 15 meters</string>
+    <string name="handbook_w8fyr_dual_band_yagi_summary">Two three-element Yagis on one boom for 20 and 15 m</string>
+    <string name="handbook_w8fyr_dual_band_yagi_intro">Two three-element Yagis share a boom. Each band has its own reflector, driven element and director. The six cross-elements alternate between long and short. Each driven element has its own gamma match.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_scenarios">For fixed directional HF operation on 20 and 15 m, including long-distance contacts and CW. One rotator sets the azimuth for both bands.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_frequencies">The 20 and 15 m amateur bands, around 14 and 21 MHz. The original geometry targets the lower parts of both bands, where CW is commonly used.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_advantages">Full-size elements without traps. Each gamma match can be adjusted separately while measuring SWR at its own input.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_drawbacks">The longest element spans 10.82 m. The antenna needs a sturdy rotating mount, clearance and either two feed lines or a coaxial relay. Coupling between the two arrays matters during tuning.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_geometry">Top view. From left to right: 20 and 15 m reflectors, 20 and 15 m driven elements, then 20 and 15 m directors. Dots mark the feed positions. The arrow shows the forward direction.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_connections">Two independently fed gamma matches are shown, 20 m on the left and 15 m on the right. In each, the coax center conductor feeds the gamma rod through a series capacitor, and the shield connects at the center of the driven element. A shorting bar connects the gamma rod to the driven element.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_feed">Run two separate coaxial lines or use a coaxial relay at the antenna. With a single feed line the relay selects one driven element. Tune the antenna in the switching configuration it will use in operation.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_limits">The SWR minimum depends on tubing diameter, height and surroundings. SWR characterizes the input match. Gain and rear rejection require separate checks.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_practical">Record both SWR traces and the shorting-bar positions. If you use a relay, measure SWR through the common feed in both settings and check the relay\'s power rating.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_illustration_description">A mast-mounted W8FYR dual-band Yagi above Lake Erie</string>
+    <string name="handbook_w8fyr_dual_band_yagi_pages">Volume 1, § 18.8.2, p. 321, fig. 18.38. Gamma matching in § 6.3.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the driven element, reflector and directors</string>
+    <string name="handbook_w8fyr_dual_band_yagi_cebik">L. B. Cebik, W4RNL. 1-2-3: 1 Boom, 2 Bands, 3 Elements Each — modeling similar interlaced Yagis</string>
+    <string name="handbook_w8fyr_dual_band_yagi_dimensions">The distance between the outer element axes is 6.10 m. Positions from the rear 20 m reflector: 0 / 1.98 / 2.59 / 3.96 / 5.48 / 6.10 m.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_example">On 20 m, reflector, driven element and director lengths are 10.82 / 10.21 / 9.58 m. On 15 m, they are 7.22 / 6.83 / 6.40 m. All lengths are tip to tip.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_results">Adjust the shorting bar and series capacitance on each gamma match. The exact settings depend on tubing diameters, spacing and the installed geometry.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_step_one">Mark six element axes from the rear reflector. Cut to length, check that each element has equal halves and mount both arrays in the same plane.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_step_two">Assemble the two gamma matches. Connect the feed lines or relay and verify switching before taking measurements.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_step_three">Measure SWR on both bands at operating height. After adjusting one gamma match, recheck both inputs. To assess directivity, compare the same signal before and after a 180° rotation.</string>
+    <string name="handbook_w8fyr_dual_band_yagi_artwork_caption">The feed diagram below shows both feed points and the two independent gamma matches.</string>
+</resources>

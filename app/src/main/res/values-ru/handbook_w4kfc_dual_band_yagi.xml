@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w4kfc_dual_band_yagi_title">Двухдиапазонная Яги W4KFC</string>
+    <string name="handbook_w4kfc_dual_band_yagi_search">w4kfc вик кларк двухдиапазонная яги волновой канал вложенные элементы 15 10</string>
+    <string name="handbook_w4kfc_dual_band_yagi_summary">Пять элементов для 15 и 10 м с одним общим пассивным элементом</string>
+    <string name="handbook_w4kfc_dual_band_yagi_intro">Антенна Вика Кларка W4KFC объединяет две трехэлементные Яги на одной траверсе. Средняя трубка работает как директор на 15 м и рефлектор на 10 м. У каждого диапазона свой вибратор с гамма-согласованием.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_scenarios">Для стационарной направленной связи на 15 и 10 м с одной поворотной мачтой. Направление основного луча совпадает на обоих диапазонах.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_frequencies">Любительские диапазоны 15 и 10 м, около 21 и 28 МГц. Выберите интересующие участки диапазонов и проверьте ширину рабочей полосы после установки.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_advantages">Общий пассивный элемент сокращает число трубок до пяти. Раздельные вибраторы позволяют подстраивать согласование каждого входа.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_drawbacks">Общий элемент влияет на оба диапазона. Его длина компромиссная, поэтому после изменения размеров проверяют согласование и направленность на обеих частотах. Между крайними осями 6,05 м.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_geometry">Вид сверху. Слева направо — рефлектор 15 м, вибратор 15 м, общий пассивный элемент, вибратор 10 м и директор 10 м. Точками показаны места питания, стрелка указывает направление основного луча.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_connections">Слева гамма-звено 15 м, справа — 10 м. Центральная жила каждого кабеля идет через последовательный конденсатор к гамма-трубке. Экран подключают к центру соответствующего вибратора. Гамма-трубку соединяют с его плечом перемычкой.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_feed">Питание подают по двум коаксиальным кабелям. Для одного кабеля поставьте у антенны коаксиальное реле, которое подключает выбранный вибратор. Подстройте положение перемычки и последовательную емкость каждого гамма-звена.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_limits">Минимум КСВ помогает настроить входное согласование. Направленность и отношение вперед/назад проверяют отдельно для каждого диапазона.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_practical">Сохраните обе кривые КСВ и положения перемычек. Если установлено реле, повторите измерения через общий кабель в обоих положениях.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_illustration_description">Двухдиапазонная Яги W4KFC на мачте над виноградниками</string>
+    <string name="handbook_w4kfc_dual_band_yagi_pages">Том 1, § 18.8.3, с. 321–322, рис. 18.40. Роли заднего и общего элементов уточнены по описаниям Ротхаммеля, Орра и Коуэна.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_wikipedia">Википедия, «Yagi–Uda antenna» — роли излучателя, рефлектора и директоров</string>
+    <string name="handbook_w4kfc_dual_band_yagi_orr_handbook">William I. Orr, W6SAI, Stuart D. Cowan, W2LX. Beam Antenna Handbook, рис. 16 — общий пассивный элемент и питание W4KFC</string>
+    <string name="handbook_w4kfc_dual_band_yagi_dimensions">Расстояние между крайними осями — 6,05 м. Положения от заднего конца: 0 / 1,45 / 3,45 / 4,50 / 6,05 м.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_example">Длины элементов в том же порядке — 7,27 / 6,83 / 6,40 / 5,03 / 4,57 м. Все длины указаны от конца до конца.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_results">При замене труб учтите диаметры и способ крепления к траверсе. Размеры гамма-звеньев уточняйте измерениями на собранной антенне.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_one">Разметьте пять осей от заднего рефлектора. Соберите элементы с одинаковыми плечами и закрепите их в одной плоскости.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_two">Установите гамма-звенья на второй и четвертый элементы. Подключите фидеры или реле и проверьте, какой вход соответствует каждому диапазону.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_three">На рабочей высоте настройте КСВ раздельно на 15 и 10 м. После изменения длины или положения общего элемента повторите замеры на обоих диапазонах и проверьте подавление сигнала сзади.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_artwork_caption">На схеме питания ниже показаны две гамма-трубки и перемычки от них к соответствующим вибраторам.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2azn_title">VK2AZN three-band ground plane</string>
+    <string name="handbook_vk2azn_search">vk2azn ian pogson triband ground plane groundplane vertical dual tuned circuits 20 15 10</string>
+    <string name="handbook_vk2azn_summary">One radiator, four radials and two tuned circuits for 20, 15 and 10 m</string>
+    <string name="handbook_vk2azn_illustration_description">A vertical radiator above four horizontal radials. Two tuned circuits and the coax feed are at the base.</string>
+    <string name="handbook_vk2azn_intro">Ian Pogson’s VK2AZN antenna uses one vertical radiator and four horizontal radials. Two parallel LC circuits are placed in series between the radiator and the radial hub. Two capacitively coupled taps on the lower radiator match the coax on three bands without switching.</string>
+    <string name="handbook_vk2azn_scenarios">For fixed vertically polarized HF operation where there is room for four radials and the components at the base can be reached for adjustment.</string>
+    <string name="handbook_vk2azn_frequencies">20, 15 and 10 m, about 14, 21 and 28 MHz. The same radiator and radial system serve all three bands.</string>
+    <string name="handbook_vk2azn_advantages">Four radials serve three bands. No bandswitch is needed. The coils and capacitors are accessible at the base.</string>
+    <string name="handbook_vk2azn_drawbacks">Resonance and matching adjustments interact. The 28 MHz branch is sensitive to lead routing and C₃. Component values are starting points for measurements on site.</string>
+    <string name="handbook_vk2azn_pages">Volume 1, § 19.5.4, pp. 388–390, figs. 19.58–19.59</string>
+    <string name="handbook_vk2azn_article">Pat Hawker, G3VA. “Technical Topics,” Radio Communication, December 1972, fig. 8.</string>
+    <string name="handbook_vk2azn_publication">Ian Pogson, VK2AZN. “Multi-Band Vertical Aerials,” Electronics Australia, August 1972. Bibliographic reference from Rothammel.</string>
+    <string name="handbook_vk2azn_wikipedia">Wikipedia, “LC circuit,” parallel resonance</string>
+    <string name="handbook_vk2azn_geometry">The radiator and each of the four radials start at about 4.12 m. The radials form a horizontal cross. L marks the tuning and matching assembly, F the feed line and R a radial.</string>
+    <string name="handbook_vk2azn_connections">The radiator base B connects to radial hub A through L₁∥C₁ and L₂∥C₂ in series. Feed shield F bonds to A and the radials. The coax center connects through C₃ to tap C and through C₄ to tap D.</string>
+    <string name="handbook_vk2azn_feed">The 1972 publication describes a 75 Ω feed line. C₃ matches mainly on 28 MHz and C₄ on 14 and 21 MHz. Keep the lead to C short and the lead to D parallel to the radiator. For a 50 Ω system, measure impedance at the connection point.</string>
+    <string name="handbook_vk2azn_dimensions">Use tubing around 25 mm in diameter, starting with about 4.12 m for the radiator and each radial. C₁ and C₂ are 160 and 60 pF. L₁ is a semicircle of 165 mm of 2–2.5 mm wire. L₂ uses two turns of the same wire, 38 mm diameter and 13 mm winding length.</string>
+    <string name="handbook_vk2azn_example">Rothammel’s matching example places C 140 mm above B and D 740 mm above B. Starting C₃ and C₄ values are 55 and 52 pF. For this version, allow about 20 mm between the radiator and the parallel portion of the lead to D.</string>
+    <string name="handbook_vk2azn_adjustment">Rothammel’s drawing gives 4.72 m, while its accompanying text gives 4.12 m. Radio Communication gives an equivalent of about 4.12 m. Start at about 4.12 m and verify resonances on the assembled antenna.</string>
+    <string name="handbook_vk2azn_step_one">Assemble the radiator and four radials. Mount both LC circuits near the base insulator. Set the initial capacitances and locate the three resonances.</string>
+    <string name="handbook_vk2azn_step_two">Refine the resonances. L₁ mainly affects 14 MHz, L₂ and C₁ affect 21 MHz, and C₂ affects 28 MHz. Then connect the matching taps and feed line.</string>
+    <string name="handbook_vk2azn_step_three">Using an analyzer near the base, adjust C₄ on 14 and 21 MHz and C₃ on 28 MHz. Recheck all three bands after adjustments because the controls interact.</string>
+    <string name="handbook_vk2azn_limits">Radiator length, radial height and spacing in the matching branch affect tuning. Verify SWR over the intended segments with the antenna assembled.</string>
+    <string name="handbook_vk2azn_practical">Secure the lead to D so wind cannot change its spacing. Weatherproof the capacitors and adjust them with the transmitter unkeyed.</string>
+</resources>

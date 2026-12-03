@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_ferris_wheel_title">Ferris Wheel octagonal loop</string>
+    <string name="handbook_ferris_wheel_search">ferris wheel octagonal small magnetic loop wa7cus w7ugv spelman spillane 160 meters 80 meters</string>
+    <string name="handbook_ferris_wheel_summary">Aluminum loop for 160 and 80 m with capacitive tuning</string>
+    <string name="handbook_ferris_wheel_illustration_description">Octagonal aluminum loop mounted between wooden veranda posts. Two straps run from the lower gap to the matching box. The coax is secured along the lower beam.</string>
+    <string name="handbook_ferris_wheel_intro">Ferris Wheel is a transmitting loop by Francis Spelman, WA7CUS, and John Spillane, W7UGV. Eight straight aluminum sections are joined with 45° elbows. A gap at the center of the bottom side provides two terminals for short straps to the capacitive tuning and matching network.</string>
+    <string name="handbook_ferris_wheel_scenarios">Operation on 160 and 80 m where a full-size dipole is difficult to fit. The published build was mounted vertically on a house wall around a window. Keep access to the matching unit and account for nearby metalwork.</string>
+    <string name="handbook_ferris_wheel_frequencies">The 160 and 80 m amateur bands. Fixed capacitors provide coarse band selection. After selecting the operating frequency, trim resonance and matching with the variable capacitors.</string>
+    <string name="handbook_ferris_wheel_advantages">The vertical loop needs less space than a full-size low-band dipole. Stock tubing and elbows provide repeatable construction parts.</string>
+    <string name="handbook_ferris_wheel_drawbacks">Joint resistance affects loss. Retune when the frequency changes or the loop is moved. Conductive parts of the wall and window can change resonance and pattern.</string>
+    <string name="handbook_ferris_wheel_pages">Volume 2, § 20.2, pp. 17–18, 160/80 m octagonal loop, reference [7]</string>
+    <string name="handbook_ferris_wheel_artwork_caption">The loop is mounted to the veranda posts. Two braid straps connect the lower gap terminals to the matching unit. Coax from the unit follows the lower beam.</string>
+    <string name="handbook_ferris_wheel_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_ferris_wheel_publication">Francis A. Spelman, WA7CUS, and John Spillane, W7UGV. The Ferris Wheel Antenna for 160- and 80-Meters. 73 Magazine, February 1968, pp. 20–23</string>
+    <string name="handbook_ferris_wheel_geometry">Front view. The eight-sided loop has a gap in the middle of its lower horizontal side. A and B are the terminals for two separate short straps to the matching network.</string>
+    <string name="handbook_ferris_wheel_connections">Functional diagram. A and B are the loop terminals, C is the capacitive tuning and matching network, and F is the coax to the station. See Fig. 2 of the authors’ article for the full capacitor switching circuits.</string>
+    <string name="handbook_ferris_wheel_feed">Two short tinned-copper braid straps run from the lower loop terminals to the matching network. The coax connects to the input of that network. The authors gave a simple capacitive circuit and a balanced version, both with separate tuning and loading adjustments.</string>
+    <string name="handbook_ferris_wheel_dimensions">Eight aluminum tubes about 51 mm in outside diameter are joined by eight 45° elbows. The original drawing gives a top side of about 1.63 m and maximum width around 3.89 m.</string>
+    <string name="handbook_ferris_wheel_example">The lower gap is about 38 mm wide. An insulating insert keeps both tube ends aligned. Short tinned-copper braid straps about 13 mm wide connect the terminals to the matching unit.</string>
+    <string name="handbook_ferris_wheel_adjustment">In the authors’ simpler circuit, a 367 pF variable capacitor tunes the loop and up to 734 pF provides loading adjustment. Switched fixed capacitors provide coarse selection for 160 or 80 m. The original diagram gives exact component values and connections.</string>
+    <string name="handbook_ferris_wheel_step_one">Fit the tubes and elbows. Ensure low-resistance contact at every joint. The original build used aluminum rivets.</string>
+    <string name="handbook_ferris_wheel_step_two">Cut the gap, fit the insulator and connect two short braid straps to the matching network. Secure the loop on insulating mounts.</string>
+    <string name="handbook_ferris_wheel_step_three">Select the band with the switch, find resonance and adjust coupling to the feed line. Check SWR at low power and refine the match at the operating frequency.</string>
+    <string name="handbook_ferris_wheel_limits">Results depend on joint resistance, matching losses and nearby conductive objects. Measure the operating bandwidth on the actual installation.</string>
+    <string name="handbook_ferris_wheel_practical">Protect the gap, terminals and capacitors from weather. Keep the joints and matching unit accessible for inspection and retuning.</string>
+</resources>

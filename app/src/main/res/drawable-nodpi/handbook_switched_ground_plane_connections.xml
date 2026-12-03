@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M51 31h47m3-2 33-13m4-2h27q4-9 8 0q4-9 8 0q4-9 8 0q4-9 8 0h58V4m-117 27h117m-117 20h43m0-7v14m6-14v14m0-7h68V31M51 81h204m-67 0v11m-8 0h16m-13 5h10" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M96.4,31a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M136.4,14a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M136.4,31a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M136.4,51a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M43.00,28.00L39.00,28.00L39.00,34.00M39.00,31.00L42.00,31.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M264.00,13.00L266.00,7.00L268.00,13.00M265.00,11.00L267.00,11.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M264.00,84.00L264.00,78.00L267.00,78.00L268.00,79.00L268.00,80.00L267.00,81.00L264.00,81.00M266.00,81.00L268.00,84.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M170.00,19.00L170.00,25.00L174.00,25.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M199.00,55.00L196.00,55.00L195.00,56.00L195.00,60.00L196.00,61.00L199.00,61.00" />
+</vector>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_ama2_dk5cz_title">AMA 2 magnetic loop (DK5CZ)</string>
+    <string name="handbook_ama2_dk5cz_search">ama 2 dk5cz kaferlein kaeferlein magnetic transmitting loop 40 30 20 m</string>
+    <string name="handbook_ama2_dk5cz_summary">1.7 m loop with remote tuning and a coaxial coupling loop</string>
+    <string name="handbook_ama2_dk5cz_illustration_description">A vertical aluminum AMA 2 loop with an upper tuning housing and a lower coupling loop. The feed line follows the support mast.</string>
+    <string name="handbook_ama2_dk5cz_intro">A tunable HF transmitting loop designed by Christian Käferlein (DK5CZ). The main loop is aluminum tubing. A variable capacitor closes the resonant circuit at the top, and a small coaxial loop at the bottom couples energy from the feed line inductively.</string>
+    <string name="handbook_ama2_dk5cz_scenarios">HF operation and reception at sites with limited space for a long wire. Rotating the vertical loop can aim a pattern null toward an interference source.</string>
+    <string name="handbook_ama2_dk5cz_frequencies">6.7–15.0 MHz for the base AMA 2, including the 40, 30 and 20 m amateur bands. At any one setting the antenna covers a narrow segment around resonance.</string>
+    <string name="handbook_ama2_dk5cz_advantages">The 1.7 m loop needs no radials. The motor lets the operator retune the capacitor remotely.</string>
+    <string name="handbook_ama2_dk5cz_drawbacks">Frequency changes often require retuning. Joint losses and nearby metal can materially affect performance. The capacitor develops high RF voltage during transmission.</string>
+    <string name="handbook_ama2_dk5cz_pages">Volume 2, § 20.2, pp. 17–19, figs. 20.7–20.8. Base AMA 2 tuning range: table 20.1, p. 15.</string>
+    <string name="handbook_ama2_dk5cz_artwork_caption">AMA 2 on a rotatable support. The upper housing contains the capacitor and drive. The coupling loop and feed line are visible below.</string>
+    <string name="handbook_ama2_dk5cz_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_ama2_dk5cz_publication">Klaus Solbach, DK3BA. Magnetic Loop Antenna: Five Misconceptions. Photo and analysis of an AMA-style build.</string>
+    <string name="handbook_ama2_dk5cz_geometry">The large vertical loop is 1.7 m in diameter. The tuning capacitor sits in its upper gap. The small coupling loop is at the bottom in the same plane.</string>
+    <string name="handbook_ama2_dk5cz_connections">In the shielded coupling-loop arrangement shown, the shield is interrupted at the top while the center conductor remains continuous across that gap. At the bottom the shields bond to the main loop, and the coaxial feed line leaves from that point.</string>
+    <string name="handbook_ama2_dk5cz_feed">The coaxial feed line connects to the small loop. A motor-driven variable capacitor tunes the resonance. The rotator changes the orientation independently.</string>
+    <string name="handbook_ama2_dk5cz_dimensions">The main loop is 1.7 m across and uses aluminum tubing with a 33 mm outside diameter.</string>
+    <string name="handbook_ama2_dk5cz_example">For example, moving from 7.1 to 14.2 MHz requires retuning the capacitor. Both frequencies lie within the tuning range of the base AMA 2.</string>
+    <string name="handbook_ama2_dk5cz_adjustment">Coupling-loop size and position affect the match. Check SWR at the installation site after tuning to resonance.</string>
+    <string name="handbook_ama2_dk5cz_step_one">Mount the loop vertically on a rigid support. Allow space for rotation and secure the feed line so it stays slack throughout the travel.</string>
+    <string name="handbook_ama2_dk5cz_step_two">At low power, find resonance using the remote capacitor drive. Check the match and usable SWR bandwidth.</string>
+    <string name="handbook_ama2_dk5cz_step_three">Record the settings for the intended frequencies. If interference is present, try rotating the loop to minimize the received interference signal.</string>
+    <string name="handbook_ama2_dk5cz_limits">The tuning range and dimensions refer to the historical AMA 2. SWR, bandwidth and efficiency depend on installation and losses. Keep the capacitor housing closed during transmission.</string>
+    <string name="handbook_ama2_dk5cz_practical">After installation, check feed and control cable routing over the full rotation. Recheck SWR whenever the mounting or surroundings change.</string>
+</resources>

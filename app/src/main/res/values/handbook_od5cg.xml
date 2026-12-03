@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_od5cg_title">OD5CG three-band vertical antenna</string>
+    <string name="handbook_od5cg_search">od5cg frank regier ground plane groundplane three band vertical 10 15 20 no switch twin lead 300 ohm</string>
+    <string name="handbook_od5cg_summary">A 6.7 m radiator, 300 Ω line and a shared matching unit for 20, 15 and 10 m</string>
+    <string name="handbook_od5cg_illustration_description">A two-wire vertical radiator on a dielectric support. Twin-lead runs from the radial hub to the compensation box, where it connects to coaxial cable.</string>
+    <string name="handbook_od5cg_intro">Frank Regier’s OD5CG antenna covers 20, 15 and 10 m. Both conductors of the flat-cable radiator join at the top and bottom. A separate 300 Ω matching section runs from the base to one reactance compensation unit shared by all three bands.</string>
+    <string name="handbook_od5cg_scenarios">For fixed vertically polarized HF operation where there is room for three radial sets and a separate twin-lead run clear of metal objects.</string>
+    <string name="handbook_od5cg_frequencies">20, 15 and 10 m, about 14, 21 and 28 MHz. The matching line is approximately one half, three quarters and one wavelength long on those bands, respectively.</string>
+    <string name="handbook_od5cg_advantages">Band changes require no network switching. One vertical radiator and a shared compensation unit cover all three bands.</string>
+    <string name="handbook_od5cg_drawbacks">Matching is sensitive to line length and velocity factor. Route twin-lead clear of metal and allow room for the radials around the base.</string>
+    <string name="handbook_od5cg_pages">Volume 1, § 19.5.3, pp. 386–387, fig. 19.55</string>
+    <string name="handbook_od5cg_article">Frank A. Regier, OD5CG. “A Triband Vertical Antenna,” QST, December 1969, pp. 34–35, figs. 1–2.</string>
+    <string name="handbook_od5cg_wikipedia">Wikipedia, “Twin-lead,” construction and routing</string>
+    <string name="handbook_od5cg_geometry">A is the radiator. Connect one conductor of the matching line to its lower bridge. Connect the other to R, the common point for 12 radials, four per band. D is the compensation unit and F is the 75 Ω coaxial feed.</string>
+    <string name="handbook_od5cg_connections">P is the signal conductor of the twin-lead. The parallel L–C₁ circuit and series capacitor C₂ connect it to the coax center. The other twin-lead conductor connects the radial hub to the coax shield.</string>
+    <string name="handbook_od5cg_feed">On 15 m the line is about three quarters of a wavelength and transforms the radiator’s high impedance. On 20 and 10 m, near a half and full wavelength, it roughly repeats the load impedance. The unit compensates the remaining reactance.</string>
+    <string name="handbook_od5cg_dimensions">The radiator is 6.7 m. The matching section is about 8.5 m at velocity factor 0.82. Starting lengths are 8.3 m at 0.80 and 8.8 m at 0.85. Use four tuned radials per band, each about a quarter wavelength long.</string>
+    <string name="handbook_od5cg_example">Starting values are L about 0.86 µH, C₁ about 23.1 pF and C₂ about 41.7 pF. Wind seven turns of about 1.3 mm copper wire, with a winding diameter and length of about 25 mm. Use air trimmers rated up to 30 and 100 pF respectively.</string>
+    <string name="handbook_od5cg_adjustment">Measurement example. After adjustment, Regier reported SWR of 1.3 on 10 m, 1.5 on 15 m and 1.4 on 20 m. He measured at the transmitter end of the 75 Ω feed line.</string>
+    <string name="handbook_od5cg_step_one">Assemble the radiator and radials. Connect the matching section and route it on dielectric supports without sharp bends.</string>
+    <string name="handbook_od5cg_step_two">Before installing the box, tune L–C₁ to 35.85 MHz. Temporarily place C₂ across the circuit and adjust C₂ to 21.37 MHz. Then return C₂ to its series position.</string>
+    <string name="handbook_od5cg_step_three">Measure SWR on all three bands. C₁ has the greatest effect on 10 m and C₂ on 20 m. Recheck all three after any adjustment.</string>
+    <string name="handbook_od5cg_limits">The three operating segments are separated in frequency. Changing cable type, mounting height or radials requires another matching check. With a 50 Ω system, measure impedance at the transceiver connector.</string>
+    <string name="handbook_od5cg_practical">Keep the twin-lead clear of metal supports and gutters. Weatherproof the box and mark the conductor that connects the radials to the coax shield.</string>
+</resources>

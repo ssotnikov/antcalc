@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl6mh_reflector_array_title">DL6MH eight-element reflector array</string>
+    <string name="handbook_dl6mh_reflector_array_summary">Eight half-wave radiators in front of one rod-screen reflector</string>
+    <string name="handbook_dl6mh_reflector_array_search">dl6mh reithofer 8 element 145 mhz 2 m four bay rod screen reflector array</string>
+    <string name="handbook_dl6mh_reflector_array_illustration_description">Four bays of half-wave radiators in front of a rectangular screen of horizontal aluminium tubes. The feeder runs down the mast.</string>
+    <string name="handbook_dl6mh_reflector_array_artwork_caption">The DL6MH layout places four driven pairs in front of a rod screen. The feed arrangement is shown separately.</string>
+    <string name="handbook_dl6mh_reflector_array_intro">Josef Reithofer (DL6MH) arranged eight horizontal half-wave radiators in four pairs. A common rectangular screen of 24 parallel aluminium tubes sits behind them. Each radiator is supported at its midpoint, with its ends free.</string>
+    <string name="handbook_dl6mh_reflector_array_scenarios">Fixed directional operation on 2 m with horizontal polarisation. The beam points from the screen through the driven plane. The screen reduces rear response.</string>
+    <string name="handbook_dl6mh_reflector_array_frequencies">The author’s 2 m version is designed for 144–146 MHz. Other bands have separately specified dimensions.</string>
+    <string name="handbook_dl6mh_reflector_array_advantages">The common screen serves all four bays. A bay spacing of about 0.7 λ concentrates radiation in elevation.</string>
+    <string name="handbook_dl6mh_reflector_array_drawbacks">The screen is over five metres high and adds mast load. Feed phase depends on inter-bay line length and polarity. Recheck matching after changing cable or dimensions.</string>
+    <string name="handbook_dl6mh_reflector_array_pages">Volume 2, § 24.1.3, pp. 78–79, fig. 24.9.</string>
+    <string name="handbook_dl6mh_reflector_array_wikipedia">Wikipedia, “Reflective array antenna,” reflector-backed array design</string>
+    <string name="handbook_dl6mh_reflector_array_geometry">The two planes are offset in this view. Higher-contrast lines show the four driven pairs. Measure the screen offset perpendicular to the planes.</string>
+    <string name="handbook_dl6mh_reflector_array_feed">The original uses flat two-wire line without crossovers. A shorted quarter-wave parallel-wire section attaches at common point C. The balanced 240 Ω feeder taps the section where it matches. Modern coaxial feed requires its own balanced transition and match.</string>
+    <string name="handbook_dl6mh_reflector_array_publication">Josef Reithofer (DL6MH). “8-Element-Richtantenne.” Funkschau, 1955, no. 17, pp. 381–382.</string>
+    <string name="handbook_dl6mh_reflector_array_connections">Connection overview. The upper and lower branches meet at C. A shorted quarter-wave section connects there and the feeder attaches at two symmetric taps.</string>
+    <string name="handbook_dl6mh_reflector_array_matching_dimensions">With 8 mm tubes in the matching section, their centre spacing is 32 mm. Locate the feeder taps by measurement.</string>
+    <string name="handbook_dl6mh_reflector_array_dimensions">144–146 MHz version. One radiator is 970 mm long with 8 mm tubing. For 10, 15 and 20 mm tubing the listed lengths are 960, 950 and 940 mm. Bay spacing is 1450 mm, with 400 mm from radiators to screen.</string>
+    <string name="handbook_dl6mh_reflector_array_spacing">Screen dimensions are 5200 × 2550 mm (height × width). The original used 24 aluminium tubes of 8 mm diameter. The table gives 1660 mm for the interconnecting line at velocity factor 0.8 and 505 mm for the matching-section tubes.</string>
+    <string name="handbook_dl6mh_reflector_array_step_one">Assemble the rectangular rod screen and mount four driven pairs in a parallel plane. Support each radiator at its midpoint and leave its ends free.</string>
+    <string name="handbook_dl6mh_reflector_array_step_two">Connect the ribbon lines without twists and preserve conductor polarity. Verify branch electrical lengths before joining them at C.</string>
+    <string name="handbook_dl6mh_reflector_array_step_three">Build the matching section, attach the feeder at symmetric taps and adjust them by measuring SWR on the installed antenna.</string>
+    <string name="handbook_dl6mh_reflector_array_limits">The A–C and B–C branches are described as electrical half waves, but the same paragraph gives about 1.6 m. At a velocity factor of 0.8, a half wave at 145 MHz is about 0.83 m. The tabulated 1.66 m corresponds to a full guided wavelength. Verify branch lengths and phasing before reproducing the feed.</string>
+    <string name="handbook_dl6mh_reflector_array_practical">Maintain the screen offset over the full height. Weatherproof the feeder joints and verify matching with the cable that will be installed.</string>
+</resources>

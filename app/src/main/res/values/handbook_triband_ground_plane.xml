@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_triband_ground_plane_title">Switched three-band ground plane</string>
+    <string name="handbook_triband_ground_plane_search">ground plane groundplane three band switched vertical whip 20 15 10 tapped coil</string>
+    <string name="handbook_triband_ground_plane_summary">A 6–7 m whip and separate networks for 20, 15 and 10 m</string>
+    <string name="handbook_triband_ground_plane_illustration_description">A vertical whip on an insulator with a bandswitch enclosure, coax feed and radial wires of several lengths.</string>
+    <string name="handbook_triband_ground_plane_intro">A 6–7 m vertical whip operates on 20, 15 and 10 m in turn. Three separate networks sit at the base. Two switch poles select a capacitor-and-coil branch for the whip and feed the tap on the same coil. Three sets of tuned radials remain connected under the antenna.</string>
+    <string name="handbook_triband_ground_plane_scenarios">For fixed or temporary HF installations requiring vertical polarization on three bands, with room for radial wires around the base. Switch locally at the base or operate it remotely via relays.</string>
+    <string name="handbook_triband_ground_plane_frequencies">20, 15 and 10 m, about 14, 21 and 28 MHz respectively. The length examples use 14.2, 21.2 and 28.5 MHz. Tune for the intended segment of each band.</string>
+    <string name="handbook_triband_ground_plane_advantages">One whip and one coaxial feed line. Each band\'s capacitor and coil tap can be adjusted independently. The radials remain connected when switching bands.</string>
+    <string name="handbook_triband_ground_plane_drawbacks">Three radial sets need space. Each network needs tuning and both switch poles must operate together. Coil and contact losses matter especially at high RF currents.</string>
+    <string name="handbook_triband_ground_plane_pages">Volume 1, § 19.5.2, pp. 383–384, figs. 19.50–19.51</string>
+    <string name="handbook_triband_ground_plane_wikipedia">Wikipedia, “Antenna tuner,” matching at the antenna feed point</string>
+    <string name="handbook_triband_ground_plane_geometry">A is the whip. S₁ connects it to the capacitor in the selected network. S₂ connects the coax center F to a tap on the same coil. Both switch poles are shown in the same position. The coil bottoms, coax shield and radials R share a common connection.</string>
+    <string name="handbook_triband_ground_plane_connections">Top view. Four radials per band spread from the common point. The longest set is for 20 m, the middle for 15 m and the shortest for 10 m. Rotate the sets relative to one another to distribute the wires around the base.</string>
+    <string name="handbook_triband_ground_plane_feed">The capacitor shifts the resonant frequency and the tap position changes the impedance seen by the feed line. The adjustments interact, so recheck resonance and SWR after moving a tap.</string>
+    <string name="handbook_triband_ground_plane_dimensions">The whip is 6–7 m long. Each branch has a variable capacitor with a 100 pF maximum and a separate tapped coil. A 15-turn air-core coil of thick silver-plated copper wire wound to a 40 mm diameter is a starting point for initial tests.</string>
+    <string name="handbook_triband_ground_plane_example">Example free-space starting lengths for one radial. A quarter wavelength is 5.28 m at 14.2 MHz, 3.54 m at 21.2 MHz and 2.63 m at 28.5 MHz. Adjust the actual lengths for height above ground and surroundings.</string>
+    <string name="handbook_triband_ground_plane_adjustment">Select the turn count, tap position and operating capacitance separately for each band on the assembled antenna.</string>
+    <string name="handbook_triband_ground_plane_step_one">Mount the whip on an insulator. Lay out the three radial sets, bond them at the base and verify tuning of each set at its intended frequency.</string>
+    <string name="handbook_triband_ground_plane_step_two">Assemble the three branches and check both switch poles. Connect an analyzer at the base between the common terminal and the selected tap. Tune the capacitor to frequency and adjust the tap for the feed-line impedance.</string>
+    <string name="handbook_triband_ground_plane_step_three">Repeat capacitor and tap adjustment on all three bands. Check SWR over the intended segments with the feed line connected. Switch bands with the transmitter unkeyed.</string>
+    <string name="handbook_triband_ground_plane_limits">The resonant segment can shift after changing the support, height or radial layout. The whip is a different fraction of a wavelength on each band, so the radiation pattern varies.</string>
+    <string name="handbook_triband_ground_plane_practical">Use high-Q coils with space between them to reduce mutual coupling. Secure the feed line to the support for connector strain relief and weatherproof the switch.</string>
+</resources>

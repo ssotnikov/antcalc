@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_three_bay_vhf_array_title">Three-bay antenna array for 145 MHz</string>
+    <string name="handbook_three_bay_vhf_array_summary">Three full-wave radiators with the middle bay fed</string>
+    <string name="handbook_three_bay_vhf_array_search">three bay 3 bay antenna array 145 mhz 2 m full wave middle bay feed broadside</string>
+    <string name="handbook_three_bay_vhf_array_illustration_description">Three horizontal radiators stacked vertically. Crossed lines connect the upper and lower bays to the middle bay, which takes the main feed.</string>
+    <string name="handbook_three_bay_vhf_array_artwork_caption">The feeder connects at the centre gap of the middle radiator. Conductors at both crosses pass one another with clearance.</string>
+    <string name="handbook_three_bay_vhf_array_intro">Three identical horizontal radiators roughly one wavelength long are stacked vertically. The main feeder connects to the middle radiator. Crossed two-wire lines feed the upper and lower bays from its terminals.</string>
+    <string name="handbook_three_bay_vhf_array_scenarios">Fixed 2 m operation with horizontal polarisation. Vertical stacking narrows the elevation pattern. The open array radiates broadside in both directions.</string>
+    <string name="handbook_three_bay_vhf_array_frequencies">Example for the 2 m band, around 145 MHz. Measure the installed array with its feeder and matching unit to determine usable bandwidth.</string>
+    <string name="handbook_three_bay_vhf_array_advantages">The symmetrical layout gives equal paths from the middle bay to both outer bays. Only one central feeder connection is needed.</string>
+    <string name="handbook_three_bay_vhf_array_drawbacks">The middle and outer radiators receive the signal through paths of different lengths. The pattern depends on electrical line length and actual matching. Full-wave radiator feed gaps carry high voltage and need clearance and insulation.</string>
+    <string name="handbook_three_bay_vhf_array_pages">Volume 2, § 24.1.1, pp. 73 and 75–76, figs. 24.2 and 24.6a.</string>
+    <string name="handbook_three_bay_vhf_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_three_bay_vhf_array_geometry">Front view. Two separate terminals sit in the centre of the middle bay. Crossed pairs run from them to the top and bottom. Breaks in the drawing mark crossings without electrical contact.</string>
+    <string name="handbook_three_bay_vhf_array_feed">In the ideal example the centre input is about one third of the impedance of one identical bay. With about 1100 Ω per bay, this gives about 367 Ω. Choose the feeder match from the measured impedance of the installed array.</string>
+    <string name="handbook_three_bay_vhf_array_dimensions">Bay spacing is λ/2, about 1.03 m at 145 MHz. Each radiator spans about λ times its element shortening factor.</string>
+    <string name="handbook_three_bay_vhf_array_spacing">With λ ≈ 2.07 m and a factor of 0.87, the approximate span is 1.80 m. The 0.87 value comes from the adjacent example using 20 mm tubing.</string>
+    <string name="handbook_three_bay_vhf_array_step_one">Install three identical split radiators horizontally at equal spacings. Support the arms away from the feed gaps.</string>
+    <string name="handbook_three_bay_vhf_array_step_two">Link the middle bay to the upper and lower bays with two identical crossed lines. Keep conductors separated at each crossing. Attach the feeder to the middle bay terminals.</string>
+    <string name="handbook_three_bay_vhf_array_step_three">Measure input impedance and SWR at the operating frequency. After matching, use a distant signal to verify the main lobe directions.</string>
+    <string name="handbook_three_bay_vhf_array_limits">The 367 Ω example assumes identical bays and impedance-preserving links at the design frequency. Nearby metal, a reflector or a spacing change requires another check.</string>
+    <string name="handbook_three_bay_vhf_array_practical">Compare the upper and lower line lengths and routing before installation. Use insulating stand-offs to keep the feeder clear of the radiators.</string>
+</resources>

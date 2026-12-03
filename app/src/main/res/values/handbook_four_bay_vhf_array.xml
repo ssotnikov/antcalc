@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_four_bay_vhf_array_title">Four-bay antenna array for 145 MHz</string>
+    <string name="handbook_four_bay_vhf_array_summary">Four full-wave elements with a central feed</string>
+    <string name="handbook_four_bay_vhf_array_search">four bay 4 bay antenna array 145 mhz 2 m full wave central feed broadside</string>
+    <string name="handbook_four_bay_vhf_array_illustration_description">Four horizontal radiators stacked vertically. The upper and lower pairs have crossed lines, and the feeder connects between the middle bays.</string>
+    <string name="handbook_four_bay_vhf_array_artwork_caption">Each horizontal bay has two arms. The two outer lines cross without electrical contact. The feeder taps the midpoint of the straight line between the middle bays.</string>
+    <string name="handbook_four_bay_vhf_array_intro">Four horizontal radiators roughly one wavelength long are stacked vertically. Each is driven at its centre gap. Crossed lines connect the bays in pairs, and the feeder connects symmetrically between the pairs.</string>
+    <string name="handbook_four_bay_vhf_array_scenarios">Fixed 2 m operation with horizontal polarisation. Stacking narrows the main lobe in elevation. The open array radiates broadside in both directions.</string>
+    <string name="handbook_four_bay_vhf_array_frequencies">The example uses a wavelength of 2.07 m, about 145 MHz. Measure the bandwidth with the phasing lines and feeder installed.</string>
+    <string name="handbook_four_bay_vhf_array_advantages">A central feed gives equal electrical path lengths to the upper and lower pairs. This reduces beam tilt that can occur with a bottom-fed arrangement.</string>
+    <string name="handbook_four_bay_vhf_array_drawbacks">The array needs a tall frame. Open lines are sensitive to moisture, nearby metal and changes in conductor spacing. Feedpoint voltage is high, so clearance and good insulation matter.</string>
+    <string name="handbook_four_bay_vhf_array_pages">Volume 2, § 24.1.1, pp. 73–74, figs. 24.2–24.3.</string>
+    <string name="handbook_four_bay_vhf_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_four_bay_vhf_array_geometry">Front view. The upper and lower conductor pairs cross with an air gap. The middle vertical line is straight, and the feeder terminals are halfway along it. Broadside lobes are perpendicular to the drawing.</string>
+    <string name="handbook_four_bay_vhf_array_feed">The two electrical quarter-wave sections of the middle line appear in parallel at the feedpoint. In the example each transforms about 550 Ω to 480 Ω. The required line impedance is about 514 Ω (rounded to about 510 Ω). The centre input is then about 240 Ω. Measure the actual input and match it as needed.</string>
+    <string name="handbook_four_bay_vhf_array_dimensions">145 MHz example. Tube diameter is 20 mm. With a shortening factor of 0.87, the full radiator spans about 1.80 m end to end.</string>
+    <string name="handbook_four_bay_vhf_array_spacing">Bay spacing is about half a wavelength, roughly 1 m. The middle line is electrically λ/2 long. Account for the actual line velocity factor and verify it after installation.</string>
+    <string name="handbook_four_bay_vhf_array_example">Each full-wave radiator in the example has an input resistance of about 1100 Ω. Two parallel inputs give about 550 Ω at each branch.</string>
+    <string name="handbook_four_bay_vhf_array_step_one">Build the frame and mount four identical horizontal elements at equal spacings. Keep the arm supports clear of the feed gaps.</string>
+    <string name="handbook_four_bay_vhf_array_step_two">Link the outer pairs with crossed lines and maintain clearance at the crossings. Connect the middle bays with an uncrossed line and tap its midpoint.</string>
+    <string name="handbook_four_bay_vhf_array_step_three">Measure input impedance and SWR on the installed array. Match the chosen feeder as necessary, then check beam direction with a distant signal.</string>
+    <string name="handbook_four_bay_vhf_array_limits">The impedances describe the worked example without a reflector. Adding a reflector changes each bay input and calls for another matching check.</string>
+    <string name="handbook_four_bay_vhf_array_practical">Keep the two connections symmetrical at the central tap. Route the balanced feeder on insulating stand-offs away from supports and elements.</string>
+</resources>

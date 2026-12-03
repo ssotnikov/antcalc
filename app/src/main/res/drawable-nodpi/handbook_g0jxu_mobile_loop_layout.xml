@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.0" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M153 14h-29q-9 0-9 9v61q0 9 9 9h72q9 0 9-9V23q0-9-9-9h-29" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M153 10v8m14-8v8m-11-9h8m-4-4v7" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M158 81a11 11 0 1 1 4 0v7m-4-7v7" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M157,93a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M160 96v11" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0.48" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M213 14h8m-4 0v79m-4 0h8" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M226.00,53.00L227.00,52.00L227.00,58.00M235.00,52.00L231.00,52.00L231.00,55.00L234.00,55.00L235.00,56.00L235.00,57.00L234.00,58.00L231.00,58.00M241.00,52.00L238.00,52.00L237.00,53.00L237.00,57.00L238.00,58.00L240.00,58.00L241.00,57.00L241.00,56.00L240.00,55.00L237.00,55.00M246.00,58.00L246.00,55.00L247.00,54.00L248.00,55.00L248.00,58.00M248.00,55.00L249.00,54.00L250.00,55.00L250.00,58.00M252.00,58.00L252.00,55.00L253.00,54.00L254.00,55.00L254.00,58.00M254.00,55.00L255.00,54.00L256.00,55.00L256.00,58.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M177.00,72.00L174.00,76.00L178.00,76.00M177.00,72.00L177.00,78.00M181.00,72.00L183.00,72.00L184.00,73.00L184.00,77.00L183.00,78.00L181.00,78.00L180.00,77.00L180.00,73.00L181.00,72.00M189.00,78.00L189.00,75.00L190.00,74.00L191.00,75.00L191.00,78.00M191.00,75.00L192.00,74.00L193.00,75.00L193.00,78.00M195.00,78.00L195.00,75.00L196.00,74.00L197.00,75.00L197.00,78.00M197.00,75.00L198.00,74.00L199.00,75.00L199.00,78.00" />
+</vector>

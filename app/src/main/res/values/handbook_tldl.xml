@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tldl_title">Top-loaded Delta Loop (TLDL)</string>
+    <string name="handbook_tldl_search">tldl w1dtv top-loaded delta loop capacitive load short loop 80m</string>
+    <string name="handbook_tldl_summary">Shortened triangular loop with a crosswise wire at its apex</string>
+    <string name="handbook_tldl_illustration_description">A vertical triangular loop in a valley. A transverse loading wire is connected at the apex. The feed line connects halfway along the right sloping side.</string>
+    <string name="handbook_tldl_intro">W1DTV’s vertical triangular loop has sides around a quarter wavelength long, giving a perimeter of roughly 0.75 λ. A wire connected to the apex and extending outside the loop plane supplies capacitive top loading. Feeding halfway along a sloping side gives predominantly vertical polarization.</string>
+    <string name="handbook_tldl_scenarios">Useful for 80 m HF operation where one high support is available and the lower span of a full-size loop is too wide. The top-loading wire needs space across the loop plane.</string>
+    <string name="handbook_tldl_frequencies">The stated dimensions apply to a 3.65 MHz design on 80 m. Other bands require scaling the geometry and then checking the result by measurement.</string>
+    <string name="handbook_tldl_advantages">The base is narrower than that of a conventional vertical Delta Loop of similar height. The closed loop needs no separate radial system.</string>
+    <string name="handbook_tldl_drawbacks">The loading wire needs additional supports. Resonance depends on its length and slope and on loop height above ground. Shortening it with a loading coil reduces bandwidth.</string>
+    <string name="handbook_tldl_pages">Volume 1, § 19.8.1, pp. 404–405, fig. 19.76</string>
+    <string name="handbook_tldl_article">Frank J. Witt, W1DTV. Top-loaded Delta Loop Antenna. Ham Radio, December 1978, pp. 58–61.</string>
+    <string name="handbook_tldl_artwork_caption">The illustration shows the version with a symmetrical top-loading wire.</string>
+    <string name="handbook_tldl_wikipedia">Wikipedia, “Loop antenna,” loop antennas</string>
+    <string name="handbook_tldl_geometry">Front view. The three sides have equal length. The two feed terminals divide the right sloping side at its midpoint. F marks the feed line and match. The transverse top wire points along the line of sight.</string>
+    <string name="handbook_tldl_connections">Side view. One wire forms the symmetrical top load and connects at its center to the apex. The loop appears edge-on at L. The ends of the transverse wire are electrically open and supported through insulators.</string>
+    <string name="handbook_tldl_feed">The reported feed resistance is about 130 Ω. A quarter-wave 75 Ω coax section, trimmed for its velocity factor, can match the loop to 50 Ω coax. A common-mode choke is useful at the feedpoint.</string>
+    <string name="handbook_tldl_dimensions">3.65 MHz example: each side is 20.55 m and the triangle is 17.8 m high. The feed is approximately 10.27 m from the apex along a sloping side.</string>
+    <string name="handbook_tldl_example">The drawing shows a top-loading wire about 12 m long. It can extend symmetrically to both sides or be pulled across the loop plane in one direction. Trim the final length for resonance.</string>
+    <string name="handbook_tldl_adjustment">In a separate 80 m example, a 32 µH coil reduced the top wire length by roughly half. Estimated SWR ≤ 2 bandwidths are about 290 kHz without the coil and 185 kHz with it.</string>
+    <string name="handbook_tldl_step_one">Raise the apex, tension the lower corners and level the base. Insulate the wire from the mast and leave spare length on the top load.</string>
+    <string name="handbook_tldl_step_two">Install the transverse wire and check resonance at operating height. Trim it from measurements while keeping the loop and guy positions constant.</string>
+    <string name="handbook_tldl_step_three">Measure the feed impedance. Connect the chosen match and sweep SWR across the intended band. Check the tune again after routing the final feed line.</string>
+    <string name="handbook_tldl_limits">The 3.65 MHz values describe Rothammel’s geometry. W1DTV reports a 3.825 MHz build with a one-sided loading wire. His article proposes the symmetrical option without measurement data. Results depend on surroundings and height, particularly when the base is close to ground.</string>
+    <string name="handbook_tldl_practical">Insulate the ends of the top wire and keep them clear of supports and nearby conductors. Adjust with the transmitter unkeyed.</string>
+</resources>

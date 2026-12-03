@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_emgl_dl2fa_title">DL2FA EMGL half-loop antenna</string>
+    <string name="handbook_emgl_dl2fa_search">emgl dl2fa wuertz wurtz groundplane half loop electro magnetic mesh counterpoise</string>
+    <string name="handbook_emgl_dl2fa_summary">Vertical half-loop over a mesh counterpoise</string>
+    <string name="handbook_emgl_dl2fa_illustration_description">A copper half-loop above a mesh counterpoise. The capacitor housing is at the left foot, with a coupling loop and connected feed line at the right foot.</string>
+    <string name="handbook_emgl_dl2fa_intro">A tunable HF antenna by Hans Würtz (DL2FA). A vertical copper arc and its bottom conductor form a circuit above a conductive mesh. A capacitor is inserted at one end of the arc. In the illustrated version, the coax feeds a coupling loop at the opposite end.</string>
+    <string name="handbook_emgl_dl2fa_scenarios">Vertically polarized HF operation at a site or on a flat roof with room for a broad conductive mesh. The tuning capacitor is adjusted when changing frequency.</string>
+    <string name="handbook_emgl_dl2fa_frequencies">Three documented sizes tune over 3.5–7.1 MHz, 7.0–14.5 MHz, and 14–30 MHz, respectively. Each range belongs to its own geometry. The bandwidth at one capacitor setting is much narrower.</string>
+    <string name="handbook_emgl_dl2fa_advantages">The low radiator can be mounted close to a conductive surface. Retuning the capacitor lets one build cover several bands.</string>
+    <string name="handbook_emgl_dl2fa_drawbacks">Lower bands require considerable space for the mesh. Joint and capacitor losses materially affect efficiency. The capacitor develops high RF voltage during transmission.</string>
+    <string name="handbook_emgl_dl2fa_pages">Volume 2, § 20.3, pp. 19–21, figs. 20.9–20.10, table 20.3</string>
+    <string name="handbook_emgl_dl2fa_artwork_caption">EMGL on a flat roof with inductive coupling. The capacitor sits at the left foot of the arch, with the coupling loop and feed line at the right.</string>
+    <string name="handbook_emgl_dl2fa_wikipedia">Wikipedia, “Antenna types,” half-loops over a conducting surface</string>
+    <string name="handbook_emgl_dl2fa_publication">Hans Würtz, DL2FA. Die elektrisch-magnetische Groundplane-Loop (EMGL). CQ DL, no. 5, 1983, pp. 224–225.</string>
+    <string name="handbook_emgl_dl2fa_radcom">RadCom, August 1983, “The groundplane loop,” figs. 4–5, feed arrangements and a practical DL2FA build.</string>
+    <string name="handbook_emgl_dl2fa_geometry">The arc stands vertically above the mesh. The bottom conductor joins both feet and electrically bonds to the mesh. The capacitor interrupts the arc at the left end, with the coupling loop at the right.</string>
+    <string name="handbook_emgl_dl2fa_connections">In the inductively coupled version, the coax center and shield connect to the small loop terminals. Coupling is adjusted by changing the loop shape. Capacitive coupling and gamma-match versions are also documented.</string>
+    <string name="handbook_emgl_dl2fa_feed">The illustrated arrangement uses 50-ohm coax and a separate coupling turn. Set resonance with the tuning capacitor, then check the match by measuring SWR.</string>
+    <string name="handbook_emgl_dl2fa_dimensions">For the 7.0–14.5 MHz version, the copper arc is 4.2 m long, the bottom conductor is 2.67 m long, and the coupling loop perimeter is 1.68 m. The listed capacitance range is 184–43 pF.</string>
+    <string name="handbook_emgl_dl2fa_example">The corresponding dimensions are 8.4, 5.35 and 3.36 m for 3.5–7.1 MHz, and 2.1, 1.34 and 0.84 m for 14–30 MHz. The documented build uses 10 mm copper tubing and coupling-loop wire of at least 2 mm diameter.</string>
+    <string name="handbook_emgl_dl2fa_adjustment">For example, a 4.2 m semicircular arc has a calculated span of 2 × 4.2 / π ≈ 2.67 m. The mesh counterpoise should extend well beyond the half-loop footprint.</string>
+    <string name="handbook_emgl_dl2fa_step_one">Bend the copper tube, mount the arc vertically and bond the bottom conductor to the mesh. Check electrical continuity at the mesh joints and along the bottom conductor.</string>
+    <string name="handbook_emgl_dl2fa_step_two">Fit a protected variable capacitor near one foot of the arc. Secure the small coupling loop near the opposite foot and connect the feed line.</string>
+    <string name="handbook_emgl_dl2fa_step_three">Find resonance at low power, then adjust the coupling-loop shape for the required match. Recheck resonance and record the operating capacitor settings.</string>
+    <string name="handbook_emgl_dl2fa_limits">Performance depends on the counterpoise size, material and joints, the ground and nearby objects. Measure the operating bandwidth at a fixed tuning setting. Protect the capacitor from weather and access during transmission.</string>
+    <string name="handbook_emgl_dl2fa_practical">After installation, record the capacitor settings for the intended segments. Recheck them after changing the mesh, mounting or feed-line routing.</string>
+</resources>

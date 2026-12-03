@@ -2,7 +2,7 @@
 <resources>
     <string name="handbook_slim_jim_summary">Folded radiator and matching stub</string>
     <string name="handbook_slim_jim_search">SlimJim folded stub</string>
-    <string name="handbook_slim_jim_illustration_description">A copper Slim Jim against sandstone cliffs. The legs join at the top and bottom, with a gap in the right leg.</string>
+    <string name="handbook_slim_jim_illustration_description">Slim Jim against a canyon. The right-hand gap is visible, with two feed taps above the bottom short.</string>
     <string name="handbook_slim_jim_intro">A vertical antenna with a folded half-wave radiator and a quarter-wave matching stub. The upper bridge and the gap in one leg distinguish it from a conventional J-pole.</string>
     <string name="handbook_slim_jim_scenarios">Use it for local VHF contacts and repeater operation. A twin-lead version rolls up for portable use, while a tubular build can be fixed to a nonconductive support.</string>
     <string name="handbook_slim_jim_frequencies">Common builds are sized for 145 MHz on 2 m or 435 MHz on 70 cm. Fred Judd also published a separate 28 MHz design for 10 m. Choose dimensions and materials for the particular build.</string>
@@ -25,4 +25,5 @@
     <string name="handbook_slim_jim_judd_hf">Fred Judd (G2BCX). Slim Jim for 28 MHz, Practical Wireless, November 1980</string>
     <string name="handbook_slim_jim_du1anv">Jose I. Calderon (DU1ANV). Build the Slim JIM Antenna, wire construction dimensions</string>
     <string name="handbook_slim_jim_huggins">John Huggins. Slim Jim vs. Traditional J-pole Antenna, measurements and modelling</string>
+    <string name="handbook_slim_jim_artwork_caption">The feed taps on the two stub legs are shown in the diagram below.</string>
 </resources>

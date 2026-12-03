@@ -13,7 +13,7 @@
     <string name="handbook_long_backfire_feed">Питается только активный вибратор. Для выбранного варианта измерьте импеданс с обоими отражателями и директорами на месте, затем подберите симметрирование и согласование. Положение узла питания и прокладку коаксиала учитывают в модели.</string>
     <string name="handbook_long_backfire_limits">Габариты в долях λ дают стартовую геометрию. Усиление, боковые лепестки и согласование проверяют по полной модели или измерениям с обоими отражателями и опорой.</string>
     <string name="handbook_long_backfire_practical">У длинного варианта между отражателями находится протяженная директорная или другая структура поверхностной волны. В короткой двухзеркальной антенне расстояние между отражателями порядка половины длины волны, и схема питания рассматривается отдельно.</string>
-    <string name="handbook_long_backfire_illustration_description">Длинная двухзеркальная антенна над Саяно-Шушенским водохранилищем.</string>
+    <string name="handbook_long_backfire_illustration_description">Длинная Backfire с большим сетчатым отражателем, тремя директорами, вибратором и малым трехстержневым отражателем.</string>
     <string name="handbook_long_backfire_pages">Том 2, § 26.3.1, с. 139–140, рис. 26.16.</string>
     <string name="handbook_long_backfire_wikipedia">Википедия, «Backfire-Antenne», устройство и направление излучения</string>
     <string name="handbook_long_backfire_study">Г. Киров и Х. Христов, Study of backfire antennas, устройство и варианты питания</string>

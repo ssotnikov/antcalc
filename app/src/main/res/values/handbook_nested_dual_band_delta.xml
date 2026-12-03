@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_nested_dual_band_delta_title">Nested dual-band Delta Loop for 15 and 10 m</string>
+    <string name="handbook_nested_dual_band_delta_search">nested dual band delta loop triangle 15 10 21 28 gamma reflector</string>
+    <string name="handbook_nested_dual_band_delta_summary">A 10 m wire loop suspended inside the 15 m structural triangle</string>
+    <string name="handbook_nested_dual_band_delta_illustration_description">Two nested triangles at each end of the boom above a lake in the Scottish Highlands.</string>
+    <string name="handbook_nested_dual_band_delta_intro">Directional antenna for 15 and 10 m with two parallel groups of inverted triangles. One end of the boom carries two driven loops and the other carries two passive reflectors. In each group, the rigid outer 15 m loop supports a smaller 10 m loop made from stranded copper. Three dielectric cords hold the smaller loop.</string>
+    <string name="handbook_nested_dual_band_delta_scenarios">For fixed directional HF operation on two upper bands from one mast. A rotatable installation needs a stiff boom and clearance for the upper loop corners.</string>
+    <string name="handbook_nested_dual_band_delta_frequencies">The 15 and 10 m amateur bands. The example geometry uses 21.20 and 28.50 MHz. With feed at the lower apex, the main polarization is horizontal.</string>
+    <string name="handbook_nested_dual_band_delta_advantages">Shared tubular supports hold both loop pairs on one boom. Separate feed lines give independent access to each band for checking the match.</string>
+    <string name="handbook_nested_dual_band_delta_drawbacks">The boom is subject to twisting. Inspect the cords and suspension points after strong wind. A change in one loop’s sag or geometry can affect the tuning of the other.</string>
+    <string name="handbook_nested_dual_band_delta_pages">Volume 1, §§ 15.4.5 and 18.10.1, pp. 270–271 and 337–338, figs. 15.24 and 18.61, table 15.4.</string>
+    <string name="handbook_nested_dual_band_delta_wikipedia">Wikipedia, “Loop antenna,” resonant loops and polarization</string>
+    <string name="handbook_nested_dual_band_delta_geometry">Both groups are shown face-on in this schematic. A marks driven loops and R reflectors. Outer loops are for 15 m and inner loops are for 10 m. Thin lines show dielectric cords. The planes are parallel in the actual installation, and the boom joins the lower apices.</string>
+    <string name="handbook_nested_dual_band_delta_connections">At left is the lower junction of the outer driven element. The gamma rod runs beside one tube and is bonded to it at its far end. The coax feeds it through series capacitance, with the shield bonded to the lower loop junction. The inner loop’s separate coax feed at its gap is shown on the right.</string>
+    <string name="handbook_nested_dual_band_delta_feed">The 15 m loop uses a gamma match. The 10 m loop is fed at the gap in its lower apex. Run two separate coaxial lines. Support the 10 m coax on an insulating attachment so its weight does not pull on the wire loop and it cannot rub against the gamma match.</string>
+    <string name="handbook_nested_dual_band_delta_dimensions">For the dual-band arrangement, space the driven loops and reflectors 2.00–2.50 m apart. The initial angle between the sloping sides is about 75°. Each outer frame uses two light metal tubes and a top wire.</string>
+    <string name="handbook_nested_dual_band_delta_example">Example for 15 / 10 m. Driven-loop top sides are 5.47 / 4.07 m and each sloping side is 4.49 / 3.34 m. Reflector top sides are 5.61 / 4.18 m and each sloping side is 4.60 / 3.42 m.</string>
+    <string name="handbook_nested_dual_band_delta_adjustment">Driven-loop perimeters are 14.45 / 10.75 m and reflector perimeters 14.81 / 11.02 m. These are finished loop dimensions. Allow for fastenings and feed-point hardware when cutting the conductors.</string>
+    <string name="handbook_nested_dual_band_delta_step_one">Assemble the two rigid 15 m loops with their top wires, align the planes and fasten their lower apices to a stiff boom.</string>
+    <string name="handbook_nested_dual_band_delta_step_two">Suspend the 10 m loops on short dielectric cords. Use small insulators at the top corners to prevent the stranded conductor chafing the cord.</string>
+    <string name="handbook_nested_dual_band_delta_step_three">Fit the 15 m gamma network and the separate 10 m feed. Check each input match in the installed position. After changing sag, perimeter or the gamma strap position, recheck both bands.</string>
+    <string name="handbook_nested_dual_band_delta_limits">The listed dimensions are starting values. Input impedance, SWR and directivity depend on loop coupling, the installation and height above ground. SWR alone does not determine rear suppression.</string>
+    <string name="handbook_nested_dual_band_delta_practical">Label both ends of each feed line. Before raising the antenna, check that both inner triangles have even tension and clear the outer frames.</string>
+</resources>

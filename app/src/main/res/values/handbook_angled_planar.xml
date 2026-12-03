@@ -4,7 +4,7 @@
     <string name="handbook_angled_planar_title">Angled planar dipole</string>
     <string name="handbook_angled_planar_search">angled planar dipole bent bow tie simplified horn DL1FQ DL6MH</string>
     <string name="handbook_angled_planar_summary">Two triangular mesh panels angled in plan</string>
-    <string name="handbook_angled_planar_illustration_description">Two triangular mesh panels with a common feed above a forested valley in the Harz mountains.</string>
+    <string name="handbook_angled_planar_illustration_description">Two vertical mesh panels on a terrace, seen from above and to one side to show their angle in plan.</string>
     <string name="handbook_angled_planar_intro">Two flat triangular arms stand vertically and are angled towards one another in plan. Their adjacent tips form the balanced feed. The panel angle affects how radiation is distributed across bearings.</string>
     <string name="handbook_angled_planar_scenarios">For fixed broadband receive installations and experiments with VHF directivity. Size and aim the antenna for the frequencies needed. For transmission, verify the match, feed hardware and its power rating separately.</string>
     <string name="handbook_angled_planar_frequencies">Published examples cover around 60 MHz, FM broadcasting near 90 MHz and the 2 m band. UHF suitability depends on the design. The DL6MH version with 3 m sides proved unsuitable on 70 cm.</string>
@@ -23,4 +23,5 @@
     <string name="handbook_angled_planar_step_three">Check input impedance and reception across several bearings and frequencies. Repeat after moving the antenna or changing the panel angle.</string>
     <string name="handbook_angled_planar_limits">Directivity varies with frequency. At around 60 MHz the published example was nearly omnidirectional in azimuth. Gain data at other frequencies apply to the tested setup and should be verified on a replica.</string>
     <string name="handbook_angled_planar_practical">Both panels connect to the feed and act as arms of one dipole. A corner-reflector antenna instead places a separate driven element in front of passive angled panels.</string>
+    <string name="handbook_angled_planar_artwork_caption">Measure the angle between the panels in a top view. It differs from each triangle’s apex angle, although both are 60° in this example.</string>
 </resources>

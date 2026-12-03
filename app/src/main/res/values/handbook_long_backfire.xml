@@ -13,7 +13,7 @@
     <string name="handbook_long_backfire_feed">Only the driven dipole is fed. Measure its impedance with both reflectors and all directors mounted, then choose balancing and matching as needed. Include the feed position and coax routing in the model.</string>
     <string name="handbook_long_backfire_limits">Wavelength ratios provide starting dimensions. Verify gain, sidelobes and impedance match using a complete model or measurements that include both reflectors and the mount.</string>
     <string name="handbook_long_backfire_practical">The long version has an extended director or other surface-wave structure between reflectors. The short backfire uses a spacing around half a wavelength and has a separate feed design.</string>
-    <string name="handbook_long_backfire_illustration_description">A long backfire antenna above the Sayano-Shushenskoye Reservoir.</string>
+    <string name="handbook_long_backfire_illustration_description">Long Backfire with a large mesh reflector, three directors, a driven element and a small three-rod reflector.</string>
     <string name="handbook_long_backfire_pages">Vol. 2, § 26.3.1, pp. 139–140, Fig. 26.16.</string>
     <string name="handbook_long_backfire_wikipedia">Wikipedia, “Backfire-Antenne”, geometry and beam direction</string>
     <string name="handbook_long_backfire_study">G. Kirov and H. Hristov, Study of backfire antennas, geometry and feed variants</string>

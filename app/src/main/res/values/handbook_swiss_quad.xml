@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_swiss_quad_title">HB9CV Swiss Quad</string>
+    <string name="handbook_swiss_quad_search">Swiss Quad Baumgartner HB9CV driven loops</string>
+    <string name="handbook_swiss_quad_summary">Two driven loops mounted on a common mast</string>
+    <string name="handbook_swiss_quad_intro">A directional antenna by Rudolf Baumgartner, HB9CV. Both nearly parallel loops, each roughly one wavelength around, are driven. The centers of the upper and lower tubes bend inward to two shared mounting points on the mast.</string>
+    <string name="handbook_swiss_quad_scenarios">For directional HF contacts from a rotatable mast and fixed directional VHF operation. VHF loops can be made entirely from tubing or rod.</string>
+    <string name="handbook_swiss_quad_frequencies">HF versions cover 40, 20, 15, and 10 m. A 145 MHz VHF version was documented. Size and match each design for one operating band.</string>
+    <string name="handbook_swiss_quad_advantages">Both loops receive power. The bends let the loops attach directly to the mast, avoiding separate spreaders and a boom.</string>
+    <string name="handbook_swiss_quad_drawbacks">The mast reaches the upper mounting point. Accurate bends, reliable joints, and feed adjustment after installation are needed.</string>
+    <string name="handbook_swiss_quad_geometry">Oblique view. The loops have equally tall vertical sides. The horizontal conductors provide the difference in perimeter. The feed is shown at the lower junction.</string>
+    <string name="handbook_swiss_quad_connections">Top view. The bends meet at the mast. The arrow points toward the smaller front loop. Spacing is measured between the planes of the straight sections.</string>
+    <string name="handbook_swiss_quad_feed">The loops are connected in opposite phase. Different perimeters and mutual coupling add a current phase shift. The original design uses a double gamma match for coax or a double T-match for balanced line.</string>
+    <string name="handbook_swiss_quad_limits">Connection to a metal mast depends on the voltage node and the actual mounting arrangement. Where a clamp is displaced from the node, check the insulation specified for that mount.</string>
+    <string name="handbook_swiss_quad_practical">If the match is good but rear rejection is weak, check the position of the smaller loop and the wiring to both loops. Evaluate directivity with pattern or signal measurements.</string>
+    <string name="handbook_swiss_quad_illustration_description">The two loops of a Swiss Quad antenna on a mast above an Alpine valley</string>
+    <string name="handbook_swiss_quad_pages">Volume 1, § 15.4.4, pp. 266–268, figs. 15.17–15.19, table 15.3</string>
+    <string name="handbook_swiss_quad_wikipedia">Wikipedia, “Quad antenna”, History — where Baumgartner’s design fits among loop antennas</string>
+    <string name="handbook_swiss_quad_patent">Rudolf Baumgartner, HB9CV. Patent CH384644A — mounting and feed arrangements (figs. 6–11)</string>
+    <string name="handbook_swiss_quad_baumgartner">R. A. Baumgartner, HB9CV. The Swiss Quad Beam Aerial. RSGB Bulletin, June 1964, pp. 358–361 — dimensions and tuning</string>
+    <string name="handbook_swiss_quad_dimensions">Baumgartner’s starting proportions. Rear loop about 1.148 λ, front loop 1.092 λ. His suggested spacing between the straight sections is 0.075–0.10 λ.</string>
+    <string name="handbook_swiss_quad_example">Example at 21.20 MHz. Wavelength is about 14.14 m. These factors give perimeters of about 16.23 and 15.44 m and spacing of 1.06–1.41 m.</string>
+    <string name="handbook_swiss_quad_results">Measure perimeter along the conductor, including bends. Dividing by four does not give the width. Construction also requires the height and bend dimensions.</string>
+    <string name="handbook_swiss_quad_step_one">Bend the central sections of the four horizontal conductors inward by about 45°. Preserve loop symmetry and the intended difference in perimeter.</string>
+    <string name="handbook_swiss_quad_step_two">Secure the upper and lower junctions. Verify insulation and continuity for the chosen clamp design. Assemble the matching network with accessible taps.</string>
+    <string name="handbook_swiss_quad_step_three">Find resonance at working height, then adjust the taps using SWR. Compare forward and rear signal levels under the same conditions.</string>
+</resources>

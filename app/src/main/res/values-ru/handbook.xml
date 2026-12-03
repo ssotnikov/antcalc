@@ -2,6 +2,22 @@
 <resources>
     <string name="antenna_handbook_title">Справочник антенн</string>
     <string name="antenna_handbook_dipole_title">Полуволновый диполь</string>
+    <string name="handbook_bookmarks">Закладки</string>
+    <string name="handbook_bookmarks_empty_count">Пока нет закладок</string>
+    <string name="handbook_bookmarks_empty_hint">Откройте карточку антенны и нажмите «Добавить в закладки».</string>
+    <string name="handbook_bookmark_add">Добавить в закладки</string>
+    <string name="handbook_bookmark_remove">Удалить из закладок</string>
+    <string name="handbook_bookmark_added">Добавлено в закладки</string>
+    <string name="handbook_bookmark_removed">Удалено из закладок</string>
+    <string name="handbook_bookmark_restored">Закладка восстановлена</string>
+    <string name="handbook_bookmark_error">Не удалось обновить закладки</string>
+    <string name="handbook_bookmark_undo">Отменить</string>
+    <plurals name="handbook_bookmarks_count">
+        <item quantity="one">%d конструкция</item>
+        <item quantity="few">%d конструкции</item>
+        <item quantity="many">%d конструкций</item>
+        <item quantity="other">%d конструкции</item>
+    </plurals>
     <string name="handbook_search">Поиск по названию</string>
     <string name="handbook_family">Семейство</string>
     <string name="handbook_band">Диапазон</string>
@@ -14,6 +30,7 @@
     <string name="handbook_broadband">Широкополосные</string>
     <string name="handbook_special">Приемные и специальные</string>
     <string name="handbook_all_bands">Все диапазоны</string>
+    <string name="handbook_lf_mf">ДВ и СВ</string>
     <string name="handbook_hf">КВ</string>
     <string name="handbook_vhf">УКВ (VHF)</string>
     <string name="handbook_uhf">ДМВ (UHF)</string>
@@ -75,4 +92,8 @@
     <string name="handbook_dipole_advantages">Простая конструкция, равные плечи, удобная подстройка длиной.</string>
     <string name="handbook_gp_drawbacks">Нужно место для противовесов. Их асимметрия, мачта и близкий металл влияют на диаграмму и согласование.</string>
     <string name="handbook_dipole_drawbacks">На нижних КВ-диапазонах нужен большой пролет. Форму диаграммы и импеданс меняет окружение, а при питании коаксиалом может понадобиться токовый дроссель.</string>
+    <string name="handbook_family_count">%1$s (%2$d)</string>
+    <string name="handbook_reset_family">Сбросить семейство</string>
+    <string name="handbook_reset_band">Сбросить диапазон</string>
+    <string name="handbook_reset_use">Сбросить назначение</string>
 </resources>

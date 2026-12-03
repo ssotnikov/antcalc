@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_trap_vertical_title">Dual-band trap vertical</string>
+    <string name="handbook_trap_vertical_search">trap vertical ground plane 80 40 20 monopole parallel resonator</string>
+    <string name="handbook_trap_vertical_summary">Two radiator sections, one trap and ground-level feed</string>
+    <string name="handbook_trap_vertical_illustration_description">A vertical radiator on an open heather moor. One trap separates the sections, and the feed line runs along the ground from the base.</string>
+    <string name="handbook_trap_vertical_intro">The vertical radiator has two sections joined by a trap, a parallel inductor-capacitor circuit. On the higher band, the trap presents a high impedance and the lower section does most of the radiating. On the lower band, the trap is inductive and both sections contribute.</string>
+    <string name="handbook_trap_vertical_scenarios">Fixed, vertically polarized HF operation on two bands. Allow room for ground radials and provide support or engineered guys for the tall radiator.</string>
+    <string name="handbook_trap_vertical_frequencies">The 80/40 m build operates around 3.5 and 7 MHz. The 40/20 m build operates around 7 and 14 MHz. The second version uses different dimensions and trap values.</string>
+    <string name="handbook_trap_vertical_advantages">One vertical radiator and one feed line cover two bands without manual switching.</string>
+    <string name="handbook_trap_vertical_drawbacks">The 80/40 m version is nearly 17 m tall. Losses in the trap and radial system affect efficiency. Verify both operating bands after assembly.</string>
+    <string name="handbook_trap_vertical_pages">Volume 1, § 19.5.4, pp. 391–392, fig. 19.61 / Volume 1, § 10.2.7, pp. 184–189, trap operation</string>
+    <string name="handbook_trap_vertical_article">Chester Buchanan, W3DZZ. The Multimatch Antenna System, QST, March 1955. Trap operation in a dipole.</string>
+    <string name="handbook_trap_vertical_wikipedia">Wikipedia, “LC circuit,” parallel resonance</string>
+    <string name="handbook_trap_vertical_geometry">L₁ and L₂ label the lower and upper radiator lengths. L and C are the inductor and capacitor in one trap. F is the coaxial feed line. The drawing is schematic.</string>
+    <string name="handbook_trap_vertical_feed">Connect the 50 Ω coax center conductor to the insulated radiator base and the shield to the radial hub. Measure the input impedance at that point after installation.</string>
+    <string name="handbook_trap_vertical_dimensions">80/40 m example. Lower section 10.07 m, upper section 6.71 m, total 16.78 m. Trap: 8.3 µH in parallel with 60 pF. The standalone circuit resonates at about 7.13 MHz by calculation.</string>
+    <string name="handbook_trap_vertical_example">40/20 m example. Lower section 5.08 m, upper section 3.20 m, total 8.28 m. Trap: 4.7 µH in parallel with 27 pF. The standalone circuit resonates at about 14.13 MHz by calculation.</string>
+    <string name="handbook_trap_vertical_adjustment">The trap frequencies are calculated from nominal L and C. Coil self-capacitance, mounting and housing shift resonance, so measure the completed trap separately.</string>
+    <string name="handbook_trap_vertical_step_one">Choose the band pair and build the corresponding trap. Check resonance with a loosely coupled analyzer and the housing fitted.</string>
+    <string name="handbook_trap_vertical_step_two">Support both sections. Insulate the radiator base from the radial hub. Provide strain relief for the trap terminals and the coax connector.</string>
+    <string name="handbook_trap_vertical_step_three">Measure impedance and SWR on both bands. Use the lower section mainly to adjust the higher band and the upper section to adjust the lower band. Recheck both after each change.</string>
+    <string name="handbook_trap_vertical_limits">The published example estimates radiation resistance at about 36 Ω. Input resistance includes loss resistance as well. SWR near 1 alone does not demonstrate high efficiency.</string>
+    <string name="handbook_trap_vertical_practical">Weatherproof the trap and allow adequate RF voltage margin for the capacitor and insulation. Keep the tall structure and its possible fall zone away from power lines.</string>
+</resources>

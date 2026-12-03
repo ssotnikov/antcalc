@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w4kfc_dual_band_yagi_title">W4KFC dual-band Yagi</string>
+    <string name="handbook_w4kfc_dual_band_yagi_search">W4KFC Vic Clark dual-band Yagi five elements shared reflector director 15 10 meters</string>
+    <string name="handbook_w4kfc_dual_band_yagi_summary">Five elements for 15 and 10 m with one shared parasitic element</string>
+    <string name="handbook_w4kfc_dual_band_yagi_intro">Vic Clark’s W4KFC antenna combines two three-element Yagis on one boom. The middle tube acts as a director on 15 m and as a reflector on 10 m. Each band has its own gamma-matched driven element.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_scenarios">For fixed directional contacts on 15 and 10 m using one rotator and mast. The main beam points the same way on both bands.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_frequencies">The 15 and 10 m amateur bands, around 21 and 28 MHz. Choose the portions of interest and verify usable bandwidth after installation.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_advantages">The shared parasitic element reduces the count to five tubes. Separate driven elements let each input match be adjusted on its own.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_drawbacks">The shared element affects both bands. Its length is a compromise, so after changing dimensions, check matching and directivity on both bands. The outer element axes are 6.05 m apart.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_geometry">Top view. From left to right: 15 m reflector, 15 m driven element, shared parasitic element, 10 m driven element and 10 m director. Dots mark the feeds and the arrow points forward.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_connections">The 15 m gamma match is on the left and the 10 m match on the right. Each coax center conductor feeds a gamma rod through a series capacitor. The shield connects at the corresponding driven element’s center. A shorting bar connects the gamma rod to the driven element.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_feed">Feed the two driven elements with separate coaxial lines. For a single line, mount a coaxial relay at the antenna to select the driven element. Adjust the shorting bar and series capacitance on each gamma match.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_limits">The SWR minimum helps set the input match. Check directivity and front-to-back ratio separately on each band.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_practical">Save both SWR traces and the shorting-bar positions. If you use a relay, recheck both positions through the common feed line.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_illustration_description">A mast-mounted W4KFC dual-band Yagi above vineyards</string>
+    <string name="handbook_w4kfc_dual_band_yagi_pages">Volume 1, § 18.8.3, pp. 321–322, fig. 18.40. The rear and shared element roles were checked against the descriptions by Rothammel and by Orr and Cowan.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the driven element, reflector and directors</string>
+    <string name="handbook_w4kfc_dual_band_yagi_orr_handbook">William I. Orr, W6SAI, Stuart D. Cowan, W2LX. Beam Antenna Handbook, fig. 16 — shared parasitic element and W4KFC feed</string>
+    <string name="handbook_w4kfc_dual_band_yagi_dimensions">The distance between the outside element axes is 6.05 m. Positions from the rear: 0 / 1.45 / 3.45 / 4.50 / 6.05 m.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_example">Element lengths in the same order are 7.27 / 6.83 / 6.40 / 5.03 / 4.57 m, measured tip to tip.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_results">When substituting tubing, account for its diameters and the boom mounting method. Confirm gamma-match dimensions by measuring the assembled antenna.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_one">Mark five axes from the rear reflector. Assemble elements with equal halves and mount them in one plane.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_two">Fit gamma matches to the second and fourth elements. Connect the feed lines or relay and verify which input serves each band.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_step_three">Adjust SWR independently on 15 and 10 m at operating height. After changing the length or position of the shared element, repeat measurements on both bands and check rear rejection.</string>
+    <string name="handbook_w4kfc_dual_band_yagi_artwork_caption">The feed diagram below shows the two gamma rods and their shorting straps to the corresponding driven elements.</string>
+</resources>

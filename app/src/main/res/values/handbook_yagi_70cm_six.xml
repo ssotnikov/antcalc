@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_70cm_six_title">Six-element Yagi for 70 cm</string>
+    <string name="handbook_yagi_70cm_six_summary">Folded dipole and four short directors with unequal spacing</string>
+    <string name="handbook_yagi_70cm_six_search">yagi uda six 6 element 70 cm 435 mhz uhf 240 ohm</string>
+    <string name="handbook_yagi_70cm_six_illustration_description">A six-element Yagi with a long reflector, folded dipole and four directors. The coax follows the boom and runs down the mast.</string>
+    <string name="handbook_yagi_70cm_six_artwork_caption">The first director sits close to the driven element. The coax runs from the feed box to the mast behind the reflector.</string>
+    <string name="handbook_yagi_70cm_six_intro">A directional antenna for the 70 cm band. A long reflector sits behind the folded dipole and four directors sit in front. The first director is only 30 mm from the dipole axis. The other director spacings increase toward the front.</string>
+    <string name="handbook_yagi_70cm_six_scenarios">Directional contacts and reception on 70 cm. A roughly 0.6 m boom suits portable or fixed mounting. Align the elements with the other station’s polarization.</string>
+    <string name="handbook_yagi_70cm_six_frequencies">The 70 cm band. The matching loop example uses 435 MHz. Measure SWR with the feed assembly installed to establish the usable bandwidth.</string>
+    <string name="handbook_yagi_70cm_six_advantages">The original design is reported to deliver about 9 dBd gain and a 15 dB front-to-back ratio. Beamwidth is about 50° in the E plane and 63° in the H plane.</string>
+    <string name="handbook_yagi_70cm_six_drawbacks">The approximately 240 Ω balanced input needs matching to coax. The short spacing to the first director makes mounting accuracy important. At UHF, feeder loss and nearby metal can affect performance.</string>
+    <string name="handbook_yagi_70cm_six_pages">Volume 2, § 23.3.2, pp. 57–58, fig. 23.17.</string>
+    <string name="handbook_yagi_70cm_six_wikipedia">Wikipedia, “Yagi–Uda antenna,” roles of directors and reflector</string>
+    <string name="handbook_yagi_70cm_six_geometry">Top view. From the left: reflector, folded dipole and four directors. The feed gap is on the director-facing leg. The arrow shows the main beam direction.</string>
+    <string name="handbook_yagi_70cm_six_feed">Feed the antenna through a half-wave coaxial matching loop. For example, at 435 MHz with a cable velocity factor of 0.66, the calculated physical loop length is about 227 mm. Check SWR across the target band after installation.</string>
+    <string name="handbook_yagi_70cm_six_dimensions">End-to-end lengths are 473 mm for the reflector, 385 mm for the folded dipole, and 286, 276, 273 and 271 mm for the directors. The dipole has 40 mm between legs and 8 mm between terminals.</string>
+    <string name="handbook_yagi_70cm_six_spacing">Consecutive center-to-center spacings from the reflector are 104, 30, 85, 178 and 190 mm. Element diameter is 6–10 mm and metal boom diameter 15–25 mm.</string>
+    <string name="handbook_yagi_70cm_six_example">Example. Starting at the reflector axis, mark 0, 104, 134, 219, 397 and 587 mm. Add stock for mounts and end clearance.</string>
+    <string name="handbook_yagi_70cm_six_step_one">Mark the boom from the reflector axis. Center the rods and mount them perpendicular to the boom. Keep the four different director lengths in order.</string>
+    <string name="handbook_yagi_70cm_six_step_two">Mount the dipole, insulate both terminals from the boom and fit the matching loop. Check clearance to the first director, relieve strain at the connector and place the metal mast behind the reflector.</string>
+    <string name="handbook_yagi_70cm_six_step_three">In the operating position, sweep SWR across the target band. Use a distant signal to check the main beam direction while keeping polarization constant.</string>
+    <string name="handbook_yagi_70cm_six_limits">The values apply to the original element diameters and layout. Repeat measurements after changing mounting, diameters or feed line.</string>
+    <string name="handbook_yagi_70cm_six_practical">Before tightening the hardware, check that neither the feed enclosure nor its fasteners touch the first director. Route the feed line along the boom and support.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_switched_ground_plane_title">Multiband ground plane with switched loading coils</string>
+    <string name="handbook_switched_ground_plane_search">ground plane groundplane switched loading coils multiband vertical monopole whip</string>
+    <string name="handbook_switched_ground_plane_summary">One vertical whip, separate tuning for each band</string>
+    <string name="handbook_switched_ground_plane_illustration_description">A vertical whip on an insulated base. The tuning enclosure sits at the feed point, with radials spreading from a common terminal and the coax routed along the ground.</string>
+    <string name="handbook_switched_ground_plane_intro">One vertical whip operates on several HF bands in turn. A switch at the base selects the tuning network for the chosen band. A series coil compensates capacitive input reactance. A series capacitor compensates inductive reactance. The radial system provides the return path.</string>
+    <string name="handbook_switched_ground_plane_scenarios">Suited to fixed or temporary HF installations with space for one whip and a radial system. Select the corresponding switch position and check SWR when changing bands.</string>
+    <string name="handbook_switched_ground_plane_frequencies">HF. With a whip about 7 m long, 7.1 and 14.2 MHz are example frequencies to evaluate. The whip is physically about 0.17 and 0.33 wavelengths long there, respectively. Determine usable bands from measurements at the installation site.</string>
+    <string name="handbook_switched_ground_plane_advantages">One mast and one feed line serve several bands. Each band can be tuned individually, with the networks accessible at ground level.</string>
+    <string name="handbook_switched_ground_plane_drawbacks">Requires radials and a switch with reliable RF contacts. Heavy shortening increases the effect of loss and typically narrows bandwidth. Surroundings and radial routing affect tuning.</string>
+    <string name="handbook_switched_ground_plane_pages">Volume 1, § 19.5.1, pp. 380–383, figs. 19.46–19.49</string>
+    <string name="handbook_switched_ground_plane_wikipedia">Wikipedia, “Loading coil,” antenna applications</string>
+    <string name="handbook_switched_ground_plane_geometry">A is the whip on an insulated base. F is the coax. R denotes the radials bonded to the cable shield at their common terminal. The box contains the band switch and tuning components.</string>
+    <string name="handbook_switched_ground_plane_connections">Three possible positions connect the feed center F to the same whip A. The top branch adds L, the middle branch goes direct and the bottom branch adds C. The shield and radials R stay bonded. Add matching for each position as needed.</string>
+    <string name="handbook_switched_ground_plane_feed">Tuning for resonance brings reactance X to zero. Resistance R may still differ from 50 Ω. Use the measured R + jX to select a separate matching network, such as an L network.</string>
+    <string name="handbook_switched_ground_plane_dimensions">A 5–10 m whip can be evaluated across several HF bands. For a 7 m whip, a free-space quarter wavelength corresponds to about 10.7 MHz. Measure the actual resonance with the radials in place.</string>
+    <string name="handbook_switched_ground_plane_example">Tuning example. If the measured reactance at 7.1 MHz is −120 Ω, a series inductor of about 2.69 µH compensates it. If the remaining resistance is 10 Ω, an L network can match it to 50 Ω using about 0.45 µH in series and 897 pF in shunt on the feed side.</string>
+    <string name="handbook_switched_ground_plane_adjustment">The example shows the calculation from measured impedance. Choose component values for the actual whip and site. Repeat the impedance measurement with the switch and connections installed.</string>
+    <string name="handbook_switched_ground_plane_step_one">Mount the whip on an insulated base. Lay out the radials and bond them to the feed shield at the common terminal.</string>
+    <string name="handbook_switched_ground_plane_step_two">Measure the impedance at the base at the selected frequencies. Compensate reactance in each position and match the remaining resistance to the feed line if needed.</string>
+    <string name="handbook_switched_ground_plane_step_three">Check SWR over the intended operating segment for each position. Weatherproof the enclosure. Switch bands with the transmitter unkeyed.</string>
+    <string name="handbook_switched_ground_plane_limits">Shortening reduces radiation resistance. Low SWR after tuning can coexist with coil heating or loss in the radial system. Evaluate losses, bandwidth and tuning stability.</string>
+    <string name="handbook_switched_ground_plane_practical">Keep component leads short and allow mechanical clearance around coils. Repeat the measurements after relocation or changes to the radials.</string>
+</resources>

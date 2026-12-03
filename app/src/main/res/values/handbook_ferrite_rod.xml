@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_ferrite_rod_title">Ferrite rod receiving antenna</string>
+    <string name="handbook_ferrite_rod_search">ferrite antenna loopstick AM radio magnetic antenna direction finding</string>
+    <string name="handbook_ferrite_rod_summary">A coil on a ferrite rod for LF and MF reception</string>
+    <string name="handbook_ferrite_rod_intro">A coil on a ferrite rod responds to the magnetic component of the radio wave. The ferrite increases magnetic flux through the turns. Together with a capacitor, the coil forms an input circuit tuned to the station.</string>
+    <string name="handbook_ferrite_rod_scenarios">Built-in antenna in a portable radio, a rotatable external receiving unit, or a sensor for direction finding. Turning the rod can help find an orientation that weakens an interfering signal.</string>
+    <string name="handbook_ferrite_rod_frequencies">Longwave and medium wave are the main bands. The circuit is tuned for a particular segment. Shortwave reception requires ferrite and a winding suited to those frequencies.</string>
+    <string name="handbook_ferrite_rod_advantages">A small rod and winding fit inside a radio. A narrow resonance helps select the wanted part of the band, and distinct pattern nulls can reduce interference when the antenna is rotated.</string>
+    <string name="handbook_ferrite_rod_drawbacks">Tuning coverage is limited by the inductance and capacitance. Nearby metal, digital circuits, and long leads can degrade reception or detune the circuit. Two opposite nulls leave a directional ambiguity after a single measurement.</string>
+    <string name="handbook_ferrite_rod_geometry">Top view. The coil wraps around the rod. For typical ground-wave reception with the rod horizontal, the signal is weaker along the rod axis and stronger from the side. The arrows show the directions being compared.</string>
+    <string name="handbook_ferrite_rod_connections">The main winding L and adjustable capacitance C are connected in parallel. Some radios use a separate coupling winding on the same rod for the input stage or an external antenna.</string>
+    <string name="handbook_ferrite_rod_feed">Connect the circuit to a high-impedance input designed for a ferrite antenna, or use the coupling winding specified by the circuit. Heavy loading lowers Q. The total capacitance includes the input, leads and layout.</string>
+    <string name="handbook_ferrite_rod_limits">The formula describes resonance for known L and C. Sensitivity and usable bandwidth also depend on ferrite losses, coil Q and receiver loading.</string>
+    <string name="handbook_ferrite_rod_practical">Compare tuning with the enclosure closed and the electronics on. If reception suffers, temporarily move the rod outside the enclosure and check how the receiver’s own noise changes.</string>
+    <string name="handbook_ferrite_rod_illustration_description">Ferrite rod with a copper winding on a workbench beside a radio</string>
+    <string name="handbook_ferrite_rod_pages">Volume 2, § 29.2.2, pp. 208–209, fig. 29.6. Operating principle and pattern in § 28.4.1.</string>
+    <string name="handbook_ferrite_rod_wikipedia">Wikipedia, “Loop antenna,” Ferrite loop antenna section.</string>
+    <string name="handbook_ferrite_rod_an383">Silicon Laboratories. AN383 — input tuning and ferrite rod placement.</string>
+    <string name="handbook_ferrite_rod_dimensions">First measure the inductance of the coil on the chosen rod. Ferrite material, rod length and diameter, and winding position and dimensions matter. Moving the coil along the rod allows inductance adjustment.</string>
+    <string name="handbook_ferrite_rod_example">Example. With an inductance of 250 µH, resonance at 1 MHz takes about 101 pF of total capacitance, using C = 1 / ((2πf)² L).</string>
+    <string name="handbook_ferrite_rod_results">Subtract known stray capacitances from the total estimate to obtain a starting value for the capacitor. Check the result with the receiver input connected.</string>
+    <string name="handbook_ferrite_rod_step_one">Secure the rod in nonconductive mounts away from metal parts and digital circuits. Wind the coil on a former that can be moved for adjustment.</string>
+    <string name="handbook_ferrite_rod_step_two">Connect the coil and capacitor with short leads. Tune for peak signal or use a loosely coupled test loop, then check the band edges.</string>
+    <string name="handbook_ferrite_rod_step_three">Recheck tuning after fitting the assembly inside the enclosure. On a selected station, rotate the radio or rod about a vertical axis to compare peak reception and interference rejection.</string>
+</resources>

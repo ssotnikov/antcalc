@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_dl2rsx_title">DL2RSX six-element long Yagi</string>
+    <string name="handbook_yagi_dl2rsx_summary">Long-boom 2 m Yagi with an approximately 75 Ω feedpoint</string>
+    <string name="handbook_yagi_dl2rsx_search">yagi uda dl2rsx olaf oberrender 144 144.5 145 146 mhz 2 m six elements folded dipole</string>
+    <string name="handbook_yagi_dl2rsx_illustration_description">DL2RSX long Yagi with a reflector, narrow folded dipole and four directors. The feeder runs along the square boom and down the mast.</string>
+    <string name="handbook_yagi_dl2rsx_artwork_caption">The first director sits close to the dipole, with wider spacing between the remaining directors. The illustration shows on-boom rod mounting. The feeder runs down the mast.</string>
+    <string name="handbook_yagi_dl2rsx_intro">Olaf Oberrender’s long Yagi (DL2RSX) for the 2 m band. The reflector and folded dipole form the rear section. The first director sits near the driven element, with roughly 0.6 m between the following directors. The main beam points toward the directors.</string>
+    <string name="handbook_yagi_dl2rsx_scenarios">Directional 2 m operation, including CW and SSB around 144.5 MHz. A fixed installation needs a mount that supports the long boom and allows precise aiming.</string>
+    <string name="handbook_yagi_dl2rsx_frequencies">The base geometry covers 143.5–145.5 MHz with 144.5 MHz as the design target. For 144–146 MHz, use the alternative spacings and passive-element length corrections. Check SWR on the intended operating frequencies.</string>
+    <string name="handbook_yagi_dl2rsx_advantages">The original design is reported to deliver about 11 dBd gain and a 15 dB front-to-back ratio. An approximately 75 Ω input makes it possible to use widely available feed components.</string>
+    <string name="handbook_yagi_dl2rsx_drawbacks">The outer elements are more than 2.6 m apart. The design needs a rigid boom and accurate placement of the first director. Rod diameter and mounting method affect the required lengths of the passive elements.</string>
+    <string name="handbook_yagi_dl2rsx_pages">Volume 2, § 23.3.3, pp. 58–60, figs. 23.19–23.21, table 23.3.</string>
+    <string name="handbook_yagi_dl2rsx_wikipedia">Wikipedia, “Yagi–Uda antenna,” roles of directors and reflector</string>
+    <string name="handbook_yagi_dl2rsx_geometry">Top view. From the left: reflector, folded dipole and four directors. The director nearest the driven element provides the transition to the remaining directors. The arrow shows the main beam direction.</string>
+    <string name="handbook_yagi_dl2rsx_feed">The balanced input is approximately 75 Ω. With coax, choose an appropriate balun and measure SWR after installation. The folded dipole can be mounted through an insulator or bonded at the midpoint of its continuous leg.</string>
+    <string name="handbook_yagi_dl2rsx_dimensions">Base lengths are 1070 mm for the reflector and 975, 930, 920 and 915 mm for the directors. The folded dipole spans 1000 mm at 40 mm leg spacing or 980 mm at 50 mm. Use 8 or 10 mm dipole tubing and a 10 mm feed gap. The base passive elements are 8 mm and pass through a 22 × 22 × 1.2 mm boom.</string>
+    <string name="handbook_yagi_dl2rsx_spacing">Base spacings from the reflector are 510, 240, 615, 630 and 655 mm. Mark the axes at 0, 510, 750, 1365, 1995 and 2650 mm. The specifications list 2625 mm overall. Use the individual spacings for marking the boom.</string>
+    <string name="handbook_yagi_dl2rsx_example">Example for 144–146 MHz. Spacings of 507, 238, 611, 626 and 651 mm give marks at 0, 507, 745, 1356, 1982 and 2633 mm. Shorten every 8 mm passive element by 3 mm from its base length for through-boom mounting or by 6 mm for on-boom mounting. Select the driven-element length by leg spacing.</string>
+    <string name="handbook_yagi_dl2rsx_step_one">Choose the band segment, rod diameter and mounting method. Mark the axes from a common zero and apply the passive-element corrections for your configuration.</string>
+    <string name="handbook_yagi_dl2rsx_step_two">Center and fasten the rods. Build the folded dipole, insulate both feed terminals from the boom and secure the cable at the feed unit.</string>
+    <string name="handbook_yagi_dl2rsx_step_three">Sweep SWR with the antenna on its operating support. Use a distant signal to check the main beam direction and rear rejection.</string>
+    <string name="handbook_yagi_dl2rsx_limits">The corrections apply to the 22 mm square metal boom. In the base 143.5–145.5 MHz configuration, shorten each 8 mm passive element by 3 mm for on-boom mounting. For different rod diameters, use the correction for the chosen mounting method.</string>
+    <string name="handbook_yagi_dl2rsx_practical">Record rod diameters, mounts and actual spacings when checking a build. This helps identify marking errors separately from site and feeder effects.</string>
+</resources>

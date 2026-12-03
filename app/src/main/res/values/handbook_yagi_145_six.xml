@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_145_six_title">Six-element Yagi for 145 MHz</string>
+    <string name="handbook_yagi_145_six_summary">Folded dipole and four equal-length directors</string>
+    <string name="handbook_yagi_145_six_search">yagi uda 145 2 m 6 six element folded dipole 70 240 ohm</string>
+    <string name="handbook_yagi_145_six_illustration_description">A directional antenna with one reflector, a narrow folded dipole and four directors. The coax follows the boom and mast.</string>
+    <string name="handbook_yagi_145_six_artwork_caption">The illustration shows the approximately 70 Ω folded dipole with equal legs. The box encloses the feed terminals and balun.</string>
+    <string name="handbook_yagi_145_six_intro">A directional antenna for the 2 m band. A reflector sits behind the folded dipole and four equal-length directors sit in front. Their spacing increases toward the main beam.</string>
+    <string name="handbook_yagi_145_six_scenarios">Directional 2 m operation from a fixed or temporary mast. Mount the rods horizontally for horizontal polarization or rotate the array 90° around the boom axis for vertical polarization.</string>
+    <string name="handbook_yagi_145_six_frequencies">Nominal frequency 145 MHz. Check the assembled antenna with its feed arrangement across the intended part of 144–146 MHz.</string>
+    <string name="handbook_yagi_145_six_advantages">The original design is reported to deliver about 8.5 dBd gain and a 17 dB front-to-back ratio. Four equal-length directors simplify cutting the elements.</string>
+    <string name="handbook_yagi_145_six_drawbacks">The roughly 1.5 m boom needs a rigid mount. The antenna must be aimed. Mast position and coax routing can affect the result, so check the match after installation.</string>
+    <string name="handbook_yagi_145_six_pages">Volume 2, § 23.3.1, pp. 55–56, fig. 23.14. The 240 Ω dipole uses the leg arrangement in fig. 23.13b, with a length of 946 mm.</string>
+    <string name="handbook_yagi_145_six_wikipedia">Wikipedia, “Yagi–Uda antenna,” roles of directors and reflector</string>
+    <string name="handbook_yagi_145_six_geometry">Top view. The reflector is followed by the folded dipole and four directors. The arrow shows the main beam direction. The feed gap is on the leg facing the directors.</string>
+    <string name="handbook_yagi_145_six_feed">The equal-leg folded dipole has an approximately 70 Ω balanced input. Use a balun with coax. The approximately 240 Ω option uses unequal leg diameters and requires matching to the chosen feed line impedance.</string>
+    <string name="handbook_yagi_145_six_dimensions">End-to-end lengths are 1047 mm for the reflector, 946 mm for the driven element and 927 mm for each director. Element diameter is 6–8 mm. The standard dipole has 25 mm between legs and a 10 mm feed gap.</string>
+    <string name="handbook_yagi_145_six_spacing">Successive spacings from reflector to last director are 483, 160, 177, 216 and 420 mm. The overall antenna length is reported as about 1.5 m. The outer element axes are 1456 mm apart.</string>
+    <string name="handbook_yagi_145_six_example">Example. Starting at the reflector axis, mark the boom at 0, 483, 643, 820, 1036 and 1456 mm. Add end margins for the physical boom.</string>
+    <string name="handbook_yagi_145_six_step_one">Mark the boom from the reflector centerline. Center and fasten the reflector and four identical directors perpendicular to the boom.</string>
+    <string name="handbook_yagi_145_six_step_two">Fit the folded dipole. Mount its continuous leg at the midpoint and insulate the split leg terminals from the boom. Attach the feed arrangement, secure the coax and relieve strain at the connector.</string>
+    <string name="handbook_yagi_145_six_step_three">Measure SWR in the operating position. Use a distant signal to check the main beam direction and compare levels with the antenna rotated 180°.</string>
+    <string name="handbook_yagi_145_six_limits">Reference performance applies to the original dimensions, positions and mounting method. SWR checks the match; evaluate the radiation pattern separately.</string>
+    <string name="handbook_yagi_145_six_practical">For vertical polarization, keep the metal mast out of the plane of the rods. Repeat the sweep after routing the coax in its final position.</string>
+</resources>

@@ -2,6 +2,20 @@
 <resources>
     <string name="antenna_handbook_title">Antenna handbook</string>
     <string name="antenna_handbook_dipole_title">Half-wave dipole</string>
+    <string name="handbook_bookmarks">Bookmarks</string>
+    <string name="handbook_bookmarks_empty_count">No bookmarks yet</string>
+    <string name="handbook_bookmarks_empty_hint">Open an antenna card and tap Add bookmark to save it here.</string>
+    <string name="handbook_bookmark_add">Add bookmark</string>
+    <string name="handbook_bookmark_remove">Remove bookmark</string>
+    <string name="handbook_bookmark_added">Bookmark added</string>
+    <string name="handbook_bookmark_removed">Bookmark removed</string>
+    <string name="handbook_bookmark_restored">Bookmark restored</string>
+    <string name="handbook_bookmark_error">Could not update bookmarks</string>
+    <string name="handbook_bookmark_undo">Undo</string>
+    <plurals name="handbook_bookmarks_count">
+        <item quantity="one">%d design</item>
+        <item quantity="other">%d designs</item>
+    </plurals>
     <string name="handbook_search">Search by name</string>
     <string name="handbook_family">Family</string>
     <string name="handbook_band">Band</string>
@@ -14,6 +28,7 @@
     <string name="handbook_broadband">Broadband</string>
     <string name="handbook_special">Receive and special-purpose</string>
     <string name="handbook_all_bands">All bands</string>
+    <string name="handbook_lf_mf">LF and MF</string>
     <string name="handbook_hf">HF</string>
     <string name="handbook_vhf">VHF</string>
     <string name="handbook_uhf">UHF</string>
@@ -75,4 +90,8 @@
     <string name="handbook_dipole_advantages">Simple construction, equal arms and straightforward length adjustment.</string>
     <string name="handbook_gp_drawbacks">The radials need clearance. Asymmetry, the mast and nearby metal affect the pattern and match.</string>
     <string name="handbook_dipole_drawbacks">Lower HF bands need a long span. The surroundings affect the pattern and impedance, and a coax-fed build may need a common-mode choke.</string>
+    <string name="handbook_family_count">%1$s (%2$d)</string>
+    <string name="handbook_reset_family">Reset family</string>
+    <string name="handbook_reset_band">Reset band</string>
+    <string name="handbook_reset_use">Reset use</string>
 </resources>

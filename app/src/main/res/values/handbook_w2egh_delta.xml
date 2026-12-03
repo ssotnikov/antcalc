@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w2egh_delta_title">W2EGH multiband Delta Loop</string>
+    <string name="handbook_w2egh_delta_search">w2egh van zant inverted dipole delta loop 160 80 75 40</string>
+    <string name="handbook_w2egh_delta_summary">Triangular loop and sloping dipole for 160, 80 and 40 m</string>
+    <string name="handbook_w2egh_delta_illustration_description">Two sloping dipole arms and a triangular loop share a feed at the top. The selector is in the middle of the loop’s base.</string>
+    <string name="handbook_w2egh_delta_intro">F. N. Van Zant’s W2EGH design combines a vertical triangular loop and a dipole with sloping arms. Both radiators connect in parallel to the same pair of terminals at the top of the mast. A selector at the midpoint of the loop’s base changes its electrical length and operating mode.</string>
+    <string name="handbook_w2egh_delta_scenarios">For a fixed HF station with one tall support and about 37 m of clear span. The lower selector sits roughly 3 m above ground. Allow access to it when choosing the site.</string>
+    <string name="handbook_w2egh_delta_frequencies">The 160, 80 and 40 m amateur bands. In the original installation the loop and the sloping dipole resonated at approximately 3.7 and 3.9 MHz in the 80 m mode. Tune both branches on site for the frequencies you intend to use.</string>
+    <string name="handbook_w2egh_delta_advantages">One coaxial feed line serves all three modes. On 80 m the parallel dipole lowers the loop’s input resistance. Slightly offset branch resonances can broaden the usable SWR bandwidth.</string>
+    <string name="handbook_w2egh_delta_drawbacks">The design needs a substantial span and three support locations. Tuning and impedance depend on base height, suspension geometry and ground conditions. Protect the selector and coil from weather.</string>
+    <string name="handbook_w2egh_delta_pages">Volume 1, § 18.10.2, pp. 338–340, fig. 18.62.</string>
+    <string name="handbook_w2egh_delta_qst">F. N. Van Zant, W2EGH. “160, 75 and 40-Meter Inverted Dipole Delta Loop.” QST, January 1973, p. 37.</string>
+    <string name="handbook_w2egh_delta_wikipedia">Wikipedia, “Inverted vee antenna,” dipole suspension and ground effects</string>
+    <string name="handbook_w2egh_delta_geometry">The upper sloping wires form the dipole. Below them, the sloping sides of the loop join its horizontal base. X–X at the top marks the shared feed. Z–Z at the midpoint of the base marks the selector terminals.</string>
+    <string name="handbook_w2egh_delta_connections">160 m: Z–Z is open, so the loop wire acts as a bent half-wave dipole. 80 m: Z–Z is bridged directly to close the loop. 40 m: Z–Z is bridged through a coil to tune the loop’s two-wavelength resonance.</string>
+    <string name="handbook_w2egh_delta_feed">Run 50 Ω coax to X–X and provide strain relief on the mast. In the 80 m mode, placing representative resistances of 160 Ω and 65 Ω in parallel gives about 46 Ω. This estimate illustrates the circuit. Measure installed R + jX and SWR in every selector position.</string>
+    <string name="handbook_w2egh_delta_dimensions">The center mast is 14 m, the two end supports 4–5 m. The loop’s horizontal base is about 3 m above ground. The end supports are about 37 m apart.</string>
+    <string name="handbook_w2egh_delta_example">W2EGH example. Each sloping dipole arm is 18.9 m, each loop side 21.34 m and each base half 18.3 m. The loop perimeter is about 79.3 m. Measure lengths along the wire.</string>
+    <string name="handbook_w2egh_delta_adjustment">To move the separate dipole’s resonance toward 3.6 MHz, start with 20.45 m per arm. The example 40 m coil uses 20 turns of 2 mm wire on a 65 mm former. Determine the working turn count by measuring with the loop installed.</string>
+    <string name="handbook_w2egh_delta_step_one">Assemble the loop with breaks at the upper feed and the base midpoint. Use insulators at the end supports and relieve tension at the terminals.</string>
+    <string name="handbook_w2egh_delta_step_two">Hang the upper dipole arms separately and connect them to the same X–X terminals. Check clearance between dipole and loop along the full span.</string>
+    <string name="handbook_w2egh_delta_step_three">Check SWR and impedance in all three positions. Disconnect the transmitter when adjusting the 40 m coil, then remeasure after each change.</string>
+    <string name="handbook_w2egh_delta_limits">The resonances and dimensions apply to the stated geometry. Recheck all three modes after changing support height, trimming wires or moving masts. Ground proximity matters particularly at the lowest sections of wire.</string>
+    <string name="handbook_w2egh_delta_practical">Change bands with transmission off. Fasten the box to a support, use drip loops where appropriate and keep the gap and dipole ends out of accidental reach.</string>
+</resources>

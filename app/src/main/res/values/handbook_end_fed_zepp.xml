@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_end_fed_zepp_title">End-fed Zepp antenna</string>
+    <string name="handbook_end_fed_zepp_search">end-fed zepp end-fed half-wave resonant open-wire line Beggerow</string>
+    <string name="handbook_end_fed_zepp_summary">Half-wave wire fed by a tuned two-wire line</string>
+    <string name="handbook_end_fed_zepp_intro">A wire radiator about half a wavelength long is fed from one end through a tuned two-wire line. One line conductor joins the radiator; the upper end of the other is left open and held by an insulator. The line length determines the impedance seen by the coupling network at its lower end.</string>
+    <string name="handbook_end_fed_zepp_scenarios">HF communication and reception where the feeder is easier to route from an end support. The design suits experiments with resonant two-wire lines and can serve multiple bands when each is measured and matched.</string>
+    <string name="handbook_end_fed_zepp_frequencies">Choose the fundamental HF frequency from the half-wave wire length. For example, an 80 m radiator can be checked on selected parts of 40, 20, 15 and 10 m. Matching and pattern change as frequency rises, so test each band separately.</string>
+    <string name="handbook_end_fed_zepp_advantages">A simple radiator needs neither a center feed assembly nor a heavy transformer at the far feed point. Line length can be chosen to suit the coupling arrangement at the station.</string>
+    <string name="handbook_end_fed_zepp_drawbacks">High RF voltage can occur at the fed end of the radiator and at the open line end. Open-wire line needs clearance from metal and consistent wire spacing. Asymmetry and nearby objects can cause feeder radiation.</string>
+    <string name="handbook_end_fed_zepp_geometry">Classic Zepp layout. The filled dot marks the join to the radiator. The hollow mark shows the open upper end of the other line conductor. Both wires connect to the coupling network at the bottom.</string>
+    <string name="handbook_end_fed_zepp_connections">Comparison at the fundamental. An odd number of quarter wavelengths transforms the high end impedance to a lower value at the station. A whole number of half wavelengths approximately repeats the high impedance. The diagram shows electrical lengths and is not to scale.</string>
+    <string name="handbook_end_fed_zepp_feed">Connect both conductors to a coupling network suitable for a two-wire line and the measured impedance at its input. A 50-ohm coaxial cable can run from the transmitter to the matching unit. During transmission, keep open ends and high-voltage parts of the line out of reach.</string>
+    <string name="handbook_end_fed_zepp_limits">Low SWR at the station indicates a match there. Standing waves remain on the tuned two-wire line, so allow for voltage, loss and the matching unit’s usable impedance range.</string>
+    <string name="handbook_end_fed_zepp_practical">If changing line length has a large effect, first check its actual velocity factor and clearances from metal. Record radiator length and line length separately so the adjustment can be repeated.</string>
+    <string name="handbook_end_fed_zepp_illustration_description">Horizontal Zepp radiator over a meadow with a two-wire feeder at the left end</string>
+    <string name="handbook_end_fed_zepp_pages">Volume 1, § 10.2.1, pp. 169–172, figs. 10.6–10.8 — original layout and matching variants.</string>
+    <string name="handbook_end_fed_zepp_wikipedia">Wikipedia, “Dipole antenna,” Half-wave dipole section — current distribution along a half-wave conductor.</string>
+    <string name="handbook_end_fed_zepp_arrl">American Radio Relay League. The ARRL Antenna Book, 1949, chapter 3, “Zepp or End Feed” — tuned two-wire feed.</string>
+    <string name="handbook_end_fed_zepp_dimensions">Estimate the radiator from half a wavelength and leave trimming allowance. For a quarter-wave line, its physical length is l ≈ kλ/4, where k is the velocity factor of that line.</string>
+    <string name="handbook_end_fed_zepp_example">Example. At 7.10 MHz the free-space half wavelength is about 21.11 m. With a line velocity factor of 0.95, a quarter wavelength is about 10.03 m physically. Trim the actual radiator for wire diameter and installation.</string>
+    <string name="handbook_end_fed_zepp_results">For an ideal lossless quarter-wave line, Zin = Z₀²/Zload. With Z₀ = 450 ohms and an assumed resistive load of 2500 ohms, the result is 81 ohms. Determine the actual end impedance by measurement in the operating installation.</string>
+    <string name="handbook_end_fed_zepp_step_one">Lay out the radiator and line using their separate length calculations. For open-wire line, prepare uniform spreaders, insulators and mounts that maintain conductor spacing.</string>
+    <string name="handbook_end_fed_zepp_step_two">Hang the radiator with strain relief. Join one line wire to it and secure the other at a separate insulated point. Route the drop clear of metal and wiring.</string>
+    <string name="handbook_end_fed_zepp_step_three">Measure the system with the antenna installed, then adjust the matching unit. Begin transmit checks at low power. Record the settings and verified segment for each additional band.</string>
+</resources>

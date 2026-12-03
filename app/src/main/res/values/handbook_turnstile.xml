@@ -25,4 +25,5 @@
     <string name="handbook_turnstile_step_three">Sweep SWR and compare reception or field strength at several azimuths. For axial use, also verify handedness and check level variation as a linear reference antenna is rotated about the line of sight.</string>
     <string name="handbook_turnstile_limits">A 90° shift at one frequency does not establish circular polarization throughout the band. Assess polarization with the axial ratio of the polarization ellipse. A single SWR reading cannot determine it.</string>
     <string name="handbook_turnstile_practical">An axial reflector and a stacked system for azimuthal coverage alter the pattern and can change input impedance. Recheck the complete assembly after adding a reflector or changing its support.</string>
+    <string name="handbook_turnstile_artwork_caption">The layout shows two crossed dipoles. The diagram below shows the phasing connections inside the center assembly.</string>
 </resources>

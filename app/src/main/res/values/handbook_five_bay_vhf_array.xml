@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_five_bay_vhf_array_title">Five-bay antenna array for 145 MHz</string>
+    <string name="handbook_five_bay_vhf_array_summary">Five full-wave radiators with the third bay fed</string>
+    <string name="handbook_five_bay_vhf_array_search">five bay 5 bay antenna array 145 mhz 2 m full wave middle bay feed broadside</string>
+    <string name="handbook_five_bay_vhf_array_illustration_description">Five horizontal radiators with four crossed links between levels. The main feeder connects to the third radiator.</string>
+    <string name="handbook_five_bay_vhf_array_artwork_caption">The feeder connects to the third bay. Four crossed lines link adjacent bays. The two conductors at each crossing are insulated from each other.</string>
+    <string name="handbook_five_bay_vhf_array_intro">Five identical horizontal full-wave radiators are stacked on one vertical frame. The main feeder connects at the centre gap of the third radiator. The signal travels two successive inter-bay sections in each direction.</string>
+    <string name="handbook_five_bay_vhf_array_scenarios">Fixed 2 m operation with horizontal polarisation. Vertical bay spacing narrows the main lobe in elevation. The open array radiates broadside in both directions.</string>
+    <string name="handbook_five_bay_vhf_array_frequencies">Example for the 2 m band, around 145 MHz. Measure the installed array with its feeder and matching unit to determine usable bandwidth.</string>
+    <string name="handbook_five_bay_vhf_array_advantages">The array has one feed and mirror-symmetric upper and lower halves. Five bays give a larger vertical aperture than three bays at the same spacing.</string>
+    <string name="handbook_five_bay_vhf_array_drawbacks">The outer bays are fed through two sections, the nearest bays through one, and the middle bay directly. In practice phase differences can alter the elevation pattern, particularly away from the design frequency. The tall frame requires rigid support.</string>
+    <string name="handbook_five_bay_vhf_array_pages">Volume 2, § 24.1.1, pp. 73 and 75–76, figs. 24.2 and 24.6b.</string>
+    <string name="handbook_five_bay_vhf_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_five_bay_vhf_array_geometry">Front view. Four crossed pairs join adjacent bays. Breaks in the drawing mark crossings without electrical contact. The two feeder terminals sit in the centre of the third bay.</string>
+    <string name="handbook_five_bay_vhf_array_feed">At the design frequency, the simplified circuit presents about one fifth of the impedance of an identical bay. With 1100 Ω per bay, the combined input is about 220 Ω. Measure the actual impedance, then select a quarter-wave transformer if needed and verify the feeder match.</string>
+    <string name="handbook_five_bay_vhf_array_dimensions">Bay spacing is λ/2, about 1.03 m at 145 MHz. Four spacings span about 4.14 m between the outer radiator axes.</string>
+    <string name="handbook_five_bay_vhf_array_spacing">Estimate one full-wave radiator span as λ × V. Using V = 0.87 from the adjacent 20 mm tubing example gives about 1.80 m.</string>
+    <string name="handbook_five_bay_vhf_array_step_one">Make five identical split radiators and mount them at equal spacings. Support the arms clear of the feed gaps.</string>
+    <string name="handbook_five_bay_vhf_array_step_two">Link adjacent bays with four identical crossed lines. Keep two separate terminals at every bay and provide clearance at each crossing. Attach the feeder to the third bay.</string>
+    <string name="handbook_five_bay_vhf_array_step_three">Measure SWR and input impedance after installation. After matching, use a distant signal to check the radiation pattern, paying particular attention to elevation.</string>
+    <string name="handbook_five_bay_vhf_array_limits">Dividing impedance by five assumes identical bays and impedance-preserving inter-bay lines at the operating frequency. It does not describe the current phase or pattern off that frequency.</string>
+    <string name="handbook_five_bay_vhf_array_practical">Compare the electrical lengths of all four links before installation. Keep the feeder clear of the radiators and keep its route fixed when repeating measurements.</string>
+</resources>

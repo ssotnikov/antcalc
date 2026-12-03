@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_guyed_quad_title">DL1RMD guyed three-band quad</string>
+    <string name="handbook_guyed_quad_search">dl1rmd dm2ard dm2amd traxler guyed cubical quad fiberglass 20 15 10</string>
+    <string name="handbook_guyed_quad_summary">Two bowed fiberglass spreader assemblies support six nested loops</string>
+    <string name="handbook_guyed_quad_illustration_description">Guyed quad over Saxon Switzerland, with two sets of nested wire loops on bowed fiberglass spreaders.</string>
+    <string name="handbook_guyed_quad_intro">F. Traxler’s DL1RMD directional antenna covers 20, 15 and 10 m. Each band has a pair of full-size square loops, a driven element and a passive reflector. Two spreader assemblies mount on a short boom. Their fiberglass rods bow outward so the larger loops sit farther apart than the smaller loops.</string>
+    <string name="handbook_guyed_quad_scenarios">For fixed directional HF operation on three bands. On a rotatable mast, use the outer 20 m loops to check rotation clearance.</string>
+    <string name="handbook_guyed_quad_frequencies">The 20, 15 and 10 m amateur bands. The example uses 14.10 / 21.15 / 28.20 MHz. Bottom-center feed gives predominantly horizontal polarization.</string>
+    <string name="handbook_guyed_quad_advantages">Flexible rods maintain wire tension and allow different loop spacings on one short boom. Fiberglass allows the wires to be attached directly at the spreader corners.</string>
+    <string name="handbook_guyed_quad_drawbacks">The six loops need careful fastening and consistently bowed supports. Three coaxial lines add weight. Loads on the mast depend on wind, ice and how the frame is built.</string>
+    <string name="handbook_guyed_quad_pages">Volume 1, § 18.9.3, pp. 329–332, figs. 18.52–18.55, tables 18.4–18.5.</string>
+    <string name="handbook_guyed_quad_wikipedia">Wikipedia, “Quad antenna,” driven and parasitic loops</string>
+    <string name="handbook_guyed_quad_geometry">Front views of both sets. A marks the driven loops with bottom feed gaps and R the passive loops with tuning stubs. The outer pair is for 20 m, the middle pair for 15 m, and the inner pair for 10 m. This view does not show depth.</string>
+    <string name="handbook_guyed_quad_connections">Side view showing how spacing changes. Both spreader assemblies bow away from the boom center. Each loop has a support at all four corners. Near and far spreaders overlap in this projection.</string>
+    <string name="handbook_guyed_quad_feed">Run a separate coax to each driven loop and support the cables along the boom and mast. Feeding the three loops in parallel from one cable caused excitation problems on 15 m in the reported design. Each reflector connects only to its own tuning stub.</string>
+    <string name="handbook_guyed_quad_dimensions">60 Ω design example. Driven-to-reflector spacing for 20, 15 and 10 m is 2.90 / 1.84 / 1.46 m, with 1 m between the spreader centers. The 75 Ω example uses 3.90 / 2.84 / 2.46 m and a 2 m center spacing.</string>
+    <string name="handbook_guyed_quad_example">The design radius of curvature is 7.75 m. At the 20, 15 and 10 m attachment points, one spreader assembly bows out by 0.95 / 0.42 / 0.23 m. Both assemblies contribute to each loop spacing.</string>
+    <string name="handbook_guyed_quad_adjustment">Nominal loop sides of 5.24 / 3.56 / 2.64 m were used to calculate the frame. Use these as starting dimensions. With three separate feeds, verify final driven-loop lengths by measurement. The original frame used 14 mm fiberglass rods.</string>
+    <string name="handbook_guyed_quad_step_one">Assemble both spreader hubs at ground level. Each uses four rods seated in metal sleeves along the plate diagonals. Leave the fiberglass rods undrilled.</string>
+    <string name="handbook_guyed_quad_step_two">Tension the largest loops first, then the middle and inner loops. Check that the sides are parallel, the tension is even and each pair is spaced correctly along the boom.</string>
+    <string name="handbook_guyed_quad_step_three">Secure the three feeds and measure SWR and impedance one band at a time in the installed position. After changing dimensions or tuning stubs, recheck all three bands.</string>
+    <string name="handbook_guyed_quad_limits">The 60 and 75 Ω values are design targets. Actual impedance depends on spacing, reflector tuning and surroundings. The original design estimates were 330 N head-on and 280 N from the side. Determine the mast load for the actual dimensions and local conditions.</string>
+    <string name="handbook_guyed_quad_practical">After raising the antenna, check that the feed lines flex freely through rotation without pulling the loops or rubbing against the flanges.</string>
+</resources>

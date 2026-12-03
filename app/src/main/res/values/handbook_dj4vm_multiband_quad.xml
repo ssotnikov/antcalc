@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dj4vm_multiband_quad_title">DJ4VM multiband quad</string>
+    <string name="handbook_dj4vm_multiband_quad_search">German quad DJ4VM Werner Boldt diamond array</string>
+    <string name="handbook_dj4vm_multiband_quad_summary">Two diamond elements with separate tuning</string>
+    <string name="handbook_dj4vm_multiband_quad_intro">A directional antenna by Werner Boldt, DJ4VM. Two identical wire elements sit on one boom. Each contains two bent dipoles sharing a balanced line. Separate tuning circuits let the same elements serve on multiple bands.</string>
+    <string name="handbook_dj4vm_multiband_quad_scenarios">For fixed directional HF stations that need 20, 15, and 10 m on one boom. A rotator controls azimuth. A mast-side tuner can be switched remotely.</string>
+    <string name="handbook_dj4vm_multiband_quad_frequencies">The principal bands are 20, 15, and 10 m, about 14, 21, and 28 MHz. The 17 and 12 m bands need separate settings. The example is an HF design.</string>
+    <string name="handbook_dj4vm_multiband_quad_advantages">A single diamond-shaped element at each end of the boom serves several bands. With both elements driven, matching and rear rejection can be adjusted separately.</string>
+    <string name="handbook_dj4vm_multiband_quad_drawbacks">Each band needs a pair of adjusted circuits. Balanced line length and routing affect the matching range. A deep rear null may persist only over a narrow bandwidth.</string>
+    <string name="handbook_dj4vm_multiband_quad_geometry">Left: one element. The upper and lower dipole terminals connect to the two vertical conductors. Right: top view showing the two elements, spacing, and forward direction.</string>
+    <string name="handbook_dj4vm_multiband_quad_connections">Each element has its own balanced line and tuning circuit. The lower branch is the common tuner input. This is a block diagram. The selected feed circuit determines taps and phasing.</string>
+    <string name="handbook_dj4vm_multiband_quad_feed">In the driven-reflector version, Boldt feeds the two elements approximately 180° apart. In the parasitic version, the source feeds the front circuit and the rear circuit is adjusted separately for rejection. Keep the two balanced lines electrically equal.</string>
+    <string name="handbook_dj4vm_multiband_quad_limits">The diamond shape describes the wire layout. The electrical model includes the bent dipoles, each element’s balanced section, both lines, and the tuner. SWR and rejection depend on the build and site.</string>
+    <string name="handbook_dj4vm_multiband_quad_practical">On each band, record the lowest-SWR frequency and the best rear-rejection frequency separately. They can differ.</string>
+    <string name="handbook_dj4vm_multiband_quad_illustration_description">Two DJ4VM loops with internal vertical conductors and two lines to a common unit on a city roof</string>
+    <string name="handbook_dj4vm_multiband_quad_pages">Volume 1, § 13.4.4, pp. 235–236, fig. 13.16. Volume 1, § 18.6, pp. 313–317, figs. 18.30–18.31.</string>
+    <string name="handbook_dj4vm_multiband_quad_wikipedia">Wikipedia, “Quad antenna”, History — where the DJ4VM design fits in quad history</string>
+    <string name="handbook_dj4vm_multiband_quad_boldt_ham_radio">Werner Boldt, DJ4VM. New multiband quad antenna, Ham Radio, August 1969, pp. 41–45 — feed variants and measurements</string>
+    <string name="handbook_dj4vm_multiband_quad_boldt_amateur_radio">Werner Boldt, DJ4VM. The DJ4VM Multiband Quad, Amateur Radio, May 1969 — metric dimensions and element layout</string>
+    <string name="handbook_dj4vm_multiband_quad_dimensions">For the 20, 15, and 10 m design, each side is 5.00–6.40 m long. Taking 5.40 m as an example gives a 21.60 m perimeter and a diagonal of about 7.64 m for a square on its corner.</string>
+    <string name="handbook_dj4vm_multiband_quad_example">Example spacing is 2.60 m. This is about 0.12 λ on 14.0 MHz and 0.24 λ on 28.0 MHz. Keep the mechanical spacing fixed and verify feed tuning on each band.</string>
+    <string name="handbook_dj4vm_multiband_quad_results">Boldt’s starting coil sizes for 20, 15, and 10 m are 10 turns at 40 mm diameter, 8 turns at 35 mm, and 8 turns at 30 mm respectively. The variable capacitor is up to 50 pF. Set taps and tuning on the installed antenna.</string>
+    <string name="handbook_dj4vm_multiband_quad_step_one">Build two identical crosses from insulating spreaders, mount them on the boom, and tension the wire. Verify the diamond geometry and connections at the upper and lower vertices.</string>
+    <string name="handbook_dj4vm_multiband_quad_step_two">Route identical balanced lines to the tuner. Provide a separate pair of circuits or repeatable tuner settings for each band.</string>
+    <string name="handbook_dj4vm_multiband_quad_step_three">At operating height, adjust the input using SWR, then check rear rejection with a field-strength or remote signal measurement. Recheck the match after adjusting the rear circuit.</string>
+</resources>

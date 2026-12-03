@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_pa0lu_title">PA0LU vertical beam with interchangeable elements</string>
+    <string name="handbook_pa0lu_search">pa0lu two element vertical wire beam interchangeable driven element folded dipole director</string>
+    <string name="handbook_pa0lu_summary">Folded driver and wire director on a suspended frame</string>
+    <string name="handbook_pa0lu_illustration_description">Two vertical elements hang between wooden crossbars. The feed line connects at the center of the folded driver. A spacer runs between the elements.</string>
+    <string name="handbook_pa0lu_intro">PA0LU’s directional antenna has two vertical elements. The driven element is a folded dipole made from flat twin lead. A passive wire director hangs parallel to it. To change band, lower the frame and install the matching element pair at the appropriate attachments.</string>
+    <string name="handbook_pa0lu_scenarios">Vertically polarized HF operation in a selected direction. The design suits open sites with a high suspension point where band changes need not be frequent.</string>
+    <string name="handbook_pa0lu_frequencies">Three attachment pairs are described for 20, 15 and 10 m. Element lengths are also given for 17 and 12 m. Those bands need their own attachment points and verified element spacing.</string>
+    <string name="handbook_pa0lu_advantages">One suspended frame serves several element pairs. The passive director needs no separate feed line.</string>
+    <string name="handbook_pa0lu_drawbacks">Band changes are manual. The support must allow the antenna to be lowered and raised. Misaligned elements and feed routing close to the driver can change impedance and pattern.</string>
+    <string name="handbook_pa0lu_pages">Volume 1, § 19.9.1, pp. 407–408, fig. 19.79</string>
+    <string name="handbook_pa0lu_artwork_caption">The illustration shows the suspended interchangeable element pair and its single center brace.</string>
+    <string name="handbook_pa0lu_wikipedia">Wikipedia, “Driven and parasitic elements,” driver and parasitic element</string>
+    <string name="handbook_pa0lu_geometry">V is the folded driver, D the director and F the balanced line. The arrow shows the main beam direction. Wooden crossbars and the center brace are mechanical supports. Element spacing is exaggerated in the drawing for clarity.</string>
+    <string name="handbook_pa0lu_connections">Attachment eyes on each wooden bar. A₁–A₂ set the spacing for 20 m. B₁–B₂ and C₁–C₂ serve 15 and 10 m respectively. Use the same pair on the top and bottom bars.</string>
+    <string name="handbook_pa0lu_feed">Join the two conductors of the driven element at both ends. Cut one conductor at the midpoint and connect the feed across the gap. The described build has an input resistance of about 60 Ω and uses a balanced 50–70 Ω line. With coax, use a balancing device and check SWR.</string>
+    <string name="handbook_pa0lu_dimensions">The wooden bars are 2.20 m long. Element spacings are 2.14 m for A₁–A₂ on 20 m, 1.44 m for B₁–B₂ on 15 m and 1.08 m for C₁–C₂ on 10 m.</string>
+    <string name="handbook_pa0lu_example">Start with L ≈ 140.8/f metres for the driver, with f in MHz. The given lengths for 20, 15 and 10 m are 10.00, 6.67 and 5.03 m. A director 5% shorter measures about 9.50, 6.34 and 4.78 m respectively.</string>
+    <string name="handbook_pa0lu_adjustment">Driver lengths are 7.78 m for 17 m and 5.65 m for 12 m. Establish the spacing for the new attachments during tuning. A starting point is around 0.1 λ.</string>
+    <string name="handbook_pa0lu_step_one">Make the top and bottom bars and mark the attachment pairs. Fit a hoist with a pulley and lower stabilizing lines.</string>
+    <string name="handbook_pa0lu_step_two">Make the driver and director for the intended band. Fit end insulators and clips. Hang both elements at the same pair of eyes on each bar and fit a dielectric brace at mid-height.</string>
+    <string name="handbook_pa0lu_step_three">Give the line strain relief at the brace and route it out of the antenna plane. Raise the antenna and check SWR and beam direction. Lower the frame to change the element pair.</string>
+    <string name="handbook_pa0lu_limits">About 3.5 dBd is quoted for optimized dimensions. Ground conditions, metal supports and feed routing affect pattern and matching in an actual installation.</string>
+    <string name="handbook_pa0lu_practical">Check attachment strength, free movement of the hoist and tension on both lower lines. Switch off transmission before changing the element pair.</string>
+</resources>

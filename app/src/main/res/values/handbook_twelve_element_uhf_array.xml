@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_twelve_element_uhf_array_title">12-element antenna array for 70 cm</string>
+    <string name="handbook_twelve_element_uhf_array_summary">Six driven arms and six passive reflectors, 680 mm high</string>
+    <string name="handbook_twelve_element_uhf_array_search">12 element three bay uhf 70 cm 430 432 mhz reflector array 240 ohm</string>
+    <string name="handbook_twelve_element_uhf_array_illustration_description">Compact 70 cm array with three driven pairs, three separate reflector pairs and a feeder at the middle bay.</string>
+    <string name="handbook_twelve_element_uhf_array_artwork_caption">The feeder connects to the middle row. Two crossed lines link the driven rows. All six rear rods are separate passive reflectors.</string>
+    <string name="handbook_twelve_element_uhf_array_intro">Three horizontal full-wave radiators are stacked vertically. Each of the six driven arms has its own half-wave reflector. The 12-element count includes six driven arms and six passive rods.</string>
+    <string name="handbook_twelve_element_uhf_array_scenarios">Directional operation on 70 cm with horizontal polarisation. The main beam points from the rear reflector plane through the driven plane.</string>
+    <string name="handbook_twelve_element_uhf_array_frequencies">Amateur 70 cm band. Sweep SWR on the working mount to determine the usable frequencies.</string>
+    <string name="handbook_twelve_element_uhf_array_advantages">Reported performance is 9.5 dBd gain, 14 dB rear suppression and beamwidths of about 60° horizontally and 50° vertically.</string>
+    <string name="handbook_twelve_element_uhf_array_drawbacks">At 70 cm, small dimensional errors and nearby parts can affect tuning. Leave an air gap between the conductors at the terminals and keep them off supports or dielectric blocks there.</string>
+    <string name="handbook_twelve_element_uhf_array_pages">Volume 2, § 24.1.4, pp. 82–84, fig. 24.16.</string>
+    <string name="handbook_twelve_element_uhf_array_wikipedia">Wikipedia, “Reflective array antenna,” reflector-array phasing</string>
+    <string name="handbook_twelve_element_uhf_array_geometry">Front view with the rear plane offset for clarity. Each driven row has a pair of independent reflectors at the same physical height. The crossed conductors between driven bays do not connect at their crossings.</string>
+    <string name="handbook_twelve_element_uhf_array_feed">The balanced input of about 240 Ω sits at the centre of the middle bay. Two crossed lines connect it to the outer bays. For a 50 Ω feeder, use a UHF-rated matching and balancing unit, then check SWR.</string>
+    <string name="handbook_twelve_element_uhf_array_dimensions">Driven row: two 315 mm arms with a 35 mm gap, 665 mm overall. Rear row: two 340 mm reflectors with a 10 mm gap, 690 mm overall.</string>
+    <string name="handbook_twelve_element_uhf_array_spacing">Bay spacing 340 mm, with 680 mm between the outer bay axes. Rear reflector offset 105 mm. Element diameter 3–5 mm, inter-bay conductor diameter 1–3 mm.</string>
+    <string name="handbook_twelve_element_uhf_array_step_one">Install three identical driven pairs in front of the uprights. Mount two separate reflectors behind each driven row. Check the centre gaps and spacing between planes.</string>
+    <string name="handbook_twelve_element_uhf_array_step_two">Link the bays with two crossed lines. Keep the conductors separate at the crossings. Leave an air gap between the feed terminals and keep them clear of the support. Attach the feeder to the middle bay.</string>
+    <string name="handbook_twelve_element_uhf_array_step_three">Check symmetry, attach the matching unit and measure SWR on the installed antenna. Verify the main beam direction with a distant signal.</string>
+    <string name="handbook_twelve_element_uhf_array_limits">Gain, rear suppression and beamwidth apply to this design. Recheck after changing gaps, rod diameter or support positions.</string>
+    <string name="handbook_twelve_element_uhf_array_practical">Use a jig for both planes and compare all three bay dimensions before drilling supports. Route the feeder away from open lines and metalwork.</string>
+</resources>

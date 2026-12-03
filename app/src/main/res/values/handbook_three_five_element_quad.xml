@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_three_five_element_quad_title">Three-band quad with three to five elements</string>
+    <string name="handbook_three_five_element_quad_search">quad cubical 3-5 element three four five three band 20 15 10 directors</string>
+    <string name="handbook_three_five_element_quad_summary">Three elements on 20 m, four on 15 m and five on 10 m</string>
+    <string name="handbook_three_five_element_quad_illustration_description">Quad over the Yorkshire Dales. From left to right, the five supports carry three, one, three, two and three loops.</string>
+    <string name="handbook_three_five_element_quad_intro">Directional antenna for 20, 15 and 10 m with five stations on one boom. On 20 m, a reflector, driven loop and one director are used. The 15 m set has two directors and the 10 m set has three. There are twelve wire diamonds in all, with loops for different bands sharing several spreader supports.</string>
+    <string name="handbook_three_five_element_quad_scenarios">For fixed directional HF operation on three bands. Suitable for a rotatable mast with room for an eight-meter boom and clearance for the outer loops.</string>
+    <string name="handbook_three_five_element_quad_frequencies">The 20, 15 and 10 m amateur bands. The stated resonance frequencies are 14.10 / 21.10 / 28.30 MHz. Feeding at the bottom vertex gives predominantly horizontal polarization.</string>
+    <string name="handbook_three_five_element_quad_advantages">One boom carries three systems with different director counts. Spacing is chosen for each set of loops. In the documented arrangement, each driven loop uses a direct 50 Ω coax feed.</string>
+    <string name="handbook_three_five_element_quad_drawbacks">Adjacent supports carry different numbers of loops, so locations and attachment points matter. Moving or resizing one loop can affect measurements on the other bands. The frame dimensions place demands on the mast and rotator.</string>
+    <string name="handbook_three_five_element_quad_pages">Volume 1, § 18.9.4, pp. 333–335, fig. 18.57, table 18.7.</string>
+    <string name="handbook_three_five_element_quad_wikipedia">Wikipedia, “Quad antenna,” nested loops and parasitic elements</string>
+    <string name="handbook_three_five_element_quad_geometry">Stations are numbered from reflectors toward directors. Each station shows all its loops, including two driven loops at station three and one at station two. The arrow shows the main beam direction.</string>
+    <string name="handbook_three_five_element_quad_connections">The rows show the stations used by each band. R is the reflector, S the driven loop feed, and D1–D3 the passive directors in order. The 10 m driven loop is at station two, and station three carries the first 10 m director.</string>
+    <string name="handbook_three_five_element_quad_feed">Connect separate 50 Ω coax to each of the three driven loops. The only feed at station two is for 10 m. At station three, the cables go to the 20 and 15 m loops. The small loop there is the passive 10 m director.</string>
+    <string name="handbook_three_five_element_quad_dimensions">Successive spacings from reflectors toward directors are 1.83 / 1.83 / 2.14 / 2.13 m, totaling 7.93 m. The tabulated boom length is 7.95 m and the longest diagonal spreader is 7.85 m. Spacings are measured between stations.</string>
+    <string name="handbook_three_five_element_quad_example">Example for 20 / 15 / 10 m. Reflector perimeters are 22.15 / 14.80 / 11.04 m and driven-loop perimeters are 21.72 / 14.52 / 10.82 m. Each director on its own band has a perimeter of 21.18 / 14.15 / 10.54 m, respectively.</string>
+    <string name="handbook_three_five_element_quad_adjustment">Measured from the first station, the marks are 0 / 1.83 / 3.66 / 5.80 / 7.93 m. When cutting the wire, allow for the joints and the gap at each feed point.</string>
+    <string name="handbook_three_five_element_quad_step_one">Mark the boom and label the five supports. Assemble the loops at ground level and label each by band and role.</string>
+    <string name="handbook_three_five_element_quad_step_two">Install the loops as shown and check that each group lies in a single plane. Secure the cables to the supports and boom so they do not pull on the loops during rotation.</string>
+    <string name="handbook_three_five_element_quad_step_three">Check impedance and SWR on each band with the antenna installed. After moving a support or changing a loop, repeat measurements on all three bands.</string>
+    <string name="handbook_three_five_element_quad_limits">The documented design has no numerical gain estimate. Director count describes the layout. Estimate gain, bandwidth and front-to-back ratio from a model of the actual geometry or from measurements.</string>
+    <string name="handbook_three_five_element_quad_practical">Before raising the antenna, check continuity and labels on all three feeds. For a problem isolated to 10 m, first verify that the feed reaches station two.</string>
+</resources>

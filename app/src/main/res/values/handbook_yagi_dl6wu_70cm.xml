@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_dl6wu_70cm_title">DL6WU long Yagi for 70 cm</string>
+    <string name="handbook_yagi_dl6wu_70cm_summary">Yagi with an extendable director array, from 10 to 23 elements</string>
+    <string name="handbook_yagi_dl6wu_70cm_search">yagi uda dl6wu 70 cm 432 mhz director 10 23 element</string>
+    <string name="handbook_yagi_dl6wu_70cm_illustration_description">Ten-element DL6WU Yagi with one reflector, a folded dipole and eight directors. The feed line is secured to the boom and mast.</string>
+    <string name="handbook_yagi_dl6wu_70cm_artwork_caption">The ten-element version is shown. The reflector and folded dipole are on the left, with eight directors to the right.</string>
+    <string name="handbook_yagi_dl6wu_70cm_intro">Directional antenna for the 70 cm band. A reflector sits behind the driven element and directors extend in front of it. The directors gradually get shorter and farther apart toward the front.</string>
+    <string name="handbook_yagi_dl6wu_70cm_scenarios">Fixed directional operation on 70 cm. Choose the ten-element version where space is limited. Longer builds offer more gain and better angular selectivity.</string>
+    <string name="handbook_yagi_dl6wu_70cm_frequencies">70 cm band, around 432 MHz for the dimensions shown. After installation, sweep SWR across the intended operating frequencies.</string>
+    <string name="handbook_yagi_dl6wu_70cm_advantages">Choose the director count to suit the available mounting space. To shorten the array, remove directors from the front one at a time. Retain the dimensions and positions of the remaining elements.</string>
+    <string name="handbook_yagi_dl6wu_70cm_drawbacks">Longer builds need a stiffer boom, a stronger rotator and more accurate pointing. Check the match with the installed cable. On 70 cm, even a few millimetres in the feed assembly can affect SWR.</string>
+    <string name="handbook_yagi_dl6wu_70cm_pages">Volume 2, § 23.3.4, pp. 67–68, figs. 23.27–23.28 and table 23.6.</string>
+    <string name="handbook_yagi_dl6wu_70cm_wikipedia">Wikipedia, “Yagi–Uda antenna,” directional array structure</string>
+    <string name="handbook_yagi_dl6wu_70cm_geometry">Top view. The span from the reflector on the left to the last director on the right is 1490 mm. The main beam points toward the directors. Positions are measured from the reflector.</string>
+    <string name="handbook_yagi_dl6wu_70cm_feed">Feed the folded dipole from coax through a half-wave coaxial balun. Use the cable velocity factor for its physical length. An equal-length split dipole has an input close to 50 Ω. Use a 1:1 current balun with coax for that option.</string>
+    <string name="handbook_yagi_dl6wu_70cm_mount">Folded dipole. Outside dimensions 325 × 50 mm, tubing diameter 10 mm. Feed at the split in one side of the loop.</string>
+    <string name="handbook_yagi_dl6wu_70cm_dimensions">Ten-element example. Reflector length 330 mm, driven element 325 mm. D1–D8 lengths in mm: 295, 290, 285, 280, 275, 275, 270 and 270.</string>
+    <string name="handbook_yagi_dl6wu_70cm_spacing">Positions in mm from the reflector: 0, 130, 185, 310, 460, 635, 830, 1040, 1260 and 1490.</string>
+    <string name="handbook_yagi_dl6wu_70cm_example">Element count, span between end element axes and gain: 10 — 1.49 m and 11.7 dBd, 13 — 2.24 m and 13 dBd, 14 — 2.50 m and 13.3 dBd, 19 — 3.89 m and 15 dBd, 23 — 5.01 m and 16 dBd. dBd is gain relative to a half-wave dipole.</string>
+    <string name="handbook_yagi_dl6wu_70cm_double_reflector">Alternative reflector. Replace the single reflector with two parallel 340 mm rods, one above the other. The vertical spacing is 200 mm, with 120 mm from their plane to the driven element.</string>
+    <string name="handbook_yagi_dl6wu_70cm_step_one">Mark the boom from the reflector axis. Check the short 55 mm spacing between the driven element and D1. Centre the elements and mount them in parallel.</string>
+    <string name="handbook_yagi_dl6wu_70cm_step_two">Assemble the feed, then secure the coax along the boom and mast. Provide strain relief at the connector. On a rotator, check cable clearance throughout its travel.</string>
+    <string name="handbook_yagi_dl6wu_70cm_step_three">Measure SWR with the antenna installed. Use a distant signal to verify the main beam direction.</string>
+    <string name="handbook_yagi_dl6wu_70cm_limits">Gain figures apply to the stated builds. If you change the boom, rod diameter or mounting method, check the effect on dimensions and matching.</string>
+    <string name="handbook_yagi_dl6wu_70cm_practical">For the 23-element version, the reported beamwidth is about 24° in the E plane and 24.5° in the H plane. The ten-element version is easier to aim, at about 37° and 41° respectively.</string>
+</resources>

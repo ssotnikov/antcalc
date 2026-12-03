@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_windom_title">Windom antenna</string>
+    <string name="handbook_windom_search">off-center-fed dipole single-wire feeder Fritzel FD4</string>
+    <string name="handbook_windom_summary">Half-wave wire fed away from its midpoint</string>
+    <string name="handbook_windom_intro">In the original Windom, a single-wire feeder taps a continuous half-wave wire away from its midpoint. The offset is chosen to match the line. In modern OCF designs, two unequal arms connect to a two-wire line or to coax through a transformer.</string>
+    <string name="handbook_windom_scenarios">HF communication and reception where space is available for a wire antenna. The original design illustrates single-wire feeding. For a practical multiband installation, coaxial or two-wire feed variants are commonly considered.</string>
+    <string name="handbook_windom_frequencies">The original design is cut for an HF frequency at which the wire is close to half a wavelength. Modern versions may work on several separate bands. Common full-length designs are often checked on 80, 40, 20 and 10 m. Actual bands depend on the design.</string>
+    <string name="handbook_windom_advantages">A simple wire span uses two end supports. The offset feed point can sit closer to the cable entry. In a multiband version, one wire provides several usable frequency segments.</string>
+    <string name="handbook_windom_drawbacks">Single-wire feed is sensitive to ground, routing and nearby objects. In the coax-fed design, common-mode shield current can distort the pattern and cause interference. On some frequencies the impedance is too high for the chosen transformer.</string>
+    <string name="handbook_windom_geometry">Original layout. The tap is a distance A from the nearer end. The feeder taps a continuous wire. The dashed marker shows the midpoint. Ground forms part of the single-wire feed’s RF circuit.</string>
+    <string name="handbook_windom_connections">Coax-fed OCF variant. The arms are separated by a gap, and each joins its own transformer terminal T. Coax connects to the line side. Check common-mode suppression in the completed installation.</string>
+    <string name="handbook_windom_feed">Route the single-wire line as straight as possible, across the radiator axis and away from wiring and metal. Match the entire original feed circuit, including its RF return. For coax, select the impedance ratio from measurements and add a common-mode choke if needed.</string>
+    <string name="handbook_windom_limits">Low SWR on one band does not establish a match on the others. Repeat measurements when changing height, wire slope or feed routing. Higher bands may produce several lobes.</string>
+    <string name="handbook_windom_practical">Compare measurements with the cable in the same position. If moving the cable or adding a choke changes SWR substantially, investigate common-mode current before trimming the wire.</string>
+    <string name="handbook_windom_illustration_description">Horizontal Windom wire over a winter orchard with a single-wire feeder left of center</string>
+    <string name="handbook_windom_pages">Volume 1, § 10.2.2, pp. 172–176, figs. 10.10–10.16 — original design and feed variants.</string>
+    <string name="handbook_windom_wikipedia">Wikipedia, “Shortwave broadband antenna,” Examples section — multiband off-center-fed dipoles.</string>
+    <string name="handbook_windom_qst">Loren G. Windom, W8GZ. Notes on Ethereal Adornments, QST, September 1929 — original single-wire feed article.</string>
+    <string name="handbook_windom_dimensions">Starting estimates for the original design, in meters: L ≈ 143 / f and A ≈ 54 / f, with f in MHz. Measure A from the nearer end. These estimates apply to the single-wire design.</string>
+    <string name="handbook_windom_example">Example. At 3.70 MHz the empirical chart gives a 39.18 m wire and a tap 5.38 m from the midpoint, yielding spans of 14.21 and 24.97 m. The chart example assumes favorable ground.</string>
+    <string name="handbook_windom_results">Coax-fed FD4 example: arms of 13.8 and 27.7 m and a 6:1 impedance ratio. A different height or cable route may require a different feed point or match.</string>
+    <string name="handbook_windom_step_one">Choose the feed arrangement before cutting. Prepare the wire, two end insulators and trimming allowance. Mark the estimated tap or the two arm lengths.</string>
+    <string name="handbook_windom_step_two">Hang the wire with strain relief. For the original design, connect the drop wire to the tap. For coax, connect the arms to the transformer and route the feeder in its operating position.</string>
+    <string name="handbook_windom_step_three">Measure impedance or SWR at the intended frequencies with the antenna installed. Tune the fundamental and then recheck the other selected bands. For coax, check how the route and choke affect the results.</string>
+</resources>

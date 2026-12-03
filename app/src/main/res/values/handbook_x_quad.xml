@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_x_quad_title">X-Quad antenna</string>
+    <string name="handbook_x_quad_search">5/8 wave five eighths x_quad vertical whip 146</string>
+    <string name="handbook_x_quad_summary">Two polarization ports and X-shaped parasitic elements</string>
+    <string name="handbook_x_quad_intro">A stacked quad radiator has two feed ports. X-shaped parasitic elements share the boom, with the reflector behind the radiator and directors in front. Selecting a port gives horizontal or vertical linear polarization.</string>
+    <string name="handbook_x_quad_scenarios">Directional VHF and UHF work where polarization must change without rolling the antenna about the boom. For satellite operation, simultaneous feed through a phasing network can produce circular polarization.</string>
+    <string name="handbook_x_quad_frequencies">Separate designs cover the two-meter and 70 cm bands. The examples below refer to WiMo models 18010 and 18011.</string>
+    <string name="handbook_x_quad_advantages">One radiator supports two orthogonal linear polarizations. A compact array on one boom forms the directional beam. A suitable feed network supports either sense of circular polarization.</string>
+    <string name="handbook_x_quad_drawbacks">Switching requires two feed lines or a coaxial relay. Circular polarization is sensitive to amplitude imbalance and phase error. Adjusting one port can also affect the other.</string>
+    <string name="handbook_x_quad_geometry">Layout along the boom. R is the X-shaped reflector, A the doubled quad radiator and D the crossed directors. The driven assembly is shown face-on for clarity. Director count is schematic.</string>
+    <string name="handbook_x_quad_connections">Front view of the 70 cm WiMo driven assembly. Four straps lead from the frame to the center unit with its two separate sockets. H and V are the horizontal and vertical ports. Equal signals in quadrature produce circular polarization.</string>
+    <string name="handbook_x_quad_feed">Select one port for linear polarization. On the WiMo design mounted with the connectors facing rearward and the housing beneath the boom, the left connector is H and the right is V when viewed from behind. Use a phasing network for the desired sense of circular polarization.</string>
+    <string name="handbook_x_quad_limits">Low SWR at H and V does not establish circular-polarization quality. Verify the pattern and port isolation separately by measurement or a validated model.</string>
+    <string name="handbook_x_quad_practical">Label the H and V cables before raising the antenna. Check both ports during tuning because adjusting the first director can affect both polarizations.</string>
+    <string name="handbook_x_quad_illustration_description">X-Quad driven assembly with four straps and two feed sockets on a crossed-director boom</string>
+    <string name="handbook_x_quad_pages">Volume 2, § 27.5.2, pp. 177–178, fig. 27.20.</string>
+    <string name="handbook_x_quad_wikipedia">Wikipedia, “Quad antenna” — general principles of directional quad antennas.</string>
+    <string name="handbook_x_quad_manual">WiMo. X-Quad 18010 / 18011 — manual, dimensions, and feed connections.</string>
+    <string name="handbook_x_quad_dimensions">WiMo 18010, two-meter band. Length 1460 mm, height 730 mm. The manufacturer lists 12 elements per polarization plane.</string>
+    <string name="handbook_x_quad_example">WiMo 18011, 70 cm band. Length 1270 mm, height 220 mm. The manufacturer lists 18 elements per polarization plane.</string>
+    <string name="handbook_x_quad_results">These are overall dimensions of two finished models. Fabrication needs element lengths, their positions along the boom, and feed assembly details.</string>
+    <string name="handbook_x_quad_step_one">Assemble the boom and mount the radiator toward the rear, ahead of the reflector. Check the connector housing and port orientation.</string>
+    <string name="handbook_x_quad_step_two">Install the parasitic elements in the order and lengths specified for the model. On the WiMo 18011, the reflector is longer than the directors, which are all the same length.</string>
+    <string name="handbook_x_quad_step_three">Measure SWR at both ports in turn. If using a phasing network, also verify the relative amplitude and phase and the handedness of the circular polarization.</string>
+</resources>

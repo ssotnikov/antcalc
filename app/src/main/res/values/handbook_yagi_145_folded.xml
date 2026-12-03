@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_145_folded_title">145 MHz three-element Yagi with a folded dipole</string>
+    <string name="handbook_yagi_145_folded_summary">Short boom and a balanced folded dipole</string>
+    <string name="handbook_yagi_145_folded_search">yagi uda 145 mhz 2 m three element 3 element folded dipole</string>
+    <string name="handbook_yagi_145_folded_illustration_description">A short boom carries a reflector, folded dipole and director. The coax follows the boom and is secured down the mast.</string>
+    <string name="handbook_yagi_145_folded_artwork_caption">The feedpoint is at the center of one dipole leg. The coax connects through the matching unit and is secured along the boom and mast.</string>
+    <string name="handbook_yagi_145_folded_intro">A compact directional antenna for the 2 m band. A folded dipole sits between a longer reflector and a shorter director. Only the dipole is fed. The main lobe points along the boom toward the director.</string>
+    <string name="handbook_yagi_145_folded_scenarios">Directional VHF operation from a lightweight fixed or portable support. Mount the elements vertically or horizontally to match the polarization of the other station.</string>
+    <string name="handbook_yagi_145_folded_frequencies">Design frequency 145 MHz, the center of 144–146 MHz. Measure the usable SWR bandwidth after assembly with the matching unit installed.</string>
+    <string name="handbook_yagi_145_folded_advantages">Three elements and a 578 mm span between the outer elements make placement easier. The reported gain is approximately 5 dBd and the front-to-back ratio is approximately 14 dB.</string>
+    <string name="handbook_yagi_145_folded_drawbacks">The antenna needs aiming. The approximately 240 Ω balanced input requires a matching unit for ordinary coax. Changing the boom or mounting method can affect performance.</string>
+    <string name="handbook_yagi_145_folded_pages">Volume 2, § 23.3.1, pp. 54–55, fig. 23.12. Matching loop: volume 1, § 7.5.</string>
+    <string name="handbook_yagi_145_folded_wikipedia">Wikipedia, “Yagi–Uda antenna,” elements and radiation direction</string>
+    <string name="handbook_yagi_145_folded_geometry">Top view. Reflector on the left, folded dipole in the middle and director on the right. The feed gap is on the director-facing leg. Diagram is schematic. Dimensions are listed below.</string>
+    <string name="handbook_yagi_145_folded_feed">A 240 Ω balanced line can connect directly to the terminals. With coax, use a suitable matching balun or a half-wave matching loop. Choose it for the feed line impedance and measure SWR for the complete system.</string>
+    <string name="handbook_yagi_145_folded_dimensions">End-to-end element lengths: reflector 1168 mm, folded dipole 1017 mm and director 846 mm. The dipole drawing specifies a 57 mm leg spacing and a 10 mm feed gap.</string>
+    <string name="handbook_yagi_145_folded_spacing">Center spacing is 326 mm from reflector to dipole and 252 mm from dipole to director. Element diameter is 5–10 mm. A 15–30 mm metal boom is specified for this group of designs.</string>
+    <string name="handbook_yagi_145_folded_example">Example. With the reflector at zero, mark the boom at 0, 326 and 578 mm. Allow extra boom length for mounting and end clearance.</string>
+    <string name="handbook_yagi_145_folded_step_one">Mark the boom from the reflector centerline. Center the transverse elements and keep them parallel. Mount the midpoint of the unbroken dipole leg on the boom and insulate the terminals of the split leg.</string>
+    <string name="handbook_yagi_145_folded_step_two">Connect the matching unit to both terminals. Secure the feeder to the boom and mast, relieve strain at the connector and weatherproof the connections.</string>
+    <string name="handbook_yagi_145_folded_step_three">Install the antenna in its operating position and sweep SWR across the band. Separately check the main lobe with a distant signal while keeping polarization constant.</string>
+    <string name="handbook_yagi_145_folded_limits">The stated characteristics apply to the original geometry. Specify an SWR threshold when reporting bandwidth. Low SWR alone does not establish gain or front-to-back ratio.</string>
+    <string name="handbook_yagi_145_folded_practical">Check the match at the installation site. Nearby metal, feed line routing and mast position can affect measurements.</string>
+</resources>

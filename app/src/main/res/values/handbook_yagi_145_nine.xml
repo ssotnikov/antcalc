@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_145_nine_title">Nine-element Yagi for 145 MHz</string>
+    <string name="handbook_yagi_145_nine_summary">Seven equal-length directors on a two-meter boom</string>
+    <string name="handbook_yagi_145_nine_search">yagi uda nine 9 element 145 mhz 2 m 240 60 ohm</string>
+    <string name="handbook_yagi_145_nine_illustration_description">Mast-mounted Yagi with a reflector, folded dipole and seven directors. Coax follows the boom from the feed unit and runs down the mast.</string>
+    <string name="handbook_yagi_145_nine_artwork_caption">The folded-dipole version is shown. The matching unit is enclosed, and the coax is secured along the boom and mast.</string>
+    <string name="handbook_yagi_145_nine_intro">A directional 2 m antenna. A reflector sits behind the driven element and seven equal-length directors sit in front at unequal intervals. The main beam points from the reflector toward the directors.</string>
+    <string name="handbook_yagi_145_nine_scenarios">Fixed directional 2 m operation where a narrower beam helps. Align the elements with the other station’s polarization. In vertical installations, keep the metal mast clear of the element plane.</string>
+    <string name="handbook_yagi_145_nine_frequencies">Designed for 144–146 MHz. Sweep SWR across the intended span with the full feed arrangement in place.</string>
+    <string name="handbook_yagi_145_nine_advantages">Reported performance for this geometry is about 10 dBd gain and a 15 dB front-to-back ratio. All seven directors can be cut from one template.</string>
+    <string name="handbook_yagi_145_nine_drawbacks">The active span is about two meters. The antenna needs a rigid mount, accurate marking and aiming. Feed arrangements depend on the driven element used.</string>
+    <string name="handbook_yagi_145_nine_pages">Volume 2, § 23.3.1, pp. 55–56, fig. 23.15. Half-wave matching loop: volume 1, § 7.5.</string>
+    <string name="handbook_yagi_145_nine_wikipedia">Wikipedia, “Yagi–Uda antenna,” roles of directors and reflector</string>
+    <string name="handbook_yagi_145_nine_geometry">Top view. From the left: reflector, folded dipole and seven directors. The arrow shows the main beam direction. Exact dimensions are given below.</string>
+    <string name="handbook_yagi_145_nine_feed">The folded dipole has an approximately 240 Ω balanced input. Connect coax through a half-wave matching loop, allowing for cable velocity factor. The source gives about 60 Ω balanced when using a split dipole of the same length. Choose a suitable balun for that configuration.</string>
+    <string name="handbook_yagi_145_nine_dimensions">End-to-end lengths are 1087 mm for the reflector, 941 mm for the driven element and 869 mm for each of the seven directors. The specified element diameter is 8–18 mm.</string>
+    <string name="handbook_yagi_145_nine_spacing">Consecutive center-to-center spacings from the reflector toward the boom tip are 336, 212, 303, 198, 217, 232, 258 and 256 mm.</string>
+    <string name="handbook_yagi_145_nine_example">Example. Starting at the reflector axis, mark the boom at 0, 336, 548, 851, 1049, 1266, 1498, 1756 and 2012 mm. Allow stock for fasteners and end clearance.</string>
+    <string name="handbook_yagi_145_nine_step_one">Mark the boom from the reflector axis. Center the rods across the boom and mount them at right angles to it. Verify each spacing individually.</string>
+    <string name="handbook_yagi_145_nine_step_two">Mount the chosen driven element and connect the feed arrangement. Insulate its terminals from the boom and relieve strain near the connector. Route coax along the boom and mast.</string>
+    <string name="handbook_yagi_145_nine_step_three">Sweep SWR in the operating position. Use a distant signal to verify the beam direction and compare levels after a 180° rotation with the same polarization.</string>
+    <string name="handbook_yagi_145_nine_limits">The figures apply to the original geometry. Changing rod diameters, boom attachment or the support requires rechecking. A low SWR alone does not establish gain or front-to-back ratio.</string>
+    <string name="handbook_yagi_145_nine_practical">Mark every element axis from a common zero to avoid accumulating errors from one mark to the next.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_2m_portable_seven_title">Lightweight seven-element Yagi for 2 m</string>
+    <string name="handbook_yagi_2m_portable_seven_summary">Portable DL6WU derivative with a split dipole below the boom</string>
+    <string name="handbook_yagi_2m_portable_seven_search">yagi uda seven 7 element 2 m 145 mhz dl6wu dl4akk portable split dipole</string>
+    <string name="handbook_yagi_2m_portable_seven_illustration_description">A portable seven-element Yagi with a reflector, split dipole below the boom, and five directors. The coax runs down its support.</string>
+    <string name="handbook_yagi_2m_portable_seven_artwork_caption">The dipole is insulated below the boom. The passive rods pass through the boom, and the feeder runs down the support.</string>
+    <string name="handbook_yagi_2m_portable_seven_intro">A portable design derived from the DL6WU Yagi. The reflector and five directors use thin rods. A split dipole made of larger tubing is mounted on an insulator below the boom.</string>
+    <string name="handbook_yagi_2m_portable_seven_scenarios">Field reception and directional 2 m contacts from a temporary support. Thin rods keep weight down, but the roughly 2.75 m boom needs room for transport and aiming.</string>
+    <string name="handbook_yagi_2m_portable_seven_frequencies">The design is for the 2 m band. Sweep SWR on the intended frequencies after installing the driven element and feed line.</string>
+    <string name="handbook_yagi_2m_portable_seven_advantages">Reported figures are about 10.2 dBd gain, 16 dB front-to-back ratio and 50–75 Ω input resistance. The lightweight boom suits temporary mounting.</string>
+    <string name="handbook_yagi_2m_portable_seven_drawbacks">The 4 mm rods are easy to bend in transit. Consistent matching requires repeatable dipole height below the boom and feed line routing.</string>
+    <string name="handbook_yagi_2m_portable_seven_pages">Volume 2, § 23.3.3, pp. 64–65, fig. 23.24a–c. Choke feed arrangement: volume 1, § 7.4.1.</string>
+    <string name="handbook_yagi_2m_portable_seven_wikipedia">Wikipedia, “Yagi–Uda antenna,” directional array structure</string>
+    <string name="handbook_yagi_2m_portable_seven_geometry">Top view. From the left: reflector, split dipole and five directors. The arrow shows the main beam direction.</string>
+    <string name="handbook_yagi_2m_portable_seven_feed">Connect the coax to the two split-dipole terminals. Form a U-shaped bend in the feeder about a free-space quarter wavelength long, approximately 0.52 m at 145 MHz. Bond the shield to the boom at the far end of the bend and seal that connection against moisture. This arrangement suppresses current on the outside of the shield.</string>
+    <string name="handbook_yagi_2m_portable_seven_mount">View along the boom. The two dipole halves are mounted below the metal profile and insulated from it. Leave 15 mm between the boom and dipole axes with the 15 × 15 mm boom.</string>
+    <string name="handbook_yagi_2m_portable_seven_dimensions">End-to-end lengths are 1035 mm for the reflector, 985 mm for the dipole, and 945, 935, 925, 920 and 895 mm for the directors. Passive rods are 4 mm and the dipole tubing 12 mm. The base boom is 15 × 15 mm.</string>
+    <string name="handbook_yagi_2m_portable_seven_spacing">Consecutive spacings are 390, 165, 375, 540, 570 and 690 mm. Mark 0, 390, 555, 930, 1470, 2040 and 2730 mm from the reflector. The description gives a 2750 mm overall antenna length.</string>
+    <string name="handbook_yagi_2m_portable_seven_example">Example for a 16 × 16 mm boom. Increase the boom-to-dipole axis spacing to 16 mm and add 2 mm to the overall length of every passive rod. The reflector becomes 1037 mm and the first director 947 mm.</string>
+    <string name="handbook_yagi_2m_portable_seven_step_one">Mark the boom from the reflector axis. Fit the reflector and five directors through the boom with electrical contact to the metal. The DL4AKK mounting method uses hollow aluminum rivets.</string>
+    <string name="handbook_yagi_2m_portable_seven_step_two">Mount both dipole halves on a dielectric fixture below the boom. Connect the feeder, form the bend and provide strain relief at the terminals.</string>
+    <string name="handbook_yagi_2m_portable_seven_step_three">Check SWR on the operating support. Adjust dipole position in small steps and repeat the sweep. Use a distant signal to verify the main beam direction.</string>
+    <string name="handbook_yagi_2m_portable_seven_limits">The dimensions assume through-boom passive elements with electrical contact. Recheck after changes to the boom, mounts or cable routing.</string>
+    <string name="handbook_yagi_2m_portable_seven_practical">Check the thin rods for bends before heading out. Route the coax in the same position used for the SWR check.</string>
+</resources>

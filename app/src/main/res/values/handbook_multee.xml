@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_multee_title">Multee dual-band T antenna (W6BCX)</string>
+    <string name="handbook_multee_search">multee w6bcx woodrow smith dual band t antenna folded radiator 160 80 40 20</string>
+    <string name="handbook_multee_summary">Folded top section and a vertical two-wire line</string>
+    <string name="handbook_multee_illustration_description">Multee’s two horizontal wires join at their ends. A vertical two-wire line descends from the center gap in the lower wire to the coax feed and radials.</string>
+    <string name="handbook_multee_intro">Woodrow Smith’s W6BCX antenna uses two parallel horizontal wires joined at both ends. The lower wire has a center gap, with one conductor of the vertical two-wire line connected to each side. At the base one line conductor goes to the coax center and the other to the shield and radials.</string>
+    <string name="handbook_multee_scenarios">For fixed HF operation on two roughly harmonically related bands using one antenna and one feed line. The 40/20 m example suits sites with two supports for a span of about 5.2 m and room for base radials.</string>
+    <string name="handbook_multee_frequencies">Published pairs are 1.8/3.5, 3.5/7.0 and 7.0/14.0 MHz. On the lower frequency the vertical section provides most radiation and the top section loads it. On the upper frequency the top section radiates predominantly horizontally while the vertical line acts as a quarter-wave transformer.</string>
+    <string name="handbook_multee_advantages">One wire structure operates on two bands without switching its connections. The folded top reduces the required span. Feed and radial connections are accessible at the base.</string>
+    <string name="handbook_multee_drawbacks">Ground and radials matter on the lower band. On the upper band, the match is sensitive to the electrical length of the two-wire line. Polarization and pattern differ between bands, which affects siting and orientation.</string>
+    <string name="handbook_multee_pages">Volume 1, § 19.4.5, pp. 379–380, fig. 19.45, table 19.5</string>
+    <string name="handbook_multee_article">Pat Hawker, G3VA. “The W6BCX Multee,” RSGB Bulletin, May 1965</string>
+    <string name="handbook_multee_book">Pat Hawker, G3VA. “Amateur Radio Techniques,” RSGB, 1980, pp. 267–268</string>
+    <string name="handbook_multee_wikipedia">Wikipedia, “Quarter-wave impedance transformer,” impedance transformation</string>
+    <string name="handbook_multee_geometry">L₁ is the full horizontal span, L₂ the vertical two-wire line, and L₃ the length of each radial in the example. The upper wire is continuous and the lower wire is split in the center. F marks the coax feed at the bottom.</string>
+    <string name="handbook_multee_connections">Feed detail. A and B label the separate terminals at the two halves of the lower horizontal wire. F is the 50 Ω coax. Its center conductor connects to A through the left leg, and its shield connects to B through the right leg and to the radials R.</string>
+    <string name="handbook_multee_feed">The vertical section uses a two-wire line with a characteristic impedance of roughly 300–400 Ω. Its electrical length is near λ/4 on the upper band. Rothammel gives roughly 6 kΩ at the horizontal section as an estimate. The exact match at the base depends on the line, load and installation.</string>
+    <string name="handbook_multee_dimensions">L₁ / L₂ / L₃ for 1.8/3.5 MHz are 19.81 / 16.46 / 15.24 m. For 3.5/7.0 MHz they are 10.06 / 8.23 / 7.62 m. L₁ is the end-to-end span of the top and L₃ the length of one radial.</string>
+    <string name="handbook_multee_example">Example for 7.0/14.0 MHz. L₁ is 5.18 m, L₂ 4.12 m and L₃ 3.66 m. Six radials provide a starting configuration. Verify the final geometry at the installation site.</string>
+    <string name="handbook_multee_adjustment">Check L₂ using the velocity factor of the selected two-wire line. At 14.0 MHz, a factor of 0.80 gives about 4.28 m for a quarter wave in the line. This is a starting estimate. The tabulated 4.12 m applies to the published configuration.</string>
+    <string name="handbook_multee_step_one">Assemble the folded top with both end jumpers. Leave the gap in the middle of the lower wire and mount the outer ends on dielectric supports.</string>
+    <string name="handbook_multee_step_two">Connect both conductors of the vertical line separately and provide strain relief. At the base connect the coax and lay out the radials.</string>
+    <string name="handbook_multee_step_three">Measure SWR and impedance on both bands. If you change the top span or two-wire line length, recheck both bands after each change.</string>
+    <string name="handbook_multee_limits">The table gives starting dimensions. Mounting height, radials, surroundings and actual line velocity factor affect the result. SWR does not identify which polarization dominates in a particular direction.</string>
+    <string name="handbook_multee_practical">Keep the vertical line away from metal supports and gutters. Maintain conductor separation at the top gap. After strong wind, inspect the end jumpers, support cords and feed connection.</string>
+</resources>

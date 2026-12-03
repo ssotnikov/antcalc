@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g0jxu_mobile_loop_title">G0JXU two-meter mobile loop</string>
+    <string name="handbook_g0jxu_mobile_loop_search">g0jxu gØjxu john winsor 2m 144 144.300 mobile magnetic square loop</string>
+    <string name="handbook_g0jxu_mobile_loop_summary">Square copper loop on a magnetic mount</string>
+    <string name="handbook_g0jxu_mobile_loop_illustration_description">A square copper loop parallel to the car roof. The coupling loop, tuning screw, support with a magnetic foot and coax along the support are visible.</string>
+    <string name="handbook_g0jxu_mobile_loop_intro">John Winsor’s (G0JXU) magnetic loop for the two-meter band. The main loop is made of copper plumbing pipe and fittings. Capacitance across the gap sets resonance, and a separate coupling loop connects to the feed line.</string>
+    <string name="handbook_g0jxu_mobile_loop_scenarios">Horizontally polarized VHF operation on a selected band segment, including SSB and CW. For vehicle use, the author mounted the loop horizontally on a mast with a magnetic foot above the metal roof.</string>
+    <string name="handbook_g0jxu_mobile_loop_frequencies">The design targets 144.300 MHz. The reported build covered around 200 kHz between its 1.5:1 SWR points. Retuning is needed for a different operating segment.</string>
+    <string name="handbook_g0jxu_mobile_loop_advantages">The loop is compact and uses readily available fittings. A horizontal loop in free space is expected to have a nearly circular azimuth pattern.</string>
+    <string name="handbook_g0jxu_mobile_loop_drawbacks">The usable segment is narrow. Water entering the gap between the ends of the loop changes the gap capacitance. The SWR minimum can shift to a different frequency, worsening the match at the original frequency. Vertical mounting changes the polarization and azimuth pattern.</string>
+    <string name="handbook_g0jxu_mobile_loop_pages">Volume 2, § 20.6, pp. 23–24, fig. 20.16, reference [14]</string>
+    <string name="handbook_g0jxu_mobile_loop_artwork_caption">Horizontal installation on a magnetic mount. The small coupling loop sits by the tee, with the tuning screw on the opposite side.</string>
+    <string name="handbook_g0jxu_mobile_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_g0jxu_mobile_loop_publication">John Winsor, G0JXU. A Magnetic Loop Antenna for 2 Metres. VHF Communications, no. 2, 1990, pp. 118–122.</string>
+    <string name="handbook_g0jxu_mobile_loop_geometry">The top view shows four elbows, the support tee and the capacitive gap on the opposite side. The coupling loop is inside the frame near the tee. The support projects from the tee at right angles to the loop plane.</string>
+    <string name="handbook_g0jxu_mobile_loop_connections">The coax center conductor connects to one end of the small loop. The other end and the coax shield share a solder tag on the tee. A rubber grommet protects the coax at the entry.</string>
+    <string name="handbook_g0jxu_mobile_loop_feed">The small loop provides inductive coupling. Position the reducer at the capacitive gap for coarse tuning and use the screw for fine tuning. A short insulating coupler can separate the loop from the metal support.</string>
+    <string name="handbook_g0jxu_mobile_loop_dimensions">The drawing shows a 156 mm overall height and a 152 mm span across the outside of the straight sections. The loop uses 22 mm pipe with four elbows and a tee, plus a 22/15 mm reducer at the gap.</string>
+    <string name="handbook_g0jxu_mobile_loop_example">The 40 mm coupling loop is formed from approximately 1.6 mm copper wire. The original loop was installed about a quarter wavelength above the roof.</string>
+    <string name="handbook_g0jxu_mobile_loop_adjustment">Example at 144.300 MHz. A free-space quarter wavelength is about 0.52 m. Check final tuning with the loop and feed line installed on the vehicle.</string>
+    <string name="handbook_g0jxu_mobile_loop_step_one">Assemble and solder the copper frame. Leave the capacitive gap opposite the tee and keep the reducer movable for tuning.</string>
+    <string name="handbook_g0jxu_mobile_loop_step_two">Fit the support and coupling loop, pass the coax through its grommet and connect its center and shield. Check the connections and verify that the gap electrodes do not touch.</string>
+    <string name="handbook_g0jxu_mobile_loop_step_three">With the loop in place, find resonance using an antenna analyzer. Secure the reducer after the coarse adjustment, fine-tune with the screw and recheck SWR.</string>
+    <string name="handbook_g0jxu_mobile_loop_limits">The 200 kHz bandwidth is the author’s result at a 1.5:1 SWR. The vehicle body and coax routing affect installed performance. Keep hands away from the loop and capacitive gap during transmission.</string>
+    <string name="handbook_g0jxu_mobile_loop_practical">Recheck SWR after moving the mount. Use a dielectric cover with clearance from the loop for weather protection, then check resonance again.</string>
+</resources>

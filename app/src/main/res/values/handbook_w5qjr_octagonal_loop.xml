@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w5qjr_octagonal_loop_title">W5QJR octagonal magnetic loop</string>
+    <string name="handbook_w5qjr_octagonal_loop_search">w5qjr ted hart octagonal magnetic loop gamma match 40 20 m</string>
+    <string name="handbook_w5qjr_octagonal_loop_summary">Copper octagon with gamma matching and remote tuning</string>
+    <string name="handbook_w5qjr_octagonal_loop_illustration_description">A vertical octagonal copper loop on a wooden pole. The tuning enclosure is at the top, with a gamma rod and feed line at the base.</string>
+    <string name="handbook_w5qjr_octagonal_loop_intro">A tunable HF loop by Ted Hart (W5QJR). The octagon is made of copper tubing. A motor-driven capacitor sits in the top gap. At the base a short copper tube forms the gamma match to the coaxial feed line.</string>
+    <string name="handbook_w5qjr_octagonal_loop_scenarios">HF operation where a full-size wire antenna is difficult to install. The loop can be retuned to a selected band segment from the operating position.</string>
+    <string name="handbook_w5qjr_octagonal_loop_frequencies">The tuning range depends on the perimeter and capacitor. Published examples for a 6.10 m loop give tuning points at 7, 10 and 14 MHz.</string>
+    <string name="handbook_w5qjr_octagonal_loop_advantages">Feeding requires only a short gamma rod and conventional coax. Remote tuning allows operating-frequency changes after installation.</string>
+    <string name="handbook_w5qjr_octagonal_loop_drawbacks">Bandwidth at a fixed setting is narrow. Nearby metal and joint losses degrade performance. High RF voltage develops across the capacitor during transmission.</string>
+    <string name="handbook_w5qjr_octagonal_loop_pages">Volume 2, § 20.6, pp. 23–24, octagonal loops, reference [11]</string>
+    <string name="handbook_w5qjr_octagonal_loop_artwork_caption">The gamma rod is bonded to the lower part of the frame. The upper enclosure houses the capacitor and drive.</string>
+    <string name="handbook_w5qjr_octagonal_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_w5qjr_octagonal_loop_publication">Ted Hart, W5QJR. Small, High-Efficiency Loop Antennas. QST, June 1986, pp. 33–36, fig. 2 and table 1.</string>
+    <string name="handbook_w5qjr_octagonal_loop_geometry">Eight straight sections are joined with 45° elbows. The capacitor bridges the top gap. The connector and gamma rod are at the base. The loop is supported on an insulating mast.</string>
+    <string name="handbook_w5qjr_octagonal_loop_connections">The coax center conductor feeds the gamma rod. Its far end is soldered to the main loop, and the feed-line shield is bonded to the loop at the connector. Slightly bend the rod to change its spacing from the main conductor and adjust the match.</string>
+    <string name="handbook_w5qjr_octagonal_loop_feed">The top capacitor sets resonance. The original assembly uses a two-section capacitor, an insulating shaft coupling and a geared motor. The control cable runs inside the copper tube between two tees.</string>
+    <string name="handbook_w5qjr_octagonal_loop_dimensions">One published design has a perimeter of about 6.10 m, about 0.76 m per side along the centerline. Adjust cut lengths for elbow insertion depth.</string>
+    <string name="handbook_w5qjr_octagonal_loop_example">For this perimeter the table lists about 73 pF at 7 MHz, 29 pF at 10 MHz and 6 pF at 14 MHz. These are starting points for one geometry.</string>
+    <string name="handbook_w5qjr_octagonal_loop_adjustment">The gamma rod is made from tubing about 6 mm across. Its initial length is about one side of the loop. Adjust the match after installation.</string>
+    <string name="handbook_w5qjr_octagonal_loop_step_one">Assemble and solder the octagon, allowing for the top gap and bottom feed connection. Mount the loop on a wooden or other nonconductive support.</string>
+    <string name="handbook_w5qjr_octagonal_loop_step_two">Connect the capacitor to the two sides of the gap using short, wide straps. Fit the feed line and gamma rod. Weatherproof the drive.</string>
+    <string name="handbook_w5qjr_octagonal_loop_step_three">Find resonance with an antenna analyzer. Adjust the gamma rod with transmission off, then recheck SWR and bandwidth.</string>
+    <string name="handbook_w5qjr_octagonal_loop_limits">Bandwidth and SWR depend on the site, geometry and tuning-component quality. Example values do not establish a power rating. Keep the capacitor and loop out of reach during transmission.</string>
+    <string name="handbook_w5qjr_octagonal_loop_practical">After fitting the cover and routing the cables, retune in place. Adjust capacitance and verify the SWR minimum when changing frequency.</string>
+</resources>

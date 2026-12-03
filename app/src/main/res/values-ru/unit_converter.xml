@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unit_converter_title">Конвертер величин</string>
+    <string name="unit_converter_intro">Частота, длина волны, размеры, мощность, усиление, затухание, уровень сигнала и AWG</string>
+    <string name="unit_converter_wave">Частота и длина волны</string>
+    <string name="unit_converter_length">Длина · мм, см, м, дюймы, футы</string>
+    <string name="unit_converter_power">Мощность · Вт, мВт, dBm, dBW</string>
+    <string name="unit_converter_gain">Усиление антенны · dBi ↔ dBd</string>
+    <string name="unit_converter_loss">Затухание кабеля · дБ/100 м, дБ/100 футов</string>
+    <string name="unit_converter_frequency_value">Частота</string>
+    <string name="unit_converter_wavelength_value">Длина волны</string>
+    <string name="unit_converter_length_value">Длина</string>
+    <string name="unit_converter_power_value">Мощность</string>
+    <string name="unit_converter_gain_value">Усиление</string>
+    <string name="unit_converter_loss_value">Затухание</string>
+    <string name="unit_converter_pick">Что преобразовать</string>
+    <string name="unit_converter_direction">Направление пересчета</string>
+    <string name="unit_converter_forward">Частота → длина волны</string>
+    <string name="unit_converter_reverse">Длина волны → частота</string>
+    <string name="unit_converter_unit">Единица</string>
+    <string name="unit_converter_result">Результат</string>
+    <string name="unit_converter_copied">Скопировано</string>
+    <string name="unit_converter_copy">Копировать: %1$s</string>
+    <string name="unit_converter_invalid">Проверьте число и допустимый диапазон.</string>
+    <string name="unit_converter_no_finite">Нет конечного значения</string>
+    <string name="unit_converter_out_of_range">Вне диапазона</string>
+    <string name="unit_converter_mixed_hint">Например, 6 ft 3 in или 6 ft 3 1/2 in.</string>
+    <string name="unit_converter_mixed_format">%1$s фут %2$s дюйм</string>
+    <string name="unit_converter_loss_hint">Введите затухание кабеля и выберите, на какую длину оно указано в паспорте.</string>
+    <string name="unit_converter_wave_result">Длина волны λ</string>
+    <string name="unit_converter_half_wave">Полуволна λ/2</string>
+    <string name="unit_converter_quarter_wave">Четверть волны λ/4</string>
+    <string name="unit_converter_how">Как считается</string>
+    <string name="unit_converter_formulas">Формулы</string>
+    <string name="unit_converter_wave_note">В свободном пространстве c = 299 792 458 м/с. При частоте в МГц длина волны в метрах равна 299,792458 / f. Полуволна и четверть волны получаются делением λ на 2 и 4.</string>
+    <string name="unit_converter_length_note">Один метр равен 100 см или 1000 мм. В одном футе 12 дюймов. Для дюймов поддерживаются дроби 3/8 и 1 3/8.</string>
+    <string name="unit_converter_power_note">Один ватт равен 1000 мВт. dBm отсчитывается от 1 мВт, dBW — от 1 Вт. Мощность 0 Вт не имеет конечного значения в dBm и dBW.</string>
+    <string name="unit_converter_gain_note">dBi отсчитывается от изотропного излучателя, dBd — от полуволнового диполя в свободном пространстве.</string>
+    <string name="unit_converter_loss_note">100 футов равны 30,48 м.</string>
+    <string name="unit_converter_loss_already">На 1 м: %1$s дБ/м уже введено.</string>
+    <string name="unit_converter_loss_keep">На 1 м: используем введенное число.</string>
+    <string name="unit_converter_loss_divide_result">На 1 м: %1$s ÷ %2$s ≈ %3$s дБ/м.</string>
+    <string name="unit_converter_loss_divide">На 1 м: делим введенное число на %1$s.</string>
+    <string name="unit_converter_loss_100ft">На 100 футов (30,48 м)</string>
+    <string name="unit_converter_loss_100m">На 100 м</string>
+    <string name="unit_converter_loss_multiply_result">%1$s: %2$s × %3$s ≈ %4$s %5$s.</string>
+    <string name="unit_converter_loss_multiply">%1$s: умножаем затухание на 1 м на %2$s.</string>
+    <string-array name="unit_converter_units">
+        <item>Гц</item>
+        <item>кГц</item>
+        <item>МГц</item>
+        <item>ГГц</item>
+        <item>мм</item>
+        <item>см</item>
+        <item>м</item>
+        <item>дюйм</item>
+        <item>фут</item>
+        <item>футы + дюймы</item>
+        <item>Вт</item>
+        <item>мВт</item>
+        <item>dBm</item>
+        <item>dBW</item>
+        <item>dBi</item>
+        <item>dBd</item>
+        <item>дБ/м</item>
+        <item>дБ/100 м</item>
+        <item>дБ/100 футов</item>
+        <item>мкВ</item>
+        <item>мВ</item>
+        <item>В</item>
+        <item>dBµV</item>
+        <item>AWG</item>
+        <item>мм²</item>
+    </string-array>
+    <string-array name="unit_converter_wave_formulas">
+        <item>Длина волны по частоте — λ = c / f</item>
+        <item>Частота по длине волны — f = c / λ</item>
+    </string-array>
+    <string-array name="unit_converter_length_formulas">
+        <item>Футы в метры — L[м] = L[фут] × 0,3048</item>
+        <item>Метры в футы — L[фут] = L[м] / 0,3048</item>
+        <item>Дюймы в миллиметры — L[мм] = L[дюйм] × 25,4</item>
+        <item>Миллиметры в дюймы — L[дюйм] = L[мм] / 25,4</item>
+    </string-array>
+    <string-array name="unit_converter_power_formulas">
+        <item>Милливатты в dBm — P[dBm] = 10 × log₁₀(P[мВт])</item>
+        <item>dBm в милливатты — P[мВт] = 10^(P[dBm] / 10)</item>
+        <item>Ватты в dBW — P[dBW] = 10 × log₁₀(P[Вт])</item>
+        <item>dBW в ватты — P[Вт] = 10^(P[dBW] / 10)</item>
+        <item>dBm в dBW — P[dBW] = P[dBm] − 30</item>
+        <item>dBW в dBm — P[dBm] = P[dBW] + 30</item>
+    </string-array>
+    <string-array name="unit_converter_gain_formulas">
+        <item>dBd в dBi — G[dBi] ≈ G[dBd] + 2,15</item>
+        <item>dBi в dBd — G[dBd] ≈ G[dBi] − 2,15</item>
+    </string-array>
+    <string name="unit_converter_signal">Напряжение сигнала и мощность · мкВ, dBµV, dBm</string>
+    <string name="unit_converter_wire">Калибр провода · AWG, мм, мм²</string>
+    <string name="unit_converter_voltage_value">Напряжение</string>
+    <string name="unit_converter_wire_value">Калибр провода</string>
+    <string name="unit_converter_resistance">Сопротивление нагрузки, Ом</string>
+    <string name="unit_converter_resistance_error">Укажите сопротивление нагрузки больше нуля.</string>
+    <string name="unit_converter_wire_range">Укажите калибр или размер в диапазоне от 4/0 до 40 AWG.</string>
+    <string name="unit_converter_wire_diameter">Диаметр жилы</string>
+    <string name="unit_converter_wire_area">Площадь сечения</string>
+    <string name="unit_converter_closest_gauge">Ближайший калибр</string>
+    <string name="unit_converter_gauge_diameter">Диаметр этого калибра</string>
+    <string name="unit_converter_gauge_area">Сечение этого калибра</string>
+    <string name="unit_converter_signal_note">U — действующее напряжение (RMS) на резистивной нагрузке, R — ее сопротивление в омах. При 50 Ом мощность 0 dBm соответствует примерно 223,607 мВ.</string>
+    <string name="unit_converter_wire_note">Расчет для круглой однопроволочной жилы. Измеряйте ее диаметр без изоляции. При обратном пересчете ближайший калибр выбирается по введенному диаметру или сечению. Для калибров 1/0, 2/0, 3/0 и 4/0 значения n равны 0, −1, −2 и −3 соответственно.</string>
+    <string-array name="unit_converter_signal_formulas">
+        <item>Напряжение в мощность — P[Вт] = U² / R</item>
+        <item>Мощность в напряжение — U[В] = √(P[Вт] × R)</item>
+        <item>Напряжение в dBµV — U[dBµV] = 20 × log₁₀(U[мкВ])</item>
+        <item>dBµV в микровольты — U[мкВ] = 10^(U[dBµV] / 20)</item>
+        <item>Милливатты в dBm — P[dBm] = 10 × log₁₀(P[мВт])</item>
+        <item>dBm в милливатты — P[мВт] = 10^(P[dBm] / 10)</item>
+    </string-array>
+    <string-array name="unit_converter_wire_formulas">
+        <item>Калибр в диаметр — d[мм] = 0,127 × 92^((36 − n) / 39)</item>
+        <item>Диаметр в сечение — S[мм²] = π × d² / 4</item>
+        <item>Сечение в диаметр — d[мм] = √(4 × S / π)</item>
+        <item>Диаметр в калибр — n = 36 − 39 × ln(d / 0,127) / ln(92)</item>
+    </string-array>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_extended_double_zepp_title">Extended Double Zepp</string>
+    <string name="handbook_extended_double_zepp_search">EDZ center-fed doublet 0.64 wavelength Romander W2NB</string>
+    <string name="handbook_extended_double_zepp_summary">Two equal 0.64λ arms with center feed</string>
+    <string name="handbook_extended_double_zepp_intro">Two equal wire arms about 0.64λ long lie on the same axis. A two-wire line feeds the gap at the center. At this electrical length the principal lobes point in opposite directions across the wire, with additional sidelobes.</string>
+    <string name="handbook_extended_double_zepp_scenarios">HF communication and reception along two priority bearings when there is room for a long, straight span. Run the wire across the intended path. A tuner can allow operation on other bands, where the pattern changes.</string>
+    <string name="handbook_extended_double_zepp_frequencies">Classical dimensions are set for one HF design frequency. One example is 14.20 MHz on the 20 m band. The upper end of a chosen segment can serve as the design frequency to keep the arms at or below 0.64λ across that segment.</string>
+    <string name="handbook_extended_double_zepp_advantages">Two supports and a straight wire produce pronounced broadside radiation. In the idealized 1.28λ model, peak gain is about 3 dBd relative to a half-wave dipole.</string>
+    <string name="handbook_extended_double_zepp_drawbacks">It takes more space than a half-wave dipole. Feed-point impedance has a substantial reactive component. Height, ground and nearby objects affect gain and lobe directions.</string>
+    <string name="handbook_extended_double_zepp_geometry">The two equal arms are separated by a center gap. A separate conductor of the two-wire line connects to each arm. Spreaders keep the conductors at constant spacing.</string>
+    <string name="handbook_extended_double_zepp_connections">Top view. The dashed horizontal line marks the wire axis. Two main lobes are broadside to the wire. The four sidelobes are schematic, with no numerical scale or site-specific modeling.</string>
+    <string name="handbook_extended_double_zepp_feed">Connect a balanced two-wire line to the center of the radiator and a tuner at the station. A single-band build can use a designed two-wire section, a coax transition and a balun. Choose the section and its length from the impedance, line velocity factor and target input impedance.</string>
+    <string name="handbook_extended_double_zepp_limits">Low SWR describes matching at the measurement point. Moving to a different band changes the electrical length, so the design-frequency pattern and gain do not carry over.</string>
+    <string name="handbook_extended_double_zepp_practical">Compare reception or transmission along and across the wire at identical settings. Account for mounting height and ground reflection in the desired direction, especially for low-angle radiation.</string>
+    <string name="handbook_extended_double_zepp_illustration_description">Two equal Extended Double Zepp wire arms over a heather moor with a central two-wire feeder</string>
+    <string name="handbook_extended_double_zepp_pages">Volume 1, § 11.6, pp. 212–214, figs. 11.19–11.22 and table 11.2.</string>
+    <string name="handbook_extended_double_zepp_wikipedia">Wikipedia, “Dipole antenna,” Dipole antennas of various lengths section — long-dipole impedance.</string>
+    <string name="handbook_extended_double_zepp_qst">Hugo Romander, W2NB. The Extended Double-Zepp Antenna, QST, June 1938 — geometry, patterns and feed arrangements.</string>
+    <string name="handbook_extended_double_zepp_dimensions">The free-space geometric starting point is 0.64λ per arm. At 14.20 MHz, that is about 13.51 m per arm and 27.02 m total. A matching arrangement still needs to be selected.</string>
+    <string name="handbook_extended_double_zepp_example">Single-band example at 14.20 MHz: 13.29 m per arm and a 2.28 m two-wire matching section. These dimensions apply to that design and include its shortening factor.</string>
+    <string name="handbook_extended_double_zepp_results">Measure R and X in the completed installation at a known analyzer reference plane. Calculating along the feeder requires its physical length, velocity factor and characteristic impedance.</string>
+    <string name="handbook_extended_double_zepp_step_one">Choose the design frequency and priority bearing. Cut equal arms and prepare the center insulator and end supports.</string>
+    <string name="handbook_extended_double_zepp_step_two">Hang the radiator and relieve feeder strain on the electrical connections. Route the two-wire line down away from metal and connect the selected matching network.</string>
+    <string name="handbook_extended_double_zepp_step_three">Measure input characteristics with the antenna installed. Adjust the matching section or tuner, check the intended HF segment, and repeat the measurement after changing height or feeder routing.</string>
+</resources>

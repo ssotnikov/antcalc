@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_sixteen_element_vhf_array_title">16-element antenna array for 145 MHz</string>
+    <string name="handbook_sixteen_element_vhf_array_summary">Four driven radiators and eight passive reflectors</string>
+    <string name="handbook_sixteen_element_vhf_array_search">16 element four bay 145 mhz 2 m vhf reflector array 240 ohm</string>
+    <string name="handbook_sixteen_element_vhf_array_illustration_description">Four bays with two driven arms and two separate passive reflectors per bay. The feeder taps the line between the middle bays.</string>
+    <string name="handbook_sixteen_element_vhf_array_artwork_caption">Each driven pair has two individual reflectors behind it. The feeder reaches the midpoint of the straight line between the middle bays.</string>
+    <string name="handbook_sixteen_element_vhf_array_intro">Four horizontal full-wave radiators share one vertical plane. Every one of the eight driven arms has an individual half-wave reflector. Crossed lines link the outer pairs of bays, while the middle bays have an uncrossed line.</string>
+    <string name="handbook_sixteen_element_vhf_array_scenarios">Fixed directional operation on 2 m with horizontal polarisation. Reflectors reduce rear radiation and vertical stacking narrows the elevation pattern.</string>
+    <string name="handbook_sixteen_element_vhf_array_frequencies">Example for the 2 m band, around 145 MHz. Measure the installed array with its matching unit to find the usable SWR bandwidth.</string>
+    <string name="handbook_sixteen_element_vhf_array_advantages">Reported performance is 10.5 dBd gain, 14 dB rear suppression and beamwidths of about 60° horizontally and 42° vertically.</string>
+    <string name="handbook_sixteen_element_vhf_array_drawbacks">The array is about 3 m tall and needs a rigid frame. Conductor spacing in the middle line affects the match, and crossings in the outer lines need insulation.</string>
+    <string name="handbook_sixteen_element_vhf_array_pages">Volume 2, § 24.1.4, pp. 80–81, fig. 24.12.</string>
+    <string name="handbook_sixteen_element_vhf_array_wikipedia">Wikipedia, “Reflective array antenna,” reflector-array phasing</string>
+    <string name="handbook_sixteen_element_vhf_array_geometry">Front view with the rear plane offset for clarity. An uncrossed two-wire line connects the second and third bays. The feeder connects to two separate terminals at its midpoint. The outer crossings do not make electrical contact.</string>
+    <string name="handbook_sixteen_element_vhf_array_feed">The two halves of the middle line act as quarter-wave transformers in parallel at the feedpoint. For the balanced 240 Ω version, the ratio of conductor diameter to centre spacing is 1:18. For coax, select a balanced transition and impedance match for the cable.</string>
+    <string name="handbook_sixteen_element_vhf_array_dimensions">Each driven row has two 920 mm arms. Its centre gap depends on the middle-line dimensions. Each rear row has two individual 1020 mm rods with a 10 mm gap, 2050 mm overall.</string>
+    <string name="handbook_sixteen_element_vhf_array_spacing">The drawing gives 990 mm between bays and 310 mm from the driven plane to the reflectors. It specifies 10 mm tubing. The description also lists a 12 mm option.</string>
+    <string name="handbook_sixteen_element_vhf_array_feed_spacing">With 3 mm conductors in the middle line, their centre spacing is 54 mm for the 240 Ω version. The specified conductor diameter for the crossed outer lines is 3 mm.</string>
+    <string name="handbook_sixteen_element_vhf_array_step_one">Build the frame and install four driven pairs at equal spacings. Mount two separate reflectors behind each driven row at the same height.</string>
+    <string name="handbook_sixteen_element_vhf_array_step_two">Install the two outer crossed lines with the conductors insulated at each crossing. Connect the middle bays with an uncrossed line. Attach the feeder at its midpoint and route it away at a right angle.</string>
+    <string name="handbook_sixteen_element_vhf_array_step_three">Check the middle-line dimensions, weatherproof the joints and measure SWR on the installed array.</string>
+    <string name="handbook_sixteen_element_vhf_array_limits">The gain and beamwidth figures apply to the stated design. Recheck phasing and matching after changing bay spacing or reflector offset.</string>
+    <string name="handbook_sixteen_element_vhf_array_practical">Use compatible materials and weatherproof joints with aluminium elements and links. Pay close attention to contacts between dissimilar metals.</string>
+</resources>
