@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_sterba_curtain_title">Sterba curtain</string>
+    <string name="handbook_sterba_curtain_search">Sterba curtain Sterba antenna broadside array phased wire curtain</string>
+    <string name="handbook_sterba_curtain_summary">Two rows of horizontal radiators with crossed phasing links</string>
+    <string name="handbook_sterba_curtain_intro">Half-wave horizontal sections are arranged in two tiers. Crossed two-wire links set the phase so that currents in the main horizontal sections add in phase. The basic curtain without a reflector is horizontally polarized and has two principal broadside directions.</string>
+    <string name="handbook_sterba_curtain_scenarios">Directional reception and transmission on a chosen HF segment with space for a wide span and two desired opposite bearings. Install the curtain with its plane across the intended path.</string>
+    <string name="handbook_sterba_curtain_frequencies">The classic curtain is designed for one HF band and verified over the intended segment. One example is 14.20 MHz on the 20 m band. Away from the design frequency both matching and phasing change.</string>
+    <string name="handbook_sterba_curtain_advantages">Two tiers of in-phase horizontal sections provide pronounced broadside radiation. The curtain can hang between two end supports with separate suspension and tension ropes.</string>
+    <string name="handbook_sterba_curtain_drawbacks">The wide, tall curtain needs suitable supports. An error in a crossover or phasing-link length changes the phasing. Usable bandwidth depends on geometry and feeding arrangement.</string>
+    <string name="handbook_sterba_curtain_geometry">Front view. The upper and lower runs exchange tiers through crossovers. The conductors remain insulated from each other where they cross. F marks feed at a gap in the middle horizontal section. The drawing is schematic.</string>
+    <string name="handbook_sterba_curtain_connections">A curtain detail. Arrows next to the horizontal sections show the same current direction at one instant. Currents in the crossed link flow oppositely. Each conductor continues into the other tier without contacting its neighbor.</string>
+    <string name="handbook_sterba_curtain_feed">Feed options include a gap at the current maximum of a center horizontal section, a central shorted quarter-wave stub, and end feed. Select the match and feeder from the particular layout and measured impedance. Check balance when transitioning to coax.</string>
+    <string name="handbook_sterba_curtain_limits">Low SWR describes matching at the input. Verify phasing with current measurements or a model and a pattern check. The two design-frequency lobes may change on another band.</string>
+    <string name="handbook_sterba_curtain_practical">If the two broadside directions differ markedly, first check the crossovers, curtain tension and feeder routing. Compare installations at the same frequency and receiver settings.</string>
+    <string name="handbook_sterba_curtain_illustration_description">Sterba curtain above the coast with a balanced feed line to a junction on a separate support.</string>
+    <string name="handbook_sterba_curtain_pages">Volume 1, § 13.4.9, pp. 239–240, fig. 13.23 — four- and six-element arrangements and feed options.</string>
+    <string name="handbook_sterba_curtain_wikipedia">Wikipedia, “Sterba antenna” — historical use and feed arrangements.</string>
+    <string name="handbook_sterba_curtain_patent">Ernest J. Sterba. Directive antenna system, patent US1885151A — curtain and element excitation.</string>
+    <string name="handbook_sterba_curtain_cebik">L. B. Cebik, W4RNL. Modeling Wire Arrays — reproducible model of crossed connections.</string>
+    <string name="handbook_sterba_curtain_dimensions">Example at 14.20 MHz: the free-space half wavelength is about 10.56 m and a quarter wavelength is about 5.28 m. Half-wave dimensions are a geometric reference for the main horizontal sections and tier spacing in the classic layout.</string>
+    <string name="handbook_sterba_curtain_example">Cut the end half-sections and crossovers to the selected design. The phasing line’s geometry, conductor spacing and velocity factor determine its physical length.</string>
+    <string name="handbook_sterba_curtain_results">The described four-element arrangement is reported to give about 5.6 dBd. That figure belongs to the specific arrangement. Recheck the pattern if section count, height or ground conditions change.</string>
+    <string name="handbook_sterba_curtain_step_one">Choose the feed arrangement, design frequency and orientation. Mark the upper and lower tiers, end sections and crossovers.</string>
+    <string name="handbook_sterba_curtain_step_two">Assemble the curtain with insulation at the crossings and verify continuity along each path against the drawing. Hang both tiers without distortion and relieve strain at the feed.</string>
+    <string name="handbook_sterba_curtain_step_three">Measure input impedance, adjust the match and check both broadside directions at the design frequency, then measure usable bandwidth.</string>
+</resources>

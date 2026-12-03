@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7pe_square_loop_title">DL7PE square loop with a tubular tuning capacitor</string>
+    <string name="handbook_dl7pe_square_loop_search">dl7pe jurgen juergen schaefer square magnetic loop tubular linear trombone tuning 40 20 15 10 m</string>
+    <string name="handbook_dl7pe_square_loop_summary">Two-band aluminum loop with a linear tuning capacitor</string>
+    <string name="handbook_dl7pe_square_loop_illustration_description">The vertical aluminum DL7PE loop stands on one corner. Its coupling loop and tuning assembly sit near the lower vertex, with coax routed down the support.</string>
+    <string name="handbook_dl7pe_square_loop_intro">A tunable HF loop by Jürgen Schäfer (DL7PE). Its variable capacitor consists of two telescoping tubes kept apart by insulating spacers. A motor changes their overlap and shifts the resonant frequency.</string>
+    <string name="handbook_dl7pe_square_loop_scenarios">HF operation where space for a wire antenna is limited. The author tested the loop on a balcony and in portable use. For portable use the square can stand on one corner or lie horizontally on a suitable support.</string>
+    <string name="handbook_dl7pe_square_loop_frequencies">The 90 cm build is for 40 and 20 m, around 7 and 14 MHz. The 60 cm build is for 15 and 10 m, around 21 and 28 MHz. The lower band uses additional capacitance, and the motor sets the operating frequency.</string>
+    <string name="handbook_dl7pe_square_loop_advantages">Straight sides are straightforward to make from tubing. The linear capacitor allows remote tuning, and a separate coaxial loop provides coupling.</string>
+    <string name="handbook_dl7pe_square_loop_drawbacks">A fixed drive setting covers a narrow segment. Tube joints need low resistance, and the tuning mechanism requires accurate assembly. An open installation is vulnerable to rain.</string>
+    <string name="handbook_dl7pe_square_loop_pages">Volume 2, chapter 20, p. 24, reference [15] to Jürgen Schäfer\'s construction article.</string>
+    <string name="handbook_dl7pe_square_loop_artwork_caption">The illustration shows the 90 cm version for 40 and 20 m. Tuning and the feed connection are at the lower vertex.</string>
+    <string name="handbook_dl7pe_square_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_dl7pe_square_loop_publication">Jürgen Schäfer, DL7PE. Die Rahmenantenne – eine Behelfsantenne zum Selbstbau. cq-DL, no. 1, 1990, pp. 21–26.</string>
+    <string name="handbook_dl7pe_square_loop_geometry">The square is made of aluminum tube. The ends are secured to an insulating plate at the lower vertex, together with the drive and coupling loop.</string>
+    <string name="handbook_dl7pe_square_loop_connections">Outer tube A and sliding tube B act as capacitor electrodes. Increasing their overlap increases capacitance. Insulating spacers keep the tubes apart, and limit switches stop the drive at the end of travel.</string>
+    <string name="handbook_dl7pe_square_loop_feed">The feed line connects to a separate coupling loop made of RG-213/U. The author used a coupling-loop perimeter of roughly one quarter of the frame perimeter as a starting point. Adjust its placement for SWR at the installation site.</string>
+    <string name="handbook_dl7pe_square_loop_dimensions">The tested versions have 90 cm and 60 cm sides. The frame uses 30 mm outside-diameter aluminum tube with a 1 mm wall. The mounting plate is about 15 mm thick and made of insulating material.</string>
+    <string name="handbook_dl7pe_square_loop_example">The 90 cm square has a perimeter of about 3.60 m. One quarter of that, about 0.90 m, is a starting point for the coupling-loop perimeter.</string>
+    <string name="handbook_dl7pe_square_loop_adjustment">The article gives 2.43 µH for the 90 cm loop. That inductance requires about 53 pF of total capacitance at 14 MHz as a calculated starting point. Confirm tuning by measurement.</string>
+    <string name="handbook_dl7pe_square_loop_step_one">Assemble the square with conductive joints and fix the ends to the insulating plate. Install the capacitor tubes, drive and travel stops.</string>
+    <string name="handbook_dl7pe_square_loop_step_two">Attach the coupling loop near the lower vertex and plug in the feed line. Check that the electrodes do not touch anywhere along the drive\'s travel.</string>
+    <string name="handbook_dl7pe_square_loop_step_three">Find the SWR minimum on each band at the installation site. Switch in the additional capacitance on the lower band and fine-tune with the drive.</string>
+    <string name="handbook_dl7pe_square_loop_limits">Measured performance depends on the joints, capacitance and surroundings. The tuning assembly develops high RF voltage during transmission. Keep it covered and protected from weather.</string>
+    <string name="handbook_dl7pe_square_loop_practical">Recheck SWR whenever the site, loop orientation or feed-line routing changes. After fitting a cover, verify full drive travel and recheck resonance.</string>
+</resources>

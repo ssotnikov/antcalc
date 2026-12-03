@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_kh6or_dual_band_yagi_title">KH6OR dual-band Yagi</string>
+    <string name="handbook_kh6or_dual_band_yagi_search">KH6OR dual-band Yagi interlaced parasitic 20 15 meters trap</string>
+    <string name="handbook_kh6or_dual_band_yagi_summary">Five elements on one boom for 20 and 15 m</string>
+    <string name="handbook_kh6or_dual_band_yagi_intro">A directional antenna for 20 and 15 m with five transverse elements. Each band has its own reflector and director. Between them is a shared driven element with one trap in each arm.</string>
+    <string name="handbook_kh6or_dual_band_yagi_scenarios">For fixed directional HF operation on two bands using one rotatable antenna and one coaxial feed line.</string>
+    <string name="handbook_kh6or_dual_band_yagi_frequencies">20 and 15 m. The published design targets operating resonances around 14.3 and 21.3 MHz.</string>
+    <string name="handbook_kh6or_dual_band_yagi_advantages">The shared driven element keeps the total at five. The reflectors and directors are full size on both bands, and separate matching branches allow adjustment of each band.</string>
+    <string name="handbook_kh6or_dual_band_yagi_drawbacks">The roughly 6.10 m boom and long transverse elements require a sturdy support. Trap and match adjustments must account for coupling between elements.</string>
+    <string name="handbook_kh6or_dual_band_yagi_geometry">Top view. From rear to front: 20 m reflector, 15 m reflector, shared driven element, 15 m director and 20 m director. Rectangles mark traps and the arrow points forward.</string>
+    <string name="handbook_kh6or_dual_band_yagi_connections">Two branches run in parallel from the center conductor of the common feed. Each has its own series capacitor ahead of a gamma rod. The diagram shows the matching branches only.</string>
+    <string name="handbook_kh6or_dual_band_yagi_feed">Tune one gamma branch on each band. Two identical parallel LC traps are inserted into the driven element arms. The traps limit current in the outer sections on 15 m, while those sections contribute to operation on 20 m.</string>
+    <string name="handbook_kh6or_dual_band_yagi_limits">Changes in tubing diameter, boom mounting, or trap position can shift the operating frequencies. The full five-element array determines the pattern. Check it independently on both bands.</string>
+    <string name="handbook_kh6or_dual_band_yagi_practical">After the first tuning pass, compare both SWR traces and record shorting-bar positions and capacitances for both gamma branches. This gives you a baseline for later adjustments.</string>
+    <string name="handbook_kh6or_dual_band_yagi_illustration_description">A five-element KH6OR Yagi on a mast above the volcanic Hawaiian coast</string>
+    <string name="handbook_kh6or_dual_band_yagi_pages">Volume 1, § 18.8.1, pp. 320–321, fig. 18.37</string>
+    <string name="handbook_kh6or_dual_band_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the driven element, reflector and directors</string>
+    <string name="handbook_kh6or_dual_band_yagi_orr_handbook">William I. Orr, W6SAI, Stuart D. Cowan, W2LX. Beam Antenna Handbook, fig. 15 — KH6OR layout, traps and feeding</string>
+    <string name="handbook_kh6or_dual_band_yagi_dimensions">The boom is about 6.10 m. Element positions from the rear 20 m reflector are 0, 0.76, 2.59, 5.26 and 6.10 m. The first element’s axis is the starting datum.</string>
+    <string name="handbook_kh6or_dual_band_yagi_example">Published passive-element lengths: 20 m and 15 m reflectors, 10.69 and 7.16 m; 15 m and 20 m directors, 6.25 and 9.37 m. Measure each element tip to tip.</string>
+    <string name="handbook_kh6or_dual_band_yagi_results">Starting values for each trap are about 2.4 µH and 25 pF, with six turns at roughly 75 mm diameter. Published isolated-trap targets range from about 20.5 to 21.0 MHz. Match the two traps and verify both operating resonances.</string>
+    <string name="handbook_kh6or_dual_band_yagi_step_one">Mark all five element axes on the boom. Assemble the passive elements and keep both halves of each element equal.</string>
+    <string name="handbook_kh6or_dual_band_yagi_step_two">Measure the traps individually, tune both to a common frequency, and fit them in the driven arms. Connect the two gamma branches to a single feed.</string>
+    <string name="handbook_kh6or_dual_band_yagi_step_three">At operating height, adjust both gamma branches using SWR. Recheck both bands after each change and measure rear rejection.</string>
+    <string name="handbook_kh6or_dual_band_yagi_artwork_caption">The feed diagram below shows the two parallel gamma-matching branches and the common feed.</string>
+</resources>

@@ -25,4 +25,5 @@
     <string name="handbook_maltese_cross_step_three">Find the tap position for the selected balanced line. Secure the feedline and measure SWR and levels on several bearings at the installation site.</string>
     <string name="handbook_maltese_cross_limits">A coaxial feed must account for both balance and impedance transformation. The 240 Ω line tap is a starting point for the published configuration.</string>
     <string name="handbook_maltese_cross_practical">The two-bay 432 MHz version has its own interconnecting line and feed junction. Check spacing, coupling and elevation pattern for the complete stack.</string>
+    <string name="handbook_maltese_cross_artwork_caption">The diagram shows the positions of the shorting straps and the feed to one pair.</string>
 </resources>

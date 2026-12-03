@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w4nnq_title">W4NNQ three-band quad</string>
+    <string name="handbook_w4nnq_search">w4nnq triband cubical quad spider boomless 20 15 10</string>
+    <string name="handbook_w4nnq_summary">Six loops on eight spreaders without a boom</string>
+    <string name="handbook_w4nnq_illustration_description">A W4NNQ three-band quad on a mast above a valley, with wire loops supported by eight spreaders.</string>
+    <string name="handbook_w4nnq_intro">A directional antenna for 20, 15 and 10 m. Each band has a pair of vertical square loops: a driven element and a passive reflector. Eight dielectric spreaders meet at a common mast hub. Larger loops are spaced farther apart, giving each pair approximately the same spacing in wavelengths.</string>
+    <string name="handbook_w4nnq_scenarios">For directional HF contacts on three bands from one rotatable support. The design is useful when a three-band quad with a central hub and no rigid boom is desired.</string>
+    <string name="handbook_w4nnq_frequencies">The 20, 15 and 10 m amateur bands, near 14, 21 and 28 MHz. Tune a separate loop pair for each band.</string>
+    <string name="handbook_w4nnq_advantages">The spreaders support all six loops. Pair spacing in wavelengths can be similar across the three bands. Shorted stubs let each passive loop be tuned separately.</string>
+    <string name="handbook_w4nnq_drawbacks">The welded hub needs accurate layout. Wind and ice load the entire three-dimensional frame. A common feeder and its links change tuning, so recheck the match on all three bands.</string>
+    <string name="handbook_w4nnq_pages">Volume 1, § 18.9.1, pp. 324–327, figs. 18.45–18.47, table 18.4.</string>
+    <string name="handbook_w4nnq_wikipedia">Wikipedia, “Quad antenna,” nested loops and polarization</string>
+    <string name="handbook_w4nnq_kridler">Irvin D. Kridler, W7BTB. Close-Spacing the W3QEF Quad, QST, January 1962 — comparison of the W4NNQ and W3QEF frames.</string>
+    <string name="handbook_w4nnq_geometry">Front view. The outer loop is for 20 m, with 15 and 10 m inside. The driven-loop feed points are in the centers of the lower sides. In the illustrated feed option, coax goes to the 15 m loop and two balanced links connect the other loops.</string>
+    <string name="handbook_w4nnq_connections">Side view. Driven loops are at left, reflectors and their stubs at right. The outer 20 m pair is spaced farthest apart. Spreaders extend from the mast hub in both directions. Vertical proportions are schematic.</string>
+    <string name="handbook_w4nnq_feed">Start with separate feedlines to measure each driven loop. For a common feed, connect coax to the 15 m loop and use two short balanced links to the 20 and 10 m loops. The example uses a feeder near 70 Ω. The links can lower resonant frequencies, so check the final wire lengths and matching after assembly.</string>
+    <string name="handbook_w4nnq_dimensions">Example for 20, 15 and 10 m. Loop sides are 5.20 / 3.50 / 2.55 m and axial spacing between each driven loop and reflector is 3.62 / 2.47 / 1.80 m, respectively. Within each pair, both loops have the same side length.</string>
+    <string name="handbook_w4nnq_example">Initial shorted reflector-stub lengths are 2.00 / 1.50 / 1.00 m. Adjust the shorting bars for rear rejection.</string>
+    <string name="handbook_w4nnq_adjustment">Use copper wire or bronze wire roughly 1.5–2 mm in diameter. The described frame uses eight bamboo spreaders at least 4 m long, attached to a steel hub at two levels of four. Hub dimensions and bracket angles depend on the chosen spacing and mast.</string>
+    <string name="handbook_w4nnq_step_one">Mark the midpoints and corners of each loop. Assemble the hub, mount four dielectric spreaders on each of its two levels, and check frame symmetry.</string>
+    <string name="handbook_w4nnq_step_two">Fit the outer 20 m pair, then the 15 and 10 m pairs. Open the centers of the lower sides. Connect the feeders to the driven loops and the individual shorted stubs to the reflectors.</string>
+    <string name="handbook_w4nnq_step_three">At operating height, measure input impedance and SWR for each driven loop. Tune the reflectors for rear rejection. If using a common feeder, add the links and repeat the measurements on all bands.</string>
+    <string name="handbook_w4nnq_limits">Resonance, minimum SWR and maximum rear rejection can occur at different frequencies. Check rear rejection separately under consistent measurement conditions.</string>
+    <string name="handbook_w4nnq_practical">After tuning, record loop sizes, shorting-bar positions and measured R and X. If you change pair spacing, first check the spreader geometry, then retune the antenna.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2azn_dual_title">VK2AZN dual-band ground plane for 80 and 40 m</string>
+    <string name="handbook_vk2azn_dual_search">vk2azn pogson ground plane groundplane dual band 80 40 tuned circuit gamma vertical</string>
+    <string name="handbook_vk2azn_dual_summary">One vertical, two radials and a shared gamma tap</string>
+    <string name="handbook_vk2azn_dual_illustration_description">A vertical radiator on a low support, two opposite radials and the feed assembly at the base.</string>
+    <string name="handbook_vk2azn_dual_intro">Ian Pogson’s VK2AZN vertical covers 80 and 40 m. One parallel L₁–C₁ circuit connects the radiator base to the two-radial hub. Loading coil L₂ is in series with the radiator above the feed tap. A single gamma feed through C₂ serves both bands.</string>
+    <string name="handbook_vk2azn_dual_scenarios">For fixed HF operation where a vertical section about 9 m tall and two opposite radials can be installed.</string>
+    <string name="handbook_vk2azn_dual_frequencies">80 m is around 3.5 MHz and 40 m is around 7 MHz. Both bands share the same structure, feed line and measured compromise setting of C₂.</string>
+    <string name="handbook_vk2azn_dual_advantages">One vertical support and a shared feed point serve both bands. No bandswitch is needed at the antenna.</string>
+    <string name="handbook_vk2azn_dual_drawbacks">The radials need substantial span. Recheck both resonances and the match after adjustments. Further shortening the radiator requires more inductance at L₂ and typically increases coil loss.</string>
+    <string name="handbook_vk2azn_dual_pages">Volume 1, § 19.5.4, pp. 390–391, fig. 19.60</string>
+    <string name="handbook_vk2azn_dual_article">Pat Hawker, G3VA. “Technical Topics,” Radio Communication, December 1972, fig. 9. VK2AZN’s design; coil designations differ in the magazine.</string>
+    <string name="handbook_vk2azn_dual_wikipedia">Wikipedia, “Loading coil,” antenna applications</string>
+    <string name="handbook_vk2azn_dual_geometry">The clear upper portion above L₂ is 8.23 m. The entire vertical section is about 9.15 m. Two opposite 13.40 m radials share a common connection at the base. F is the coax feed.</string>
+    <string name="handbook_vk2azn_dual_connections">The parallel L₁–C₁ circuit connects B to A. Radials and coax shield F connect to A. The coax center goes through C₂ to gamma tap C, 300 mm above B. The gap from C to the lower end of L₂ is about 600 mm.</string>
+    <string name="handbook_vk2azn_dual_feed">Initially tune resonance with C₁ on 7 MHz and with the effective turn count of L₁ on 3.5 MHz. Capacitor C₂ adjusts the feed match on both bands.</string>
+    <string name="handbook_vk2azn_dual_dimensions">L₂ uses eight turns of 2–3 mm enamelled copper wire, wound 60 mm in diameter and 35 mm long. It compensates for shortening the vertical section from the 13.40 m electrical design length.</string>
+    <string name="handbook_vk2azn_dual_example">L₁ uses 18 turns of 2–2.5 mm wire, wound 60 mm in diameter and 65 mm long. Four turns were shorted in the reported build, leaving 14 active. Set the effective turn count on site.</string>
+    <string name="handbook_vk2azn_dual_adjustment">Set the air-variable C₁, rated up to 100 pF, initially to 45 pF. Use a capacitor up to 150 pF for C₂ and start at 85 pF.</string>
+    <string name="handbook_vk2azn_dual_step_one">Install the loaded vertical and lay out the raised radials symmetrically. Assemble L₁–C₁ and keep its shorting link accessible.</string>
+    <string name="handbook_vk2azn_dual_step_two">Use an antenna analyzer at the base to check both resonances. Adjust the active turns of L₁ for 80 m and C₁ for 40 m.</string>
+    <string name="handbook_vk2azn_dual_step_three">Measure SWR at the intended frequencies with the feed line connected. Adjust C₂. If the best settings differ, set a shared compromise and check both bands again.</string>
+    <string name="handbook_vk2azn_dual_limits">The published design uses two radials. Remeasure impedance after changing their number or layout, or the radiator length. SWR and bandwidth depend on the site.</string>
+    <string name="handbook_vk2azn_dual_practical">Weatherproof the coils and capacitors. Switch off transmission before changing the shorting link or capacitance. Mark the measured tap and trimmer settings.</string>
+</resources>

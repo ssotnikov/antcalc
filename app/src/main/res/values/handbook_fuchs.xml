@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_fuchs_title">Fuchs antenna</string>
+    <string name="handbook_fuchs_search">Fuchs circuit voltage-fed antenna end-fed half-wave Josef Fuchs DF2BC</string>
+    <string name="handbook_fuchs_summary">End feed through a tunable parallel resonant circuit</string>
+    <string name="handbook_fuchs_intro">A half-wave wire is fed at one end through a parallel inductor-capacitor circuit tuned to the operating frequency. In the inductively coupled version, the transmitter feeds a separate link winding, and the high-impedance end of the wire connects to the main tank.</string>
+    <string name="handbook_fuchs_scenarios">HF communication and reception where feed access is easiest at the end of the wire. In a field installation the tuner can stay near the station for adjustment. A remote matching enclosure can be reached with coax.</string>
+    <string name="handbook_fuchs_frequencies">Operating frequency depends on wire length and the tuning range of the tank. The 40 m band is one single-band example. Selected higher resonances can be used if the circuit and coupling can be adjusted for those frequencies.</string>
+    <string name="handbook_fuchs_advantages">A simple wire radiator, end access, and an adjustable match within the chosen segment. On receive, the tuned circuit can attenuate signals outside the tuned segment.</string>
+    <string name="handbook_fuchs_drawbacks">Usable bandwidth is narrow at a fixed setting, and a frequency change may require retuning. High RF voltage can occur at the wire end and capacitor, while shield or other conductor currents depend on the RF return arrangement.</string>
+    <string name="handbook_fuchs_geometry">The LC matching enclosure sits at the fed end. The sloping line in the diagram represents the radiator. If the wire rises from the enclosure and then bends, both sections count toward radiator length.</string>
+    <string name="handbook_fuchs_connections">Link winding L1 is connected to the transmitter. Coil L2 and variable capacitor C form the parallel tank. The wire joins the upper node. The dashed line from the lower node marks where a separate RF return may be attached if specified by the chosen design.</string>
+    <string name="handbook_fuchs_feed">Adjust coupling to suit the station impedance. A separate link and a tapped circuit require different wiring. When following a design, identify the RF return path and check shield current. Enclose the high-voltage section in an insulating housing.</string>
+    <string name="handbook_fuchs_limits">The tank formula gives a starting estimate. The connected radiator, transmitter coupling and stray parameters affect resonance and bandwidth. Low SWR describes the match at the input.</string>
+    <string name="handbook_fuchs_practical">Record capacitor settings and coupling for each verified segment. If moving the cable changes the tuning substantially, check the RF return and common-mode current.</string>
+    <string name="handbook_fuchs_illustration_description">Wire antenna with a matching enclosure at the end of the radiator above a stone terrace</string>
+    <string name="handbook_fuchs_pages">Volume 1, § 11.2, pp. 206–207, fig. 11.8 — original circuit and the DF2BC coax-fed variant.</string>
+    <string name="handbook_fuchs_wikipedia">Wikipedia, “Langdrahtantenne,” Endgespeiste Antennen section — end feed and the Fuchs circuit.</string>
+    <string name="handbook_fuchs_qst">Josef Fuchs. Tests on a Method of Voltage Feeding the Antenna, QST, July 1928 — original article.</string>
+    <string name="handbook_fuchs_darc">DARC, 50Ω learning platform. Antennenformen 2 — Fuchs circuit and RF return.</string>
+    <string name="handbook_fuchs_dimensions">Start from a shortened half-wave wire. For thin wire, 143 / f meters is a starting point with f in MHz. Final length depends on the mounting and surroundings.</string>
+    <string name="handbook_fuchs_example">Example. At 7.10 MHz with 10 µH, C = 1 / ((2πf)² L) gives about 50.25 pF total capacitance. Allow for stray capacitance when choosing the capacitor and verify tuning with the radiator connected.</string>
+    <string name="handbook_fuchs_results">The DF2BC design for 40 m used a 21 m wire, an approximately 10 µH and 50 pF tank, and a separate link winding. These values apply to that build.</string>
+    <string name="handbook_fuchs_step_one">Hang the radiator using end insulators and strain relief. Choose a location for the matching enclosure and plan the cable and RF return routes.</string>
+    <string name="handbook_fuchs_step_two">Assemble the tank and link for the chosen circuit. With the antenna installed, tune resonance using an analyzer, then adjust coupling for a match at the target frequency.</string>
+    <string name="handbook_fuchs_step_three">Check SWR on both sides of the operating frequency. Start transmitting at low power and check heating, match stability and any arcing at the capacitor or terminals.</string>
+</resources>

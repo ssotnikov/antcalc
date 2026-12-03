@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_no_switch_ground_plane_title">Four-band ground plane with no switch</string>
+    <string name="handbook_no_switch_ground_plane_search">ground plane groundplane four band vertical parallel elements three radiators no switch 40 20 15 10</string>
+    <string name="handbook_no_switch_ground_plane_summary">Three vertical elements on a shared feed for 40, 20, 15 and 10 m</string>
+    <string name="handbook_no_switch_ground_plane_illustration_description">Three vertical elements of different lengths share a feed assembly. Dielectric spacers, sloping radials and the coax are visible.</string>
+    <string name="handbook_no_switch_ground_plane_intro">Three parallel vertical radiators join at a common feed point. The longest element serves 40 m and operates as an approximately three-quarter-wave radiator on 15 m. The two shorter elements serve 20 and 10 m. A single feed serves all four bands without switching.</string>
+    <string name="handbook_no_switch_ground_plane_scenarios">For fixed HF operation where a support tube about 10 m tall and a radial system can be installed. The main version uses an elevated feed point and sloping radials.</string>
+    <string name="handbook_no_switch_ground_plane_frequencies">40 m is around 7 MHz, 20 m around 14 MHz, 15 m around 21 MHz and 10 m around 28 MHz. The elements are close to a quarter wave on 40, 20 and 10 m. On 15 m the longest element is about three quarters of a wavelength.</string>
+    <string name="handbook_no_switch_ground_plane_advantages">One coax feed covers four bands. The longest radiator also supports the shorter elements. There is no need to access the base when changing bands.</string>
+    <string name="handbook_no_switch_ground_plane_drawbacks">The close elements interact, so trim dimensions with the antenna assembled. The 15 m elevation pattern has multiple lobes. The installation needs a strong support and room for radials.</string>
+    <string name="handbook_no_switch_ground_plane_pages">Volume 1, § 19.5.3, pp. 387–389, figs. 19.56–19.57</string>
+    <string name="handbook_no_switch_ground_plane_wikipedia">Wikipedia, “Monopole antenna,” ground-plane section</string>
+    <string name="handbook_no_switch_ground_plane_geometry">The center 9.95 m tube serves 40 and 15 m. The 4.98 and 2.45 m side elements serve 20 and 10 m. Upper spacers are dielectric. At the bottom all three elements connect to coax center F. Radials R bond to the shield separately from the radiators.</string>
+    <string name="handbook_no_switch_ground_plane_connections">Ground-mounted layout with horizontal radials. The center tube bonds to the coax shield and radials R. Coax center F connects through separate series trimmer capacitors to the center-tube gamma feed and to each of the two lengthened side elements.</string>
+    <string name="handbook_no_switch_ground_plane_feed">The elevated version uses direct 50 Ω coax feed. Slope the radials about 45° below horizontal, or 135° from the vertical radiator. Set the capacitors and gamma feed separately in the ground-mounted version.</string>
+    <string name="handbook_no_switch_ground_plane_dimensions">The elevated version uses 9.95, 4.98 and 2.45 m radiators. The feed point is about 1 m above ground. Measure each radiator from the common feed point.</string>
+    <string name="handbook_no_switch_ground_plane_example">The longest radials start at about 10.35 m. With a 1 m feed-point height, a 45° slope can be maintained above ground only near the feed point. Route the remainder to suit the site, then recheck impedance.</string>
+    <string name="handbook_no_switch_ground_plane_adjustment">In the ground-mounted version, lengthen the 20 and 10 m radiators to approximately 5λ/16 and compensate their reactance with series capacitors. The 4.98 and 2.45 m dimensions are for the elevated version.</string>
+    <string name="handbook_no_switch_ground_plane_step_one">Install the center tube and both short elements. Mount dielectric spacers above the common junction and keep the feed point accessible.</string>
+    <string name="handbook_no_switch_ground_plane_step_two">Connect the coax and radials for the chosen layout. In the elevated version, verify that the radiator plate is insulated from the radial plate.</string>
+    <string name="handbook_no_switch_ground_plane_step_three">Measure SWR and impedance on all four bands. Check the long element on both 40 and 15 m. After trimming any element, recheck the other bands.</string>
+    <string name="handbook_no_switch_ground_plane_limits">Dimensions are starting values. Element coupling, radial slope and ground conditions affect the result. Low SWR on 15 m does not indicate the elevation angles at which the antenna radiates.</string>
+    <string name="handbook_no_switch_ground_plane_practical">Check the short-element brackets and provide strain relief for the coax connector. Keep cable routing and radial positions fixed when comparing measurements.</string>
+</resources>

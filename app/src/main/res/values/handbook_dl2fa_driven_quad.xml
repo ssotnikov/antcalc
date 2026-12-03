@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2fa_driven_quad_title">DL2FA driven-reflector quad</string>
+    <string name="handbook_dl2fa_driven_quad_search">DL2FA driven reflector phased quad Hans Wurtz Würtz</string>
+    <string name="handbook_dl2fa_driven_quad_summary">Two square loops driven from one feed system</string>
+    <string name="handbook_dl2fa_driven_quad_intro">Two full-wave square loops stand in parallel vertical planes. The feeder connects to the front loop, and a two-wire phasing line drives the rear loop. Loop spacing and phase delay work together to create one principal lobe along the boom.</string>
+    <string name="handbook_dl2fa_driven_quad_scenarios">Directional HF operation where two full-size loops can fit. Bottom feed gives predominantly horizontal polarization. For a fixed installation, align the boom with the desired path and verify the bearing by measurements.</string>
+    <string name="handbook_dl2fa_driven_quad_frequencies">Choose one HF band and size both loops and the phasing line for the design frequency. The example uses 14.20 MHz on 20 m. Away from the design segment, minimum SWR and maximum rear rejection can occur at different frequencies.</string>
+    <string name="handbook_dl2fa_driven_quad_advantages">Driving the rear loop allows the phasing to be adjusted for rear rejection. The λ/4-spacing version uses identical loops, which simplifies layout and alignment.</string>
+    <string name="handbook_dl2fa_driven_quad_drawbacks">Full-size loops need a rigid support. Tuning depends on line length, characteristic impedance, mutual coupling and nearby objects. Reducing the spacing also changes the loop dimensions and the line connections.</string>
+    <string name="handbook_dl2fa_driven_quad_geometry">Schematic view of both loops on a common boom. A is the front loop and R is the driven reflector. The arrow shows the design bearing. Measure spacing between the loop planes along the boom.</string>
+    <string name="handbook_dl2fa_driven_quad_connections">Phasing-line conductor connections. The upper drawing shows the straight line for λ/4 spacing. The lower drawing shows the reversal used with λ/8 spacing. The crossover has no electrical contact. Connect the main feeder to the front-loop terminals A.</string>
+    <string name="handbook_dl2fa_driven_quad_feed">The λ/4 version uses a line 90° long electrically and describes an air-spaced line of about 120 Ω. In the λ/8 version the line contributes 45° and conductor reversal adds 180° in the stated convention. The line impedance in this version is up to 300 Ω. Mutual coupling also affects actual current phase and magnitude.</string>
+    <string name="handbook_dl2fa_driven_quad_limits">Low SWR describes matching. Verify phasing and rear rejection with a current model or pattern measurements. Recheck a different installation even with the same starting dimensions.</string>
+    <string name="handbook_dl2fa_driven_quad_practical">If rear rejection is poor, first verify which loop is front and rear, conductor order, and electrical line length. Change one parameter at a time and record the comparison.</string>
+    <string name="handbook_dl2fa_driven_quad_illustration_description">Two square loops on a common boom above a lava plain</string>
+    <string name="handbook_dl2fa_driven_quad_pages">Volume 1, § 15.4.4, pp. 265–266, fig. 15.16 — λ/4 and λ/8 spacing versions.</string>
+    <string name="handbook_dl2fa_driven_quad_wikipedia">Wikipedia, “Phased array”, Description — how excitation phase affects beam direction.</string>
+    <string name="handbook_dl2fa_driven_quad_wuertz">Hans Würtz, DL2FA. DX-Antennen mit spiegelnden Flächen, Teil 9: Die vollgespeiste Quad, CQ DL 4/1981, pp. 162–163 — article index entry.</string>
+    <string name="handbook_dl2fa_driven_quad_dimensions">Example at 14.20 MHz. In the λ/4 version the starting side of each loop and the loop spacing are each about 5.28 m. The straight line is a quarter wavelength electrically. Its physical length depends on velocity factor.</string>
+    <string name="handbook_dl2fa_driven_quad_example" formatted="false">For λ/8 spacing, the gap is about 2.64 m, the front side about 5.13 m, and the rear side about 5.43 m. The sides use −2.8% and +2.8% offsets from λ/4.</string>
+    <string name="handbook_dl2fa_driven_quad_results">The sides are starting dimensions. Measure the phasing line along its actual path and account for velocity factor. Preserve symmetry, clearance from metal and conductor order when routing it.</string>
+    <string name="handbook_dl2fa_driven_quad_step_one">Choose the spacing version. Build wire loops on insulating spreaders or tubular loops with insulated supports. Mount them in parallel planes.</string>
+    <string name="handbook_dl2fa_driven_quad_step_two">Join the feedpoints with the selected line. Check its electrical length and both conductor paths. Connect the feeder to the front loop and relieve connector strain.</string>
+    <string name="handbook_dl2fa_driven_quad_step_three">Measure the impedance at operating height. Then compare front and rear signals and check usable bandwidth. Repeat both checks after changing the line or loops.</string>
+    <string name="handbook_dl2fa_driven_quad_artwork_caption">Shown with λ/4 spacing. The λ/8 version uses a crossed line between the loops and a larger reflector.</string>
+</resources>

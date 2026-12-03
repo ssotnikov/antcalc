@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_half_wave_ddrr_title">Half-wave DDRR ring antenna</string>
+    <string name="handbook_half_wave_ddrr_search">half wave ddrr closed ring vertical polarization horn i1mk 145</string>
+    <string name="handbook_half_wave_ddrr_summary">Closed horizontal ring above a conductive ground plane</string>
+    <string name="handbook_half_wave_ddrr_illustration_description">A closed copper ring is raised above a solid copper disc. The coax feeds near the grounding strap and a trimmer is fitted on the opposite side.</string>
+    <string name="handbook_half_wave_ddrr_intro">A closed horizontal ring, roughly half a wavelength in circumference, sits just above a conductive base. At one point the ring bonds to the base. The coax center feeds nearby and a tuning capacitor connects between ring and base on the opposite side. The operating polarization is vertical.</string>
+    <string name="handbook_half_wave_ddrr_scenarios">A low-profile installation for local VHF communication where a ground plane can be fitted. It also serves for experimenting with low vertically polarized antennas.</string>
+    <string name="handbook_half_wave_ddrr_frequencies">A 145 MHz build was published. A separate 890–960 MHz version is also documented. HF dimensions are estimates that need checking on an assembled antenna.</string>
+    <string name="handbook_half_wave_ddrr_advantages">Low profile with vertical polarization. Use the capacitor to trim resonance and the feed tap to adjust matching.</string>
+    <string name="handbook_half_wave_ddrr_drawbacks">The design needs a conductive base and a small, stable clearance. Losses in the connections, trimmer and ground plane affect performance. Diameter grows rapidly at HF.</string>
+    <string name="handbook_half_wave_ddrr_pages">Volume 1, § 19.6.2, pp. 396–397, fig. 19.66 and table 19.9</string>
+    <string name="handbook_half_wave_ddrr_article">G. W. Horn, I1MK. The Half-Wave DDRR Antenna. CQ, September 1967, fig. 3 and table 1.</string>
+    <string name="handbook_half_wave_ddrr_artwork_caption">Illustration of Horn’s 145 MHz version.</string>
+    <string name="handbook_half_wave_ddrr_wikipedia">Wikipedia, “Ground plane,” the role of the conductive base</string>
+    <string name="handbook_half_wave_ddrr_geometry">Top view. The ring is continuous around its circumference. G is the ground bond, F the feed tap, X the distance along the ring from G to the tap, C the capacitor on the opposite side, and D the ring diameter.</string>
+    <string name="handbook_half_wave_ddrr_connections">Schematic side view. Clearance H is exaggerated for readability. Bond G joins the ring and base. Capacitor C forms a separate branch from the ring to the base.</string>
+    <string name="handbook_half_wave_ddrr_feed">For 50 Ω coax, connect the center conductor to the ring near G and the shield to the conductive base. Changing X adjusts the match and C trims resonance. Recheck each setting after changing the other.</string>
+    <string name="handbook_half_wave_ddrr_dimensions">Horn’s 145 MHz example: copper ring about 288 mm in diameter, 6 mm conductor, 500 mm copper ground plane, 25 mm ring height, a feed tap 15 mm from the bond and about 7.5 pF capacitance.</string>
+    <string name="handbook_half_wave_ddrr_example">As a first estimate, the unloaded ring diameter is near λ/(2π). Capacitive tuning and the nearby ground plane change the required size. At HF this reaches several meters: for example, the published 10 m estimate is 1.68 m in diameter.</string>
+    <string name="handbook_half_wave_ddrr_adjustment">For HF, the tabulated H and X disagree with the wavelength fractions given in the text. On 10 m the table gives H = 0.53 m and X = 1.47 m, while the text implies about 0.11 m and 0.11–0.21 m respectively. Verify these dimensions separately before building.</string>
+    <string name="handbook_half_wave_ddrr_step_one">Mount the closed ring on dielectric supports above the conductive base. Fit a short bond G and connect it securely to both ring and base.</string>
+    <string name="handbook_half_wave_ddrr_step_two">Fit the tuning capacitor between ring and base on the opposite side. Check resonance of the assembly with a loosely coupled instrument.</string>
+    <string name="handbook_half_wave_ddrr_step_three">Connect the feed line, refine SWR by moving tap X, and check resonance again. Repeat the measurement after fitting the cover and installing the antenna at its operating site.</string>
+    <string name="handbook_half_wave_ddrr_limits">The 145 MHz results apply to the specific dimensions and ground plane. Scaling to HF does not establish efficiency, bandwidth or radiation pattern.</string>
+    <string name="handbook_half_wave_ddrr_practical">Keep the capacitor and tap accessible and provide feed-line strain relief. Switch off transmission before adjusting them.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_compact_dual_band_delta_title">Compact dual-band Delta Loop</string>
+    <string name="handbook_compact_dual_band_delta_search">compact dual band folded delta loop 20 m 15 m</string>
+    <string name="handbook_compact_dual_band_delta_summary">Two folded wire elements for 20 and 15 m</string>
+    <string name="handbook_compact_dual_band_delta_intro">A directional antenna with two shallow triangular elements. The wire folds inward and a parallel LC circuit is inserted into the inner span. The front element is fed and the rear element acts as a parasitic reflector.</string>
+    <string name="handbook_compact_dual_band_delta_scenarios">For fixed directional HF stations needing two bands with shallow elements. Both elements sit on one boom and rotate together.</string>
+    <string name="handbook_compact_dual_band_delta_frequencies">20 and 15 m. The published resonances of the assembled driven element are about 14.05 and 21.10 MHz.</string>
+    <string name="handbook_compact_dual_band_delta_advantages">The folded geometry accommodates a long conductor inside a shallow triangle. One LC circuit per element adds a second operating resonance.</string>
+    <string name="handbook_compact_dual_band_delta_drawbacks">Frequencies depend on geometry, mutual coupling and circuit alignment. Nearby wire sections need insulation, and the tuning circuits must remain accessible.</string>
+    <string name="handbook_compact_dual_band_delta_geometry">Left: driven element. The sloping return sections run from the center of the upper side to the inner span. Insulators keep the adjacent wires apart. The feed is at the bottom. Right: top view and forward direction.</string>
+    <string name="handbook_compact_dual_band_delta_connections">The inductor and capacitor are in parallel. Insert the two-terminal circuit in the break in the inner span. The reflector has its own circuit.</string>
+    <string name="handbook_compact_dual_band_delta_feed">Connect the coax feed to the gap at the bottom apex of the front element. The reflector has no separate feed. Verify matching and balance on the installed antenna.</string>
+    <string name="handbook_compact_dual_band_delta_limits">The example reflector resonates at about 13.35 and 20.20 MHz. These are check frequencies for the element; station operation remains on the intended bands. Mutual coupling can shift the final readings.</string>
+    <string name="handbook_compact_dual_band_delta_practical">Verify isolation where the inner wire passes close to the outer wire. An unintended contact changes the current path and detunes the element.</string>
+    <string name="handbook_compact_dual_band_delta_illustration_description">Two shortened triangular loops above a mountain reservoir with the front loop\'s feed secured to the mast.</string>
+    <string name="handbook_compact_dual_band_delta_pages">Volume 1, § 18.7.1, pp. 317–318, figs. 18.32–18.33</string>
+    <string name="handbook_compact_dual_band_delta_wikipedia">Wikipedia, “Delta-Schleife” — triangular loop geometry and feed-point placement</string>
+    <string name="handbook_compact_dual_band_delta_dimensions">The driven element and reflector use about 14.55 and 15.20 m of wire respectively. Element spacing is 2.50–3.00 m. The driven element’s lower angle is 120°.</string>
+    <string name="handbook_compact_dual_band_delta_example">Each half of the driven element has a 2.65 m lower sloping side, 2.26 m upper horizontal side, and 1.25 m sloping return. The inner span is 2.20 m. The reflector dimensions are 2.75, 2.40, 1.30 and 2.30 m respectively.</string>
+    <string name="handbook_compact_dual_band_delta_results">Before insertion, pre-tune the driven and reflector circuits to about 15.00 and 14.30 MHz respectively. Component values are a starting point. Measure the resonant frequency of each built circuit. With 1.82 µH and the published 55 and 60 pF values, the ideal LC resonances are about 15.91 and 15.23 MHz. Measure and adjust to reach the listed tuning frequencies.</string>
+    <string name="handbook_compact_dual_band_delta_step_one">Fold the wire to the specified dimensions for each element. Separate nearby sections with insulators and leave gaps for the circuits and feed.</string>
+    <string name="handbook_compact_dual_band_delta_step_two">Tune both LC circuits in isolation and fit them in the inner spans. Then measure each element’s resonances. Use loose inductive coupling to measure the reflector.</string>
+    <string name="handbook_compact_dual_band_delta_step_three">Mount both elements on the boom. At operating height, check input impedance and compare front and rear levels on both bands.</string>
+</resources>

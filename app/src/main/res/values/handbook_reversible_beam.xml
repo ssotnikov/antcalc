@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_reversible_beam_title">Two-element reversible beam</string>
+    <string name="handbook_reversible_beam_search">two-element reversible beam switchable endfire array reversible fixed beam quarter-wave phasing line</string>
+    <string name="handbook_reversible_beam_summary">Two equal folded dipoles with 180° beam reversal</string>
+    <string name="handbook_reversible_beam_intro">Two equal folded dipoles hang in parallel about a quarter wavelength apart. The switch feeds one element through the direct branch. The other receives the signal through an additional quarter-wave section. Moving the feed to the other branch transfers that delay to the opposite path and reverses the main beam.</string>
+    <string name="handbook_reversible_beam_scenarios">HF operation on two opposite bearings from a fixed installation. Align the axis between element centers with those bearings. The switch selects a direction from the operating position. Horizontal elements give horizontal polarization.</string>
+    <string name="handbook_reversible_beam_frequencies">Build the antenna for one HF band. Dimensions are available for 40, 30, 20, 17, 15, 12 and 10 m. Phase delay varies with frequency. For example, check the 14.10 MHz version across the intended part of the 20 m band in both switch positions.</string>
+    <string name="handbook_reversible_beam_advantages">Two bearings are available without a rotator. Identical elements and branches simplify layout and help diagnose differences between switch positions.</string>
+    <string name="handbook_reversible_beam_drawbacks">A spacing near λ/4 takes space. Unequal branches, nearby metal and errors in the phasing-section length reduce rear rejection. For transmitting, size the contacts for RF voltage and current.</string>
+    <string name="handbook_reversible_beam_geometry">Top view. Elements A and B are identical. Measure spacing between their axes. The two arrows show the available bearings in the two switch positions.</string>
+    <string name="handbook_reversible_beam_connections">Simplified single-line diagram. Each line stands for a conductor pair. The branches from A and B have equal electrical length. A λ/4 phasing section joins their lower ends. The paired contacts switch both feeder conductors to either end of the section.</string>
+    <string name="handbook_reversible_beam_feed">Make both branches from the same type of balanced line. At the design frequency the extra section adds a nominal 90° delay. Actual current phase and magnitude depend on mutual coupling and installation. The published arrangement uses a 120–140 Ω balanced line to the switch. Choose a coax match from impedance measurements in both switch positions.</string>
+    <string name="handbook_reversible_beam_limits">Both switch positions may show similar SWR even when their patterns differ. Verify bearing and rear rejection separately. The published dimensions are starting values for a specific frequency and line.</string>
+    <string name="handbook_reversible_beam_practical">If the beam does not reverse, start by checking both pairs of switch contacts. Then check branch electrical lengths, phasing-line velocity factor and installation symmetry.</string>
+    <string name="handbook_reversible_beam_illustration_description">Two identical wire folded dipoles above a vineyard</string>
+    <string name="handbook_reversible_beam_pages">Volume 1, § 14.2.3, pp. 251–252, fig. 14.14 and table 14.6 — switching and dimensions.</string>
+    <string name="handbook_reversible_beam_wikipedia">Wikipedia, “Phased array”, Description — how excitation phase affects beam direction.</string>
+    <string name="handbook_reversible_beam_arrl">ARRL. The Radio Amateur’s Antenna Book, 1949, fig. 8-6 — related switched quarter-wave phasing circuit.</string>
+    <string name="handbook_reversible_beam_dimensions">Example at 14.10 MHz. Each folded dipole spans 10.28 m. Axial spacing is 5.32 m. Make the two element branches electrically equal in length.</string>
+    <string name="handbook_reversible_beam_example">The physical phasing section is 4.36 m for a line with a velocity factor of about 0.82. For a different line, use L = VF × λ/4, where λ is the free-space wavelength.</string>
+    <string name="handbook_reversible_beam_results">Leave clearance between the branches, metal supports and ground. Actual spacing, sag, nearby conductors and line routing affect symmetry and front-to-back ratio.</string>
+    <string name="handbook_reversible_beam_step_one">Choose a frequency and beam axis. Build two identical folded dipoles and hang them parallel at equal height. Check their axial spacing.</string>
+    <string name="handbook_reversible_beam_step_two">Route equal branches to the switch. Join their lower ends with the phasing section. Before connecting the transmitter, check both contact poles and verify the two switch states.</string>
+    <string name="handbook_reversible_beam_step_three">Check impedance in both switch positions. At low power compare signals on the two bearings and confirm that the stronger bearing reverses. Remove transmit power before switching.</string>
+    <string name="handbook_reversible_beam_artwork_caption">Mount both folded dipoles in one horizontal plane. The quarter-wave branch is shown separately in the switching diagram.</string>
+</resources>

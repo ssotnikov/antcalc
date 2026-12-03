@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_sectioned_vhf_array_title">Four-section VHF antenna array</string>
+    <string name="handbook_sectioned_vhf_array_summary">Four identical sections with individual lines to a common feed</string>
+    <string name="handbook_sectioned_vhf_array_search">sectioned vhf array four section 145 mhz 2 m tuned matched phasing lines broadside</string>
+    <string name="handbook_sectioned_vhf_array_illustration_description">Four identical three-bay sections in two rows. Each middle bay has its own line to a common feed box, with the main feeder running down the centre support.</string>
+    <string name="handbook_sectioned_vhf_array_artwork_caption">Four three-bay sections are arranged in two rows. Four separate lines meet at the common feed.</string>
+    <string name="handbook_sectioned_vhf_array_intro">The array consists of four identical subarrays. Each has its own input connected to the common feed by a separate two-wire line. Each section shown has three bays and is fed at its middle radiator.</string>
+    <string name="handbook_sectioned_vhf_array_scenarios">Fixed directional VHF links with horizontal polarisation. Vertical and horizontal section spacing affect beamwidth and sidelobes. The open array radiates broadside in both directions.</string>
+    <string name="handbook_sectioned_vhf_array_frequencies">The arrangement applies to VHF and UHF when the sections and lines are designed for the operating frequency. The line-length example below uses 145 MHz.</string>
+    <string name="handbook_sectioned_vhf_array_advantages">All four groups receive power through equal electrical paths. Group separation can be increased while keeping the layout symmetric and the lines electrically equal.</string>
+    <string name="handbook_sectioned_vhf_array_drawbacks">The array requires a rigid wide frame and repeatable sections. Differences in input impedance, line lengths and positions alter the current distribution and pattern. Wider spacing can increase sidelobes.</string>
+    <string name="handbook_sectioned_vhf_array_pages">Volume 2, § 24.1.1, pp. 76–78, figs. 24.7–24.8.</string>
+    <string name="handbook_sectioned_vhf_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_sectioned_vhf_array_geometry">Front view. Inside each section, two crossed pairs link the bays without contact at their crossings. Each middle bay has its own line to the common block. Join corresponding conductors on one terminal and the opposite conductors on the other.</string>
+    <string name="handbook_sectioned_vhf_array_feed">Tuned lines. All four sections have the same electrical length, an integer multiple of λ/2. At the design frequency they repeat the section input impedances. Four 240 Ω sections yield about 60 Ω at the common input. This is a worked example, not a measured value for the illustrated array.</string>
+    <string name="handbook_sectioned_vhf_array_dimensions">Physical tuned-line length is L = n × λ × V / 2, where n is an integer and V is the velocity factor. At 145 MHz and V = 0.84, one half-wave is about 0.87 m of line. Use the same n for all four runs and allow for their routing.</string>
+    <string name="handbook_sectioned_vhf_array_spacing">Matched lines. If each branch is matched to its section, its length need not be a half-wave multiple. All four branches still need the same electrical length.</string>
+    <string name="handbook_sectioned_vhf_array_step_one">Build four mechanically identical sections. Check their input impedances at the same frequency and with the same measurement setup.</string>
+    <string name="handbook_sectioned_vhf_array_step_two">Choose tuned or matched lines. Route four equal branches clear of metal and connect them without swapping conductor polarity.</string>
+    <string name="handbook_sectioned_vhf_array_step_three">Measure the completed array input. Match it to the feeder and use a balanced-to-unbalanced transition if feeding with coax. Then verify the pattern using a distant signal.</string>
+    <string name="handbook_sectioned_vhf_array_limits">The 240 / 4 ≈ 60 Ω relation assumes identical sections at the design frequency. Mutual coupling and nearby metal can change their impedances. Choose frame size and section spacing for the desired pattern.</string>
+    <string name="handbook_sectioned_vhf_array_practical">Mark the two conductors on each branch before installation. Check branch polarity and electrical length before attaching the main feeder.</string>
+</resources>

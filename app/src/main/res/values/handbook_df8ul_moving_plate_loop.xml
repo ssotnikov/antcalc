@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_df8ul_moving_plate_loop_title">DF8UL magnetic loop with moving capacitor plates</string>
+    <string name="handbook_df8ul_moving_plate_loop_summary">Copper loop tuned by changing capacitor plate spacing</string>
+    <string name="handbook_df8ul_moving_plate_loop_search">df8ul christian wirth magnetic loop plate spacing air capacitor moving plates 20 15 m</string>
+    <string name="handbook_df8ul_moving_plate_loop_illustration_description">Vertical copper loop with two round capacitor plates separated by air at the top and a fed coupling loop at the bottom.</string>
+    <string name="handbook_df8ul_moving_plate_loop_artwork_caption">Each plate connects to a separate tube end. An air gap separates the plates. The lower loop couples energy from the coaxial feed line.</string>
+    <string name="handbook_df8ul_moving_plate_loop_intro">A tunable HF loop by Christian Wirth (DF8UL). Two round plates form an air capacitor in the gap of the copper loop. A geared motor changes their spacing. Bringing the plates closer increases capacitance and usually lowers the resonant frequency.</string>
+    <string name="handbook_df8ul_moving_plate_loop_scenarios">HF reception and contacts on a selected portion of 20 or 15 m. The original was designed for indoor or sheltered mounting. The loop can stand on its own support where a full-size wire antenna is impractical.</string>
+    <string name="handbook_df8ul_moving_plate_loop_frequencies">The author reported tests on 20 and 15 m, around 14 and 21 MHz. Adjust the plate spacing for the desired frequency. Measure bandwidth at a fixed drive position.</string>
+    <string name="handbook_df8ul_moving_plate_loop_advantages">The drive sits inside one tube end. Fixed clamps bond the plates to the loop, while remote tuning changes the air gap between them.</string>
+    <string name="handbook_df8ul_moving_plate_loop_drawbacks">Exposed plates need protection from weather and contact. Flexing the loop slightly changes its inductance. Narrow bandwidth often requires readjustment after a frequency change.</string>
+    <string name="handbook_df8ul_moving_plate_loop_pages">Volume 2, chapter 20, p. 24, bibliography entry for Christian Wirth.</string>
+    <string name="handbook_df8ul_moving_plate_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_df8ul_moving_plate_loop_publication">Christian Wirth, DF8UL. Neue Form der Abstimmung bei einer magnetischen Antenne. cq-DL, no. 9, 1988, pp. 543–544, figs. 1–2.</string>
+    <string name="handbook_df8ul_moving_plate_loop_geometry">The 0.80 m loop is vertical. The capacitor plates sit at the top and the 0.16 m coupling loop sits near the base.</string>
+    <string name="handbook_df8ul_moving_plate_loop_connections">Each plate is clamped to its own tube end. A geared motor moves an insulating link through a threaded spindle. The copper loop flexes slightly, allowing spacing to change without sliding RF contacts in this version.</string>
+    <string name="handbook_df8ul_moving_plate_loop_feed">The coax feeds a small loop at the base. The original coupler is 16 cm in diameter and uses 8 mm tubing. The motor control wires exit the main tube at the bottom.</string>
+    <string name="handbook_df8ul_moving_plate_loop_dimensions">The main loop is 0.80 m in diameter. Copper tubing has a 35 mm outside and 32 mm inside diameter. The circular copper plates are 27 cm in diameter and 1.5 mm thick.</string>
+    <string name="handbook_df8ul_moving_plate_loop_adjustment">The author reported about 5 cm of change in the plate spacing, accommodated by the spring of the loop. This is the total spacing change in that build.</string>
+    <string name="handbook_df8ul_moving_plate_loop_example">Example. The coupling-to-main-loop diameter ratio is 0.16 / 0.80 = 0.20. Verify the match after installation.</string>
+    <string name="handbook_df8ul_moving_plate_loop_step_one">Bend the copper tube, attach one plate to each gap edge and check the bonds. Maintain an air gap over the entire drive travel.</string>
+    <string name="handbook_df8ul_moving_plate_loop_step_two">Fit the motor, spindle, insulating link and travel stops. Attach the lower coupling loop and connect the coax.</string>
+    <string name="handbook_df8ul_moving_plate_loop_step_three">Use an antenna analyzer to find the SWR minimum at different drive settings in the intended location. Record the settings for the intended frequencies.</string>
+    <string name="handbook_df8ul_moving_plate_loop_limits">Actual capacitance depends on fringing fields and plate tilt. Verify resonance by measurement. High RF voltage develops on the plates during transmission, so place a dielectric cover with clearance around them.</string>
+    <string name="handbook_df8ul_moving_plate_loop_practical">After fitting a cover, recheck resonance and full drive travel. Retune to the measured SWR minimum when changing frequency.</string>
+</resources>

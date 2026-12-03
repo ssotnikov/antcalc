@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2eo_title">DL2EO switched four-band antenna</string>
+    <string name="handbook_dl2eo_search">dl2eo brandt t antenna inverted ground plane groundplane vertical four band 40 20 15 10</string>
+    <string name="handbook_dl2eo_summary">T-shaped wire antenna with a two-wire vertical section and L matching</string>
+    <string name="handbook_dl2eo_illustration_description">Two horizontal arms span between the supports. Two wires run from the center to the matching box and are joined at the top and bottom.</string>
+    <string name="handbook_dl2eo_intro">The antenna has two 10.07 m horizontal arms and a 9 m vertical section made of two parallel wires. The wires join at both ends and act as one radiator. The coax feeds the base through an L network selected for each band.</string>
+    <string name="handbook_dl2eo_scenarios">For fixed HF operation where approximately 20 m of top wire can be suspended between supports, with room for a matching box at the base of the vertical section.</string>
+    <string name="handbook_dl2eo_frequencies">40, 20, 15 and 10 m, about 7, 14, 21 and 28 MHz. Each band has its own L and C values. Operation on 80 m is an additional mode that requires checking impedance and radials separately.</string>
+    <string name="handbook_dl2eo_advantages">One wire structure covers four bands. Matching components are accessible at ground level and can be adjusted separately for each band.</string>
+    <string name="handbook_dl2eo_drawbacks">Requires two high attachment points and space for the top wire. Changing bands requires switching the network at the base. Choose components and insulation for the RF voltage at the radiator input.</string>
+    <string name="handbook_dl2eo_pages">Volume 1, § 19.5.2, p. 386, fig. 19.54, table 19.6</string>
+    <string name="handbook_dl2eo_article">H.-J. Brandt, DL2EO. “L- und T-Antennen für Kurzwelle,” QRV, no. 2, 1975, pp. 65–71. Bibliographic reference from Rothammel.</string>
+    <string name="handbook_dl2eo_wikipedia">Wikipedia, “Antenna tuner,” L-network matching</string>
+    <string name="handbook_dl2eo_geometry">The top wire joins both vertical conductors at the center. Keep the vertical conductors 0.50 m apart. Their lower ends join at A. End insulators sit at the outer tips of the horizontal arms.</string>
+    <string name="handbook_dl2eo_connections">A is the radiator input. L is in series between coax center F and the antenna. C connects A to the common terminal R. The coax shield and RF return are bonded to R.</string>
+    <string name="handbook_dl2eo_feed">Approximate input resistance for this design is 1500 Ω on 40 m, 800 Ω on 20 m and 600 Ω on 10 m. To select an L network for your feed line, measure R and X at A on the intended frequency.</string>
+    <string name="handbook_dl2eo_dimensions">Radiator: two 10.07 m top arms, a 9 m vertical section with 0.50 m wire spacing and a 20.14 m tip-to-tip span excluding support cords.</string>
+    <string name="handbook_dl2eo_example">Starting L / C values: 40 m, 6.0 µH / 80 pF; 20 m, 2.3 µH / 50 pF; 15 m, 1.4 µH / 40 pF; 10 m, 1.0 µH / 30 pF.</string>
+    <string name="handbook_dl2eo_adjustment">These values apply to the published configuration. Height, ground conditions and wire changes affect the input impedance. Finalize component values by measuring the installed antenna.</string>
+    <string name="handbook_dl2eo_step_one">Tension the top arms through the end insulators. Hang both vertical wires, set their spacing with dielectric spreaders and join them at the top and bottom.</string>
+    <string name="handbook_dl2eo_step_two">Connect the matching box to A. Bond coax shield and RF return at the common terminal. Provide four switch positions, one for each L and C pair.</string>
+    <string name="handbook_dl2eo_step_three">Measure impedance and SWR on each band, then adjust the selected network. After adjustment, verify the intended band segment with the feed line connected.</string>
+    <string name="handbook_dl2eo_limits">In the reported installation the 20 m network also excited the antenna on 80 m. Separate radials were advised for this use. Verify the match and usable bandwidth on 80 m separately.</string>
+    <string name="handbook_dl2eo_practical">Place the box close to the bottom of the radiator, weatherproof the contacts and switch bands with the transmitter unkeyed.</string>
+</resources>

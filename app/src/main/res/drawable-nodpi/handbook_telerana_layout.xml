@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeAlpha="0.48" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40 25L148 9L265 55l-117 46-108-16ZM40 25v60M148 9v92M40 55h225M155 12L148 9M155 98L148 101M140 14L134 11M140 96L134 99M131 14L126 12M131 96L126 98M121 16L117 14M121 94L117 96M112 17L109 15M112 93L109 95M104 18L101 16M104 92L101 94M95 19L93 17M95 91L93 93M87 20L85 18M87 90L85 92M78 22L77 20M78 88L77 90M69 23L68 21M69 87L68 89M61 24L60 22M61 86L60 88M53 25L52 23M53 85L52 87M44 26L44 24M44 84L44 86" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40 53H265m-225 4h225M265 53L155 12M265 57L155 98M235 53L140 14M235 57L140 96M209 53L131 14M209 57L131 96M184 53L121 16M184 57L121 94M163 53L112 17M163 57L112 93M143 53L104 18M143 57L104 92M126 53L95 19M126 57L95 91M110 53L87 20M110 57L87 90M96 53L78 22M96 57L78 88M83 53L69 23M83 57L69 87M71 53L61 24M71 57L61 86M61 53L53 25M61 57L53 85M52 53L44 26M52 57L44 84" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38.3,53a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38.3,57a1.7,1.7 0,1 0,3.4 0a1.7,1.7 0,1 0,-3.4 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M24 55H8l5-3m-5 3 5 3" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30.00,40.00L34.00,46.00M34.00,40.00L30.00,46.00" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30.00,65.00L34.00,71.00M34.00,65.00L30.00,71.00" />
+</vector>

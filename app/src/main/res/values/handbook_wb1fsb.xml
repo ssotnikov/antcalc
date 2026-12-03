@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_wb1fsb_title">WB1FSB four-band vertical antenna</string>
+    <string name="handbook_wb1fsb_search">wb1fsb w1fb marian anderson novice four band vertical ground plane groundplane monopole 80 40 15 10</string>
+    <string name="handbook_wb1fsb_summary">A 7.62 m whip and one tapped coil for 80, 40, 15 and 10 m</string>
+    <string name="handbook_wb1fsb_illustration_description">A telescoping whip is attached to a steel support with two standoff insulators. At the base are the switch enclosure, coax feed and the connection to buried radial wires.</string>
+    <string name="handbook_wb1fsb_intro">A ground-mounted vertical using a 7.62 m whip and a tapped coil at the base. The switch has three settings: a dedicated tap for 80 m, a shared tap for 40 and 15 m, and a coil bypass for 10 m. The coax shield stays bonded to the radial wires in every position.</string>
+    <string name="handbook_wb1fsb_scenarios">For HF operation from a small lot without room to suspend a full-size wire dipole. The whip has a small footprint, and buried radial lengths can be adapted to the available space.</string>
+    <string name="handbook_wb1fsb_frequencies">80, 40, 15 and 10 m. The author\'s test frequencies were 3.725, 7.125, 21.1 and 28.1 MHz. Check tuning at the intended operating frequencies.</string>
+    <string name="handbook_wb1fsb_advantages">One whip, one 50 Ω feed line and one coil serve four bands. The switch is accessible at the base. On 10 m, the feed bypasses the loading coil.</string>
+    <string name="handbook_wb1fsb_drawbacks">The shared 40/15 m tap must be adjusted for SWR on both bands. The whip is electrically short on 80 m, making coil and radial-system losses more significant and typically narrowing usable bandwidth.</string>
+    <string name="handbook_wb1fsb_pages">Volume 1, § 19.5.2, pp. 384–385, fig. 19.52</string>
+    <string name="handbook_wb1fsb_article">Marian Anderson, WB1FSB. “Build This Novice Four-Band Vertical,” QST, June 1978, pp. 16–18. Antenna design by W1FB.</string>
+    <string name="handbook_wb1fsb_wikipedia">Wikipedia, “Monopole antenna,” how monopole length affects the radiation pattern</string>
+    <string name="handbook_wb1fsb_geometry">A is the telescoping whip. Two standoff insulators isolate it from the steel support. S is the coil and switch enclosure, F is the 50 Ω feed line and R represents the buried radials.</string>
+    <string name="handbook_wb1fsb_connections">Shown in the 40/15 m position. The top of coil L goes to whip A and the bottom to feed center F through the common switch contact S. Selecting a tap shorts part of the winding. In the 10 m setting the coax center goes directly to the whip. The coax shield goes to radials R.</string>
+    <string name="handbook_wb1fsb_feed">If needed on 10 m, add an air-variable capacitor with a 100 pF maximum in the lead to the corresponding switch contact. Adjust it by measuring SWR. The original installation used the direct bypass on 10 m.</string>
+    <string name="handbook_wb1fsb_dimensions">The 7.62 m whip uses three telescoping tubes, with outside diameters of about 25.4, 22.2 and 19.1 mm from bottom to top. A starting coil has about 30 turns of copper wire around 2 mm in diameter, a winding diameter of 64–65 mm and a winding length of about 130 mm.</string>
+    <string name="handbook_wb1fsb_example">Installation example. The author buried ten radials 4.57–7.62 m long about 5 cm deep. The steel support extended 0.91 m above ground. Measure the radiator length separately from the steel support.</string>
+    <string name="handbook_wb1fsb_adjustment">In the author\'s installation, the compromise tap gave SWR 1.5 at 21.1 MHz and under 2 at 7.125 MHz. SWR was 1.0 at 3.725 MHz and about 2 at 28.1 MHz with the coil bypassed. These are installation-specific results.</string>
+    <string name="handbook_wb1fsb_step_one">Assemble the whip and mount it on the insulators. Bond the radial wires to the coax shield terminal. Fit the coil and switch inside a weatherproof enclosure.</string>
+    <string name="handbook_wb1fsb_step_two">Use an antenna analyzer at the feed point to find the 80 m tap. Then find the shared tap by alternating SWR checks on 40 and 15 m. If no shared setting is acceptable, use separate taps and switch positions for the two bands.</string>
+    <string name="handbook_wb1fsb_step_three">Check 10 m in the bypass position. After assembly and connection of the working feed line, repeat measurements on all four bands. Switch bands with the transmitter unkeyed.</string>
+    <string name="handbook_wb1fsb_limits">On 80 m the whip is about 0.095 wavelength long at 3.725 MHz. Low SWR in that condition does not show how much power is radiated. On 10 m the whip is much longer in wavelengths and its elevation pattern changes.</string>
+    <string name="handbook_wb1fsb_practical">Recheck the taps after relocation or radial changes. Keep enclosure wiring short and secure the feed line to the support for connector strain relief.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w5weu_title">W5WEU biconical monopole</string>
+    <string name="handbook_w5weu_search">w5weu w5weu/4 loren stroup conical monopole biconical cage antenna hf</string>
+    <string name="handbook_w5weu_summary">Wire cage around a mast with a ground-level feed</string>
+    <string name="handbook_w5weu_illustration_description">A vertical mast with a continuous wire cage. The upper spreaders are shorter than the lower ones, and the wires converge at the ground-level feed assembly.</string>
+    <string name="handbook_w5weu_intro">Loren Stroup’s W5WEU/4 vertical monopole uses a wire cage around a metal mast. Six wire pairs run from the mast tip through short upper and long lower spreaders to an insulated ring at the base. The feed connects between the ring and the grounded mast.</string>
+    <string name="handbook_w5weu_scenarios">Fixed multiband communications and reception with vertical polarization. The installation needs an open site with room for the support and RF ground system.</string>
+    <string name="handbook_w5weu_frequencies">The table gives versions for 3.5–15, 7–28 and 14–56 MHz. Each uses different dimensions. Determine the usable bandwidth of the installation from SWR and the required pattern.</string>
+    <string name="handbook_w5weu_advantages">One mast and one feed line cover several bands. The ground-level feedpoint is easy to reach.</string>
+    <string name="handbook_w5weu_drawbacks">The cage needs two sets of spreaders, accurately routed wire pairs and a strong support. Additional lobes may appear at higher frequencies.</string>
+    <string name="handbook_w5weu_pages">Volume 1, § 19.7.3, pp. 402–403, fig. 19.73 and table 19.11</string>
+    <string name="handbook_w5weu_article">Loren A. Stroup, W5WEU/4. The Conical Monopole. CQ, January 1966, pp. 59–60.</string>
+    <string name="handbook_w5weu_artwork_caption">Illustration of the version with a 7 m mast.</string>
+    <string name="handbook_w5weu_wikipedia">Wikipedia, “Biconical antenna,” the general principle</string>
+    <string name="handbook_w5weu_geometry">Side view. h₁ is overall height. h₂ is the height of the wider spreaders. h₃ is the drop from the tip to the narrow spreaders. l₁ and l₂ are the full spans of the corresponding tiers. F marks the coax feed. The projection shows several wire pairs.</string>
+    <string name="handbook_w5weu_connections">Top view. Six directions at 60° intervals. The upper and lower tiers align. End ticks show the pair of wires on either side of each spreader.</string>
+    <string name="handbook_w5weu_feed">The coax center connects to the ring that gathers the cage wires. The ring is insulated from the mast at the feed assembly. Bond the coax shield to ground at the mast base. The published arrangement uses 50 Ω coax.</string>
+    <string name="handbook_w5weu_dimensions">3.5–15 MHz: h₁ = 13.10 m, l₁ = 5.40 m, h₂ = 5.15 m, h₃ = 0.65 m, l₂ = 1.80 m. The wide-tier height here uses the tabulated value. The accompanying text mentions 6 m.</string>
+    <string name="handbook_w5weu_example">7–28 MHz: h₁ = 7.00 m, l₁ = 2.90 m, h₂ = 2.75 m, h₃ = 0.30 m, l₂ = 1.00 m.</string>
+    <string name="handbook_w5weu_adjustment">14–56 MHz: h₁ = 3.65 m, l₁ = 1.50 m, h₂ = 1.45 m, h₃ = 0.20 m, l₂ = 0.50 m. The book describes about 5 cm between the wires of a pair. The original article varies this spacing with antenna size.</string>
+    <string name="handbook_w5weu_step_one">Choose one size and erect the metal mast. Fit both spreader tiers. Align the short and long spreaders in pairs by azimuth.</string>
+    <string name="handbook_w5weu_step_two">Route two wires in each direction. Bond them to the top of the mast and the metal spreader tips. Join their lower ends at the insulated ring near the base.</string>
+    <string name="handbook_w5weu_step_three">Connect the feed line, check the bonds and measure impedance across the intended band. For low-angle communications, compare performance at the lower and upper ends of the band.</string>
+    <string name="handbook_w5weu_limits">Assess SWR bandwidth separately from the useful pattern. Performance depends on grounding, mounting and nearby objects.</string>
+    <string name="handbook_w5weu_practical">Provide strain relief and weather protection at the feedpoint. Check mast and spreader strength for wind load and allow for the possible fall zone.</string>
+</resources>

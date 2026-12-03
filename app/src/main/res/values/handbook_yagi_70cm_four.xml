@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_70cm_four_title">Four-element Yagi for 70 cm</string>
+    <string name="handbook_yagi_70cm_four_summary">Short boom and a 240 Ω folded dipole</string>
+    <string name="handbook_yagi_70cm_four_search">yagi uda four 4 element 70 cm 400 470 mhz uhf 240 ohm</string>
+    <string name="handbook_yagi_70cm_four_illustration_description">Compact Yagi with a reflector, folded dipole and two directors. The coax follows the boom from the feed unit down the mast.</string>
+    <string name="handbook_yagi_70cm_four_artwork_caption">The feed housing sits at the folded dipole gap. The coax is secured along the boom and down the mast.</string>
+    <string name="handbook_yagi_70cm_four_intro">A compact directional antenna for the 70 cm band. A reflector sits behind the folded dipole and two directors sit in front. Only the dipole is fed. The main beam points toward the directors.</string>
+    <string name="handbook_yagi_70cm_four_scenarios">Directional reception and amateur contacts on 70 cm. The short boom is convenient on a temporary or fixed support. Align the elements with the other station’s polarization.</string>
+    <string name="handbook_yagi_70cm_four_frequencies">The original design is specified for 400–470 MHz. Check SWR on your intended part of 70 cm with the loop and feeder installed.</string>
+    <string name="handbook_yagi_70cm_four_advantages">The outer elements are 330 mm apart. The original build is reported to deliver about 6.5 dBd gain and a 14 dB front-to-back ratio.</string>
+    <string name="handbook_yagi_70cm_four_drawbacks">The approximately 240 Ω balanced input needs matching to coax. On UHF, feed line loss and nearby metal can significantly affect the result.</string>
+    <string name="handbook_yagi_70cm_four_pages">Volume 2, § 23.3.2, p. 57, fig. 23.16.</string>
+    <string name="handbook_yagi_70cm_four_wikipedia">Wikipedia, “Yagi–Uda antenna,” roles of directors and reflector</string>
+    <string name="handbook_yagi_70cm_four_geometry">Top view. From the reflector at left, the boom carries the folded dipole and two directors. The feed gap is on the director-facing leg. The arrow shows the main beam direction.</string>
+    <string name="handbook_yagi_70cm_four_feed">Connect the coaxial feeder through a half-wave matching loop. Near 434 MHz, its physical length is about 228 mm at velocity factor 0.66 or 266 mm at 0.77. Use the specified velocity factor for your cable. The loop is half a wavelength long in the cable.</string>
+    <string name="handbook_yagi_70cm_four_dimensions">End-to-end lengths are 350 mm for the reflector, 320 mm for the driven element, 310 mm for the first director and 300 mm for the second. The dipole drawing specifies 60 mm between legs and 35 mm between terminals.</string>
+    <string name="handbook_yagi_70cm_four_spacing">Consecutive spacings starting at the reflector are 150, 100 and 80 mm. Use 4–8 mm element stock and a 15–25 mm metal boom. The description gives a 355 mm antenna length.</string>
+    <string name="handbook_yagi_70cm_four_example">Example. Starting at the reflector, mark the boom at 0, 150, 250 and 330 mm. Allow stock for end clearance and mounting.</string>
+    <string name="handbook_yagi_70cm_four_step_one">Mark the boom from the reflector axis. Center and fasten the rods parallel to each other. The first director is 10 mm longer than the second.</string>
+    <string name="handbook_yagi_70cm_four_step_two">Assemble the folded dipole, insulate both terminals from the boom and attach the matching loop. Relieve strain at the feed connector. Keep the metal mast behind the reflector, out of the gaps between elements.</string>
+    <string name="handbook_yagi_70cm_four_step_three">Sweep SWR across the target band in the operating position. Then use a distant signal of the same polarization to check the main beam direction.</string>
+    <string name="handbook_yagi_70cm_four_limits">The dimensions and performance apply to the original mounting method. Re-measure after changing the boom or rod diameter.</string>
+    <string name="handbook_yagi_70cm_four_practical">On UHF, keep the feeder short and choose low-loss cable suitable for the run. Recheck SWR with the final cable routing and mast position.</string>
+</resources>

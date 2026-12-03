@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl6wd_delta_title">DL6WD two-element Delta Loop for 3.5 MHz</string>
+    <string name="handbook_dl6wd_delta_search">dl6wd rudolf fischer das monster 80 m 3.5 mhz inverted delta loop phased array wilkinson reversible beam</string>
+    <string name="handbook_dl6wd_delta_summary">Two driven loops with 180° pattern reversal</string>
+    <string name="handbook_dl6wd_delta_illustration_description">Two inverted loops. Two cables from the upper corners lead to a raised splitter, and the common feed line runs down its support to the ground.</string>
+    <string name="handbook_dl6wd_delta_intro">Rudolf Fischer, DL6WD, designed this array for 80 m. Two identical inverted triangular loops hang in parallel vertical planes. Both are driven from a power divider. A switch moves the phase delay from one feed branch to the other, reversing the main beam along the axis between the loops.</string>
+    <string name="handbook_dl6wd_delta_scenarios">Long-distance operation on 80 m from a fixed installation. Choose two opposite headings and align the axis between the loops with them. Feeding the matching upper corners produces predominantly vertical polarization.</string>
+    <string name="handbook_dl6wd_delta_frequencies">The design covers the 3.5 MHz band. The published DL6WD installation had a resonance of 3.525 MHz and about 190 kHz of bandwidth at SWR 2. These figures apply to that installation and matching network.</string>
+    <string name="handbook_dl6wd_delta_advantages">Two opposite headings are selected without a rotator. Separate feeds and a phasing section allow the switching network to be checked by measurement.</string>
+    <string name="handbook_dl6wd_delta_drawbacks">Two loops require a large site and high supports. Pattern quality depends on equal geometry, both loop matches and feed-line phasing.</string>
+    <string name="handbook_dl6wd_delta_pages">Volume 1, § 19.9.3, pp. 409–411, figs. 19.82–19.84</string>
+    <string name="handbook_dl6wd_delta_artwork_caption">Two equal branches lead from the upper corners to a raised splitter. A third cable runs down the support and toward the station. The splitter mounting is illustrative.</string>
+    <string name="handbook_dl6wd_delta_wikipedia">Wikipedia, “Phased array,” excitation phase and radiation direction</string>
+    <string name="handbook_dl6wd_delta_article">Uwe Neibig, DL4AAE. Delta-Loop-Antennen – neu optimiert für DX. Slide on the DL6WD array.</string>
+    <string name="handbook_dl6wd_delta_publication">Rudolf Fischer, DL6WD. Das Monster, eine 2-Element-Delta-Loop für 3,5 MHz. CQ DL, July 1983, pp. 331–335</string>
+    <string name="handbook_dl6wd_delta_geometry">A and B are identical inverted loops. Their feedpoints are at matching upper corners. Two-wire stubs with shorting bridges connect to the opposite upper corners. Line F connects the common feed unit to the station.</string>
+    <string name="handbook_dl6wd_delta_connections">Functional diagram. F is split into two branches. A relay in the distribution unit inserts the additional 135° section into either branch A or B. Both loops use identically oriented 1:1 baluns.</string>
+    <string name="handbook_dl6wd_delta_feed">A Wilkinson divider feeds both loops through two lines of equal electrical length. The original loop feeds are 9 m each of 52 Ω RG‑213/U. The common station feed to the divider is 10 m of the same coax. The switched phasing line also has a 52 Ω characteristic impedance. The two divider branches are quarter-wave 75 Ω lines, with a 100 Ω resistor across the outputs. With λ/8 spacing, the added 3λ/8 section gives a nominal 135° delay.</string>
+    <string name="handbook_dl6wd_delta_dimensions">Each loop has a 33.80 m top and sloping sides of 24.60 and 16.70 m. Wire perimeter is 75.10 m. Loop planes are 10.77 m apart. The tops are about 16 m above ground; the lower corners are about 4.07 m high.</string>
+    <string name="handbook_dl6wd_delta_example">Each two-wire tuning stub is about 7.45 m long. Its sliding shorting bridge is used to trim the resonant frequency of each installed loop.</string>
+    <string name="handbook_dl6wd_delta_adjustment">At 3.525 MHz with a cable velocity factor of 0.66, calculated physical lengths are about 14.03 m for λ/4 and 21.05 m for 3λ/8. Leave trimming allowance and measure the electrical length of the actual cable.</string>
+    <string name="handbook_dl6wd_delta_step_one">Lay out the two loops, keep the planes equally spaced and fit the adjustable end stubs. Measure and tune each loop separately at operating height.</string>
+    <string name="handbook_dl6wd_delta_step_two">Mark corresponding balun terminals, install the baluns with the same orientation and verify the equal loop feeds. Measure the electrical lengths of the divider branches and switched phase section.</string>
+    <string name="handbook_dl6wd_delta_step_three">Check SWR in both relay positions and compare signal levels in the two opposite headings. If the beam does not reverse, start by checking balun polarity, relay wiring and cable lengths.</string>
+    <string name="handbook_dl6wd_delta_limits">SWR describes input matching. Pattern and rear rejection require separate measurements. Rear rejection depends on the amplitude and phase of both loop currents and on the installation.</string>
+    <string name="handbook_dl6wd_delta_practical">Make both loop feeds from the same cable and label both ends. Keep the tuning bridges and switching enclosure accessible for later adjustments.</string>
+</resources>

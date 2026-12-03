@@ -13,12 +13,17 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import local.antenna.calculator.R
 
@@ -53,8 +58,7 @@ internal fun ToolsScreen(
             ToolCard(R.string.smith_title, R.string.smith_description, "open-smith-chart", onOpenSmithChart)
             ToolCard(R.string.cable_title, R.string.cable_description, "open-cable", onOpenCable)
             if (onOpenFeedline != null) ToolCard(R.string.feedline_title, R.string.feedline_intro, "open-feedline", onOpenFeedline)
-            if (onOpenAdditional != null) ToolCard(R.string.additional_tools, R.string.bandwidth_additional_tools,
-                "open-additional-tools", onOpenAdditional, opensChildCards = true, highlighted = true)
+            if (onOpenAdditional != null) AdditionalToolsEntryCard(onOpenAdditional)
         }
     }
 }
@@ -122,6 +126,7 @@ internal fun AdditionalToolsScreen(
     onOpenBandwidth: (() -> Unit)?,
     onOpenSegmentation: (() -> Unit)? = null,
     onOpenYagiScaling: (() -> Unit)? = null,
+    onOpenUnitConverter: () -> Unit,
 ) {
     val scroll = rememberPageScrollState()
     Column(
@@ -144,32 +149,191 @@ internal fun AdditionalToolsScreen(
             ToolCard(R.string.bandwidth_title, R.string.bandwidth_description, "open-bandwidth",
                 onOpenBandwidth)
         }
+        ToolCard(R.string.unit_converter_title, R.string.unit_converter_intro, "open-unit-converter", onOpenUnitConverter)
     }
 }
 
 @Composable
 private fun ProjectsToolCard(onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    OutlinedCard(
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    IllustratedToolCard(
+        title = R.string.journal_title,
+        description = stringResource(R.string.journal_tools_hint),
+        tag = "open-journal",
         onClick = onClick,
-        colors = CardDefaults.outlinedCardColors(containerColor = lerp(colors.surface, colors.primary, 0.10f)),
-        modifier = Modifier.fillMaxWidth().testTag("open-journal"),
+        colors = if (dark) {
+            ToolCardColors(0xFF162A2B, 0xFF213C38, 0xFF557F74, 0xFFB7E5D7, 0xFFD7EBE5, 0xFF9CDECA)
+        } else {
+            ToolCardColors(0xFFEDF5F2, 0xFFDEEDE7, 0xFF83A89B, 0xFF23564D, 0xFF314D47, 0xFF3B786B)
+        },
+        leadingIcon = R.drawable.ic_folder,
+        background = {
+            toolCardBackground(it, 0.45f, 178f, 0.83f) { art, fade -> drawJournalLines(art, fade) }
+        },
+    )
+}
+
+@Composable
+private fun AdditionalToolsEntryCard(onClick: () -> Unit) {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    IllustratedToolCard(
+        title = R.string.additional_tools,
+        description = stringResource(R.string.bandwidth_additional_tools),
+        tag = "open-additional-tools",
+        onClick = onClick,
+        colors = if (dark) {
+            ToolCardColors(0xFF162E3A, 0xFF204656, 0xFF54869A, 0xFFBEE9F6, 0xFFD8EAF0, 0xFF8ED3EC)
+        } else {
+            ToolCardColors(0xFFEAF5F8, 0xFFD3EAF1, 0xFF739AAB, 0xFF143F55, 0xFF263D4A, 0xFF23657F)
+        },
+        background = {
+            toolCardBackground(it, 0.53f, 194f, 1f) { art, fade -> drawSwrPlot(art, fade, dark) }
+        },
+    )
+}
+
+@Composable
+internal fun HandbookBookmarksEntryCard(count: Int, onClick: () -> Unit) {
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    IllustratedToolCard(
+        title = R.string.handbook_bookmarks,
+        description = if (count == 0) stringResource(R.string.handbook_bookmarks_empty_count)
+            else pluralStringResource(R.plurals.handbook_bookmarks_count, count, count),
+        tag = "open-handbook-bookmarks",
+        onClick = onClick,
+        colors = if (dark) {
+            ToolCardColors(0xFF302613, 0xFF49401F, 0xFF8B753E, 0xFFFFE2A1, 0xFFE9D8AA, 0xFFE8C169)
+        } else {
+            ToolCardColors(0xFFFFF8DF, 0xFFF4E3A9, 0xFFB99748, 0xFF513706, 0xFF614C20, 0xFF9A6F1C)
+        },
+        contentPadding = 16.dp,
+        background = {
+            toolCardBackground(it, 0.48f, 160f, 0.96f) { art, fade ->
+                withTransform({
+                    translate(12f, 26f)
+                    rotate(-10f, pivot = Offset(110f, 44f))
+                }) {
+                    drawPath(
+                        bookmarkMotif,
+                        motifFade(art, 0.38f, fade, 0.64f),
+                        style = Stroke(width = 2.2f, cap = StrokeCap.Round),
+                    )
+                }
+            }
+        },
+    )
+}
+
+private val bookmarkMotif = PathParser().parsePathString(
+    "M72 16h45a5 5 0 0 1 5 5v63l-27.5-18L67 84V21a5 5 0 0 1 5-5Z " +
+        "M86 10h47a5 5 0 0 1 5 5v62l-12-8 M102 5h45a5 5 0 0 1 5 5v61l-11-8",
+).toPath()
+
+private data class ToolCardColors(
+    val start: Long, val end: Long, val border: Long, val title: Long, val body: Long, val art: Long,
+)
+
+@Composable
+private fun IllustratedToolCard(
+    title: Int,
+    description: String,
+    tag: String,
+    onClick: () -> Unit,
+    colors: ToolCardColors,
+    leadingIcon: Int? = null,
+    contentPadding: Dp = if (leadingIcon == null) 20.dp else 16.dp,
+    background: Modifier.(ToolCardColors) -> Modifier,
+) {
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.outlinedCardColors(containerColor = Color(colors.start)),
+        border = BorderStroke(1.dp, Color(colors.border)),
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(16.dp),
+            Modifier.fillMaxWidth().background(colors).testTag(tag)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(contentPadding),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(painterResource(R.drawable.ic_folder), contentDescription = null, tint = colors.primary)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.journal_title), style = MaterialTheme.typography.titleLarge,
-                    color = colors.secondary)
-                Text(stringResource(R.string.journal_tools_hint), style = MaterialTheme.typography.bodyMedium)
+            leadingIcon?.let {
+                Icon(painterResource(it), contentDescription = null, tint = Color(colors.title))
             }
-            Icon(painterResource(R.drawable.ic_chevron_end), contentDescription = null, tint = colors.onSurfaceVariant)
+            Column(
+                Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(if (leadingIcon == null) 10.dp else 4.dp),
+            ) {
+                Text(stringResource(title), style = MaterialTheme.typography.titleLarge, color = Color(colors.title))
+                Text(description, style = MaterialTheme.typography.bodyMedium, color = Color(colors.body))
+            }
+            Icon(painterResource(R.drawable.ic_chevron_end), contentDescription = null, tint = Color(colors.title))
         }
     }
 }
+
+private fun Modifier.toolCardBackground(
+    colors: ToolCardColors,
+    widthFraction: Float,
+    maxWidthDp: Float,
+    heightFraction: Float,
+    drawMotif: DrawScope.(Color, Float) -> Unit,
+) = drawWithCache {
+    val gradient = Brush.linearGradient(
+        listOf(Color(colors.start), Color(colors.end)),
+        start = Offset.Zero,
+        end = Offset(size.width, size.width * 0.364f),
+    )
+    val areaWidth = minOf(size.width * widthFraction, maxWidthDp.dp.toPx())
+    val areaHeight = size.height * heightFraction
+    val scale = minOf(areaWidth / 184f, areaHeight / 144f)
+    if (scale <= 0f) return@drawWithCache onDrawBehind {}
+    val left = size.width - 184f * scale
+    val top = size.height - (areaHeight + 144f * scale) / 2f
+    val fadeStart = 184f - areaWidth / scale
+    val art = Color(colors.art)
+    onDrawBehind {
+        drawRect(gradient)
+        withTransform({
+            translate(left, top)
+            scale(scale, scale, pivot = Offset.Zero)
+        }) {
+            drawMotif(art, fadeStart)
+        }
+    }
+}
+
+private val journalLines = PathParser()
+    .parsePathString("M77 46h82m-98 17h87M80 80h79m-94 17h83m-50 17h61").toPath()
+private val journalTicks = PathParser()
+    .parsePathString("M168 43v6m0 11v6m0 11v6m0 11v6m0 11v6").toPath()
+private val swrGrid = PathParser()
+    .parsePathString("M39 32v72h135M39 58h135M39 81h135m-108-49v72m29-72v72m29-72v72m29-72v72").toPath()
+private val swrCurve = PathParser()
+    .parsePathString("M41 43q22 1 36 21t27 23q12 4 25-15t41-27").toPath()
+private val swrMarkers = PathParser().parsePathString("M99 81v19m16-19v19").toPath()
+
+private fun DrawScope.drawJournalLines(art: Color, fadeStart: Float) {
+    val stroke = Stroke(width = 1.4f, cap = StrokeCap.Round)
+    drawPath(journalLines, motifFade(art, 0.25f, fadeStart, 0.62f), style = stroke)
+    drawPath(journalTicks, motifFade(art, 0.125f, fadeStart, 0.62f), style = stroke)
+}
+
+private fun DrawScope.drawSwrPlot(art: Color, fadeStart: Float, dark: Boolean) {
+    val opacity = if (dark) 0.34f else 0.31f
+    val brush = motifFade(art, opacity, fadeStart, 0.68f)
+    val stroke = Stroke(width = 1.7f, cap = StrokeCap.Round)
+    drawPath(swrGrid, motifFade(art, opacity * 0.55f, fadeStart, 0.68f), style = stroke)
+    for (x in 39..171 step 8) {
+        drawLine(brush, Offset(x.toFloat(), 73f), Offset(x + 3f, 73f), 1.7f, StrokeCap.Round)
+    }
+    drawPath(swrCurve, brush, style = Stroke(width = 2.7f, cap = StrokeCap.Round))
+    drawPath(swrMarkers, brush, style = stroke)
+    drawCircle(brush, radius = 3f, center = Offset(107f, 88f))
+}
+
+private fun motifFade(art: Color, opacity: Float, start: Float, fraction: Float) =
+    Brush.horizontalGradient(listOf(art.copy(alpha = 0f), art.copy(alpha = opacity)),
+        startX = start, endX = start + (184f - start) * fraction)
 
 @Composable
 private fun HandbookToolCard(onClick: () -> Unit) {
@@ -234,18 +398,12 @@ private fun HandbookToolCard(onClick: () -> Unit) {
 @Composable
 private fun ToolCard(
     title: Int, description: Int, tag: String, onClick: () -> Unit,
-    opensChildCards: Boolean = false, highlighted: Boolean = false,
+    opensChildCards: Boolean = false,
     modifier: Modifier = Modifier, lifted: Boolean = false, subtitle: Int? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    val dark = colors.surface.luminance() < 0.5f
     OutlinedCard(
         modifier = modifier.fillMaxWidth(),
-        colors = if (highlighted) CardDefaults.outlinedCardColors(
-            containerColor = if (dark) Color(0xFF203D4E) else Color(0xFFDCECF4),
-        ) else CardDefaults.outlinedCardColors(),
-        border = if (highlighted) BorderStroke(1.dp, if (dark) Color(0xFF5A849A) else Color(0xFF6B92A5))
-            else CardDefaults.outlinedCardBorder(),
     ) {
         Row(
             Modifier.fillMaxWidth().then(if (lifted) Modifier else Modifier.testTag(tag)

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_bruce_array_title">Bruce array</string>
+    <string name="handbook_bruce_array_search">Bruce array Bruce curtain broadside array quarter-wave meander</string>
+    <string name="handbook_bruce_array_summary">Folded wire with in-phase vertical sections</string>
+    <string name="handbook_bruce_array_intro">A wire is folded into a rectangular meander with alternating vertical and horizontal sections about a quarter wavelength long. The in-phase currents in the vertical sections produce the main vertically polarized radiation broadside on both sides. Contributions from neighboring parts of the horizontal links partly cancel.</string>
+    <string name="handbook_bruce_array_scenarios">HF communication and reception along two opposite bearings. Two end supports carry the suspension ropes and curtain. Choose the number of vertical sections to suit the available span and desired directivity.</string>
+    <string name="handbook_bruce_array_frequencies">Choose an HF design frequency for the classic array. At 14.20 MHz, for example, the free-space quarter wavelength is about 5.28 m. Phase relationships and the pattern change on other bands.</string>
+    <string name="handbook_bruce_array_advantages">A single wire forms both the radiating sections and the phasing links. A wider array can give more pronounced broadside radiation.</string>
+    <string name="handbook_bruce_array_drawbacks">The lower bands require tall supports and a long span. Unequal segments, a distorted shape or feeder current can alter the pattern. The basic array has two principal directions.</string>
+    <string name="handbook_bruce_array_geometry">Front view. Four vertical sections are joined alternately at the top and bottom. The λ/4 marks show nominal vertical length and spacing between neighboring vertical sections. Follow the selected design for the end sections and feed arrangement.</string>
+    <string name="handbook_bruce_array_connections">The arrows show the same instantaneous current direction in the verticals. F marks one current-maximum feed arrangement, at a break in a vertical section near the middle of the curtain. An end-fed version uses its own end sections and matching arrangement.</string>
+    <string name="handbook_bruce_array_feed">For current-maximum feed, choose a balanced feeder and match the measured impedance. When using coax, check the balun and current on the outside of the shield. An end-fed version can require a different matching network.</string>
+    <string name="handbook_bruce_array_limits">Pattern and gain depend on element count, height and ground. A published figure for one design does not transfer to a different size or frequency.</string>
+    <string name="handbook_bruce_array_practical">If the two broadside directions differ more than expected, check the meander geometry, feed location and nearby conductors. Verify SWR and the pattern separately.</string>
+    <string name="handbook_bruce_array_illustration_description">Folded-wire Bruce array with four vertical sections against the Ural Mountains</string>
+    <string name="handbook_bruce_array_pages">Volume 1, § 13.4.8, p. 239, fig. 13.22 — simple and doubled Bruce arrays.</string>
+    <string name="handbook_bruce_array_wikipedia">Wikipedia, “Antenna array,” Types section — broadside radiation from an in-phase array.</string>
+    <string name="handbook_bruce_array_patent">Edmond Bruce. Aerial system, patent US1813143A — quarter-wave geometry and current phasing.</string>
+    <string name="handbook_bruce_array_arrl">The ARRL Antenna Book, 1949, fig. 4-42 — simple and doubled Bruce array layouts.</string>
+    <string name="handbook_bruce_array_dimensions">Example at 14.20 MHz. With four quarter-wave verticals, the span between the outer verticals is 3λ/4, about 15.83 m. The wire curtain itself is about 5.28 m high. These dimensions exclude end sections, ropes and ground clearance.</string>
+    <string name="handbook_bruce_array_example">A simple five-element design is reported to give about 4 dBd. The doubled version with longer vertical sections has a different geometry and gain.</string>
+    <string name="handbook_bruce_array_results">Allow extra height for the lower corners and tie lines. Verify final lengths, feed point and matching with the curtain in its operating position.</string>
+    <string name="handbook_bruce_array_step_one">Mark the verticals and links, then prepare insulators, a top support rope and lower tie lines. Keep the same meander geometry throughout.</string>
+    <string name="handbook_bruce_array_step_two">Raise the curtain in one plane. Route the feeder away from the verticals, relieve feed-point strain and check the end insulation.</string>
+    <string name="handbook_bruce_array_step_three">Measure input impedance and adjust the match. Compare signal levels along and across the curtain and then check both broadside directions at the same settings.</string>
+    <string name="handbook_bruce_array_artwork_caption">The illustration uses an end feed. The diagram below distinguishes the wire curtain from its feed assembly.</string>
+</resources>

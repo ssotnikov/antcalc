@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hb9adq_multiband_delta_title">HB9ADQ multiband Delta Loop</string>
+    <string name="handbook_hb9adq_multiband_delta_search">HB9ADQ Willi Richartz multiband delta loop tuned feeder</string>
+    <string name="handbook_hb9adq_multiband_delta_summary">One triangular loop and a tuned open-wire feeder</string>
+    <string name="handbook_hb9adq_multiband_delta_intro">An antenna by Willi Richartz, HB9ADQ. A triangular wire loop hangs apex down. A balanced feeder of a chosen length connects to its lower apex. The loop and feeder jointly determine the input impedance on four HF bands.</string>
+    <string name="handbook_hb9adq_multiband_delta_scenarios">For a fixed HF installation with two supports and room for a nearly vertical balanced feeder. A convenient layout is to put the matching unit at the bottom of the feeder and run coax indoors.</string>
+    <string name="handbook_hb9adq_multiband_delta_frequencies">40, 20, 15 and 10 m, about 7, 14, 21 and 28 MHz. The loop perimeter is near half a wavelength on 40 m and near a full wavelength on 20 m.</string>
+    <string name="handbook_hb9adq_multiband_delta_advantages">One wire loop and one feeder serve four bands. The matching unit is accessible at the bottom, so initial adjustments can be made at the feeder end.</string>
+    <string name="handbook_hb9adq_multiband_delta_drawbacks">The long open-wire feeder needs free space away from metal. Length, routing and velocity factor affect matching. SWR can be higher on 40 m than on the other bands.</string>
+    <string name="handbook_hb9adq_multiband_delta_geometry">Suspension layout. The top wire is horizontal and the feeder starts at the lower gap. Measure loop perimeter separately from feed-line length.</string>
+    <string name="handbook_hb9adq_multiband_delta_connections">Separate matching unit diagram. The balanced feeder is on the left. The capacitor bridges its terminals ahead of the 4:1 transformer. Coax connects on the right.</string>
+    <string name="handbook_hb9adq_multiband_delta_feed">The main design uses an open-wire line of about 600 ohms. A 4:1 balun at its lower end feeds 50-ohm coax. A shunt capacitor of about 20 pF compensates reactance, especially on 28 MHz. Adjust capacitance based on the actual installation.</string>
+    <string name="handbook_hb9adq_multiband_delta_limits">Current distribution changes across bands, so evaluate azimuth and elevation patterns at each frequency. Low SWR alone does not describe the radiation pattern.</string>
+    <string name="handbook_hb9adq_multiband_delta_practical">Record feeder length, measurement plane and capacitance with the results. This helps reproduce the match after relocating the antenna.</string>
+    <string name="handbook_hb9adq_multiband_delta_illustration_description">An HB9ADQ triangular loop with an open-wire feeder above a meadow in the Swiss Jura</string>
+    <string name="handbook_hb9adq_multiband_delta_pages">Volume 1, § 18.7.3, pp. 318–320, figs. 18.35–18.36</string>
+    <string name="handbook_hb9adq_multiband_delta_wikipedia">Wikipedia, “Delta-Schleife” — triangular loop suspension and feed positions</string>
+    <string name="handbook_hb9adq_multiband_delta_richartz_index">Willi Richartz, HB9ADQ. HB9-Multiband-Delta-Loop-Antenne. CQ DL, March 1980, p. 129 — article index entry</string>
+    <string name="handbook_hb9adq_multiband_delta_ham_radio">Ham Radio, December 1988, fig. 5 — HB9ADQ implementation with open-wire feeder, capacitor and balun</string>
+    <string name="handbook_hb9adq_multiband_delta_dimensions">Starting dimensions are about 20 m around the loop and about 11 m of balanced feeder. For example, an 8 m top and two 6 m sides give a 20 m perimeter. Treat them as starting dimensions for tuning.</string>
+    <string name="handbook_hb9adq_multiband_delta_example">The loop perimeter plus the lengths of both feeder conductors totals about 42 m in this design. Physical feeder length is measured along the drop. When substituting the line, account for velocity factor and characteristic impedance.</string>
+    <string name="handbook_hb9adq_multiband_delta_results">The documented resistance at the tuned line end is about 60 ohms on 7 MHz and 100–180 ohms on the higher bands. Use these as starting values for matching and measure R and X after installation.</string>
+    <string name="handbook_hb9adq_multiband_delta_step_one">Suspend the loop at the upper corners and leave a lower gap for the two terminals. Support the feeder so its geometry stays stable and clear of metal.</string>
+    <string name="handbook_hb9adq_multiband_delta_step_two">Connect the matching unit at the bottom of the feeder. Check R, X and SWR on all four bands. Adjust the starting length in small steps and repeat the sweeps after each change.</string>
+    <string name="handbook_hb9adq_multiband_delta_step_three">Adjust the shunt capacitance if significant reactance remains at 28 MHz. Recheck all bands and secure the final dimensions.</string>
+</resources>

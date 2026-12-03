@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w1jf_title">W1JF J² vertical for 30 and 12 m</string>
+    <string name="handbook_w1jf_search">w1jf j2 j² schellenbach vertical collinear 30 12 phasing section</string>
+    <string name="handbook_w1jf_summary">Tall vertical radiator with a side-mounted phasing section</string>
+    <string name="handbook_w1jf_illustration_description">A tall vertical radiator on the coast. One short side-mounted phasing element connects to the midpoint. The feed assembly is near ground level.</string>
+    <string name="handbook_w1jf_intro">Richard Schellenbach’s W1JF antenna uses a tall vertical radiator with a side-mounted phasing section at its midpoint. On 30 m it works as a 5/8-wave vertical. On 12 m the phasing section allows two stacked half-wave sections to operate in phase.</string>
+    <string name="handbook_w1jf_scenarios">Fixed, vertically polarized HF operation on two WARC bands. Allow room for a tall support and ground radials for 30 m.</string>
+    <string name="handbook_w1jf_frequencies">30 m is around 10.1 MHz and 12 m is around 24.9 MHz. Other bands need separate measurements, matching and checks of the radial system.</string>
+    <string name="handbook_w1jf_advantages">One vertical structure serves both bands. On 12 m it operates as a collinear array intended to favor low elevation angles.</string>
+    <string name="handbook_w1jf_drawbacks">The 17.20 m radiator makes installation more demanding. The feed impedance differs by band, so choose the matching arrangement from measurements.</string>
+    <string name="handbook_w1jf_pages">Volume 1, § 19.5.5, pp. 392–393, fig. 19.63</string>
+    <string name="handbook_w1jf_publication">Richard R. Schellenbach, W1JF. The J² Antenna for 10 and 24 MHz. QST, March 1983, p. 41.</string>
+    <string name="handbook_w1jf_wikipedia">Wikipedia, “Collinear antenna array,” collinear array principle</string>
+    <string name="handbook_w1jf_geometry">A single bridge connects the side conductor at the radiator midpoint. Both ends of the side conductor are open. F marks the feed connection through a suitable matching network near the base. Radials are shown schematically.</string>
+    <string name="handbook_w1jf_feed">The feedpoint is near ground level. Use separate matching settings for the two bands or an open-wire line with a matching unit. Measure impedance at the connection point before choosing the network.</string>
+    <string name="handbook_w1jf_dimensions">The main radiator is 17.20 m long. The lower end of the side conductor is 5.73 m above the radiator base. The side conductor is about 0.7 m from the main radiator.</string>
+    <string name="handbook_w1jf_example">The side conductor extends 2.87 m above and below the bridge, for a total of 5.74 m. The bridge is 8.60 m above the radiator base.</string>
+    <string name="handbook_w1jf_adjustment">For 30 m, the radials are 7.25 m long and the feedpoint is no more than 0.6 m above ground. On 12 m, radials are unnecessary for the operating mode described.</string>
+    <string name="handbook_w1jf_step_one">Mount the vertical radiator on a suitable support. Use dielectric spacers for the side conductor and bond its midpoint to the main radiator.</string>
+    <string name="handbook_w1jf_step_two">Lay out the 30 m radials and install matching at the base or the input to the open-wire line. Keep the radiator electrically isolated from the support at the feedpoint.</string>
+    <string name="handbook_w1jf_step_three">Measure input impedance over the intended segments of 30 and 12 m. Set the match for each band and repeat the measurements after final installation.</string>
+    <string name="handbook_w1jf_limits">The phasing section position and geometry around the support affect 12 m operation. Matched SWR does not establish the radiation pattern or gain.</string>
+    <string name="handbook_w1jf_practical">Check support strength and clearance from power lines over the possible fall zone. Weatherproof the feed assembly.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hille_t_title">Hille optimized T antenna (DL1VU)</string>
+    <string name="handbook_hille_t_search">hille dl1vu optimized t antenna folded top load voltage fed vertical</string>
+    <string name="handbook_hille_t_summary">Vertical radiator with a folded three-wire top load</string>
+    <string name="handbook_hille_t_illustration_description">A T antenna between two wooden supports. Spacers hold the three parallel top sections, and a vertical wire runs from their center to the matching unit.</string>
+    <string name="handbook_hille_t_intro">Karl Heinz Hille’s DL1VU antenna uses a bottom-fed vertical radiator and a folded top load. A single wire forms three parallel sections joined at alternating ends. The vertical wire connects to the midpoint of the middle section. This layout reduces horizontally polarized radiation from the top section.</string>
+    <string name="handbook_hille_t_scenarios">For fixed HF operation where a high suspension point is available and the span between supports is limited. The illustrated design is for 40 m. The matching unit is at the base for access during tuning.</string>
+    <string name="handbook_hille_t_frequencies">The card shows a 40 m design with a 7.10 MHz example. For a different frequency, rescale the vertical, top sections and spacing, then adjust the matching network to the measured input impedance.</string>
+    <string name="handbook_hille_t_advantages">The folded top occupies about λ/6 horizontally. Currents in nearby sections partially cancel their horizontally polarized radiation. The main polarization is vertical. The base matching network is accessible without lowering the top load.</string>
+    <string name="handbook_hille_t_drawbacks">Keep the top sections parallel and evenly spaced. The vertical remains approximately a quarter wavelength long. High input impedance makes voltage rating important at the matching unit and base insulators.</string>
+    <string name="handbook_hille_t_pages">Volume 1, § 19.4.3, pp. 377–378, fig. 19.42</string>
+    <string name="handbook_hille_t_article">Karl H. Hille, DL1VU. “Optimierte T-Antenne,” CQ-DL, June 1978, pp. 246–249</string>
+    <string name="handbook_hille_t_patent">Karl Hille’s patent GB1454101A, filed in 1973 and published in 1976</string>
+    <string name="handbook_hille_t_wikipedia">Wikipedia, “T-antenna,” top loading and feed</string>
+    <string name="handbook_hille_t_geometry">The top is drawn spread out for clarity. It is one continuous serpentine conductor with free ends on opposite sides. A marks the connection from the midpoint of the middle section to the vertical radiator. B marks the base match. In the illustrated build, the three wires are held at the vertices of a triangular cross-section.</string>
+    <string name="handbook_hille_t_connections">The series inductor L runs from the coax input to radiator A. Capacitor C shunts the high-impedance point A to the return. The coax shield connects to the return.</string>
+    <string name="handbook_hille_t_feed">The published 40 m example gives an input resistance of about 2.8 kΩ as a guide. In the L-network shown, the coil is in series on the coax side and the capacitor shunts the antenna. Select values using measured R + jX. Provide an RF return through the ground system or a counterpoise suited to the installation.</string>
+    <string name="handbook_hille_t_dimensions">The starting total top-wire length is about λ/2. Fold it into three equal sections of about λ/6 with spacing on the order of λ/100. Start the vertical near λ/4, allowing for conductor shortening.</string>
+    <string name="handbook_hille_t_example">Example for 7.10 MHz. Wavelength is about 42.22 m. Each top section is about 7.04 m, wire spacing about 0.42 m, and a free-space quarter wavelength about 10.56 m. Final vertical length is adjusted after installation.</string>
+    <string name="handbook_hille_t_adjustment">With a purely resistive 2.8 kΩ load and a 50 Ω input, an ideal network at 7.10 MHz gives approximately 8.3 µH and 59 pF. This is a calculation check. Installed values depend on measured reactance and the build.</string>
+    <string name="handbook_hille_t_step_one">Assemble the top on dielectric spacers. Confirm one continuous path through all three sections and insulate the two free ends from the supports.</string>
+    <string name="handbook_hille_t_step_two">Connect the vertical wire to the midpoint of the middle section and bring it down to the matching unit. Strain-relieve the wire so its weight and tension do not load the electrical joints.</string>
+    <string name="handbook_hille_t_step_three">Connect the return and measure impedance. Tune the network at low power, then check the usable SWR span with the antenna in its operating position.</string>
+    <string name="handbook_hille_t_limits">Equal spacing and symmetry help preserve the intended cancellation. Complete horizontal cancellation is an idealization. A low SWR does not indicate how much power is lost in the ground and matching network.</string>
+    <string name="handbook_hille_t_practical">Keep the wires clear of branches and metal, and enclose the matching unit. Use the same counterpoise and feed-line routing when repeating measurements.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_wa0udj_triband_delta_title">WA0UDJ triband Delta Loop</string>
+    <string name="handbook_wa0udj_triband_delta_search">triband delta loop WA0UDJ Grossmann gamma match traps</string>
+    <string name="handbook_wa0udj_triband_delta_summary">Two triangular loops, four LC circuits and one feed line</string>
+    <string name="handbook_wa0udj_triband_delta_intro">A directional antenna by Robert Grossmann, WA0UDJ. Two apex-down triangular loops sit on one boom. Each loop has a parallel LC circuit in each upper corner. One coax feeds the driven loop through three gamma branches. The rear loop is parasitic.</string>
+    <string name="handbook_wa0udj_triband_delta_scenarios">For fixed directional HF stations using 20, 15 and 10 m with one antenna and one feed line. Rotate the whole boom to select a heading.</string>
+    <string name="handbook_wa0udj_triband_delta_frequencies">20, 15 and 10 m. Grossmann reported SWR minima near 14.25, 21.30 and 28.60 MHz on his installation.</string>
+    <string name="handbook_wa0udj_triband_delta_advantages">One pair of loops works on three bands. Each band has its own gamma branch, so its matching can be adjusted separately.</string>
+    <string name="handbook_wa0udj_triband_delta_drawbacks">Four LC circuits and three gamma branches need alignment. Adjusting one branch may change SWR on neighboring bands. Check the 20 m reflector by measuring rear rejection.</string>
+    <string name="handbook_wa0udj_triband_delta_geometry">Left: driven loop. The LC circuits are at the two upper corners. Gamma rods run along the lower sloping sections. The reflector has two LC circuits of its own. Right: top view and forward direction.</string>
+    <string name="handbook_wa0udj_triband_delta_connections">Three branches leave the center conductor of the common feed. Each has a separate series capacitor ahead of its gamma rod. The diagram shows the matching branches only. The coax shield goes to the common point at the bottom of the driven loop.</string>
+    <string name="handbook_wa0udj_triband_delta_feed">Tune the three gamma branches on 20, 15 and 10 m. Adjust each capacitance for SWR on its own band. Grossmann used coaxial sections as capacitors and connected all three branches to one feed.</string>
+    <string name="handbook_wa0udj_triband_delta_limits">SWR at the sample’s tuning points was 1.2–1.4. Grossmann reported weaker rear rejection on 20 m. Pattern and matching depend on installation height, geometry and mutual coupling.</string>
+    <string name="handbook_wa0udj_triband_delta_practical">After adjusting capacitance in one gamma branch, take another sweep on all three bands. Assess the reflector by measuring rear rejection separately from SWR.</string>
+    <string name="handbook_wa0udj_triband_delta_illustration_description">Two WA0UDJ Delta Loop elements on a mast on an Alpine slope</string>
+    <string name="handbook_wa0udj_triband_delta_pages">Volume 1, § 18.7.2, pp. 317–318, fig. 18.34</string>
+    <string name="handbook_wa0udj_triband_delta_wikipedia">Wikipedia, “Delta-Schleife” — layout of a triangular loop</string>
+    <string name="handbook_wa0udj_triband_delta_grossmann_qst">Robert E. Grossmann, WA0UDJ. Triband Delta-Loop Beam. QST, December 1969, pp. 52–53 — original design and measurements</string>
+    <string name="handbook_wa0udj_triband_delta_mccoy_qst">Lewis G. McCoy, W1ICP. The Delta Loop Beam On 15. QST, January 1969, pp. 29–31 — mechanical starting point</string>
+    <string name="handbook_wa0udj_triband_delta_dimensions">The mechanical starting point is a two-element 15 m Delta Loop. The nominal lower apex is 75° and loop spacing is 2.50–3.00 m. McCoy’s original 15 m antenna used roughly 2.74 m spacing.</string>
+    <string name="handbook_wa0udj_triband_delta_example">Pre-tune the driven-element circuits to 15.00 and 28.80 MHz before fitting them. Reflector starting points are about 14.55 and 27.90 MHz. These are isolated-circuit measurements.</string>
+    <string name="handbook_wa0udj_triband_delta_results">Grossmann used seven turns for the 20 m circuit and four for 10 m, with a winding diameter of about 32 mm. Account for stray capacitance and inductance by measuring each finished assembly.</string>
+    <string name="handbook_wa0udj_triband_delta_step_one">Build both loops and mount them on the boom. Assemble two LC circuits per loop. Tune them in isolation and fit them in the upper corners.</string>
+    <string name="handbook_wa0udj_triband_delta_step_two">Connect all three gamma branches to the common feed through separate capacitors. Adjust at the operating frequencies, then recheck all three bands.</string>
+    <string name="handbook_wa0udj_triband_delta_step_three">At operating height, check SWR and compare front and rear levels. Weatherproof the circuits and feed connections after alignment.</string>
+</resources>

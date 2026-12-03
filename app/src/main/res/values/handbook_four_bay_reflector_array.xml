@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_four_bay_reflector_array_title">Four-bay reflector array for 145 MHz</string>
+    <string name="handbook_four_bay_reflector_array_summary">Passive reflectors and balanced half-wave feed lines</string>
+    <string name="handbook_four_bay_reflector_array_search">four bay 145 mhz 2 m reflector array broadside full wave symmetric broadband feed</string>
+    <string name="handbook_four_bay_reflector_array_illustration_description">Four bays of horizontal radiators with separate passive reflectors and symmetrical pairs of feed wires on the right.</string>
+    <string name="handbook_four_bay_reflector_array_artwork_caption">Separate passive reflectors sit behind the active arms. Each upper and lower junction receives two balanced lines from two bays. The main feeder taps the midpoint between the junctions.</string>
+    <string name="handbook_four_bay_reflector_array_intro">Four horizontal full-wave radiators share one vertical plane. An individual tuned reflector sits behind each half-wave arm. Balanced half-wave lines feed the bays symmetrically.</string>
+    <string name="handbook_four_bay_reflector_array_scenarios">Fixed directional operation on 2 m with horizontal polarisation. Reflectors reduce rear radiation and vertical stacking narrows the main lobe in elevation.</string>
+    <string name="handbook_four_bay_reflector_array_frequencies">The example uses a wavelength of 2.07 m, about 145 MHz. Measure the completed array to determine usable bandwidth.</string>
+    <string name="handbook_four_bay_reflector_array_advantages">All four bays have equal electrical paths to the common feed. At the design frequency half-wave lines repeat the load impedance, so the parallel combination of bays sets the match.</string>
+    <string name="handbook_four_bay_reflector_array_drawbacks">A rigid tall frame must support the driven arms and reflectors separately. Unequal branch lengths, moisture and nearby metal affect the match and feed phase.</string>
+    <string name="handbook_four_bay_reflector_array_pages">Volume 2, § 24.1.1, p. 75, fig. 24.5.</string>
+    <string name="handbook_four_bay_reflector_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_four_bay_reflector_array_geometry">Front-view feed diagram. Separate lines link the upper two bays to the upper junction and the lower two to the lower junction. Lines may cross rod projections in the drawing; use insulating stand-offs with physical clearance. Reflectors are behind the drawing plane.</string>
+    <string name="handbook_four_bay_reflector_array_feed">Each bay with its reflectors is about 900 Ω in the example. Two half-wave branches yield about 450 Ω at each junction. Another half-wave section connects each junction to the common feed. The combined input is about 225 Ω, close to the 240 Ω balanced feeder.</string>
+    <string name="handbook_four_bay_reflector_array_mount">Side view. The reflector plane is on the left and the driven-element plane on the right. The arrow shows the main beam direction. This example does not specify the exact reflector offset.</string>
+    <string name="handbook_four_bay_reflector_array_dimensions">Each full-wave radiator spans about 1.80 m. The example uses 20 mm tubing. Bay spacing is 0.5–0.7 λ, about 1.04–1.45 m at 145 MHz.</string>
+    <string name="handbook_four_bay_reflector_array_spacing">Physical feed section length is λ × V / 2. At 145 MHz this is about 1.01 m for V = 0.975, 0.83 m for V = 0.80 and 0.87 m for V = 0.84. Use the actual line velocity factor.</string>
+    <string name="handbook_four_bay_reflector_array_example">The 900 Ω per bay assumes tuned reflectors. Choose and verify reflector length and offset as part of each driven bay.</string>
+    <string name="handbook_four_bay_reflector_array_step_one">Build identical bays. Mount a separate parallel reflector behind each arm on an insulating support. Keep the reflector offset consistent.</string>
+    <string name="handbook_four_bay_reflector_array_step_two">Make electrically equal half-wave sections. Connect corresponding arms to matching junction terminals. Connect both junctions to the main feeder through two half-wave sections.</string>
+    <string name="handbook_four_bay_reflector_array_step_three">Check routing symmetry and match after installation. Use a distant signal to verify beam direction and rear rejection.</string>
+    <string name="handbook_four_bay_reflector_array_limits">The 900, 450 and 225 Ω figures describe the design-frequency example. Away from that frequency the lines alter impedance and phase, so measure the actual bandwidth.</string>
+    <string name="handbook_four_bay_reflector_array_practical">Keep the feed lines clear of tubing and supports. Compare electrical section lengths on an analyser before connecting the bays.</string>
+</resources>

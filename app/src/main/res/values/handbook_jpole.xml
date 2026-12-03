@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="handbook_jpole_illustration_description">A copper J-pole beside a snowy railway. A bottom bridge joins the long and short tubes.</string>
+    <string name="handbook_jpole_illustration_description">Tubular J-pole with two feed taps above the bottom short and a cable routed along its support.</string>
     <string name="handbook_jpole_intro">A vertical half-wave radiator with a matching stub. The tap position is selected during tuning.</string>
     <string name="handbook_jpole_scenarios">Local VHF and repeater operation. Roll-up twin-lead builds suit portable use, while tubular builds suit fixed installations.</string>
     <string name="handbook_jpole_frequencies">A typical example is around 145 MHz. For a separate 435 MHz build, size the stub and choose the tap for that frequency.</string>
@@ -23,4 +23,5 @@
     <string name="handbook_jpole_summary">Half-wave radiator and matching stub</string>
     <string name="handbook_jpole_search">J-антенна J pole J aerial Zepp stub-fed</string>
     <string name="handbook_jpole_pages">Vol. 2, § 25.1.2, pp. 103–106, fig. 25.4.</string>
+    <string name="handbook_jpole_artwork_caption">The diagram shows both taps near the bottom of the stub. Choose the tap positions for the tubing used.</string>
 </resources>

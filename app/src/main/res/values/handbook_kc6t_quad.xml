@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_kc6t_quad_title">KC6T five-band two-element quad</string>
+    <string name="handbook_kc6t_quad_search">kc6t william stein w6nbh five-band quad cubical 20 17 15 12 10 warc gamma match</string>
+    <string name="handbook_kc6t_quad_summary">Five pairs of nested square loops with gamma matching</string>
+    <string name="handbook_kc6t_quad_illustration_description">KC6T quad above the California coast, with two sets of five nested squares on a short boom.</string>
+    <string name="handbook_kc6t_quad_intro">William Stein’s KC6T directional antenna covers five HF bands. Two spreader assemblies sit at the ends of a short boom. One carries five passive reflectors, the other five driven loops. Each band uses two square loops, nested with the other bands’ loops. Each reflector and driven loop can be adjusted separately.</string>
+    <string name="handbook_kc6t_quad_scenarios">For fixed directional operation on the upper HF bands, including 17 and 12 m. For a rotatable installation, check outer-loop corner clearance and leave enough cable slack for rotation.</string>
+    <string name="handbook_kc6t_quad_frequencies">The 20 / 17 / 15 / 12 / 10 m amateur bands, near 14 / 18 / 21 / 24.9 / 28 MHz. The driven loop is fed on its lower horizontal side, giving predominantly horizontal polarization.</string>
+    <string name="handbook_kc6t_quad_advantages">Five loop pairs fit on a 2.44 m boom. Reflector tuning helps reduce radiation off the back, while a separate gamma network matches the driven loop to the coaxial feed.</string>
+    <string name="handbook_kc6t_quad_drawbacks">Each driven loop needs its own gamma network. Four reflectors are capacitively tuned. Protect the capacitor housings and connections from moisture and check adjustment in the installed position.</string>
+    <string name="handbook_kc6t_quad_pages">Volume 1, § 18.9.4, pp. 334–336, figs. 18.58–18.59, tables 18.8–18.10.</string>
+    <string name="handbook_kc6t_quad_wikipedia">Wikipedia, “Quad antenna,” nested loops and polarization</string>
+    <string name="handbook_kc6t_quad_stein">William A. Stein, KC6T. Five Band, Two Element Quad for 20 through 10 Meters. QST, April 1992.</string>
+    <string name="handbook_kc6t_quad_geometry">Both loop banks are shown face-on. R at left marks the five reflectors. A capacitor closes each of the four outer loops, and a jumper closes the innermost loop. A at right marks the five driven loops with bottom feed points. From outer to inner, the loops are for 20, 17, 15, 12 and 10 m. Gamma rods are shown schematically.</string>
+    <string name="handbook_kc6t_quad_connections">The gamma network is on the left. The coax center conductor feeds the rod through Cg and the shield connects to the loop wire. The far end of the rod connects back to the same loop. At right, Cr bridges the reflector gap. A jumper closes the 10 m reflector instead.</string>
+    <string name="handbook_kc6t_quad_feed">Each of the five driven loops has its own feed. In the original installation a remote antenna switch selected which gamma network was connected to the main coax. Keep capacitor leads short. Adjust the reflector capacitance first, then match the driven loop.</string>
+    <string name="handbook_kc6t_quad_dimensions">The boom is 2.44 m long. Driven-loop perimeters for 20 / 17 / 15 / 12 / 10 m are 21.62 / 16.91 / 14.43 / 12.27 / 10.71 m. Reflector perimeters are 22.92 / 17.92 / 15.36 / 13.07 / 11.40 m.</string>
+    <string name="handbook_kc6t_quad_example">KC6T example. In the same band order, gamma rod lengths are 84 / 61 / 61 / 76 / 67 cm, rod-to-wire gaps 5 / 5 / 4 / 3 / 3 cm, and Cg values 125 / 110 / 90 / 56 / 52 pF. Dimensions are rounded to centimeters.</string>
+    <string name="handbook_kc6t_quad_adjustment">Cr on 20 / 17 / 15 / 12 m is 68 / 47 / 43 / 33 pF. The 10 m reflector uses a jumper. The W6NBH version has other component values and a different 20 m reflector length. The dimensions and values above are for KC6T.</string>
+    <string name="handbook_kc6t_quad_step_one">Assemble the spreaders and lay out the attachment points from inner loops to outer loops. The KC6T build used PVC spreaders reinforced with aluminum tubes. Use separate ties at the spreaders to avoid sharply bending the loop wire at a hole.</string>
+    <string name="handbook_kc6t_quad_step_two">Fit the five gamma networks and four reflector capacitors. Close the 10 m reflector with its jumper. Secure the feed cables to the frame and label them by band.</string>
+    <string name="handbook_kc6t_quad_step_three">On each band, tune the reflector for the deepest rear null. Then adjust the gamma network for minimum SWR at the selected frequency and verify both readings again.</string>
+    <string name="handbook_kc6t_quad_limits">Measured front-to-back ratios for the KC6T build on 20 / 17 / 15 / 12 / 10 m were 25 / 15 / 25 / 20 / 20 dB. These are measurements of one build at its tuned frequencies. The design report does not give a numerical gain figure.</string>
+    <string name="handbook_kc6t_quad_practical">After the first tuning pass, sweep SWR across the portions of all five bands you intend to use. Compare front and rear readings at the same frequency with the source in a fixed position.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_low_base_quad_title">Low Base Quad</string>
+    <string name="handbook_low_base_quad_search">erich bastian low base quad 20 15 10 frame bottom hub</string>
+    <string name="handbook_low_base_quad_summary">Six loops on spreaders that meet at the base</string>
+    <string name="handbook_low_base_quad_illustration_description">A three-band two-element quad with a shared hub below its loops on a lakeshore.</string>
+    <string name="handbook_low_base_quad_intro">Erich Bastian’s directional antenna uses two wire loops per band, a driven loop and a passive reflector. All fiberglass spreaders meet in a hub at the masthead, level with the bottom sides of the loops. Four spreaders run horizontally from the hub, and four slope upward and outward toward the upper corners.</string>
+    <string name="handbook_low_base_quad_scenarios">For fixed directional HF stations that need several bands on one support and access to the feedpoints from below. Before fitting a rotator, check that the entire antenna can turn freely around the mast.</string>
+    <string name="handbook_low_base_quad_frequencies">A three-band example covers 20, 15 and 10 m. Each pair has its own loop perimeters and driven-to-reflector spacing. Bottom feed produces predominantly horizontal polarization.</string>
+    <string name="handbook_low_base_quad_advantages">A single hub supports the spreaders, allowing the frame to be taken apart piece by piece. Smaller loops sit closer to the hub and larger ones farther out. This geometry lets the spacing between paired loops remain a similar fraction of a wavelength on all three bands.</string>
+    <string name="handbook_low_base_quad_drawbacks">The upward spreaders are longer than those of a similarly sized conventional quad. Wind and cord tension load a single hub, so rigidity and strength at the mount matter. Frame deflection changes loop spacing.</string>
+    <string name="handbook_low_base_quad_pages">Volume 1, § 18.11, pp. 340–341, figs. 18.63–18.65</string>
+    <string name="handbook_low_base_quad_patent">Erich Bastian. US patent US4021811A, “Quad antenna support”</string>
+    <string name="handbook_low_base_quad_wikipedia">Wikipedia, “Quad antenna,” multiband loops and maintenance</string>
+    <string name="handbook_low_base_quad_geometry">Side view. A marks the three driven loops and R the three reflectors. All bottom edges are level with the hub. The upper corners of smaller loops attach nearer the hub on the same sloping spreaders. Dashed lines indicate supports and feeder routing.</string>
+    <string name="handbook_low_base_quad_connections">Top view. The six transverse lines are the projections of the vertical loops. The outer pair serves the lowest band and the inner pair the highest band. Upper and lower dielectric tension cords keep the frame corners aligned.</string>
+    <string name="handbook_low_base_quad_feed">The feedpoints are on the bottom sides of the driven loops. For a gamma-matched build, place the matching networks near the base, strain-relieve the cables at the hub and route the main feed down the mast. Select band routing and matching settings from measurements of each pair. The reflectors are passive.</string>
+    <string name="handbook_low_base_quad_dimensions">Four horizontal spreaders form the base and four upper spreaders run from the hub to the corners of the largest pair. Record each loop’s width and height, the spacing within each pair and the mounting height above ground.</string>
+    <string name="handbook_low_base_quad_example">Size estimate example. At 14.2, 21.2 and 28.5 MHz, wavelengths are about 21.11, 14.14 and 10.52 m. Dividing by four gives square driven-loop sides of about 5.28, 3.54 and 2.63 m. With initial pair spacing of 0.15λ, the corresponding gaps are about 3.17, 2.12 and 1.58 m.</string>
+    <string name="handbook_low_base_quad_adjustment">Use these values for preliminary layout. A full-size reflector can start with a perimeter of 1.03–1.05λ. Allow extra wire for fastening and adjust lengths and mounting points while tuning the complete array.</string>
+    <string name="handbook_low_base_quad_step_one">Assemble the hub and eight spreaders on a low support. Tension the dielectric cords and check that symmetrical corners are level.</string>
+    <string name="handbook_low_base_quad_step_two">Mark the mounting points for the three pairs and tension the wire. Check that the vertical loop planes are parallel and adjacent conductors remain clear.</string>
+    <string name="handbook_low_base_quad_step_three">Fit the matching networks, measure each band during assembly and repeat with the antenna in its operating position. Recheck adjacent bands after changing one loop.</string>
+    <string name="handbook_low_base_quad_limits">Feedpoint and loop spacing affect impedance. Reflector dimensions and surroundings also affect gain and rejection to the rear. SWR indicates the match; check the radiation pattern separately.</string>
+    <string name="handbook_low_base_quad_practical">Inspect spreader sockets, cable supports and cord tension after the first strong wind. When tuning on a low stand, leave space under the base for the feeder and matching networks.</string>
+</resources>

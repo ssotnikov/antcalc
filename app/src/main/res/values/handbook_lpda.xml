@@ -3,7 +3,7 @@
     <string name="handbook_lpda_title">Log-periodic dipole array (LPDA)</string>
     <string name="handbook_lpda_search">log periodic dipole array lpda log periodic aerial</string>
     <string name="handbook_lpda_summary">Dipole array with scaled lengths and spacing</string>
-    <string name="handbook_lpda_illustration_description">Tubular log-periodic array on a mast above the Baltic coast.</string>
+    <string name="handbook_lpda_illustration_description">Log-periodic antenna with eight dipoles, two separate boom conductors and dielectric spacers.</string>
     <string name="handbook_lpda_intro">A row of parallel dipoles on a two-conductor boom. Their lengths and spacing decrease towards the front. All dipoles are connected to the feed line. As frequency increases, the active region moves towards the shorter elements.</string>
     <string name="handbook_lpda_scenarios">Useful for broadband directional reception or transmission, including measurements, monitoring and communication across several nearby bands with one antenna. Orient the elements for the desired polarization.</string>
     <string name="handbook_lpda_frequencies">LPDAs are used at HF, VHF and UHF. Design the antenna for a specified band. HF builds need room for the longest elements. A VHF design example for 140–148 MHz appears below.</string>

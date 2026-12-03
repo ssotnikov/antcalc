@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_half_delta_title">Grounded Half-Delta Loop</string>
+    <string name="handbook_half_delta_search">half delta loop grounded half-delta ve2cv w1fb belrose demaw sloping wire 80 40</string>
+    <string name="handbook_half_delta_summary">Grounded vertical section and a sloping wire fed near ground</string>
+    <string name="handbook_half_delta_illustration_description">A grounded lattice mast and one inclined wire running from its tip to a matching unit near ground level.</string>
+    <string name="handbook_half_delta_intro">The antenna uses a grounded vertical section and one sloping wire connected at its top. Feed is applied at the lower end of the wire against an RF ground. In a perfectly conducting ground model, the mirror image completes a triangular loop. Polarization is predominantly vertical.</string>
+    <string name="handbook_half_delta_scenarios">Fixed low-band HF operation where one tall support and space for the sloping wire and RF grounding are available. The wire plane can have two opposing favored directions.</string>
+    <string name="handbook_half_delta_frequencies">Examples are sized for 3.65 and 7.05 MHz. To use one antenna on harmonics, check feed impedance, matching and pattern separately.</string>
+    <string name="handbook_half_delta_advantages">One tall support is enough. The feedpoint and matching unit are accessible near ground level.</string>
+    <string name="handbook_half_delta_drawbacks">Performance depends on the RF ground system and its losses. The sloping wire needs substantial horizontal clearance.</string>
+    <string name="handbook_half_delta_pages">Volume 1, § 19.8.2, pp. 405–406, figs. 19.77–19.78</string>
+    <string name="handbook_half_delta_article">John S. Belrose, VE2CV. The Half-Delta Loop: A Grounded, Vertically Polarized Antenna. Ham Radio, May 1982, pp. 37–39.</string>
+    <string name="handbook_half_delta_qst">John S. Belrose, VE2CV, and Doug DeMaw, W1FB. The Half-Delta Loop: A Critical Analysis and Practical Deployment. QST, September 1982, pp. 28–32.</string>
+    <string name="handbook_half_delta_artwork_caption">The illustration shows the conductive-mast version with matching at the lower end of the sloping wire.</string>
+    <string name="handbook_half_delta_wikipedia">Wikipedia, “Ground plane,” antenna image principle</string>
+    <string name="handbook_half_delta_geometry">H is the vertical height, L is the sloping wire length and F marks the feed line. Dashed lines below ground show the mirror image. There is no third above-ground wire between the mast base and the feedpoint.</string>
+    <string name="handbook_half_delta_connections">Matching schematic. A is the lower end of the sloping wire. Capacitor C shunts that point to RF ground. Inductor L is in series between the wire and the center conductor of feed line F. The feed shield connects to RF ground.</string>
+    <string name="handbook_half_delta_feed">Connect the coax center to the sloping wire through the matching unit and bond the shield to the RF ground system. One published build had a feed resistance of about 90 Ω. Select the LC network from measurements on your own installation.</string>
+    <string name="handbook_half_delta_dimensions">Starting dimensions with f in MHz: H ≈ 57.5/f metres and L ≈ 115/f metres. These formulas include a length factor of 1.15 for the described geometry.</string>
+    <string name="handbook_half_delta_example">At 3.65 MHz the mast height is 15.75 m, the sloping wire is 31.51 m and the horizontal span is 27.29 m. At 7.05 MHz the corresponding values are 8.16 m, 16.31 m and 14.12 m.</string>
+    <string name="handbook_half_delta_adjustment">The 80 m diagram shows a coil around 20 µH and a 150 pF capacitor. These are example matching values. Refine both after installation.</string>
+    <string name="handbook_half_delta_step_one">Install the vertical section and bond it to the RF ground system. A conductive mast can serve as that section. On a dielectric support use a separate vertical wire.</string>
+    <string name="handbook_half_delta_step_two">Connect the sloping wire to the top of the vertical section. Fit strain insulation and locate the matching unit near its lower end. Provide the RF return at the feed unit and mast base as required by the installation.</string>
+    <string name="handbook_half_delta_step_three">Route the feed line and measure resonance and impedance at the operating frequency. Refine wire length and matching values, then check SWR across the intended band.</string>
+    <string name="handbook_half_delta_limits">Real ground differs from the ideal model. RF return quality and surroundings affect resonance, loss and pattern. Use the stated dimensions as starting values.</string>
+    <string name="handbook_half_delta_practical">Keep the matching unit accessible and weatherproof. Place the mast and sloping wire where they cannot come into contact with power lines.</string>
+</resources>

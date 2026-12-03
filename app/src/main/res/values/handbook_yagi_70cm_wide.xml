@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_70cm_wide_title">18-element wideband Yagi for 70 cm</string>
+    <string name="handbook_yagi_70cm_wide_summary">240 Ω folded dipole and 16 directors</string>
+    <string name="handbook_yagi_70cm_wide_search">yagi uda 18 element 70 cm uhf wideband broadband 240 ohm</string>
+    <string name="handbook_yagi_70cm_wide_illustration_description">Wideband Yagi with a reflector, a folded dipole and sixteen directors. The coax runs down the mast.</string>
+    <string name="handbook_yagi_70cm_wide_artwork_caption">The reflector and folded dipole feed are at the left. The main beam points right, along the director array.</string>
+    <string name="handbook_yagi_70cm_wide_intro">Directional antenna with an extended reflector, a folded dipole and 16 directors. The first three directors sit in the transition region. Further along the boom, the directors are evenly spaced and gradually shorten.</string>
+    <string name="handbook_yagi_70cm_wide_scenarios">Fixed directional operation and weak-signal reception on 70 cm. A boom over three metres long needs turning clearance around the mast.</string>
+    <string name="handbook_yagi_70cm_wide_frequencies">Amateur 70 cm band. Establish the usable bandwidth by sweeping SWR with the matching unit installed.</string>
+    <string name="handbook_yagi_70cm_wide_advantages">The reported performance is 14.5 dBd gain, 24 dB front-to-back, and beamwidths of about 26° in the E plane and 29° in the H plane.</string>
+    <string name="handbook_yagi_70cm_wide_drawbacks">The build requires 18 element positions and a matching unit between the balanced input and the coax. Removing front directors reduces gain and broadens the main beam.</string>
+    <string name="handbook_yagi_70cm_wide_pages">Volume 2, § 23.3.4, p. 69, fig. 23.29.</string>
+    <string name="handbook_yagi_70cm_wide_wikipedia">Wikipedia, “Yagi–Uda antenna,” directional array structure</string>
+    <string name="handbook_yagi_70cm_wide_geometry">Top view. The reflector sits 104 mm behind the driven element. The first director sits 30 mm ahead of it. The span between the end element axes is 3021 mm.</string>
+    <string name="handbook_yagi_70cm_wide_feed">The balanced input is about 240 Ω. For 50 Ω coax, use an impedance-transforming balun. A 4:1 unit transforms a purely resistive 240 Ω load to about 60 Ω. Verify the actual match with an analyser.</string>
+    <string name="handbook_yagi_70cm_wide_mount">The folded dipole is 385 × 45 mm and has an 8 mm feed gap. The boom attachment is on the continuous side of the loop, opposite the gap.</string>
+    <string name="handbook_yagi_70cm_wide_dimensions">Reflector 473 mm, driven element 385 mm. D1–D8 lengths in mm: 286, 276, 273, 272, 270, 269, 269, 268.</string>
+    <string name="handbook_yagi_70cm_wide_spacing">D9–D16 lengths in mm: 268, 267, 267, 266, 266, 265, 265, 264.</string>
+    <string name="handbook_yagi_70cm_wide_example">Successive spacings from the reflector in mm: 104, 30, 85, 178, 189, 202, then 203 between adjacent directors from D5 through D16.</string>
+    <string name="handbook_yagi_70cm_wide_element_mounting">Element diameter 6–10 mm, boom profile size 20–25 mm. Mount the parasitic elements in electrical contact with the boom.</string>
+    <string name="handbook_yagi_70cm_wide_step_one">Mark the element centres from the reflector axis and check the first three spacings. Mount the rods parallel with equal extension on both sides of the boom.</string>
+    <string name="handbook_yagi_70cm_wide_step_two">Bend the loop, set the gap and attach the balun. Secure the cable at the feed, route it along the boom and down the mast.</string>
+    <string name="handbook_yagi_70cm_wide_step_three">Sweep SWR after installation. To shorten the array, remove directors starting with D16 and retain the element positions through D3.</string>
+    <string name="handbook_yagi_70cm_wide_limits">The performance figures describe the full version. Recheck the match after shortening or changing the mounts. A numerical usable bandwidth was not specified.</string>
+    <string name="handbook_yagi_70cm_wide_practical">Mark every element from the same origin to avoid accumulating errors in the repeated 203 mm spacing.</string>
+</resources>

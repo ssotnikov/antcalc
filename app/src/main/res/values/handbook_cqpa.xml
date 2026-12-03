@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cqpa_title">CQ-PA three-band quad</string>
+    <string name="handbook_cqpa_search">cq-pa cqpa pa0xe cubical quad plywood spider three coax feed</string>
+    <string name="handbook_cqpa_summary">Six loops on a plywood hub with three separate feed lines</string>
+    <string name="handbook_cqpa_illustration_description">The CQ-PA quad over a Dutch polder, with six vertical loops on bamboo spreaders and three cables from the driven loops.</string>
+    <string name="handbook_cqpa_intro">PA0XE’s directional antenna for 20, 15 and 10 m. Each band has a pair of vertical square loops. Coax connects across the bottom gap of the driven loop. The reflector is closed and slightly larger. Eight spreaders on a central plywood hub carry all six loops.</string>
+    <string name="handbook_cqpa_scenarios">For directional HF operation on three bands from one mast. Suitable for a fixed rotatable installation with room for three coax runs.</string>
+    <string name="handbook_cqpa_frequencies">The 20, 15 and 10 m amateur bands, near 14, 21 and 28 MHz. The bottom-center feed gives predominantly horizontal polarization.</string>
+    <string name="handbook_cqpa_advantages">Loop size and spacing allow direct feeding. Separate coax gives access to each band for independent checks. The hub can be made from cut panels.</string>
+    <string name="handbook_cqpa_drawbacks">Three cables weigh more than one. The three-dimensional frame is sensitive to distortion, wind and moisture. Accurate wire lengths and mounting angles matter because the reflectors have no tuning stubs.</string>
+    <string name="handbook_cqpa_pages">Volume 1, § 18.9.2, pp. 327–329, figs. 18.48–18.51.</string>
+    <string name="handbook_cqpa_wikipedia">Wikipedia, “Quad antenna,” nested loops and polarization</string>
+    <string name="handbook_cqpa_orr">William Orr and Stuart Cowan. All About Cubical Quad Antennas — effects of height and spacing on quad feed impedance.</string>
+    <string name="handbook_cqpa_geometry">Front views of the two ends of the frame. A shows three driven loops with bottom feed gaps. R shows three closed reflectors. The outer, middle and inner loops are for 20, 15 and 10 m. The loops are spaced along the antenna axis, which the front views do not show.</string>
+    <string name="handbook_cqpa_connections">Simplified hub diagram. The left view shows the panel angles from above. The right view shows four of the eight spreaders from the side. Measure each spreader angle from vertical. The flange and mast are below the base plate.</string>
+    <string name="handbook_cqpa_feed">Use a separate 50–75 Ω coaxial cable for each driven loop. Connect its center conductor and shield to opposite terminals of the bottom gap. Support the cable at the feed and along the mast so its weight does not pull on the loop wire. If fitted, a switch selects one of the three feed lines.</string>
+    <string name="handbook_cqpa_dimensions">Driven-loop sides for 20, 15 and 10 m are 5.24 / 3.56 / 2.64 m; the corresponding reflector sides are 5.55 / 3.77 / 2.80 m. These dimensions refer to finished loops.</string>
+    <string name="handbook_cqpa_example">Cutting example. Driven-loop blanks are 21.06 / 14.34 / 10.66 m, including 50 mm per feed terminal. The 15 and 10 m reflector blanks are 15.13 and 11.25 m, including 50 mm for joining the ends. The 20 m reflector has a 22.20 m perimeter; allow extra for the chosen joint.</string>
+    <string name="handbook_cqpa_adjustment">The hub uses two 300 × 300 × 20 mm plywood panels with a 150 × 20 mm slot in each. Angles in plan are 75° and 105°. The base is 242 × 184 mm. Eight 4.5 m bamboo spreaders are mounted at 52.5° to vertical.</string>
+    <string name="handbook_cqpa_step_one">Assemble and weatherproof the plywood hub. Fit the four upper spreaders, check their angles and symmetry, then mark the wire attachment points.</string>
+    <string name="handbook_cqpa_step_two">Hang the top runs between spreaders that form a 75° angle in plan. Fit the four lower spreaders, attach the side wires and square the frame with dielectric guys.</string>
+    <string name="handbook_cqpa_step_three">Close the reflectors and fit insulators across the driven-loop gaps. Connect the three feed lines. Check SWR and impedance on each band with the antenna installed.</string>
+    <string name="handbook_cqpa_limits">Installed impedance depends on geometry, height, wire and nearby objects. The dimensions of this design do not guarantee the same SWR on 50 and 75 Ω coax.</string>
+    <string name="handbook_cqpa_practical">Label both ends of each cable with its band. If resonance shifts, first check loop sides, diagonals and attachment positions, then repeat the measurements.</string>
+</resources>

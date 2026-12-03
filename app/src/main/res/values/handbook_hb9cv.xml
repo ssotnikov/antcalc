@@ -2,7 +2,7 @@
 <resources>
     <string name="handbook_hb9cv_summary">Two driven elements with phased feeding</string>
     <string name="handbook_hb9cv_search">hb9cv baumgartner swiss beam phased array</string>
-    <string name="handbook_hb9cv_illustration_description">Two parallel aluminium elements of unequal length on a short boom against an alpine backdrop.</string>
+    <string name="handbook_hb9cv_illustration_description">HB9CV with a continuous phasing line and two taps in the snowy Alps</string>
     <string name="handbook_hb9cv_intro">A directional antenna developed by Rudolf Baumgartner (HB9CV). Two elements of unequal length share a short boom. A phasing line feeds both, reinforcing forward radiation and reducing rearward radiation.</string>
     <string name="handbook_hb9cv_scenarios">Use it for directional VHF/UHF links, radio direction finding and portable operation. The short boom is convenient to point by hand. Separate HF builds can serve fixed long-distance stations.</string>
     <string name="handbook_hb9cv_frequencies">Typical VHF and UHF designs are around 145 and 435 MHz. Separate versions exist for 50 MHz and HF, for example at 28.5 MHz. Choose dimensions and a feed arrangement for the target frequency.</string>

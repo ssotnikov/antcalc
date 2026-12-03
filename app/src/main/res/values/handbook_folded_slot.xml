@@ -23,4 +23,5 @@
     <string name="handbook_folded_slot_step_one">Mark the closed slot with ample metal around the perimeter. Secure the center strip on dielectric supports and keep the gap clear all the way around.</string>
     <string name="handbook_folded_slot_step_two">Connect the feed as shown. Verify that the strip and panel have no metallic contact before connecting equipment.</string>
     <string name="handbook_folded_slot_step_three">Sweep R and X at the terminals. Tune the resonance, check SWR against the selected feed impedance and repeat with the panel mounted.</string>
+    <string name="handbook_folded_slot_artwork_caption">The dark outline represents a slot cut through the metal. The diagram shows the inner strip and feed points.</string>
 </resources>

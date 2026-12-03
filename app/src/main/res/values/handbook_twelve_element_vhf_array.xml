@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_twelve_element_vhf_array_title">12-element antenna array for 145 MHz</string>
+    <string name="handbook_twelve_element_vhf_array_summary">Three driven radiators and six passive reflectors</string>
+    <string name="handbook_twelve_element_vhf_array_search">12 element three bay 145 mhz 2 m vhf reflector array 240 ohm</string>
+    <string name="handbook_twelve_element_vhf_array_illustration_description">Three bays with two driven arms and two separate passive reflectors per bay. The feed connects to the middle driven radiator.</string>
+    <string name="handbook_twelve_element_vhf_array_artwork_caption">Two crossed lines link the three driven rows. Each row has a pair of separate reflectors behind it. The feeder runs to the middle driven row.</string>
+    <string name="handbook_twelve_element_vhf_array_intro">Three horizontal full-wave radiators are stacked vertically. Each of the six driven arms has its own half-wave reflector. The 12-element count includes six driven arms and six passive rods.</string>
+    <string name="handbook_twelve_element_vhf_array_scenarios">Fixed directional operation on 2 m with horizontal polarisation. Reflectors reduce rear radiation and vertical stacking narrows the elevation pattern.</string>
+    <string name="handbook_twelve_element_vhf_array_frequencies">The design frequency is 145 MHz. The reported bandwidth is 15 MHz. Measure the installed array to find the limits at your own SWR threshold.</string>
+    <string name="handbook_twelve_element_vhf_array_advantages">Reported performance is 9.5 dBd gain, 14 dB rear suppression and beamwidths of about 60° horizontally and 50° vertically.</string>
+    <string name="handbook_twelve_element_vhf_array_drawbacks">The rigid frame needs two mounting planes. Reflector offset, radiator diameter and connection condition affect SWR and pattern. The crossings need insulation.</string>
+    <string name="handbook_twelve_element_vhf_array_pages">Volume 2, § 24.1.4, pp. 79–80, fig. 24.10.</string>
+    <string name="handbook_twelve_element_vhf_array_wikipedia">Wikipedia, “Antenna array,” operating principles</string>
+    <string name="handbook_twelve_element_vhf_array_geometry">Front view with the rear plane offset for clarity. Each driven row has a pair of independent reflectors at the same physical height. The crossed conductors between driven bays do not connect at their crossings.</string>
+    <string name="handbook_twelve_element_vhf_array_feed">The balanced input of about 240 Ω is at the centre of the middle radiator. Electrically half-wave tuned lines link the bays. Coaxial feed requires a balanced transition and impedance transformation appropriate to the coax.</string>
+    <string name="handbook_twelve_element_vhf_array_dimensions">Driven row: two 920 mm arms with a 30 mm gap, 1870 mm overall. Reflector row: two 1020 mm rods with a 10 mm gap, 2050 mm overall.</string>
+    <string name="handbook_twelve_element_vhf_array_spacing">Bay spacing is 1000 mm. Front-to-rear offset is 310 mm. Element diameter is 6–10 mm, with 3 mm a starting diameter for the links.</string>
+    <string name="handbook_twelve_element_vhf_array_step_one">Build the frame and install three driven pairs. Mount two reflectors behind each pair at the same height and the specified offset. Leave their centre gaps.</string>
+    <string name="handbook_twelve_element_vhf_array_step_two">Link the driven bays with crossed lines. Insulate the conductors from each other at every crossing. Attach the feeder to the middle bay terminals.</string>
+    <string name="handbook_twelve_element_vhf_array_step_three">Weatherproof the connections. Sweep SWR on the working support and, if needed, check the effect of small changes in reflector offset.</string>
+    <string name="handbook_twelve_element_vhf_array_limits">The figures apply to the stated 145 MHz geometry. Recheck measurements if element diameter, mounts or line material change.</string>
+    <string name="handbook_twelve_element_vhf_array_practical">Use compatible materials and weatherproof joints with aluminium elements and links. Pay close attention to contacts between dissimilar metals.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2abq_title">VK2ABQ square beam</string>
+    <string name="handbook_vk2abq_search">VK2ABQ square beam mini beam wire bent dipole reflector 20 15 10</string>
+    <string name="handbook_vk2abq_summary">Two wire elements on a horizontal cross frame</string>
+    <string name="handbook_vk2abq_illustration_description">A three-band VK2ABQ wire beam with three nested element pairs and six side insulators above Australia’s Blue Mountains</string>
+    <string name="handbook_vk2abq_intro">A horizontal directional antenna made from two wire elements. The front element is a center-fed driven element and the rear is a passive reflector. Their ends turn toward each other, forming a nearly square outline with two side gaps.</string>
+    <string name="handbook_vk2abq_scenarios">For directional HF contacts where turning clearance is limited. The lightweight wire design can use a fiberglass cross frame on a single mast.</string>
+    <string name="handbook_vk2abq_frequencies">Typically 20, 15 and 10 m, near 14, 21 and 28 MHz. A single-band version uses one element pair. The three-band version fits three pairs on one cross frame.</string>
+    <string name="handbook_vk2abq_advantages">Folded ends reduce the turning radius compared with a two-element beam with straight elements. Wire and dielectric spreaders simplify the support frame.</string>
+    <string name="handbook_vk2abq_drawbacks">Rear rejection and input impedance depend on tip gaps, insulator condition and geometry. In a multiband assembly, adjacent elements affect the tuning of each pair.</string>
+    <string name="handbook_vk2abq_pages">Volume 1, § 18.8.4, pp. 321–324, figs. 18.41–18.44. Three-band dimensions in fig. 18.42.</string>
+    <string name="handbook_vk2abq_wikipedia">Wikipedia, “Moxon antenna” — relationship to the VK2ABQ square</string>
+    <string name="handbook_vk2abq_cebik">L. B. Cebik, W4RNL. A Tale of 4 Beams — VK2ABQ modeling and the effect of tip spacing on directivity</string>
+    <string name="handbook_vk2abq_pritchard">D. V. Pritchard, G4GVO. VK2ABQ Tribander, Practical Wireless, February 1987, fig. 1 — three nested element pairs and their common feed</string>
+    <string name="handbook_vk2abq_geometry">Top view. The center gap on the top edge is the feed point. The bottom edge is the middle of the reflector. Insulators hold the two side gaps open. The arrow shows the forward direction.</string>
+    <string name="handbook_vk2abq_connections">Three-band version seen from above. The outer pair is for 20 m, the middle for 15 m and the inner for 10 m. Six circles on the sides mark the insulators. A two-wire line on the front side joins the three driven-element feed points to the common feed. The reflectors remain passive.</string>
+    <string name="handbook_vk2abq_feed">Feed the single-band driven element at its center gap. The interlaced version uses a two-wire line connecting the three driven elements. The published arrangement shows a nominal input near 50 ohms. Measure the installed impedance before choosing a matching method.</string>
+    <string name="handbook_vk2abq_dimensions">Approximate widths of the three nested pairs are 5.10 m on 20 m, 3.60 m on 15 m and 2.55 m on 10 m. These are corner-to-corner widths along a side. The wire elements are longer.</string>
+    <string name="handbook_vk2abq_example">On each spreader, the distances from the hub to the corners are about 3.60 / 2.55 / 1.80 m for 20 / 15 / 10 m respectively.</string>
+    <string name="handbook_vk2abq_adjustment">Keep both side gaps symmetrical. Gap size affects coupling between the driven element and reflector, so tune the gaps and wire lengths together.</string>
+    <string name="handbook_vk2abq_step_one">Assemble a cross frame with dielectric spreaders. Stretch low-stretch synthetic cord between the corners to keep the wires in one plane.</string>
+    <string name="handbook_vk2abq_step_two">Lay out the driven element and reflector, leave equal side gaps and secure the ends with insulators. For three bands, repeat at smaller sizes and route the common two-wire line.</string>
+    <string name="handbook_vk2abq_step_three">At operating height, check SWR and beam direction. For the nested version, start with the outside 20 m pair, then tune 15 and 10 m and recheck all three bands.</string>
+    <string name="handbook_vk2abq_limits">SWR characterizes the input match. Check rear rejection separately. Wet or iced insulators alter end coupling and can shift tuning.</string>
+    <string name="handbook_vk2abq_practical">Record the final side gaps and wire dimensions for each band. This helps restore the geometry after taking the antenna down or replacing insulators.</string>
+</resources>

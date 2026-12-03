@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_qh_beam_title">Quick Heading Beam (QH-Beam)</string>
+    <string name="handbook_qh_beam_search">qh beam quick heading skitzki w1pkw switched vertical parasitic array relay director reflector</string>
+    <string name="handbook_qh_beam_summary">Vertical driver and four switchable parasitic elements</string>
+    <string name="handbook_qh_beam_illustration_description">QH-Beam with a black feed line connected to the folded dipole midpoint, clipped to the mast and routed to a junction box near the ground.</string>
+    <string name="handbook_qh_beam_intro">A vertical half-wave driver is surrounded by four parasitic elements at the ends of perpendicular crossarms. A relay at the midpoint of each parasitic changes its electrical length. The element acts as a director with the relay closed and as a reflector with it open.</string>
+    <string name="handbook_qh_beam_scenarios">Vertically polarized HF operation in several selectable directions from a fixed support. Relay combinations give eight main-beam headings 45° apart. With all four parasitics set as directors, the azimuth pattern is approximately omnidirectional.</string>
+    <string name="handbook_qh_beam_frequencies">Paul Skitzki, W1PKW, published a 20 m build adjusted at 14.3 MHz. Separate dimensions are available for 20, 17, 15, 12 and 10 m. Each band needs its own element dimensions and stub tuning.</string>
+    <string name="handbook_qh_beam_advantages">The heading changes from the operating position. A single feed line drives the center element, and the relay-control wires can run to the common support.</string>
+    <string name="handbook_qh_beam_drawbacks">Four switching assemblies require tuning and weather protection. Cable routing, nearby conductive objects and ground influence symmetry and rear rejection.</string>
+    <string name="handbook_qh_beam_pages">Volume 1, § 19.9.2, pp. 408–409, figs. 19.80–19.81 and table 19.12</string>
+    <string name="handbook_qh_beam_artwork_caption">The black feed line runs left from the midpoint of the folded dipole and down the mast to a box near the ground.</string>
+    <string name="handbook_qh_beam_wikipedia">Wikipedia, “Driven and parasitic elements,” driver and parasitic elements</string>
+    <string name="handbook_qh_beam_article">Paul Skitzki, W1PKW. The QH (Quick Heading) Beam Antenna. QST, June 1952, p. 50 onward.</string>
+    <string name="handbook_qh_beam_geometry">Plan view. V is the driven element, P₁–P₄ are the parasitics. The arrow shows where to measure spacing from the driver to one parasitic. All four spacings are equal.</string>
+    <string name="handbook_qh_beam_connections">One parasitic element. A is the length of each tube, B the stub conductor separation, C the distance from the tube to the relay bridge and D the distance to the end bridge. Closing the relay bypasses the outer section of the stub.</string>
+    <string name="handbook_qh_beam_feed">Connect the feed line to the central driver. Match a folded dipole to its measured impedance and provide a balanced transition when using coax. A split driver can use a gamma match. Route the feed line and control harness away perpendicular to the vertical elements before securing them to the support.</string>
+    <string name="handbook_qh_beam_dimensions">All dimensions are in metres, in the order driver length, parasitic spacing, then A, B, C and D. For 20 m: 10.27, 2.53, 4.60, 0.10, 0.40, 0.90. For 17 m: 8.02, 1.98, 3.59, 0.08, 0.31, 0.70.</string>
+    <string name="handbook_qh_beam_example">For 15 m: 6.86, 1.70, 3.07, 0.07, 0.27, 0.60. For 12 m: 5.83, 1.44, 2.61, 0.06, 0.23, 0.50. For 10 m: 5.12, 1.26, 2.30, 0.05, 0.20, 0.45.</string>
+    <string name="handbook_qh_beam_adjustment">In W1PKW’s original 20 m installation, the folded driver was about 10.36 m long, and each parasitic used two tubes about 4.57 m long. These dimensions refer to a separate build. Select one dimensional set and refine the stubs by measurement.</string>
+    <string name="handbook_qh_beam_step_one">Mount four identical parasitics at equal spacing from the driver. Insulate the two halves of each tube assembly at the midpoint and connect the adjustable stub conductors.</string>
+    <string name="handbook_qh_beam_step_two">Fit relays with low open-contact capacitance. Keep the bridges accessible. With the relay open, adjust D for rear rejection. Then close it and refine C for director operation.</string>
+    <string name="handbook_qh_beam_step_three">Repeat on all four elements. Check SWR and relative forward and rear levels at several headings. Secure and weatherproof the assemblies after testing.</string>
+    <string name="handbook_qh_beam_limits">SWR measures the match to the feed line. Check beam switching and rear rejection by comparing signal levels in several directions. Stub and matching settings depend on the site.</string>
+    <string name="handbook_qh_beam_practical">Label the four relays by azimuth. Make a switch-state chart for your installation and record the measured results.</string>
+</resources>

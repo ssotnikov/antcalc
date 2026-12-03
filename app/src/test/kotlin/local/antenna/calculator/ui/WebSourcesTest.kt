@@ -6,7 +6,7 @@ import org.junit.Test
 
 class WebSourcesTest {
     @Test fun handbookSourcesRequireTheExactHttpsAddress() {
-        assertEquals(103, handbookSourceAddresses.size)
+        assertEquals(215, handbookSourceAddresses.size)
         for (url in handbookSourceAddresses) {
             assertEquals(url, validatedSourceAddress(url))
             assertNull(validatedSourceAddress(url.replaceFirst("https:", "http:")))

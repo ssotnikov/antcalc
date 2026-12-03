@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_145_narrow_title">Narrowband 145 MHz three-element Yagi</string>
+    <string name="handbook_yagi_145_narrow_summary">Equal element spacing and two folded dipole options</string>
+    <string name="handbook_yagi_145_narrow_search">yagi uda 145 2 m narrowband 70 240 ohm folded dipole</string>
+    <string name="handbook_yagi_145_narrow_illustration_description">A mast-mounted Yagi with a reflector, narrow folded dipole and director at equal intervals. The coax runs down the mast.</string>
+    <string name="handbook_yagi_145_narrow_artwork_caption">The illustration shows the approximately 70 Ω dipole with equal legs. The box encloses the feed terminals and balun.</string>
+    <string name="handbook_yagi_145_narrow_intro">A directional 2 m antenna with the reflector and director equally spaced from the folded dipole. Element lengths and spacing favor gain near 145 MHz. The main lobe points toward the director.</string>
+    <string name="handbook_yagi_145_narrow_scenarios">Directional VHF contacts on a selected frequency. Set the elements horizontally for horizontal polarization or rotate them 90° about the boom axis for vertical polarization.</string>
+    <string name="handbook_yagi_145_narrow_frequencies">Build and initially tune for 145 MHz. Sweep SWR across the intended part of the 2 m band with the selected feed arrangement installed.</string>
+    <string name="handbook_yagi_145_narrow_advantages">For the original geometry, the reported gain is approximately 6 dBd and the front-to-back ratio about 15 dB. The dipole choice provides two balanced feed impedance options.</string>
+    <string name="handbook_yagi_145_narrow_drawbacks">Usable bandwidth depends on the dipole and matching arrangement. Element dimensions, mounting on the boom and the metal mast position affect measured performance.</string>
+    <string name="handbook_yagi_145_narrow_pages">Volume 2, § 23.3.1, pp. 54–55, fig. 23.13a and b.</string>
+    <string name="handbook_yagi_145_narrow_wikipedia">Wikipedia, “Yagi–Uda antenna,” directional array structure</string>
+    <string name="handbook_yagi_145_narrow_geometry">Top view of the approximately 70 Ω version. The reflector is on the left, the split folded dipole in the middle, and the director on the right. The arrow shows the main beam direction.</string>
+    <string name="handbook_yagi_145_narrow_alternative">Approximately 240 Ω option. The continuous leg is 7 mm in diameter and the split leg 2 mm, with 15 mm between their axes. Both ends are joined. The feed terminals remain at the center of the thin leg.</string>
+    <string name="handbook_yagi_145_narrow_feed">Both variants have a balanced input. Use a balun for coaxial feed with the 70 Ω version and measure SWR. With the 240 Ω version, also account for the impedance transformation needed by the chosen feeder.</string>
+    <string name="handbook_yagi_145_narrow_dimensions">End-to-end lengths are 1025 mm for the reflector, 972 mm for the folded dipole and 920 mm for the director. Each parasitic element is 415 mm from the dipole centerline.</string>
+    <string name="handbook_yagi_145_narrow_spacing">The standard build specifies 5–8 mm element stock. The 70 Ω folded dipole has 20 mm between the legs and a 10 mm feed gap.</string>
+    <string name="handbook_yagi_145_narrow_example">Example. Starting at the reflector axis, mark the boom at 0, 415 and 830 mm. Add end margins to that span.</string>
+    <string name="handbook_yagi_145_narrow_step_one">Mark the boom. Mount the parasitic elements parallel and centered. Build one complete dipole option to its own dimensions.</string>
+    <string name="handbook_yagi_145_narrow_step_two">Mount the continuous leg at its midpoint. Insulate both feed terminals from the boom, fit the feed unit and add strain relief at the connector.</string>
+    <string name="handbook_yagi_145_narrow_step_three">Sweep SWR at the installation site. Then use a distant signal to check the main beam direction and compare levels after rotating the antenna 180°.</string>
+    <string name="handbook_yagi_145_narrow_limits">Reference performance applies to the original dimensions. Re-measure after changing the boom, element diameters or matching arrangement.</string>
+    <string name="handbook_yagi_145_narrow_practical">Keep element orientation and feed line routing consistent when comparing measurements. For vertical polarization, keep the metal mast clear of the elements.</string>
+</resources>

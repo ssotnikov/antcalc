@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_yagi_ok1de_title">OK1DE ten-element Yagi</string>
+    <string name="handbook_yagi_ok1de_summary">145 MHz Yagi with a triple reflector and 300 Ω input</string>
+    <string name="handbook_yagi_ok1de_search">yagi uda ok1de dvorak 145 mhz 2 m 10 element triple reflector 300 ohm</string>
+    <string name="handbook_yagi_ok1de_illustration_description">OK1DE Yagi with three parallel reflectors, a folded dipole and six directors. Two reflectors sit on a vertical support and coax runs down the mast.</string>
+    <string name="handbook_yagi_ok1de_artwork_caption">The upper and lower reflector rods share an upright mounted ahead of the rear reflector. The coax feeds the folded dipole and runs down the mast.</string>
+    <string name="handbook_yagi_ok1de_intro">T. Dvořák’s long 2 m Yagi (OK1DE). Three parallel rods form a three-dimensional reflector. The folded dipole is the only driven element. Six directors sit in front of it.</string>
+    <string name="handbook_yagi_ok1de_scenarios">Fixed directional operation on 2 m. Allow turning clearance around the boom and enough room above and below the rear section for the triple reflector.</string>
+    <string name="handbook_yagi_ok1de_frequencies">Designed for the 145 MHz band. After installation, sweep SWR across the intended frequencies with the matching unit attached.</string>
+    <string name="handbook_yagi_ok1de_advantages">The reported performance is about 12 dBd gain and a 14 dB front-to-back ratio. The design uses a round metal boom with through-mounted passive elements.</string>
+    <string name="handbook_yagi_ok1de_drawbacks">The roughly 3.8 m boom needs a rigid support, precise placement of the first directors and matching for the 300 Ω input. Recheck the match if rod diameters or mounting methods change.</string>
+    <string name="handbook_yagi_ok1de_pages">Volume 2, § 23.3.3, pp. 65–66, fig. 23.25a, b.</string>
+    <string name="handbook_yagi_ok1de_wikipedia">Wikipedia, “Yagi–Uda antenna,” directional array structure</string>
+    <string name="handbook_yagi_ok1de_geometry">Top view. The two reflector rods on the upright overlap in projection. The rear reflector sits on the main boom axis, and six directors extend ahead of the driven element.</string>
+    <string name="handbook_yagi_ok1de_feed">For the 300 Ω version, the author describes a 300 Ω balanced line or 75 Ω coax through a half-wave 4:1 matching loop. Use the cable velocity factor to choose the physical loop length.</string>
+    <string name="handbook_yagi_ok1de_mount">Side view of the rear section. The 10 mm upper and lower reflector rods are vertically separated by 705 mm. Their support is 186 mm ahead of the rear rod. The folded dipole axis is 277 mm in front of that support.</string>
+    <string name="handbook_yagi_ok1de_publication">T. Dvořák, OK1DE. “Směrovka OK1DE pro pásmo 145 MHz,” 1964, figs. 1–3.</string>
+    <string name="handbook_yagi_ok1de_dimensions">All three reflectors are 1135 mm long. The folded dipole measures 960 × 63.5 mm externally, with a 10 mm feed gap. For the author’s 300 Ω version, D1–D6 are 944, 926.5, 884, 889, 885 and 875 mm. Element tubing is 10 mm and the boom diameter is 28 mm.</string>
+    <string name="handbook_yagi_ok1de_spacing">Spacings from the rear reflector are 186, 277, 223, 435, 621, 621, 621 and 828 mm. Mark 0, 186, 463, 686, 1121, 1742, 2363, 2984 and 3812 mm. The upright at 186 mm carries two reflector rods.</string>
+    <string name="handbook_yagi_ok1de_example">Source comparison. The book’s top view gives 323 mm from the dipole to D1, while its side view and the original both give 223 mm. The original specifies D2 at 926.5 mm and D3 at 884 mm. The book gives 926 and 894 mm. Use the 1964 original for layout.</string>
+    <string name="handbook_yagi_ok1de_step_one">Mark the boom from the rear reflector. Center and through-mount that reflector and all directors with electrical contact. Fit the upright and mount the other two reflectors parallel to the rear rod.</string>
+    <string name="handbook_yagi_ok1de_step_two">Build the folded dipole, insulate the feed terminals from the boom, connect the matching unit and relieve strain near the connector. Recheck the spacings around D1 and D2.</string>
+    <string name="handbook_yagi_ok1de_step_three">Sweep SWR on the working support. Use a distant signal to verify the main beam direction and rear rejection.</string>
+    <string name="handbook_yagi_ok1de_limits">The dimensions refer to the 1964, 10 mm tubing, 300 Ω build. The 1962 publication describes a different geometry, and the 1964 150 Ω version changes the first director lengths and driven element position.</string>
+    <string name="handbook_yagi_ok1de_practical">Mark the axes from a common zero. Keep the specified boom diameter and preserve electrical contact at passive element mounts, since both affect tuning even at the same spacings.</string>
+</resources>

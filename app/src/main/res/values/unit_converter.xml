@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unit_converter_title">Unit converter</string>
+    <string name="unit_converter_intro">Frequency, wavelength, dimensions, power, antenna gain, cable loss, signal level and AWG</string>
+    <string name="unit_converter_wave">Frequency and wavelength</string>
+    <string name="unit_converter_length">Length · mm, cm, m, inches, feet</string>
+    <string name="unit_converter_power">Power · W, mW, dBm, dBW</string>
+    <string name="unit_converter_gain">Antenna gain · dBi ↔ dBd</string>
+    <string name="unit_converter_loss">Cable loss · dB/100 m, dB/100 ft</string>
+    <string name="unit_converter_frequency_value">Frequency</string>
+    <string name="unit_converter_wavelength_value">Wavelength</string>
+    <string name="unit_converter_length_value">Length</string>
+    <string name="unit_converter_power_value">Power</string>
+    <string name="unit_converter_gain_value">Gain</string>
+    <string name="unit_converter_loss_value">Attenuation</string>
+    <string name="unit_converter_pick">Convert</string>
+    <string name="unit_converter_direction">Conversion direction</string>
+    <string name="unit_converter_forward">Frequency → wavelength</string>
+    <string name="unit_converter_reverse">Wavelength → frequency</string>
+    <string name="unit_converter_unit">Unit</string>
+    <string name="unit_converter_result">Result</string>
+    <string name="unit_converter_copied">Copied</string>
+    <string name="unit_converter_copy">Copy: %1$s</string>
+    <string name="unit_converter_invalid">Check the number and its valid range.</string>
+    <string name="unit_converter_no_finite">No finite value</string>
+    <string name="unit_converter_out_of_range">Out of range</string>
+    <string name="unit_converter_mixed_hint">For example, 6 ft 3 in or 6 ft 3 1/2 in.</string>
+    <string name="unit_converter_mixed_format">%1$s ft %2$s in</string>
+    <string name="unit_converter_loss_hint">Enter the cable attenuation and select the length stated in its datasheet.</string>
+    <string name="unit_converter_wave_result">Wavelength λ</string>
+    <string name="unit_converter_half_wave">Half wavelength λ/2</string>
+    <string name="unit_converter_quarter_wave">Quarter wavelength λ/4</string>
+    <string name="unit_converter_how">How it is calculated</string>
+    <string name="unit_converter_formulas">Formulas</string>
+    <string name="unit_converter_wave_note">In free space c = 299,792,458 m/s. For frequency in MHz, wavelength in meters is 299.792458 / f. Divide λ by 2 or 4 for the half or quarter wavelength.</string>
+    <string name="unit_converter_length_note">One meter is 100 cm or 1000 mm. One foot is 12 inches. For inches, fractions such as 3/8 and 1 3/8 are accepted.</string>
+    <string name="unit_converter_power_note">One watt is 1000 mW. dBm is referenced to 1 mW and dBW to 1 W. Zero watts has no finite value in dBm or dBW.</string>
+    <string name="unit_converter_gain_note">dBi is relative to an isotropic radiator. dBd is relative to a half-wave dipole in free space.</string>
+    <string name="unit_converter_loss_note">100 feet equals 30.48 m.</string>
+    <string name="unit_converter_loss_already">Per meter: %1$s dB/m is the input.</string>
+    <string name="unit_converter_loss_keep">Per meter: use the input value.</string>
+    <string name="unit_converter_loss_divide_result">Per meter: %1$s ÷ %2$s ≈ %3$s dB/m.</string>
+    <string name="unit_converter_loss_divide">Per meter: divide the input by %1$s.</string>
+    <string name="unit_converter_loss_100ft">Per 100 ft (30.48 m)</string>
+    <string name="unit_converter_loss_100m">Per 100 m</string>
+    <string name="unit_converter_loss_multiply_result">%1$s: %2$s × %3$s ≈ %4$s %5$s.</string>
+    <string name="unit_converter_loss_multiply">%1$s: multiply the loss per meter by %2$s.</string>
+    <string-array name="unit_converter_units">
+        <item>Hz</item>
+        <item>kHz</item>
+        <item>MHz</item>
+        <item>GHz</item>
+        <item>mm</item>
+        <item>cm</item>
+        <item>m</item>
+        <item>in</item>
+        <item>ft</item>
+        <item>feet + inches</item>
+        <item>W</item>
+        <item>mW</item>
+        <item>dBm</item>
+        <item>dBW</item>
+        <item>dBi</item>
+        <item>dBd</item>
+        <item>dB/m</item>
+        <item>dB/100 m</item>
+        <item>dB/100 ft</item>
+        <item>µV</item>
+        <item>mV</item>
+        <item>V</item>
+        <item>dBµV</item>
+        <item>AWG</item>
+        <item>mm²</item>
+    </string-array>
+    <string-array name="unit_converter_wave_formulas">
+        <item>Wavelength from frequency — λ = c / f</item>
+        <item>Frequency from wavelength — f = c / λ</item>
+    </string-array>
+    <string-array name="unit_converter_length_formulas">
+        <item>Feet to meters — L[m] = L[ft] × 0.3048</item>
+        <item>Meters to feet — L[ft] = L[m] / 0.3048</item>
+        <item>Inches to millimeters — L[mm] = L[in] × 25.4</item>
+        <item>Millimeters to inches — L[in] = L[mm] / 25.4</item>
+    </string-array>
+    <string-array name="unit_converter_power_formulas">
+        <item>Milliwatts to dBm — P[dBm] = 10 × log₁₀(P[mW])</item>
+        <item>dBm to milliwatts — P[mW] = 10^(P[dBm] / 10)</item>
+        <item>Watts to dBW — P[dBW] = 10 × log₁₀(P[W])</item>
+        <item>dBW to watts — P[W] = 10^(P[dBW] / 10)</item>
+        <item>dBm to dBW — P[dBW] = P[dBm] − 30</item>
+        <item>dBW to dBm — P[dBm] = P[dBW] + 30</item>
+    </string-array>
+    <string-array name="unit_converter_gain_formulas">
+        <item>dBd to dBi — G[dBi] ≈ G[dBd] + 2.15</item>
+        <item>dBi to dBd — G[dBd] ≈ G[dBi] − 2.15</item>
+    </string-array>
+    <string name="unit_converter_signal">Signal voltage and power · µV, dBµV, dBm</string>
+    <string name="unit_converter_wire">Wire gauge · AWG, mm, mm²</string>
+    <string name="unit_converter_voltage_value">Voltage</string>
+    <string name="unit_converter_wire_value">Wire gauge</string>
+    <string name="unit_converter_resistance">Load resistance, Ω</string>
+    <string name="unit_converter_resistance_error">Enter a load resistance greater than zero.</string>
+    <string name="unit_converter_wire_range">Enter a gauge or wire size in the range from 4/0 to 40 AWG.</string>
+    <string name="unit_converter_wire_diameter">Conductor diameter</string>
+    <string name="unit_converter_wire_area">Cross-sectional area</string>
+    <string name="unit_converter_closest_gauge">Closest gauge</string>
+    <string name="unit_converter_gauge_diameter">Diameter of this gauge</string>
+    <string name="unit_converter_gauge_area">Area of this gauge</string>
+    <string name="unit_converter_signal_note">U is the RMS voltage across a resistive load and R is its resistance in ohms. At 50 Ω, 0 dBm corresponds to about 223.607 mV.</string>
+    <string name="unit_converter_wire_note">The calculation is for a solid round conductor. Measure its bare diameter. Reverse conversion selects the nearest gauge to the entered diameter or area. Gauges 1/0, 2/0, 3/0 and 4/0 use n = 0, −1, −2 and −3, respectively.</string>
+    <string-array name="unit_converter_signal_formulas">
+        <item>Voltage to power — P[W] = U² / R</item>
+        <item>Power to voltage — U[V] = √(P[W] × R)</item>
+        <item>Voltage to dBµV — U[dBµV] = 20 × log₁₀(U[µV])</item>
+        <item>dBµV to microvolts — U[µV] = 10^(U[dBµV] / 20)</item>
+        <item>Milliwatts to dBm — P[dBm] = 10 × log₁₀(P[mW])</item>
+        <item>dBm to milliwatts — P[mW] = 10^(P[dBm] / 10)</item>
+    </string-array>
+    <string-array name="unit_converter_wire_formulas">
+        <item>Gauge to diameter — d[mm] = 0.127 × 92^((36 − n) / 39)</item>
+        <item>Diameter to area — S[mm²] = π × d² / 4</item>
+        <item>Area to diameter — d[mm] = √(4 × S / π)</item>
+        <item>Diameter to gauge — n = 36 − 39 × ln(d / 0.127) / ln(92)</item>
+    </string-array>
+</resources>

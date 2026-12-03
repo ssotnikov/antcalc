@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_terminated_v_title">Terminated traveling-wave V antenna</string>
+    <string name="handbook_terminated_v_search">terminated V beam terminated vee traveling wave aperiodic V Bruce Carter</string>
+    <string name="handbook_terminated_v_summary">Two long wires with end terminations for one principal direction</string>
+    <string name="handbook_terminated_v_intro">Two long wires form a V. Matched resistive loads absorb the wave reaching the wire ends and reduce reflections. In the horizontal arrangement, the apex is fed and the main beam points toward the open end. A vertical half-rhombic arrangement uses one load.</string>
+    <string name="handbook_terminated_v_scenarios">Directional HF reception and transmission when there is room for long wires and the wanted bearing is known. Open land gives space for the remote loads and access to check the RF return.</string>
+    <string name="handbook_terminated_v_frequencies">HF. Usable frequencies depend on arm length in wavelengths, included angle, height and matching. Resistive loading broadens the useful impedance bandwidth, while beamwidth and sidelobes still depend on frequency.</string>
+    <string name="handbook_terminated_v_advantages">Rearward reception and radiation can be reduced. A matched termination reduces standing waves, so input impedance generally varies more smoothly with frequency.</string>
+    <string name="handbook_terminated_v_drawbacks">The antenna requires a large site. The loads dissipate part of the applied power. Loss and rear rejection depend on termination, the RF return and surroundings.</string>
+    <string name="handbook_terminated_v_geometry">Top view. The horizontal arms diverge from the feed point and end at separate loads R1 and R2, with an RF return for each load. The arrow marks the axis of the opening. The illustration shows this arrangement.</string>
+    <string name="handbook_terminated_v_connections">Side view of Bruce’s vertical half-rhombic layout. The sloping wires meet at the top of one mast. The feed is at one lower end, and load RL with its RF return is at the other. The main beam points toward the load.</string>
+    <string name="handbook_terminated_v_feed">Choose low-inductance resistive terminations from the design and measurements. For the horizontal arrangement, check both far-end RF returns and feed symmetry. For transmitting, size the ratings and cooling from the power actually dissipated in each load.</string>
+    <string name="handbook_terminated_v_limits">Low SWR is possible even with heavy load dissipation. Assess usable bandwidth from matching and pattern separately. Ground or RF return changes are particularly important for elevated loads.</string>
+    <string name="handbook_terminated_v_practical">Compare front and rear reception on the same frequency with identical settings. If rear rejection deteriorates, first check both terminations, their RF returns, and the symmetry of the layout.</string>
+    <string name="handbook_terminated_v_illustration_description">Horizontal V-beam on the Ural plain, fed at the near apex with loads at the far ends</string>
+    <string name="handbook_terminated_v_pages">Volume 1, § 12.3, pp. 220–221, figs. 12.6 and 12.7 — vertical half-rhombic and horizontal layouts.</string>
+    <string name="handbook_terminated_v_wikipedia">Wikipedia, “Antenna types,” Traveling wave antenna section — the role of termination.</string>
+    <string name="handbook_terminated_v_bruce">Edmond Bruce. Directive antenna system, patent US1899410A — vertical layout with end termination.</string>
+    <string name="handbook_terminated_v_carter">Philip S. Carter. Aperiodic antenna, patent US2099296A — V-shaped wire arrangements with loads.</string>
+    <string name="handbook_terminated_v_dimensions">Site-size example. At 14.20 MHz, a 2λ arm is about 42.22 m. With a 60° included angle, the ends are about 42.22 m apart and the axial depth is about 36.57 m. This angle illustrates the layout; verify its pattern separately.</string>
+    <string name="handbook_terminated_v_example">The described vertical half-rhombic version uses a load near 600 ohms. The horizontal example with local RF returns at its remote ends uses two 500-ohm loads. These values belong to the respective designs and conditions.</string>
+    <string name="handbook_terminated_v_results">Choose bearing, included angle, length and height together. In the horizontal layout the end spacing is 2L sin(α/2), where L is the arm length in plan and α the included angle.</string>
+    <string name="handbook_terminated_v_step_one">Mark the bearing and support positions. For the horizontal layout set out equal arms. For the vertical one, define the plane and mark the separate feed and load points.</string>
+    <string name="handbook_terminated_v_step_two">Install the loads and RF returns according to the chosen layout. Check connections and keep wire strain off the resistor terminals.</string>
+    <string name="handbook_terminated_v_step_three">Measure input impedance at several frequencies. Check rear rejection and load heating as power is gradually raised within the verified operating limits.</string>
+    <string name="handbook_terminated_v_artwork_caption">Shown with loads near ground. A raised version can use quarter-wave extensions after the resistors.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dk1mm_six_meter_loop_title">DK1MM six-meter magnetic loop</string>
+    <string name="handbook_dk1mm_six_meter_loop_search">dk1mm michaelis small magnetic loop ring 6m six meter 50 mhz gamma match</string>
+    <string name="handbook_dk1mm_six_meter_loop_summary">470 mm copper loop with a gamma match</string>
+    <string name="handbook_dk1mm_six_meter_loop_illustration_description">A copper loop on a wooden strip, with a top trimmer and a short gamma rod at the lower right. The feed line plugs into the connector on the strip.</string>
+    <string name="handbook_dk1mm_six_meter_loop_intro">A compact VHF antenna by M. Michaelis (DK1MM) for the six-meter band. The copper loop is mounted on an insulating strip. An air trimmer sets resonance, and a short gamma rod matches the loop to the coaxial feed line.</string>
+    <string name="handbook_dk1mm_six_meter_loop_scenarios">Receive and transmit on a selected portion of the six-meter band. The compact loop can be placed on a temporary support or used to experiment with positioning and orientation.</string>
+    <string name="handbook_dk1mm_six_meter_loop_frequencies">Six-meter band, around 50 MHz. The reported example achieved about 270 kHz bandwidth at SWR ≤ 2 after tuning. Retuning is needed when moving beyond the tuned segment.</string>
+    <string name="handbook_dk1mm_six_meter_loop_advantages">The 470 mm ring is easy to carry and mount on a short support. A movable clamp adjusts the matching point, and a separate capacitor sets resonance.</string>
+    <string name="handbook_dk1mm_six_meter_loop_drawbacks">The usable segment is narrow, and the match depends on clamp contact and nearby objects. The exposed capacitor develops RF voltage during transmission.</string>
+    <string name="handbook_dk1mm_six_meter_loop_pages">Volume 2, § 20.6, p. 23, fig. 20.15, reference [18]</string>
+    <string name="handbook_dk1mm_six_meter_loop_artwork_caption">The gamma rod runs from the connector to a movable clamp on the loop. The capacitor bridges the gap at the top.</string>
+    <string name="handbook_dk1mm_six_meter_loop_wikipedia">Wikipedia, “Loop antenna,” small transmitting loops</string>
+    <string name="handbook_dk1mm_six_meter_loop_publication">M. Michaelis, DK1MM. Magnetische Antenne für das 6-m-Band. Funk, no. 1, 1993, pp. 77–79.</string>
+    <string name="handbook_dk1mm_six_meter_loop_geometry">The insulating strip carries the loop with its top gap, the capacitor and the feed connector. A short gamma rod follows the lower right arc and connects to the loop through a movable copper clamp.</string>
+    <string name="handbook_dk1mm_six_meter_loop_connections">The feed-line center conductor connects through the jack to the 100 mm gamma rod. The shield bonds to the loop through a strap. A movable clamp shorts the gamma rod to the loop at the selected tap point.</string>
+    <string name="handbook_dk1mm_six_meter_loop_feed">Connect the coaxial feed line to the jack near the bottom of the loop. Adjust capacitance for resonance and the clamp position for the impedance match.</string>
+    <string name="handbook_dk1mm_six_meter_loop_dimensions">The loop outside diameter is 470 mm. The copper conductor is 10 mm in diameter. Use a 500 × 50 × 10 mm strip of hardwood or phenolic laminate.</string>
+    <string name="handbook_dk1mm_six_meter_loop_example">The top gap is 10 mm. The air trimmer is 10 pF with 1.5–2 mm plate spacing.</string>
+    <string name="handbook_dk1mm_six_meter_loop_adjustment">Example at 50 MHz. The nominal free-space wavelength is about 6 m. The outer loop circumference is about 1.48 m. Set the actual operating frequency with the trimmer.</string>
+    <string name="handbook_dk1mm_six_meter_loop_step_one">Bend the copper conductor into a circle, leave the top gap and attach the loop to the strip. Connect the trimmer to both ends.</string>
+    <string name="handbook_dk1mm_six_meter_loop_step_two">Fit the jack and gamma rod. Bond the jack shield to the loop and fit the movable clamp across the two conductors.</string>
+    <string name="handbook_dk1mm_six_meter_loop_step_three">Use an SWR meter or antenna analyzer to find resonance at the installation site. Turn off RF before moving the clamp. Then readjust the trimmer and check bandwidth.</string>
+    <string name="handbook_dk1mm_six_meter_loop_limits">The reported 270 kHz at SWR ≤ 2 is for one build. Dimensions, mounting, joints and nearby objects affect bandwidth and resonance. Keep the capacitor and loop out of reach during transmission.</string>
+    <string name="handbook_dk1mm_six_meter_loop_practical">After tuning, secure the clamp and provide feed-line strain relief. Recheck SWR whenever the loop is moved or tilted.</string>
+</resources>

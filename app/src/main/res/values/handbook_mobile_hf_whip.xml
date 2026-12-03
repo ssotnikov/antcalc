@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_hf_whip_title">Shortened HF mobile whip</string>
+    <string name="handbook_mobile_hf_whip_search">mobile HF antenna loaded whip loading coil</string>
+    <string name="handbook_mobile_hf_whip_summary">Vertical whip with a loading coil, fed against the vehicle body</string>
+    <string name="handbook_mobile_hf_whip_intro">The vertical whip is shorter than a quarter wavelength. A series loading coil cancels its capacitive reactance at the chosen frequency, and the metal vehicle body provides the RF return.</string>
+    <string name="handbook_mobile_hf_whip_scenarios">Amateur HF operation from a vehicle and temporary stations while parked. A fixed coil generally tunes a whip to one part of a band. Switched or adjustable coils allow retuning.</string>
+    <string name="handbook_mobile_hf_whip_frequencies">HF. Typical examples include the 40 and 20 m bands. At lower frequencies the same whip is electrically shorter, generally needs more inductance, and has a narrower usable bandwidth.</string>
+    <string name="handbook_mobile_hf_whip_advantages">Low height compared with a full-size whip. The vehicle body serves as the RF return, so a typical mobile installation needs no separate deployed wire radials.</string>
+    <string name="handbook_mobile_hf_whip_drawbacks">On lower bands the radiation resistance is small, so losses in the coil and vehicle RF path matter more. Narrow bandwidth calls for retuning when moving away from the selected frequency. Mounting position affects impedance and pattern.</string>
+    <string name="handbook_mobile_hf_whip_geometry">The whip is attached to the vehicle through an insulated mount. Coil L sits in series with the radiator. It can sit at the base or higher up. A raised coil places greater mechanical demands on the bracket and the lower whip section.</string>
+    <string name="handbook_mobile_hf_whip_connections">The coax center conductor feeds the radiator through the series coil. The shield connects to the vehicle metal close to the mount. When the coil is mounted midway up, the whip below it is also part of the radiator.</string>
+    <string name="handbook_mobile_hf_whip_feed">Run 50-ohm coax. Check the RF bond between the bracket and the vehicle body. If the mount sits on a panel with poor RF continuity, check whether a short, wide bonding strap to the body helps. After tuning to resonance, measure the resistive component. A separate match may be needed if it differs substantially from 50 ohms.</string>
+    <string name="handbook_mobile_hf_whip_limits">Low SWR describes matching at the measurement point. Compare field strength at the same power and frequency on the same vehicle to compare the efficiency of two builds.</string>
+    <string name="handbook_mobile_hf_whip_practical">Check the mount and body RF bond before tuning. Repeat the measurements when changing the mounting position.</string>
+    <string name="handbook_mobile_hf_whip_illustration_description">Pickup beside a salt lake with a vertical HF whip and a loading coil above the mount</string>
+    <string name="handbook_mobile_hf_whip_pages">Volume 2, §§ 28.2.1–28.2.2, pp. 181–188, fig. 28.1.</string>
+    <string name="handbook_mobile_hf_whip_wikipedia">Wikipedia, “Whip antenna,” Electrically short whips section.</string>
+    <string name="handbook_mobile_hf_whip_arrl">ARRL. A $20 HF Mobile Antenna — example mobile build and tuning.</string>
+    <string name="handbook_mobile_hf_whip_dimensions">Example. At 7.1 MHz a free-space quarter wavelength is 10.56 m. A 2.4 m whip is about 23% of that length.</string>
+    <string name="handbook_mobile_hf_whip_example">Coil placement, whip diameter and the vehicle body change the required inductance. Record the coil position and the mount-to-tip height when comparing builds.</string>
+    <string name="handbook_mobile_hf_whip_results">For a base coil and capacitive reactance X measured there, a starting compensation estimate is L ≈ |X| / (2πf), with X in ohms and f in hertz. For a coil higher up, tune it by measuring the complete installation.</string>
+    <string name="handbook_mobile_hf_whip_step_one">With the vehicle parked, install the bracket, insulated mount and whip. Relieve cable strain at the connector and check the shield bond to the body.</string>
+    <string name="handbook_mobile_hf_whip_step_two">Measure R and X with the antenna installed for use. Adjust the coil or upper whip until X is near zero at the desired frequency.</string>
+    <string name="handbook_mobile_hf_whip_step_three">Match the resistive component to the feed line if needed. Recheck SWR over the desired part of the band and verify the mount, vehicle clearance and weather sealing.</string>
+</resources>

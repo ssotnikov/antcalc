@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g4zu_birdcage_title">G4ZU Birdcage antenna</string>
+    <string name="handbook_g4zu_birdcage_search">G4ZU Birdcage Bird Cage bent quad</string>
+    <string name="handbook_g4zu_birdcage_summary">Two bent full-wave loops around a single mast</string>
+    <string name="handbook_g4zu_birdcage_intro">Dick Bird’s G4ZU antenna consists of two full-wave loops. The upper and lower runs of each loop bend through 90° in plan. Their vertices face the mast, and vertical wires join the outer tips. One loop is fed; the second works as a parasitic reflector with an adjustable stub.</string>
+    <string name="handbook_g4zu_birdcage_scenarios">Fixed directional HF operation where there is room for one mast and limited rotation clearance. Top or bottom feeding gives predominantly horizontal polarization. Confirm the reflector version’s bearing by checking the radiation pattern.</string>
+    <string name="handbook_g4zu_birdcage_frequencies">Single-band dimensions are available for 20, 17, 15, 12 and 10 m. The example below is for 28.50 MHz. DK4NA’s 20, 15 and 10 m version uses nested systems with separate feed lines.</string>
+    <string name="handbook_g4zu_birdcage_advantages">The common support and V-shaped runs reduce the turning radius. Use lightweight tubing for the horizontal runs and wire for the four vertical segments.</string>
+    <string name="handbook_g4zu_birdcage_drawbacks">Mast proximity, close loop spacing and the shorting-bar position affect tuning. Side lobes and rear rejection depend on the layout and frequency. The mast and insulators must carry the loads from spreaders and guys.</string>
+    <string name="handbook_g4zu_birdcage_geometry">Schematic view of the two loops around the mast. A is the driven loop and R is the reflector. Each loop has a top and bottom V and two wires joining their outer tips. The mast is shown with a dashed line.</string>
+    <string name="handbook_g4zu_birdcage_connections">The two separate loops shown unfolded. The driven loop on the left has bottom feed F. An adjustable shorted two-wire stub S bridges the gap in the reflector on the right. This is one feed arrangement.</string>
+    <string name="handbook_g4zu_birdcage_feed">Connect the feeder at the center of the upper or lower V on the driven loop. Set the reflector’s electrical length by moving the shorting bar on its two-wire stub. When using coax, measure input impedance in the installed position and check shield current.</string>
+    <string name="handbook_g4zu_birdcage_limits">Low SWR describes the match. Models show noticeable side lobes for some reflector versions. Verify gain and front-to-back ratio for the specific installation.</string>
+    <string name="handbook_g4zu_birdcage_practical">After each shorting-bar adjustment, record its position, the frequency, and comparable front and rear readings. For a multiband build, repeat for each loop pair on the installed mast.</string>
+    <string name="handbook_g4zu_birdcage_illustration_description">G4ZU loops with upper and lower V-shaped runs above a Scottish loch</string>
+    <string name="handbook_g4zu_birdcage_pages">Volume 1, § 15.4.3, pp. 263–265, fig. 15.15 and table 15.2. Tri-band version — § 18.9.5, pp. 336–337.</string>
+    <string name="handbook_g4zu_birdcage_wikipedia">Wikipedia, “Quad antenna” — the two-element quad configuration.</string>
+    <string name="handbook_g4zu_birdcage_cq">Dick Bird, G4ZU. The G4ZU ‘Bird Cage’ Aerial, CQ, April 1960 — original design.</string>
+    <string name="handbook_g4zu_birdcage_cebik">L. B. Cebik, W4RNL. The Birdcage Antenna — models and pattern sensitivity.</string>
+    <string name="handbook_g4zu_birdcage_dimensions">DK4NA example at 28.50 MHz. The nominal side of each unfolded loop is 2.92 m and the perimeter is 11.68 m. Each horizontal side divides into two equal legs of about 1.46 m. The reflector stub is 0.70 m long.</string>
+    <string name="handbook_g4zu_birdcage_example">The corresponding 20 m example is for 14.10 MHz. The unfolded side is 5.90 m, perimeter 23.60 m, and stub 1.50 m. These values belong to the stated builds with equal-size loops.</string>
+    <string name="handbook_g4zu_birdcage_results">Measure the turning clearance after assembly, including guys, spreader overhangs and the feedline. Measure each horizontal run along the conductor through the bend.</string>
+    <string name="handbook_g4zu_birdcage_step_one">Prepare tubing, wire, insulators and braces. Build both loops with matching top and bottom angles. Mount each loop independently on the mast.</string>
+    <string name="handbook_g4zu_birdcage_step_two">Connect the feeder to the driven loop and the adjustable stub only to the reflector. Secure the wire and stub to keep them off the mast and retain their shape in wind.</string>
+    <string name="handbook_g4zu_birdcage_step_three">At operating height, check resonance and impedance. Adjust the stub from pattern and rear-rejection measurements, then recheck SWR over the intended band.</string>
+    <string name="handbook_g4zu_birdcage_artwork_caption">The illustration shows the lower feed route. In the top-feed layout, the lower stub tunes the separate passive loop.</string>
+</resources>

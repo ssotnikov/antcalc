@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_k4ewg_v_title">K4EWG log-periodic V array</string>
+    <string name="handbook_k4ewg_v_search">k4ewg rhodes log-periodic resonant v array lpv swept dipoles 7 30</string>
+    <string name="handbook_k4ewg_v_summary">Five fed V dipoles with end loading on the rear element</string>
+    <string name="handbook_k4ewg_v_illustration_description">Five V dipoles in one plane. Two capacitive hoops are visible at the ends of the rear element.</string>
+    <string name="handbook_k4ewg_v_intro">Peter Rhodes’s K4EWG array uses five split dipoles on a single boom. Both arms of each dipole sweep 45° forward from the transverse line toward the shorter elements and the main beam direction. A common balanced line feeds all five dipoles. Loading stubs and capacitive end hoops shorten the rear element.</string>
+    <string name="handbook_k4ewg_v_scenarios">For a fixed rotatable HF installation on 40, 20, 15 and 10 m. All five dipoles share one feedpoint. Allow clearance for both the span and the forward sweep of the element tips.</string>
+    <string name="handbook_k4ewg_v_frequencies">The prototype was described as a 7–30 MHz array. Lower operating bands use the half-wave mode λ/2, and upper bands use the three-half-wave mode 3λ/2. A 7–14 MHz fundamental span corresponds to a calculated 21–42 MHz span in the 3λ/2 mode. The prototype was characterized at amateur frequencies including 7, 14, 21 and 28 MHz.</string>
+    <string name="handbook_k4ewg_v_advantages">Different regions of the array contribute most strongly as frequency changes. The V sweep enables directional higher-mode operation on the upper bands without traps. Published patterns show a half-power beamwidth of 68–70° at 7 and 14 MHz and 58–59° at 21 and 28 MHz.</string>
+    <string name="handbook_k4ewg_v_drawbacks">The tubing elements span a large area and the swept arms load the boom. Changes to sweep, feed line or rear-element loading affect matching and pattern. The author reported reduced higher-mode performance with shortened elements.</string>
+    <string name="handbook_k4ewg_v_pages">Volume 1, § 18.12.4, pp. 348–349, fig. 18.71</string>
+    <string name="handbook_k4ewg_v_qst">Peter D. Rhodes, K4EWG. “The Log-Periodic V Array,” QST, October 1979, figs. 1 and 3, tables 1–2</string>
+    <string name="handbook_k4ewg_v_wikipedia">Wikipedia, “Log-periodic antenna,” element scaling and third-harmonic operation</string>
+    <string name="handbook_k4ewg_v_geometry">Plan view. All dipole tips sweep toward the front of the boom. X–X marks the feed terminals at the shortest element. End hoops are shown on the rear dipole. The arrow shows the main beam direction.</string>
+    <string name="handbook_k4ewg_v_connections">Alternate which line conductor connects to each arm at every successive dipole. The two line conductors are insulated at the crossings. F marks the external feed at the short end.</string>
+    <string name="handbook_k4ewg_v_feed">Rhodes connected a 300 Ω balanced feeder directly to X–X. A 4:1 balun is an option for coaxial feed. The 4:1 figure is an impedance ratio. When using coax, measure input SWR of the assembled system on every intended band.</string>
+    <string name="handbook_k4ewg_v_dimensions">Prototype example. Total lengths measured along the two arms from rear to front are approximately 17.1 / 17.1 / 13.72 / 10.97 / 8.78 m. The unshortened rear element would be about 21.42 m long. Rothammel’s drawing gives the length of one arm.</string>
+    <string name="handbook_k4ewg_v_example">Center spacings from rear to front are 2.79 / 2.23 / 1.79 / 1.42 m, with about 8.23 m between the outer centers. The scale factor τ is 0.8, the relative spacing σ is 0.05, and the sweep from transverse is 45°.</string>
+    <string name="handbook_k4ewg_v_adjustment">Rhodes gives an end hoop diameter of about 0.61 m. Each arm of the rear element also uses a loading stub roughly 1.22 m long, with 76 mm between conductors. These dimensions apply to his tubing prototype.</string>
+    <string name="handbook_k4ewg_v_step_one">Mark all five dipole centers. Fit insulated mounts and keep the arms symmetrical about the boom axis.</string>
+    <string name="handbook_k4ewg_v_step_two">Assemble the loaded rear element to the chosen dimensions. Check both end hoops, the stubs and clearance between the line and metal hardware.</string>
+    <string name="handbook_k4ewg_v_step_three">Wire the alternating connections and check continuity before raising the antenna. In its operating position, measure matching on every band and check the main beam direction separately.</string>
+    <string name="handbook_k4ewg_v_limits">The calculated mode limits and the measured bandwidth of a particular antenna can differ. Height, tubing diameter, loading and feeder properties affect the result. SWR characterizes the match; assess the pattern separately.</string>
+    <string name="handbook_k4ewg_v_practical">Watch both hoops and the swept tips when checking rotation. Leave sufficient feed line slack at the rotator while keeping the balanced line clear of metalwork.</string>
+</resources>

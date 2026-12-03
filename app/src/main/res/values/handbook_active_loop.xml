@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_active_loop_title">Active receiving loop</string>
+    <string name="handbook_active_loop_search">active magnetic loop wideband loop receive loop LZ1AQ AAA-1</string>
+    <string name="handbook_active_loop_summary">Small wideband loop with an amplifier at the feed gap</string>
+    <string name="handbook_active_loop_intro">An electrically small loop receives by the magnetic flux through its turn. In this wideband design, the ends of the loop connect to a balanced low-impedance amplifier input. The stage senses loop current and drives a feed line without retuning as frequency changes.</string>
+    <string name="handbook_active_loop_scenarios">Broadcast and amateur reception, spectrum monitoring with an SDR, and finding an orientation with lower local interference. A vertical loop can be turned around its support to reduce a particular interfering signal.</string>
+    <string name="handbook_active_loop_frequencies">LF, MF and HF within the bandwidth of the particular amplifier and loop. Amplifier noise and input resistance matter at the low end. At the high end, loop size, stray capacitance and self-resonances affect the response.</string>
+    <string name="handbook_active_loop_advantages">Compact size and wideband reception. An electrically small vertical loop has distinct nulls on either side of its plane. A balanced connection helps preserve the pattern.</string>
+    <string name="handbook_active_loop_drawbacks">The amplifier needs power and can overload on strong signals. Feed-line current and nearby metal can fill the nulls. The direction of a null depends on the source and the loop’s surroundings.</string>
+    <string name="handbook_active_loop_geometry">Front view. The ends of the single turn connect to the two amplifier inputs below. Route the outgoing cable away from the turn along the support. In the small-loop approximation for a vertically polarized signal, the maximum lies in the loop plane and the null lies on its axis.</string>
+    <string name="handbook_active_loop_connections">Two short leads go to the balanced AMP input. In the coax-powered version, the BIAS unit sends DC to the amplifier and passes RF to the receiver RX. Other amplifiers may require separate power or their own cabling.</string>
+    <string name="handbook_active_loop_feed">Connect the loop to an input designed for a small loop. Choose the amplifier output connection and feeder according to its circuit. For coax-powered units, check polarity and DC isolation at the receiver input. This is a receive-only signal path.</string>
+    <string name="handbook_active_loop_limits">The pattern applies to an electrically small loop. At higher frequencies, compare the perimeter with the wavelength. To assess reception, compare signal-to-noise ratio with identical receiver settings.</string>
+    <string name="handbook_active_loop_practical">Start by checking the loop position and cable routing. If rotating the loop changes the system’s own noise, check the supply and common-mode suppression, then repeat the measurement.</string>
+    <string name="handbook_active_loop_illustration_description">Circular receiving loop and amplifier mounted at the roof ridge of a rural house</string>
+    <string name="handbook_active_loop_pages">Volume 2, § 20.1 on loop antennas, §§ 21.2–21.5, pp. 25–33, on active stages, and § 28.4.1 on small-loop directivity.</string>
+    <string name="handbook_active_loop_wikipedia">Wikipedia, “Loop antenna,” Small receiving loops section — the small-loop pattern.</string>
+    <string name="handbook_active_loop_lz1aq_design">Chavdar Levkov, LZ1AQ. Wideband Active Small Magnetic Loop Antenna — design and input amplifier.</string>
+    <string name="handbook_active_loop_lz1aq_model">Chavdar Levkov, LZ1AQ. Wideband Small Receiving Loop Simplified — effects of loop area and inductance.</string>
+    <string name="handbook_active_loop_dimensions">A practical starting point is one turn of rigid copper or aluminium tubing. A circular loop 1 m in diameter has an area of about 0.79 m² and a perimeter of about 3.14 m. At 7 MHz this is about 0.073 wavelengths.</string>
+    <string name="handbook_active_loop_example">Example. With a measured loop inductance of 2 µH and total series resistance of 3 ohms, the loop reactance equals the resistance at about 239 kHz, from f = R / (2πL).</string>
+    <string name="handbook_active_loop_results">R includes loop loss and the amplifier’s equivalent input resistance. This frequency describes a simple equivalent circuit. Measure the complete system to establish usable bandwidth and noise.</string>
+    <string name="handbook_active_loop_step_one">Form one turn, attach it to the support, and leave a gap at the base. Mount the amplifier beside the gap. Keep both input connections short and as symmetrical as possible.</string>
+    <string name="handbook_active_loop_step_two">Connect the feed line, check the supply, and compare reception at several frequencies. For outdoor installation, weatherproof the connections and provide strain relief at the enclosure.</string>
+    <string name="handbook_active_loop_step_three">Rotate the loop using a strong station or interferer. Check the two opposite nulls. If the nulls are shallow, check balance, feeder routing and distance from metal.</string>
+</resources>

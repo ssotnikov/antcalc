@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="handbook_jpole_illustration_description">Медная J-антенна на фоне снежной железной дороги. Длинная и короткая трубки соединены нижней перемычкой.</string>
+    <string name="handbook_jpole_illustration_description">Трубчатая J-антенна с двумя отводами питания выше нижней перемычки и кабелем вдоль опоры.</string>
     <string name="handbook_jpole_intro">Вертикальный полуволновый излучатель с согласующим шлейфом. Точку подключения к шлейфу выбирают при настройке.</string>
     <string name="handbook_jpole_scenarios">Местная УКВ-связь и работа через репитеры. Складное кабельное исполнение удобно для выездов, трубчатое — для стационарного монтажа.</string>
     <string name="handbook_jpole_frequencies">Типовой пример — около 145 МГц. Для отдельного исполнения на 435 МГц шлейф и точку подключения подбирают заново.</string>
@@ -23,4 +23,5 @@
     <string name="handbook_jpole_summary">Полуволновый излучатель и согласующий шлейф</string>
     <string name="handbook_jpole_search">J-поль J-pole J pole j-образная j антенна шлейфовая</string>
     <string name="handbook_jpole_pages">Том 2, § 25.1.2, с. 103–106, рис. 25.4.</string>
+    <string name="handbook_jpole_artwork_caption">Два отвода в нижней части шлейфа показаны на схеме. Подключение подбирают для выбранных трубок.</string>
 </resources>

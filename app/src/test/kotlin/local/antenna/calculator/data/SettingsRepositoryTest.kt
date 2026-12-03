@@ -2,12 +2,6 @@ package local.antenna.calculator.data
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.preferences.core.*
-import androidx.datastore.core.okio.OkioSerializer
-import androidx.datastore.core.okio.OkioStorage
-import okio.BufferedSink
-import okio.BufferedSource
-import okio.FileSystem
-import okio.Path.Companion.toPath
 import java.io.File
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.runTest
@@ -22,16 +16,8 @@ import org.junit.rules.TemporaryFolder
 class SettingsRepositoryTest {
     @get:Rule val temporary = TemporaryFolder()
 
-    // Android FileStorage uses File.renameTo replacement semantics available on Android/Linux.
-    // Windows cannot replace an existing target that way. Use DataStore's public Okio backend
-    // for repeated-write tests, retaining the same official Preferences protobuf serializer.
-    private fun repository(file: File, scope: CoroutineScope) = DataStoreSettingsRepository(file, scope) {
-        OkioStorage(FileSystem.SYSTEM, object : OkioSerializer<Preferences> {
-            override val defaultValue: Preferences = emptyPreferences()
-            override suspend fun readFrom(source: BufferedSource) = PreferencesFileSerializer.readFrom(source.inputStream())
-            override suspend fun writeTo(t: Preferences, sink: BufferedSink) = PreferencesFileSerializer.writeTo(t, sink.outputStream())
-        }) { file.absolutePath.toPath() }
-    }
+    private fun repository(file: File, scope: CoroutineScope) =
+        DataStoreSettingsRepository(file, scope) { atomicPreferencesTestStorage(file) }
 
     private fun populated(): PersistedCalculatorState {
         var draft = CalculatorDraft.defaults()

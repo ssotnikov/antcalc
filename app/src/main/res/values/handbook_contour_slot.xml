@@ -23,4 +23,5 @@
     <string name="handbook_contour_slot_step_one">Assemble the rectangle with sound electrical contact at all corners. Mount it at the midpoint of the lower short side.</string>
     <string name="handbook_contour_slot_step_two">Route the insulated two-wire feed along the centerline of the frame. Set both taps at the same height.</string>
     <string name="handbook_contour_slot_step_three">Measure R, X and SWR while moving both taps equally. Repeat with the mount and feed in their operating positions.</string>
+    <string name="handbook_contour_slot_artwork_caption">Two separate conductors run inside the frame. The feed through its lower side is insulated as shown in the diagram.</string>
 </resources>

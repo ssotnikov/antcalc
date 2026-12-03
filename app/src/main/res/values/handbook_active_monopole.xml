@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_active_monopole_title">Active receiving monopole</string>
+    <string name="handbook_active_monopole_search">active whip MiniWhip E-field probe PA0RDT PA3FWM</string>
+    <string name="handbook_active_monopole_summary">Short whip with an input buffer for LF, MF and HF reception</string>
+    <string name="handbook_active_monopole_intro">A short whip connects to a high-impedance input directly at its base. The stage senses the voltage between the whip and the installation’s RF reference and drives a coaxial cable. Some designs use a small metal plate in place of the whip.</string>
+    <string name="handbook_active_monopole_scenarios">Wideband reception with an SDR or conventional receiver where a full-size antenna is difficult to fit. Useful for spectrum monitoring and weak-signal reception at a site with low local noise.</string>
+    <string name="handbook_active_monopole_frequencies">LF, MF and HF are typical uses. The low and high limits depend on the sensing element, input stage, filters and power coupler. Check the specified bandwidth of the chosen design.</string>
+    <string name="handbook_active_monopole_advantages">The antenna is compact and works over a wide span without frequent manual retuning. A buffer at the whip reduces loading on the sensing element and allows a coaxial feeder.</string>
+    <string name="handbook_active_monopole_drawbacks">Strong stations can overload the wideband input. Noise from digital devices and current on the outside of the coax shield can degrade reception. The active stage needs power.</string>
+    <string name="handbook_active_monopole_geometry">The whip is insulated, with the input stage enclosed at its base. The coax runs down the mast. Connect the circuit reference to the RF return specified for the installation.</string>
+    <string name="handbook_active_monopole_connections">The buffer BUF sends RF into the cable. At receiver RX, a capacitor passes RF and blocks DC to the input. A choke injects DC onto the center conductor. The dashed line represents the common return. The antenna-side circuit extracts its DC supply.</string>
+    <string name="handbook_active_monopole_feed">Use a bias tee if the design takes DC over the coax. Before connecting the receiver, check voltage, polarity and current, and verify that the RX port is DC-free. This signal path is receive-only.</string>
+    <string name="handbook_active_monopole_limits">The displayed signal level depends on system gain. Compare signal-to-noise ratio on the same station at similar times and with the same receiver settings.</string>
+    <string name="handbook_active_monopole_practical">First move the antenna away from switching power supplies and wiring. Changing the RF reference or cable route can affect reception more than changing the whip length.</string>
+    <string name="handbook_active_monopole_illustration_description">Short vertical whip with its input stage enclosure on a mast by coastal cliffs</string>
+    <string name="handbook_active_monopole_pages">Volume 2, §§ 21.2–21.5, pp. 25–33, figs. 21.9–21.11.</string>
+    <string name="handbook_active_monopole_wikipedia">Wikipedia, “Active antenna” — input stage and powering options.</string>
+    <string name="handbook_active_monopole_pa3fwm_principle">Pieter-Tjerk de Boer, PA3FWM. Fundamentals of the MiniWhip antenna — RF reference, whip and plate.</string>
+    <string name="handbook_active_monopole_pa3fwm_circuit">Pieter-Tjerk de Boer, PA3FWM. Simple and better circuit for MiniWhip antennas — University of Twente WebSDR implementation.</string>
+    <string name="handbook_active_monopole_dimensions">Choose whip length with the buffer bandwidth and local strong-signal levels in mind. Keep the connection from whip to input short to reduce stray capacitance.</string>
+    <string name="handbook_active_monopole_example">Example. With 10 pF antenna capacitance and 3 pF total input capacitance, a simple capacitive divider gives 10 / (10 + 3) ≈ 0.77 of the open-circuit voltage, or −2.3 dB in voltage.</string>
+    <string name="handbook_active_monopole_results">This estimate assumes high input resistance and constant capacitances. Measure or estimate the actual assembly capacitance including its leads. The lower band edge also depends on the input resistance and supply circuitry.</string>
+    <string name="handbook_active_monopole_step_one">Mount the whip on an insulator and place the buffer beside it in a weather-resistant enclosure. Route the cable downward so water does not run into the connector.</string>
+    <string name="handbook_active_monopole_step_two">Connect the feeder, check the supply, then connect the receiver. Compare reception at several frequencies with the same receiver bandwidth and gain.</string>
+    <string name="handbook_active_monopole_step_three">If noise is high, check the site, feeder and power supply. If spurious signals appear, check receiver overload and antenna stage overload separately. A filter at the receiver only helps with receiver overload.</string>
+</resources>

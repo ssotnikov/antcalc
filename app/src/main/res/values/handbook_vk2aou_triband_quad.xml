@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2aou_triband_quad_title">VK2AOU triband quad</string>
+    <string name="handbook_vk2aou_triband_quad_search">VK2AOU triband single-loop cubical quad Hans Ruckert Rückert</string>
+    <string name="handbook_vk2aou_triband_quad_summary">Two single loops with corner resonant circuits</string>
+    <string name="handbook_vk2aou_triband_quad_intro">A directional antenna by Hans Rückert, VK2AOU, with two equally sized wire squares. The front loop is fed by the feed line and the rear loop acts as a parasitic reflector. Resonant circuits at the upper and lower corners let the same elements work on three bands.</string>
+    <string name="handbook_vk2aou_triband_quad_scenarios">For fixed HF DX operation on 20, 15, and 10 m when a rotatable quad with one wire loop per element is wanted. The whole boom rotates to select the heading.</string>
+    <string name="handbook_vk2aou_triband_quad_frequencies">20, 15, and 10 m. The driven element in the documented example is tuned to 14.15, 21.30, and 28.60 MHz.</string>
+    <string name="handbook_vk2aou_triband_quad_advantages">One loop in each plane simplifies the structure compared with nested quads. Once aligned, the antenna works on all three bands without switching at the antenna.</string>
+    <string name="handbook_vk2aou_triband_quad_drawbacks">The resonant circuits must be built symmetrically and tuned with their interaction in mind. The loop is shortened on 20 m. Component losses and moisture in the corner assemblies affect performance.</string>
+    <string name="handbook_vk2aou_triband_quad_geometry">Left: front view of one loop. Matched circuit pairs sit at the top and bottom corners. The feed line attaches at the bottom of the driven element only. Right: top view and forward direction.</string>
+    <string name="handbook_vk2aou_triband_quad_connections">Simplified schematic of one parallel circuit. A wire hairpin provides inductance and a capacitor or coax section supplies capacitance. Each element uses four circuits, two at each loaded corner.</string>
+    <string name="handbook_vk2aou_triband_quad_feed">Feed the front loop with coax through a 1:1 balun. The reflector has separately adjusted circuits. The full loop and its circuits together create the desired resonances, so check individual LC circuits and complete element resonances separately.</string>
+    <string name="handbook_vk2aou_triband_quad_limits">Tune the reflector separately from the driven loop. Peak forward signal and best rear rejection may require different settings. Verify the match at operating height with the full antenna assembled.</string>
+    <string name="handbook_vk2aou_triband_quad_practical">Measure the coax capacitance per meter or check its data sheet before cutting. Recheck adjacent bands after each adjustment because the circuits interact.</string>
+    <string name="handbook_vk2aou_triband_quad_illustration_description">Two VK2AOU loops with corner circuits and a cable on the mast above a small-town rooftop.</string>
+    <string name="handbook_vk2aou_triband_quad_pages">Volume 1, § 18.5, pp. 309–313, figs. 18.26–18.29, tables 18.2–18.3</string>
+    <string name="handbook_vk2aou_triband_quad_wikipedia">Wikipedia, “Quad antenna” — layout of a directional array with quad loops</string>
+    <string name="handbook_vk2aou_triband_quad_ruckert_amateur_radio">Hans F. Ruckert, VK2AOU. Construction Details of a Two Element Cubical Quad with One-Loop Triband Elements. Amateur Radio, 1970 — the full design</string>
+    <string name="handbook_vk2aou_triband_quad_ruckert_qst">Hans F. Ruckert, VK2AOU. A Triband One-Loop Cubical Quad Element. QST, March 1969 — an earlier element and the operating principle</string>
+    <string name="handbook_vk2aou_triband_quad_dimensions">Example: 4.27 m square side and 17.08 m perimeter. The boom is 2.60 m long and spacing between loop planes is 2.45 m. This is roughly 0.12, 0.17, and 0.23 λ at 14.15, 21.30, and 28.60 MHz. A separate spreader calculation uses a 4.39 m side. Before cutting, check the spreader lengths for the side you choose.</string>
+    <string name="handbook_vk2aou_triband_quad_example">One of the circuits specifies 56 pF. With coax rated at 85 pF/m, the starting length is about 0.66 m. Verify the assembled circuit before final trimming.</string>
+    <string name="handbook_vk2aou_triband_quad_results">The perimeter here covers the four outside sides only. Account for the hairpin wires separately when calculating or checking resonance.</string>
+    <string name="handbook_vk2aou_triband_quad_step_one">Build two identical crosses, attach them to the boom, and insulate wire attachment points at the spreader tips. Build the corner circuits in mirrored pairs.</string>
+    <string name="handbook_vk2aou_triband_quad_step_two">Check the circuits and tune each loop separately. Set them up initially where all assemblies are accessible. Loop orientation and proximity to ground can shift measured frequencies.</string>
+    <string name="handbook_vk2aou_triband_quad_step_three">Install the two loops in operating position and check SWR on all three bands. Then compare front and rear levels. Weatherproof the corner assemblies after final adjustment.</string>
+</resources>

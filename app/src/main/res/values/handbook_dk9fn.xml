@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dk9fn_title">DK9FN three-band ground plane</string>
+    <string name="handbook_dk9fn_search">dk9fn siegfried hari vk2aou ground plane groundplane hf warc 30 17 12 20 15 10 coupled tuned circuits</string>
+    <string name="handbook_dk9fn_summary">One radiator, four radials and two tuned circuits at the base</string>
+    <string name="handbook_dk9fn_illustration_description">A vertical radiator on an open site in the Dolomites. Sloping radials leave the base assembly and the feed line runs down the support.</string>
+    <string name="handbook_dk9fn_intro">Siegfried Hari’s DK9FN vertical has one radiator and four sloping radials. Two parallel tuned circuits, following the VK2AOU approach, connect in series between the radiator and the radial hub. The feed line connects through one of two coupling coils.</string>
+    <string name="handbook_dk9fn_scenarios">Fixed or field operation with vertical polarization on three HF bands. Use an open site with room for symmetric radials and access to the matching assembly.</string>
+    <string name="handbook_dk9fn_frequencies">The 20/15/10 m version operates near 14, 21 and 28 MHz. The 30/17/12 m version operates near 10.1, 18.1 and 24.9 MHz. The second version uses different lengths and component values in both circuits.</string>
+    <string name="handbook_dk9fn_advantages">One radiator and four radials serve three bands. Two feed inputs let you choose a better SWR compromise.</string>
+    <string name="handbook_dk9fn_drawbacks">The tuned circuits need adjustment and adequate separation to limit unwanted coupling. Changing the feed input can change SWR on the outer bands.</string>
+    <string name="handbook_dk9fn_pages">Volume 1, § 19.5.4, p. 392, fig. 19.62 and table 19.7</string>
+    <string name="handbook_dk9fn_publication">Siegfried Hari, DK9FN. Multiband-Antenne für die neuen WARC-Bänder. CQ DL, No. 4, 1982, pp. 172–174. Bibliographic reference from Rothammel.</string>
+    <string name="handbook_dk9fn_wikipedia">Wikipedia, “LC circuit,” parallel resonance</string>
+    <string name="handbook_dk9fn_geometry">The radiator and each of the four radials have the same starting length l. The radials form a cross and slope 45° below horizontal. The design allows 30–60°. F is the feed line.</string>
+    <string name="handbook_dk9fn_connections">L₁∥C₁ and L₂∥C₂ are in series between the radiator and radials. The separate link coils and the Bu1 and Bu2 feed inputs are on the right. Each link coil couples to its corresponding circuit.</string>
+    <string name="handbook_dk9fn_feed">Connect the feed line to one input. In the published build, Bu1 slightly increased SWR on the highest band and Bu2 did so on the lowest band. Compare both inputs on all three bands.</string>
+    <string name="handbook_dk9fn_dimensions">20, 15 and 10 m: l = 3.40 m. First circuit: L₁ = 0.95 µH, C₁ = 88 pF, resonance 17.4 MHz. Second: L₂ = 0.66 µH, C₂ = 56 pF, resonance 26.2 MHz.</string>
+    <string name="handbook_dk9fn_example">30, 17 and 12 m: l = 4.00 m. First circuit: L₁ = 1.17 µH, C₁ = 168 pF, resonance 11.4 MHz. Second: L₂ = 0.74 µH, C₂ = 64 pF, resonance 23.2 MHz.</string>
+    <string name="handbook_dk9fn_adjustment">These resonances are for the individual circuits. Verify the operating frequencies of the complete antenna after assembly with the radials connected.</string>
+    <string name="handbook_dk9fn_step_one">Choose the band set. Cut one radiator and four equal radials. Mount the radials at equal angles and keep the base accessible.</string>
+    <string name="handbook_dk9fn_step_two">Tune each circuit separately. Separate L₁ and L₂ as far as practical and orient their axes at right angles. Place each feed link beside its own circuit.</string>
+    <string name="handbook_dk9fn_step_three">Connect the analyzer to Bu1 and Bu2 in turn. Measure SWR over the intended segments on all three bands for each input and choose the better result for your use.</string>
+    <string name="handbook_dk9fn_limits">The tabulated values are starting points. The support, height, feed line routing and surroundings can shift tuning.</string>
+    <string name="handbook_dk9fn_practical">Repeat measurements after fitting the cover and finalizing the cable route. Label both inputs so you can identify the connection during SWR comparisons.</string>
+</resources>

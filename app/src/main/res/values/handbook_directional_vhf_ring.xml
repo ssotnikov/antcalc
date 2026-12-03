@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_directional_vhf_ring_title">Directional VHF ring antenna</string>
+    <string name="handbook_directional_vhf_ring_search">5/8 wave five eighths directional_vhf_ring vertical whip 146</string>
+    <string name="handbook_directional_vhf_ring_summary">A driven ring, a ring reflector, and a director</string>
+    <string name="handbook_directional_vhf_ring_intro">A full-wave driven ring, reflector, and director are mounted in parallel planes across the boom. Only the driven ring is fed. The main beam points along the boom from the reflector toward the director.</string>
+    <string name="handbook_directional_vhf_ring_scenarios">Directional two-meter communication and comparisons between ring and square-loop arrays. With the rings vertical, a bottom feed gives horizontal linear polarization.</string>
+    <string name="handbook_directional_vhf_ring_frequencies">The example uses 145 MHz. Rescale both the rings and their spacing for a different frequency.</string>
+    <string name="handbook_directional_vhf_ring_advantages">The circular outline needs no corner joints. Two parasitic rings form a directional array with only one feed line.</string>
+    <string name="handbook_directional_vhf_ring_drawbacks">Rings can deform in wind or icing. Tilt, spacing changes, and nearby metal affect the pattern. Check the 50-ohm match on the assembled antenna.</string>
+    <string name="handbook_directional_vhf_ring_geometry">Oblique view of the boom. R is the reflector, S the driven ring, and D the director. The arrow shows the main beam direction.</string>
+    <string name="handbook_directional_vhf_ring_connections">Front view of the driven ring. The feed terminals are at the bottom, and the E arrow marks horizontal polarization. Select the matching network from the measured impedance.</string>
+    <string name="handbook_directional_vhf_ring_feed">Feed the driven ring using a matching arrangement. An input resistance around 30 ohms and an omega match are reported for the three-element version. Tune the specific antenna using its measured R and X.</string>
+    <string name="handbook_directional_vhf_ring_limits">Ring lengths and spacings are starting references. Conductor thickness, insulation, support, and feed routing affect resonance, impedance, and pattern.</string>
+    <string name="handbook_directional_vhf_ring_practical">Compare settings at the same height and with the same feed routing. Check ring dimensions and parallelism after tightening the clamps.</string>
+    <string name="handbook_directional_vhf_ring_illustration_description">Three vertical rings on a common boom against white chalk cliffs</string>
+    <string name="handbook_directional_vhf_ring_pages">Volume 2, § 27.6, pp. 178–179. Volume 1, § 15.4.2, pp. 262–263, figs. 15.13–15.14.</string>
+    <string name="handbook_directional_vhf_ring_wikipedia">Wikipedia, “Quad antenna” — driven and parasitic loops.</string>
+    <string name="handbook_directional_vhf_ring_dimensions">On 145 MHz, starting circumferences are 2260 mm for the reflector, 2140 mm for the driven ring, and 1960 mm for the director. The corresponding centerline diameters are about 719, 681, and 624 mm.</string>
+    <string name="handbook_directional_vhf_ring_example">The reflector is 0.17–0.22λ from the driven ring and the director is 0.12–0.15λ away. At 145 MHz these ranges are about 351–455 mm and 248–310 mm, respectively.</string>
+    <string name="handbook_directional_vhf_ring_results">An 8–12 mm light-alloy conductor suits rigid rings. Copper wire inside a dielectric tube is another option. Recheck tuning after changing conductor material or diameter.</string>
+    <string name="handbook_directional_vhf_ring_step_one">Bend the three rings on a former and check their size along the conductor centerline. Leave the feed gap in the driven ring.</string>
+    <string name="handbook_directional_vhf_ring_step_two">Mount the rings parallel on a common axis. Start near the midpoints of the specified spacing ranges. Keep the parasitic elements adjustable for tuning.</string>
+    <string name="handbook_directional_vhf_ring_step_three">Measure R, X, and SWR. During final tuning, also verify the peak direction and front-to-back ratio.</string>
+    <string name="handbook_directional_vhf_ring_artwork_caption">The center ring is driven. The diagram below shows its gap and separate matching terminals.</string>
+</resources>

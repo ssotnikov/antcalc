@@ -3,7 +3,7 @@
     <string name="handbook_big_wheel_title">Big Wheel antenna</string>
     <string name="handbook_big_wheel_search">big wheel cloverleaf three loop horizontal omni w1ijd w1fvy</string>
     <string name="handbook_big_wheel_summary">Three horizontal loops, omnidirectional pattern</string>
-    <string name="handbook_big_wheel_illustration_description">Three horizontal tubular Big Wheel loops on a mast above a black-sand beach in Iceland.</string>
+    <string name="handbook_big_wheel_illustration_description">Three horizontal Big Wheel loops above their support mast by the coast.</string>
     <string name="handbook_big_wheel_intro">A VHF antenna with three nominally full-wave loops in one horizontal plane. The loops are connected in parallel, and their outer sections are excited in phase. The azimuth pattern is nearly omnidirectional, with horizontal polarization near the horizon.</string>
     <string name="handbook_big_wheel_scenarios">Useful for terrestrial VHF contacts with horizontally polarized stations on different bearings, such as monitoring a band before aiming a directional antenna. A single bay was also tested on a vehicle. A two-bay version is available for fixed installations.</string>
     <string name="handbook_big_wheel_frequencies">The main example is the 2 m band, around 145 MHz. The published build is reported to have SWR below 1.5 from 142 to 150 MHz. A separate 70 cm design has its own element and matching dimensions.</string>

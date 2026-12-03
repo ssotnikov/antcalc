@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vertical_t2fd_title">Vertical multiband T2FD antenna</string>
+    <string name="handbook_vertical_t2fd_search">vertical t2fd ttfd t²fd terminated folded dipole 390 300 wood mast</string>
+    <string name="handbook_vertical_t2fd_summary">Two vertical conductors with a termination opposite the feedpoint</string>
+    <string name="handbook_vertical_t2fd_illustration_description">A vertical T2FD in the Carpathians. Two closely spaced conductors join at top and bottom. The feed and termination sit opposite each other.</string>
+    <string name="handbook_vertical_t2fd_intro">Two vertical conductors join at top and bottom. One conductor is fed at its midpoint and the opposite one contains a terminating resistor. The resistor moderates impedance variation across frequency and dissipates part of the input power.</string>
+    <string name="handbook_vertical_t2fd_scenarios">Suited to HF reception and multiband operation at sites with one tall support and limited room for a horizontal span.</string>
+    <string name="handbook_vertical_t2fd_frequencies">The described build is mainly useful on the amateur bands from 20 to 10 m. Operation on 40 and 80 m was also reported, with poorer results. Check the useful frequencies after installation.</string>
+    <string name="handbook_vertical_t2fd_advantages">The narrow radiator fits on one vertical support. The design has no separate radials.</string>
+    <string name="handbook_vertical_t2fd_drawbacks">The resistor dissipates part of the input power, which matters particularly at low frequencies when the antenna is electrically short. Coax feed requires a balanced matching arrangement.</string>
+    <string name="handbook_vertical_t2fd_pages">Volume 1, § 19.7.1, p. 397, fig. 19.67</string>
+    <string name="handbook_vertical_t2fd_article">L. B. Cebik, W4RNL. Modeling the T2FD. Impedance and loss modeling.</string>
+    <string name="handbook_vertical_t2fd_artwork_caption">The illustration shows a coax feed through a matching unit.</string>
+    <string name="handbook_vertical_t2fd_wikipedia">Wikipedia, “T2FD antenna,” principle and mounting variants</string>
+    <string name="handbook_vertical_t2fd_geometry">Front view. Both ends are joined by conductors. R is the 390 Ω termination inserted in one side. The two terminals opposite it form the input. F is the feed line. The drawing exaggerates conductor spacing for clarity.</string>
+    <string name="handbook_vertical_t2fd_feed">The example has an input resistance of about 300 Ω. A 300 Ω balanced line is an option. With 50 Ω coax, a 6:1 impedance ratio is a starting point. Refine the match from measured impedance across the intended bands.</string>
+    <string name="handbook_vertical_t2fd_dimensions">Each vertical side is 7.15 m long and the conductors are 0.25 m apart. The bottom link is 0.30 m above ground. Overall height is about 7.5 m.</string>
+    <string name="handbook_vertical_t2fd_example">The termination is 390 Ω. For transmitting, the description specifies a dissipation rating of at least one third of transmitter power. Check the actual heating on the intended frequencies and duty cycle.</string>
+    <string name="handbook_vertical_t2fd_adjustment">These dimensions describe the specific vertical build. Dielectric spacers maintain clearances, and the links at top and bottom form conductive parts of the radiator.</string>
+    <string name="handbook_vertical_t2fd_step_one">Install the vertical conductors on a wooden or dielectric support. Fit the spacers and join the conductors with top and bottom links.</string>
+    <string name="handbook_vertical_t2fd_step_two">Fit a noninductive 390 Ω resistor into one conductor. Connect the line or matching unit to the two terminals on the opposite conductor. Provide strain relief for the leads.</string>
+    <string name="handbook_vertical_t2fd_step_three">Route the feed line away from the antenna and secure it. Check impedance on the chosen bands. For a transmitting antenna, check the termination and matching unit for heating.</string>
+    <string name="handbook_vertical_t2fd_limits">A broad SWR bandwidth alone does not establish efficiency. On the lower bands compare received or transmitted signal levels against a reference antenna.</string>
+    <string name="handbook_vertical_t2fd_practical">Weatherproof the load and matching unit. Allow for resistor cooling when choosing the enclosure. Keep the support and its potential fall zone clear of power lines.</string>
+</resources>

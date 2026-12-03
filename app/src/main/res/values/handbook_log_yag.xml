@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_log_yag_title">Log-periodic director array (Log‑Yag)</string>
+    <string name="handbook_log_yag_search">log yag log-yag log cell yagi rhodes painter k4ewg w4bbp 20</string>
+    <string name="handbook_log_yag_summary">Four driven dipoles between a reflector and a director</string>
+    <string name="handbook_log_yag_illustration_description">Six horizontal Log-Yag elements above a coastal field, with four driven dipoles grouped between the two outer parasitic elements.</string>
+    <string name="handbook_log_yag_intro">P. D. Rhodes, K4EWG, and J. R. Painter, W4BBP, combined a short log-periodic cell with Yagi–Uda parasitic elements. Four split dipoles are fed by a shared two-wire line. The reflector sits behind the longest driven dipole and the director in front of the shortest. The main beam points toward the director.</string>
+    <string name="handbook_log_yag_scenarios">For fixed directional operation on 20 m when rear rejection and a narrower forward beam matter. A rotatable installation needs supports sized for the antenna and wind load.</string>
+    <string name="handbook_log_yag_frequencies">The example covers 14.00–14.35 MHz. Fixed reflector and director lengths determine the span over which the design pattern holds. Measure SWR at the intended operating frequencies.</string>
+    <string name="handbook_log_yag_advantages">The reflector reduces rear radiation and the director narrows the forward beam. Four driven dipoles help maintain directivity and match across one amateur band.</string>
+    <string name="handbook_log_yag_drawbacks">The parasitic elements narrow the usable bandwidth compared with a conventional broadband LPDA. The driven dipoles need insulated mounts and accurately installed phasing lines. A connection error changes the radiation pattern.</string>
+    <string name="handbook_log_yag_pages">Volume 1, § 18.12.3, pp. 347–348, fig. 18.70</string>
+    <string name="handbook_log_yag_qst">P. D. Rhodes, K4EWG, and J. R. Painter, W4BBP, “The Log-Yag Array,” QST, December 1976, pp. 18–21</string>
+    <string name="handbook_log_yag_arrl">ARRL Antenna Book, “Log Periodic Arrays,” fig. 31 and tables 8–9</string>
+    <string name="handbook_log_yag_wikipedia">Wikipedia, “Log-periodic antenna,” dipole feed and comparison with Yagi–Uda</string>
+    <string name="handbook_log_yag_geometry">Plan view. From the rear of the boom: reflector R, four driven dipoles and director D. The arrow shows the main beam direction. The feed terminals are at the shortest of the four driven dipoles.</string>
+    <string name="handbook_log_yag_connections">The dipole arms alternate which of the two conductors they connect to. Crossings in the drawing show transposition; the conductors remain insulated from each other. F marks the feed from the balun.</string>
+    <string name="handbook_log_yag_feed">Feed the short end through a 1:1 balun and 50 Ω coax. In the published example the measured input resistance of about 37 Ω gives roughly 1.35 SWR when reactance is small. The reflector and director couple electromagnetically to the driven cell.</string>
+    <string name="handbook_log_yag_dimensions">20 m example. Full element lengths from the back are 11.10 m for the reflector; 10.71 / 10.14 / 9.60 / 9.09 m for the four driven dipoles; and 9.81 m for the director.</string>
+    <string name="handbook_log_yag_example">Adjacent center spacings in the same order are 1.83 / 1.07 / 1.01 / 0.96 / 3.22 m. The outer elements span about 8.09 m. At the band’s lower edge, reflector-to-first-dipole spacing is about 0.085λ, and last-dipole-to-director spacing is about 0.15λ.</string>
+    <string name="handbook_log_yag_adjustment">The dimensions describe a tubing build with scale factor τ ≈ 0.947 and spacing factor σ = 0.05 for the driven cell. If element diameter, mounts or line parameters change, verify the geometry by modelling and measurement.</string>
+    <string name="handbook_log_yag_step_one">Mark element centers on the boom and mount the tubes horizontally and parallel. Check boom strength and its balance on the mast.</string>
+    <string name="handbook_log_yag_step_two">Mount the four split dipoles on insulators. Check continuity along the alternating connections before fitting the balun.</string>
+    <string name="handbook_log_yag_step_three">Secure the coax along the boom and mast. Check SWR across the band, then assess the main-beam direction and rear rejection separately.</string>
+    <string name="handbook_log_yag_limits">The tabulated dimensions give a starting geometry. Height, conductive hardware and surroundings can change the results. The quoted SWR and resistance apply to the published build.</string>
+    <string name="handbook_log_yag_practical">After raising the array, check that rotation neither pulls nor traps the feed line and that the two-wire line clears the metal boom.</string>
+</resources>

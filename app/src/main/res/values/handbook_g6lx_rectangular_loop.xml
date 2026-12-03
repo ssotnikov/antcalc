@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g6lx_rectangular_loop_title">G6LX rectangular loop</string>
+    <string name="handbook_g6lx_rectangular_loop_search">G6LX rectangular full-wave loop oblong upright loop</string>
+    <string name="handbook_g6lx_rectangular_loop_summary">Upright full-wave rectangle with two feed options</string>
+    <string name="handbook_g6lx_rectangular_loop_intro">One wire forms a rectangle that is wider than it is tall. The loop hangs in a vertical plane and its perimeter is close to one wavelength. The feedpoint determines the dominant polarization. The classic G6LX example operated on 80 m.</string>
+    <string name="handbook_g6lx_rectangular_loop_scenarios">Fixed HF operation where a wide span is available but support height is limited. On the fundamental in free space the loop has two main directions normal to its plane. Above ground, check the elevation pattern for the actual installation.</string>
+    <string name="handbook_g6lx_rectangular_loop_frequencies">The G6LX example is for 3.67 MHz on 80 m. The same principle can be used on 40 m and other HF bands after scaling dimensions, checking installation conditions and tuning in place.</string>
+    <string name="handbook_g6lx_rectangular_loop_advantages">Stretching the outline trades installation height for width at the same wire length. Selecting the feedpoint changes the dominant polarization while retaining the same loop shape.</string>
+    <string name="handbook_g6lx_rectangular_loop_drawbacks">A wide clear span is required. The height of the lower wire and nearby conductors affect resonance, impedance and pattern. Very shallow rectangles depart more markedly from square-loop behavior.</string>
+    <string name="handbook_g6lx_rectangular_loop_geometry">Front view. W is width and H is vertical height. Feeding at F in the middle of the lower wire gives predominantly horizontal polarization. The upper wire lies directly above the lower one.</string>
+    <string name="handbook_g6lx_rectangular_loop_connections">The same loop fed at the midpoint of a vertical side. Vertical polarization predominates. Each arrangement has one feed gap at the selected point.</string>
+    <string name="handbook_g6lx_rectangular_loop_feed">Feed the loop as a balanced load. With coax, match the measured impedance and suppress common-mode shield current. Repeat measurements after moving the feedpoint. The G6LX example reports about 115 Ω with bottom feed and used 70 Ω cable with side feed.</string>
+    <string name="handbook_g6lx_rectangular_loop_limits">The dimensions and impedance belong to the G6LX installation. Different ground, height and proportions can change the result materially. The example does not provide a universal shortening coefficient for loops.</string>
+    <string name="handbook_g6lx_rectangular_loop_practical">When comparing feed positions, keep geometry, frequency and feedline routing consistent. Record resonance and measured impedance separately for each configuration.</string>
+    <string name="handbook_g6lx_rectangular_loop_illustration_description">Vertical G6LX rectangular loop with an aspect ratio near 2.3:1 and a feed at the center of the lower wire.</string>
+    <string name="handbook_g6lx_rectangular_loop_pages">Volume 1, § 15.2, pp. 255–256, fig. 15.5 — rectangular full-wave loop and the G6LX example.</string>
+    <string name="handbook_g6lx_rectangular_loop_wikipedia">Wikipedia, “Loop antenna”, Large, self-resonant loop antennas — full-wave loop geometry.</string>
+    <string name="handbook_g6lx_rectangular_loop_cebik">L. B. Cebik, W4RNL. Vertically-Oriented, Horizontally Polarized 1 wl Loops — modeled comparison of shapes and installation heights.</string>
+    <string name="handbook_g6lx_rectangular_loop_dimensions">G6LX example at 3.67 MHz. Width 28.25 m, loop height 12.20 m and perimeter 80.90 m. The lower wire is 3 m above ground, placing the top wire at about 15.20 m.</string>
+    <string name="handbook_g6lx_rectangular_loop_example">For these proportions and a low installation, the starting perimeter estimate is 297/f, with frequency in MHz and result in meters. At 3.67 MHz this is about 80.93 m. Tune the final size for the actual height, wire and ground.</string>
+    <string name="handbook_g6lx_rectangular_loop_results">Width and height are related by P = 2 × (W + H). After changing the proportions, check resonance and impedance even if wire length stays the same.</string>
+    <string name="handbook_g6lx_rectangular_loop_step_one">Choose supports and check lower-wire height and clear span. Prepare wire, insulators, support ropes and extra length for tuning.</string>
+    <string name="handbook_g6lx_rectangular_loop_step_two">Mark the four corners and the chosen feedpoint. Hang the loop in one plane. Relieve strain at the feedpoint and route the feeder away from the loop.</string>
+    <string name="handbook_g6lx_rectangular_loop_step_three">Measure input impedance in the operating position. Adjust resonance with loop length, then verify the match and bandwidth. Repeat tuning for side feed.</string>
+</resources>

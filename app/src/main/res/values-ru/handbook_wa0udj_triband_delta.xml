@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_wa0udj_triband_delta_title">Трехдиапазонная Delta Loop WA0UDJ</string>
+    <string name="handbook_wa0udj_triband_delta_search">трехдиапазонная дельта луп wa0udj grossmann гроссман гамма трапы</string>
+    <string name="handbook_wa0udj_triband_delta_summary">Две треугольные рамки, четыре LC-контура и один фидер</string>
+    <string name="handbook_wa0udj_triband_delta_intro">Направленная антенна Роберта Гроссманна, WA0UDJ. На траверсе стоят две треугольные рамки вершинами вниз. В каждой рамке по два параллельных LC-контура, по одному в каждом верхнем углу. Передний элемент питается от одного коаксиального фидера через три гамма-звена, задний работает как пассивный рефлектор.</string>
+    <string name="handbook_wa0udj_triband_delta_scenarios">Для стационарной направленной КВ-связи на 20, 15 и 10 м с одной антенной и одним фидером. Азимут выбирают поворотом всей траверсы.</string>
+    <string name="handbook_wa0udj_triband_delta_frequencies">20, 15 и 10 м. У образца WA0UDJ минимумы КСВ отмечены около 14,25, 21,30 и 28,60 МГц.</string>
+    <string name="handbook_wa0udj_triband_delta_advantages">Одна пара рамок работает на трех диапазонах. У каждого диапазона свое гамма-звено, поэтому согласование можно подстраивать по отдельности.</string>
+    <string name="handbook_wa0udj_triband_delta_drawbacks">Четыре LC-контура и три гамма-звена требуют настройки. Коррекция одной ветви может изменить КСВ на соседних диапазонах. Рефлектор на 20 м особенно важно проверять по подавлению сзади.</string>
+    <string name="handbook_wa0udj_triband_delta_geometry">Слева передняя рамка. LC-контуры стоят у двух верхних углов, гамма-трубки идут вдоль нижней части наклонных ветвей. Рефлектор имеет два своих LC-контура. Справа вид сверху с указанием направления основного луча.</string>
+    <string name="handbook_wa0udj_triband_delta_connections">От центральной жилы общего фидера идут три ветви. В каждой последовательно включен свой конденсатор перед гамма-трубкой. На схеме показаны только ветви согласования. Экран фидера соединяют с общей точкой внизу излучателя.</string>
+    <string name="handbook_wa0udj_triband_delta_feed">Три гамма-звена настраивают на 20, 15 и 10 м. Емкость каждого подбирают по КСВ на своем диапазоне. Гроссманн использовал отрезки коаксиального кабеля как конденсаторы и подключал все три ветви к одному фидеру.</string>
+    <string name="handbook_wa0udj_triband_delta_limits">КСВ в точках настройки образца WA0UDJ был 1,2–1,4. Автор отмечал менее выраженное подавление сзади на 20 м. Диаграмма и согласование зависят от высоты установки, геометрии и взаимодействия рамок.</string>
+    <string name="handbook_wa0udj_triband_delta_practical">После корректировки емкости одной гамма-ветви пройдите измерением все три диапазона. Для оценки рефлектора измерьте подавление сзади отдельно от КСВ.</string>
+    <string name="handbook_wa0udj_triband_delta_illustration_description">Две рамки Delta Loop WA0UDJ на мачте на альпийском склоне</string>
+    <string name="handbook_wa0udj_triband_delta_pages">Том 1, § 18.7.2, с. 317–318, рис. 18.34</string>
+    <string name="handbook_wa0udj_triband_delta_wikipedia">Википедия, «Delta-Schleife» — устройство треугольной рамки</string>
+    <string name="handbook_wa0udj_triband_delta_grossmann_qst">Robert E. Grossmann, WA0UDJ. Triband Delta-Loop Beam. QST, декабрь 1969 г., с. 52–53 — исходная схема и измерения</string>
+    <string name="handbook_wa0udj_triband_delta_mccoy_qst">Lewis G. McCoy, W1ICP. The Delta Loop Beam On 15. QST, январь 1969 г., с. 29–31 — механическая основа</string>
+    <string name="handbook_wa0udj_triband_delta_dimensions">Механическая основа — двухэлементная Delta Loop на 15 м. Номинальный нижний угол — 75°, разнос рамок 2,50–3,00 м. В исходной 15-метровой конструкции Маккоя разнос составлял около 2,74 м.</string>
+    <string name="handbook_wa0udj_triband_delta_example">До включения в рамку контуры излучателя настраивают на 15,00 и 28,80 МГц. Для рефлектора ориентиры около 14,55 и 27,90 МГц. Это частоты отдельно измеренных контуров.</string>
+    <string name="handbook_wa0udj_triband_delta_results">В описании Гроссманна катушка для 20 м имеет семь витков, для 10 м — четыре, диаметр намотки около 32 мм. Разброс паразитной емкости и индуктивности учитывают при измерении готового узла.</string>
+    <string name="handbook_wa0udj_triband_delta_step_one">Соберите две рамки и установите их на траверсу. Изготовьте по два LC-контура для каждого элемента. Настройте их отдельно и закрепите у верхних углов.</string>
+    <string name="handbook_wa0udj_triband_delta_step_two">Подключите три гамма-звена к общему фидеру через отдельные конденсаторы. Подберите емкости на рабочих частотах, затем повторите измерения на всех трех диапазонах.</string>
+    <string name="handbook_wa0udj_triband_delta_step_three">На рабочей высоте проверьте КСВ и сравните уровни спереди и сзади. После окончательной настройки защитите контуры и вводы от влаги.</string>
+</resources>

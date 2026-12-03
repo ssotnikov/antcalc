@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_four_element_quad_title">Four-element three-band quad</string>
+    <string name="handbook_four_element_quad_search">quad cubical four-element 4 element three band two directors 20 15 10</string>
+    <string name="handbook_four_element_quad_summary">A reflector, a driven loop and two directors on each of three bands</string>
+    <string name="handbook_four_element_quad_illustration_description">Four-element quad against the Sierra de Gredos, with four groups of nested diamonds on one boom.</string>
+    <string name="handbook_four_element_quad_intro">Directional antenna for 20, 15 and 10 m. Its boom carries four groups of loops: reflectors, driven elements and two groups of directors. Each group has three nested wire diamonds, one for each band, making twelve loops. The main beam points along the boom toward the directors.</string>
+    <string name="handbook_four_element_quad_scenarios">For fixed long-distance HF operation, with space for a rotating mast, a nine-meter boom and clearance for the outer loops as the antenna turns.</string>
+    <string name="handbook_four_element_quad_frequencies">The 20, 15 and 10 m amateur bands, near 14, 21 and 28 MHz. The bottom vertex is used as the feed point for predominantly horizontal polarization.</string>
+    <string name="handbook_four_element_quad_advantages">Two parasitic directors reinforce radiation in the chosen direction. Three full-size antenna systems share one boom, with a separate feed point for each band.</string>
+    <string name="handbook_four_element_quad_drawbacks">The boom and outer loops contribute substantial wind load. Equal spacing in meters corresponds to different fractions of a wavelength on each band. Matching on 10 m needs particular attention.</string>
+    <string name="handbook_four_element_quad_pages">Volume 1, § 18.9.4, pp. 332–334, fig. 18.56, table 18.6.</string>
+    <string name="handbook_four_element_quad_wikipedia">Wikipedia, “Quad antenna,” parasitic elements, polarization and bandwidth</string>
+    <string name="handbook_four_element_quad_geometry">From rear to front: R is the reflector group, S the driven group, and D1 and D2 the directors. The outer loops are for 20 m, the middle loops for 15 m, and the inner loops for 10 m. All three feed points are in group S. The arrow shows the main beam direction.</string>
+    <string name="handbook_four_element_quad_connections">Primary feed configuration. On 20 and 15 m, 50 Ω coax goes straight to the driven loop. On 10 m, insert a 75 Ω coax section one electrical quarter wavelength long between the loop and the 50 Ω feed line. The three lines are shown separately.</string>
+    <string name="handbook_four_element_quad_feed">The 10 m section is reported at about 110 Ω. For a nearly resistive load, a 75 Ω section transforms 110 Ω to about 51 Ω. A 75 Ω line is also described as an option for 15 m. Use measured impedance to select the feed arrangement.</string>
+    <string name="handbook_four_element_quad_dimensions">Boom length: 9.15 m. Adjacent groups are 3.05 m apart. Longest diagonal spreader: 7.80 m. The common spacing is approximately 0.14 / 0.21 / 0.28 wavelengths on 20 / 15 / 10 m.</string>
+    <string name="handbook_four_element_quad_example">Example for 20 / 15 / 10 m. Reflector perimeters: 21.98 / 14.83 / 10.88 m. Driven-loop perimeters: 21.37 / 14.43 / 10.58 m. Each of the two directors has a perimeter of 21.06 / 14.12 / 10.24 m on its respective band.</string>
+    <string name="handbook_four_element_quad_adjustment">Transformer example at 28.3 MHz: with a velocity factor of 0.66, the coax length is about 1.75 m. Refine the cut length using the actual velocity factor and allowing for the connection sections.</string>
+    <string name="handbook_four_element_quad_step_one">Mark four positions on the boom. Assemble the spreader hubs at ground level and align each group so its three loops share one plane.</string>
+    <string name="handbook_four_element_quad_step_two">Secure each group from the outer loop inward. Leave feed points on the driven loops only. Fasten the coax to the supports, boom and mast.</string>
+    <string name="handbook_four_element_quad_step_three">Measure SWR and impedance for each section after installation. On 10 m, check both the loop impedance and the result with the transformer fitted. After changing one section, repeat measurements on all three bands.</string>
+    <string name="handbook_four_element_quad_limits">About 8 dBd is an estimate for the documented geometry. Bandwidth and pattern depend on dimensions, coupling, mounting height and surroundings. SWR alone does not establish gain or front-to-back ratio.</string>
+    <string name="handbook_four_element_quad_practical">Before raising the antenna, check the balance at the rotator and clearance for every loop. Label both ends of each feed line to identify its band during measurement.</string>
+</resources>

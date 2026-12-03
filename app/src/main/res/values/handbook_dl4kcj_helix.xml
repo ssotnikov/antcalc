@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl4kcj_helix_title">DL4KCJ shortwave helical vertical</string>
+    <string name="handbook_dl4kcj_helix_search">dl4kcj dc8az bensch hf helix vertical normal mode shortened 20 15 meter</string>
+    <string name="handbook_dl4kcj_helix_summary">Short vertical helix with a base matching network</string>
+    <string name="handbook_dl4kcj_helix_illustration_description">Slender upright tube housing the helix, matching box beneath it and elongated coaxial feed loop.</string>
+    <string name="handbook_dl4kcj_helix_intro">Helmut Bensch, DL4KCJ, formerly DC8AZ, placed a wire helix inside a narrow plastic tube. On 20 m it acts as a shortened half-wave radiator. It is fed from below through an LC network. This layout uses no separate radials. The coax routing forms part of the antenna arrangement.</string>
+    <string name="handbook_dl4kcj_helix_scenarios">Vertically polarized HF operation at sites with limited room for a full-size wire antenna. Allow clear vertical space for the radiator and chosen feed-line arrangement.</string>
+    <string name="handbook_dl4kcj_helix_frequencies">The main example uses a 2 m tube for the 20 and 15 m bands. A separate 80 and 40 m layout uses a winding on a fiberglass fishing pole and a switched matching network.</string>
+    <string name="handbook_dl4kcj_helix_advantages">The slender radiator fits inside a protective tube. Variable L and C allow the match to be adjusted after installation.</string>
+    <string name="handbook_dl4kcj_helix_drawbacks">Matching depends on the installation and coax routing. Widely separated bands require switching the tuning components.</string>
+    <string name="handbook_dl4kcj_helix_pages">Volume 1, § 19.10.1, pp. 412–413, figs. 19.85–19.87</string>
+    <string name="handbook_dl4kcj_helix_artwork_caption">The 20 and 15 m version is shown. A plastic tube protects the helix. The black feed line forms an elongated loop below the matching unit.</string>
+    <string name="handbook_dl4kcj_helix_wikipedia">Wikipedia, “Helical antenna,” normal-mode helical antennas</string>
+    <string name="handbook_dl4kcj_helix_publication">Helmut Bensch, DL4KCJ. Mini-Strahler für KW. Funkschau, no. 24, 1986, pp. 71–74</string>
+    <string name="handbook_dl4kcj_helix_geometry">A is the matching unit and F is the coax to the station. A single continuous cable descends from the unit, bends around the bottom and rises to the side exit. The diagram marks the λ/2 and λ/4 reference spans of the vertical runs.</string>
+    <string name="handbook_dl4kcj_helix_connections">One matching arrangement. H is the helix, L the adjustable inductance and C the variable capacitance. The two lower terminals connect to the 50 Ω feed line. The drawing shows the electrical connections; choose component values and package the network for the actual build.</string>
+    <string name="handbook_dl4kcj_helix_feed">The published half-wave example gives an impedance reference around 350 Ω. A base LC network matches the radiator to 50 Ω coax. The elongated coax loop is used to control outer-surface current. Another documented option uses a choke made from 3.6 m of coax, about half a wavelength along the feed from the matching unit.</string>
+    <string name="handbook_dl4kcj_helix_dimensions">For 20 and 15 m: 170 turns of 2 mm silver-plated copper wire wound on a 20 mm former. Stretch the helix inside a 2 m PG21 plastic tube and secure both ends.</string>
+    <string name="handbook_dl4kcj_helix_example">At 14.2 MHz the free-space wavelength is about 21.1 m. The λ/2 and λ/4 feed-routing reference spans are therefore roughly 10.6 and 5.3 m. These are feed-routing dimensions. The helix tube is 2 m long.</string>
+    <string name="handbook_dl4kcj_helix_adjustment">The separate 80 and 40 m version uses a fiberglass fishing pole and a 1 m aluminum tip 4–6 mm in diameter. Adjust the 40 m match first, then the 80 m match.</string>
+    <string name="handbook_dl4kcj_helix_step_one">Wind the helix on a former, distribute it inside the protective tube and secure both ends. Mount the tube upright with the matching unit directly below it.</string>
+    <string name="handbook_dl4kcj_helix_step_two">Route the coax in the intended configuration. For the loop layout, check that the cable runs continuously from the box down through the bend and back up to the lateral exit.</string>
+    <string name="handbook_dl4kcj_helix_step_three">Tune the LC network by measurement in the operating position. Check SWR over the intended range. Repeat after changing the height, cable routing or antenna position.</string>
+    <string name="handbook_dl4kcj_helix_limits">Impedance and matching depend on geometry, ground and surroundings. Dimensions for one build need verification before use on another band. This short HF helix radiates predominantly to the sides of its axis.</string>
+    <string name="handbook_dl4kcj_helix_practical">After tuning, secure the feed line and helix ends and weatherproof the matching unit. Record the adjustment settings for each operating band.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_la1ei_title">LA1EI switched vertical antenna</string>
+    <string name="handbook_la1ei_search">la1ei petter braekken switched remote vertical three coax feed lines 80 40 20 gamma match</string>
+    <string name="handbook_la1ei_summary">A 13 m whip and three tuned coax lines for 80, 40 and 20 m</string>
+    <string name="handbook_la1ei_illustration_description">A vertical whip on a base insulator by a Norwegian fjord. A covered cable duct leads from the matching enclosure to the radio cabin.</string>
+    <string name="handbook_la1ei_intro">A 13 m vertical radiator operates on 80, 40 and 20 m using three coaxial lines of equal electrical length. At the base the 80 m line connects to a gamma feed, the 40 m line through a capacitor and the 20 m line through a coil. The selector is beside the transceiver.</string>
+    <string name="handbook_la1ei_scenarios">For fixed HF stations where the antenna is away from the radio and switching indoors is convenient. Provide a shared route for three feed lines from the base to the selector.</string>
+    <string name="handbook_la1ei_frequencies">80, 40 and 20 m. The example uses nominal frequencies of 3.5, 7 and 14 MHz. At these frequencies 14 m of coax with a velocity factor of 0.66 is close to a quarter, half and full wavelength respectively.</string>
+    <string name="handbook_la1ei_advantages">All band switching takes place beside the radio. Only passive matching components and cable connections remain at the base.</string>
+    <string name="handbook_la1ei_drawbacks">Requires three coaxial runs and a multi-pole switch. SWR depends on cable lengths, velocity factor and the termination of the unused lines.</string>
+    <string name="handbook_la1ei_pages">Volume 1, § 19.5.2, pp. 385–386, fig. 19.53</string>
+    <string name="handbook_la1ei_article">Pat Hawker, G3VA. “Technical Topics,” Radio Communication, March 1971, p. 178, fig. 4. Design by Petter Braekken, LA1EI.</string>
+    <string name="handbook_la1ei_wikipedia">Wikipedia, “Transmission line,” quarter-wave and half-wave lines</string>
+    <string name="handbook_la1ei_geometry">A is the whip on a base insulator. The upper 80 m line goes to the gamma feed. The middle 40 m line connects through C and the bottom 20 m line through L. All three shields share the RF ground at the antenna base.</string>
+    <string name="handbook_la1ei_connections">The closed contacts of S are shown in the 80 m setting. Only the 80 m line feeds F. The other two center conductors are shorted to the shields at the station end. In the 40 and 20 m settings, the selector feeds the selected line and leaves the unused centers open at the station end.</string>
+    <string name="handbook_la1ei_feed">With a single section about 14 m long, a station-end short on 80 m presents a high impedance at the antenna end of an unused line. On 40 and 20 m an open station end gives high impedance. This reduces interaction from the unused lines at the specified electrical lengths.</string>
+    <string name="handbook_la1ei_dimensions">The radiator is 13 m long. The diagram shows about 0.20 m between the gamma conductor and the radiator, with the jumper about 0.70 m above the lower end of the base insulator. Starting values are about 90 pF for C and 2.8 µH for L.</string>
+    <string name="handbook_la1ei_example">Cable example. A quarter wavelength at 3.5 MHz with a velocity factor of 0.66 is 14.13 m. One section is rounded to 14 m in the published design. Verify the electrical length of all three cables including connectors.</string>
+    <string name="handbook_la1ei_adjustment">The schematic labels the output to the station as 75 Ω. Actual impedance depends on band and line length. For a 50 Ω transceiver, measure station-end impedance on all three bands.</string>
+    <string name="handbook_la1ei_step_one">Mount the whip on its base insulator. Assemble the gamma feed and the capacitor and coil branches. Bond the line shields at the common ground terminal.</string>
+    <string name="handbook_la1ei_step_two">Prepare three lines of equal electrical length, label both ends and wire them to the multi-pole selector. Check the switch shorts and opens with a meter before connecting the transceiver.</string>
+    <string name="handbook_la1ei_step_three">Connect an analyzer at the station end. Measure impedance and SWR in every switch position. Repeat after changing cable length, the gamma feed or component values.</string>
+    <string name="handbook_la1ei_limits">An even number of 14 m sections is close to a multiple of a half wavelength on 80 m. A short will then also appear as a short at the antenna end. Verify the unused-line termination for the chosen length.</string>
+    <string name="handbook_la1ei_practical">Use cables with the same velocity factor. Keep the contact diagram beside the selector. Switch bands with the transmitter unkeyed.</string>
+</resources>
