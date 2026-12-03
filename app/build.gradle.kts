@@ -93,7 +93,7 @@ tasks.register("writeReleaseDependencyInventory") {
         val modules = configurations.getByName(classpath).incoming.resolutionResult.allComponents
             .mapNotNull { it.id as? org.gradle.api.artifacts.component.ModuleComponentIdentifier }
             .map { "${it.group}:${it.module}:${it.version}" }.sorted()
-        val nativeComponents = listOf("OpenNEC:2.4.3 (MIT, c51b6e0af2808279b3295b447966d4434f910add)")
+        val nativeComponents = listOf("OpenNEC:2.5.0 (MIT, 9bacb4c536fa3b8a9c07c16b85998d3902d321a9)")
         output.get().asFile.apply {
             parentFile.mkdirs()
             writeText((modules + nativeComponents).sorted().joinToString("\n", postfix = "\n"))

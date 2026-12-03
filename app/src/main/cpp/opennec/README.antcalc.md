@@ -1,9 +1,9 @@
-# OpenNEC 2.4.3
+# OpenNEC 2.5.0
 
-Source [v.2.4.3](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.4.3),
-revision `c51b6e0af2808279b3295b447966d4434f910add`.
-The SHA-256 of the upstream tag ZIP is
-`a2b2bb5f855ae71799db7d2a09262a9781a62ae3d602341c1e3307c8d2feebca`.
+Source [v.2.5.0](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.0),
+revision `9bacb4c536fa3b8a9c07c16b85998d3902d321a9`.
+The SHA-256 of the GitHub source ZIP for this revision is
+`013b9721ff82920a09e5b4642e15f37f288ca122e9c1be1844553e5a6ac3bf2a`.
 
 This directory contains the upstream C library sources and headers under
 `src/`, along with the unmodified `LICENSE`. The upstream console entry point

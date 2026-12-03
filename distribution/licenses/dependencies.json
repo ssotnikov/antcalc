@@ -4,9 +4,9 @@
   "nativeComponents": [
     {
       "name": "OpenNEC",
-      "version": "2.4.3",
-      "revision": "c51b6e0af2808279b3295b447966d4434f910add",
-      "source": "https://github.com/maurymarkowitz/OpenNEC/tree/v.2.4.3",
+      "version": "2.5.0",
+      "revision": "9bacb4c536fa3b8a9c07c16b85998d3902d321a9",
+      "source": "https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.0",
       "spdx": "MIT"
     }
   ],

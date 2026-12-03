@@ -98,11 +98,11 @@ class YagiScalingDraftTest {
         val lengths = analytic.elements.map { it.length * 1.02 }
         val saved = draft.snapshot(analytic, lengths)
         assertEquals(2, saved.revision)
-        assertEquals(20403, saved.appliedNecVersion())
+        assertEquals(20500, saved.appliedNecVersion())
         val reopened = checkNotNull(YagiScalingDraft.restore(saved))
         val restored = checkNotNull(reopened.result())
         assertEquals(lengths, saved.appliedNecLengths(restored))
-        for (version in listOf(20401, 20402)) {
+        for (version in listOf(20401, 20402, 20403)) {
             val legacy = draft.snapshot(analytic, lengths, version)
             val legacyResult = checkNotNull(YagiScalingDraft.restore(legacy)?.result())
             assertEquals(version, legacy.appliedNecVersion())

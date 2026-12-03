@@ -30,9 +30,11 @@ class WebSourcesTest {
 
     @Test fun necExamplesUseOnlyTheirExactReferences() {
         assertEquals(NGSOLVE_PML_SOURCE, validatedSourceAddress(NGSOLVE_PML_SOURCE))
-        assertEquals(ARCHIVED_OPENNEC_SOURCE, validatedSourceAddress(ARCHIVED_OPENNEC_SOURCE))
+        for (source in archivedOpenNecSources) {
+            assertEquals(source, validatedSourceAddress(source))
+            assertNull(validatedSourceAddress(source.replace("https://", "http://")))
+        }
         assertNull(validatedSourceAddress("$NGSOLVE_PML_SOURCE?other=true"))
-        assertNull(validatedSourceAddress(ARCHIVED_OPENNEC_SOURCE.replace("https://", "http://")))
     }
 
     @Test fun necLinksPermitOnlyTheApprovedAddresses() {
