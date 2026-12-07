@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_elk_2m440l5_title">Elk 2M/440L5 dual-band log-periodic antenna</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_search">elk 2m/440l5 2m440l5 2m-440l5 log periodic lpda 2 m 70 cm satellites direction finding</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_summary">Five element pairs and one feeder for 2 m and 70 cm</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_illustration_description">Elk 2M/440L5 with five transverse element pairs, two black boom rails, a light-coloured handle and a feeder at the short-element end.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_intro">Five pairs of aluminium half-elements are mounted on two parallel conducting boom rails. Element length increases from front to rear. The rails form a two-wire line, and successive pairs swap feed sides. The antenna points towards its short elements and is linearly polarized.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_scenarios">Portable amateur satellite operation, terrestrial point-to-point communication and direction finding. For satellite operation, rolling the boom helps align polarization for a stronger signal.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_frequencies">The specified amateur bands are 2 m and 70 cm. Choose receive and transmit frequencies for the intended satellite channel.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_advantages">The common feed simplifies connection to a dual-band radio with one antenna port. Removable, colour-coded half-elements make the antenna easier to assemble and carry.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_drawbacks">The antenna must be aimed at the satellite. Coax routing and nearby metal affect VSWR and the pattern. Radios with separate VHF and UHF ports may require an external diplexer.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_pages">Volume 2, § 26.6, pp. 155–156, figures 26.40–26.41: log-periodic dipole arrays. See the manufacturer for the Elk version.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_wikipedia">Wikipedia, “Log-periodic antenna”: feed line and beam direction</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_product">Elk Antennas: model, connectors and pointing direction</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_install">Elk Antennas: element colour order</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_datasheet">Elk Antennas: coax routing options</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_photo">Hams in Space: photograph of the portable antenna</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_caption">Portable Black Beauty version. The fed end is on the right, at the shortest pair.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_geometry">The top view shows two conducting boom rails and five element pairs. The arrow marks the main beam direction. From the front feed connector, the marking order is shortest unmarked pair, white, yellow, green and red.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_feed">One 50-ohm coaxial feeder connects at the front. Elk offers SO‑239 or N female connectors. A right-angle adapter and cable ties can be used to route the cable along the booms. Measure VSWR with the feeder in place.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_formula">The boom assembly is about 610 mm long. Install the detachable elements in pairs using the manufacturer’s markings.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_example">The portable insulating handle is offset from the booms. With a fixed mount, retain clearance between the elements and the metal support.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_one">Sort the half-elements into pairs and install them in colour-code order starting at the connector. Check that the threaded joints are snug.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_two">Connect the feeder at the front and secure it with enough slack to turn the antenna. Keep it clear of the element tips.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_three">Measure VSWR at the working frequencies in both bands. When aiming, point the connector end towards the satellite.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_limits">Element placement and coax routing affect performance. On reassembly, retain the factory end caps and follow the marked order.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_practical">If the received signal drops during a pass, recheck pointing, then roll the antenna and compare signal levels.</string>
+</resources>

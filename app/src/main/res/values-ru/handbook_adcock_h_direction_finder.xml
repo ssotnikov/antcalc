@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_adcock_h_direction_finder_title">Пеленгаторная антенна Эдкока (H-Adcock)</string>
+    <string name="handbook_adcock_h_direction_finder_search">эдкок адкок антенна с противофазными вибраторами судовой пеленгатор пеленгация</string>
+    <string name="handbook_adcock_h_direction_finder_summary">Четыре вертикальных диполя в двух разностных парах</string>
+    <string name="handbook_adcock_h_direction_finder_illustration_description">Четыре вертикальных диполя на концах двух взаимно перпендикулярных траверс судовой мачты.</string>
+    <string name="handbook_adcock_h_direction_finder_intro">Четыре одинаковых вертикальных диполя расположены вокруг общей опоры. Сигналы двух противоположных диполей вычитаются. Вторую разностную пару поворачивают на 90° относительно первой. По двум выходам пеленгатор определяет направление прихода сигнала.</string>
+    <string name="handbook_adcock_h_direction_finder_scenarios">Судовая и береговая пеленгация радиомаяков и других источников сигнала с вертикальной поляризацией. На судне одну ось обычно устанавливают вдоль корпуса, вторую — поперек.</string>
+    <string name="handbook_adcock_h_direction_finder_frequencies">УКВ и ДМВ, в зависимости от исполнения. Для рассмотренного в книге H-Adcock приведен пример 225–400 МГц. У серийного RDF Products DFA-1333B1 заявлено 108–520 МГц для всей приемной системы антенны.</string>
+    <string name="handbook_adcock_h_direction_finder_advantages">Вертикальные элементы и симметричный подвод уменьшают отклик на горизонтальную компоненту поля. Две пары дают независимые каналы для оценки азимута.</string>
+    <string name="handbook_adcock_h_direction_finder_drawbacks">Разный уровень или фаза каналов смещают отсчет. Металлические конструкции рядом с антенной меняют отклик. При слишком большом разнесении элементов диаграмма усложняется.</string>
+    <string name="handbook_adcock_h_direction_finder_pages">Том 2, § 35.2, с. 338, «Антенна с противофазными вибраторами»</string>
+    <string name="handbook_adcock_h_direction_finder_wikipedia">Википедия, «Adcock antenna», две разностные пары и происхождение конструкции</string>
+    <string name="handbook_adcock_h_direction_finder_patent">Патент US4636796A, рис. 6, судовая рама с четырьмя диполями</string>
+    <string name="handbook_adcock_h_direction_finder_an006">RDF Products AN-006, рис. 6, фотография H-Adcock на мачте</string>
+    <string name="handbook_adcock_h_direction_finder_rdf">RDF Products DFA-1333B1, фото и паспортные данные</string>
+    <string name="handbook_adcock_h_direction_finder_caption">Показано мачтовое исполнение. Каждый из четырех диполей состоит из верхнего и нижнего плеча, разделенных в точке крепления.</string>
+    <string name="handbook_adcock_h_direction_finder_geometry">Слева вид сверху: четыре точки образуют две ортогональные пары, в каждой объединяются противоположные элементы. Справа показан узел на мачте и зазор питания между плечами каждого диполя. Размеры условны.</string>
+    <string name="handbook_adcock_h_direction_finder_feed">От каждого диполя сигнал идет в распределительный узел. В нем получают две разности, по одной на каждую ось. Для различения противоположных направлений классический вариант использует отдельный опорный сигнал. В некоторых системах его получают из суммы сигналов элементов.</string>
+    <string name="handbook_adcock_h_direction_finder_formula">На 400 МГц длина волны в свободном пространстве около 0,75 м. Четверть волны — около 0,187 м. В примере это ориентир для разноса между противоположными элементами одной пары.</string>
+    <string name="handbook_adcock_h_direction_finder_example">Длину диполей и разнос пар выбирают по рабочей полосе и приемному тракту. В судовом патенте US4636796A предпочтительный разнос пары — не больше четверти волны. У других конструкций критерий следует сверять с документацией.</string>
+    <string name="handbook_adcock_h_direction_finder_step_one">Ориентируют раму по продольной и поперечной осям. Проверяют симметрию креплений и одинаковую высоту четырех диполей.</string>
+    <string name="handbook_adcock_h_direction_finder_step_two">Проверяют полярность и баланс двух разностных каналов. Сверяют их опорную ориентацию с корпусом судна.</string>
+    <string name="handbook_adcock_h_direction_finder_step_three">Сверяют пеленги с передатчиками известных направлений и определяют монтажные поправки.</string>
+    <string name="handbook_adcock_h_direction_finder_limits">На рисунке показан дипольный вариант H-Adcock. Конкретную точность определяют приемник, симметрия антенны и влияние места установки.</string>
+    <string name="handbook_adcock_h_direction_finder_practical">H-Adcock можно установить на отдельной мачте. Есть также U-Adcock с вертикальными монополями, для которого условия ВЧ-противовеса задает сама конструкция.</string>
+</resources>

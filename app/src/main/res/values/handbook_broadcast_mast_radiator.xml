@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_broadcast_mast_radiator_title">Base-insulated broadcast mast radiator</string>
+    <string name="handbook_broadcast_mast_radiator_summary">Base-fed vertical radiator with buried ground radials</string>
+    <string name="handbook_broadcast_mast_radiator_search">broadcast mast radiator tower monopole base feed insulator LF MF AM WSM Blaw-Knox</string>
+    <string name="handbook_broadcast_mast_radiator_illustration_description">A diamond-shaped Blaw-Knox mast. Guy wires run from the wide section to ground anchors, and the insulated base sits inside a brick enclosure.</string>
+    <string name="handbook_broadcast_mast_radiator_intro">The steel mast itself is the vertical radiator. Base insulators electrically separate it from the earth. The transmitter feeds the mast against a system of buried ground radials through a matching network. The radials carry RF return current.</string>
+    <string name="handbook_broadcast_mast_radiator_pages">Volume 2, § 34.1.1, pp. 324–326, figs. 34.1–34.2</string>
+    <string name="handbook_broadcast_mast_radiator_wikipedia">Wikipedia, “Blaw-Knox tower”, structural design and historical examples.</string>
+    <string name="handbook_broadcast_mast_radiator_geometry">Left: side view of the mast and guys. Right: enlarged base. The matching network connects to the mast above two base insulators. The lower lines show the buried radial system. Only a few of its conductors appear in the drawing.</string>
+    <string name="handbook_broadcast_mast_radiator_register">National Park Service, WSM complex documentation, mast dimensions, base and guys.</string>
+    <string name="handbook_broadcast_mast_radiator_wsm">WSM Radio, transmitter history and the 650 kHz frequency.</string>
+    <string name="handbook_broadcast_mast_radiator_photo">Garrett A. Wollman, photograph of the WSM mast and transmitter building, Wikimedia Commons.</string>
+    <string name="handbook_broadcast_mast_radiator_scenarios">Single-mast longwave and medium-wave broadcasting stations. Vertical polarization supports ground-wave propagation. Over ground with similar properties in all directions, a single mast produces an approximately omnidirectional horizontal pattern.</string>
+    <string name="handbook_broadcast_mast_radiator_frequencies">Longwave and medium-wave broadcasting. A concrete example is WSM in Tennessee on 650 kHz. Its diamond-shaped Blaw-Knox mast was installed in 1932 and later shortened to about 246 m.</string>
+    <string name="handbook_broadcast_mast_radiator_advantages">The mast carries the structural load and acts as the radiator. Base feed places the matching network near ground level. An extensive radial system reduces ground loss.</string>
+    <string name="handbook_broadcast_mast_radiator_drawbacks">Guy wires and radials require a large site, and the base needs a mechanically strong insulator and a protected feed area. At night, sky wave can combine with ground wave and cause fading. Mast height affects the vertical pattern.</string>
+    <string name="handbook_broadcast_mast_radiator_feed">The matching network connects between the mast above the insulators and the radial system. WSM houses its matching equipment in a separate building near the base. Insulating sections divide the guy wires to keep them from acting as long conductors at the operating frequency.</string>
+    <string name="handbook_broadcast_mast_radiator_limits">The base drawing explains the electrical connections. Site dimensions and electrical characteristics are specific to each project. The illustration depicts the WSM mast structure with a representative setting.</string>
+    <string name="handbook_broadcast_mast_radiator_practical">At WSM a brick enclosure restricts access to the base and its two porcelain insulators. The schematic omits the enclosure to show the insulators and feedpoint.</string>
+    <string name="handbook_broadcast_mast_radiator_formula">The free-space wavelength at 650 kHz is about 461 m. The 246 m height is about 0.53λ as a geometrical ratio. Actual current distribution also depends on the mast shape, matching and ground.</string>
+    <string name="handbook_broadcast_mast_radiator_example">WSM has eight guys attached at the same height, at the widest section. Their anchors surround the mast at a radius of about 140 m. The current distribution with height dominates the radiation of a single mast. The Blaw-Knox profile primarily describes its structure.</string>
+    <string name="handbook_broadcast_mast_radiator_step_one">Establish the operating frequency, electrical height and required vertical pattern.</string>
+    <string name="handbook_broadcast_mast_radiator_step_two">Design the structure, insulated base and radial system for the ground and site conditions.</string>
+    <string name="handbook_broadcast_mast_radiator_step_three">After installation, measure feedpoint impedance and tune the matching network. Verify the pattern and field strength for the installed antenna.</string>
+</resources>

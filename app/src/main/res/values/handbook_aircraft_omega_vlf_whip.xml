@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_omega_vlf_whip_title">Airborne OMEGA whip antenna</string>
+    <string name="handbook_aircraft_omega_vlf_whip_search">omega VLF airborne navigation aircraft active whip E-field 10 14 kHz</string>
+    <string name="handbook_aircraft_omega_vlf_whip_summary">Active vertical whip for very-low-frequency reception</string>
+    <string name="handbook_aircraft_omega_vlf_whip_illustration_description">A vertical whip is mounted on an insulator in a metal panel. A preamplifier and connected coax are below the panel.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_intro">An active vertical whip senses the electric field of the ground-based OMEGA stations. The short conductor connects to a high-impedance preamplifier near its base, and the metal skin provides the electrical reference. The airborne receiver compared station signal phases to determine position.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_scenarios">Historical long-range aircraft navigation using VLF ground stations. The OMEGA network ceased operation on September 30, 1997.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_frequencies">Very low frequency (VLF). The historical airborne OMEGA receiver standard specified 10.2–13.6 kHz.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_advantages">A short whip and an active input allowed reception at wavelengths of tens of kilometers. A base-mounted preamplifier isolated the high-impedance input from cable capacitance.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_drawbacks">An electric-field antenna is susceptible to aircraft electrical noise and static discharge, including precipitation static.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_pages">Volume 2, § 35.3.3, p. 342, OMEGA subsection</string>
+    <string name="handbook_aircraft_omega_vlf_whip_wikipedia">Wikipedia, “Omega (navigation system)”, operating principle and history</string>
+    <string name="handbook_aircraft_omega_vlf_whip_catalog">NASA archive, Figs. 2–4, OMEGA/VLF whip and preamplifiers</string>
+    <string name="handbook_aircraft_omega_vlf_whip_drawing">FAA AC 20-101C, historical OMEGA/VLF guidance</string>
+    <string name="handbook_aircraft_omega_vlf_whip_faa">FAA, historical equipment band and OMEGA shutdown date</string>
+    <string name="handbook_aircraft_omega_vlf_whip_caption">An illustrative whip antenna on a test bench. The preamplifier and coax feed are visible beneath the metal panel.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_geometry">The vertical whip stands above the panel. An insulated feedthrough connects it to the preamplifier below. A coaxial line runs from that block to the receiver.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_feed">The whip connects to a high-impedance input near the feedthrough. The preamplifier sends its output to the receiver over coax. One published design also supplied preamplifier power over that cable.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_formula">Free-space wavelength is about 29.4 km at 10.2 kHz and 22.0 km at 13.6 kHz. These figures show how small an airborne whip is relative to the wavelength.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_example">Reception depends on the whip, high-impedance input and airframe working together. A resonant quarter-wave whip would be impractically large.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_one">Identify where the high-impedance input is located and how it connects to the whip.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_two">Trace the signal connection and how the preamplifier is powered in the receiver documentation.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_three">A museum or teaching bench can use a local test signal to study the receiver chain.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_limits">This card documents historical receiving equipment and the active whip principle. The navigation network has been decommissioned.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_practical">OMEGA/VLF equipment also used magnetic-field antennas, in part because they were less sensitive to aircraft precipitation static.</string>
+</resources>

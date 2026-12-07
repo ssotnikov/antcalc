@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_inmarsat_beam_isd700_title">Beam ISD700 directional Inmarsat and GPS antenna</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_search">beam isd700 isd 700 inmarsat gsps isatdock oceana gps fixed directional azimuth elevation</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_summary">Fixed Inmarsat GSPS antenna with a separate GPS port</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_illustration_description">A tilted white Beam ISD700 radome on a black swivel bracket, with two cables connected underneath.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_intro">The Beam ISD700 is a passive directional antenna for a fixed Inmarsat GSPS terminal, with a separate GPS L1 receive path. A white radome sits on an adjustable bracket. During installation, its azimuth and tilt are set for the selected geostationary Inmarsat satellite and locked in place.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_scenarios">Fixed satellite communications at a land site. The outdoor antenna is placed with a clear view of the required sector of sky, while the compatible Beam IsatDock or Oceana terminal can be inside the building.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_frequencies">Main Inmarsat bands: receive 1525–1559 MHz, transmit 1626.5–1660.5 MHz. The manufacturer also lists extended receive at 1518–1525 MHz and transmit at 1668–1675 MHz. The GPS L1 path is centered at 1575.42 MHz.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_advantages">The adjustable bracket can set and lock the pointing direction. The Inmarsat and GPS ports are accessible at the base, allowing separate cable paths to the fixed terminal.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_drawbacks">The antenna must be pointed accurately, with a clear sector free of terrain and buildings. The manufacturer specifies fixed land installations. Connection requires compatible Beam passive cable kits.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_pages">Volume 2, § 29.5.1, pp. 227–229: general background on pointing satellite antennas.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_wikipedia">Wikipedia, “Geostationary orbit”: apparent position of a geostationary satellite</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_product">Beam Communications, ISD700: product photograph and specifications</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_install">Beam Communications, ISD700 guide, p. 2: mounting and tilt</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_datasheet">Beam Communications, ISD700 brochure: applications and supplied hardware</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_caption">Illustrative land installation on a horizontal base. The pivot lets the antenna point toward the satellite, and both cables connect underneath.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_geometry">The diagram shows the tilted radome, pivot and fixed mounting base. Two schematic connections sit beneath the housing. The arrow shows the pointing direction toward the satellite.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_feed">Two SMA jacks are located at the base: GSPS for Inmarsat receive and transmit, and GPS for navigation reception. Nominal RF impedance is 50 ohms. Select the connection and cable using the terminal manual.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_formula">The manufacturer lists antenna assembly dimensions of about 231 × 142 × 142 mm and mass of about 0.9 kg. The installation guide shows flat-surface, wall and pole options.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_example">Free-space wavelength near the center of the main Inmarsat bands is about 194 mm on receive and 182 mm on transmit.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_one">Choose an outdoor position with a clear line of sight to the satellite and fasten the bracket base.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_two">Set azimuth and tilt with the THIS SIDE UP mark oriented as shown in the manufacturer’s guide.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_three">Connect the separate GSPS and GPS cables, verify signal on the terminal and lock the pivot.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_limits">Satellite position and service availability depend on the site. The illustration uses an example tilt to show the pivot. Working angles depend on the site coordinates, selected satellite and local obstructions.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_practical">Check signal again after tightening the bracket. A fixed support preserves pointing toward a geostationary satellite, while movement of the bracket or mast changes alignment.</string>
+</resources>

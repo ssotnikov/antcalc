@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_eight_element_title">Eight-element VHF television antenna</string>
+    <string name="handbook_tv_vhf_eight_element_summary">Folded dipole, reflector and six directors of equal length</string>
+    <string name="handbook_tv_vhf_eight_element_search">VHF TV television rooftop aerial eight element single channel Yagi folded dipole reflector six equal directors Band III E5</string>
+    <string name="handbook_tv_vhf_eight_element_illustration_description">One boom carries the straight reflector, folded dipole with its feed line and six straight directors.</string>
+    <string name="handbook_tv_vhf_eight_element_intro">A directional antenna for a single VHF television channel. One boom carries a reflector, a folded dipole and six equal-length directors. Element spacings vary. Aim the directors toward the transmitter.</string>
+    <string name="handbook_tv_vhf_eight_element_scenarios">Receiving a weak signal on a known frequency from a single transmitter direction. The narrow pattern helps reduce signals from other directions.</string>
+    <string name="handbook_tv_vhf_eight_element_frequencies">The E5 example targets 174–181 MHz. Channels E6–E12 have their own element lengths and spacings.</string>
+    <string name="handbook_tv_vhf_eight_element_advantages">All directors can be made from one template. The original design gives indicative figures of 9.5 dBd gain and a 15 dB front-to-back ratio. Beamwidth is about 48° horizontally and 57° vertically.</string>
+    <string name="handbook_tv_vhf_eight_element_drawbacks">The design is optimized for one channel. The narrow beam requires precise aiming. Mark all seven boom intervals separately even though the directors are identical.</string>
+    <string name="handbook_tv_vhf_eight_element_pages">Volume 2, § 29.3.6, pp. 214–216, fig. 29.14, table 29.6</string>
+    <string name="handbook_tv_vhf_eight_element_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the reflector and director</string>
+    <string name="handbook_tv_vhf_eight_element_geometry">A is the straight reflector, B the folded dipole, C the group of six directors and D the balanced feed terminals. The arrow shows the direction to the transmitter.</string>
+    <string name="handbook_tv_vhf_eight_element_feed">The reference balanced impedance is 240 Ω. Actual impedance depends on dimensions and coupling between elements. For a 75 Ω coaxial downlead select a suitable broadband balun/transformer and check the match.</string>
+    <string name="handbook_tv_vhf_eight_element_dimensions">E5 example. Folded-dipole span is 772 mm, reflector length is 882 mm, and each of the six directors is 712 mm long.</string>
+    <string name="handbook_tv_vhf_eight_element_spacing">Successive spacings from the reflector along the boom are 274, 174, 246, 163, 178, 191 and 211 mm. The outer elements are 1437 mm apart. Element tubing is 10 mm in diameter, and the metal boom 20 mm. Both diameters have a ±20% allowance.</string>
+    <string name="handbook_tv_vhf_eight_element_limits">Dimensions and performance figures apply to the selected VHF channel. Changing frequency requires new element lengths and all spacings. The number of directors alone does not determine bandwidth.</string>
+    <string name="handbook_tv_vhf_eight_element_practical">If reception is poor, verify which end of the boom faces the transmitter and compare signal quality while turning it slightly. Rooftop reflections can shift the best azimuth.</string>
+    <string name="handbook_tv_vhf_eight_element_step_one">Select dimensions for the intended channel. Lay out all seven successive spacings from the reflector and mark the element centres.</string>
+    <string name="handbook_tv_vhf_eight_element_step_two">Mount the reflector and six identical directors at their centres. Secure the folded dipole at the centre of its uninterrupted conductor. Insulate the terminals on the opposite conductor from the boom.</string>
+    <string name="handbook_tv_vhf_eight_element_step_three">Connect the feed line, secure the downlead and aim the directors at the transmitter. Match the signal polarization and check reception on the selected channel.</string>
+</resources>

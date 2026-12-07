@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_adf_crossed_loop_title">Airborne ADF crossed-loop antenna</string>
+    <string name="handbook_aircraft_adf_crossed_loop_search">ADF NDB crossed-loop ferrite direction finder sense antenna BendixKing KA 44B KR 87</string>
+    <string name="handbook_aircraft_adf_crossed_loop_summary">Crossed loops and a sense element for finding the bearing to an NDB</string>
+    <string name="handbook_aircraft_adf_crossed_loop_illustration_description">A low-profile light-colored oval ADF antenna housing sits against the lower skin of a light helicopter.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_intro">The automatic direction finder (ADF) receives a ground non-directional beacon (NDB). Two fixed ferrite windings with perpendicular axes provide two signal components. A non-directional sense element provides a reference. Comparing with that reference resolves the two opposing bearings.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_scenarios">Finding the direction to an NDB. The ADF indicator displays the bearing and the receiver audio lets the operator identify the beacon by its transmitted code.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_frequencies">Low and medium frequencies. The Bendix/King KR 87 receiver tunes from 200 to 1799 kHz. This is the receiver tuning range. The individual beacon frequency is listed in aeronautical information.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_advantages">Fixed crossed windings provide two bearing components in a compact housing. Combining the loop and sense antennas reduces the number of separate external assemblies.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_drawbacks">Nearby conductive structures and onboard interference can distort the bearing. Propagation also affects accuracy, especially at night when ionospheric skywave signals may be present.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_pages">Volume 2, § 35.3.3, p. 342, ADF/NDB subsection</string>
+    <string name="handbook_aircraft_adf_crossed_loop_wikipedia">Wikipedia, “Non-directional beacon”, NDB and ADF principles</string>
+    <string name="handbook_aircraft_adf_crossed_loop_catalog">FAA Airframe Handbook, ADF loop and sense antennas</string>
+    <string name="handbook_aircraft_adf_crossed_loop_drawing">Bendix patent GB1511126A, crossed windings and sense electrode</string>
+    <string name="handbook_aircraft_adf_crossed_loop_faa">Bendix/King KR 87 installation manual, sections 1.2 and 1.4.5</string>
+    <string name="handbook_aircraft_adf_crossed_loop_specification">BendixKing KA-44B low-profile housing specifications</string>
+    <string name="handbook_aircraft_adf_crossed_loop_caption">A low-profile installation beneath the fuselage. The windings and sense element are enclosed by the fairing.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_geometry">Simplified layout beneath the housing. Left, two windings at 90° on a ferrite base. Right, a sense electrode and signal-conditioning block. The line leaving the case connects to the receiver.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_feed">In the KA 44B, the loop and sense elements, preamplifiers and modulators share a housing. The signal goes to the KR 87 over a triaxial cable. Connector functions and hookup depend on the variant.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_formula">At 350 kHz, free-space wavelength is around 857 m. The ferrite windings are much smaller than a wavelength.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_example">The published KA 44B housing height is about 53 mm. Winding details, matching and wiring depend on the particular assembly.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_one">Check compatibility among the antenna assembly, cable and ADF receiver.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_two">Determine orientation relative to the longitudinal axis and mounting location from the aircraft and equipment documentation.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_three">After installation, check bearing indication and error using the approved procedure.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_limits">This is a receive-only direction-finding antenna. System performance depends on the beacon, receiver, antenna orientation and installation.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_practical">In ANT mode on some receivers only the sense channel is active. It can be used to listen to the station, while bearing is obtained in ADF mode.</string>
+</resources>

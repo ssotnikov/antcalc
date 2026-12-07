@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_satellite_dish_title">Offset satellite dish</string>
+    <string name="handbook_offset_satellite_dish_search">satellite television off-axis offset parabolic reflector dish feed LNB microwave Ku elevation</string>
+    <string name="handbook_offset_satellite_dish_summary">Oval reflector with a feed on a lower support arm</string>
+    <string name="handbook_offset_satellite_dish_illustration_description">An oval reflector on a wall mount. The lower arm holds the LNB with its feed horn facing the dish.</string>
+    <string name="handbook_offset_satellite_dish_intro">The reflector is an off-axis section of a paraboloid. Its feed sits at the focus in front of the lower part of the dish. The receive axis points above the normal to the rim plane, so a nearly vertical dish can receive a satellite above the horizon.</string>
+    <string name="handbook_offset_satellite_dish_pages">Volume 2, § 29.5.3, pp. 230–233, fig. 29.30</string>
+    <string name="handbook_offset_satellite_dish_wikipedia">Wikipedia, “Offset dish antenna”, offset reflector geometry.</string>
+    <string name="handbook_offset_satellite_dish_geometry">Side view. The arrows are parallel to the receive axis. Reflected rays converge at F. Dashed lines show the rim plane in section and its normal, making the offset angle visible.</string>
+    <string name="handbook_offset_satellite_dish_eumetsat">EUMETSAT / EUMeTrain, photograph and comparison, slide 14.</string>
+    <string name="handbook_offset_satellite_dish_kathrein">Kathrein CAS 80, an example of a production offset dish.</string>
+    <string name="handbook_offset_satellite_dish_scenarios">Reception of satellite television and radio from one orbital position. For a wall or under-eave installation, check that the satellite direction is unobstructed.</string>
+    <string name="handbook_offset_satellite_dish_frequencies">Consumer offset dishes for satellite TV commonly use Ku-band LNBs. For example, Kathrein specifies 10.7–12.75 GHz for the CAS 80.</string>
+    <string name="handbook_offset_satellite_dish_advantages">The feed and lower arm sit outside the main projected aperture. This reduces blockage.</string>
+    <string name="handbook_offset_satellite_dish_drawbacks">Dish tilt alone is hard to interpret without the model\'s offset angle. Reliable reception depends on accurate pointing and a rigid feed arm.</string>
+    <string name="handbook_offset_satellite_dish_feed">Mount the feed on the end of the lower arm and aim it at the reflector. Connect 75-ohm coax to the LNB output, secure it along the arm and weatherproof the outdoor connector.</string>
+    <string name="handbook_offset_satellite_dish_limits">Locate the focus from the parent paraboloid geometry or the manufacturer\'s fitting dimensions. Feed position and offset angle vary between models.</string>
+    <string name="handbook_offset_satellite_dish_practical">Under an eave, check clearance along the actual beam toward the satellite, which points higher than the reflector normal suggests.</string>
+    <string name="handbook_offset_satellite_dish_formula">The offset angle is the difference between beam elevation and the elevation of the rim-plane normal. For example, a 25° offset and a 30° beam elevation put that normal 5° above horizontal. Use the values specified for your model.</string>
+    <string name="handbook_offset_satellite_dish_example">The published Kathrein example is nominally 75 cm in diameter. When selecting a dish size, consider signal strength at the site and rain margin.</string>
+    <string name="handbook_offset_satellite_dish_step_one">Set the mount plumb and check for a clear line of sight toward the satellite.</string>
+    <string name="handbook_offset_satellite_dish_step_two">Assemble the supplied arm and install the LNB. For linear polarization, set the initial feed rotation.</string>
+    <string name="handbook_offset_satellite_dish_step_three">Set the azimuth and elevation using the mount scale. Refine pointing and LNB rotation using the reception quality reading.</string>
+</resources>

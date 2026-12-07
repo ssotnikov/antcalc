@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_open_rhombic_title">Open-ended rhombic antenna</string>
+    <string name="handbook_open_rhombic_description">Four wire sides of a rhombus, with open-wire feed at the near apex and two separate ends at the far support.</string>
+    <string name="handbook_open_rhombic_terminated_title">Terminated rhombic antenna</string>
+    <string name="handbook_open_rhombic_pages">Volume 1, § 11.5, p. 212, fig. 11.18 and table 11.1</string>
+    <string name="handbook_open_rhombic_arrl">ARRL, The ARRL Antenna Book, 19th edition. Resonant rhombic and 14 MHz pattern, figs. 19–20</string>
+    <string name="handbook_open_rhombic_layout">Plan view. The X–X feeder connects to two separate terminals at the near apex. Each branch has two sides of length L. At the far support the ends remain separated by a gap. Both branches are suspended at about the same height.</string>
+    <string name="handbook_open_rhombic_comparison">Left, A is the open rhombic, with main lobes in both directions along the long diagonal. Right, B has resistor R bridging the far ends and favours the direction from feed to load. Arrows mark the principal bearings.</string>
+    <string name="handbook_open_rhombic_feed">Support each far end through its own insulator. Bring a balanced tuned feeder to the near apex. The open rhombic can have a high, frequency-dependent feedpoint impedance. Match it using measurements and account for feeder length.</string>
+    <string name="handbook_open_rhombic_dimensions">For a 3 λ side the reference table gives a 58° full angle and an estimated 8.5 dBd for an idealised lossless antenna. At the example frequency of 14.2 MHz the side is about 63.3 m, the long diagonal 110.8 m and the short diagonal 61.4 m. Allow room for insulators and guys. Select height for the local ground and desired elevation angle.</string>
+    <string name="handbook_open_rhombic_impedance">Cebik’s open models with integer-wavelength sides, 1 λ above average ground, show about 2.9–3.3 kΩ resistance and +j130 to +j460 Ω reactance. His separate terminated model with 3 λ sides and an 850 Ω resistor gives 864 + j23 Ω. These results belong to the specified models and ground conditions.</string>
+    <string name="handbook_open_rhombic_pattern">The ARRL pattern uses an open rhombic with 3 λ sides on 14 MHz, about 21.3 m above flat ground, at a takeoff angle of 10°. Its main lobes follow the long axis and its sidelobes are weaker than those of the V-beam with the same total wire length.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_title">Cobham LPA7‑1459 directional antenna for Thuraya and GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_search">thuraya cobham chelton lpa7 1459 lpa7-1.6l-gps/1459 scada directional gps</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_summary">Round low-profile panel with a dedicated GPS port</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_illustration_description">A white circular Cobham LPA7‑1459 panel tilts skyward, with two cables routed from its rear to the support.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_intro">The Cobham LPA7‑1.6L‑GPS/1459 combines a directional Thuraya communications antenna and an active GPS receive antenna in one circular housing. It has a passive communications path and a dedicated amplified GPS output.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_scenarios">Fixed satellite telemetry, such as reporting measurements from a remote site through a compatible module. At such a site, aim the antenna at the satellite once and lock the mount.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_frequencies">Cobham lists two communications bands, 1.52–1.56 and 1.62–1.66 GHz, with left-hand circular polarization. The GPS path is listed at 1.56–1.59 GHz with right-hand circular polarization.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_advantages">The 132 mm low-profile housing combines both paths. The catalog gives 7 dBi communications gain and 70° beamwidth in both planes.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_drawbacks">The unit needs a clear view of the satellite and directional alignment. The bracket must hold its setting when tightened. The active GPS path needs a compatible power supply.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_wikipedia">Wikipedia, “Directional antenna”: directional radiation overview</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_product">Cobham Thuraya catalogue, p. 2: fixed installation photograph and connections</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_install">Cobham Thuraya catalogue, p. 3: bands, polarization and model specifications</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_datasheet">Chelton catalogue, p. 46: product photograph and dimensions</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_caption">Example of an installation at a fixed telemetry site. The front faces the satellite and both cables run down the support.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_geometry">The left view shows the circular front. In the side view, the arrow follows the front-face normal and indicates the pointing direction. Both lines leave from the rear.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_feed">Two N female ports are provided at the base: SAT for communications and GPS for navigation reception. Check port labels, active GPS power and permissible cable losses against the terminal documentation.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_formula">Diameter 132 mm, housing height 37 mm. Nominal communications beamwidth in azimuth and elevation is 70° × 70°.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_example">The catalog lists 32 dBi for the active GPS path and 7 dBi for the satellite communications path.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_one">Fit the antenna to an adjustable mount with a clear view toward the satellite.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_two">Connect SAT and GPS to their corresponding inputs and secure the cables near the mount.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_three">Set azimuth and elevation, peak the measured signal and lock the bracket.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_limits">The manufacturer describes fixed use and shows an example of a bracket. Check mechanical compatibility and site requirements against the documentation for the equipment in use.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_practical">After tightening the mount, recheck signal level and GPS fix. For a long feeder, estimate its loss at the operating frequencies before installation.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cassegrain_satellite_dish_title">Антенна Кассегрена</string>
+    <string name="handbook_cassegrain_satellite_dish_summary">Два зеркала и осевой облучатель у вершины параболы</string>
+    <string name="handbook_cassegrain_satellite_dish_search">кассегрен парабола гиперболоид двухзеркальная рупор спутниковая станция радиотелескоп</string>
+    <string name="handbook_cassegrain_satellite_dish_illustration_description">На поворотной опоре установлено большое параболическое зеркало. Четыре распорки удерживают вторичное зеркало перед центральным рупором.</string>
+    <string name="handbook_cassegrain_satellite_dish_intro">Двухзеркальная направленная антенна. Главное параболическое зеркало отражает сигнал к меньшему выпуклому зеркалу, а оно направляет сигнал обратно к рупору у вершины большого зеркала. В классическом исполнении оба зеркала и рупор расположены на общей оси.</string>
+    <string name="handbook_cassegrain_satellite_dish_pages">Том 2, § 29.5.3, с. 232–233, антенны центрального возбуждения</string>
+    <string name="handbook_cassegrain_satellite_dish_wikipedia">Википедия, «Cassegrain antenna», геометрия и ход лучей.</string>
+    <string name="handbook_cassegrain_satellite_dish_geometry">Вид сбоку в режиме приема. Сигнал идет справа к большому зеркалу, затем к малому и обратно к рупору в F₂. Пунктир показывает, как лучи шли бы к первичному фокусу F₁ без малого зеркала.</string>
+    <string name="handbook_cassegrain_satellite_dish_nasa">NASA, геометрия Кассегрена, рис. 3-10.</string>
+    <string name="handbook_cassegrain_satellite_dish_nrao">NRAO, фото узла антенны VLA с четырьмя распорками, рис. 1-4.</string>
+    <string name="handbook_cassegrain_satellite_dish_esa">ESA / CESAR, 15-метровая антенна S-диапазона в Вильяфранке.</string>
+    <string name="handbook_cassegrain_satellite_dish_scenarios">Спутниковые наземные станции, связь с космическими аппаратами и радиоастрономия. Осевое двухзеркальное устройство удобно, когда приемное оборудование или волноводы нужно разместить рядом с основанием зеркала.</string>
+    <string name="handbook_cassegrain_satellite_dish_frequencies">Рабочую полосу определяют облучатель, тракт и точность поверхностей. Пример — 15-метровая антенна ESA в Вильяфранке, рассчитанная на прием и передачу в S-диапазоне (2–4 ГГц).</string>
+    <string name="handbook_cassegrain_satellite_dish_advantages">Рупор и аппаратура доступны у основания зеркала. В приемной системе часть излучения рупора, проходящая мимо вторичного зеркала, может быть направлена в небо и уменьшать вклад теплового шума земли.</string>
+    <string name="handbook_cassegrain_satellite_dish_drawbacks">В осевой схеме вторичное зеркало и его распорки частично закрывают апертуру. Второе зеркало требует точного профиля и юстировки относительно главного зеркала и рупора.</string>
+    <string name="handbook_cassegrain_satellite_dish_feed">Рупор установлен у вершины большого зеркала и обращен к малому. Волновод или приемный тракт подключают с тыльной стороны главного зеркала.</string>
+    <string name="handbook_cassegrain_satellite_dish_limits">Рисунок показывает ход лучей в классической осевой схеме. В серийных системах поверхности могут специально профилировать, а положение облучателя задают чертежи конкретной антенны.</string>
+    <string name="handbook_cassegrain_satellite_dish_practical">На иллюстрации распорки удерживают только малое зеркало. Рупор закреплен отдельно у вершины большого зеркала.</string>
+    <string name="handbook_cassegrain_satellite_dish_formula">В классической схеме первичный фокус параболы F₁ совпадает с одним из фокусов гиперболического зеркала. Второй фокус F₂ определяет положение фазового центра рупора. Размер малого зеркала и его вынос рассчитывают вместе с положением обоих фокусов.</string>
+    <string name="handbook_cassegrain_satellite_dish_example">Пример масштаба — главное зеркало 15 м у ESA в Вильяфранке. Это реальная станция с профилированными зеркалами. Ее диаметр показывает масштаб установки, но не задает пропорции классической схемы.</string>
+    <string name="handbook_cassegrain_satellite_dish_step_one">Сначала определяют геометрию большого зеркала и положение первичного фокуса.</string>
+    <string name="handbook_cassegrain_satellite_dish_step_two">Затем устанавливают малое зеркало на оси и выставляют рупор по проектным расстояниям и положению его фазового центра.</string>
+    <string name="handbook_cassegrain_satellite_dish_step_three">После юстировки проверяют диаграмму направленности и уровень принимаемого сигнала от контрольного источника.</string>
+</resources>

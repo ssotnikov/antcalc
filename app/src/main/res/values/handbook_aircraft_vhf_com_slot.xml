@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vhf_com_slot_title">Airborne VHF communications slot antenna</string>
+    <string name="handbook_aircraft_vhf_com_slot_search">airborne VHF COM conformal slot aircraft fuselage ACASIAS GLARE FML parallel plate resonator</string>
+    <string name="handbook_aircraft_vhf_com_slot_summary">Horizontal skin slot with a shallow resonator behind the panel</string>
+    <string name="handbook_aircraft_vhf_com_slot_illustration_description">A skin panel on a test stand has one long slot. A thin feed crosses the slot and coax attaches at the panel edge.</string>
+    <string name="handbook_aircraft_vhf_com_slot_intro">The radiator is an elongated slot in the conductive layers of a fuselage panel. A horizontal slot on the side of the aircraft provides predominantly vertical polarization for VHF communications. The ACASIAS demonstrator used a parallel-plate resonator behind the slot to reduce antenna depth and limit radiation into the airframe.</string>
+    <string name="handbook_aircraft_vhf_com_slot_scenarios">Experimental integration of a transmit and receive VHF communications antenna into a fuselage panel. The radiator sits flush with the outer surface.</string>
+    <string name="handbook_aircraft_vhf_com_slot_frequencies">The project\'s target aviation band is 117.975–137 MHz. At S₁₁ ≤ −6 dB, the two published demonstrator bands were 120–136.2 MHz and 120.9–148.5 MHz. The second result used a matching network.</string>
+    <string name="handbook_aircraft_vhf_com_slot_advantages">The antenna sits flush with the skin. The shallow resonator takes less space behind the skin than a conventional cavity approximately a quarter wavelength deep.</string>
+    <string name="handbook_aircraft_vhf_com_slot_drawbacks">The slot affects the panel\'s mechanical properties, so the surrounding area is reinforced. A thinner resonator makes broadband matching harder. The pattern depends on the antenna\'s airframe location.</string>
+    <string name="handbook_aircraft_vhf_com_slot_pages">Volume 2, § 35.3.3, pp. 341–342, Slot antennas subsection</string>
+    <string name="handbook_aircraft_vhf_com_slot_wikipedia">Wikipedia, “Slot antenna”, slot radiator principle</string>
+    <string name="handbook_aircraft_vhf_com_slot_catalog">J. Lansink Rotgerink et al., ACASIAS panel diagrams, photographs and measurements, Figs. 1, 3 and 4</string>
+    <string name="handbook_aircraft_vhf_com_slot_drawing">ACASIAS requirements for the integrated VHF communications antenna</string>
+    <string name="handbook_aircraft_vhf_com_slot_faa">Y. Konter et al., slot orientation and fuselage placement, Fig. 4</string>
+    <string name="handbook_aircraft_vhf_com_slot_caption">An illustrative test-bench view of the panel. The slot and thin printed feed are visible. The shallow resonator is on the other side of the panel.</string>
+    <string name="handbook_aircraft_vhf_com_slot_geometry">Left, exterior view. A thin printed feed crosses the long slot at an off-center point. Right, schematic cross-section. A folded-channel resonator sits behind the panel.</string>
+    <string name="handbook_aircraft_vhf_com_slot_feed">In the demonstrator, a flexible microstrip board crosses the slot. Its position and the matching network affect reflection across the band. The coax shown in the illustration belongs to the test setup.</string>
+    <string name="handbook_aircraft_vhf_com_slot_formula">At 125 MHz, half a free-space wavelength is about 1.20 m and a quarter is about 0.60 m. Dielectric materials and the resonator affect the dimensions of the integrated design.</string>
+    <string name="handbook_aircraft_vhf_com_slot_example">The two tested resonators were about 168 and 35 mm thick.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_one">Check slot orientation against the polarization requirements.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_two">Evaluate the panel, resonator, feed and local reinforcement together.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_three">Compare measured matching and pattern with the target band.</string>
+    <string name="handbook_aircraft_vhf_com_slot_limits">This example describes research panels. The reported matching bands come from bench measurements of those demonstrators.</string>
+    <string name="handbook_aircraft_vhf_com_slot_practical">An integrated slot antenna can be almost invisible externally. The illustration leaves the slot and flat feed visible for clarity.</string>
+</resources>

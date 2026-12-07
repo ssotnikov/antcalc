@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_title">Ручная пеленгаторная HB9CV DJ0TR/OE8AK</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_summary">Два фазированных вибратора на пластиковой траверсе</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_search">DJ0TR OE8AK Кришке HB9CV указатель на лис 2 м 145 МГц 28.19</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_illustration_description">Две длинные параллельные алюминиевые трубки закреплены поперек короткой ручной траверсы. Кабель идет к приемнику.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_intro">Ручной вариант HB9CV, который Алоиз Кришке, DJ0TR/OE8AK, построил в 1970 году для спортивной радиопеленгации. Две жесткие алюминиевые трубки закреплены поперек короткой пластиковой траверсы. Она одновременно служит рукояткой.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_scenarios">Поиск маяков на 2 м. При наведении на источник траверсу направляют вдоль линии пеленга. Ориентацию вибраторов выбирают по поляризации сигнала.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_frequencies">Любительский диапазон 2 м, около 145 МГц. Настройку проверяют на частоте принимаемого маяка.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_advantages">Короткую траверсу удобно держать одной рукой. Часть фидера проходит внутри нее и защищена при ходьбе.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_drawbacks">Поперечный размер около метра. Жесткие трубки требуют свободного места для поворота. Положение руки и наружной части фидера может менять отсчет пеленга.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_pages">Том 2, § 28.4.2, с. 195, рис. 28.19.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_article">ИАРУ, регион 2. Приемное оборудование для спортивной радиопеленгации на 2 м.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_wikipedia">Википедия, «HB9CV-Antenne». Фазирование двух активных вибраторов.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_geometry">Вид сверху. Передний вибратор длиной 960 мм показан сверху, задний длиной 1000 мм снизу. Точки показывают отводы в 150 мм от середины вибраторов. Стрелка указывает вперед. Фазирующая связь показана условно.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_connections">Прокладка фидера. Из общей длины 1500 мм первые 200 мм проходят внутри траверсы. Кабель выходит рядом с задним вибратором. Наружные 1300 мм идут к приемнику.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_feed">Фазирующая линия питает оба вибратора HB9CV. При повторении сверяйте подключение отводов, зазоры и согласование по полной схеме выбранного исполнения. Перед использованием проверьте, где находится максимум приема.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_dimensions">Траверса — серая пластиковая электроустановочная труба длиной 330 мм и диаметром 36 мм. Оба вибратора изготовлены из полированной неанодированной алюминиевой трубки диаметром 8 мм.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_spacing">В опубликованном описании указаны длина траверсы и положение отводов. Межосевой разнос и параметры согласующего узла для этого варианта нужно уточнять по полной схеме или измерению.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_limits">Компоновка иллюстрации восстановлена по фотографии и описанию. Численные значения усиления и отношения вперед/назад для этого образца не приведены.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_practical">Во время перехода между точками опустите антенну и защищайте выступающие концы трубок от веток. Для повторного отсчета поверните приемник с антенной на месте.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_one">Закрепите трубки на изолирующей траверсе. Отмерьте расположение отводов и закрепите фазовую линию по выбранной схеме HB9CV.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_two">Проложите фидер внутри траверсы с выходом у заднего вибратора. Разгрузите вывод кабеля от натяжения и подключите приемник.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_three">Сравните уровни приема вперед и назад по известному маяку с одинаковой поляризацией. Ослабьте сильный сигнал, если индикатор насыщается. Снимайте пеленг, сохраняя хват и положение кабеля.</string>
+</resources>

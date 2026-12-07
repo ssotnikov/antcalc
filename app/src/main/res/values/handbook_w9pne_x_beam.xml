@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w9pne_x_beam_title">W9PNE HF X-Beam</string>
+    <string name="handbook_w9pne_x_beam_search">W9PNE X-Beam X Beam Х-бим КВ X-образная Брайс Андерсон Brice Anderson</string>
+    <string name="handbook_w9pne_x_beam_summary">Shortened driven element and director with wire tails</string>
+    <string name="handbook_w9pne_x_beam_intro">A horizontal directional antenna by Brice Anderson, W9PNE. Four tubular arms form an X in plan. Two arms make up the driven element, and the other two form a continuous parasitic director. Wire tails provide capacitive loading and reduce the turning radius.</string>
+    <string name="handbook_w9pne_x_beam_scenarios">For a fixed single-band HF station with a rotator where a conventional two-element antenna needs too much turning clearance. Typical uses include directional contacts and reduced reception from the rear.</string>
+    <string name="handbook_w9pne_x_beam_frequencies">The documented 20 m antenna resonates near 14.1 MHz. Separate dimensions are available for 15 m. Each set is intended for its own band.</string>
+    <string name="handbook_w9pne_x_beam_advantages">One center support, a small turning radius, and lightweight end tails. The operating frequency can be adjusted by changing the wire-tail lengths.</string>
+    <string name="handbook_w9pne_x_beam_drawbacks">Bandwidth and impedance depend on geometry, height, and surroundings. Sagging tails and changes in the side gaps affect tuning. Allow extra turning clearance for hardware.</string>
+    <string name="handbook_w9pne_x_beam_illustration_description">Four aluminum tubes on an insulating plate, side-wire tails with open gaps, and a feeder at the center mast.</string>
+    <string name="handbook_w9pne_x_beam_geometry">Plan view. D is the continuous director. X–X are the two separated driven-element terminals. Two wire tails end across an open gap on each side. The dashed perimeter depicts synthetic support cord. The arrow points towards the director.</string>
+    <string name="handbook_w9pne_x_beam_feed">Connect 50 Ω coax to the separate driven arms at the center. The documented example has an input resistance of about 50 Ω. A 1:1 current choke can be fitted at the feedpoint, with the cable secured along the mast.</string>
+    <string name="handbook_w9pne_x_beam_dimensions_one">20 m. Each tube is 4.20 m and the square side is 5.94 m. Each driven-element tail is 2.33 m and each director tail is 2.03 m. Turning radius is about 4.20 m.</string>
+    <string name="handbook_w9pne_x_beam_dimensions_two">15 m. Each tube is 2.82 m and the square side is 3.99 m. Each driven-element tail is 1.48 m and each director tail is 1.27 m.</string>
+    <string name="handbook_w9pne_x_beam_limits">The SWR minimum and peak front-to-back ratio can occur at different frequencies. Models show that the pattern and impedance are sensitive to arm and tail lengths.</string>
+    <string name="handbook_w9pne_x_beam_practical">Leave extra length on the wire tails for adjustment. Check director settings against the radiation pattern and use an analyzer for input matching. Find this design in the handbook by W9PNE or X-Beam.</string>
+    <string name="handbook_w9pne_x_beam_pages">Volume 1, § 16.7.1, pp. 282–283, figs. 16.15–16.16</string>
+    <string name="handbook_w9pne_x_beam_step_one">Secure the four tubes to a rigid insulating plate. Provide electrical continuity across the director and a gap between the driven terminals.</string>
+    <string name="handbook_w9pne_x_beam_step_two">Attach one wire tail to each outer tube tip. Tension them along the two sides with synthetic cord and leave both gaps between opposing ends open.</string>
+    <string name="handbook_w9pne_x_beam_step_three">Connect the feeder and sweep SWR at operating height. Adjust the tail lengths symmetrically on the left and right. Check the front-to-back response after tuning.</string>
+    <string name="handbook_w9pne_x_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Driven and parasitic element roles</string>
+    <string name="handbook_w9pne_x_beam_qsl">W9PNE, X-Beam. Construction and dimensions, reprint on QSL.net</string>
+    <string name="handbook_w9pne_x_beam_magazine">73 Amateur Radio Today, April 1991. Photo and drawing of a separate 10 m build</string>
+    <string name="handbook_w9pne_x_beam_cebik">L. B. Cebik, W4RNL. Modeling the X-Beam</string>
+</resources>

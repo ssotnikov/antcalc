@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_title">Восьмивибраторная передающая панель УКВ и ДМВ</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_search">восьмивибраторное поле восемь полуволновых четыре волновых тв панель belco ban02 marconi b 8241 укв дмв</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_summary">Четыре волновых вибратора на четырех этажах перед общим отражателем</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_illustration_description">Четыре ряда горизонтальных трубчатых вибраторов перед высоким решетчатым отражателем. Кабель закреплен вдоль опоры.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_intro">Восемь полуволновых секций собраны попарно в четыре волновых вибратора. В показанном исполнении вибраторы горизонтальные и расположены один над другим перед общим плоским отражателем. Такая панель работает как один направленный модуль вещательной антенны.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_scenarios">Телевизионное вещание в заданный сектор. Несколько панелей на гранях башни используют для охвата разных азимутов. Несколько этажей с заданной фазировкой позволяют управлять шириной и наклоном луча в вертикальной плоскости.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_frequencies">Телевизионные диапазоны III и IV/V. Для отдельной панели Belco BAN02 указаны 174–230 МГц. У системы Marconi B 8241 были отдельные ДМВ-исполнения на 470–580, 580–720 и 695–860 МГц.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_advantages">Четыре этажа позволяют получить большее усиление и более узкий луч по углу места, чем два этажа при сопоставимой компоновке. Общий отражатель ослабляет излучение в сторону башни.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_drawbacks">Высокая панель увеличивает ветровую нагрузку. Усиление и форма луча зависят от частоты, амплитуд и фаз питания. При наращивании числа этажей проверяют углы нулей диаграммы и покрытие ближней зоны.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_pages">Том 2, § 34.1.3, с. 328–329, восьмивибраторное поле</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_wikipedia">Википедия, «Reflective array antenna», принцип группы излучателей перед отражателем</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_belco">Belco, паспорт BAN02, изображение, размеры и диаграммы</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_belco_page">Belco, страница модели BAN02</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_marconi">Marconi, паспорт и фотографии четырехъярусной ДМВ-панели B 8241</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_itu">ITU-R BS.1195-1, характеристики передающих антенн УКВ и ДМВ</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_caption">Показано исполнение по образцу Belco BAN02. Восемь полуволновых секций образуют четыре горизонтальных ряда.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_geometry">Слева передний вид, справа боковой. На каждом из четырех уровней два плеча образуют один волновый вибратор, точка обозначает его зону питания. Сбоку виден просвет между вибраторами и отражателем. Стрелка показывает направление главного луча. Разводка питания показана условно.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_feed">У Belco BAN02 один вход 50 Ом. Внутренние линии подводят мощность к четырем уровням. При объединении панелей амплитуду и фазу на входе каждой панели задают распределительной сетью. Параметры отдельной панели и полной системы измеряют раздельно.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_formula">По паспорту Belco BAN02 габариты 2,90 × 1,26 × 0,63 м, масса 75 кг, усиление 10,8 dBd и КСВ не выше 1,10. Ширина луча по уровню −3 дБ составляет 56° в плоскости E и 25° в плоскости H.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_example">На 200 МГц длина волны в свободном пространстве около 1,50 м. Глубина панели включает опоры и корпус. Разнос до отражателя и шаг этажей требуют размеров конкретной конструкции.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_one">Выбирают частотное исполнение, поляризацию и отдельную панель или группу панелей под нужный сектор.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_two">Для группы рассчитывают положение на мачте и параметры питания. Проверяют возможные провалы вертикальной диаграммы.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_three">После установки проверяют согласование во всей рабочей полосе и сверяют диаграмму с проектной.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_limits">В таблице паспорта Belco единица усиления указана как dBd. На странице модели встречается dBi для того же числа. Здесь использовано значение паспорта.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_practical">В системе Marconi B 8241 по четыре панели устанавливали на каждом этаже квадратной опоры. Архивная фотография показывает одну панель со снятым защитным кожухом и четыре уровня вибраторов.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_title">AeroAntenna AT1621‑73 fixed-mast Iridium antenna</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_search">aeroantenna at 1621 73 at162173 at162173w saf5350b iridium fixed mast marine u bolt bracket antenna</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_summary">Passive Iridium antenna with a mast bracket</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_illustration_description">The white AT1621‑73 mast antenna with a red ring is secured to a pole. Its coaxial cable connects from below.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_intro">The AT1621‑73 is a passive fixed-mast antenna for Iridium transmit and receive, with right-hand circular polarization. The radiator is enclosed in a tall polymer radome with a flared base. A U-bolt bracket holds the antenna upright on a separate pole.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_scenarios">An external antenna for a compatible Iridium phone, docking station or terminal on a vessel or inside a building. The antenna stays outdoors with a view of the sky while the terminal can remain inside.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_frequencies">The AT1621‑73 specification table lists 1616–1626 MHz. The catalogue lists 1616–1626.5 MHz as the Iridium service band. Compatibility depends on the particular terminal and antenna configuration.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_advantages">The bracket attaches to an existing pole. The antenna uses one coaxial path and needs no separate power or external ground plane.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_drawbacks">A nearby superstructure or mast can obstruct part of the sky. A long feed line reduces link margin. The lower connection and cable need protection from moisture and mechanical strain.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_pages">Volume 2, § 35.2, pp. 337–339: general background on shipboard antennas.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_wikipedia">Wikipedia, “Iridium satellite constellation”: satellite motion</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_universat_datasheet">Universat Italia, Iridium Fixed Mast Antenna: specifications and mounting variants</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_apollo_catalog">Apollo Satellite, AT1621‑73: specifications, connector and mounting hardware</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_sattrans_photo">Sattrans, AT1621‑73 photographs: clamps and lower connector</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_caption">Illustrative installation on a vessel rail pole. The cable from the lower connector is secured along the pole.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_geometry">The sketch shows the upright radome, the adjacent pole and two clamps securing the bracket. The coaxial cable connects at the bottom and runs down the pole.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_feed">The base has a TNC jack and uses a 50-ohm line. The published VSWR is up to 2. Check allowable cable loss in the terminal manual for the frequency and run length.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_formula">Reference dimensions are about 83 mm in diameter and 185–187 mm tall. The supplied bracket defines the mounting dimensions.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_example">The free-space wavelength at 1621 MHz is about 185 mm. The assembled height includes the radome and mounting section.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_one">Choose a position with an open view of the sky and orient the radome upright.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_two">Secure the clamps to the pole and connect the cable to the lower jack.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_three">Provide cable strain relief and check the link with the chosen terminal.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_limits">Satellite availability depends on sky visibility, allowable feed-line loss and the terminal. The sketch shows the external layout and an example cable route.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_practical">Iridium satellites move relative to the observer. A broad view of the sky is useful, especially when structures near the antenna may obstruct part of it.</string>
+</resources>

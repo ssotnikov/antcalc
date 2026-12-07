@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_group_t2fd_title">Диполь T2FD с нагрузкой</string>
+    <string name="handbook_group_twelve_element_title">12-элементная антенная решетка</string>
+    <string name="handbook_group_tv_uhf_yagi_title">Телевизионная Яги ДМВ</string>
+    <string name="handbook_variant_t2fd">Наклонный</string>
+    <string name="handbook_variant_vertical_t2fd">Вертикальный</string>
+    <string name="handbook_variant_twelve_element_vhf_array">145 МГц</string>
+    <string name="handbook_variant_twelve_element_uhf_array">70 см</string>
+    <string name="handbook_variant_tv_uhf_eight_element">8 элементов</string>
+    <string name="handbook_variant_tv_uhf_sixteen_element">16 элементов</string>
+    <string name="handbook_variant_tv_uhf_twenty_four_element">24 элемента</string>
+    <string name="handbook_variant_search_vertical_t2fd">вертикальная T2FD</string>
+    <string name="handbook_variant_search_twelve_element_uhf_array">12 элементов 70 см</string>
+    <string name="handbook_variant_search_tv_uhf_sixteen_element">16 элементов ДМВ</string>
+    <string name="handbook_variant_search_tv_uhf_twenty_four_element">24 элемента ДМВ</string>
+</resources>

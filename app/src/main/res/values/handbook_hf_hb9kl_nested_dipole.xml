@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_hb9kl_nested_dipole_title">HB9KL nested HF dipole</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_search">hb9kl robert kägi nested multiband shortened double dipole bent folded back tips 80 40 15</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_summary">Twin dipole for 80, 40 and 15 m with the ends of the long pair folded back</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_illustration_description">Two levels of wire between supports. The outer ends of the upper wire fold inward and are separated by insulators from the lower center pair. Coax drops from the center.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_caption">Shown with a horizontal suspension. The wire spacing is exaggerated for readability.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_intro">Robert Kägi’s twin dipole, HB9KL. On each side the longer 80 m wire runs out to the edge, then folds back toward the center. A 40 m dipole fits between the free ends of the longer pair and also operates on 15 m. Both pairs connect in parallel at the center.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_scenarios">A wire antenna for sites with about 31 m of span, where a full-length straight 80 m dipole is difficult to fit. A raised-center mount is possible if there is enough clearance below the ends.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_frequencies">The documented build tunes the long pair to 3.70 MHz and the short pair to 7.05 MHz. The short pair runs in its three-half-wave mode on 15 m, around 21 MHz.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_advantages">About 31 m of span. Folding the wire back shortens the footprint without loading coils. One feedline serves all three bands.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_drawbacks">Spreaders are needed to maintain wire spacing. Adjusting the short pair affects both 40 and 15 m. Mounting and nearby objects can shift the resonances.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_pages">Volume 1, § 10.3.1, pp. 189–190, fig. 10.30</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_geometry">The long pair follows the upper row and folds back along the bottom from both ends. The short pair occupies the center of the lower row. End insulators maintain the gaps on the lower row. Thin lines show spreaders and mechanical suspension.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_feed">At the center, the left arms of both pairs share one terminal and the right arms share the other. The original installation feeds the antenna through a 1:1 balun. Insulators separate the outer tips of the short pair from the folded-back tips of the long pair.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_example">The span is 31.1 m. Total wire lengths are 42.48 m for the long pair and 20.18 m for the short pair. Spacing is 0.40 m. Measure the wire along its full path, including the folded-back sections.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_measurements">The author suspended the antenna with the center about 10 m above ground and an included angle around 115°. Reported 2:1 VSWR bandwidths were 142 kHz on 80 m and 255 kHz on 40 m. Those figures apply to that installation.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_one">Prepare two symmetric pairs of wires. Fold both ends of the long pair back toward the center and fit insulating spreaders.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_two">Suspend the short pair between the folded-back tips. Join them mechanically through insulators. Wire same-side arms together at the center and strain-relieve the feedline.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_three">After installation, check VSWR on 80, 40 and 15 m. Trim both arms of the selected pair symmetrically. After adjusting the short pair, recheck both 40 and 15 m.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_limits">Metal near the folded tips and changes in spacing affect tuning. The available data describe the operating mode on 15 m; measure the working bandwidth of the installed antenna.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_practical">Use outdoor-rated insulating spreaders and secure the return sections against wind movement. Keep low wire ends and the feeder out of reach.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_wikipedia">Wikipedia, “HB9KL-Antenne,” dual-dipole construction</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_old_man">Robert Kägi, HB9KL, Old Man, February 1994, pp. 23–24. Original article</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_drawing">Robert Kägi, HB9KL, original drawing on Wikimedia Commons</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_sones">Gil Sones, VK3AUI, “Triband Dipole,” Communications Quarterly, 1995. Measured figures</string>
+</resources>

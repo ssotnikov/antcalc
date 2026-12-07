@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_title">Sensor Systems S65‑8282‑101 airborne Inmarsat and Iridium blade antenna</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_search">sensor systems s65 8282 101 s658282101 inmarsat iridium aero sb200 swiftbroadband satcom rhcp blade</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_summary">Low-gain antenna for two satellite networks</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_illustration_description">A light-colored streamlined blade on an elongated oval base atop the fuselage.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_intro">The S65‑8282‑101 is a low-gain airborne antenna for Inmarsat and Iridium. Its radiator is enclosed in the streamlined blade. Right-hand circular polarization and broad sky coverage allow operation without mechanical pointing.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_scenarios">Single-channel Inmarsat SwiftBroadband SB200 Class 15, supported Inmarsat Aero services, and voice or data through compatible Iridium equipment. The manufacturer also lists backup use in a compatible ARINC 741 installation.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_frequencies">Antenna data-sheet bands: Inmarsat 1530–1559 MHz and 1625.5–1660.5 MHz, Iridium 1616–1626.5 MHz. Actual operating frequencies depend on the connected terminal.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_advantages">The manufacturer states over 90% sky coverage. The blade weighs about 610 g. One broadband radiator covers both networks’ bands.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_drawbacks">Low gain limits link margin. The fuselage or tail can obstruct parts of the sky. Each network requires compatible avionics.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_pages">Volume 2, § 35.3.3, p. 341, overview of airborne antenna radiation patterns for satellite communications.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_wikipedia">Wikipedia, “Circular polarization”: right- and left-hand circular polarization</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_sensor_datasheet">Sensor Systems, S65‑8282‑101 data sheet: photograph, drawing and specifications</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_sensor_product">Sensor Systems, S65‑8282‑101 product page: intended use and supported services</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_inmarsat_approval">Inmarsat, SwiftBroadband type approvals, p. 34</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_caption">Illustrative top mounting. The RF connector is beneath the base.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_geometry">The side view at left shows the blade, base and schematic RF connector. The end view at right shows that the blade is narrower than its base. Marks above the housing indicate broad sky coverage.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_feed">A single 50-ohm coaxial line connects to the underside TNC jack. Specified VSWR is up to 1.5 for Inmarsat and up to 1.3 for Iridium. The line runs inside the aircraft.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_formula">The data sheet gives overall dimensions of about 279 × 108 × 116 mm. The outline drawing shows six mounting holes and the connector location.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_example">At 1620 MHz the free-space wavelength is about 185 mm. The overall dimensions include the base and radome.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_one">Identify the blade, lower base and connector in the outline drawing.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_two">Check the antenna bands against the intended terminal and service.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_three">Assess sky visibility from the selected position, accounting for the tail and nearby antennas.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_limits">The installed pattern depends on placement and airframe. The stated coverage refers to the manufacturer’s measurements. Network compatibility depends on approval of the complete equipment configuration.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_practical">Circular polarization describes rotation of the wave’s electric field. Its handedness must match the satellite link requirements. The broad pattern helps as the satellite bearing changes relative to the aircraft.</string>
+</resources>

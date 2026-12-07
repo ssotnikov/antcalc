@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_obtuse_vee_title">Obtuse-angle long-wire V-beam</string>
+    <string name="handbook_obtuse_vee_description">A continuous wire bends at the middle support. An open-wire line goes to the outer support on the left.</string>
+    <string name="handbook_obtuse_vee_intro">Two equal long sections form one continuous wire with an obtuse bend in the horizontal plane. A tuned line feeds one end, with its second conductor left open at the antenna. An insulator supports the far end.</string>
+    <string name="handbook_obtuse_vee_pages">Volume 1, § 11.4.3, pp. 211–212, fig. 11.17</string>
+    <string name="handbook_obtuse_vee_arrl">ARRL, The ARRL Antenna Handbook, 1949. Obtuse V geometry and radiation directions</string>
+    <string name="handbook_obtuse_vee_amateur_radio">Amateur Radio, February 1984. Conventional V angle and leg length</string>
+    <string name="handbook_obtuse_vee_layout">Plan view. Two equal sections of length L join at the 122° vertex. The drawing shows the X–X feeder dropping from the left end. Two illustrative bearings run approximately parallel to the line between the outer supports.</string>
+    <string name="handbook_obtuse_vee_comparison">Left, the end-fed obtuse layout. Right, the apex-fed conventional V. Both examples use 14.2 MHz, two 3 λ wires and a height of 0.5 λ over the same ground. The arrows show the approximate orientation from the drawings. Gain and beamwidth have not been computed.</string>
+    <string name="handbook_obtuse_vee_dimensions">Published angle values are 110° for 2 λ per section, 122° for 3 λ, 130° for 4 λ and 140° for 6 λ. The conventional 3 λ V comparison uses 60° from a published table. At 14.2 MHz, 3 λ ≈ 63.3 m and 0.5 λ ≈ 10.6 m. These dimensions compare layouts, with sag and end effects to be considered on site.</string>
+    <string name="handbook_obtuse_vee_orientation">With the same total wire length, the conventional V offers higher gain in its design direction. The obtuse layout needs wider spacing between the outer supports. It can suit a site where the feeder is easier to bring to an edge and the line between the outer supports can follow the desired path.</string>
+    <string name="handbook_obtuse_vee_feed">Match the open feeder to the equipment at the operating frequency. High RF voltage may occur at the free and fed ends. Consider ground, height and nearby structures when choosing the orientation.</string>
+</resources>

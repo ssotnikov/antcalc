@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst740_title">Beam RST740 active Iridium mast antenna</string>
+    <string name="handbook_satcom_iridium_beam_rst740_search">beam rst740 rst 740 aeroantenna at1621-20 iridium active powered mast marine antenna bias box coax</string>
+    <string name="handbook_satcom_iridium_beam_rst740_summary">Iridium antenna for long coaxial runs</string>
+    <string name="handbook_satcom_iridium_beam_rst740_illustration_description">A white Beam RST740 radome is fitted over the top of a hollow vessel pole with a sleeve mount.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_intro">The Beam RST740 is an active mast antenna for Iridium transmit and receive. Electronics at the antenna compensate for some RF line loss. A bias box near the terminal sends DC power to the antenna over the coaxial cable that carries the radio signals.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_scenarios">Satellite communications aboard a vessel or at a land site where the Iridium terminal is far from the mast. Beam lists compatible cable kits for runs of roughly 23–104 m.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_frequencies">The transmit and receive operating band is 1616–1626.5 MHz, in the Iridium satellite L-band.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_advantages">The active head is designed for a cable run with specified loss when the terminal is far from the mounting position. One long cable carries RF and power.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_drawbacks">The antenna requires power and a compatible cable kit. The long path must meet the specified loss range. The mounting position still needs a clear view of the sky.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_pages">Volume 2, § 35.2, pp. 337–339: general background on shipboard antennas.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_wikipedia">Wikipedia, “Bias tee”: carrying DC and RF on a common cable</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_product">Beam Communications, RST740: photograph, specifications and cable kits</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_install">Beam Communications, RST740 installation manual, p. 2: mounting and cable routing</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_datasheet">Beam Communications, RST740 data sheet: dimensions, frequencies and cable loss</string>
+    <string name="handbook_satcom_iridium_beam_rst740_caption">Illustrative installation on a vessel pole. The cable runs inside the tube and connects beneath the housing.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_geometry">At left, the antenna and sleeve sit at the top of the hollow pole. The pole is offset from the center of the radome. The thin line traces the cable inside the pole to the bias box. The short cable at right connects the box to the terminal. The lower line shows the DC input.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_feed">The cable connects to a TNC jack at the antenna, and the long run meets the bias box through a Type N connection. The RF path is 50 ohms. The data sheet specifies 11.5–13.5 dB total cable loss. The installation diagram specifies 9–36 V DC, while the Beam product page lists 9–32 V DC. Check the rating and documentation of the specific bias box.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_formula">The data sheet gives a housing about 209 mm tall and 142 mm across, weighing about 0.51 kg. Select the mount and pole using the installation documentation.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_example">At 1621 MHz the free-space wavelength is about 185 mm. The housing dimensions include the protective radome.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_one">Identify where the base sleeve fits over the top of the hollow pole.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_two">Follow the long coaxial run to the bias box and the short run to the terminal.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_three">Verify the cable kit and power requirements against the Beam manual.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_limits">Allowable length depends on the specified cable kit, its loss and installation conditions. For marine installations, the manual also addresses connector protection and compatibility of pole and adapter materials.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_practical">Different cables of the same length can have different losses. For the RST740, compare total antenna cable loss with the specified range when selecting the run.</string>
+</resources>

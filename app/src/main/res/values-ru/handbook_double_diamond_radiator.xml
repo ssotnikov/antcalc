@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_double_diamond_radiator_title">Двойной квадратно-рамочный излучатель</string>
+    <string name="handbook_double_diamond_radiator_summary">Две ромбовидные рамки с общим симметричным питанием</string>
+    <string name="handbook_double_diamond_radiator_search">биквадрат двойной квадрат двойная рамка две ромбовидные рамки 300 ом 2 м 10 м 27.11</string>
+    <string name="handbook_double_diamond_radiator_illustration_description">Две медные ромбовидные рамки одна над другой на деревянной опоре. Две жилы фидера подключены к раздельным клеммам в центре.</string>
+    <string name="handbook_double_diamond_radiator_intro">Два одинаковых квадрата повернуты вершинами вверх и расположены в одной вертикальной плоскости. Две рамки подключены параллельно к общей паре клемм. В таком положении поляризация горизонтальная, а максимумы направлены в обе стороны перпендикулярно плоскости рамок.</string>
+    <string name="handbook_double_diamond_radiator_scenarios">Прием и связь по двум противоположным азимутам. Установка пригодна, когда нужна более узкая диаграмма по вертикали, чем у одиночной рамки.</string>
+    <string name="handbook_double_diamond_radiator_frequencies">Для УКВ можно подобрать сторону на диапазон 2 м. Также описан вариант на 10 м со стороной 2,58 м и общим расходом провода около 21 м.</string>
+    <string name="handbook_double_diamond_radiator_advantages">Обе рамки находятся в одной плоскости и используют общий узел питания. Для описанного варианта приведено усиление около 4 дБд.</string>
+    <string name="handbook_double_diamond_radiator_drawbacks">У излучателя два противоположных максимума. Для питания обычным коаксиальным кабелем нужен симметрирующий переход, подобранный по импедансу.</string>
+    <string name="handbook_double_diamond_radiator_pages">Том 2, § 27.3.4, с. 170–172, рис. 27.11а, формула 27.8</string>
+    <string name="handbook_double_diamond_radiator_ulm">Мартин Гайгер, Вольфганг Менцель. Bi-Quad and Four-Quad WLAN Antennas with Magnetic Reflector. Для сравнения — измеренная диаграмма двух рамок без рефлектора на 2,45 ГГц.</string>
+    <string name="handbook_double_diamond_radiator_wikipedia">Википедия, «Loop antenna». Полноразмерные рамки и диаграмма излучения.</string>
+    <string name="handbook_double_diamond_radiator_geometry">Вид спереди. Стороны восьми участков имеют одинаковую длину S. Общая высота около 0,7 λ, ширина около 0,35 λ. Точки X–X остаются электрически разделенными.</string>
+    <string name="handbook_double_diamond_radiator_connections">Узел питания. На каждой клемме соединены одно плечо верхней рамки, одно плечо нижней рамки и одна жила фидера. Каждая рамка замыкается через свой проволочный контур от X до X.</string>
+    <string name="handbook_double_diamond_radiator_feed">Вход X–X симметричный, около 300 Ом. Подключайте симметричную линию 300 Ом напрямую или используйте переход 4:1 для коаксиального кабеля 75 Ом. Для фидера 50 Ом проверьте фактический импеданс и подберите соответствующую трансформацию.</string>
+    <string name="handbook_double_diamond_radiator_dimensions">Стартовый размер по отношению S ≈ 0,247 λ для 145 МГц составляет около 511 мм. Расход провода на восемь сторон составляет примерно 4,09 м до учета зазора и крепления.</string>
+    <string name="handbook_double_diamond_radiator_spacing">Для стороны также приведена формула S = 75 400 / f, где f в МГц, а результат в миллиметрах. На 145 МГц она дает около 520 мм. Оба значения можно использовать как начальные. Окончательный размер определяют по измерениям после установки.</string>
+    <string name="handbook_double_diamond_radiator_limits">Опора, прокладка фидера и близкие проводящие предметы могут сделать два лепестка неодинаковыми. Проверяйте показания на окончательном месте установки.</string>
+    <string name="handbook_double_diamond_radiator_practical">Чтобы сменить поляризацию, поверните весь излучатель на 90° в его плоскости. Оставьте неизменными зазор питания и взаимное положение рамок.</string>
+    <string name="handbook_double_diamond_radiator_step_one">Согните два одинаковых проволочных квадрата с разрывом у одной вершины.</string>
+    <string name="handbook_double_diamond_radiator_step_two">Закрепите рамки в одной плоскости разрывами друг к другу. Соедините левую пару плеч на одной клемме, правую на другой.</string>
+    <string name="handbook_double_diamond_radiator_step_three">Подключите фидер, проверьте согласование и сравните прием перпендикулярно рамкам и вдоль их плоскости.</string>
+</resources>

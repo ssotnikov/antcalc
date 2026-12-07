@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_title">Cobham EA 1426 fixed panel antenna for Thuraya IP</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_search">cobham ea1426 ea 1426 fpa17-1.6l/1426 thuraya ip fixed directional panel mk8</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_summary">Square directional panel with a separate active GPS path</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_illustration_description">Rear view of the square Cobham EA 1426 panel on a pole bracket, with two cables connected beside the central plate.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_intro">The Cobham EA 1426, designated FPA17‑1.6L/1426, is a fixed directional antenna for a Thuraya IP terminal. The square panel’s front is aimed at the satellite and secured in position. The housing includes a separate active GPS antenna, with a mounting plate and two connectors on the rear.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_scenarios">Fixed Thuraya IP access from a building or remote site. Place the panel outside on a wall or pole with a clear view of the satellite while keeping the terminal indoors.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_frequencies">The panel is specified over 1525–1660.5 MHz. Thuraya uses 1525–1559 MHz for receive and 1626.5–1660.5 MHz for transmit with left-hand circular polarization. Navigation has a separate GPS output.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_advantages">The directional panel provides gain without a bulky reflector. The datasheet for the 10 m cable configuration lists 15.0 dBi receive and 15.1 dBi transmit gain. Separate brackets are offered for a pole or wall.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_drawbacks">The main lobe is about 22° wide in both planes, so a change in bracket angle can degrade the link. The mount must support the square panel in wind, and the satellite must remain visible from the installation point.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_wikipedia">Wikipedia, “Panel antenna”: panel antenna overview</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_product">Cobham FPA17‑1.6L/1426 datasheet: patterns and gain with 10 m cable</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_install">European Antennas drawing 1426‑4: bracket, dimensions and connectors</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_datasheet">Cobham Thuraya antenna catalog, p. 2: photograph of a fixed EA 1426 installation</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_caption">Example of a pole installation with an MK8/B bracket. The panel faces the satellite and both SAT and GPS cables are routed from the rear to the pole.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_geometry">The rear view on the left shows the central mounting plate and separate SAT and GPS ports beside it. The side view shows the bracket and the direction in which the front faces the satellite.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_feed">The panel has an N connector for SAT and a TNC connector for GPS. The built-in GPS amplifier is in the separate receive path. The catalog lists a 10 m cable for the fixed kit. For replacement cables, check connectors, losses and terminal compatibility.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_formula">The panel is 500 × 500 mm and approximately 12.2 mm thick excluding hardware and connectors. The central plate is 200 × 200 mm. Rated weight is about 1.7 kg.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_example">Free-space wavelength near the Thuraya band centers is about 194 mm for receive and 182 mm for transmit.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_one">Choose an outdoor position with an open view toward the satellite. Use MK8/B on a pole or MK8/A on a wall.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_two">Connect SAT and GPS to their marked ports. Secure the cables with enough slack around the pivot to keep them from turning the panel.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_three">Set azimuth and elevation using the terminal’s pointing data. Peak the signal, tighten the mount and verify the link again.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_limits">The panel is intended for fixed installation and manual pointing. Reception and permissible cable length depend on the site, compatible terminal and cable performance.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_practical">Check signal strength again after tightening the bracket. Leave enough clearance at the connectors to attach or remove cables without sharp bends.</string>
+</resources>

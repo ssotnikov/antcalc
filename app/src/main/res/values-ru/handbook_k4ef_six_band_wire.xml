@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_k4ef_six_band_wire_title">Шестидиапазонная длиннопроводная антенна K4EF</string>
+    <string name="handbook_k4ef_six_band_wire_search">k4ef six band long wire т-образная длинный провод 30 20 17 15 12 10</string>
+    <string name="handbook_k4ef_six_band_wire_summary">Три плеча и один ввод на 30–10 м</string>
+    <string name="handbook_k4ef_six_band_wire_intro">Три длинных провода сходятся у центральной опоры. Два противоположных плеча соединены на одной клемме, а перпендикулярное плечо подключено ко второй. Каждое из противоположных плеч вместе с общим проводом образует свой резонансный путь для трех диапазонов.</string>
+    <string name="handbook_k4ef_six_band_wire_scenarios">Подходит для стационарной КВ-станции на участке, где есть место для трех плеч длиной около 36–40 м, разнесенных опор и центральной мачты.</string>
+    <string name="handbook_k4ef_six_band_wire_frequencies">Любительские диапазоны 30, 20, 17, 15, 12 и 10 м. У одного полотна несколько резонансов. Рабочую полосу на каждом диапазоне определяют по измерениям после монтажа.</string>
+    <string name="handbook_k4ef_six_band_wire_advantages">Один ввод на шесть диапазонов. В полотне нет трапов. При наличии опор провода можно подвесить горизонтально или с наклоном от центра.</string>
+    <string name="handbook_k4ef_six_band_wire_drawbacks">Требуется большая площадка. Направления основных лепестков меняются по диапазонам. На 10 м участок с КСВ до 2 в опубликованном примере занимает только часть диапазона.</string>
+    <string name="handbook_k4ef_six_band_wire_illustration_description">Три провода антенны K4EF на мачтах над полем и фидер у центральной опоры.</string>
+    <string name="handbook_k4ef_six_band_wire_geometry">Вид сверху. Левое L₂ и правое L₃ плечи подключены к верхней клемме. Плечо L₁ подключено к нижней клемме. Пунктиром показаны выводы X–X. Все три дальних конца свободны электрически и закрепляются через изоляторы.</string>
+    <string name="handbook_k4ef_six_band_wire_feed">Ввод X–X симметричный, около 200 Ом в описанном варианте. Для 50-омного коаксиального фидера применяют широкополосный симметрирующий трансформатор 4:1 по сопротивлению. Если трансформатор установлен внизу, от полотна до него идет симметричная двухпроводная линия около 200 Ом.</string>
+    <string name="handbook_k4ef_six_band_wire_dimensions_one">Общее плечо L₁ — 37,8 м. Противоположные плечи L₂ и L₃ — 35,7 и 39,6 м. Приведены размеры трех проводов по схеме, без фидера и растяжек.</string>
+    <string name="handbook_k4ef_six_band_wire_dimensions_two">В плане L₂ и L₃ направлены в противоположные стороны, L₁ расположен к ним под прямым углом. Для центральной мачты в этом примере рекомендована высота от 10 м.</string>
+    <string name="handbook_k4ef_six_band_wire_limits">Полосы в таблице измерены на опубликованном образце. Высота, грунт, угол проводов и окружение влияют на КСВ и диаграмму направленности.</string>
+    <string name="handbook_k4ef_six_band_wire_practical">На 17 и 12 м измеренный минимум КСВ оказался выше соответствующих любительских полос, хотя опубликованная полоса по КСВ до 2 охватывает их. При настройке проверяйте КСВ на нужной частоте, а не только положение минимума.</string>
+    <string name="handbook_k4ef_six_band_wire_pages">Том 1, § 11.7, с. 214–215, рис. 11.23 и табл. 11.3</string>
+    <string name="handbook_k4ef_six_band_wire_wikipedia">Википедия, «Twin-lead». Устройство двухпроводной линии</string>
+    <string name="handbook_k4ef_six_band_wire_ham_radio">Ham Radio, январь 1985, «The K4EF antenna for 10–30 MHz», рис. 5A–5B</string>
+    <string name="handbook_k4ef_six_band_wire_step_one">Разметьте позиции опор. Предусмотрите запас места для изоляторов и растяжек на концах каждого плеча.</string>
+    <string name="handbook_k4ef_six_band_wire_step_two">Соберите двухклеммный ввод. Подключите L₂ и L₃ к одной клемме, L₁ к другой. Подвесьте полотна и закрепите фидер у центральной опоры.</string>
+    <string name="handbook_k4ef_six_band_wire_step_three">Подключите анализатор со стороны 50 Ом. Снимите КСВ отдельно на всех шести диапазонах и проверьте, где требуется согласующее устройство.</string>
+    <string name="handbook_k4ef_six_band_wire_measurements">Измерения по диапазонам</string>
+    <string name="handbook_k4ef_six_band_wire_measurement_key">В каждой строке указаны число полуволн, частота резонанса и полоса по КСВ до 2. Частоты в МГц.</string>
+    <string name="handbook_k4ef_six_band_wire_bands_low">Путь L₁ + L₂</string>
+    <string name="handbook_k4ef_six_band_wire_bands_high">Путь L₁ + L₃</string>
+    <string name="handbook_k4ef_six_band_wire_measurements_low">30 м · 5 · 10,105 · 9,953–10,256\n20 м · 7 · 14,188 · 13,975–14,400\n17 м · 9 · 18,270 · 17,995–18,544</string>
+    <string name="handbook_k4ef_six_band_wire_measurements_high">15 м · 11 · 21,210 · 20,892–21,528\n12 м · 13 · 25,080 · 24,707–25,460\n10 м · 15 · 28,950 · 28,523–29,305</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_lband_chelton_amh082_title">Спиральная спутниковая антенна Chelton AMH16‑082</string>
+    <string name="handbook_satcom_lband_chelton_amh082_search">chelton cobham amh16 082 amh16-16r-02/082 спутниковая спиральная осевая правая круговая mk4/c</string>
+    <string name="handbook_satcom_lband_chelton_amh082_summary">Осевое излучение L-диапазона и правая круговая поляризация</string>
+    <string name="handbook_satcom_lband_chelton_amh082_illustration_description">Черный цилиндр Chelton AMH16‑082 наклонен к небу. За круглым фланцем видны крепление к опоре и подключенный кабель.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_intro">Chelton AMH16‑16R‑02/082 — направленная спиральная антенна L-диапазона. Длинный закрытый цилиндр направляют передним торцом к спутнику. Круглый фланец расположен у задней части корпуса, а за ним находятся монтажный участок и осевое гнездо N.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_scenarios">Наземный спутниковый пост с совместимым оборудованием, прямой видимостью спутника и возможностью выставить азимут и угол места. Штатный чертеж показывает вариант установки с дополнительным комплектом MK4/C.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_frequencies">Полоса 1,52–1,66 ГГц. Поляризация правая круговая. Для подключения сверяйте рабочую частоту и поляризацию своего спутникового канала с паспортом антенны.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_advantages">Паспорт DS 0082‑5 указывает номинальное усиление 15 дБик и типичный коэффициент эллиптичности 1 дБ. Внешний обтекатель защищает излучатель, а единственный тыльный разъем упрощает прокладку фидера.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_drawbacks">Паспортная ширина луча около 25° в обеих плоскостях требует устойчивого крепления и наведения. Обтекатель длиной около метра выступает за опору, поэтому крепление должно выдерживать нагрузку от ветра и сохранять направление.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_wikipedia">Википедия, «Helical antenna»: спиральная антенна осевого излучения</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_product">Chelton, DS 0082‑5: диаграммы, габариты, разъем и комплект MK4/C</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_install">Chelton: наземные стационарные спутниковые антенны</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_datasheet">Chelton, каталог, с. 47: фотография и раздел направленных спиральных антенн</string>
+    <string name="handbook_satcom_lband_chelton_amh082_caption">Пример наземной установки с креплением у задней части корпуса. Антенну наводят вдоль оси обтекателя.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_geometry">На виде сбоку показаны длинный закрытый обтекатель, круглый фланец, задний монтажный участок и осевой разъем. Стрелка указывает направление главного луча. Внутренние витки на паспортном чертеже не раскрыты.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_feed">В центре заднего торца находится гнездо N(F). Подключите подходящий коаксиальный фидер и закрепите его на опоре с запасом на регулировку. Не нагружайте разъем натяжением кабеля.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_formula">Длина 1040 ± 5 мм, диаметр фланца 155,8 мм, масса около 0,8 кг. Диаметр заднего монтажного участка по чертежу 55,3 мм.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_example">По DS 0082‑5 КСВ 1,5:1 и допустимая мощность 60 Вт. В сводном каталоге для модели указаны 16 дБи и 30° × 30°. В карточке для наведения и оценки усиления использованы значения паспорта DS 0082‑5.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_one">Закрепите антенну за задний монтажный участок на жесткой опоре. Сверьте комплект крепления с чертежом MK4/C и оставьте пространство вокруг обтекателя.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_two">Подключите фидер к заднему N-разъему и закрепите кабель у опоры.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_three">Наведите передний торец на спутник, уточните максимум по индикатору сигнала и зафиксируйте крепление.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_limits">Рабочая температура по паспорту от −20 до +50 °C. На чертеже показаны три вентиляционных отверстия. При монтаже следуйте инструкции конкретного изделия.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_practical">После затяжки проверьте уровень сигнала еще раз. Если крепление смещается под нагрузкой, устраните люфт опоры и повторите наведение.</string>
+</resources>

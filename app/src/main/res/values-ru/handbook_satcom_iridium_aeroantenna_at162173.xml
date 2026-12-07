@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_title">Мачтовая антенна Iridium AeroAntenna AT1621‑73</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_search">aeroantenna at 1621 73 at162173 at162173w saf5350b iridium иридиум мачтовая судовая спутниковая кронштейн</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_summary">Пассивная антенна Iridium с креплением на мачте</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_illustration_description">Белая мачтовая антенна AT1621‑73 с красным кольцом закреплена на стойке. Коаксиальный кабель подключен снизу.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_intro">AT1621‑73 — пассивная мачтовая антенна для приема и передачи в сети Iridium с правой круговой поляризацией. Излучатель закрыт высоким полимерным обтекателем с расширенным основанием. Кронштейн с U-образными скобами удерживает антенну вертикально на отдельной опоре.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_scenarios">Подключение совместимого телефона, док-станции или терминала Iridium на судне либо в здании. Саму антенну размещают снаружи, где у нее есть обзор неба, а терминал может находиться внутри.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_frequencies">В таблице характеристик AT1621‑73 указана полоса 1616–1626 МГц. Для сети Iridium в каталоге указан диапазон 1616–1626,5 МГц. Совместимость проверяют для конкретного терминала и исполнения антенны.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_advantages">Кронштейн крепится к существующей стойке. Антенне достаточно одного коаксиального тракта, отдельного питания она не требует. Для установки не нужна внешняя плоскость противовеса.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_drawbacks">Близкая надстройка или мачта может закрывать часть неба. Потери длинного фидера снижают запас связи. Нижнее соединение и кабель нужно защитить от влаги и механической нагрузки.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения судовых антенн.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_wikipedia">Википедия, «Iridium satellite constellation»: движение спутников сети</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_universat_datasheet">Universat Italia, Iridium Fixed Mast Antenna: технические данные и варианты крепления</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_apollo_catalog">Apollo Satellite, AT1621‑73: характеристики, разъем и комплект крепления</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_sattrans_photo">Sattrans, фотографии AT1621‑73: скобы и нижний разъем</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_caption">Пример установки на судовой стойке. Кабель от нижнего разъема закреплен вдоль опоры.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_geometry">Схема показывает вертикальный обтекатель, боковую опору и две скобы, удерживающие кронштейн на стойке. Коаксиальный кабель подключен к нижнему разъему и уходит вдоль опоры.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_feed">На основании предусмотрено гнездо TNC, волновое сопротивление линии 50 Ом. В справочных характеристиках указан КСВ до 2. Допустимые потери кабеля проверяют по руководству терминала с учетом частоты и длины трассы.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_formula">Справочные габариты около 83 мм в диаметре и 185–187 мм по высоте. Параметры крепления уточняют по комплекту кронштейна.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_example">На частоте 1621 МГц длина волны в свободном пространстве около 185 мм. Это справочное значение, габарит изделия включает обтекатель и монтажную часть.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_one">Выберите положение с открытым обзором неба и расположите обтекатель вертикально.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_two">Закрепите скобы на стойке и подключите кабель к нижнему разъему.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_step_three">Разгрузите разъем от веса кабеля и проверьте связь с выбранным терминалом.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_limits">Доступность спутниковой связи зависит от обзора неба, допускаемых потерь тракта и используемого терминала. Схема показывает внешнюю компоновку антенны и пример прокладки кабеля.</string>
+    <string name="handbook_satcom_iridium_aeroantenna_at162173_practical">Спутники Iridium движутся относительно наблюдателя. Поэтому полезен широкий обзор неба над местом монтажа, особенно если рядом есть кран, надстройка или другое высокое препятствие.</string>
+</resources>

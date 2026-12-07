@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_m2_ho_loop_stack_title">M2 2M HO LOOP two-loop stack</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_search">m2 2m ho loop stack kit halo 144 mhz horizontal omnidirectional</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_summary">Two horizontal loops with phasing lines for 2 m</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_illustration_description">Two square split M2 loops are mounted horizontally one above the other on one mast and connected to a shared phasing junction.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_intro">Two square tubular halo-style loops are mounted in horizontal planes on one vertical mast. Each loop has a gap and a shorted matching section. The factory kit combines the loops through phasing lines of different electrical lengths. The arrangement gives horizontal polarization and an approximately omnidirectional azimuth pattern.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_scenarios">Fixed horizontally polarized 2 m communication, including SSB and CW in the lower part of the band. One installation can cover several azimuths.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_frequencies">The manufacturer specifies 144–144.5 MHz. Tune both loops to the same working frequency in this range before connecting the phasing junction.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_advantages">With factory phasing, the two loops strengthen radiation at low elevation angles. The arrangement still covers all azimuths and uses one feed line to the radio.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_drawbacks">The elevation pattern depends on mounting height, loop spacing and surroundings. Matching changes near metal and when wet. Check both loops and the phasing-line lengths.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_pages">Volume 2, § 25.2.1, pp. 116–118, figures 25.16–25.18: halo radiators. The M2 two-loop assembly is documented in its factory manual.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_wikipedia">Wikipedia, “Halo antenna”: horizontal split loop</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_beam_product">M2 Antenna Systems: frequencies, dimensions and mounting options</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_beam_install">M2 Antenna Systems: single-loop construction and adjustment</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_beam_datasheet">M2 Antenna Systems: phasing diagram and two-loop assembly photograph</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_photo">VHF Communications: construction of the horizontal HO Loop</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_caption">Fixed installation based on the factory assembly. The loop connectors face one another and the two feeder branches meet at a common junction.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_geometry">Left: one loop from above, with the gap on one side and the matching assembly opposite. Right: side view of the stack, with the longer phasing line from the upper loop and the shorter line from the lower. The factory drawing shows feed block positions and connector orientation.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_feed">The upper loop uses a 3λ/4 electrical line to the junction, and the lower one a λ/4 line. The half-wave difference is compensated by the relative orientation specified in the factory drawing. Connect the main 50-ohm feeder to the N female jack at the junction. The loops themselves use SO‑239 jacks.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_formula">The specification gives a loop width of about 286 mm and an aluminium tube outside diameter of 9.5 mm. The manufacturer\'s recommended spacing between loops is about 0.91–1.27 m.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_example">The fractional wavelengths describe the electrical length of the phasing lines. Use the cable velocity factor to obtain the physical length.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_step_one">Mount both loops horizontally. Orient the feed blocks as shown in the factory drawing so the connectors face each other.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_step_two">Before connecting the junction, tune each loop separately to the same frequency. In the factory drawing, adjustment A moves resonance and the shorting bar position B changes matching.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_step_three">Connect both phasing lines and the main feeder. Check VSWR in the final position, secure the cables and weatherproof outdoor connectors.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_limits">If adjustment is needed after connecting the phasing lines, make equal changes to both loops and recheck the common input. The published pattern applies to the stated mounting heights and loop spacing.</string>
+    <string name="handbook_vhf_m2_ho_loop_stack_practical">If VSWR rises significantly, measure each loop separately first, then inspect the connectors and phasing cables.</string>
+</resources>

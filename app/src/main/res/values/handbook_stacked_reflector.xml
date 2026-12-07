@@ -9,7 +9,7 @@
     <string name="handbook_stacked_reflector_frequencies">UHF. Operating bandwidth depends on dipole dimensions, bay and screen spacing, and feed branches. The 450 MHz example below illustrates the physical size.</string>
     <string name="handbook_stacked_reflector_advantages">The common screen establishes the forward direction. Two bays can improve gain at the desired elevations. A center junction helps keep the two branches equal in electrical length.</string>
     <string name="handbook_stacked_reflector_drawbacks">The tall screen needs a rigid mount. Wrong phasing or unequal lines can shift the beam or weaken forward reception. Extra lobes can appear at band edges.</string>
-    <string name="handbook_stacked_reflector_pages">Vol. 2, § 26.2.2, pp. 135–136, Fig. 26.11.</string>
+    <string name="handbook_stacked_reflector_pages">Vol. 2, § 26.2.2, pp. 135–136, Fig. 26.11. Volume 2, § 29.3.12, pp. 222, 225, figs. 29.23–29.24.</string>
     <string name="handbook_stacked_reflector_wikipedia">Wikipedia, “Reflective array antenna”, array phasing</string>
     <string name="handbook_stacked_reflector_geometry">Front view. A balanced line runs between two identical dipoles. The common terminals are at the midpoint. Corresponding terminals on both dipoles connect to the same conductor.</string>
     <string name="handbook_stacked_reflector_connections">Side view. The screen is on the left and the two dipoles are on the right. The horizontal dimension is screen clearance and the vertical dimension is center-to-center spacing. The arrow marks the front.</string>
@@ -22,4 +22,11 @@
     <string name="handbook_stacked_reflector_step_three">Measure impedance and SWR at the common input. Compare signal levels forward, rearward and at several elevations. Repeat at both band edges.</string>
     <string name="handbook_stacked_reflector_limits">The parallel calculation gives an idealized input. Mutual coupling, the screen and the feed layout affect the assembled antenna. Verify gain and sidelobes independently of SWR.</string>
     <string name="handbook_stacked_reflector_practical">Measure screen clearance normal to the dipole plane and bay spacing vertically. These dimensions serve different purposes and are chosen separately.</string>
+    <string name="handbook_stacked_reflector_tv_title">Two-tier version for 470–790 MHz</string>
+    <string name="handbook_stacked_reflector_tv_artwork_description">Two vertically stacked bow-tie dipoles in front of one rectangular screen.</string>
+    <string name="handbook_stacked_reflector_tv_diagram_caption">Front view. Each dipole half is connected to its counterpart on the other tier. The two middle dots mark the balanced input.</string>
+    <string name="handbook_stacked_reflector_tv_dimensions">The screen is 700 × 750 mm. The dipoles sit 140 mm in front of it with centres 400 mm apart vertically. Each dipole is 380 mm wide and 160 mm high at its outer edges. The flare angle is 50° and the centre gap is 50 mm.</string>
+    <string name="handbook_stacked_reflector_tv_feed">Two straight vertical conductors link the upper and lower tiers without crossing. The feed terminals sit halfway between the tiers, 200 mm from either one. Insulating spacers hold the dipoles.</string>
+    <string name="handbook_stacked_reflector_tv_results">Indicative figures for this geometry are a 240-ohm balanced input, SWR no higher than 2, and gain of 9 dBd at 470 MHz rising to 12 dBd at 790 MHz. Front-to-back ratio exceeds 20 dB. Beamwidth is about 50° horizontally and 40–70° vertically.</string>
+    <string name="handbook_stacked_reflector_tv_matching">A 75-ohm coaxial feed requires a broadband matching balun. Foil-covered laminate is an indoor option. The illustration shows a metal screen for outdoor installation.</string>
 </resources>

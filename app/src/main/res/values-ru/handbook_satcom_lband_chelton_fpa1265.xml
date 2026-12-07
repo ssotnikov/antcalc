@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_lband_chelton_fpa1265_title">Направленная спутниковая панель Chelton FPA14‑1265</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_search">chelton cobham fpa14 1265 fpa14-1590l/1265 спутниковая панель левая круговая тренога</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_summary">Квадратная панель L-диапазона с одним тыльным разъемом</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_illustration_description">Квадратная панель Chelton FPA14‑1265 видна сзади на регулируемом кронштейне и треноге. Один кабель подключен ниже кронштейна.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_intro">Chelton FPA14‑1590L/1265 — тонкая направленная панель для спутниковой связи L-диапазона с левой круговой поляризацией. На задней стороне четыре шпильки для крепления и одно гнездо N, расположенное ниже монтажного узла.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_scenarios">Связь с совместимым спутниковым оборудованием на выездной или стационарной площадке. Производитель показывает два способа установки с регулируемым кронштейном: на треноге и на настенной опоре.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_frequencies">Полоса 1525–1660,5 МГц. Поляризация левая круговая. Для подключения проверяйте рабочие частоты, поляризацию и требования конкретного терминала.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_advantages">Пиковое усиление по паспорту — 14 дБик, отношение излучения вперед и назад больше 30 дБ. Тонкий квадратный корпус весит около 1 кг, регулируемый кронштейн позволяет зафиксировать азимут и угол места.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_drawbacks">Ширина луча около 27° в обеих плоскостях требует наведения и устойчивого крепления. Спутник должен оставаться в прямой видимости. На открытой площадке учитывайте ветровую нагрузку на панель.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_product">Chelton, GA 1265: паспорт, диаграммы и чертеж крепления</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_install">Chelton: наземные стационарные спутниковые антенны</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_datasheet">Chelton, каталог, с. 42: фотография и параметры панели</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_caption">Полевой монтаж на треноге 066A с кронштейном 056A. С тыльной стороны видны крепление и единственная линия связи.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_geometry">Слева вид сзади. Четыре шпильки образуют прямоугольник, один разъем находится ниже по средней линии. Справа показан наклон панели на регулируемом кронштейне. Стрелка указывает направление оси луча.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_feed">У панели одно тыльное гнездо N(F). На чертеже отдельно показан кабель EA5798 длиной 8 м со штекерами N и SMB. Подбирайте линию по разъемам оборудования и допустимым потерям на рабочих частотах.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_formula">Панель 380 × 380 мм, толщина 10,2 мм, масса около 1 кг. Четыре шпильки M6 × 13 расположены по прямоугольнику 65 × 133 мм.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_example">КСВ 1,5:1, допустимая мощность 10 Вт. Паспортная ширина луча около 27° × 27°.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_one">Установите кронштейн на устойчивой треноге или настенной опоре с обзором в сторону спутника.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_two">Подключите фидер к N-разъему и закрепите кабель у опоры, оставив запас на регулировку наклона.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_three">Выставьте азимут и угол места, уточните направление по сигналу терминала и зафиксируйте шарниры.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_limits">Кронштейн 056A показан с треногой 066A и настенной опорой 058A. Проверьте комплектность, способ крепления и допустимую ветровую нагрузку по документации выбранной опоры.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_practical">После затяжки проверьте уровень сигнала еще раз. На наклоняемой панели закрепите кабель так, чтобы он не тянул нижний разъем при изменении угла места.</string>
+</resources>

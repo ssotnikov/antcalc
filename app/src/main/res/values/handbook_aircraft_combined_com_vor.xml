@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_combined_com_vor_title">Combined airborne COM/VOR antenna</string>
+    <string name="handbook_aircraft_combined_com_vor_search">combined aircraft NAV COM VOR VHF communications Collins swept horizontal V-dipole</string>
+    <string name="handbook_aircraft_combined_com_vor_summary">Vertical communications blade and horizontal V-shaped navigation dipole</string>
+    <string name="handbook_aircraft_combined_com_vor_illustration_description">A vertical blade is mounted on the top skin of a light aircraft. Its two upper arms form a V in the horizontal plane.</string>
+    <string name="handbook_aircraft_combined_com_vor_intro">One airborne assembly contains two VHF antennas. The lower vertical blade serves COM radio. The VOR navigation antenna is above it, with two aft-swept arms in a horizontal plane. This arrangement accommodates the different polarizations of the communications and navigation signals.</string>
+    <string name="handbook_aircraft_combined_com_vor_scenarios">Air traffic communications and reception of ground VOR beacons on a light aircraft. COM serves the communications transceiver, while VOR serves the navigation receiver.</string>
+    <string name="handbook_aircraft_combined_com_vor_frequencies">In the FAA example, VHF voice communications use 118.000–136.975 MHz and VOR beacons operate from 108.00 to 117.95 MHz. These are service bands. Check the relevant data sheet for the individual antenna\'s coverage.</string>
+    <string name="handbook_aircraft_combined_com_vor_advantages">One external assembly occupies one location on the skin while preserving vertical polarization for communications and horizontal polarization for navigation.</string>
+    <string name="handbook_aircraft_combined_com_vor_drawbacks">Closely spaced antennas can interact. Airframe shape and nearby structures affect radiation patterns, so suitability also depends on the mounting location.</string>
+    <string name="handbook_aircraft_combined_com_vor_pages">Volume 2, § 35.3.3, p. 341, Fig. 35.6(b)</string>
+    <string name="handbook_aircraft_combined_com_vor_wikipedia">Wikipedia, “VHF omnidirectional range”, operation and frequencies</string>
+    <string name="handbook_aircraft_combined_com_vor_catalog">FAA AC 43.13-2B, Fig. 3-15, installed COM/VOR photograph</string>
+    <string name="handbook_aircraft_combined_com_vor_drawing">Aviation Electronics, Fig. 2-10, Collins combined antenna</string>
+    <string name="handbook_aircraft_combined_com_vor_faa">FAA Instrument Flying Handbook, VHF communications and navigation</string>
+    <string name="handbook_aircraft_combined_com_vor_caption">Installed on the upper skin of a light aircraft. The vertical blade and the two upper arms form a single external assembly.</string>
+    <string name="handbook_aircraft_combined_com_vor_geometry">Left, side view. The vertical COM blade mounts on the skin, with the navigation section at the top. Right, plan view. Both VOR arms are in one plane. Lines beneath the mount represent connections to the onboard radios.</string>
+    <string name="handbook_aircraft_combined_com_vor_feed">The communications section connects to the VHF radio and the navigation section to the VOR receiver. The antenna and aircraft documentation determines the ports and coax routing. The skin conceals the feeds in the exterior illustration.</string>
+    <string name="handbook_aircraft_combined_com_vor_formula">At 127 MHz a quarter of the free-space wavelength is about 0.59 m. At 113 MHz half a wavelength is about 1.33 m.</string>
+    <string name="handbook_aircraft_combined_com_vor_example">These values give the electrical scale of the communications and navigation sections. Use the applicable antenna drawing for enclosure and arm dimensions.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_one">Check the frequency bands, polarizations and purpose of each port against the assembly documentation.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_two">Use approved aircraft documentation for location, feed lines and mounting.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_three">Check both communication and navigation paths using the procedures for the installed equipment.</string>
+    <string name="handbook_aircraft_combined_com_vor_limits">The card describes the combined geometry. Check individual model specifications for any supported ILS localizer or glide-slope reception.</string>
+    <string name="handbook_aircraft_combined_com_vor_practical">The assembly resembles a blade with two wings on top. The horizontal arms can overlap in a side view, so their arrangement is easier to see from above.</string>
+</resources>

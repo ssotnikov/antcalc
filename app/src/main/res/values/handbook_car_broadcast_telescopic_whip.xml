@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_car_broadcast_telescopic_whip_title">Telescopic car antenna for broadcast reception</string>
+    <string name="handbook_car_broadcast_telescopic_whip_summary">A retractable whip about 1 m long, body mounted with a short cable to the radio</string>
+    <string name="handbook_car_broadcast_telescopic_whip_search">car automobile automotive fender body mounted telescopic whip aerial radio broadcast longwave medium wave AM trimmer</string>
+    <string name="handbook_car_broadcast_telescopic_whip_illustration_description">A telescopic whip on the front fender of an olive-drab UAZ Hunter near the windscreen.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_intro">A traditional external antenna for a car radio. The telescopic whip extends from a body-mounted base. A short shielded cable runs inside the body to the receiver input.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_scenarios">Restoring the original aerial on a classic car or choosing a replacement for an analogue longwave and medium-wave radio. A side mounting near the windscreen allows a short cable run to the dashboard.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_frequencies">The published example concerns longwave and medium-wave reception. The 600 kHz figure is an example of input-circuit alignment on an older receiver and falls in the medium-wave band.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_advantages">The whip receives signals outside the shielding of the car interior. It can be retracted when out of use. The passive whip requires no separate power.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_drawbacks">A metre-long whip is electrically short at LF and MF, so signal voltage is low. Extra cable capacitance affects matching to an analogue receiver. An extended whip is vulnerable to mechanical damage.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_pages">Volume 2, § 29.2.3, pp. 209–210, figs. 29.7–29.8</string>
+    <string name="handbook_car_broadcast_telescopic_whip_caption">Example of an aftermarket whip installation on a UAZ Hunter.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_wikipedia">Wikipedia, “Whip antenna” — telescopic whip construction</string>
+    <string name="handbook_car_broadcast_telescopic_whip_geometry">A is the telescopic whip, B the mount near the windscreen, C the cable routed inside the body and D the radio input. The vehicle body provides the whip’s RF return.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_feed">The analogue receiver described here benefits from low capacitance per metre and a short cable run. The original example specifies roughly 150 Ω cable. For a replacement, check the cable and connector specified for the particular radio.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_dimensions">The extended whip is about 1 m long. Base position and clearance below the fender depend on the length of the retraction tube and the original mounting point.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_spacing">The published example gives up to 70 pF for the combined whip-to-body and cable capacitance on a typical trimmable receiver. The allowable capacitance depends on the receiver input circuit.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_limits">These dimensions and capacitances apply to a passive telescopic aerial and an analogue receiver with a trimmable input. Modern radio units and active aerials may have different interfaces and power requirements.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_practical">If reception is weak, check the whip sections, the mount’s contact to the body and the antenna connector. If reception changes after replacing the cable, check its route and capacitance against the radio specification.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_one">Identify the radio input, connector and original mounting location. Check the travel of the telescopic whip and clearance below the fender.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_two">Install the sealed mount and ensure the shield makes the body contact specified by the manufacturer. Route the cable to the radio by a short path.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_three">Fully extend the whip. If the receiver documentation provides for an antenna trimmer, follow its specified frequency and alignment procedure.</string>
+</resources>

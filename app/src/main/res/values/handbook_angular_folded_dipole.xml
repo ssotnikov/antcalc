@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_angular_folded_dipole_title">Bent folded dipole</string>
+    <string name="handbook_angular_folded_dipole_summary">Two folded arms bent within the horizontal plane</string>
+    <string name="handbook_angular_folded_dipole_search">bent folded dipole 45 90 degree V horizontal 2 m 145 MHz Carter</string>
+    <string name="handbook_angular_folded_dipole_illustration_description">A horizontal V-shaped folded dipole with twin tubes, closed outer ends, and coax at the apex.</string>
+    <string name="handbook_angular_folded_dipole_intro">The two halves of a folded dipole bend within one horizontal plane. The paired conductors are joined at the outer tips, and one conductor is split for feeding at the vertex.</string>
+    <string name="handbook_angular_folded_dipole_scenarios">Horizontal 2 m communication over several bearings, where shallower nulls than those of a straight dipole are useful.</string>
+    <string name="handbook_angular_folded_dipole_frequencies">A 145 MHz example sets the scale. For a different operating segment, recalculate radiator length and matching-stub length using the cable velocity factor.</string>
+    <string name="handbook_angular_folded_dipole_advantages">Bending fills in the straight dipole’s deep nulls. The opening angle changes the azimuth pattern.</string>
+    <string name="handbook_angular_folded_dipole_drawbacks">Peak response falls relative to the main beam of a straight dipole. Coax feeding requires a suitable balanced matching arrangement.</string>
+    <string name="handbook_angular_folded_dipole_pages">Volume 2, § 25.2.2, pp. 117–119, figs. 25.18–25.19</string>
+    <string name="handbook_angular_folded_dipole_wikipedia">Wikipedia, “Dipole antenna,” Folded dipole section</string>
+    <string name="handbook_angular_folded_dipole_geometry">Top view of the 45° example. Both conductors of each arm stay in the horizontal plane and are joined at the outer ends.</string>
+    <string name="handbook_angular_folded_dipole_connections">The folded dipole is shown straightened to clarify connectivity. One conductor is continuous; the other is split at the center and connected to the balanced output of the matching device.</string>
+    <string name="handbook_angular_folded_dipole_feed">Equal conductors give a starting impedance around 240 Ω. For coax, use a 4:1 balun, for example a correctly connected half-wave coaxial arrangement. An ideal 240 Ω load transforms to about 60 Ω on the feeder side.</string>
+    <string name="handbook_angular_folded_dipole_dimensions">The two opening angles are 45° and 90°. At 145 MHz, a free-space half wavelength is about 1034 mm. This sets the scale of total axial length before conductor diameter, bends and mounting corrections.</string>
+    <string name="handbook_angular_folded_dipole_spacing">Keep both arms equal and retain constant spacing between the paired conductors along each straight run. Measure along the tubes, accounting for the bends.</string>
+    <string name="handbook_angular_folded_dipole_limits">About 240 Ω is a starting point for equal conductors. Actual impedance changes with bend and mounting geometry, and the 45° and 90° versions differ in pattern.</string>
+    <string name="handbook_angular_folded_dipole_practical">After changing the angle, check symmetry and match. Keep the feeder and mounting metal away from the free arm sections.</string>
+    <string name="handbook_angular_folded_dipole_step_one">Form two equal arms and ensure conductive joins at both outer tips.</string>
+    <string name="handbook_angular_folded_dipole_step_two">Set the angle in the horizontal plane. Feed the split conductor and provide strain relief.</string>
+    <string name="handbook_angular_folded_dipole_step_three">Measure SWR at operating height. For coverage checks, compare signals on several bearings separately.</string>
+</resources>

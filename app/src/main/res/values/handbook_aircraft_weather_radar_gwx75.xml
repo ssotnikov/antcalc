@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_weather_radar_gwx75_title">Garmin GWX 75 airborne weather radar flat-plate antenna</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_search">garmin gwx 75 gwx75 weather radar aviation X band flat plate slot array nose radome aircraft gimbal 9.4 GHz</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_summary">A slotted plate on a scanning mount behind the nose radome</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_illustration_description">A flat slotted plate sits on a scanning mount ahead of the aircraft nose bulkhead, with the removed radome alongside.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_intro">A flat antenna array is installed ahead of the aircraft nose bulkhead behind a radio-transparent radome. Rows of slots are visible on the active face. A moving mount changes the beam direction in azimuth and elevation. The same antenna sends pulses and receives echoes.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_scenarios">Airborne observation of precipitation ahead of the aircraft. A horizontal scan shows echo distribution by range and bearing, and a vertical scan shows a section by elevation.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_frequencies">Garmin GWX 75 operates in the 9.3–9.5 GHz X-band. At 9.4 GHz the free-space wavelength is about 31.9 mm.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_advantages">The flat plate fits within the limited volume behind the radome. Within the same series a larger aperture provides a narrower beam, improving angular separation of nearby returns.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_drawbacks">Available space and mount travel limit the plate size. The radome affects attenuation and the radiation pattern. Strong precipitation can attenuate the signal, leaving weak returns behind a storm cell.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_pages">Volume 2, §§ 35.3.1, 35.3.3, pp. 340–341, for airborne radar context and installation effects</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_wikipedia">Wikipedia, “Weather radar”, avionics weather radar section</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_textron_manual">Garmin, G1000 Supplemental Maintenance Manual for Textron G36/G58, § 2.1.13, nose mounting</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_garmin_catalog">Garmin, General Aviation Solutions, assembly photograph and plate options</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_installation_manual">Garmin, GWX Processor Installation Manual 190‑02009‑00, Table 1‑25, frequency range and beamwidth</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_phenom_manual">Garmin, GWX 75 maintenance on the Embraer Phenom 100, plate-to-unit connection</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_caption">Illustrative view of an installed Garmin GWX 75 with the nose radome removed. The active face of the plate points forward.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_geometry">Simplified side view. The nose bulkhead is on the left. The drive and flat plate sit forward of it. The double outline at right represents the radome, and the arrow shows the beam direction with the antenna centred.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_feed">The transmitter, receiver, drive and antenna form one onboard assembly. The maintenance documentation identifies a waveguide connection between the radar unit and plate. A separate interface sends radar data to the aircraft display.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_formula">The installation manual gives azimuth beamwidths of 8.9°, 7.8° and 6.7° for the 254, 305 and 356 mm plates, respectively. These values apply to those three configurations.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_example">The horizontal scan sector extends up to 120°. This is the angular span covered during a scan. Beamwidth describes the beam at a single pointing angle.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_one">Identify the plate, its drive and the radome between the active face and the outside air.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_two">Compare plate diameter with azimuth beamwidth in the specifications.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_three">When reading the specifications, distinguish beamwidth from the sector the beam scans.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_limits">The stated characteristics apply to the specified GWX 75 configurations. Assessing the installed pattern requires the measurement conditions and the actual radome.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_practical">At the same range, a narrower beam covers a smaller angular region. Compare beamwidths in the same plane when assessing different plates.</string>
+</resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="handbook_rhombic_title">Terminated rhombic antenna</string>
-    <string name="handbook_rhombic_search">rhombic diamond bruce traveling wave travelling wave</string>
-    <string name="handbook_rhombic_summary">Wire rhombus beaming from the feed towards the load</string>
+    <string name="handbook_rhombic_title">Rhombic antenna</string>
+    <string name="handbook_rhombic_search">rhombic diamond bruce traveling wave travelling wave open ended unterminated</string>
+    <string name="handbook_rhombic_summary">Open-ended and terminated layouts</string>
     <string name="handbook_rhombic_illustration_description">Wire rhombus in a meadow with the feed and termination at opposite ends.</string>
     <string name="handbook_rhombic_intro">Two wire branches run from one tip of the rhombus to the other, each via a side support. Feed at one tip and terminate the other with a resistor. The load reduces reflections from the far ends, favoring radiation along the rhombus towards the load.</string>
     <string name="handbook_rhombic_scenarios">Useful for fixed long-distance HF links or monitoring along a chosen bearing where four supports can be installed. Smaller variants serve directional VHF reception.</string>

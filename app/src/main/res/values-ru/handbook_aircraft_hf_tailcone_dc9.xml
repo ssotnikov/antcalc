@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_hf_tailcone_dc9_title">КВ-антенна в хвостовом конусе DC‑9 и MD‑80</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_search">dc-9 dc9 md-80 md80 super 80 супер 80 дуглас хвостовой конус хвостовая встроенная кв антенна</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_summary">Антенна дальней связи, встроенная в хвостовой конус фюзеляжа</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_illustration_description">Вид сбоку и сзади на ранний MD‑80 с заостренным конусом фюзеляжа под килем.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_intro">На части DC‑9 и MD‑80 для дальней КВ-связи применяли встроенную антенну в хвостовом конусе фюзеляжа. Конус расположен под килем, позади хвостового отсека. В документации Super 80 конус с антенной, соединение с планером и узлы согласования входят в состав одной бортовой установки.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_scenarios">Связь экипажа с наземными станциями на дальних маршрутах. На КВ условия связи зависят от состояния ионосферы, времени суток и выбранной частоты.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_frequencies">Вариант комплектации Super 80 предусматривал приемопередатчик Collins 618T‑2 с диапазоном 2,000–29,999 МГц. Это диапазон приемопередатчика. Работу антенной системы на выбранной частоте обеспечивает согласующий тракт.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_advantages">Интеграция в хвостовой конус сохраняет внешний контур самолета и защищает антенный узел от прямого воздействия воздушного потока.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_drawbacks">Электрические параметры зависят от соседних металлических частей и качества соединения с планером. В хвостовом отсеке находятся другие системы, поэтому трассу КВ-фидера выбирают с учетом компоновки и источников нагрева.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_pages">Том 2, § 35.3.3, с. 341, подраздел «КВ диапазон», об электрически коротких бортовых антеннах и влиянии планера</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_wikipedia">Википедия, «McDonnell Douglas MD‑80», происхождение и модификации серии</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_configuration_guide">McDonnell Douglas, DC‑9 Super 80 Configuration Guide, ATA 23, опции SCN 1414E и 5518</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_training_manual">SR Technics, Basic Maintenance Training Manual, рис. 88, расположение антенны</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_collins_catalog">Collins, каталог аппаратуры связи, диапазон 618T‑2</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_installation_photo">Aircraft Recognition Guide, фотография раннего MD‑80 с заостренным конусом</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_faa">FAA, историческая директива о КВ-фидере и источниках нагрева в хвостовом отсеке DC‑9</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_caption">Показан заостренный хвостовой конус раннего MD‑80. Встроенный антенный узел снаружи не виден.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_geometry">Блоки слева направо обозначают приемопередатчик, согласующий тракт и встроенный антенный узел. Вертикальная линия возле первого блока показывает герметичную перегородку, следующая — начало хвостового конуса. Короткий отвод от антенного узла обозначает соединение с планером. Форма излучателя на схеме условная.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_feed">Передача и прием идут через согласующие блоки. В перечне узлов Super 80 указаны герметичный ввод через перегородку, перемычка для электрического соединения с планером и места для установки согласующей аппаратуры. Выбор комплектации определяет состав блоков.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_formula">На 10 МГц длина волны в свободном пространстве около 30 м. Это ориентир для сравнения с размерами хвостового узла.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_example">Опубликованные рисунки показывают расположение антенны. Размеры и форма встроенного проводника для этого варианта в них не заданы.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_one">На виде самолета найдите хвостовой конус под килем и отделите его от расположенных по бокам мотогондол.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_two">На схеме проследите путь сигнала через ввод и согласующий тракт до антенны.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_three">По перечню оборудования определите, предусмотрены ли только места установки или полный комплект КВ-связи.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_limits">Материалы показывают место установки и состав антенного тракта. Для оценки диаграммы и КПД нужны геометрия проводника, данные о соединениях с планером и измерения конкретного самолета.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_practical">Заостренный конус характерен для ранних MD‑80; в серии встречались и конусы со спрямленным торцом. Наличие антенны уточняют по комплектации самолета.</string>
+</resources>

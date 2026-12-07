@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_title">Arrow II 146/437‑10 handheld satellite Yagi</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_search">arrow ii 146/437-10 14643710 10wbp handheld satellite yagi 2 m 70 cm</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_summary">Three 2 m elements and seven 70 cm elements on one boom</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_illustration_description">Dual-band Arrow II Yagi on a tripod. Three long elements and seven short elements at right angles to them share a common boom.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_intro">Two directional Yagis share a square boom. The 2 m side has a reflector, driven element and one director. The 70 cm side has a reflector, driven element and five directors. The two sets are in perpendicular planes and each band uses linear polarization.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_scenarios">Portable operation through amateur low Earth orbit satellites using different bands for uplink and downlink. Aim by hand or mount on a camera tripod. Rotate the boom around its axis during a pass to find an orientation with a stronger received signal.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_frequencies">Nominally 146 and 437 MHz, in the 2 m and 70 cm amateur bands. The satellite and operating mode determine which side is used for receive and which for transmit.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_advantages">A shared boom aims both antennas together. The BP version breaks down for transport. The manufacturer supplies the gamma matching assemblies preassembled and tuned.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_drawbacks">The antenna needs to track the satellite in azimuth and elevation. Changes in signal polarization may call for rolling the boom. The factory 10W diplexer is limited to 10 W.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_pages">Volume 2, § 26.5.2, pp. 149–154: crossed Yagi geometry. Consult the manufacturer for the Arrow II layout and dual-band connections.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_wikipedia">Wikipedia, “Yagi–Uda antenna”: reflector, driven element and directors</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_beam_product">Arrow Antennas: specifications and model options</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_beam_install">Arrow Antennas: assembly drawing and element positions</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_beam_datasheet">Arrow Antennas: 10W diplexer and cable routing</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_photo">AMSAT‑UK: photograph of the 10WBP version</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_caption">Portable 10WBP installation on a tripod. Two leads from the driven elements go to the diplexer near the grip, with one cable from the diplexer to the radio.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_geometry">The upper row shows the 2 m side and the lower row the 70 cm side. Each side is rotated into the drawing plane. Directors and the front end are at left, reflectors and the grip at right. Short lines by the two driven elements indicate the gamma matches.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_feed">Each driven element has its own BNC female jack and gamma match. The 10W version combines both bands through the factory diplexer, with one feed cable going to the radio. Without the diplexer, the two ports remain separate.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_formula">The square boom is about 953 mm long with a 19 mm cross section. Catalogue weight is about 539 g, with roughly 28 g added for the split boom.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_example">For a repair or replacement, check element positions and gamma match dimensions against the manufacturer’s instructions for your version.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_step_one">Join the boom sections for the BP version. Fit the three long and seven short elements into the holes on the corresponding sides according to the manufacturer’s drawing.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_step_two">Connect the feeders to the BNC jacks. When using the diplexer, check that its 2 m and 70 cm ports go to the corresponding driven elements.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_step_three">Measure VSWR at the working frequencies. When tripod-mounted, make sure the feeder moves freely as the antenna is aimed and rolled.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_limits">The manufacturer specifies a 10 W limit for handheld operation. The 10W version also has a 10 W limit at its factory diplexer. Check the manual for the actual unit before operating.</string>
+    <string name="handbook_satcom_amateur_arrow_ii_146437_practical">Find both channel frequencies and the pass direction before operating. Aim for steady reception first, then roll the boom to optimise the received signal.</string>
+</resources>

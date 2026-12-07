@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst205_title">Beam RST205 magnetic vehicle antenna for Iridium and GNSS</string>
+    <string name="handbook_satcom_iridium_beam_rst205_search">beam rst205 rst 205 iridium gnss gps galileo qzss magnetic vehicle heavy duty</string>
+    <string name="handbook_satcom_iridium_beam_rst205_summary">Low-profile housing with a magnetic mount and two captive feeders</string>
+    <string name="handbook_satcom_iridium_beam_rst205_illustration_description">Black Beam RST205 on a steel vehicle roof, with two cables running to the upper door seal.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_intro">The Beam RST205 combines a passive two-way Iridium antenna and an active GNSS receive antenna under a low circular radome. A magnet in the base holds the housing against a steel surface. Two captive coaxial cables leave through the side.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_scenarios">Iridium communications and positioning on an off-road vehicle, truck or heavy equipment. The magnetic base suits temporary installation and transfer between vehicles with a suitable steel mounting surface.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_frequencies">Iridium covers 1616–1626.5 MHz and the navigation path covers 1575.42 ± 5 MHz. Beam lists GPS, Galileo and QZSS support. Both paths use right-hand circular polarization.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_advantages">The magnetic mount needs no drilled hole, both cables are supplied, and the housing is 30 mm tall. Beam specifies ground-plane-independent RF operation; the steel surface serves to hold the magnet.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_drawbacks">The magnet requires a flat ferromagnetic surface. Protect exposed cable runs from abrasion and pinching, and use compatible coaxial bias for GNSS.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_wikipedia">Wikipedia, “Iridium satellite constellation”: network and radio band overview</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_product">Beam Communications, RST205: photographs and specifications</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_install">Beam Communications, RST205 guide, p. 2: mounting and cable routing</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_datasheet">Beam Communications, RST205 datasheet: product photo, bands and connectors</string>
+    <string name="handbook_satcom_iridium_beam_rst205_caption">Example of a steel-roof installation. Both cables exit the side of the housing and enter the cab through the door seal.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_geometry">The side sketch shows the housing on the roof, the side cable exit and two runs to the upper door seal. Inside the vehicle the cables lead to the corresponding Iridium and GNSS ports.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_feed">Both paths are nominally 50 ohms. The datasheet lists captive five-metre DACAR 302 and DACAR 100 cables for Iridium and GNSS respectively. The cables end in SMA plugs, with an adapter for connecting Iridium to a TNC jack. The GNSS amplifier takes 1.5–3.6 V and has 28 dB gain at 2.7 V.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_formula">The housing is 135.5 mm in diameter and 30 mm tall. The datasheet gives a product weight of about 0.61 kg.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_example">Free-space wavelength is about 185 mm at the center of the Iridium band and 190 mm at 1575.42 MHz.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_one">Choose a clean, flat section of steel roof with a clear sky view away from racks and other antennas. Seat the base flush against the surface.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_two">Following Beam’s instructions, route the cables through the soft door seal. With the door shut, check that the cable jackets are clear of pinch points and sharp panel edges.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_three">Connect each line to its corresponding port and verify Iridium registration and GNSS reception. Lift the housing by its base for removal.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_limits">Beam lists IP67, IP69K and IK09 for the unit. The cable entry and external connectors need their own protection. Follow the terminal’s loss budget when selecting cable extensions.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_practical">Remove grit from the magnetic base and roof before fitting. Lift the unit vertically when removing it to protect the paint. Label both cables at the terminal end.</string>
+</resources>

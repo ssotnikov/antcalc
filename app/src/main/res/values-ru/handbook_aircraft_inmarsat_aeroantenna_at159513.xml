@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_title">Бортовая антенна Inmarsat AeroAntenna AT1595‑13</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_search">aeroantenna at 1595 13 at159513 bt159513 инмарсат swiftbroadband satcom class 15 антенна спутниковая связь усилитель диплексер</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_summary">Низкопрофильная антенна с отдельным блоком усиления</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_illustration_description">Низкий светлый обтекатель AeroAntenna AT1595‑13 на верхней стороне фюзеляжа.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_intro">AT1595‑13 — антенна L-диапазона для двусторонней бортовой связи Inmarsat. Излучатель скрыт в низком радиопрозрачном обтекателе. В комплекте AT1595‑13/BT1595‑13 наружная антенна соединяется одним коаксиальным кабелем с отдельным блоком питания по коаксиалу и усиления.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_scenarios">Доступ к каналам передачи данных Inmarsat на самолетах общей и деловой авиации с совместимым комплектом спутниковой связи. В одобренных конфигурациях SwiftBroadband антенна применяется для одноканальной связи Class 15.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_frequencies">Полоса приема 1525–1559 МГц, полоса передачи 1626,5–1660,5 МГц. Это рабочие полосы комплекта AT1595‑13/BT1595‑13 по руководству производителя.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_advantages">Низкий корпус рассчитан на верхнюю часть фюзеляжа. Общий коаксиальный тракт между антенной и блоком BT1595‑13 упрощает проход через обшивку.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_drawbacks">Запас спутниковой линии зависит от потерь кабеля и затенения килем или другими частями борта. Антенна работает как часть комплекта с усилителем и терминалом.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_pages">Том 2, § 35.3.3, с. 341, обзор диаграмм направленности бортовых антенн для спутниковой связи.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_wikipedia">Википедия, «Diplexer»: разделение частотных полос в общей линии</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_manual">AeroAntenna Technology, руководство AT1595‑13/BT1595‑13: фотографии, подключение и характеристики</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_drawing">AeroAntenna Technology, габаритный чертеж исполнения AT1595‑13BK</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_inmarsat_approval">Inmarsat, список одобренных комплектов SwiftBroadband, с. 5</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_caption">Пример верхнего монтажа AT1595‑13. Коаксиальная линия и блок усиления находятся внутри воздушного судна.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_geometry">Слева вверху показан обтекатель на монтажной поверхности. Общий коаксиальный тракт идет к блоку BT1595‑13 в центре. Справа показан блок данных спутниковой связи с раздельными линиями передачи и приема. Короткая линия снизу обозначает подвод питания.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_feed">На стороне антенны предусмотрено гнездо TNC. Общий порт ANT блока BT1595‑13 выполнен на разъеме N, порты TX и RX на стороне терминала — на разъемах TNC. Номинальное сопротивление трактов 50 Ом.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_formula">Длина волны в свободном пространстве около 194 мм в центре полосы приема и 182 мм в центре полосы передачи.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_example">Чертеж варианта AT1595‑13BK приводит длину около 143 мм и ширину около 111 мм. Это справочные размеры конкретного исполнения.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_one">Найдите общий участок коаксиальной линии между антенной и BT1595‑13.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_two">На стороне терминала проследите раздельные тракты передачи и приема.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_three">Для конкретного борта сверяйте положение антенны и допустимые потери кабелей с монтажной документацией.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_limits">На форму диаграммы и запас связи влияют положение антенны на фюзеляже и состав оборудования. Для конкретного исполнения действуют параметры его монтажной документации.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_practical">Диплексер соединяет приемный и передающий тракты с общей линией. Разные полосы частот позволяют фильтрам направлять сигналы к соответствующим портам.</string>
+</resources>

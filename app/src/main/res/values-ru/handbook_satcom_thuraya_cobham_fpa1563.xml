@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_title">Плоская автомобильная антенна Thuraya Cobham FPA8‑1563</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_search">thuraya cobham chelton fpa8 1563 fpa8-1.6rl/1563 турайя плоская автомобильная панель gps</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_summary">Горизонтальная панель на крыше с двумя нижними портами</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_illustration_description">Низкая круглая белая антенна Cobham FPA8‑1563 лежит горизонтально на крыше внедорожника.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_intro">Cobham FPA8‑1.6RL/1563 — круглая направленная панель для связи Thuraya с автомобиля. При горизонтальном монтаже на крыше ее лицевая сторона смотрит вверх. Внизу находятся два разъема для правой и левой круговой поляризации.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_scenarios">Связь через совместимую автомобильную док-станцию или модуль в районах, где спутник высоко над горизонтом. Для подвижной наземной установки Cobham приводит ориентир по углу места спутника выше 45°.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_frequencies">Полоса 1525–1660,5 МГц. Паспорт указывает отдельные порты RHC и LHC для правой и левой круговой поляризации. Каталог Thuraya описывает вариант применения с пассивным приемом GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_advantages">Корпус высотой 21,7 мм занимает мало места над крышей. Нижние разъемы позволяют проложить обе линии внутри машины. Паспортное номинальное усиление — 7,25 дБик.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_drawbacks">Диаграмма направлена вверх при горизонтальной установке. Сигнал ослабевает на малых углах места, а высокий груз на крыше может закрыть обзор. Для обоих нижних разъемов нужно предусмотреть зазор под монтажной поверхностью.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_product">European Antennas, GA 1563‑1: паспорт, габаритный чертеж и разъемы</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_install">Cobham, каталог Thuraya, с. 2: фотография на крыше и условия применения</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_datasheet">Cobham, каталог Thuraya, с. 3: сводные параметры и углы места</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_caption">Горизонтальный монтаж на крыше. Два разъема расположены снизу, поэтому над крышей кабелей не видно.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_geometry">Слева вид снизу. Четыре монтажных отверстия расположены по окружности, два порта — по диагонали. Справа вид сбоку показывает неглубокий корпус и линии, уходящие под монтажную поверхность.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_feed">На чертеже GA 1563‑1 показаны два нижних гнезда N(F), подписанные RHC и LHC. Подключайте линии по назначению входов совместимой док-станции. Краткое описание в каталоге расходится с чертежом по типу ответной части, поэтому перед заказом кабелей проверьте фактическое исполнение.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_formula">Диаметр 132,6 мм, высота корпуса без выступающих разъемов 21,7 мм, масса около 190 г. Четыре отверстия Ø4,5 мм расположены по окружности Ø110 мм.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_example">Ширина луча по паспорту около 67° × 65°, КСВ меньше 1,5:1, допустимая мощность 10 Вт.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_one">Выберите ровный участок крыши с открытым обзором неба. Проверьте зазор под крышей для разъемов и кабелей по чертежу.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_two">Закрепите панель горизонтально, проложите линии под монтажной поверхностью и обеспечьте герметичность ввода.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_three">Проверьте связь и работу GPS по инструкции совместимой док-станции.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_limits">Ориентир 45° относится к описанному производителем подвижному наземному применению. При выборе места учитывайте фактический угол места спутника и затенение на крыше.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_practical">После установки проверьте работу на открытой площадке. Если связь ухудшается после размещения багажника или груза, проверьте, остался ли свободным обзор неба над панелью.</string>
+</resources>

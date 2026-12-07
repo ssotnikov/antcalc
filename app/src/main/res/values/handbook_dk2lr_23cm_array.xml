@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dk2lr_23cm_array_title">DK2LR 40-element array for 23 cm</string>
+    <string name="handbook_dk2lr_23cm_array_summary">Four sections in front of a flat reflector with a common 50-ohm feed</string>
+    <string name="handbook_dk2lr_23cm_array_search">DK2LR DK 2 LR Кернер Körner 1.3 GHz collinear array</string>
+    <string name="handbook_dk2lr_23cm_array_illustration_description">Four sections of horizontal elements in front of a rectangular reflector on a mast</string>
+    <string name="handbook_dk2lr_23cm_array_intro">A directional antenna by G. Körner, DK2LR. Four identical sections sit in front of a flat reflector. Each contains five horizontal element pairs linked by crossed lines. All sections are fed in phase.</string>
+    <string name="handbook_dk2lr_23cm_array_pages">Volume 2, § 36.2.2, pp. 343–344, fig. 36.2</string>
+    <string name="handbook_dk2lr_23cm_array_wikipedia">Wikipedia, Collinear antenna array. General principle</string>
+    <string name="handbook_dk2lr_23cm_array_geometry">Front view. Sections A–D form two columns and two tiers. Each section has ten horizontal elements, two at each of five levels. The lines cross between levels without electrical contact. Dimensions are in millimetres.</string>
+    <string name="handbook_dk2lr_23cm_array_feed_geometry">Four equal coax branches A–D meet at a common 50-ohm input through a paired matching network. The diagram shows the signal paths. The baluns sit at the sections.</string>
+    <string name="handbook_dk2lr_23cm_array_dimensions_one">The reflector is 600 × 1250 mm. Each element is 100 mm long, with a 20 mm gap inside each pair and 50 mm between columns. Row pitch is 115 mm, including between tiers. OE1KDA gives 45 mm from the element plane to the reflector.</string>
+    <string name="handbook_dk2lr_23cm_array_dimensions_two">Each A–D line is electrically 2.5λ long. Its physical length is 2.5 × λ₀ × VF, where λ₀ is the free-space wavelength and VF is the selected cable’s velocity factor.</string>
+    <string name="handbook_dk2lr_23cm_array_article">G. Körner, DK2LR. VHF Communications, 2/1975, pp. 108–110. Construction and dimensions</string>
+    <string name="handbook_dk2lr_23cm_array_drawing">K. Dąbrowski, OE1KDA. Anteny ultrakrótkofalowe, vol. 1, fig. 3.8. Section feeding</string>
+    <string name="handbook_dk2lr_23cm_array_scenarios">Fixed directional communication on 23 cm. With the elements horizontal as drawn, polarization is horizontal.</string>
+    <string name="handbook_dk2lr_23cm_array_frequencies">The 23 cm amateur band, around 1.3 GHz. Rothammel gives up to 17 dB without identifying the reference antenna. OE1KDA lists 17 dBd for this design.</string>
+    <string name="handbook_dk2lr_23cm_array_advantages">The shared reflector and four in-phase sections form a directional beam. Sections can be built and checked individually.</string>
+    <string name="handbook_dk2lr_23cm_array_drawbacks">Feed connections and branch electrical lengths must match. A phase error, contact at a line crossover or section misalignment alters the radiation pattern.</string>
+    <string name="handbook_dk2lr_23cm_array_feed">Each section uses a half-wave balun made from semi-rigid PTFE coax for a 4:1 impedance transformation. Connect the center conductor to the same terminal in all four sections. The source drawing marks that terminal with a dot.</string>
+    <string name="handbook_dk2lr_23cm_array_limits">The branch and half-wave loop electrical lengths apply at the operating frequency. Recalculate physical lengths from the new cable’s velocity factor after a cable change.</string>
+    <string name="handbook_dk2lr_23cm_array_practical">The main beam points out from the front face of the reflector. One reversed terminal pair disrupts in-phase addition of the section fields.</string>
+    <string name="handbook_dk2lr_23cm_array_step_one">Mark the reflector and align all four sections in one plane. Check clearance at every crossover.</string>
+    <string name="handbook_dk2lr_23cm_array_step_two">Connect the baluns to corresponding terminals and verify equal electrical lengths of lines A–D.</string>
+    <string name="handbook_dk2lr_23cm_array_step_three">Combine the branches through the matching network. Check SWR at the common input and use the signal level to verify antenna pointing.</string>
+</resources>

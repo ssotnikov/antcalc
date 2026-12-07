@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_four_dipole_panel_title">Четырехвибраторная передающая панель УКВ</string>
+    <string name="handbook_vhf_four_dipole_panel_search">укв тв передающая панель четырехвибраторное поле четыре диполя marconi b 8230 belco ban010a диапазон iii</string>
+    <string name="handbook_vhf_four_dipole_panel_summary">Два волновых вибратора один над другим перед общим отражателем</string>
+    <string name="handbook_vhf_four_dipole_panel_illustration_description">Два горизонтальных ряда трубчатых плеч выступают из центрального кожуха. За ними квадратная решетка, закрепленная на мачте.</string>
+    <string name="handbook_vhf_four_dipole_panel_intro">Четыре полуволновые секции образуют два волновых вибратора, установленных один над другим. За ними находится общий плоский отражатель. Питание обоих рядов формирует направленный луч перед панелью.</string>
+    <string name="handbook_vhf_four_dipole_panel_scenarios">Передача телевизионного сигнала и УКВ-вещание. Одну панель ориентируют в нужный сектор. Несколько панелей на гранях мачты и в нескольких этажах позволяют формировать требуемую зону обслуживания.</string>
+    <string name="handbook_vhf_four_dipole_panel_frequencies">Панели этого типа применялись для УКВ-вещания и телевизионного диапазона I. Примеры для диапазона III: Marconi B 8230 на 174–225 МГц и Belco BAN010A на 174–230 МГц.</string>
+    <string name="handbook_vhf_four_dipole_panel_advantages">Отражатель уменьшает излучение назад. Толстые трубчатые проводники позволяют получить широкую рабочую полосу. Панели можно комбинировать для разных диаграмм.</string>
+    <string name="handbook_vhf_four_dipole_panel_drawbacks">Отражатель увеличивает габариты и ветровую нагрузку. У групп панелей положение относительно мачты, электрические длины фидеров и распределение мощности влияют на диаграмму.</string>
+    <string name="handbook_vhf_four_dipole_panel_pages">Том 2, § 34.1.3, с. 328–329, передающие УКВ и телевизионные антенны</string>
+    <string name="handbook_vhf_four_dipole_panel_wikipedia">Википедия, «Reflective array antenna», принцип работы группы излучателей перед отражателем</string>
+    <string name="handbook_vhf_four_dipole_panel_marconi">Marconi, паспорт и фотография панели B 8230, каталог 1968 г</string>
+    <string name="handbook_vhf_four_dipole_panel_belco">Belco, паспорт BAN010A на 174–230 МГц, конструкция и диаграммы</string>
+    <string name="handbook_vhf_four_dipole_panel_itu">ITU-R BS.1195-1, характеристики передающих антенн УКВ и ДМВ</string>
+    <string name="handbook_vhf_four_dipole_panel_caption">Панель по образцу Marconi B 8230 для телевизионного диапазона III. Показана горизонтальная поляризация.</string>
+    <string name="handbook_vhf_four_dipole_panel_geometry">Слева передний вид, справа боковой. Четыре толстых отрезка спереди образуют два горизонтальных ряда. Точки показывают зоны питания под кожухом. В боковой проекции отражатель находится слева от излучателей, стрелка показывает направление излучения. Трасса подвода внутри панели показана условно.</string>
+    <string name="handbook_vhf_four_dipole_panel_feed">У Marconi B 8230 фидер подводится с тыльной стороны и идет к вибраторам через одну из трубчатых опор. Стеклопластиковый кожух закрывает узел питания от обледенения. При объединении панелей фазовые соотношения задают электрическими длинами ветвей.</string>
+    <string name="handbook_vhf_four_dipole_panel_formula">У B 8230 габариты около 1,52 × 1,52 × 0,47 м. В каталоге указаны 7,3 dBd на панель, ширина главного лепестка около 60° по уровню −3 дБ в обеих плоскостях и допустимая входная мощность 2,5 кВт на панель.</string>
+    <string name="handbook_vhf_four_dipole_panel_example">Для оценки масштаба на 200 МГц длина волны около 1,50 м, а четверть волны около 0,375 м. Зазор до отражателя выбирают по требуемой диаграмме и согласованию. Глубина панели включает опоры и выступы.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_one">Для заданной полосы выбирают панель и ориентацию излучателей. От ориентации зависит поляризация.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_two">Для нескольких панелей проверяют азимуты, разнос этажей и влияние мачты, затем рассчитывают распределение фаз и мощностей.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_three">После установки проверяют согласование в рабочей полосе и соответствие диаграммы требуемому сектору.</string>
+    <string name="handbook_vhf_four_dipole_panel_limits">Цифры для B 8230 относятся к конкретной модели. Для другой геометрии, диапазона или группы панелей требуются отдельные расчеты или измерения.</string>
+    <string name="handbook_vhf_four_dipole_panel_practical">Для исторического четырехвибраторного поля приводится ориентир около 7 dBd и около 20 дБ подавления назад. В современной панели Belco BAN010A указаны 7,8 dBd, 50 Ом и КСВ не выше 1,10 в ее рабочей полосе.</string>
+</resources>

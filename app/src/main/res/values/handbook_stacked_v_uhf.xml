@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_stacked_v_uhf_title">Two-tier V antenna</string>
+    <string name="handbook_stacked_v_uhf_summary">Two horizontal V tiers sharing one feedpoint</string>
+    <string name="handbook_stacked_v_uhf_search">two tier stacked vee V antenna UHF 70 cm 400 800 Rothammel</string>
+    <string name="handbook_stacked_v_uhf_illustration_description">Two horizontal V tiers on a timber support, with a balanced feedline descending from the middle of the uprights.</string>
+    <string name="handbook_stacked_v_uhf_intro">Two U-shaped conductors stand vertically and open at 50° in plan view. Their upper arms form one horizontal V and their lower arms form a second. The conductors are fed at the midpoints of the adjacent vertical sections.</string>
+    <string name="handbook_stacked_v_uhf_scenarios">A fixed directional antenna for operation toward a chosen bearing on the 70 cm band. Its broad frequency coverage also suits UHF reception from one direction.</string>
+    <string name="handbook_stacked_v_uhf_frequencies">The published geometry covers 400–800 MHz, including the 70 cm amateur band.</string>
+    <string name="handbook_stacked_v_uhf_advantages">Two identical one-piece rods form both tiers. A single balanced line can feed them.</string>
+    <string name="handbook_stacked_v_uhf_drawbacks">The long arms need rigid support. Input impedance varies across the band, and the radiation pattern may develop sidelobes.</string>
+    <string name="handbook_stacked_v_uhf_pages">Volume 2, § 27.1, pp. 165–166, figs. 27.1–27.2</string>
+    <string name="handbook_stacked_v_uhf_an_sof">AN-SOF. Model of a two-tier directional V antenna. An example with different geometry.</string>
+    <string name="handbook_stacked_v_uhf_wikipedia">Wikipedia, “Twin-lead.” Construction and routing of balanced feedline.</string>
+    <string name="handbook_stacked_v_uhf_geometry">Each rod forms two parallel 1600 mm arms and a 350 mm vertical section. The arms in each tier open at 50°. All four outer tips are open.</string>
+    <string name="handbook_stacked_v_uhf_connections">Close-up of junction A. The vertical sections are 50 mm apart and insulated from each other. The X–X feed terminals are at mid-height, one on each rod. Diagram dimensions are in millimetres.</string>
+    <string name="handbook_stacked_v_uhf_feed">A 240–300 Ω balanced two-wire line connects to X–X. Route it clear of metal fittings. With 50 Ω coax, provide a balanced matching interface and check it at the operating frequencies.</string>
+    <string name="handbook_stacked_v_uhf_dimensions">Use two 10 mm diameter aluminium rods, 3550 mm each, a timber frame, and insulating fittings.</string>
+    <string name="handbook_stacked_v_uhf_spacing">The published average on 70 cm is about 8 dB relative to a tuned half-wave dipole. The published curve peaks at about 12.2 dB near 700 MHz.</string>
+    <string name="handbook_stacked_v_uhf_limits">The gain figures apply to the stated geometry. Signal level depends on frequency, bearing, mounting height, and reflections from nearby objects.</string>
+    <string name="handbook_stacked_v_uhf_practical">Check the geometry from above and from the side. The top view shows the opening angle, while the side view shows the arms at each tier’s height and the central feed.</string>
+    <string name="handbook_stacked_v_uhf_step_one">Bend two identical U-shaped elements and verify that the arms of each are parallel.</string>
+    <string name="handbook_stacked_v_uhf_step_two">Fit the elements to the frame, keeping the 50° angle in plan view and the 50 mm gap between the uprights.</string>
+    <string name="handbook_stacked_v_uhf_step_three">Connect the feedline to the midpoints of the uprights. Check the match and the direction of peak response at the intended frequencies.</string>
+</resources>

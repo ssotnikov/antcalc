@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_broadcast_passive_whip_title">Vertical receiving whip with a shielded feed line</string>
+    <string name="handbook_broadcast_passive_whip_summary">Passive whip about 3 m long, with a base transformer and coaxial downlead</string>
+    <string name="handbook_broadcast_passive_whip_search">passive receiving vertical whip broadcast screened shielded feed line transformer longwave medium wave shortwave</string>
+    <string name="handbook_broadcast_passive_whip_illustration_description">A vertical whip with a rounded tip is mounted on an insulator. The cable runs from a transformer at the base down the support to the building entry.</string>
+    <string name="handbook_broadcast_passive_whip_intro">A passive outdoor broadcast receiving antenna. A vertical whip about 3 m long is raised above ground and insulated from its support. A transformer at the whip base couples it to a shielded feed line.</string>
+    <string name="handbook_broadcast_passive_whip_scenarios">Receiving broadcasts where there is no space to suspend a long wire. The whip is mounted away from household interference sources, with a cable run to the receiver’s external input.</string>
+    <string name="handbook_broadcast_passive_whip_frequencies">Longwave, medium wave and lower shortwave with a suitable matching network. The free-space quarter-wave reference for a 3 m whip is about 25 MHz. Well below that frequency the whip is electrically short, and capacitive reactance dominates its input.</string>
+    <string name="handbook_broadcast_passive_whip_advantages">The whip needs a single support and little horizontal space. It can be raised away from local noise sources. The shielded downlead reduces direct pickup by the cable.</string>
+    <string name="handbook_broadcast_passive_whip_drawbacks">A short whip produces a small useful voltage at low frequencies. The transformer needs suitable bandwidth and low stray capacitance. Lightning and other atmospheric noise picked up by the whip remain in the signal.</string>
+    <string name="handbook_broadcast_passive_whip_pages">Volume 2, § 29.2.1, pp. 207–208, subsection on elevated vertical whips with a shielded feed line</string>
+    <string name="handbook_broadcast_passive_whip_wikipedia">Wikipedia, “Whip antenna” — vertical whip construction</string>
+    <string name="handbook_broadcast_passive_whip_geometry">A is the whip with its rounded tip, B the base insulator, C the transformer, and D the coaxial feed line. The support is shown in grey. Provide an RF return and suitable outdoor entry protection.</string>
+    <string name="handbook_broadcast_passive_whip_feed">At low frequencies, directly connecting a long coaxial cable can significantly reduce the receiver input voltage because of cable capacitance. Mount the transformer close to the whip to keep the high-impedance segment short. A receiver with a high-impedance input may need a second transformer.</string>
+    <string name="handbook_broadcast_passive_whip_dimensions">The reference whip length is 3 m. Insulate its base from the metal support. A rounded conductive tip removes the sharp edge at the top of the whip.</string>
+    <string name="handbook_broadcast_passive_whip_spacing">To estimate capacitive loading, use the coaxial cable’s specified capacitance in pF/m and its actual length. For example, 10 m of cable rated at 80 pF/m presents about 800 pF when the cable is electrically short.</string>
+    <string name="handbook_broadcast_passive_whip_limits">The design is for reception. The whip’s electrical length changes substantially at HF, so the low-frequency approximation and an LF/MF transformer are useful only within their respective ranges.</string>
+    <string name="handbook_broadcast_passive_whip_practical">Check reception on a weak station. If the receiver also uses its built-in ferrite antenna, compare with a receiver or mode that can use the external input alone.</string>
+    <string name="handbook_broadcast_passive_whip_step_one">Mount the whip through an insulator on a sturdy support. Allow for the whip and mast length when choosing a site away from overhead power lines.</string>
+    <string name="handbook_broadcast_passive_whip_step_two">Place the transformer close to the insulator, protect it from moisture, and secure the outgoing cable along the support.</string>
+    <string name="handbook_broadcast_passive_whip_step_three">Connect the feed line to the receiver’s external input. Provide grounding and lightning protection in accordance with installation requirements.</string>
+</resources>

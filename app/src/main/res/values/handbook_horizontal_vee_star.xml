@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_horizontal_vee_star_title">V-beam star</string>
+    <string name="handbook_horizontal_vee_star_illustration_description">Five long wires radiate from a tall centre mast towards separate outer supports.</string>
+    <string name="handbook_horizontal_vee_star_geometry">Plan view. Five 42.25 m arms run at 72° intervals. The selected pair is highlighted and the three unused terminals are shown muted. Two arrows mark the approximate axis of the selected V pattern.</string>
+    <string name="handbook_horizontal_vee_star_feeder">Five separate feeder conductors go from the masthead to five sockets. Dashes across them represent insulating spacers. Adjacent conductors are spaced 10–15 cm. Plug the adjustable balanced matching unit into the selected pair.</string>
+    <string name="handbook_horizontal_vee_star_four">Simplified star. Four arms in one half-plane with three 60° gaps. The 15 m example uses arms about 42.20 m long, or roughly 3 λ.</string>
+    <string name="handbook_horizontal_vee_star_pages">Volume 1, § 11.4.1, pp. 210–211, figs. 11.14–11.15</string>
+    <string name="handbook_horizontal_vee_star_lz2gl">Georgi Dachev, LZ2GL. V-Star Antenna. Photos and a working installation</string>
+    <string name="handbook_horizontal_vee_star_state">Connected: %1$d and %2$d. Open: %3$s.</string>
+    <string name="handbook_horizontal_vee_star_installation">The centre mast is at least 10 m high. The five outer supports can be lower. The full design needs six supports, equal spans and clearance around the feeder. The illustration shows the basic geometry without added coils.</string>
+    <string name="handbook_horizontal_vee_star_bearings">Five selections give five axes, each with two opposing directions. On the regular star these bearings are spaced by 36°. Actual beamwidth and lobe levels depend on frequency and suspension.</string>
+    <string name="handbook_horizontal_vee_star_unused">Power goes to one adjacent pair. The other three terminals are left open at the patch panel. Their wires remain in place and may affect the pattern through coupling.</string>
+    <string name="handbook_horizontal_vee_star_bands">For multiband design, 15 m is a useful reference for choosing arm lengths and angles. The full star is also described on 40 and 80 m. Check matching for each combination of pair and band.</string>
+    <string name="handbook_horizontal_vee_star_example">Georgi Dachev, LZ2GL, built a star with five 42 m arms on a 21.5 m mast. To reduce high VSWR at 28–30 MHz, he added coils following DL7AB’s approach. He reported tuning from 1.5 to 32 MHz after the change. These figures describe his installation.</string>
+</resources>

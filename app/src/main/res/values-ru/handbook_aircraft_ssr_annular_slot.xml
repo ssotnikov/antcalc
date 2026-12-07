@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ssr_annular_slot_title">Бортовая кольцевая щелевая антенна SSR</string>
+    <string name="handbook_aircraft_ssr_annular_slot_search">сср встроенная бортовая кольцевая щель полость ответчик 1030 1090 мгц at-740/a nasa</string>
+    <string name="handbook_aircraft_ssr_annular_slot_summary">Кольцевая щель и полость для установки заподлицо с обшивкой</string>
+    <string name="handbook_aircraft_ssr_annular_slot_illustration_description">Круглый металлический корпус на лабораторном стенде. Кольцевая щель огибает центральный диск, к корпусу подключен коаксиальный кабель.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_intro">Излучающий зазор проходит по кольцу вокруг центрального диска. За лицевой поверхностью находится проводящая полость с узлом питания. Такое исполнение позволяет разместить антенну ответчика вторичного радиолокатора заподлицо с обшивкой. Для одного из проектов NASA рассматривалась кольцевая щель с вертикальной поляризацией и круговым покрытием в горизонтальной плоскости.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_scenarios">Бортовой прием запросов и передача ответов в системе вторичного радиолокационного наблюдения, когда нужна антенна без выступающего штыря или лопасти.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_frequencies">В рассмотренном NASA варианте для ответчика управления воздушным движением прием предусмотрен на 1030 МГц, передача — на 1090 МГц. Это частоты каналов ответчика.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_advantages">Лицевая часть может быть вровень с обшивкой, а полость и фидер находятся внутри. Для осесимметричной конструкции можно получить близкое к круговому покрытие по азимуту.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_drawbacks">На согласование и диаграмму влияют геометрия полости, узел питания и окружающая обшивка. Радиопрозрачное окно и его крепление также могут изменить характеристики, как показали стендовые испытания NASA.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_pages">Том 2, § 35.3.3, с. 342, подраздел «Антенны SSR»</string>
+    <string name="handbook_aircraft_ssr_annular_slot_wikipedia">Википедия, «Ringschlitzantenne», устройство и установка</string>
+    <string name="handbook_aircraft_ssr_annular_slot_catalog">NASA CR-2294, испытания AT-740/A, рис. 80 и требования к антеннам</string>
+    <string name="handbook_aircraft_ssr_annular_slot_drawing">A. Dorne и соавторы, разрез кольцевой щелевой антенны, патент US2931036A</string>
+    <string name="handbook_aircraft_ssr_annular_slot_faa">FAA AC 90-114B, частоты ответчика Mode S</string>
+    <string name="handbook_aircraft_ssr_annular_slot_caption">Условный образец на стенде. Кольцевая щель видна между центральным диском и наружным ободом. В бортовой установке узел располагается заподлицо с обшивкой.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_geometry">Слева вид спереди. Две близкие окружности показывают края одной кольцевой щели. Справа разрез через диаметр. Два зазора в верхней линии принадлежат одной щели, ниже показана проводящая полость с условным вводом фидера.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_feed">Коаксиальный фидер соединяет ответчик с узлом возбуждения щели. В разных конструкциях фидер возбуждает кольцевую щель через внутреннюю линию или полость. На схеме показан условный боковой ввод.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_formula">Длина волны в свободном пространстве около 291 мм на 1030 МГц и 275 мм на 1090 МГц. Диаметр кольца зависит от электрической конструкции, включая полость и материалы рядом со щелью.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_example">В отчете NASA для стендовых испытаний использовалась антенна AT-740/A. Отдельно проверялись антенна в плоском экране и варианты ее установки за теплозащитным радиопрозрачным окном.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_one">Сверяют диапазон и диаграмму с требованиями бортового оборудования.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_two">Антенну, фидер, окно и участок обшивки рассматривают как единый антенный узел.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_three">Используют документацию конкретной установки для проверки согласования и совместимости с ответчиком.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_limits">Иллюстрация и разрез показывают принцип конструкции. В отчете NASA фотография конкретного испытанного узла приведена отдельно на рис. 80.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_practical">В установленном виде кольцевая щель может находиться под радиопрозрачным окном. Снаружи тогда видна поверхность окна.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_uhf_twenty_four_element_title">24-element UHF television antenna</string>
+    <string name="handbook_tv_uhf_twenty_four_element_summary">Three reflectors, a folded dipole and 20 directors</string>
+    <string name="handbook_tv_uhf_twenty_four_element_search">UHF TV television aerial twenty four element 24 elements Yagi Uda triple reflector folded dipole</string>
+    <string name="handbook_tv_uhf_twenty_four_element_illustration_description">A long rooftop Yagi with three vertically stacked reflectors, a folded dipole and twenty directors.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_intro">A long directional antenna for receiving UHF television. Its horizontal boom carries a folded dipole and 20 directors. Three identical reflectors are stacked on the rear support. This version carries the full set of directors D1–D20.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_scenarios">Receiving weak UHF signals from a transmitter in a known direction. The narrow pattern helps when interference comes from the side or another elevation angle.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_frequencies">Two sets of dimensions follow historical television channel numbering. Band IV covers channels 21–37 and Band V covers channels 38–59. Check the frequencies of the desired transmitters when selecting a version.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_advantages">Indicative gain is 15–17 dBd and front-to-back ratio about 28 dB. Main-lobe beamwidth is about 22° horizontally and 23° vertically.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_drawbacks">The long boom requires a rigid mounting and the narrow beam needs accurate aiming. Account for the metal mast and feed line when checking the pattern and matching.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_pages">Volume 2, § 29.3.12, pp. 222–224, fig. 29.22, table 29.11</string>
+    <string name="handbook_tv_uhf_twenty_four_element_wikipedia">Wikipedia, “Yagi–Uda antenna”, roles of reflectors and directors.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_geometry">A marks the three reflectors, B the folded dipole, C the 20 directors and D the balanced feed terminals. The arrow shows the receiving direction.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_feed">The nominal balanced input is 240 ohms. Use a matching balun suitable for the operating band with a 75-ohm feed line. Secure the downlead and weatherproof the connection.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_dimensions">Band IV. Folded-dipole span is 284 mm; each reflector is 349 mm long. D1, D2 and D3–D4 are 212, 204 and 202 mm respectively. D5–D8 are each 199 mm; D9–D12 are each 197 mm and D13–D20 are each 195 mm. A1–A5 are 77, 22, 63, 132 and 139 mm, and A6–A21 are each 149 mm. The middle reflector and D20 are 2817 mm apart.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_spacing">Band V. Folded-dipole span is 226 mm; each reflector is 278 mm long. D1, D2 and D3–D4 are 168, 162 and 160 mm respectively. D5–D8 are each 159 mm; D9–D12 are each 157 mm and D13–D20 are each 155 mm. A1–A5 are 61, 17, 51, 105 and 112 mm, and A6–A21 are each 119 mm. The middle reflector and D20 are 2250 mm apart.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_limits">The original dimensions are ambiguous. The drawing marks vertical reflector spacing as Aᵣ, while the separate 117/94 mm table row is labelled dipole-to-reflector distance. Establish the vertical spacing from a verified drawing or model before building.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_practical">Check reception on both the lowest and highest channels in use. Gain varies with frequency. Repeat the check after changing the mount or routing the feed line.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_step_one">Select the channel group. Mark the folded dipole and all 20 directors. Sort the directors into length groups before installation.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_step_two">Install the vertical carrier for the three reflectors. Insulate the folded-dipole terminals from the boom. Use a separate longitudinal support beneath the long boom.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_step_three">Connect the feed line, check matching in the selected band and aim for best reception.</string>
+    <string name="handbook_tv_uhf_twenty_four_element_materials">Both versions use 9 mm element tubing and a 20 mm boom, each with a ±20% allowance. The diagram gives 50 mm between the folded-dipole conductors and a 5–20 mm feed gap.</string>
+</resources>

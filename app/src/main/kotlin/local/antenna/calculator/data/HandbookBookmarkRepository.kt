@@ -42,6 +42,49 @@ internal class HandbookBookmarkRepository(
         return changed
     }
 
+    suspend fun saveVariant(id: String, groupIds: Set<String>): Boolean {
+        var changed = false
+        store.edit { preferences ->
+            val ids = decode(preferences[antennaIds])
+            if (ids.none { it in groupIds }) {
+                preferences[antennaIds] = (listOf(id) + ids).joinToString(",")
+                changed = true
+            }
+        }
+        return changed
+    }
+
+    data class RemovedBookmark(val id: String, val index: Int)
+
+    suspend fun removeSaved(groupIds: Set<String>): List<RemovedBookmark> {
+        var removed = emptyList<RemovedBookmark>()
+        store.edit { preferences ->
+            val ids = decode(preferences[antennaIds])
+            removed = ids.mapIndexedNotNull { index, id ->
+                if (id in groupIds) RemovedBookmark(id, index) else null
+            }
+            if (removed.isNotEmpty()) {
+                preferences[antennaIds] = ids.filterNot { it in groupIds }.joinToString(",")
+            }
+        }
+        return removed
+    }
+
+    suspend fun restoreSaved(removed: List<RemovedBookmark>): Boolean {
+        var changed = false
+        store.edit { preferences ->
+            val ids = decode(preferences[antennaIds]).toMutableList()
+            for ((id, index) in removed) {
+                if (id !in ids) {
+                    ids.add(index.coerceAtMost(ids.size), id)
+                    changed = true
+                }
+            }
+            if (changed) preferences[antennaIds] = ids.joinToString(",")
+        }
+        return changed
+    }
+
     private fun decode(value: String?): List<String> =
         value?.takeIf { it.isNotEmpty() }?.split(',').orEmpty()
 

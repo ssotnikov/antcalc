@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hb9cv_four_bay_vertical_title">Vertically polarized HB9CV array for 145 MHz</string>
+    <string name="handbook_hb9cv_four_bay_vertical_summary">Four HB9CV beams with vertical elements on two crossarms</string>
+    <string name="handbook_hb9cv_four_bay_vertical_search">four HB9CV 2 m 145 MHz vertical polarization stacked array</string>
+    <string name="handbook_hb9cv_four_bay_vertical_illustration_description">Four HB9CV beams with vertical elements sit at the ends of two crossarms. The main feeder runs along the central mast.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_intro">Four two-element HB9CV beams sit on two crossarms attached to the central mast. Each corner carries a separate antenna with two vertical driven elements. The upper antennas form one pair and the lower antennas form the other. All four short booms point in the same direction.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_scenarios">Directional 2 m links with stations using vertical polarization. The vertical elements at the crossarm tips are spaced away from the central mast.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_frequencies">The 2 m amateur band, with this example around 145 MHz. After installation, sweep SWR across the usable frequencies and verify the direction of the main beam.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_advantages">Estimated gain for this design is about 11 dBd. Beamwidth is about 55° horizontally and 40° vertically.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_drawbacks">A wider vertical spacing increases wind load and mast stiffness requirements. Unequal electrical lengths or incorrectly oriented gamma taps alter phasing.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_pages">Volume 2, § 24.1.4, pp. 85–86, fig. 24.18. Single HB9CV geometry: § 23.1.2, fig. 23.2.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_wikipedia">Wikipedia, “HB9CV-Antenne,” single two-element antenna geometry</string>
+    <string name="handbook_hb9cv_four_bay_vertical_geometry">Front view with the rear elements offset for clarity. A and B mount on the upper crossarm and C and D on the lower. Each pair is spaced 1250 mm center to center.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_connections">Cables a–d have equal electrical lengths. The upper pair joins at E and the lower pair joins at F. Two identical transformers connect the bays to G, the main feeder connection.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_feed">The two matched 60 Ω antennas on each bay are connected in parallel. E and F each present 30 Ω. Two odd-quarter-wave transformers made of 60 Ω coax turn these into two 120 Ω inputs, which in parallel give 60 Ω at G.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_dimensions">Elements on each bay are spaced 1250 mm, 625 mm from the mast centerline on either side. The diagram shows up to 2060 mm between bays. A more compact option uses about 1450 mm.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_spacing">The drawing shows 3λ/4 electrical transformers, about 990 mm physically. With approximately 1450 mm between bays, the suggested λ/4 alternative uses about 330 mm sections. These values assume a velocity factor of 0.66.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_step_one">Tune four identical HB9CV units individually. Mount them at the crossarm tips with vertical elements and consistently oriented gamma taps.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_step_two">Run four equal branches to E and F. Connect both bays to G through identical transformers. Weatherproof the junctions and clip the main feeder to the mast.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_step_three">Measure SWR at the combined input and verify the beam direction with a distant signal. Recalculate electrical lengths and matching when changing cables.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_limits">The listed cable lengths describe the 60 Ω feed. Check the match at the combined input when using a 50 Ω feeder. The HB9CV calculator covers a single antenna. Array spacing, phasing and combining need a separate calculation.</string>
+    <string name="handbook_hb9cv_four_bay_vertical_practical">On the drawing the two bay feedlines approach each other along the mast. Check both bays individually before sealing the junctions and connecting them at G.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_title">Антенна Thuraya и GPS с фланцем Cobham HOA2‑1486</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_search">thuraya cobham chelton hoa2 1486 hoa2-159l-gps/1486 турайя фланец нижние разъемы активный gps</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_summary">Два нижних разъема под круглым фланцем, активный GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_illustration_description">Белый цилиндр Cobham HOA2‑1486 закреплен круглым металлическим фланцем на крыше рубки. Кабели проходят под крышей.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_intro">Cobham HOA2‑159L‑GPS/1486 объединяет тракт спутниковой связи Thuraya и активную приемную антенну GPS. Цилиндрический обтекатель установлен на круглом фланце с четырьмя отверстиями. На чертеже GA 1486 два разъема показаны снизу, внутри контура фланца.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_scenarios">Подключение совместимой док-станции спутникового телефона или модуля Thuraya SM2500 при жестком монтаже на площадке с открытым обзором. Cobham относит серию HOA к антеннам для работы в том числе при малом угле места спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_frequencies">Полоса тракта связи по паспорту — 1525–1660,5 МГц, поляризация левая круговая. Для приемного тракта GPS каталог указывает полосу 1560–1590 МГц.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_advantages">Паспортная диаграмма тракта связи охватывает 360° по азимуту. Фланец позволяет закрепить корпус на площадке, а кабели провести под ней. Для приема GPS в корпусе предусмотрен собственный усилитель.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_drawbacks">Номинальное усиление тракта связи — 2,4 дБик. При низком угле места кузов, надстройка или рельеф могут заслонить спутник. Для установки нужны свободное место под фланцем и доступ к обоим портам.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_wikipedia">Википедия, «Omnidirectional antenna»: азимутальная и угломестная диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_product">Chelton, GA 1486: чертеж фланца и разъемов, диаграммы и паспортные данные</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_install">Cobham, каталог Thuraya, с. 2: активный GPS и нижние разъемы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_datasheet">Cobham, каталог Thuraya, с. 3: фото установки, полосы и потери фидеров</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_caption">Пример установки на ровной крыше. Фланец закреплен на поверхности, обе линии подключаются снизу и проходят внутри.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_geometry">Слева вид снизу. Два порта лежат на одном диаметре, четыре отверстия расположены по крепежной окружности. Справа вид сбоку показывает фланец и выводы под монтажной поверхностью.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_feed">Снизу два гнезда TNC с расстоянием 50 мм между осями. На порт активного GPS подается 5 В постоянного тока по коаксиалу от совместимого приемника. На чертеже для GPS указано усиление 30 дБик, для тракта связи паспорт приводит отдельное значение 2,4 дБик.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_formula">Высота корпуса 107 мм, диаметр обтекателя около 79 мм, диаметр фланца 110 мм, масса около 220 г.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_example">Четыре отверстия Ø5,5 мм на окружности Ø96,2 мм. Для тракта связи указаны ширина диаграммы около 360° × 163°, типичный КСВ 2:1 и мощность до 20 Вт.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_one">Выберите ровную жесткую площадку с обзором неба и проверьте доступ снизу к разъемам и крепежу.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_two">Установите фланец по монтажному чертежу. Подключите SAT и GPS по маркировке, предусмотрите разгрузку кабелей и герметизацию ввода по условиям монтажа.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_three">Проверьте связь Thuraya и получение координат GPS на совместимом оборудовании.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_limits">Карточка описывает исполнение с нижними разъемами по GA 1486. Перед сверлением сверяйте габариты конкретной антенны и допустимость выбранного способа крепления для крыши или площадки.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_practical">Для длинных линий учитывайте их потери отдельно. В каталоге Cobham для указанных активных GPS-антенн допускается до 10 дБ потерь линии GPS. Для спутниковой связи применяйте ее собственный бюджет потерь.</string>
+</resources>

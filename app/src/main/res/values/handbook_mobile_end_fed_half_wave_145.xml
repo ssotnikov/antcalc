@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_end_fed_half_wave_145_title">2 m mobile half-wave whip</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_summary">End-fed vertical whip with a matching network at the base</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_search">DL4RCJ mobile half-wave whip end-fed 145 MHz VHF 2m L match</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_illustration_description">A single straight metal whip with a matching base on a vehicle roof.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_intro">A vertical radiator about half a wavelength long, fed from the bottom. The matching network and feedline sit at the base. End-feed resistance can be on the order of 1000 Ω for a thin half-wave radiator.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_scenarios">Vertically polarized mobile communication on 2 metres. Mount the whip on the vehicle and tune it in its final position.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_frequencies">The 2-metre amateur band. The matching example uses 145 MHz.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_advantages">A single straight whip with a feedline at the base. A telescopic radiator makes length adjustment easier.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_drawbacks">High resistance and voltage at the lower end require a sound insulator and a matching network. The vehicle body and feedline routing affect the result, so check tuning on the vehicle.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_pages">Volume 2, § 28.3.1, pp. 190–191.\nVolume 1, § 6.7.1, fig. 6.19a.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_wikipedia">Wikipedia, “Whip antenna.” Whip construction and vehicle mounting.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_geometry">The bottom of the whip passes through an insulated base. The matching network sits at the feedthrough. The feedline shield connects to the vehicle body.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_connections">The electrical L-match circuit. Inductor L is in series with the coax centre conductor. Capacitor C shunts the high-impedance whip terminal to the vehicle body.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_feed">At 145 MHz, an ideal match from 50 Ω to a resistive 1000 Ω load gives about 0.24 µH and 4.8 pF. The DL4RCJ example gives about 0.24 µH and 5.1 pF. Account for measured whip reactance and stray capacitance during tuning.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_dimensions">At 145 MHz, a free-space half wavelength is about 1034 mm. Refine the installed whip length by measurement with the actual rod diameter, mount, and vehicle.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_spacing">The DL4RCJ cable implementation cites a 1.37 m section with a velocity factor of 0.66. This is one electrical wavelength in the cable. Reproducing the network requires its wiring diagram.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_limits">The value around 1000 Ω is an estimate. The L and C values are starting points. Radiation depends on the vehicle body, mounting position, and surroundings.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_practical">At 145 MHz, component lead length and feedthrough capacitance affect matching. Check SWR after final assembly.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_step_one">Mount the whip on an insulated feedthrough and leave enough adjustment for tuning. Provide an RF connection from the feedline shield to the vehicle body.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_step_two">Measure input impedance in the installed configuration. Adjust whip length and matching components for the measured resistance and reactance.</string>
+    <string name="handbook_mobile_end_fed_half_wave_145_step_three">Check SWR in the intended part of the band with the final feedline routing. Repeat the measurement after moving the mount.</string>
+</resources>

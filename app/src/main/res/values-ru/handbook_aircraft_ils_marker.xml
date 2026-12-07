@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ils_marker_title">Бортовая антенна маркерного маяка ILS</string>
+    <string name="handbook_aircraft_ils_marker_search">маркерный маяк илс 75 мгц om mm im ci 118 comant нижняя антенна самолета</string>
+    <string name="handbook_aircraft_ils_marker_summary">Низкопрофильная приемная антенна на 75 МГц</string>
+    <string name="handbook_aircraft_ils_marker_illustration_description">Длинный неглубокий обтекатель маркерной антенны расположен вдоль нижней обшивки самолета.</string>
+    <string name="handbook_aircraft_ils_marker_intro">Антенна принимает сигнал наземного маркерного маяка, когда самолет пролетает через его зону излучения. Плоский обтекатель закрывает излучатель. Нижнее размещение рассчитано на прием сигнала со стороны земли.</string>
+    <string name="handbook_aircraft_ils_marker_scenarios">Опознавание пролета над контрольной точкой захода на посадку там, где установлен маркерный маяк. Световое и звуковое оповещение формирует бортовой приемник.</string>
+    <string name="handbook_aircraft_ils_marker_frequencies">75 МГц. Наружный, средний и внутренний маркеры различаются характером модуляции. Бортовая антенна принимает сигнал всех этих маяков в одной полосе.</string>
+    <string name="handbook_aircraft_ils_marker_advantages">Низкий обтекатель дает небольшую выступающую высоту. Ориентация вниз улучшает прием сигнала маяка под самолетом.</string>
+    <string name="handbook_aircraft_ils_marker_drawbacks">Срабатывание привязано к области покрытия конкретного маяка. Компоновка фюзеляжа и соседнее оборудование могут менять диаграмму приема.</string>
+    <string name="handbook_aircraft_ils_marker_pages">Том 2, § 35.3.3, с. 341–342, рис. 35.6в и «ILS маркерная»</string>
+    <string name="handbook_aircraft_ils_marker_wikipedia">Википедия, «Marker beacon», виды и опознавание маяков</string>
+    <string name="handbook_aircraft_ils_marker_catalog">Comant CI 118-1, каталог маркерных антенн</string>
+    <string name="handbook_aircraft_ils_marker_drawing">Comant CI 118-1, монтажный чертеж и габариты</string>
+    <string name="handbook_aircraft_ils_marker_faa">FAA Aeronautical Information Manual, маркерные маяки ILS</string>
+    <string name="handbook_aircraft_ils_marker_caption">Показано низкопрофильное наружное исполнение под фюзеляжем. Разъем и кабель расположены внутри.</string>
+    <string name="handbook_aircraft_ils_marker_geometry">Условный продольный разрез. Сверху — обшивка и коаксиал, снизу — длинный неглубокий обтекатель. Стрелки показывают, откуда приходит сигнал наземного маяка.</string>
+    <string name="handbook_aircraft_ils_marker_feed">Коаксиальный кабель соединяет антенну с входом приемника маркерных маяков. У Comant CI 118-1 заявлены 50 Ом и разъем BNC. Монтаж и контакт с обшивкой проверяют по одобренной документации борта.</string>
+    <string name="handbook_aircraft_ils_marker_formula">На 75 МГц длина волны в свободном пространстве около 4,00 м, четверть волны около 1,00 м. По чертежу габариты корпуса CI 118-1 не превышают примерно 318 мм по длине и 61 мм по высоте. Это размеры корпуса.</string>
+    <string name="handbook_aircraft_ils_marker_example">Книга описывает горизонтальную поляризацию. В каталоге Comant CI 118-1 поляризация указана параллельно плоскости монтажа и прием преимущественно снизу. Примечание на монтажном чертеже формулирует поляризацию иначе. Чертеж здесь используется для проверки формы и габаритов.</string>
+    <string name="handbook_aircraft_ils_marker_step_one">Проверяют, что бортовое оборудование включает приемник маркерных маяков и совместимую антенну.</string>
+    <string name="handbook_aircraft_ils_marker_step_two">По одобренной документации сверяют место установки, фидер и электрический контакт крепления.</string>
+    <string name="handbook_aircraft_ils_marker_step_three">После установки проверяют прием и штатную индикацию по процедуре для конкретного оборудования.</string>
+    <string name="handbook_aircraft_ils_marker_limits">Маркер отмечает пролет над известной точкой зоны захода. Отсчет непрерывной дальности выполняют другие системы.</string>
+    <string name="handbook_aircraft_ils_marker_practical">На части аэродромов маркеры заменены другими средствами определения положения. Наличие маяка относится к конкретной опубликованной процедуре захода.</string>
+</resources>

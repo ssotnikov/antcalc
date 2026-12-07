@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_cassegrain_vlba_title">Кассегрен со смещенным питанием (VLBA)</string>
+    <string name="handbook_offset_cassegrain_vlba_summary">Поворотное вторичное зеркало и кольцо облучателей</string>
+    <string name="handbook_offset_cassegrain_vlba_search">офсетный кассегрен смещенное питание радиотелескоп VLBA NRAO парабола поворотный субрефлектор рупор</string>
+    <string name="handbook_offset_cassegrain_vlba_illustration_description">Внутри круглого главного зеркала видны центральный корпус с кольцом облучателей и поднятое над ним вторичное зеркало.</string>
+    <string name="handbook_offset_cassegrain_vlba_intro">Двухзеркальная антенна с рупорами, сдвинутыми относительно оси главного зеркала. На радиотелескопах VLBA рупоры размещены по окружности в центральном корпусе. Асимметричное малое зеркало поворачивается вокруг оси антенны и направляет сигнал в выбранный рупор.</string>
+    <string name="handbook_offset_cassegrain_vlba_pages">Том 2, § 29.5.3, с. 233, антенны со смещенным возбуждением</string>
+    <string name="handbook_offset_cassegrain_vlba_wikipedia">Википедия, «Cassegrain antenna», принцип двухзеркальной схемы.</string>
+    <string name="handbook_offset_cassegrain_vlba_geometry">Упрощенное сечение для одного положения зеркала. Лучи падают справа, отражаются от главного зеркала и попадают на малое до точки F₁. Оно возвращает их к выбранному рупору F₂ ниже оси. Пунктир показывает ось и продолжение направлений к номинальному первичному фокусу.</string>
+    <string name="handbook_offset_cassegrain_vlba_report">NRAO, технический отчет VLBA 15A, § 2.1, устройство узла и геометрия рупоров.</string>
+    <string name="handbook_offset_cassegrain_vlba_photos">NRAO, фотографии малого зеркала и корпуса облучателей VLBA.</string>
+    <string name="handbook_offset_cassegrain_vlba_feeds">NRAO, фотографии отверстий облучателей и таблица частот.</string>
+    <string name="handbook_offset_cassegrain_vlba_signal_path">NRAO, радиочастотный тракт VLBA и параметры главного зеркала.</string>
+    <string name="handbook_offset_cassegrain_vlba_scenarios">Многодиапазонные приемные станции и радиоинтерферометрия. На VLBA поворот малого зеркала позволяет переключать рупоры и соответствующие приемники, уже установленные на антенне.</string>
+    <string name="handbook_offset_cassegrain_vlba_frequencies">В описании NRAO рупоры кассегреновского тракта работают в полосах выше 1 ГГц. Примеры номинальных частот — 4,8, 8,4, 23 и 43 ГГц. Для 327 и 610 МГц у этих антенн предусмотрено отдельное питание в первичном фокусе.</string>
+    <string name="handbook_offset_cassegrain_vlba_advantages">Несколько облучателей и приемников размещены в одном корпусе. Для смены диапазона можно перенаправить сигнал поворотом малого зеркала.</string>
+    <string name="handbook_offset_cassegrain_vlba_drawbacks">Нужны профилированные поверхности и точная установка малого зеркала по углу и продольному положению. Малое зеркало и опоры частично затеняют главное зеркало VLBA.</string>
+    <string name="handbook_offset_cassegrain_vlba_feed">Рупоры направлены на малое зеркало. Их приемные блоки находятся непосредственно у выходов рупоров в центральном корпусе. Оттуда сигнал идет по кабелям в аппаратную.</string>
+    <string name="handbook_offset_cassegrain_vlba_limits">Здесь показан вариант VLBA с круглым главным зеркалом и смещенными рупорами. В конструкциях с полностью вынесенной апертурой главное зеркало тоже используют несимметрично. Профиль малого зеркала и затенение определяются конкретной геометрией.</string>
+    <string name="handbook_offset_cassegrain_vlba_practical">На иллюстрации видны отдельные отверстия облучателей в центральном корпусе и отдельный подвес малого зеркала. Раскладка отверстий показана условно.</string>
+    <string name="handbook_offset_cassegrain_vlba_formula">У VLBA главное зеркало имеет диаметр 25 м. По техническому отчету NRAO радиус кольца рупоров составляет 0,85 м. При повороте малого зеркала фокус перемещается по этому кольцу.</string>
+    <string name="handbook_offset_cassegrain_vlba_example">Отношение фокусного расстояния главного зеркала к диаметру f/D = 0,354. Эти значения относятся к конструкции VLBA. Размеры и форма малого зеркала зависят от профиля большого зеркала и требуемого смещения.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_one">Располагают облучатели на заданном расстоянии от оси в центральном узле.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_two">Согласуют профиль и наклон малого зеркала с заданным положением фокуса. Механизм поворота должен совмещать его с каждым выбранным рупором.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_three">Для каждого положения отдельно проверяют фокусировку, направление луча и чувствительность.</string>
+</resources>

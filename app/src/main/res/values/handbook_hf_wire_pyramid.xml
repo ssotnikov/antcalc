@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_pyramid_title">80 m wire pyramid</string>
+    <string name="handbook_hf_wire_pyramid_search">wire pyramid drahtpyramide 80 m 3700 top fed ok3cwg dl7vee</string>
+    <string name="handbook_hf_wire_pyramid_summary">Two triangles on one mast, fed at the apex</string>
+    <string name="handbook_hf_wire_pyramid_illustration_description">One tall mast, four sloping wires and two lower edges on four short supports.</string>
+    <string name="handbook_hf_wire_pyramid_caption">The illustration shows a suspension with four lower supports. The feeder runs down the central mast.</string>
+    <string name="handbook_hf_wire_pyramid_intro">Two triangles share an apex on one mast. Four wires descend from the apex to the corners below. Two opposite horizontal sides join the wires at the lower level. The masthead connections route the current through both triangles.</string>
+    <string name="handbook_hf_wire_pyramid_scenarios">A single-band antenna for 80 m when one high support and a site about 14 × 14 m are available. Four lower supports maintain the geometry, and the feeder can follow the mast.</string>
+    <string name="handbook_hf_wire_pyramid_frequencies">The 80 m band. The reference build is tuned to 3.700 MHz. Select the usable segment by measuring VSWR.</string>
+    <string name="handbook_hf_wire_pyramid_advantages">One tall mast supports the entire antenna. The four sloping wires give relatively even azimuth coverage. Coaxial feed is practical near resonance.</string>
+    <string name="handbook_hf_wire_pyramid_drawbacks">Narrow usable bandwidth. Height, geometry and ground affect input impedance and pattern. Tuning requires access to the lower wires.</string>
+    <string name="handbook_hf_wire_pyramid_pages">Volume 1, § 10.3.3, pp. 191–192, figs. 10.33–10.35</string>
+    <string name="handbook_hf_wire_pyramid_geometry">Top view. Solid lines show the four sloping wires and the two opposite lower sides. Thin lines indicate the footprint and the A–B axis. Points A and B are the midpoints of the lower wires.</string>
+    <string name="handbook_hf_wire_pyramid_side">Side view looking along the lower wires. The four sloping wires overlap in pairs in this view. The center mast is about 13 m high, and the lower wires are at least 3 m above ground. The thin line beside the mast is the feeder.</string>
+    <string name="handbook_hf_wire_pyramid_head">Masthead. Sloping wires a and c are linked. Wires b and d go to the separate X–X terminals. All four wires attach through insulators. The a–c link clears the feed terminals and the mast.</string>
+    <string name="handbook_hf_wire_pyramid_feed">Feed across the gap between b and d. The reported near-resonance input resistance for the reference geometry is 35–75 ohms. Use this as a guide for choosing coax, then measure the actual impedance and VSWR after installation.</string>
+    <string name="handbook_hf_wire_pyramid_example">Total wire length is close to one wavelength. Each of the four slopes and two lower sides is about λ/6. The 3.700 MHz example uses 13.4 m sides. A site about 14 × 14 m accommodates the supports.</string>
+    <string name="handbook_hf_wire_pyramid_measurements">An electrically half-wave feedline at 3.700 MHz is about 26.75 m of coax with a velocity factor of 0.66. Use the actual cable’s velocity factor to find its physical length.</string>
+    <string name="handbook_hf_wire_pyramid_step_one">Lay out the four lower points. Form two equal triangles on opposite sides and take the sloping wires to the insulated masthead attachments.</string>
+    <string name="handbook_hf_wire_pyramid_step_two">Link a to c, connect the feeder to b and d, and secure it along the mast. Measure the resonance at operating height.</string>
+    <string name="handbook_hf_wire_pyramid_step_three">To shift resonance down, try adding a wire section at A or B. In one example, a 45 cm section lowered resonance by about 50 kHz. Repeat the measurement to establish the required length.</string>
+    <string name="handbook_hf_wire_pyramid_limits">The sloping wires do most of the radiating. Currents in the lower wires run in opposite directions. A broad, shallow maximum may occur along A–B. Actual radiation angles depend on height and ground.</string>
+    <string name="handbook_hf_wire_pyramid_practical">Points A and B are near RF voltage maxima. Use suitably rated insulators and keep the lower wires out of reach. Adjust the antenna’s own resonance at A or B and recheck VSWR after each change.</string>
+    <string name="handbook_hf_wire_pyramid_wikipedia">Wikipedia, “Loop antenna,” resonant loops</string>
+    <string name="handbook_hf_wire_pyramid_veszpremi">Juraj Veszprémi, OK3CWG, “DX anténa pro 80 m.” Suspension and masthead drawings</string>
+    <string name="handbook_hf_wire_pyramid_thieme">Rolf Thieme, DL7VEE, Funkamateur. Installation experience and measurements</string>
+</resources>

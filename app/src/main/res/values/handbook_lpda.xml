@@ -9,7 +9,7 @@
     <string name="handbook_lpda_frequencies">LPDAs are used at HF, VHF and UHF. Design the antenna for a specified band. HF builds need room for the longest elements. A VHF design example for 140–148 MHz appears below.</string>
     <string name="handbook_lpda_advantages">One directional antenna can retain a useful match and similar pattern over a wide band. The active region moves with frequency without mechanical adjustment.</string>
     <string name="handbook_lpda_drawbacks">The geometry, alternating dipole connections and insulation between the two boom conductors require care. The low end determines the overall size. Match or pattern can degrade at the band edges.</string>
-    <string name="handbook_lpda_pages">Vol. 1, § 18.12.2, pp. 341–347, log-periodic dipole arrays.\nVol. 2, § 26.6, pp. 155–158, Figs. 26.40–26.43.</string>
+    <string name="handbook_lpda_pages">Vol. 1, § 18.12.2, pp. 341–347, log-periodic dipole arrays.\nVol. 2, § 26.6, pp. 155–158, Figs. 26.40–26.43.\nVolume 2, §§ 26.6 and 29.3.12, pp. 155–156, 224–226, figs. 26.40–26.41, 29.26.</string>
     <string name="handbook_lpda_wikipedia">Wikipedia, “Log-periodic antenna”, LPDA construction</string>
     <string name="handbook_lpda_carrel">Robert L. Carrel. The Design of Log-Periodic Dipole Antennas, active region and design</string>
     <string name="handbook_lpda_isbell">D. E. Isbell. Log Periodic Dipole Arrays, original paper and measurements</string>
@@ -25,4 +25,12 @@
     <string name="handbook_lpda_step_three">Sweep SWR across the band. Compare front and back signals at the low, middle and high frequencies without changing the test setup. Repeat after changing the feed or mounting.</string>
     <string name="handbook_lpda_limits">Element ratios define the starting geometry. Actual SWR, gain and pattern also depend on element diameter, boom line, feedpoint, mount and surroundings.</string>
     <string name="handbook_lpda_practical">If SWR looks acceptable but the forward signal shows little advantage, check the alternating connections, polarization and mast placement. Estimating gain requires a separate model or comparison with a reference antenna.</string>
+    <string name="handbook_lpda_tv_title">TV version for 450–850 MHz</string>
+    <string name="handbook_lpda_tv_artwork_description">A TV log-periodic antenna with two booms and a row of transverse elements of different lengths.</string>
+    <string name="handbook_lpda_tv_diagram_caption">Top projection. Color identifies the boom connected to each dipole arm. The boom gap is exaggerated. The dot by the short arms marks the feed and the link on the right joins the long-element ends.</string>
+    <string name="handbook_lpda_tv_booms">This 15-element design has two 1,250 mm square aluminum booms. Use 12.7 × 12.7 mm or 16 × 16 mm tubing. Insulating spacers maintain a 10 mm gap and a clamp connects the booms at the long-element end. The arms are made of 6–8 mm tubing and must make solid electrical contact. Successive dipoles swap their boom connections.</string>
+    <string name="handbook_lpda_tv_positions">Element positions in mm from the shortest dipole: 0 / 44.5 / 93 / 145 / 201 / 262 / 327 / 399 / 474 / 555 / 642 / 735 / 834 / 942 / 1058.</string>
+    <string name="handbook_lpda_tv_lengths">Single-arm lengths in mm from the boom centerline, in the same order: 59 / 64 / 69 / 74 / 80 / 86 / 92 / 99 / 106 / 113 / 121 / 130 / 140 / 150 / 161. Both arms at each position are equal in length.</string>
+    <string name="handbook_lpda_tv_feed">The coax enters one boom at the mast end and runs inside it to the short end. There the shield connects to that boom and the center conductor to the other. Point the short end toward the transmitter.</string>
+    <string name="handbook_lpda_tv_results">The design figures are τ = 0.93, σ = 0.174, about 9 dBd gain and SWR no higher than 1.3. The 450–850 MHz span describes the antenna design. Check your local transmitter frequencies and polarization for reception.</string>
 </resources>

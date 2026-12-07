@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_lband_chelton_amh082_title">Chelton AMH16‑082 helical satellite antenna</string>
+    <string name="handbook_satcom_lband_chelton_amh082_search">chelton cobham amh16 082 amh16-16r-02/082 satellite axial helical rhcp mk4/c</string>
+    <string name="handbook_satcom_lband_chelton_amh082_summary">Axial L-band radiation with right-hand circular polarization</string>
+    <string name="handbook_satcom_lband_chelton_amh082_illustration_description">The black Chelton AMH16‑082 cylinder tilts skyward, with its mounting hardware and connected cable visible behind the circular flange.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_intro">The Chelton AMH16‑16R‑02/082 is a directional L-band helical antenna. Aim the front of the long closed radome at the satellite. A circular flange sits near the rear, with the mounting section and axial N jack behind it.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_scenarios">Use at a ground satellite site with compatible equipment, clear line of sight and adjustment for azimuth and elevation. The manufacturer’s drawing shows the optional MK4/C mounting kit.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_frequencies">The band is 1.52–1.66 GHz with right-hand circular polarization. Check your satellite link frequency and polarization against the datasheet.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_advantages">Datasheet DS 0082‑5 gives nominal gain of 15 dBic and a typical axial ratio of 1 dB. The radome covers the radiating element and one rear jack provides the feeder connection.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_drawbacks">Rated beamwidth is about 25° in both planes, requiring stable mounting and pointing. The roughly one-meter housing cantilevers beyond the support, so the mount must withstand wind load and hold alignment.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_wikipedia">Wikipedia, “Helical antenna”: axial-mode helical antennas</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_product">Chelton DS 0082‑5: patterns, dimensions, port and MK4/C mount</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_install">Chelton: fixed ground satellite antennas</string>
+    <string name="handbook_satcom_lband_chelton_amh082_beam_datasheet">Chelton catalogue, p. 47: product photograph and directional helical antenna section</string>
+    <string name="handbook_satcom_lband_chelton_amh082_caption">Example ground installation with the mount near the rear of the housing. The antenna is aimed along the radome axis.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_geometry">The side view shows the long closed radome, circular flange, rear mounting section and axial jack. The arrow shows the main beam direction. The manufacturer’s drawing does not detail the internal turns.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_feed">An N female jack is centered on the rear end. Connect a suitable coax and restrain it on the support with enough slack for adjustment. Keep cable tension off the jack.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_formula">Length 1040 ± 5 mm, flange diameter 155.8 mm and weight approximately 0.8 kg. The drawing gives 55.3 mm for the rear mounting section diameter.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_example">DS 0082‑5 specifies a 1.5:1 VSWR and a 60 W power rating. The summary catalogue lists 16 dBi and 30° × 30° for this model. This entry uses DS 0082‑5 values for pointing and gain.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_one">Secure the antenna by its rear mounting section on a rigid support. Check the mounting hardware against the MK4/C drawing and leave clearance around the radome.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_two">Connect the feeder to the rear N jack and secure the cable at the support.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_step_three">Aim the front end at the satellite, peak the measured signal and lock the mount.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_limits">Rated operating temperature is −20 to +50 °C. The drawing shows three breather holes. Follow the installation instructions for the actual unit.</string>
+    <string name="handbook_satcom_lband_chelton_amh082_practical">Check the signal again after tightening. If the mount moves under load, remove play from the support and realign the antenna.</string>
+</resources>

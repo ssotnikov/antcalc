@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_dme_blade_title">Бортовая лопастная антенна DME</string>
+    <string name="handbook_aircraft_dme_blade_search">дме дальномер самолетная авиационная лопасть comant ci 105 960 1215 мгц</string>
+    <string name="handbook_aircraft_dme_blade_summary">Передача запроса и прием ответа наземного дальномера</string>
+    <string name="handbook_aircraft_dme_blade_illustration_description">Короткая белая лопасть антенны DME выступает вниз из металлической обшивки самолета.</string>
+    <string name="handbook_aircraft_dme_blade_intro">Одна бортовая антенна передает импульсный запрос и принимает ответ наземной станции DME. Бортовой блок определяет наклонную дальность до станции по задержке ответа с учетом задержки наземного оборудования. Ротхаммель описывает вертикально поляризованный четвертьволновый монополь. У серийной Comant CI 105 излучатель закрыт лопастным обтекателем.</string>
+    <string name="handbook_aircraft_dme_blade_scenarios">Определение дальности до станции на маршруте или при заходе на посадку, например с VOR/DME или ILS/DME. Курсовое и глиссадное наведение обеспечивают соответствующие системы.</string>
+    <string name="handbook_aircraft_dme_blade_frequencies">Система DME работает в полосе 960–1215 МГц. Паспортная полоса антенны CI 105 — 960–1220 МГц.</string>
+    <string name="handbook_aircraft_dme_blade_advantages">Одна компактная лопасть обслуживает запрос и ответ. Для CI 105 указаны вертикальная поляризация и диаграмма излучения, эквивалентная четвертьволновому штырю.</string>
+    <string name="handbook_aircraft_dme_blade_drawbacks">Прием зависит от радиовидимости станции и экранирования бортом. Над станцией наклонная дальность приближается к высоте самолета над станцией, даже при очень малом горизонтальном удалении.</string>
+    <string name="handbook_aircraft_dme_blade_pages">Том 2, § 35.3.3, с. 341–342, подраздел DME/TACAN</string>
+    <string name="handbook_aircraft_dme_blade_wikipedia">Википедия, «Distance measuring equipment», принцип измерения</string>
+    <string name="handbook_aircraft_dme_blade_catalog">Comant CI 105, паспорт и фотография</string>
+    <string name="handbook_aircraft_dme_blade_drawing">Comant CI 105, справочный монтажный чертеж</string>
+    <string name="handbook_aircraft_dme_blade_faa">FAA, принцип работы DME и рабочая полоса</string>
+    <string name="handbook_aircraft_dme_blade_caption">Наружная установка под фюзеляжем. На иллюстрации виден обтекатель, разъем и фидер находятся внутри самолета.</string>
+    <string name="handbook_aircraft_dme_blade_geometry">Условный вид сбоку. Лопастной корпус обращен вниз, основание прилегает к обшивке, а коаксиал подходит к разъему изнутри. Геометрия скрытого излучателя на схеме не показана.</string>
+    <string name="handbook_aircraft_dme_blade_feed">CI 105 имеет входное сопротивление 50 Ом и разъем BNC (гнездо). КСВ по паспорту не выше 1,5:1 в полосе 960–1220 МГц. Фидер соединяет антенну с бортовым приемопередатчиком DME.</string>
+    <string name="handbook_aircraft_dme_blade_formula">На 1090 МГц длина волны в свободном пространстве около 275 мм, а четверть волны — около 69 мм.</string>
+    <string name="handbook_aircraft_dme_blade_example">Высота лопасти CI 105 около 82 мм, длина основания по справочному чертежу около 102 мм. Это внешние габариты изделия.</string>
+    <string name="handbook_aircraft_dme_blade_step_one">Сверяют полосу антенны, тип соединителя и совместимость с установленным оборудованием DME.</string>
+    <string name="handbook_aircraft_dme_blade_step_two">Размещение, условия монтажа и прокладку фидера определяют по одобренной документации борта.</string>
+    <string name="handbook_aircraft_dme_blade_step_three">После установки работу дальномера проверяют по процедуре для конкретного оборудования.</string>
+    <string name="handbook_aircraft_dme_blade_limits">Наклонная дальность измеряется по прямой от самолета до наземной станции. Комплект оборудования и его монтаж определяет утвержденная документация самолета.</string>
+    <string name="handbook_aircraft_dme_blade_practical">Производитель допускает применение семейства CI 105 с бортовым дальномером или ответчиком. Возможность подключения конкретного прибора определяется документацией установки.</string>
+</resources>

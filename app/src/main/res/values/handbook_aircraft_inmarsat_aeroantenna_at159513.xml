@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_title">AeroAntenna AT1595‑13 airborne Inmarsat antenna</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_search">aeroantenna at 1595 13 at159513 bt159513 inmarsat swiftbroadband satcom class 15 aviation bias box diplexer</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_summary">Low-profile antenna with a separate amplifier unit</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_illustration_description">The low, light-colored AeroAntenna AT1595‑13 radome atop the fuselage.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_intro">The AT1595‑13 is an L-band antenna for two-way airborne Inmarsat communications. Its radiator sits beneath a low-profile radio-transparent radome. In the AT1595‑13/BT1595‑13 system a single coax links the external antenna to the separate bias and amplifier unit.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_scenarios">Inmarsat data connectivity for general and business aviation with compatible satellite communications equipment. Approved SwiftBroadband configurations use the antenna for single-channel Class 15 service.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_frequencies">Receive 1525–1559 MHz, transmit 1626.5–1660.5 MHz. These are the operating bands specified for the AT1595‑13/BT1595‑13 system.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_advantages">The low-profile housing suits upper-fuselage mounting. A shared coaxial path between the antenna and BT1595‑13 simplifies the connection through the aircraft skin.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_drawbacks">Satellite link margin depends on cable loss and blockage by the tail or other airframe structures. The antenna operates as part of a system with an amplifier and terminal.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_pages">Volume 2, § 35.3.3, p. 341, overview of airborne antenna radiation patterns for satellite communications.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_wikipedia">Wikipedia, “Diplexer”: separating frequency bands on a shared line</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_manual">AeroAntenna Technology, AT1595‑13/BT1595‑13 manual: photographs, connections and specifications</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_drawing">AeroAntenna Technology, AT1595‑13BK variant outline drawing</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_inmarsat_approval">Inmarsat, SwiftBroadband type approvals, p. 5</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_caption">Illustrative top mounting of the AT1595‑13. The coaxial line and amplifier unit are inside the aircraft.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_geometry">The radome sits on the mounting surface at upper left. The shared coax runs to the BT1595‑13 unit in the center. At right, the satellite data unit has separate transmit and receive lines. The short lower line shows the power connection.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_feed">A TNC jack is fitted at the antenna. The BT1595‑13 uses an N connector for its common ANT port and TNC connectors for its terminal-side TX and RX ports. Nominal impedance is 50 ohms.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_formula">Free-space wavelength is about 194 mm at the receive band center and 182 mm at the transmit band center.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_example">The AT1595‑13BK variant drawing gives a length of about 143 mm and width of about 111 mm. These reference dimensions apply to that variant.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_one">Identify the shared coaxial path between the antenna and the BT1595‑13.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_two">On the terminal side, trace the separate transmit and receive paths.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_step_three">For an actual installation, check antenna placement and allowable cable loss against the installation documentation.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_limits">The installed radiation pattern and link margin depend on antenna placement and system configuration. For a specific variant, use the limits in its installation documentation.</string>
+    <string name="handbook_aircraft_inmarsat_aeroantenna_at159513_practical">A diplexer connects the transmit and receive paths to a shared line. The separate frequency bands let filters route signals to the corresponding ports.</string>
+</resources>

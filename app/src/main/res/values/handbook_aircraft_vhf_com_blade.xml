@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vhf_com_blade_title">Aircraft VHF COM blade antenna</string>
+    <string name="handbook_aircraft_vhf_com_blade_search">aviation aircraft aeronautical civil vhf com voice blade antenna fuselage Comant CI 119</string>
+    <string name="handbook_aircraft_vhf_com_blade_summary">A vertically polarized radiator in a streamlined housing</string>
+    <string name="handbook_aircraft_vhf_com_blade_illustration_description">A light-colored blade antenna with a flush mount under a civil aircraft fuselage.</string>
+    <string name="handbook_aircraft_vhf_com_blade_intro">A vertically polarized radiator sits inside a streamlined dielectric housing. In a typical implementation the monopole works against conductive airframe skin or a separate ground plane provided by the aircraft design.</string>
+    <string name="handbook_aircraft_vhf_com_blade_scenarios">Voice communication between civil aircraft and air traffic or aerodrome services, plus reception of flight information. This is the role of the aircraft VHF COM antenna.</string>
+    <string name="handbook_aircraft_vhf_com_blade_frequencies">Approximately 118–137 MHz. Comant specifies 118–137 MHz for the CI 119, intended for civil VHF communications.</string>
+    <string name="handbook_aircraft_vhf_com_blade_advantages">The housing protects the radiator and presents a compact exterior profile. Vertical polarization and a broadly omnidirectional azimuth pattern suit communications from different bearings.</string>
+    <string name="handbook_aircraft_vhf_com_blade_drawbacks">Wings, fuselage sections and nearby antennas can block some directions and change the pattern. A composite airframe requires a ground plane appropriate to its design.</string>
+    <string name="handbook_aircraft_vhf_com_blade_pages">Volume 2, § 35.3.3, pp. 341–342, Fig. 35.6(a)</string>
+    <string name="handbook_aircraft_vhf_com_blade_wikipedia">Wikipedia, “Monopole antenna”, role of the conductive ground plane</string>
+    <string name="handbook_aircraft_vhf_com_blade_comant">Comant CI 119, antenna photograph and specifications</string>
+    <string name="handbook_aircraft_vhf_com_blade_faa_handbook">FAA Instrument Flying Handbook, civil VHF communications</string>
+    <string name="handbook_aircraft_vhf_com_blade_faa_ac">FAA AC 43.13-2C, Chapter 4, aircraft antenna placement and installation</string>
+    <string name="handbook_aircraft_vhf_com_blade_caption">An underside-mounted VHF COM blade is shown. The coax connector is inside the fuselage.</string>
+    <string name="handbook_aircraft_vhf_com_blade_geometry">Schematic longitudinal section. Above are the skin and coax inside the fuselage. Below are the blade and its flange. The thin line inside the blade represents the radiator.</string>
+    <string name="handbook_aircraft_vhf_com_blade_feed">A 50 Ω coaxial line feeds the base. The CI 119 has an offset BNC connector. Bonding and placement follow the approved installation data.</string>
+    <string name="handbook_aircraft_vhf_com_blade_formula">At 125 MHz a free-space quarter wavelength is about 0.60 m. The CI 119 housing is specified at no more than 0.328 m high. The internal design sets electrical length and matching.</string>
+    <string name="handbook_aircraft_vhf_com_blade_example">The CI 119 is specified at 50 Ω, with vertical polarization and a maximum SWR of 2.9 across its band. These are specifications for this model.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_one">Verify antenna function, radio compatibility and applicability to the specific aircraft.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_two">Use approved data to check location, ground plane, mounting and allowable feed-line routing.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_three">After installation, check communications using the applicable aircraft or equipment manufacturer procedure.</string>
+    <string name="handbook_aircraft_vhf_com_blade_limits">The schematic explains the principle and component placement. Work on an aircraft follows approved data applicable to that aircraft.</string>
+    <string name="handbook_aircraft_vhf_com_blade_practical">Similar-looking blades can serve communications, navigation or a transponder. Identify their function by markings and aircraft documentation.</string>
+</resources>

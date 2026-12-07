@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_four_tier_yagi_title">Four-tier VHF television Yagi array</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_summary">Four Yagis on one mast with series-parallel feeding</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_search">VHF TV television Band III four-tier vertically stacked four bay Yagi director antenna 240 ohms</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_illustration_description">Four identical three-element Yagis share one mast. The four lines run to the common feed junction.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_intro">Four identical horizontally polarized Yagis are stacked on one mast. The two lower tiers form one parallel pair and the two upper tiers form another. Connecting the pairs in series gives a nominal balanced input of 240 ohms when the four individual inputs are each 240 ohms.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_scenarios">Receiving weak VHF television from one direction when a narrow vertical beam is needed. The layout helps reduce signals arriving well above or below the main direction.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_frequencies">The example uses VHF television Band III, 174–230 MHz. All four antennas are sized for the same channel or group of channels.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_advantages">Vertical stacking narrows the beam in elevation. Two 120-ohm parallel pairs in series give a nominal 240-ohm common input.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_drawbacks">The design requires four identical antennas, a rigid mast and four lines of equal electrical length. Reversing a terminal changes the phase of the affected tier.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_pages">Volume 2, § 29.3.11, pp. 217–221, fig. 29.20</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_wikipedia">Wikipedia, “Antenna array”, general principles of feeding antenna arrays.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_geometry">Equivalent feed circuit. Tiers are numbered from bottom to top. Tiers 1 and 2 form one parallel pair, and tiers 3 and 4 form the other. The central node joins the pairs in series. X₁ and X₂ are the common feed terminals.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_feed">Use identical 240-ohm balanced branches. Mark terminals a and b consistently at each dipole. Connect a₁ and a₂ to X₁, and b₃ and b₄ to X₂. Join b₁, b₂, a₃ and a₄ at the centre node. A 75-ohm coaxial feed requires a matching balun for the common 240-ohm input.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_dimensions">At 200 MHz and λ/2 spacing, adjacent tiers are about 0.75 m apart and the outer tiers are about 2.25 m apart. This example uses short Yagis. Element dimensions come from the chosen single-antenna design.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_spacing">All four feed branches l₁–l₄ must be equal in length. Choose a length that reaches from the farthest antenna to the common junction. Check vertical spacing against the pattern when using long booms.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_limits">The nominal 240-ohm result assumes identical matched branches and individual inputs close to 240 ohms. Mutual coupling and the mast environment affect the actual impedance and pattern.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_practical">Before attaching the branches to the dipoles and the feed line, use the terminal markings to check continuity at all three junctions. Pay particular attention to the centre junction, where two wires from each pair meet.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_step_one">Build four identical antennas and number the tiers from bottom to top. Align all booms in the same direction and polarization.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_step_two">Mark corresponding terminals, prepare four equal branches and make the three junctions shown in the diagram. Secure the downlead so its weight does not pull on the terminals.</string>
+    <string name="handbook_tv_vhf_four_tier_yagi_step_three">Connect the feed to X₁ and X₂. Check matching and reception on the intended channels. Verify that reception remains improved with a small change in aim.</string>
+</resources>

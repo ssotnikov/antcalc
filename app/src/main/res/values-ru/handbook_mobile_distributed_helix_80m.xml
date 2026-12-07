@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_distributed_helix_80m_title">Автомобильная антенна-катушка на 80 м</string>
+    <string name="handbook_mobile_distributed_helix_80m_summary">Укороченный КВ-излучатель с чередующимися участками намотки</string>
+    <string name="handbook_mobile_distributed_helix_80m_search">80 м КВ спираль намотка переменный шаг распределенная индуктивность авто 28.10</string>
+    <string name="handbook_mobile_distributed_helix_80m_illustration_description">Вертикальная пластиковая труба с чередующимися плотными и разреженными витками на крыше автомобиля.</string>
+    <string name="handbook_mobile_distributed_helix_80m_intro">Укороченная автомобильная антенна для диапазона 80 м. Один непрерывный медный провод намотан на пластиковую трубу постоянного диаметра. По всей рабочей длине плотные группы витков чередуются с разреженными участками.</string>
+    <string name="handbook_mobile_distributed_helix_80m_scenarios">Прием и передача на 80 м из автомобиля. Вертикальный излучатель крепят на металлической части кузова с надежным ВЧ-контактом экрана фидера с кузовом. Настройку выполняют в рабочем месте крепления.</string>
+    <string name="handbook_mobile_distributed_helix_80m_frequencies">Любительский диапазон 80 м. Резонанс подгоняют к выбранной рабочей частоте.</string>
+    <string name="handbook_mobile_distributed_helix_80m_advantages">Излучатель длиной менее двух метров можно изготовить из пластиковой трубы и эмалированного провода. Нагрузка распределена по длине намотки.</string>
+    <string name="handbook_mobile_distributed_helix_80m_drawbacks">При такой длине антенна сильно укорочена для 80 м. Потери в намотке и обратном ВЧ-пути через кузов могут заметно снизить КПД. Смена места крепления может потребовать повторной настройки.</string>
+    <string name="handbook_mobile_distributed_helix_80m_pages">Том 2, § 28.2, с. 189–190, рис. 28.10.</string>
+    <string name="handbook_mobile_distributed_helix_80m_wikipedia">Википедия, «Helical antenna». Раздел об автомобильных КВ-антеннах.</string>
+    <string name="handbook_mobile_distributed_helix_80m_geometry">Основание слева, вершина справа. Труба диаметром 30 мм имеет длину 1850 мм. Нижние 250 мм свободны от витков, намотка занимает верхние 1600 мм. Повторы на схеме условны.</string>
+    <string name="handbook_mobile_distributed_helix_80m_connections">Фрагмент намотки. Между плотными зонами, для которых на схеме указано по 25 мм, находится разреженный участок 50 мм с шагом 25 мм. Выноска указывает 14 витков в плотной группе.</string>
+    <string name="handbook_mobile_distributed_helix_80m_feed">Нижний вывод намотки подводят к изолированному вводу. Экран коаксиала соединяют с кузовом, а согласование подбирают по измеренному входному импедансу после настройки резонанса.</string>
+    <string name="handbook_mobile_distributed_helix_80m_dimensions">Для описанного образца приведено 37 м медного эмалированного провода диаметром 0,6–0,8 мм. Для каркаса подойдет полиэтиленовая труба подходящего диаметра.</string>
+    <string name="handbook_mobile_distributed_helix_80m_spacing">Четырнадцать витков провода диаметром 0,6–0,8 мм при укладке вплотную занимают около 8–11 мм. На чертеже плотной зоне отведено 25 мм. Точное положение витков в пределах этой зоны не указано. Используйте опубликованные числа как исходные и проверьте резонанс измерением.</string>
+    <string name="handbook_mobile_distributed_helix_80m_limits">В описании этой конструкции нет численных данных о КПД и рабочей полосе. Низкий КСВ показывает согласование с фидером. КПД по одному КСВ определить нельзя.</string>
+    <string name="handbook_mobile_distributed_helix_80m_practical">Контролируйте резонанс с установленной антенной и фидером. Найденные параметры относятся к конкретному кузову и месту крепления.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_one">Разметьте трубу, оставив свободный участок у основания. Уложите непрерывный провод, чередуя плотные группы с разреженными витками. Оставьте запас на вершине.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_two">Установите антенну на автомобиль и измерьте частоту резонанса. При необходимости постепенно укоротите провод у вершины и повторяйте измерение.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_three">Зафиксируйте намотку и проверьте КСВ в нужной части диапазона. После изменения крепления повторите измерения.</string>
+</resources>

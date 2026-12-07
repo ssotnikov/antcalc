@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_uhf_four_face_broadcast_array_title">Four-face UHF broadcast array</string>
+    <string name="handbook_uhf_four_face_broadcast_array_search">television tower azimuth omnidirectional four sided square mast Marconi B8241</string>
+    <string name="handbook_uhf_four_face_broadcast_array_summary">Four directional panels per tier around a square support</string>
+    <string name="handbook_uhf_four_face_broadcast_array_illustration_description">Two tiers of panels on a square mast overlooking a tidal estuary.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_intro">Each tier carries four directional panels on the faces of a square support. They point outward along four bearings. With suitable individual patterns, support geometry and feed settings, their fields combine into a nearly omnidirectional horizontal pattern.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_scenarios">Terrestrial television broadcasting in several directions from one tower. Multiple tiers with controlled amplitudes and phases shape the vertical beam and help cover areas close to the tower.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_frequencies">UHF television Bands IV and V. Separate Marconi B 8241 versions covered 470–580, 580–720 or 695–860 MHz.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_advantages">Four faces provide coverage around the mast. The tiers can be designed for the desired beam tilt and acceptable elevation-pattern nulls.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_drawbacks">Fields from adjacent faces can partly cancel. Uniformity depends on support width, frequency, panel pattern and feed phase. Panels, radome and feed network add structural load.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_pages">Volume 2, § 34.1.3, p. 329, directional panels around a support</string>
+    <string name="handbook_uhf_four_face_broadcast_array_wikipedia">Wikipedia, “Phased array”, influence of feed phases on the radiation pattern</string>
+    <string name="handbook_uhf_four_face_broadcast_array_kathrein">Kathrein Broadcast, installation photo and four-panel mounting diagram on a square support</string>
+    <string name="handbook_uhf_four_face_broadcast_array_marconi">Marconi, B 8241 datasheet, panel photographs and array characteristics</string>
+    <string name="handbook_uhf_four_face_broadcast_array_bbc">Marconi News, June 1968, BBC order for eight-tier arrays</string>
+    <string name="handbook_uhf_four_face_broadcast_array_caption">Two tiers and two adjacent faces of the support are shown. Panels on the opposite faces are hidden. The common radome is omitted to reveal the layout.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_geometry">Left: top view of one tier. The panels lie along the four faces and the arrows show their bearings. Right: two tiers unfolded across the two visible faces. The internal feeder and branches are schematic.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_feed">A distribution network feeds the panels. The relative amplitudes and phases on the faces shape the azimuth pattern. Tier spacing and excitation affect the vertical pattern. Verify the complete array with its support and radome.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_formula">The Marconi B 8241 specification gives azimuth pattern ripple within ±2.5 dB. In the standard configuration each panel has a fiberglass cover and a common cylindrical radome surrounds the assembly.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_example">A BBC order used eight tiers of four panels, 32 panels in all. At 600 MHz the free-space wavelength is about 0.50 m. Support width and inter-tier spacing come from the design of the specific array.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_one">Specify the band and allowable azimuth ripple.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_two">Choose tier count, panel separations and branch excitation. Check the pattern with the support included.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_three">Verify matching, power distribution and radiation patterns at several frequencies across the operating band.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_limits">Panel count alone does not determine gain or coverage uniformity. Use the complete array patterns to assess both.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_practical">A triangular support can use a three-face layout. For a wide support, designs can use more panels distributed around the perimeter and rotate their main beams. Each layout requires its own design.</string>
+</resources>

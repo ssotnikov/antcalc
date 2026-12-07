@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_four_dipole_panel_title">Four-dipole VHF transmitting panel</string>
+    <string name="handbook_vhf_four_dipole_panel_search">four dipole vhf broadcast panel four half wave two full wave grid marconi B 8230 Belco BAN010A band III</string>
+    <string name="handbook_vhf_four_dipole_panel_summary">Two vertically stacked full-wave radiators before a common reflector</string>
+    <string name="handbook_vhf_four_dipole_panel_illustration_description">Two horizontal rows of tubular arms protrude from a central housing, in front of a square grid mounted to a tower.</string>
+    <string name="handbook_vhf_four_dipole_panel_intro">Four half-wave sections form two full-wave radiators stacked vertically. They share a flat reflector. Feeding both rows forms a directional beam in front of the panel.</string>
+    <string name="handbook_vhf_four_dipole_panel_scenarios">Television and VHF broadcasting. A single panel faces the desired sector. Several panels on different tower faces and tiers can shape coverage.</string>
+    <string name="handbook_vhf_four_dipole_panel_frequencies">Panels of this type were used for VHF broadcasting and television Band I. Band III examples include Marconi B 8230 at 174–225 MHz and Belco BAN010A at 174–230 MHz.</string>
+    <string name="handbook_vhf_four_dipole_panel_advantages">The reflector reduces rear radiation. Thick tubular conductors can provide a wide operating band. Panels can be combined to obtain different radiation patterns.</string>
+    <string name="handbook_vhf_four_dipole_panel_drawbacks">The reflector increases size and wind load. In a panel array, placement relative to the mast, feeder electrical lengths and power division affect the radiation pattern.</string>
+    <string name="handbook_vhf_four_dipole_panel_pages">Volume 2, § 34.1.3, pp. 328–329, VHF and television transmitting antennas</string>
+    <string name="handbook_vhf_four_dipole_panel_wikipedia">Wikipedia, “Reflective array antenna”, operating principle of an array of radiators in front of a reflector</string>
+    <string name="handbook_vhf_four_dipole_panel_marconi">Marconi, B 8230 datasheet and product photograph, 1968 catalogue</string>
+    <string name="handbook_vhf_four_dipole_panel_belco">Belco, BAN010A 174–230 MHz datasheet, construction and patterns</string>
+    <string name="handbook_vhf_four_dipole_panel_itu">ITU-R BS.1195-1, transmitting antenna characteristics at VHF and UHF</string>
+    <string name="handbook_vhf_four_dipole_panel_caption">Panel based on the Marconi B 8230 for television Band III, shown with horizontal polarization.</string>
+    <string name="handbook_vhf_four_dipole_panel_geometry">Front view at left and side view at right. The four thick segments form two horizontal rows. Dots show the feed regions behind the cover. In the side view the reflector is left of the radiators, and the arrow shows the radiation direction. Internal feed routing is schematic.</string>
+    <string name="handbook_vhf_four_dipole_panel_feed">The Marconi B 8230 is fed from the rear through one tubular support to the radiators. A glass-fibre cover protects the feed region from icing. In an array, branch electrical lengths set the relative phases.</string>
+    <string name="handbook_vhf_four_dipole_panel_formula">The B 8230 measures about 1.52 × 1.52 × 0.47 m. The catalogue gives 7.3 dBd per panel, a roughly 60° main beam at the −3 dB points in both planes and 2.5 kW maximum input power per panel.</string>
+    <string name="handbook_vhf_four_dipole_panel_example">At 200 MHz the wavelength is about 1.50 m and one quarter wavelength is roughly 0.375 m. Reflector spacing depends on the target pattern and matching. Overall panel depth also includes supports and protrusions.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_one">Select the panel and radiator orientation for the band. The orientation determines polarization.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_two">For several panels, check bearings, tier spacing and mast effects, then calculate phase and power distribution.</string>
+    <string name="handbook_vhf_four_dipole_panel_step_three">After installation, verify the impedance match across the band and that the pattern fits the intended sector.</string>
+    <string name="handbook_vhf_four_dipole_panel_limits">B 8230 figures apply to that model. A different geometry, band or panel array needs separate modelling or measurement.</string>
+    <string name="handbook_vhf_four_dipole_panel_practical">The historical four-dipole field is described with about 7 dBd gain and roughly 20 dB front-to-back ratio. The modern Belco BAN010A specifies 7.8 dBd, 50 Ω and SWR up to 1.10 over its operating band.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_hf_tailcone_dc9_title">DC‑9 and MD‑80 tailcone HF antenna</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_search">dc-9 dc9 md-80 md80 super 80 mcdonnell douglas tailcone tail cone integral hf antenna long range radio</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_summary">A long-range communications antenna integrated into the fuselage tail cone</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_illustration_description">Side and rear view of an early MD‑80 with its pointed fuselage tail cone below the fin.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_intro">Some DC‑9 and MD‑80 aircraft used a tail-cone antenna for long-range HF communications. The cone sits beneath the fin, aft of the rear fuselage compartment. The Super 80 configuration guide treats the integral antenna, airframe bonding and matching equipment as parts of the same installation.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_scenarios">Communication between flight crews and ground stations on long routes. HF performance depends on the state of the ionosphere, time of day and operating frequency.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_frequencies">A Super 80 configuration option specified the Collins 618T‑2 transceiver, which covers 2.000–29.999 MHz. These are transceiver limits. The matching network supports operation of the antenna system at the selected frequency.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_advantages">Tail-cone integration preserves the aircraft’s external contour and shields the antenna assembly from direct airflow.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_drawbacks">Electrical characteristics depend on nearby metal and effective airframe bonding. The tail compartment houses other systems, so the HF feed must accommodate the layout and sources of heat.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_pages">Volume 2, § 35.3.3, p. 341, HF subsection, for electrically short aircraft antennas and airframe effects</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_wikipedia">Wikipedia, “McDonnell Douglas MD‑80”, development and variants</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_configuration_guide">McDonnell Douglas, DC‑9 Super 80 Configuration Guide, ATA 23, options SCN 1414E and 5518</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_training_manual">SR Technics, Basic Maintenance Training Manual, Fig. 88, antenna location</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_collins_catalog">Collins, communications equipment catalog, 618T‑2 frequency range</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_installation_photo">Aircraft Recognition Guide, photograph of an early MD‑80 with a pointed tail cone</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_faa">FAA, historical directive on HF feed lines and heat sources in the DC‑9 tail compartment</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_caption">An early MD‑80 with the pointed tail cone. The integrated antenna assembly is hidden from external view.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_geometry">From left to right, the blocks represent the transceiver, matching network and integral antenna assembly. The first vertical line marks the pressure bulkhead and the next marks the start of the tail cone. The short branch from the antenna assembly shows airframe bonding. The radiator shape is schematic.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_feed">Transmit and receive signals pass through the matching equipment. The Super 80 equipment list specifies a pressure feed-through, an airframe bonding strap and mounting provisions for the matching equipment. The selected configuration determines the set of units.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_formula">At 10 MHz the free-space wavelength is about 30 m, a useful reference for comparison with the tail assembly.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_example">The published drawings locate the antenna. They give no dimensions or geometry for the integral conductor in this configuration.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_one">Locate the tail cone below the fin and distinguish it from the engine nacelles on either side.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_two">Trace the signal through the feed-through and matching equipment to the antenna.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_step_three">Use the equipment list to identify whether the aircraft had installation provisions or a complete HF system.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_limits">The documents establish antenna location and the RF path. Pattern and efficiency estimates require the conductor geometry, airframe bonding details and measurements on the particular aircraft.</string>
+    <string name="handbook_aircraft_hf_tailcone_dc9_practical">Early MD‑80s used a pointed tail cone, while later examples also had a flattened tail. The aircraft configuration identifies whether an HF antenna was installed.</string>
+</resources>

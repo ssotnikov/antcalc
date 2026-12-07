@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_stacked_bent_dipole_title">Stacked bent full-wave dipoles</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_search">stacked bent full-wave dipoles right angle bent lazy h two-tier</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_summary">Two horizontal bent dipoles with a common phasing line</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_illustration_description">Two identical horizontal bent dipoles above one another. Crossed conductors connect their vertices, and the feeder exits at the lower vertex.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_intro">Two identical full-wave dipoles are stacked vertically. Each has two half-wave arms at a right angle in its horizontal plane. A crossed two-wire phasing line links the feedpoints for in-phase radiation. The bends make the azimuth pattern nearly omnidirectional, while stacking narrows the elevation pattern.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_scenarios">Fixed horizontally polarized HF communication in several azimuths, where two tiers can be installed and a narrower elevation pattern is useful.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_frequencies">Scale the design for the intended HF band. At 29 MHz the arm length and tier spacing are both about 5 m. The required height and span grow at lower frequencies.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_advantages">The right-angle bend helps fill deep azimuth nulls of a straight dipole. Two in-phase tiers give a reference gain increase of about 3 dB by narrowing the elevation pattern.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_drawbacks">The array needs a tall, symmetrical installation. Height, ground, nearby metal and phasing-line errors affect the pattern and matching. Azimuth coverage still varies with direction.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_pages">Volume 1, § 13.4.6, p. 238, fig. 13.20; bent-dipole patterns in § 10.4.1, fig. 10.36</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_wikipedia">Wikipedia, “Antenna array”: superposition of array element fields</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_laport">Edmund A. Laport, Radio Antenna Engineering: vertical patterns of stacked dipoles</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_carter">Philip Carter’s US2258406A patent: single bent dipole and pattern</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_caption">Each tier forms an open angle in a horizontal plane. Both angles open in the same direction and are fed at their vertices.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_geometry">Schematic projection of the two tiers. The 90° arm angle is measured in plan. Opposite terminals of the two tiers are connected, with the crossover conductors insulated from each other.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_plan_geometry">Plan view. The arms diverge from the vertex at 90°. In this view the lower tier lies directly under the upper tier.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_feed">Connect a tuned balanced feeder to the two lower-tier terminals. The crossed line runs from these terminals to the opposite upper-tier terminals. Match the line at the station and check the phase of corresponding arm currents when tuning.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_formula">The diagram gives approximately 142.5 / f(MHz) m per arm and λ/2 tier spacing. At 29 MHz this is about 4.91 m per arm and 5.17 m between tiers.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_example">The diagram does not specify the lower-tier height, conductor separation, or matching network values. Choose these for the installation and verify them by measurement.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_one">Suspend four equal arms. Set the plan angle to 90° at each tier and align the tiers in azimuth.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_two">Connect opposite terminals between tiers and verify insulation at the crossover. Connect the feeder to the lower terminal pair.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_three">Check impedance in the installed position and compare corresponding arm currents at low power. Trim the arms symmetrically.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_limits">The azimuth pattern depends on bend angle, electrical arm length and surroundings. The stacking gain applies to the in-phase mode.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_practical">The arms of an Inverted V slope downward in a vertical plane. Here the arms stay horizontal within each tier, and the angle appears in plan view.</string>
+</resources>

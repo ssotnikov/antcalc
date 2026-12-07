@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_horn_reflector_relay_title">Horn-reflector antenna</string>
+    <string name="handbook_horn_reflector_relay_search">Hogg horn reflector microwave point to point relay Bell System KS-15676 Long Lines</string>
+    <string name="handbook_horn_reflector_relay_summary">A horn and an offset parabolic reflector in one housing</string>
+    <string name="handbook_horn_reflector_relay_illustration_description">A rooftop horn-reflector antenna with a vertical weather window and a lower waveguide.</string>
+    <string name="handbook_horn_reflector_relay_intro">A flared horn illuminates an off-axis segment of a paraboloid. The reflector sends energy through a side aperture. The horn and reflector share one housing, and the waveguide and feed sit outside the outgoing beam.</string>
+    <string name="handbook_horn_reflector_relay_scenarios">Fixed line-of-sight microwave links. High directivity helps isolate links arriving from different bearings. Reception follows the same principle, with the wave path reversed.</string>
+    <string name="handbook_horn_reflector_relay_frequencies">Microwave frequencies. Bell System used the KS-15676 family on 4, 6 and 11 GHz relay links, with waveguide equipment suited to each band.</string>
+    <string name="handbook_horn_reflector_relay_advantages">Unblocked aperture, high gain, low sidelobes and good back radiation suppression. The design supports wide bandwidth when the waveguide chain does too.</string>
+    <string name="handbook_horn_reflector_relay_drawbacks">The heavy assembly needs a strong support. The narrow beam makes alignment sensitive. The weather window can reflect some energy, so matching is checked with the window fitted.</string>
+    <string name="handbook_horn_reflector_relay_pages">Volume 2, § 34.2.2, p. 333, Fig. 34.6(c) on p. 330</string>
+    <string name="handbook_horn_reflector_relay_wikipedia">Wikipedia, “Horn antenna”, Horn-reflector antenna section</string>
+    <string name="handbook_horn_reflector_relay_bell">Bell System Practices 402-421-201, KS-15676 construction and installation</string>
+    <string name="handbook_horn_reflector_relay_photo">V. Menkov, photograph of a rooftop installation in Seattle</string>
+    <string name="handbook_horn_reflector_relay_labs">Bell Labs, study of weather-window reflections</string>
+    <string name="handbook_horn_reflector_relay_caption">Rooftop configuration based on the Bell System KS-15676. The waveguide enters from below and the main beam exits through the vertical weather window.</string>
+    <string name="handbook_horn_reflector_relay_geometry">Side cutaway. The waveguide below opens into the horn. The dot marks the focus, the arc is the active reflector segment, and three parallel rays leave through the window on the left. The rays illustrate the geometrical-optics approximation.</string>
+    <string name="handbook_horn_reflector_relay_feed">In the KS-15676 a flange connects the feed horn to the waveguide below. An RF-transparent window closes the outlet. Polarization is set by the feed chain and its excitation.</string>
+    <string name="handbook_horn_reflector_relay_formula">Free-space wavelength at 6 GHz is about 50 mm. Gain depends on the effective aperture Aₑ: G = 4πAₑ/λ² in linear units. Effective aperture accounts for illumination and losses.</string>
+    <string name="handbook_horn_reflector_relay_example">Bell System lists approximately 6.05 × 3.51 × 2.34 m and 1.59 tonnes for the antenna on its shipping skid. These are assembly dimensions and mass including the skid.</string>
+    <string name="handbook_horn_reflector_relay_step_one">Choose the band, polarization and waveguide chain for the link.</string>
+    <string name="handbook_horn_reflector_relay_step_two">Check the support, aperture orientation, window condition and flange seals.</string>
+    <string name="handbook_horn_reflector_relay_step_three">Align for signal level and check matching across the operating frequencies with the window fitted.</string>
+    <string name="handbook_horn_reflector_relay_limits">An aperture-area estimate gives gain at beam maximum. Sidelobes, polarization isolation and window effects require modelling or measurement.</string>
+    <string name="handbook_horn_reflector_relay_practical">Installation photographs show the waveguide along the support and the horn underneath the reflector. The housing and weather window are visible externally. The cutaway shows the reflector location inside.</string>
+</resources>

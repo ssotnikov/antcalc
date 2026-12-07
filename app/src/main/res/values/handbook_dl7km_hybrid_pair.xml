@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_hybrid_pair_title">Pair of DL7KM hybrid double quads</string>
+    <string name="handbook_dl7km_hybrid_pair_summary">Two in-phase sections sharing one feedline</string>
+    <string name="handbook_dl7km_hybrid_pair_search">DL7KM stacked pair hybrid double quad two bay side by side 145 MHz 2m 27.13</string>
+    <string name="handbook_dl7km_hybrid_pair_illustration_description">Two hybrid antennas stacked vertically, each with two copper loops and three rod reflectors. Feed branches run to a common mast junction.</string>
+    <string name="handbook_dl7km_hybrid_pair_intro">Two identical DL7KM hybrid antennas are fed in phase. They can be stacked vertically or placed side by side. Vertical stacking narrows the elevation pattern, while side-by-side mounting narrows the azimuth pattern.</string>
+    <string name="handbook_dl7km_hybrid_pair_scenarios">Directional communication on 2 metres. A vertical stack is useful for reducing reception at higher elevation angles. Side-by-side mounting is useful for selecting a narrower bearing.</string>
+    <string name="handbook_dl7km_hybrid_pair_frequencies">The 2-metre amateur band. The matching-line example is for approximately 145 MHz.</string>
+    <string name="handbook_dl7km_hybrid_pair_advantages">The theoretical gain improvement is about 3 dB over one section. The published azimuth and elevation beamwidth estimates are 67° × 30° for a vertical stack and 40° × 54° for a horizontal pair.</string>
+    <string name="handbook_dl7km_hybrid_pair_drawbacks">Two sections add load to the support. Unequal electrical cable lengths or incorrect phasing can change the main beam direction and shape.</string>
+    <string name="handbook_dl7km_hybrid_pair_pages">Volume 2, § 27.3.4, pp. 172–173, figs. 27.13a–c</string>
+    <string name="handbook_dl7km_hybrid_pair_article">Dietrich Roggensack, DL7KM. Hybrid-Doppelquad-Antenne für VHF/UHF. Funk-Technik, no. 9, 1974. Original section and applications.</string>
+    <string name="handbook_dl7km_hybrid_pair_wikipedia">Wikipedia, “Antenna array.” In-phase feed and array directivity.</string>
+    <string name="handbook_dl7km_hybrid_pair_geometry">At left, a vertical stack with a 200 mm gap between the nearest tips. At right, a horizontal pair with a 1000 mm gap between the nearest side tips. The driven loops are shown. Each diamond pair has three rod reflectors behind it.</string>
+    <string name="handbook_dl7km_hybrid_pair_connections">Sections A and B connect through branches L₁ and L₂ of equal electrical length. At Z, join the centre conductors together and the shields together. S is the open-ended coaxial stub on the common feedline.</string>
+    <string name="handbook_dl7km_hybrid_pair_feed">In the published example, two 60 Ω sections give about 30 Ω at Z. An open stub matches the common 60 Ω feed. Wire the two sections in the same orientation. Recalculate and adjust the stub if the cable impedance or velocity factor differs.</string>
+    <string name="handbook_dl7km_hybrid_pair_dimensions">Each section uses 510 mm driven-loop sides in the drawing. Its three 1050 mm rods have a vertical pitch of 510 mm and sit 275 mm behind the loop plane.</string>
+    <string name="handbook_dl7km_hybrid_pair_spacing">With a velocity factor of 0.66, the calculated example gives about 130 mm from Z to the tap and a stub length of about 130 mm. Roggensack obtained a match using a 133 mm stub tapped 108 mm from Z. These are two published starting points. Adjust the final dimensions using SWR measurements.</string>
+    <string name="handbook_dl7km_hybrid_pair_limits">Pattern estimates refer to the layouts shown. For the horizontal pair, the original article reports about 25° of azimuth beamwidth, while Rothammel gives 40°. The mast, surroundings, and phasing affect the result, so measure the pattern for the actual installation.</string>
+    <string name="handbook_dl7km_hybrid_pair_practical">Keep the Z junction and stub accessible until measurements are complete. After tuning, weatherproof the junctions and the open stub end.</string>
+    <string name="handbook_dl7km_hybrid_pair_step_one">Tune both individual sections to the same frequency and mount them with the same loop and reflector orientation.</string>
+    <string name="handbook_dl7km_hybrid_pair_step_two">Connect branches of equal electrical length to the corresponding terminals. Assemble the common Z junction and attach the open stub as shown.</string>
+    <string name="handbook_dl7km_hybrid_pair_step_three">Measure SWR with the final feedline routing. Adjust stub length and tap position, then verify the main beam direction.</string>
+</resources>

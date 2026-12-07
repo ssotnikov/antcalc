@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cb_mini_phased_beam_27_title">Two-element CB mini-beam for 27 MHz</string>
+    <string name="handbook_cb_mini_phased_beam_27_summary">Shortened vertical dipoles with a crossed feed</string>
+    <string name="handbook_cb_mini_phased_beam_27_search">CB 27 MHz 11 m two element mini beam dual boom crossed phasing line SMB Bensch DL4KCJ</string>
+    <string name="handbook_cb_mini_phased_beam_27_illustration_description">Two vertical elements with four loading coils on a twin boom. Coax runs from the feed box along the boom and down the mast.</string>
+    <string name="handbook_cb_mini_phased_beam_27_intro">Two shortened vertical dipoles share a twin boom. Both elements are driven. The crossed line and different resonant lengths set the phase relationship for a stronger signal toward the front element and a weaker signal to the rear.</string>
+    <string name="handbook_cb_mini_phased_beam_27_scenarios">Directional CB communications and suppression of interference from behind. Received signal strength can also give a rough bearing to a source.</string>
+    <string name="handbook_cb_mini_phased_beam_27_frequencies">Around 27 MHz in the 11 m CB band. Check the depth of the rear null on the intended operating channel.</string>
+    <string name="handbook_cb_mini_phased_beam_27_advantages">Vertical polarization suits mobile CB stations. The short boom reduces the footprint in the main beam direction.</string>
+    <string name="handbook_cb_mini_phased_beam_27_drawbacks">Rear rejection depends on tuning both elements and keeping the assembly symmetrical. Low SWR can occur even when rear rejection is poor.</string>
+    <string name="handbook_cb_mini_phased_beam_27_pages">Volume 2, § 28.5.4, pp. 200–201, figs. 28.21–28.22</string>
+    <string name="handbook_cb_mini_phased_beam_27_caption">The electrical schematic below shows how the arms are cross-connected.</string>
+    <string name="handbook_cb_mini_phased_beam_27_wikipedia">Wikipedia, “Phased array,” how feed phase shapes the pattern</string>
+    <string name="handbook_cb_mini_phased_beam_27_geometry">A is the rear element, B the front element, C the twin boom and D the balun box. Each of the four arms contains a loading coil. The coax connects at the front element.</string>
+    <string name="handbook_cb_mini_phased_beam_27_connections">Feed schematic. The rear arms connect to the opposite terminals at the front element. The conductors cross without touching. The matching balun connects the array to the 50 Ω coax. The arrow shows the main beam direction.</string>
+    <string name="handbook_cb_mini_phased_beam_27_feed" formatted="false">The two conductive boom members serve as the phasing line. The description uses spacing near λ/8 and adjusts the rear element’s resonant length up by about 5% and the front element’s down by about 5%. These adjustments concern tuning the loaded elements.</string>
+    <string name="handbook_cb_mini_phased_beam_27_dimensions">The boom dimension is 1.30 m. The summary gives an overall height of 3.20 m, and the drawing of the mast-mounted version gives 3.50 m. These are outline dimensions rather than the cut lengths between coils.</string>
+    <string name="handbook_cb_mini_phased_beam_27_spacing">The published example gives 6.2 dBi gain and more than 30 dB of rear rejection. Verify these figures for a particular build through tuning and a front-to-rear comparison.</string>
+    <string name="handbook_cb_mini_phased_beam_27_limits">The drawing’s outline dimensions do not specify the coils or sections in enough detail for an exact copy. Determine turns, coil positions and section lengths for your build through measurements or modelling.</string>
+    <string name="handbook_cb_mini_phased_beam_27_practical">Measure SWR and rear rejection separately. Use an open site for pattern comparisons to reduce reflections from nearby obstacles.</string>
+    <string name="handbook_cb_mini_phased_beam_27_step_one">Assemble both vertical elements symmetrically about the boom and check insulation between the phasing-line conductors.</string>
+    <string name="handbook_cb_mini_phased_beam_27_step_two">Connect the balun and measure SWR with the antenna installed. Check the match on the operating channel.</string>
+    <string name="handbook_cb_mini_phased_beam_27_step_three">Use the same distant signal to compare front and rear levels by turning the antenna 180°. Keep height, polarization and the measurement setup the same.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_quadrant_title">Wells HF quadrant antenna</string>
+    <string name="handbook_hf_quadrant_search">quadrant aerial wells marconi horizontal vee cage dipole moosbrunn shortwave hq</string>
+    <string name="handbook_hf_quadrant_summary">Horizontal bent dipole with a nearly omnidirectional azimuth pattern</string>
+    <string name="handbook_hf_quadrant_illustration_description">Two horizontal multiwire arms hang between three masts. The feedline descends the mast at the apex.</string>
+    <string name="handbook_hf_quadrant_intro">Two identical arms lie in a horizontal plane at right angles and share a balanced feed at the apex. With each arm electrically about half a wavelength long, the arrangement yields horizontal polarization and fills in azimuth pattern nulls.</string>
+    <string name="handbook_hf_quadrant_scenarios">Shortwave broadcasting around a transmitter site and HF communication where coverage over several bearings matters. A lighter amateur version can use one wire per arm and a separate matching arrangement.</string>
+    <string name="handbook_hf_quadrant_frequencies">HF. The working bands depend on arm length and construction. Moosbrunn used two switchable antennas covering the 5 and 6 MHz broadcast bands and the 7 and 9 MHz bands respectively.</string>
+    <string name="handbook_hf_quadrant_advantages">Relatively even azimuth coverage with horizontal polarization. The wire cage increases effective arm diameter and can broaden the matching bandwidth.</string>
+    <string name="handbook_hf_quadrant_drawbacks">Lower HF bands require long spans and several tall supports. Wire cages weigh more than single wires and increase wind loading. Matching and azimuth uniformity vary with frequency.</string>
+    <string name="handbook_hf_quadrant_pages">Volume 1, § 10.4.1, p. 193, Figs. 10.36–10.37. Volume 2, § 34.1.2, p. 326.</string>
+    <string name="handbook_hf_quadrant_wikipedia">Wikipedia, “Cage aerial”, quadrant antenna section.</string>
+    <string name="handbook_hf_quadrant_wells">N. Wells, original article on construction and radiation patterns, 1944.</string>
+    <string name="handbook_hf_quadrant_moosbrunn">Moosbrunn, photograph and broadcast bands of two quadrant antennas.</string>
+    <string name="handbook_hf_quadrant_beaumont">Ross Beaumont, the single-wire amateur version and a 7.15 MHz model.</string>
+    <string name="handbook_hf_quadrant_hq">Antenna.be, construction, patterns and specifications of the HQ broadcast antenna.</string>
+    <string name="handbook_hf_quadrant_geometry">Plan view. The two sets of lines show the wire cages and the colored dots mark the two feed terminals. The far ends are open. In the illustration the open side faces the sea.</string>
+    <string name="handbook_hf_quadrant_feed">The arms are driven with a balanced voltage. One commercial design specifies a 300 Ω balanced input. Match a single-wire amateur version to measured impedance, particularly when using coax.</string>
+    <string name="handbook_hf_quadrant_formula">For an estimate at 7.15 MHz, the free-space wavelength is about 41.93 m. Each half-wave arm is about 20.96 m. At a right angle, the distance between the ends is about 29.65 m.</string>
+    <string name="handbook_hf_quadrant_example">Cut length depends on arm diameter, height and matching. Low suspension favors higher elevation angles. Changing the height alters the vertical pattern even when the plan geometry is unchanged.</string>
+    <string name="handbook_hf_quadrant_step_one">Lay out three suspension points. Both arms should be at the same height and meet at right angles in plan.</string>
+    <string name="handbook_hf_quadrant_step_two">Insulate the ends, strain-relieve the feedpoint and bring the feedline down by the apex support.</string>
+    <string name="handbook_hf_quadrant_step_three">Check impedance across the intended bands. For coverage estimates consider azimuth and elevation patterns, suspension height and propagation conditions.</string>
+    <string name="handbook_hf_quadrant_limits">Nearly omnidirectional coverage refers to the azimuth pattern under specific conditions. A broad impedance match alone does not ensure even coverage.</string>
+    <string name="handbook_hf_quadrant_practical">The illustration shows a single cage dipole on three supports. The Moosbrunn photograph shows two separately selectable antennas.</string>
+</resources>

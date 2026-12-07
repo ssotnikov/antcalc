@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_bensch_extended_dipoles_title">Bensch extended dipoles (DL4KCJ)</string>
+    <string name="handbook_bensch_extended_dipoles_search">bensch dl4kcj dc8az kompensierter extended dipole compensated loop 70 cm 418 90 160</string>
+    <string name="handbook_bensch_extended_dipoles_summary">A compensated straight dipole and a 70 cm loop version</string>
+    <string name="handbook_bensch_extended_dipoles_caption">Straight version. The narrow loop below the feedpoint is part of the match. The 50 Ω feed line runs separately to the centre assembly.</string>
+    <string name="handbook_bensch_extended_dipoles_intro">Helmut Bensch, DL4KCJ, described a straight dipole extended beyond a half wavelength and applied the same principle to a loop. Capacitance compensates the straight version’s inductive reactance. The rectangular loop uses a separate quarter-wave matching line.</string>
+    <string name="handbook_bensch_extended_dipoles_scenarios">The straight version suits experiments with an extended dipole and input impedance. The rectangular version is a 70 cm design. Both require adjustment at their installation site.</string>
+    <string name="handbook_bensch_extended_dipoles_frequencies">The straight dipole’s dimensions scale with wavelength at the chosen frequency. The loop dimensions are for the 70 cm example. Sweep VSWR to establish the usable bandwidth.</string>
+    <string name="handbook_bensch_extended_dipoles_advantages">Both can be matched to 50 Ω feed line. The straight dipole uses one radiating element and the loop uses a simple rectangular perimeter.</string>
+    <string name="handbook_bensch_extended_dipoles_drawbacks">Lengthening raises the straight dipole’s reactance. Stub dimensions, capacitance and surroundings affect matching. The 90 Ω line for the loop needs the correct electrical length.</string>
+    <string name="handbook_bensch_extended_dipoles_geometry">Straight version. Two equal arms with a centre feed. The half-wave matching loop transforms impedance by 4:1. The common compensating capacitor Xc is shown at the 50 Ω input.</string>
+    <string name="handbook_bensch_extended_dipoles_feed">The reference gives inductive reactance on the order of 200–300 Ω for a dipole 0.60–0.65 λ long. Choose capacitance from the impedance measured at the insertion point. An intervening 4:1 transformer changes the reactance seen at its input.</string>
+    <string name="handbook_bensch_extended_dipoles_limits">The straight dipole is reported to give a 0.5–1 dB improvement depending on size. The loop is labelled 4 dBd, with a reported 3 dB advantage over a one-wavelength loop. Detailed comparison conditions are unspecified. Check performance for the actual installation.</string>
+    <string name="handbook_bensch_extended_dipoles_practical">Route the feeder clear of the radiating conductors, secure it to the support and protect the match from moisture. Check both R and X when tuning: a VSWR minimum alone does not quantify the effect of compensation.</string>
+    <string name="handbook_bensch_extended_dipoles_illustration_description">Two straight arms and a narrow half-wave loop at the centre, with a separate feed line running down the support.</string>
+    <string name="handbook_bensch_extended_dipoles_pages">Volume 1, § 10.7.2, p. 198, figs. 10.45–10.46</string>
+    <string name="handbook_bensch_extended_dipoles_publication">Helmut Bensch (DL4KCJ). Kompensierter Extended Dipol. Funk, no. 3, 1993, pp. 50–60. Bibliographic reference</string>
+    <string name="handbook_bensch_extended_dipoles_example">The straight dipole spans 0.60–0.65 λ, or 0.30–0.325 λ per arm. The matching loop is electrically λ/2. Use the actual cable velocity factor to calculate its physical length.</string>
+    <string name="handbook_bensch_extended_dipoles_step_one">For the straight version, cut equal arms, install the matching loop and adjust the capacitance at its insertion point. Measure input impedance before and after compensation.</string>
+    <string name="handbook_bensch_extended_dipoles_step_two">For the 70 cm version, preserve the loop dimensions. Check matching with the quarter-wave section and feeder installed. Secure the feeder so movement has little effect on VSWR.</string>
+    <string name="handbook_bensch_extended_dipoles_wikipedia">Wikipedia, “Quarter-wave impedance transformer,” characteristic impedance</string>
+    <string name="handbook_bensch_extended_dipoles_steer">Michael Steer, Microwave and RF Design II, quarter-wave matching</string>
+    <string name="handbook_bensch_extended_dipoles_loop_title">DL4KCJ 70 cm loop dipole</string>
+    <string name="handbook_bensch_extended_dipoles_loop_illustration_description">An elongated closed loop, an assembly near the middle and a feed line secured to its support.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_geometry">Loop geometry. Long sides are 418 mm and short sides 90 mm. A and B mark the centres of opposite long sides. The dashed line marks their common axis.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_matching">Loop matching. Insert a line electrically λ/4 long with a characteristic impedance of about 90 Ω between the 50 Ω feeder and the approximately 160 Ω input.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_dimensions">The illustration shows one possible mount. The stated sides give a 1016 mm perimeter, about 1.5 λ in this band. The matching line requires √(50 × 160) ≈ 89.4 Ω. Use its velocity factor for the physical length.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_detail">The reference sketch labels a current-curve offset “18 = λ/20.” At 70 cm, λ/20 is about 35 mm. Only the unambiguous 418 × 90 mm perimeter dimensions are used here. The sketch does not establish exact feed hardware.</string>
+</resources>

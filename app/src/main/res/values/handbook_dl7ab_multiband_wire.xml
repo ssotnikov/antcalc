@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7ab_multiband_wire_title">DL7AB multiband wire antenna</string>
+    <string name="handbook_dl7ab_multiband_wire_search">dl7ab allband mehrbandantenne zepp zeppelin end fed 80 40 20 15 10 loading coil</string>
+    <string name="handbook_dl7ab_multiband_wire_summary">40 m wire with a loading coil and end feed</string>
+    <string name="handbook_dl7ab_multiband_wire_caption">Example installation. The coil is in series with the wire near the end feed. A matching unit is shown at the left support.</string>
+    <string name="handbook_dl7ab_multiband_wire_intro">A long wire fed at its end by an open two-wire line. A series coil sits near the feedpoint. The current through the coil differs by band, so the coil adds a different amount of electrical length on each band.</string>
+    <string name="handbook_dl7ab_multiband_wire_scenarios">A fixed HF antenna for a site with a span of about 40 m where the feeder is easier to bring to one support. It is suitable for experiments with end feed and tuning several harmonics of one wire.</string>
+    <string name="handbook_dl7ab_multiband_wire_frequencies">The 40 m wire example covers the 80, 40, 20, 15 and 10 m bands. Measure the resonances and usable portions after installation. No continuous operating range between these bands is specified.</string>
+    <string name="handbook_dl7ab_multiband_wire_advantages">One wire and one coil serve five bands. The coil becomes more effective as it lies nearer a current maximum on the higher bands. The feeder can enter on the side closest to the operating position.</string>
+    <string name="handbook_dl7ab_multiband_wire_drawbacks">The antenna needs a long clear span. RF voltage is high at the wire feedpoint, and impedance depends on frequency and installation. The open line needs clearance from metal.</string>
+    <string name="handbook_dl7ab_multiband_wire_geometry">The wire runs to the right from its end feed. The coil is inserted about 2 m from that end. Only one feeder conductor connects to the wire. The other ends at an insulated support. The lower X–X terminals connect to the matching unit.</string>
+    <string name="handbook_dl7ab_multiband_wire_feed">The feedpoint is near an RF voltage maximum. The open line transforms the impedance seen at its lower end. Use an appropriate matching unit between the line and transmitter. This example gives no fixed line length.</string>
+    <string name="handbook_dl7ab_multiband_wire_limits">Height, soil, nearby metal and the suspension determine the actual performance and pattern. Wire resonance alone does not set a 50 Ω input. Each of the five bands may need different matching settings.</string>
+    <string name="handbook_dl7ab_multiband_wire_practical">The coil is relatively close to a current minimum on 80 m and closer to a maximum on 10 m. Use suitably voltage-rated insulators at the feed end. Start measurements at low signal level.</string>
+    <string name="handbook_dl7ab_multiband_wire_illustration_description">Long horizontal wire, an open coil near the left support, and a two-wire line from the fed end.</string>
+    <string name="handbook_dl7ab_multiband_wire_pages">Volume 1, § 11.3, pp. 207–208, figs. 11.9–11.10</string>
+    <string name="handbook_dl7ab_multiband_wire_example">The radiator is about 40 m overall. The construction drawing locates the coil about 2 m from the fed end, leaving about 38 m towards the far end. The coil has about five turns 50 mm in diameter.</string>
+    <string name="handbook_dl7ab_multiband_wire_measurements">The 2.5 m reference is roughly λ/4 from an end on 10 m, near the first current maximum. Use the construction dimensions as starting values and refine them from measurements.</string>
+    <string name="handbook_dl7ab_multiband_wire_step_one">Lay out the span and leave a small wire allowance for tuning. Use a straight run as drawn. If the wire must bend, check resonances and matching in the installed geometry.</string>
+    <string name="handbook_dl7ab_multiband_wire_step_two">Mount the coil on a low-loss insulating support and relieve the turns of mechanical tension. Join one open-line conductor to the start of the antenna and leave the other insulated at the top.</string>
+    <string name="handbook_dl7ab_multiband_wire_step_three">Install the feeder and matching unit. Measure impedance across all five bands. Repeat the sweeps after each change to wire length, coil position or turn count.</string>
+    <string name="handbook_dl7ab_multiband_wire_wikipedia">Wikipedia, “Random wire antenna,” background on end feed</string>
+    <string name="handbook_dl7ab_multiband_wire_dk7zb">Martin Steyer, DK7ZB. HAM RADIO 2022, DL7AB construction drawing</string>
+    <string name="handbook_dl7ab_multiband_wire_arrl">ARRL, The Radio Amateur’s Handbook. Zepp end feed</string>
+    <string name="handbook_dl7ab_multiband_wire_coil">One way to strain-relieve the coil. The insulator takes the wire tension. The winding remains in series between the wire sections.</string>
+</resources>

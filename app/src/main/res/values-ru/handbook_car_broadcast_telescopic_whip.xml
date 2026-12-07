@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_car_broadcast_telescopic_whip_title">Автомобильная телескопическая антенна для радиовещания</string>
+    <string name="handbook_car_broadcast_telescopic_whip_summary">Выдвижной штырь около 1 м на кузове и короткий кабель к радиоприемнику</string>
+    <string name="handbook_car_broadcast_telescopic_whip_search">автомобильная автоантенна штырь ретро телескоп крыло радиовещание ДВ СВ AM 600 кГц</string>
+    <string name="handbook_car_broadcast_telescopic_whip_illustration_description">Телескопический штырь на переднем крыле УАЗ Хантер защитного цвета у ветрового стекла.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_intro">Классическая наружная антенна автомобильного радиоприемника. Телескопический штырь выдвигается из основания на кузове. Короткий экранированный кабель проходит внутри кузова к входу приемника.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_scenarios">Восстановление штатной антенны классического автомобиля или подбор замены для аналогового приемника ДВ и СВ. Боковое основание у ветрового стекла позволяет проложить короткий кабель до панели приборов.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_frequencies">Эта конструкция предназначена для приема ДВ и СВ. Частота 600 кГц относится к примеру подстройки входного контура старого приемника и лежит в диапазоне СВ.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_advantages">Штырь снаружи кузова принимает сигнал без экранирования салоном. Телескоп можно убрать, когда антенна не нужна. Пассивному штырю не требуется отдельное питание.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_drawbacks">На ДВ и СВ метровый штырь электрически короткий, поэтому напряжение сигнала невелико. Лишняя емкость кабеля ухудшает согласование с аналоговым приемником. Выдвинутый штырь подвержен механическим повреждениям.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_pages">Том 2, § 29.2.3, с. 209–210, рис. 29.7–29.8</string>
+    <string name="handbook_car_broadcast_telescopic_whip_caption">Пример установки внешнего штыря на УАЗ Хантер.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_wikipedia">Википедия, «Whip antenna» — устройство телескопического штыря</string>
+    <string name="handbook_car_broadcast_telescopic_whip_geometry">A — телескопический штырь, B — основание у ветрового стекла, C — кабель, проложенный внутри кузова, D — вход радиоприемника. Кузов служит ВЧ-возвратом для штыря.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_feed">Для описанного аналогового приемника важны малая емкость кабеля на метр и короткий маршрут. В исходном примере указан кабель около 150 Ом. При замене выбор кабеля и разъема следует сверять с конкретным приемником.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_dimensions">Ориентир длины в выдвинутом положении — около 1 м. Расположение основания и глубину под крылом выбирают с учетом длины корпуса телескопа и штатной точки крепления.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_spacing">В описанном варианте суммарная емкость штыря относительно кузова и кабеля — до 70 пФ для типичного приемника с подстройкой. Допустимая емкость зависит от входной схемы.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_limits">Размеры и емкости относятся к пассивной телескопической антенне и аналоговому приемнику с подстраиваемым входом. Современные автомобильные приемники и активные антенны могут иметь другой интерфейс и требования к питанию.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_practical">При слабом приеме проверьте состояние секций штыря, контакта основания с кузовом и антенного разъема. Если сигнал изменился после замены кабеля, проверьте его маршрут и емкость по спецификации приемника.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_one">Определите тип входа приемника, разъем и штатное место крепления. Проверьте ход телескопа и доступ под крылом.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_two">Установите основание с уплотнением и обеспечьте предусмотренный изготовителем контакт экрана с кузовом. Проведите кабель до приемника коротким маршрутом.</string>
+    <string name="handbook_car_broadcast_telescopic_whip_step_three">Полностью выдвиньте штырь. Если в документации приемника предусмотрен антенный триммер, настройте его по указанной в ней частоте и методике.</string>
+</resources>

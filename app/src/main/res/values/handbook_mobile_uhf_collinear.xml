@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_uhf_collinear_title">Mobile UHF collinear antenna</string>
+    <string name="handbook_mobile_uhf_collinear_search">vehicular mobile uhf whip 400 470 MHz collinear 5/8 5/8 phasing coil MMC450</string>
+    <string name="handbook_mobile_uhf_collinear_summary">Two sections on a common axis with a phasing coil between them</string>
+    <string name="handbook_mobile_uhf_collinear_illustration_description">A two-section vertical whip with a sealed phasing coil on the roof of a white SUV with orange LizaAlert markings.</string>
+    <string name="handbook_mobile_uhf_collinear_intro">Two sections of the vertical radiator share an axis. A coil between them shifts the phase to concentrate radiation near the horizon. One version uses a lower λ/4 section and an upper 5λ/8 section. Another uses two 5λ/8 sections.</string>
+    <string name="handbook_mobile_uhf_collinear_scenarios">Vertically polarized UHF mobile radio. Useful when coverage around the vehicle and gain at low elevation angles matter.</string>
+    <string name="handbook_mobile_uhf_collinear_frequencies">UHF, 400–470 MHz across the designs discussed here. The collinear PCTEL MMC450, for example, is tunable within 450–470 MHz. For the 70 cm amateur band, choose a version rated for the desired frequencies.</string>
+    <string name="handbook_mobile_uhf_collinear_advantages">Two sections can increase signal strength near the horizon. Mounting at the center of a metal roof typically makes the azimuth pattern more circular.</string>
+    <string name="handbook_mobile_uhf_collinear_drawbacks">The tall whip needs overhead clearance. Phasing and matching depend on frequency. Roof edges, racks and nearby metal can change the pattern and SWR.</string>
+    <string name="handbook_mobile_uhf_collinear_pages">Volume 2, § 35.1.2, pp. 335–337, Fig. 35.2 on p. 336</string>
+    <string name="handbook_mobile_uhf_collinear_wikipedia">Wikipedia, “Collinear antenna array”, operating principle</string>
+    <string name="handbook_mobile_uhf_collinear_pctel">PCTEL mobile antenna catalog, MMC450 photograph and specifications</string>
+    <string name="handbook_mobile_uhf_collinear_dpd">DPD Productions, photograph and specifications of a 5/8 + 5/8 mobile whip</string>
+    <string name="handbook_mobile_uhf_collinear_caption">Two 5/8 λ sections are shown. The phasing coil is inside the small housing between the rods. The coax runs under the roof.</string>
+    <string name="handbook_mobile_uhf_collinear_geometry">From top to bottom: two whip sections, the phasing coil between them, the base, the metal roof and the coax run below the roof. Thin marks at right indicate the limits of the two sections.</string>
+    <string name="handbook_mobile_uhf_collinear_feed">A 50 Ω coaxial feed runs to the base. In a ground-plane installation the mount bonds the coax shield to the vehicle body. The phasing coil joins the radiator sections, and the base can contain a separate matching network.</string>
+    <string name="handbook_mobile_uhf_collinear_formula">Free-space wavelength at 450 MHz is about 66.6 cm. A quarter wavelength is about 16.7 cm, and 5/8 wavelength is about 41.6 cm. These are electrical-length references. Mechanical dimensions depend on the coils, diameter and mount.</string>
+    <string name="handbook_mobile_uhf_collinear_example">PCTEL MMC450 example: approximately 1.02 m tall at the low end, 50 Ω nominal impedance and SWR below 1.5 at resonance. The DPD model with the same electrical-length combination is approximately 0.89 m tall.</string>
+    <string name="handbook_mobile_uhf_collinear_step_one">Choose a version for the operating frequency. For a ground-plane model, select a location near the center of the roof.</string>
+    <string name="handbook_mobile_uhf_collinear_step_two">Install the mount and route the cable according to the mount instructions. Check contact and sealing.</string>
+    <string name="handbook_mobile_uhf_collinear_step_three">With the doors closed, measure SWR in the final mounting position. Adjust only the part specified by the manufacturer, then recheck across the band.</string>
+    <string name="handbook_mobile_uhf_collinear_limits">Resonant SWR describes matching. The pattern and gain depend on phasing and the vehicle body and are evaluated separately.</string>
+    <string name="handbook_mobile_uhf_collinear_practical">Open and sealed coils are two implementations of the phasing section. Before replacing a rod or a coil, verify its frequency range and component compatibility.</string>
+</resources>

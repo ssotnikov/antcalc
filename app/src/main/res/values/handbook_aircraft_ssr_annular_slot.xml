@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ssr_annular_slot_title">Airborne SSR annular-slot antenna</string>
+    <string name="handbook_aircraft_ssr_annular_slot_search">SSR airborne flush annular slot cavity transponder 1030 1090 MHz AT-740/A NASA</string>
+    <string name="handbook_aircraft_ssr_annular_slot_summary">An annular aperture backed by a cavity for flush mounting</string>
+    <string name="handbook_aircraft_ssr_annular_slot_illustration_description">A circular metal assembly on a laboratory stand. An annular aperture surrounds its center disc and a coaxial cable connects to the housing.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_intro">The radiating aperture forms an annulus around a center disc. A conductive cavity behind the face contains the feed. This construction allows a secondary surveillance radar transponder antenna to fit flush with the skin. A NASA design study considered a vertically polarized annular slot with omnidirectional horizontal coverage.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_scenarios">Receiving interrogations and transmitting replies in a secondary surveillance system where the aircraft requires a flush antenna.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_frequencies">The air traffic control transponder in the NASA design study was specified to receive at 1030 MHz and transmit at 1090 MHz. These are the transponder channel frequencies.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_advantages">The face can sit flush with the airframe skin, while the cavity and feed stay inside. An axisymmetric construction can provide near-omnidirectional azimuth coverage.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_drawbacks">Matching and pattern depend on the cavity, feed and surrounding skin. NASA bench tests also showed that the RF window and its mounting can change performance.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_pages">Volume 2, § 35.3.3, p. 342, SSR antennas subsection</string>
+    <string name="handbook_aircraft_ssr_annular_slot_wikipedia">Wikipedia, “Ringschlitzantenne”, construction and installation</string>
+    <string name="handbook_aircraft_ssr_annular_slot_catalog">NASA CR-2294, AT-740/A tests, Fig. 80 and antenna requirements</string>
+    <string name="handbook_aircraft_ssr_annular_slot_drawing">A. Dorne et al., annular-slot antenna section, US2931036A</string>
+    <string name="handbook_aircraft_ssr_annular_slot_faa">FAA AC 90-114B, Mode S transponder frequencies</string>
+    <string name="handbook_aircraft_ssr_annular_slot_caption">Illustrative test-bench model. The annular aperture is visible between the center disc and the outer rim. The airborne unit fits flush with the skin.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_geometry">Left, front view. The two close circles are the two edges of one annular aperture. Right, a diametric section. The two breaks in the top line are crossings of the same slot. The conductive cavity and schematic coax entry are below.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_feed">Coax connects the transponder to the slot feed. Different designs excite the annular aperture through an internal transmission line or cavity. The diagram shows an illustrative side entry.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_formula">Free-space wavelength is about 291 mm at 1030 MHz and 275 mm at 1090 MHz. The ring diameter depends on the electrical design, including the cavity and materials near the slot.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_example">NASA bench tests used an AT-740/A antenna. The study compared the antenna in a flat ground plane with installations behind different thermal RF windows.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_one">Check the operating band and pattern against the avionics requirements.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_two">Consider the antenna, feed, window and local airframe skin as a single installation.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_step_three">Use the applicable installation documentation to verify matching and transponder compatibility.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_limits">The illustration and section show the design principle. Figure 80 of the NASA report separately shows the actual test article.</string>
+    <string name="handbook_aircraft_ssr_annular_slot_practical">In an installed assembly the annular aperture can lie behind an RF window. The exterior then shows the window surface.</string>
+</resources>

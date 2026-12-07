@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_title">Антенна Thuraya, GPS и GSM Cobham HOA2‑1977</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_search">thuraya cobham chelton hoa2 1977 hoa2-1.6l-gps-gsm/1977 турайя спутниковая gps gsm круговая</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_summary">Три отдельных тракта и круговая диаграмма Thuraya по азимуту</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_illustration_description">Белый цилиндр Cobham HOA2‑1977 с металлическим фланцем на крыше машины связи.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_intro">Cobham HOA2‑1.6L‑GPS‑GSM/1977 объединяет антенну спутниковой связи Thuraya, приемную антенну GPS и антенну наземной связи GSM. Внешне это цилиндрический обтекатель со скругленной верхней частью на круглом фланце. В каталоге указаны три отдельных гнезда TNC.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_scenarios">Подключение совместимого оборудования на машине связи или выездном посту, где нужны спутниковый канал, координаты и наземная сотовая связь. Cobham относит модель к серии HOA для работы в том числе при малом угле места спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_frequencies">Полоса тракта Thuraya — 1525–1660,5 МГц, поляризация левая круговая. Для GSM каталог приводит 880–2175 МГц. GPS указан отдельным приемным трактом. Совместимость с частотами местной сети проверяют по документации модема и антенны.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_advantages">Три тракта размещены в одном корпусе. Для Thuraya заявлен охват 360° по азимуту, поэтому смена курса сама по себе не требует поворачивать антенну.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_drawbacks">На низком угле места спутник могут заслонять соседнее оборудование, надстройка или рельеф. При установке нужно проложить и промаркировать три отдельные линии.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_wikipedia">Википедия, «Omnidirectional antenna»: азимутальная и угломестная диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_product">Cobham, каталог Thuraya, с. 3: фото корпуса, параметры и три гнезда TNC</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_install">Cobham, каталог Thuraya, с. 2: спутниковые антенны с GPS и GSM</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_datasheet">Chelton: обзор спутниковых антенн Thuraya и семейства HOA</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_caption">Пример размещения на крыше машины связи. Форма обтекателя и фланца показана по фотографии Cobham.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_geometry">Слева показан силуэт корпуса с фланцем. Справа схематично изображены три подключения. Их порядок и положение на корпусе следует сверить по маркировке конкретной антенны.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_feed">Производитель указывает три гнезда TNC(F). Подключайте линии SAT, GPS и GSM к соответствующим входам оборудования. Тип GPS-входа и режим подачи питания по коаксиалу сверяйте по документации конкретного исполнения и приемника.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_formula">Высота корпуса 107 мм, диаметр основания 110 мм.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_example">Для тракта Thuraya указаны усиление 2–4 дБи и ширина диаграммы около 360° по азимуту и 163° по углу места.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_one">Выберите жесткую площадку с открытым обзором неба и заранее проверьте установочный чертеж конкретного исполнения.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_two">Закрепите корпус, подключите три подписанные линии и обеспечьте разгрузку кабелей и герметизацию вводов по инструкции.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_three">Отдельно проверьте установление связи Thuraya, получение координат GPS и работу в доступной сети GSM.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_limits">Каталог содержит внешний вид, габариты, число разъемов и общие радиочастотные параметры. Для монтажа сверяйте крепеж, расположение портов и питание GPS с документацией конкретного экземпляра.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_practical">Промаркируйте кабели у оборудования до прокладки. Для длинного фидера оценивайте потери каждой линии на частоте ее тракта.</string>
+</resources>

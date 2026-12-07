@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g3ldo_double_d_title">Двухэлементная антенна G3LDO Double-D</string>
+    <string name="handbook_g3ldo_double_d_search">G3LDO Double-D Double Delta DD beam Питер Додд Peter Dodd</string>
+    <string name="handbook_g3ldo_double_d_summary">Проволочный вибратор и рефлектор с поднятыми концами</string>
+    <string name="handbook_g3ldo_double_d_intro">Двухэлементная КВ-антенна Питера Додда, G3LDO. Питаемый вибратор и пассивный рефлектор образованы двумя отдельными проводами. Они натянуты вдоль противоположных сторон каркаса. Четыре отогнутых конца поднимаются к верхушке мачты и крепятся через изоляторы и синтетические оттяжки.</string>
+    <string name="handbook_g3ldo_double_d_scenarios">Стационарная направленная КВ-связь с поворотной мачтой. Проволочный вариант подходит, если нужна легкая конструкция с четырьмя диэлектрическими перекладинами и одной центральной опорой.</string>
+    <string name="handbook_g3ldo_double_d_frequencies">Однодиапазонные варианты на 20, 15 и 10 м. Для них приведены примеры на 14,20, 21,25 и 28,50 МГц. Размеры каждого примера относятся к отдельному комплекту элементов.</string>
+    <string name="handbook_g3ldo_double_d_advantages">Проволочные элементы и диэлектрические перекладины дают небольшой вес. Поднятые концы помогают сохранить зазор между элементами. Синтетические оттяжки поддерживают перекладины.</string>
+    <string name="handbook_g3ldo_double_d_drawbacks">Нужно выдержать высоту узла оттяжек, расстояние между элементами и симметрию каркаса. Провисание и замена типа провода меняют настройку. Для нескольких диапазонов требуются дополнительные согласуемые элементы.</string>
+    <string name="handbook_g3ldo_double_d_illustration_description">Два проволочных элемента на четырех перекладинах. Отогнутые концы поднимаются к верхушке мачты через изоляторы. Фидер подключен посередине ближнего провода.</string>
+    <string name="handbook_g3ldo_double_d_geometry">Вид сверху. X–X — разрыв в середине активного провода слева. Справа расположен непрерывный рефлектор. A — прямой участок каждого провода, D — расстояние между параллельными участками, C — длина одной перекладины. Bₛ и Bᵣ — длины одного отогнутого конца вибратора и рефлектора соответственно. Стрелка указывает основное направление.</string>
+    <string name="handbook_g3ldo_double_d_side">Вид сбоку в перспективе. E — высота точки крепления фалов над плоскостью перекладин. Пунктиром показаны синтетические оттяжки от изоляторов до верхушки мачты. Коаксиал подходит к X–X и уходит вниз по мачте.</string>
+    <string name="handbook_g3ldo_double_d_feed">Фидер подключают в середине активного провода. В описании входное сопротивление около 50 Ом. Возможна прямая подача через коаксиал 50 Ом, а для уточнения согласования используется гамма-согласующее звено.</string>
+    <string name="handbook_g3ldo_double_d_dimensions_one">Размеры проводов в таблице относятся к голой меди. Полная длина вибратора Lₛ = A + 2Bₛ, рефлектора Lᵣ = A + 2Bᵣ. Перекладины C даны с запасом на крепление.</string>
+    <string name="handbook_g3ldo_double_d_dimensions_two">Для голой меди начальные полные длины оценивают как Lₛ ≈ 156,5/f и Lᵣ ≈ 169,4/f, где f в МГц, длины в метрах. Для описанного провода в ПВХ применяется коэффициент 0,96 к длине провода. После монтажа настройку проверяют измерением.</string>
+    <string name="handbook_g3ldo_double_d_table_title">Размеры по диапазонам</string>
+    <string name="handbook_g3ldo_double_d_limits">Размеры и частоты относятся к приведенной геометрии. У опытного варианта Додда на 21 МГц, описанного в QST, наилучший результат получен с рефлектором примерно той же длины, что и вибратор. В приведенной таблице рефлектор длиннее. Близость кровли, металлических растяжек и других антенн также может сдвинуть настройку и изменить диаграмму.</string>
+    <string name="handbook_g3ldo_double_d_practical">Сохраняйте боковые пролеты прямыми, а четыре отогнутых конца симметричными. При сравнении замеров фиксируйте высоту подвеса и сохраняйте положение элементов после настройки.</string>
+    <string name="handbook_g3ldo_double_d_pages">Том 1, § 16.7.2, с. 283–284, рис. 16.17, табл. 16.3 и формулы 16.1–16.4</string>
+    <string name="handbook_g3ldo_double_d_step_one">Выберите один комплект размеров. Соберите крестовину из четырех диэлектрических перекладин и оставьте над ней выступ мачты высотой E.</string>
+    <string name="handbook_g3ldo_double_d_step_two">Натяните провод вибратора и непрерывный провод рефлектора по противоположным сторонам каркаса. Четыре конца отогните внутрь и вверх. Соедините каждый конец с верхушкой мачты синтетическим фалом через отдельный изолятор.</string>
+    <string name="handbook_g3ldo_double_d_step_three">Отдельно проверьте настройку рефлектора, затем соберите антенну и измерьте КСВ со стороны фидера. При необходимости подстройте длину вибратора и согласование.</string>
+    <string name="handbook_g3ldo_double_d_wikipedia">Википедия, «Yagi–Uda antenna». Работа пассивного рефлектора</string>
+    <string name="handbook_g3ldo_double_d_qst">Питер Додд, G3LDO. «Wire Beam Antennas and the Evolution of the Double-D», QST, октябрь 1984</string>
+    <string name="handbook_g3ldo_double_d_ham_radio">Ham Radio, январь 1981. Проволочная антенна G3LDO, рис. 7 и табл. 1</string>
+    <string name="handbook_g3ldo_double_d_cq_sk">CQ.sk. Схемы проволочной Double-D и родственных исполнений</string>
+    <string-array name="handbook_g3ldo_double_d_table_header">
+        <item>Параметр</item>
+        <item>20 м</item>
+        <item>15 м</item>
+        <item>10 м</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_0">
+        <item>Частота вибратора, МГц</item>
+        <item>14,20</item>
+        <item>21,25</item>
+        <item>28,50</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_1">
+        <item>Lₛ, м</item>
+        <item>11,02</item>
+        <item>7,36</item>
+        <item>5,50</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_2">
+        <item>Lᵣ, м</item>
+        <item>11,94</item>
+        <item>7,98</item>
+        <item>5,94</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_3">
+        <item>A, м</item>
+        <item>6,22</item>
+        <item>3,90</item>
+        <item>2,90</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_4">
+        <item>Bₛ, м</item>
+        <item>2,40</item>
+        <item>1,73</item>
+        <item>1,30</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_5">
+        <item>Bᵣ, м</item>
+        <item>2,86</item>
+        <item>2,04</item>
+        <item>1,52</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_6">
+        <item>C, м</item>
+        <item>4,55</item>
+        <item>2,85</item>
+        <item>2,15</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_7">
+        <item>D, м</item>
+        <item>6,68</item>
+        <item>4,20</item>
+        <item>3,10</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_8">
+        <item>E, м</item>
+        <item>0,84</item>
+        <item>0,56</item>
+        <item>0,58</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_9">
+        <item>Ориентир настройки рефлектора, МГц</item>
+        <item>13,56</item>
+        <item>20,25</item>
+        <item>27,20</item>
+    </string-array>
+</resources>

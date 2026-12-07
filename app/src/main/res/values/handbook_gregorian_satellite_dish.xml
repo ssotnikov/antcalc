@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_gregorian_satellite_dish_title">Gregorian antenna</string>
+    <string name="handbook_gregorian_satellite_dish_summary">Concave secondary reflector beyond prime focus</string>
+    <string name="handbook_gregorian_satellite_dish_search">gregorian gregory dish dual reflector parabola ellipsoid horn effelsberg radio telescope</string>
+    <string name="handbook_gregorian_satellite_dish_illustration_description">A large parabolic dish on a steerable mount. Four trusses hold the secondary reflector in front of the central feed horn.</string>
+    <string name="handbook_gregorian_satellite_dish_intro">A directional dual-reflector antenna. The main parabolic dish brings the signal to prime focus. Rays cross there and diverge toward the concave secondary, which brings them together again at a horn near the vertex of the dish. In the classic design both reflectors and the feed share an axis.</string>
+    <string name="handbook_gregorian_satellite_dish_pages">Volume 2, § 29.5.3, pp. 232–233, centrally fed antennas</string>
+    <string name="handbook_gregorian_satellite_dish_wikipedia">Wikipedia, “Gregorian telescope”, origin and principle of the two-mirror layout.</string>
+    <string name="handbook_gregorian_satellite_dish_geometry">Side view in receive mode. The signal travels from the right to the primary. After reflection the rays cross at prime focus F₁, reach the secondary and return to the horn at F₂. The dashed line marks the axis.</string>
+    <string name="handbook_gregorian_satellite_dish_nasa">NASA, Gregorian layout with an ellipsoidal secondary in a variable-beamwidth design, fig. 2.</string>
+    <string name="handbook_gregorian_satellite_dish_photos">Max Planck Institute for Radio Astronomy, photographs of the Effelsberg reflectors and supports.</string>
+    <string name="handbook_gregorian_satellite_dish_mirrors">Effelsberg, technical description of the primary and secondary reflectors.</string>
+    <string name="handbook_gregorian_satellite_dish_receivers">Effelsberg, receiver frequencies at prime and secondary focus.</string>
+    <string name="handbook_gregorian_satellite_dish_scenarios">Radio telescopes, satellite ground stations and other directional microwave systems. The arrangement suits installations that place receivers and waveguides near the main reflector. Effelsberg operates receivers at both its prime and secondary foci.</string>
+    <string name="handbook_gregorian_satellite_dish_frequencies">The geometry has no fixed frequency band. The feed, receiver chain and surface accuracy set it. For example, Effelsberg has secondary-focus receivers for 10.3–10.6 and 18–26 GHz.</string>
+    <string name="handbook_gregorian_satellite_dish_advantages">The horn and equipment are accessible near the base of the dish. The two surfaces allow control of aperture illumination and radiation pattern.</string>
+    <string name="handbook_gregorian_satellite_dish_drawbacks">The secondary sits beyond prime focus and needs a rigid support with a long reach. In the axial layout, the secondary and its supports block part of the aperture.</string>
+    <string name="handbook_gregorian_satellite_dish_feed">The horn near the primary vertex faces the concave working surface of the secondary. The waveguide or receiver chain connects from behind the main reflector.</string>
+    <string name="handbook_gregorian_satellite_dish_limits">The drawing shows the classic axial layout. The secondary profile, diameter and spacing are designed together with the primary and feed. The Effelsberg proportions apply to that telescope.</string>
+    <string name="handbook_gregorian_satellite_dish_practical">In the illustration, four trusses hold the secondary. The horn is mounted separately at the center of the primary.</string>
+    <string name="handbook_gregorian_satellite_dish_formula">The classic secondary is part of an ellipsoid. One focus coincides with the parabolic primary focus F₁. The horn phase center sits at the second focus F₂. The working segment of the ellipsoid is farther from the primary than F₁.</string>
+    <string name="handbook_gregorian_satellite_dish_example">An example of scale is the Effelsberg radio telescope. Its reflector diameters are 100 and 6.5 m. Four supports hold the secondary assembly about 30 m above the primary reflector.</string>
+    <string name="handbook_gregorian_satellite_dish_step_one">Locate the prime focus of the main reflector.</string>
+    <string name="handbook_gregorian_satellite_dish_step_two">Place the secondary beyond prime focus and align the reflector axes. Set the horn phase center at the designed location of the second focus.</string>
+    <string name="handbook_gregorian_satellite_dish_step_three">After alignment, check the radiation pattern and the signal peak from a reference source.</string>
+</resources>

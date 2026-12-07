@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_hybrid_four_title">DL7KM 2 × 2 hybrid double-quad array</string>
+    <string name="handbook_dl7km_hybrid_four_summary">Four identical bays, eight loops and twelve reflectors</string>
+    <string name="handbook_dl7km_hybrid_four_search">DL7KM four bay quartet 2x2 hybrid double quad array 2m 145 27.13d</string>
+    <string name="handbook_dl7km_hybrid_four_illustration_description">Four hybrid double quads form a two-by-two array. Three reflectors sit behind each diamond pair. The common feedline runs down the mast.</string>
+    <string name="handbook_dl7km_hybrid_four_intro">Four DL7KM hybrid antennas are arranged two by two and fed in phase. Each bay has two vertically stacked driven loops and three rear rod reflectors. A network of two paired branches connects the common feedline.</string>
+    <string name="handbook_dl7km_hybrid_four_scenarios">Fixed directional communication on 2 metres when a narrow azimuth and elevation pattern is useful. A rotatable installation needs a mount and rotator sized for the array.</string>
+    <string name="handbook_dl7km_hybrid_four_frequencies">The 2-metre amateur band. Bay dimensions and the quarter-wave example apply near 145 MHz.</string>
+    <string name="handbook_dl7km_hybrid_four_advantages">Four in-phase bays form a narrow main beam in both planes. The published estimate is about 14 dBd, with 40° azimuth and 30° elevation beamwidths.</string>
+    <string name="handbook_dl7km_hybrid_four_drawbacks">Frame size and element count add load to the mast. Unequal electrical branch lengths, phasing errors and cable loss reduce the expected benefit.</string>
+    <string name="handbook_dl7km_hybrid_four_pages">Volume 2, § 27.3.4, pp. 172–173, fig. 27.13d</string>
+    <string name="handbook_dl7km_hybrid_four_article">Dietrich Roggensack, DL7KM. Hybrid-Doppelquad-Antenne für VHF/UHF. Funk-Technik, no. 9, 1974. Figs. 3 and 4b, four-bay layout and feed network.</string>
+    <string name="handbook_dl7km_hybrid_four_wikipedia">Wikipedia, “Antenna array.” Array phasing and directivity.</string>
+    <string name="handbook_dl7km_hybrid_four_geometry">Front view. Leave 1000 mm horizontally and 200 mm vertically between the nearest tips of adjacent bays. Dashed lines show each bay\'s three rear reflectors, with the middle reflector level with the feedpoint.</string>
+    <string name="handbook_dl7km_hybrid_four_connections">The DL7KM feed circuit. Four electrically equal lines combine the bays in pairs. A 60 Ω quarter-wave section runs from each pair junction. The two sections connect in parallel to the common feedline.</string>
+    <string name="handbook_dl7km_hybrid_four_feed">With each bay nominally at 60 Ω, two in parallel give 30 Ω. Each 60 Ω quarter-wave section transforms 30 Ω to about 120 Ω, and the two transformed inputs in parallel give about 60 Ω. Connect centre conductors to corresponding terminals on all bays. Check the match with the actual cable.</string>
+    <string name="handbook_dl7km_hybrid_four_dimensions">In each bay, the drawing gives 510 mm driven-loop sides. The three 1050 mm reflectors have a vertical pitch of 510 mm and sit 275 mm behind the loop plane.</string>
+    <string name="handbook_dl7km_hybrid_four_spacing">At 145 MHz, a quarter-wave cable section with a velocity factor of 0.66 is about 341 mm long. This is a calculation example. Use the actual cable velocity factor and verify the length by measurement.</string>
+    <string name="handbook_dl7km_hybrid_four_limits">Rothammel estimates the gain at about 14 dBd. In his original article the designer gives 17 dB of gain and 25 dB of rear suppression for his example. The diagram caption does not specify the reference antenna for 17 dB, so the figures retain their original units.</string>
+    <string name="handbook_dl7km_hybrid_four_practical">Mark the terminals before assembly and then check the cable branches in pairs. This makes it easier to trace a fault if the beam peak shifts or SWR differs from the expected value.</string>
+    <string name="handbook_dl7km_hybrid_four_step_one">Check the four bays individually. Mount them on a common frame with the same orientation and the specified clearances.</string>
+    <string name="handbook_dl7km_hybrid_four_step_two">Connect equal branches to corresponding terminals. Build the two paired junctions and connect them to the common line through two identical transformer sections.</string>
+    <string name="handbook_dl7km_hybrid_four_step_three">Measure the completed array SWR and verify the main beam direction. Weatherproof the connectors and cable junctions.</string>
+</resources>

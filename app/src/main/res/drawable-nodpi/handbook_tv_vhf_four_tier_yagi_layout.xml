@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M37 53h21m83 0h38m83 0h21M58 31v44m83-44v44m38-44v44m83-44v44 M58 31h22m42 0h19M58 75h22m42 0h19M179 31h22m42 0h19M179 75h22m42 0h19 M81 26h40q1 0 1 1v8q0 1-1 1H81q-1 0-1-1v-8q0-1 1-1Z M81 70h40q1 0 1 1v8q0 1-1 1H81q-1 0-1-1v-8q0-1 1-1Z M202 26h40q1 0 1 1v8q0 1-1 1H202q-1 0-1-1v-8q0-1 1-1Z M202 70h40q1 0 1 1v8q0 1-1 1H202q-1 0-1-1v-8q0-1 1-1Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35 53a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M158 53a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M281 53a2 2 0 1 0 4 0a2 2 0 1 0-4 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.35" android:strokeLineCap="round" android:pathData="M97 13q2-4 5-2q3 2 0 5l-5 3h7M97 89l3-2v8m-3 0h6 M224 19v-8l-5 5h7M219 88h4q4 2 0 4q4 1 1 3h-5 M16 49l5 8m0-8-5 8m8-3 1-1v5M289 49l5 8m0-8-5 8m7-3q3-3 4 0l-4 4h4" />
+</vector>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_title">Cobham HOA2‑1404 Thuraya antenna with an SMA cable</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_search">thuraya cobham chelton hoa2 1404 hoa2-1.6l/1404 satellite sma fixed cable hemi omni</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_summary">Omnidirectional azimuth coverage and a supplied SMA-terminated cable</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_illustration_description">Beige Cobham HOA2‑1404 housing with a gold-toned flange on a telemetry cabinet roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_intro">The Cobham HOA2‑1.6L/1404 is a Thuraya communications antenna with an omnidirectional azimuth pattern. A cylindrical radome on a round flange covers the radiator. A single supplied 2.5 m coaxial lead connects it to the equipment.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_scenarios">An external antenna for compatible equipment at a fixed site or on a vehicle. For low-elevation satellite operation, choose a clear horizon and a short cable route to the terminal.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_frequencies">The catalogue band is 1.52–1.66 GHz. The communications path uses left-hand circular polarization. The model belongs to the HOA family for terrestrial Thuraya satellite communications.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_advantages">Coverage of 360° in azimuth lets the housing orientation follow installation needs. The supplied cable already has an SMA plug, so no adapter is required when the input and reach are suitable.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_drawbacks">The supplied lead limits reach to 2.5 m. Extensions and adapters add loss. At low elevation, bodywork, equipment or terrain can block the satellite.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth and elevation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_product">Chelton catalogue, p. 12: HOA2‑1404 photograph and Thuraya applications</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_install">Cobham Thuraya catalogue, p. 3: specifications and feeder-loss guidance</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_datasheet">Chelton catalogue, p. 56: dimensions, coverage and SMA-terminated lead</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_caption">Example installation at an open telemetry site. The radome and base follow Chelton’s photograph.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_geometry">The sketch shows the housing outline and one coaxial lead with an SMA plug. Cable exit and mounting geometry are schematic. Catalogue elevation beamwidth is 150°.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_feed">The supplied 2.5 m coaxial lead ends in an SMA male plug. Check the terminal input type before installation. The catalogue describes one satellite communications path for this model. If GPS is needed, use the compatible terminal’s GPS provision.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_formula">Height 103 mm, base diameter 100 mm, and catalogue gain 3 dBi.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_example">The catalogue gives 360° azimuth and 150° elevation beamwidth.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_one">Choose a rigid surface with a clear sky view and check that the supplied lead reaches the terminal.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_two">Secure the housing upright, route the cable with gentle bends and restrain it near the input.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_three">Connect the SMA plug to compatible equipment and verify network registration at an open site.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_limits">The Chelton photo and table establish the housing shape, dimensions and supplied cable. Check the mounting pattern and cable entry against the documentation for the actual unit.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_practical">If an extension is needed, budget the full path loss at the operating frequency, including adapters. For HOA use below 45° elevation, Cobham gives a guideline of less than 1 dB between the antenna and dock or SM2500 module.</string>
+</resources>

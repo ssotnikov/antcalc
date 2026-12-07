@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl6dw_quadruple_quad_title">DL6DW four-tier double quad</string>
+    <string name="handbook_dl6dw_quadruple_quad_summary">Four tiers with shared edges and one central feedpoint</string>
+    <string name="handbook_dl6dw_quadruple_quad_search">DL6DW Ragaller quadruple quad four tier 4 quad 2m 145 MHz 27.15</string>
+    <string name="handbook_dl6dw_quadruple_quad_illustration_description">Two vertical four-tier grids are held apart by three spacers. A two-wire feedline connects to the centre of the front grid.</string>
+    <string name="handbook_dl6dw_quadruple_quad_intro">M. Ragaller, DL6DW, combined four double-quad tiers in one collapsible assembly. The front grid is driven and the rear grid is passive. Adjacent tiers share a horizontal side within each grid. The feedline connects across a gap in the middle rung of the front grid.</string>
+    <string name="handbook_dl6dw_quadruple_quad_scenarios">Portable or fixed directional operation on 2 metres with horizontal polarization. The tall assembly narrows the elevation pattern while keeping relatively broad azimuth coverage.</string>
+    <string name="handbook_dl6dw_quadruple_quad_frequencies">The 2-metre amateur band. The dimensions are for resonance near 145 MHz.</string>
+    <string name="handbook_dl6dw_quadruple_quad_advantages">One feedpoint drives all four tiers. With the three spacers removed, flexible vertical sides let both grids roll up for transport.</string>
+    <string name="handbook_dl6dw_quadruple_quad_drawbacks">The erected array is about two metres tall. Grid skew and bent rungs change the geometry, and a standard coaxial feed requires a matching interface.</string>
+    <string name="handbook_dl6dw_quadruple_quad_pages">Volume 2, § 27.3.5, pp. 174–175, fig. 27.15</string>
+    <string name="handbook_dl6dw_quadruple_quad_article">M. Ragaller, DL6DW. A Quadruple Quad Antenna — An Efficient Portable Antenna for 2 Metres. VHF Communications, no. 2, 1971, pp. 82–84.</string>
+    <string name="handbook_dl6dw_quadruple_quad_wikipedia">Wikipedia, “Quad antenna.” Driven loop and passive reflector.</string>
+    <string name="handbook_dl6dw_quadruple_quad_geometry">The front grid is 520 mm wide, and the rear grid is 560 mm wide. Each tier is 500 mm high. Three 520 mm spacers hold the planes apart. The main beam points from the rear grid through the front.</string>
+    <string name="handbook_dl6dw_quadruple_quad_connections">Detail of the front grid. The middle rung has a gap at its centre. X–X connect to separate feed conductors. The vertical sides and other rungs are continuous.</string>
+    <string name="handbook_dl6dw_quadruple_quad_feed">The balanced X–X input is 200–250 Ω. A 240 Ω twin-lead connects directly. The published coax option uses a half-wave balancing loop. Its physical length depends on the cable velocity factor.</string>
+    <string name="handbook_dl6dw_quadruple_quad_dimensions">With widths of 520 and 560 mm and tiers 500 mm high, cell perimeters are 2040 and 2120 mm respectively. DL6DW gives 516 × 516 mm for a driven cell, 558 × 516 mm for a reflector cell, and 516 mm between planes. These dimensions describe two published versions.</string>
+    <string name="handbook_dl6dw_quadruple_quad_spacing">The horizontal rungs use copper or brass tubing 3.5 mm in diameter with a 0.5 mm wall. Flexible stranded copper wire forms the vertical sides.</string>
+    <string name="handbook_dl6dw_quadruple_quad_limits">Rothammel reports a measurement of 8 dBd and 24 dB of rear suppression. DL6DW reports 11–12 dB relative to a half-wave dipole and about 23 dB rear suppression for his prototype. The figures refer to different builds and measurement conditions.</string>
+    <string name="handbook_dl6dw_quadruple_quad_practical">The illustrated version has a reported beamwidth of about 75° in azimuth and 30° in elevation. The designer also describes matching with an open-ended 240 Ω line tapped at an adjustable point for a 60 Ω balun.</string>
+    <string name="handbook_dl6dw_quadruple_quad_step_one">Assemble the front and rear grids. Attach five rungs to two flexible vertical conductors on each grid. Split the middle rung of the front grid in two.</string>
+    <string name="handbook_dl6dw_quadruple_quad_step_two">Install the three spacers and align the planes. Connect the feedline at X–X and strain-relieve the terminals.</string>
+    <string name="handbook_dl6dw_quadruple_quad_step_three">Check SWR and the beam direction at the operating frequency. Keep the rungs together after disassembly so the geometry can be restored at the next setup.</string>
+</resources>

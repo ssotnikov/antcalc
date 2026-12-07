@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_v_meander_broadcast_title">Rotatable Rohde &amp; Schwarz HF installation</string>
+    <string name="handbook_v_meander_broadcast_alt">Two diverging meander panels carried by one rotating broadcast mast.</string>
+    <string name="handbook_v_meander_broadcast_legend">Side view. Two inclined lines represent separate panels. The V apex and feed terminals are at left, with the wide ends at right. Dashed lines represent supports, and the arrow marks the main beam. The balanced feed runs from the apex to the mast and then inside it.</string>
+    <string name="handbook_v_meander_broadcast_panel_caption">One panel viewed face-on. End links alternate sides to form a continuous meander. The transverse segments and the spacing between them increase away from the feed.</string>
+    <string name="handbook_v_meander_broadcast_book">Volume 2, § 34.1.2, pp. 326–327, Fig. 34.3, rotatable broadcast array</string>
+    <string name="handbook_v_meander_broadcast_construction">The shortwave station near Riyadh used the rotatable AK 226/4471/300 log-periodic antenna with horizontal polarization. Two wire meander panels meet at the narrow feed apex. Across the operating band the active region shifts between longer and shorter parts of the panels.</string>
+    <string name="handbook_v_meander_broadcast_specifications">The main text of the Rohde &amp; Schwarz report gives 5–26.1 MHz, a height of about 43 m and rotation up to ±180°. It states an SWR no higher than 1.8 on the broadcast bands. The photograph caption prints 21.6 MHz, and the Rothammel example gives 26.5 MHz.</string>
+    <string name="handbook_v_meander_broadcast_feed">A four-conductor line passes inside the rotating mast. A tapered multiwire matching section transforms between the 300 Ω line and the 180 Ω balanced input. Rounded conductors and corona spheres at sharp junctions reduce the risk of discharge.</string>
+    <string name="handbook_v_meander_broadcast_rotation">The installation was designed for a 500 kW carrier with up to 100\u0025 amplitude modulation. Bearing is changed by rotating the mast. The selected bearing and frequency depend on the broadcast band and propagation along the path.</string>
+    <string name="handbook_v_meander_broadcast_limits">The illustration shows the general support and feed arrangement. Construction dimensions, insulator details and rotation mechanics depend on the installation design.</string>
+    <string name="handbook_v_meander_broadcast_riyadh">Rohde &amp; Schwarz, Riyadh transmitter site report, photographs of the antenna and matching section, 1972</string>
+    <string name="handbook_v_meander_broadcast_knappich">E. Knappich, V-shaped log-periodic diagram and a photograph of an early rotatable installation</string>
+    <string name="handbook_v_meander_broadcast_moosbrunn">Moosbrunn, a view from below of another rotatable HF meander antenna</string>
+</resources>

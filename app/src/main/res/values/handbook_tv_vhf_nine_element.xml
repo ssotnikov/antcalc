@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_nine_element_title">Nine-element VHF television antenna</string>
+    <string name="handbook_tv_vhf_nine_element_summary">Long Yagi with seven progressively shorter directors</string>
+    <string name="handbook_tv_vhf_nine_element_search">VHF TV television rooftop aerial nine element long Yagi folded dipole reflector seven directors Band III E5</string>
+    <string name="handbook_tv_vhf_nine_element_illustration_description">A rooftop antenna above a river has a reflector, folded dipole and seven directors on one boom. Its feed line runs down the mast.</string>
+    <string name="handbook_tv_vhf_nine_element_intro">A long directional antenna for receiving VHF television. One boom carries a straight reflector, a folded dipole and seven directors. Each director is shorter than the one before it toward the front of the boom.</string>
+    <string name="handbook_tv_vhf_nine_element_scenarios">Receiving weak signals from a distant transmitter in a known direction. A narrow pattern helps when interference comes from a different direction.</string>
+    <string name="handbook_tv_vhf_nine_element_frequencies">The E5 example targets 174–181 MHz. Each of channels E6–E12 has its own set of element lengths and spacings.</string>
+    <string name="handbook_tv_vhf_nine_element_advantages">The original design gives indicative figures of 11 dBd gain and an 18 dB front-to-back ratio. Beamwidth is about 40° horizontally and 50° vertically.</string>
+    <string name="handbook_tv_vhf_nine_element_drawbacks">The long boom requires a rigid mount. All seven directors have different lengths and the narrow main lobe requires precise aiming.</string>
+    <string name="handbook_tv_vhf_nine_element_pages">Volume 2, § 29.3.7, pp. 214–216, fig. 29.15, table 29.7</string>
+    <string name="handbook_tv_vhf_nine_element_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the reflector and director</string>
+    <string name="handbook_tv_vhf_nine_element_geometry">A is the straight reflector, B the folded dipole, C the seven directors and D the balanced feed terminals. The arrow shows the direction to the transmitter.</string>
+    <string name="handbook_tv_vhf_nine_element_feed">The balanced input impedance is about 240 ohms. Use a matching balun suitable for the operating channel with a 75-ohm feed line. Secure the downlead to the mast and weatherproof the connection.</string>
+    <string name="handbook_tv_vhf_nine_element_dimensions">E5 example. Folded-dipole span is 762 mm and reflector length is 943 mm. Directors D1–D7 are 689, 678, 672, 661, 650, 638 and 627 mm long.</string>
+    <string name="handbook_tv_vhf_nine_element_spacing">Successive spacings from the reflector are 345, 291 and 427 mm, followed by five 331 mm intervals. The outer elements are 2718 mm apart. Element tubing is 10 mm in diameter (±20%) and the metal boom is 20–25 mm in diameter.</string>
+    <string name="handbook_tv_vhf_nine_element_limits">The dimensions and electrical figures apply to the original geometry. Use the corresponding set of dimensions when changing channels. The illustration shows the layout; exact spacings are in the example.</string>
+    <string name="handbook_tv_vhf_nine_element_practical">If reception is poor, verify which end of the boom faces the transmitter and compare signal quality while turning it slightly. Rooftop reflections can shift the best azimuth.</string>
+    <string name="handbook_tv_vhf_nine_element_step_one">Select the operating channel. Lay out eight spacings from the reflector and label directors D1–D7 to preserve their order.</string>
+    <string name="handbook_tv_vhf_nine_element_step_two">Mount the reflector and directors at their centres. Secure the folded dipole at the centre of its uninterrupted conductor and insulate the opposite feed terminals from the boom.</string>
+    <string name="handbook_tv_vhf_nine_element_step_three">Connect the feed line, aim the directors toward the transmitter and check reception with the selected polarization.</string>
+</resources>

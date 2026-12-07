@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_80m_direction_finding_loop_title">80 m direction-finding loop</string>
+    <string name="handbook_80m_direction_finding_loop_summary">Five-turn receive loop with a switchable sense whip</string>
+    <string name="handbook_80m_direction_finding_loop_search">Gera I 3.5 MHz 80 m loop sense antenna fox hunting ARDF cardioid 28.14</string>
+    <string name="handbook_80m_direction_finding_loop_illustration_description">A portable receiver carries a vertical circular loop and a separate telescopic whip.</string>
+    <string name="handbook_80m_direction_finding_loop_intro">A receive antenna for amateur radio direction finding. The upright loop has two receive nulls in opposite directions. A separate vertical sense whip adds a signal to resolve which way along the bearing line the transmitter lies.</string>
+    <string name="handbook_80m_direction_finding_loop_scenarios">Finding training beacons and competition transmitters on 80 metres. Rotate the receiver and loop together to find a signal minimum, then enable the sense whip to choose the direction.</string>
+    <string name="handbook_80m_direction_finding_loop_frequencies">The 80-metre amateur band, around 3.5 MHz. Tune the resonant circuit to the beacon frequency.</string>
+    <string name="handbook_80m_direction_finding_loop_advantages">A deep loop null gives a precise bearing line. The sense whip helps distinguish the two directions along that line.</string>
+    <string name="handbook_80m_direction_finding_loop_drawbacks">A small loop delivers a weak signal. Resonance, null depth, and sense performance depend on tuning, the receiver enclosure, and nearby metal.</string>
+    <string name="handbook_80m_direction_finding_loop_pages">Volume 2, § 28.4.1, pp. 191–193, figs. 28.11–28.14.</string>
+    <string name="handbook_80m_direction_finding_loop_article">IARU Region 2. Taking bearings and using a sense antenna.</string>
+    <string name="handbook_80m_direction_finding_loop_wikipedia">Wikipedia, “Amateur radio direction finding.” The sport and its equipment.</string>
+    <string name="handbook_80m_direction_finding_loop_geometry">The diagram shows the loop, sense whip and switched coupling to the receiver input RX. The whip block includes a 170 µH loading inductor and a 5 kΩ level adjustment. Connections are shown in simplified form.</string>
+    <string name="handbook_80m_direction_finding_loop_connections">Top view. A is the loop alone, with two maxima in its plane and two nulls normal to it. B is the ideal cardioid after combining signals with the proper amplitude and phase. Calibrate the actual direction against a known transmitter.</string>
+    <string name="handbook_80m_direction_finding_loop_feed">The high-impedance tuned circuit feeds the receiver through a tap one turn from the loop\'s common end. The sense branch specifies a 170 µH inductor, a 5 kΩ potentiometer and a 500 pF coupling capacitor after the switch.</string>
+    <string name="handbook_80m_direction_finding_loop_dimensions">The loop is 260 mm in diameter. The example uses five turns of 0.75 mm² wire. A 5–30 pF variable capacitor tunes the circuit in parallel with a fixed 20 pF capacitor.</string>
+    <string name="handbook_80m_direction_finding_loop_spacing">The telescopic sense whip is 650–1000 mm long. An optional electrostatic shield needs a gap in its enclosing tube. The winding inside remains electrically continuous.</string>
+    <string name="handbook_80m_direction_finding_loop_limits">For a 260 mm five-turn loop, effective height on 80 metres is about 21 mm. It is a measure of antenna sensitivity. Determine bearing accuracy by testing the assembled receiver.</string>
+    <string name="handbook_80m_direction_finding_loop_practical">Use the deep loop null for the main bearing. Use the sense whip to select the side by comparing the levels at the two opposite orientations.</string>
+    <string name="handbook_80m_direction_finding_loop_step_one">Mount the loop vertically and connect the tuned circuit to the receiver. With the sense whip off, tune for maximum signal at the beacon frequency.</string>
+    <string name="handbook_80m_direction_finding_loop_step_two">Rotate the loop to the sharp signal null. Note the two opposite bearings. Reduce receiver gain on strong signals to keep the null distinct.</string>
+    <string name="handbook_80m_direction_finding_loop_step_three">Turn about 90° from the null to the nearest maximum. Enable the sense whip and compare the signal there and after a 180° turn. Calibrate the receiver\'s sense direction in advance against a known transmitter.</string>
+</resources>

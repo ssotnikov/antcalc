@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_weather_radar_gwx75_title">Плоская антенна бортового метеорадара Garmin GWX 75</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_search">гармин garmin gwx 75 gwx75 метеорадар метеолокатор бортовой погодный радар носовой обтекатель плоская щелевая панель 9,4 ггц</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_summary">Щелевая панель на поворотном узле под носовым обтекателем</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_illustration_description">Плоская щелевая панель установлена на поворотном узле перед носовой перегородкой самолета. Снятый обтекатель стоит рядом.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_intro">Плоская антенная решетка установлена перед носовой перегородкой самолета под радиопрозрачным обтекателем. На рабочей стороне панели расположены ряды щелей. Поворотный узел меняет направление луча по азимуту и углу места. Одна антенна служит для передачи импульсов и приема отражений.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_scenarios">Бортовой обзор осадков впереди самолета. Горизонтальное сканирование показывает распределение эха по дальности и направлению, вертикальное дает сечение по углу места.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_frequencies">Рабочая полоса Garmin GWX 75 — 9,3–9,5 ГГц, X-диапазон. На 9,4 ГГц длина волны в свободном пространстве около 31,9 мм.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_advantages">Плоская панель размещается в ограниченном пространстве под обтекателем. В пределах одной серии более крупная апертура дает более узкий луч, позволяя лучше различать соседние области отражения по углу.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_drawbacks">Размер панели ограничен свободным местом и ходом привода. Обтекатель влияет на ослабление и диаграмму направленности. Сильные осадки могут ослаблять сигнал и создавать область слабого эха за грозовой ячейкой.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_pages">Том 2, §§ 35.3.1, 35.3.3, с. 340–341, для контекста бортовой радиолокации и влияния места установки</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_wikipedia">Википедия, «Weather radar», раздел о бортовых метеорадарах</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_textron_manual">Garmin, G1000 Supplemental Maintenance Manual для Textron G36/G58, § 2.1.13, установка под обтекателем</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_garmin_catalog">Garmin, General Aviation Solutions, фотография узла и варианты панелей</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_installation_manual">Garmin, GWX Processor Installation Manual 190‑02009‑00, табл. 1‑25, полоса и ширина луча</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_phenom_manual">Garmin, обслуживание GWX 75 на Embraer Phenom 100, соединение панели с блоком</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_caption">Условный вид установки Garmin GWX 75 со снятым носовым обтекателем. Рабочая сторона панели обращена вперед.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_geometry">Условный вид сбоку. Слева показана носовая перегородка. За ней по направлению вперед расположены привод и плоская панель. Двойной контур справа обозначает обтекатель, стрелка — направление луча при нейтральном положении антенны.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_feed">Передатчик, приемник и привод находятся в одном бортовом узле с антенной. В документации по обслуживанию показано волноводное соединение между блоком радара и панелью. Данные уходят на бортовой дисплей по отдельному интерфейсу.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_formula">По монтажной документации для панелей 254, 305 и 356 мм ширина луча по азимуту составляет соответственно 8,9°, 7,8° и 6,7°. Это значения для трех конкретных исполнений.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_example">Горизонтальный сектор обзора достигает 120°. Это диапазон перемещения луча при сканировании. Ширина луча характеризует один его текущий поворот.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_one">На схеме найдите панель, ее привод и обтекатель между рабочей стороной и внешней средой.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_two">Сопоставьте в таблице диаметр панели и ширину луча по азимуту.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_step_three">При чтении характеристик различайте угловую ширину луча и сектор, который он проходит.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_limits">Характеристики относятся к указанным исполнениям GWX 75. Для оценки диаграммы установленной системы важны условия измерения и конкретный обтекатель.</string>
+    <string name="handbook_aircraft_weather_radar_gwx75_practical">На одной и той же дальности более узкий луч охватывает меньшую область по углу. При сравнении разных панелей важно использовать ширину луча в одной и той же плоскости.</string>
+</resources>

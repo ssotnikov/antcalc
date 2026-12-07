@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_scan_62100_title">Портативная направленная антенна Thuraya IP SCAN 62 100</string>
+    <string name="handbook_satcom_thuraya_scan_62100_search">scan 62 100 62100 scan antenna thuraya ip турайя 9103 активная направленная переносная панель</string>
+    <string name="handbook_satcom_thuraya_scan_62100_summary">Активная L-диапазонная панель с ручным наведением на геостационарный спутник</string>
+    <string name="handbook_satcom_thuraya_scan_62100_illustration_description">Светло-серая панель SCAN 62 100 на П-образной опоре, коаксиальный кабель подключен сбоку.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_intro">SCAN 62 100 — переносная активная направленная антенна для терминала Thuraya IP. Под светло-серым обтекателем находятся излучатель, усилитель передачи и малошумящий приемный усилитель. Панель вручную наводят на геостационарный спутник. Поворотная ручка с боковыми винтами служит опорой и фиксирует наклон.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_scenarios">Временная связь на стоянке и передача данных с полевой площадки. Антенну можно поставить на ровную поверхность или закрепить на совместимом фотоштативе. Раздельное размещение позволяет вынести панель на открытое место, оставив терминал под укрытием.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_frequencies">Полоса Thuraya: прием 1525–1559 МГц, передача 1626,5–1660,5 МГц. Для обоих направлений заявлена левая круговая поляризация. Отдельная приемная GPS-антенна работает на 1575,42 МГц с правой круговой поляризацией.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_advantages">Ручка одновременно служит опорой, а положение панели можно точно выставить по двум углам. Для полевой работы предусмотрена собственная батарея, для раздельной установки доступны штатные кабели длиной до 30 м.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_drawbacks">Требуются питание и ручное наведение. Препятствия в направлении спутника мешают связи, а при переносе установки или изменении наклона наведение проверяют заново.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_wikipedia">Википедия, «Thuraya»: обзор сети спутниковой связи</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_product">SCAN Antenna, руководство 62 100, с. 5: устройство и терминал Hughes 9103</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_install">SCAN Antenna, руководство 62 100, с. 7: ручка-опора и крепление на штативе</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_datasheet">SCAN Antenna, паспорт: полосы, разъемы, питание и размеры</string>
+    <string name="handbook_satcom_thuraya_scan_62100_caption">Полевое размещение на ровной поверхности. Ручка служит опорой для наклона, боковой кабель SAT идет к терминалу Thuraya IP.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_geometry">На схеме показаны наклонная панель, шарнир ручки и опора на ровной поверхности. Стрелка отмечает направление лицевой стороны к спутнику. Кабель подключен к боковому разъему SAT.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_feed">На панели два разъема QMA. SAT соединяет активную антенну с терминалом, GPS выводит сигнал встроенной навигационной антенны. Кабель GPS нужен, когда собственного приема терминала недостаточно. Панель питается от батареи, штатного зарядного устройства или через инжектор постоянного тока 12–24 В по кабелю SAT.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_formula">Габариты 270 × 155 × 60 мм. Масса около 1,55 кг без батареи и 1,8 кг с батареей.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_example">Свободная длина волны в центрах полос Thuraya около 194 мм на приеме и 182 мм на передаче. На GPS L1 она около 190 мм.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_one">Установите панель устойчиво и выберите место с прямой видимостью в направлении спутника.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_two">Подключите SAT и предусмотренное изготовителем питание. Подключайте GPS отдельно, если навигационный прием самого терминала ограничен.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_three">Возьмите азимут и угол места из интерфейса терминала, выставьте панель и уточните направление по индикатору сигнала. Зафиксируйте наклон ручки.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_limits">Руководство SCAN для этой конфигурации указывает терминал Hughes Thuraya IP 9103 и требует держать людей минимум в 60 см перед панелью при работе. Для других модификаций проверяйте совместимость по документации комплекта.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_practical">После затяжки боковых винтов повторно проверьте уровень сигнала. Проложите фидер со слабиной, чтобы его натяжение не меняло наклон панели.</string>
+</resources>

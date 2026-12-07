@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_title">Автомобильная антенна Thuraya IP с автосопровождением SpaceCom IP221</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_search">spacecom ip221 spacecom ip 221 thuraya ip турайя автомобильная двухосевая автосопровождение</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_summary">Двухосевое механическое сопровождение спутника под круглым обтекателем</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_illustration_description">Круглый обтекатель SpaceCom IP221 на магнитных опорах на крыше машины, коаксиальный кабель у основания.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_intro">SpaceCom IP221 — активная автомобильная антенна для терминала Thuraya IP. Под круглым обтекателем находятся направленный узел на механическом двухосевом подвесе, усилители приема и передачи и контроллер. Система ищет спутник по его маяку и корректирует наведение при движении машины.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_scenarios">Подключение Thuraya IP на движущейся машине при открытом обзоре в направлении спутника. Подходит для полевых и выездных работ, где нужно сохранять передачу данных при изменении курса. Для навигационного входа терминала комплект предусматривает отдельную GPS-антенну.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_frequencies">Полоса Thuraya: прием 1525–1559 МГц, передача 1626,5–1660,5 МГц. Заявлена левая круговая поляризация. Паспорт указывает усиление антенны около 10 дБи и максимальную ЭИИМ 13,5 ± 1 дБВт.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_advantages">Привод поддерживает наведение при изменениях курса, а штатные магнитные опоры обеспечивают зазор под обтекателем для дренажа. До салона идет один фидер от основного блока, по нему передаются ВЧ-сигналы и питание.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_drawbacks">Работа зависит от питания, блока AS03951 и исправности механического привода. Здания, склоны и тоннели могут закрыть спутник. Для терминала нужно отдельно разместить GPS-антенну и проложить ее кабель.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_wikipedia">Википедия, «Thuraya»: обзор сети спутниковой связи</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_product">SpaceCom, руководство IP221, с. 3–4: разрез, автосопровождение и характеристики</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_install">SpaceCom, руководство IP221, с. 6–7: магнитные опоры, крепление и размещение</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_datasheet">SpaceCom, руководство IP221, с. 8–9: блок питания, фидер и отдельная GPS-антенна</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_caption">Монтаж на стальной крыше со штатными магнитными опорами. Кабель от бокового разъема идет к блоку питания в салоне.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_geometry">Схема показывает купол на опорах, боковой разъем и блок AS03951 между антенной и терминалом. Отдельная линия идет от GPS-антенны к навигационному входу терминала. Дуга под куполом обозначает механическое сопровождение.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_feed">На обтекателе гнездо TNC. Штатный четырехметровый коаксиальный кабель соединяет его с блоком AS03951 и передает ВЧ-сигналы и постоянное питание. От блока отдельный метровый кабель идет на вход активной внешней антенны Thuraya IP. На вход AS03951 подают 10–32 В постоянного тока.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_formula">Диаметр обтекателя 275 мм, высота 115 мм без магнитных опор. Масса около 2,1 кг без кабелей, крепежного комплекта и блока питания.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_example">Свободная длина волны в центрах полос Thuraya около 194 мм на приеме и 182 мм на передаче.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_one">Выберите ровное место на стальной крыше с обзором спутника и установите антенну на штатные магнитные опоры. Оставьте дренажные отверстия открытыми.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_two">Проложите штатный фидер к AS03951, установленному внутри машины. Подключите отдельные линии к внешнему антенному входу и входу GPS терминала.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_three">Включите антенный блок и терминал по инструкции. В интерфейсе терминала проверьте, что обнаружена активная внешняя антенна, затем проверьте регистрацию в сети.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_limits">Руководство требует оставлять минимум 1 м вокруг и сверху работающей антенны. Отдельную GPS-антенну размещают минимум в 1 м от IP221. Комплект предназначен для установки на автомобиле согласно документации SpaceCom.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_practical">После установки проверьте, что кабель не закрывает дренаж и не смещает магнитные опоры при натяжении. Если связь пропадает в тоннеле или за зданием, оцените, восстановилась ли она после возвращения открытого обзора.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_title">SpaceCom IP221 auto-tracking vehicle antenna for Thuraya IP</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_search">spacecom ip221 spacecom ip 221 thuraya ip vehicle land mobile two axis autotracking</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_summary">Two-axis mechanical satellite tracking under a circular radome</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_illustration_description">Circular SpaceCom IP221 radome on magnetic feet on a vehicle roof, with coax connected at the base.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_intro">The SpaceCom IP221 is an active vehicle antenna for a Thuraya IP terminal. Its circular radome encloses a directional assembly on a two-axis mechanical mount, transmit and receive amplifiers, and a controller. It acquires a satellite by its beacon and adjusts pointing as the vehicle moves.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_scenarios">Thuraya IP connectivity on a moving vehicle with a clear view toward the satellite. It suits field work that needs data connectivity during heading changes. A separate GPS antenna serves the terminal’s navigation input.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_frequencies">Thuraya bands are 1525–1559 MHz for reception and 1626.5–1660.5 MHz for transmission. The manual specifies left-hand circular polarization, antenna gain of about 10 dBi and maximum EIRP of 13.5 ± 1 dBW.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_advantages">The drive maintains pointing as the vehicle changes heading. The supplied magnetic feet leave a drainage gap under the radome. One feeder from the main antenna carries both RF and power into the vehicle.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_drawbacks">Operation depends on power, the AS03951 unit and the mechanical drive. Buildings, terrain and tunnels can block the satellite. The terminal also needs a separately mounted GPS antenna and cable.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_pages">Volume 2, § 35.2, pp. 337–339: general background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_wikipedia">Wikipedia, “Thuraya”: satellite communications network overview</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_product">SpaceCom IP221 manual, pp. 3–4: section view, tracking and specifications</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_install">SpaceCom IP221 manual, pp. 6–7: magnetic feet, mounting and placement</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_beam_datasheet">SpaceCom IP221 manual, pp. 8–9: power unit, feeder and separate GPS antenna</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_caption">Steel-roof installation with the supplied magnetic feet. The cable from the side connector runs to the power unit inside the vehicle.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_geometry">The sketch shows the radome on its feet, the side connector and the AS03951 unit between the antenna and terminal. A separate cable connects the GPS antenna to the terminal’s navigation input. The curved arrow inside the radome represents mechanical tracking.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_feed">The radome has a TNC socket. A supplied four-metre coaxial cable connects it to the AS03951 and carries RF and DC power. A separate one-metre lead connects the unit to the Thuraya IP active external antenna input. The AS03951 takes 10–32 V DC.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_formula">The radome is 275 mm in diameter and 115 mm high without the magnetic feet. It weighs about 2.1 kg excluding cables, mounting kit and power unit.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_example">Free-space wavelength at the Thuraya band centers is about 194 mm for receive and 182 mm for transmit.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_one">Select a level area of steel roof with a clear satellite view and install the antenna on the supplied magnetic feet. Keep the drain openings clear.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_two">Route the supplied feeder to the AS03951 inside the vehicle. Connect the separate lines to the terminal’s external antenna and GPS inputs.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_step_three">Power the antenna unit and terminal as directed. In the terminal interface, confirm that it detects an active external antenna, then check network registration.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_limits">The manual requires at least one metre of clearance around and above the operating antenna. Place the separate GPS antenna at least one metre from the IP221. Follow the SpaceCom vehicle installation instructions for this kit.</string>
+    <string name="handbook_satcom_thuraya_spacecom_ip221_practical">After mounting, check that the cable leaves drains clear and does not pull on the magnetic feet. If the link drops in a tunnel or behind a building, confirm that it reacquires after regaining a clear view.</string>
+</resources>

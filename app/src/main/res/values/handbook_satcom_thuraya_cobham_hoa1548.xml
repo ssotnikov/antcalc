@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_title">Cobham HOA2‑1548 vehicle antenna for Thuraya and GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_search">thuraya cobham chelton hoa2 1548 hoa2-159l-gps/1548 vehicle gps hemi omni</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_summary">Two coaxial paths with omnidirectional azimuth coverage</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_illustration_description">White Cobham HOA2‑1548 cylinder on a bracket beside an SUV roof, with two cables connected at the side of the base.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_intro">The Cobham HOA2‑159L‑GPS/1548 is an external antenna for compatible Thuraya terminals. A common cylindrical radome covers the communications element and a separate active GPS antenna. The two ports sit side by side on the base collar.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_scenarios">Connect a compatible satellite-phone dock or Thuraya SM2500 module on a vehicle or at a fixed site. Cobham describes the HOA series as suitable for low satellite elevation angles.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_frequencies">The communications path is rated for 1525–1660.5 MHz with left-hand circular polarization. The separate GPS receive path operates around 1.575 GHz.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_advantages">The rated pattern covers 360° in azimuth, so the antenna does not need to be rotated as the vehicle changes heading. The active GPS path is integrated into the same housing.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_drawbacks">Nominal communications gain is 2–4 dBic and varies with elevation. Cargo, bodywork and nearby antennas can block the satellite, particularly near the horizon.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth and elevation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_product">Cobham GA 1548: dimensional drawing, ports and radiation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_install">Cobham Thuraya catalogue, p. 3: bracket-mounted unit and coverage guidance</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_datasheet">Chelton catalogue, p. 12: vehicle installation example</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_caption">Example of a rigid bracket installation. The SAT and GPS cables exit at the side and are secured to the mount.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_geometry">The side view shows the cylindrical housing, two side ports and bracket. The circular arrow denotes azimuth coverage. Rated elevation beamwidth is approximately 160°.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_feed">The base has two TNC sockets. Connect SAT to the communications input and GPS to a separate input supplying 5 V DC over coax. The datasheet lists 30 dBic for the active GPS path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_formula">Height 127 mm, base diameter 83 mm, weight about 400 g. The bottom mount uses M8 hardware, and the side ports are spaced 22 mm apart.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_example">The datasheet lists a 2:1 communications VSWR and a 20 W power rating.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_one">Choose a site with a clear sky view and mount the antenna upright on a rigid bracket.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_two">Connect each line to its marked port and provide gentle bends and strain relief near the base.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_three">Verify Thuraya network registration and a GPS fix on a compatible terminal.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_limits">The manufacturer offers an optional magnetic base. For a moving vehicle, follow the limitations of the selected mount. Check modem compatibility and GPS supply against the documentation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_practical">After installation, check operation with the vehicle facing different directions. If one heading causes dropouts, look for obstructions in that direction.</string>
+</resources>

@@ -9,7 +9,7 @@
     <string name="handbook_folded_frequencies">The design can be scaled for HF, VHF and UHF. Common examples include reception at 88–108 MHz and antennas for the amateur 2 m band. Choose the span for the desired frequency and check bandwidth with the actual feedline and matching network.</string>
     <string name="handbook_folded_advantages">The higher feed resistance suits a balanced line of about 300 ohms. Under comparable conditions the bandwidth can exceed that of a thin split dipole. The main radiation directions are retained.</string>
     <string name="handbook_folded_drawbacks">Two branches require sound end connections and consistent spacing. Coax feed requires balancing and a suitable impedance transformation.</string>
-    <string name="handbook_folded_pages">Vol. 1, § 3.4, pp. 64–66, Figs. 3.21–3.23</string>
+    <string name="handbook_folded_pages">Vol. 1, § 3.4, pp. 64–66, Figs. 3.21–3.23\nVolume 2, § 29.3.1, p. 212, fig. 29.9 and § 29.4, pp. 227–228, table 29.12.</string>
     <string name="handbook_folded_wikipedia">Wikipedia, “Dipole antenna”, “Folded dipole” section</string>
     <string name="handbook_folded_cebik">L. B. Cebik, W4RNL. Folded Dipole, conductor diameter and impedance transformation</string>
     <string name="handbook_folded_nist">Peter P. Viezbicke. Yagi Antenna Design, NBS Technical Note 688, a folded dipole in a Yagi</string>
@@ -24,4 +24,11 @@
     <string name="handbook_folded_step_three">Sweep SWR with the antenna in its installed position. Account for the transformer and calibration plane when measuring the dipole impedance itself. Adjust dimensions symmetrically, retain branch spacing and repeat the measurement.</string>
     <string name="handbook_folded_limits">Low SWR at the feedline input also depends on the matching device and cable losses. When selecting a transformer, check the impedance near the antenna terminals and the frequency at which reactance is close to zero.</string>
     <string name="handbook_folded_practical">If resonance shifts after mounting, first check the clearance from the mast and roof and the feedline routing. When measuring a Yagi driven element, leave the reflector and directors in their working positions.</string>
+    <string name="handbook_folded_fm_title">Folded dipole for FM broadcast reception, 87.5–108 MHz</string>
+    <string name="handbook_folded_fm_artwork_description">A horizontal folded dipole with two parallel conductors joined at both ends. The feeder connects at the center of the lower conductor.</string>
+    <string name="handbook_folded_fm_diagram_caption">Measure the 1,470 mm span between the outer ends of the loop. The dots at the gap are the feeder terminals. The short mark on the unbroken conductor identifies the mounting center.</string>
+    <string name="handbook_folded_fm_use">This single-element antenna is for stations in the 87.5–108 MHz band with adequate signal strength. When mounted horizontally, it receives best broadside to its long axis. Mount it vertically to match a vertically polarized transmitter.</string>
+    <string name="handbook_folded_fm_dimensions">The folded loop spans 1,470 mm. Its parallel conductors are joined at the ends. One conductor is split at the center for the feed. Aluminum tube 10–30 mm in diameter is recommended for the receive antenna series. The branch spacing is unspecified for this FM version.</string>
+    <string name="handbook_folded_fm_feed">The nominal balanced input impedance is 240 ohms. Use a broadband matching balun with a 75-ohm receiver input. Keep the feed terminals electrically isolated from the mast.</string>
+    <string name="handbook_folded_fm_reception">A single dipole is the 0 dBd reference. For multipath, try rotating or repositioning the antenna and compare reception quality. To reject signals from behind, use a directional version with a reflector.</string>
 </resources>

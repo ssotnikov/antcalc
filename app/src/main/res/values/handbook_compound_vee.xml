@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_compound_vee_title">Compound long-wire V-beams</string>
+    <string name="handbook_compound_vee_description">Two horizontal V tiers on three masts, with four wires running from the two feedpoints to two distant supports.</string>
+    <string name="handbook_compound_vee_intro">Two long-wire V sections can be placed one above the other, side by side or along a common axis. The main example uses two identical tiers opening in the same direction with in-phase excitation.</string>
+    <string name="handbook_compound_vee_pages">Volume 1, § 11.4.1, pp. 210–211, figs. 11.14–11.15</string>
+    <string name="handbook_compound_vee_philco">Philco Training Manual on Antennas. Compound V-beams, figs. 180–181</string>
+    <string name="handbook_compound_vee_dk8jb">DK8JB, “Langdrahtantennen.” Crossed feed line and V-section phasing</string>
+    <string name="handbook_compound_vee_stack">Two tiers. Each horizontal plane contains two long arms, with the feedpoints one above the other. d is the vertical spacing. The main feeder goes to the lower feedpoint.</string>
+    <string name="handbook_compound_vee_feed">An inter-tier line electrically λ/2 long shifts phase by 180°. Swapping its conductors reverses polarity again so that corresponding arms carry in-phase currents. The crossover has no electrical contact. Signs indicate relative polarity at the two tiers.</string>
+    <string name="handbook_compound_vee_w">W layout, plan view. Two V sections sit side by side in one horizontal plane. A and B mark the separate feedpoints. The drawing shows their relative placement.</string>
+    <string name="handbook_compound_vee_longitudinal">Two V sections along a common axis. Both are driven for directional operation; choose phase and spacing together. An independent example uses 3λ/4 spacing and a 90° phase shift. The favoured direction depends on which feed leads in phase.</string>
+    <string name="handbook_compound_vee_spacing">The reference gives a vertical spacing from λ/2 to λ, with about 0.7 λ as an example optimum. That is about 14.8 m at 14.2 MHz. The half-wave link is simpler at 0.5 λ tier spacing, and its physical length depends on velocity factor.</string>
+    <string name="handbook_compound_vee_gain">The gain estimate of roughly 3 dB applies to the in-phase vertical stack. It narrows the elevation pattern. Actual performance depends on height, ground, coupling and tier currents.</string>
+    <string name="handbook_compound_vee_example">The published DJ0FX installation shows one of six switched V antennas, 24 m and 18 m masts, 10 m between tiers, and a matching and switching unit at the feed mast. Its stated 1.8–30 MHz span belongs to that installation. The illustration above shows the general two-tier arrangement.</string>
+    <string name="handbook_compound_vee_phase">Sources differ on spacing for the longitudinal layout. One description gives λ, while a separate published drawing shows 3λ/4 with a 90° shift. Verify rearward suppression for the chosen spacing and phasing by modelling or measurement.</string>
+</resources>

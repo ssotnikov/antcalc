@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_landstorfer_tribroken_dipole_title">Ломаный диполь по принципу Ландсторфера</string>
+    <string name="handbook_landstorfer_tribroken_dipole_search">ландсторфер оптимизированный крыловидный вибратор ду цзяцун чжан чжунпэй 203 мгц tribroken line</string>
+    <string name="handbook_landstorfer_tribroken_dipole_summary">Два зеркальных плеча по три отрезка, питание в центре</string>
+    <string name="handbook_landstorfer_tribroken_dipole_caption">Пример установки на центральной опоре. Взаимное положение отрезков показано на схеме.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_intro">Ду Цзяцун и Чжан Чжунпэй предложили заменить плавно изогнутые плечи оптимизированного диполя Ландсторфера прямыми отрезками. В каждом плече три отрезка и два изгиба. Плечи лежат в одной плоскости и зеркальны относительно оси симметрии. Между их внутренними концами находится разрыв питания.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_scenarios">Экспериментальная направленная УКВ-антенна для изучения влияния изгибов на диаграмму. Может служить приемным элементом, когда важны простая конструкция и возможность повернуть ее к источнику сигнала.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_frequencies">Для примера в карточке приведены параметры на 203 МГц. Для переноса на другую частоту размеры можно масштабировать по длине волны. Согласование и диаграмму после этого нужно проверить.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_advantages">Прямые отрезки проще изготовить и закрепить, чем плавный изгиб. Один симметрично питаемый элемент формирует выраженный главный лепесток.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_drawbacks">Углы изгибов, проводящая опора и прокладка фидера влияют на результат. Сам по себе главный лепесток не определяет подавление сигнала с тыла. Ввод требует согласования с кабелем 50 Ом.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_geometry">Вид в плоскости диполя. A — центр и разрыв питания. B и C — два изгиба правого плеча. D — его свободный конец. α₁, α₂ и α₃ отсчитываются от линий, параллельных оси Y. Численные значения углов на схеме не приведены.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_feed">Для примера на 203 МГц приведен входной импеданс (118,64 + j15,7) Ом. Подключайте фидер через симметрирующий узел и подбирайте согласование по измеренному импедансу. Разгрузите фидер у ввода и отведите его от плеч перпендикулярно плоскости вибратора.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_limits">Для ломаного варианта указаны 6,6 dBi и ширина главного лепестка 37,5° в плоскости E и 110° в плоскости H. В обзоре 1984 года 6,6 дБ названы направленностью при 2000 МГц. Публикации приводят разные частоты и по-разному называют величину 6,6 дБ. Для плавной формы Ландсторфера приведено 7,8 dBi (5,65 dBd).</string>
+    <string name="handbook_landstorfer_tribroken_dipole_practical">При повторении сохраняйте зеркальность плеч. Для оценки поляризации и подавления с тыла проверяйте диаграмму при выбранной ориентации и с фактической мачтой и фидером.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_illustration_description">Два зеркальных ломаных плеча на центральной опоре, коаксиальный фидер закреплен вдоль мачты.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_pages">Том 1, § 10.7.1, с. 198, рис. 10.44</string>
+    <string name="handbook_landstorfer_tribroken_dipole_publication">Ду Цзяцун и Чжан Чжунпэй. Tribroken-Line Dipole. Electronics Letters, т. 20, № 11, 1984, с. 468–469</string>
+    <string name="handbook_landstorfer_tribroken_dipole_example">На каждое плечо AB = 0,150 λ, BC = 0,225 λ и CD = 0,375 λ. Суммарная длина одного плеча 0,75 λ, обоих — 1,5 λ.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_measurements">На 203 МГц λ ≈ 1,477 м. Длины отрезков одного плеча по оси проводника — около 22,2, 33,2 и 55,4 см. Это исходные размеры для примерки, без поправок на толщину проводника и узел питания.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_step_one">Соберите два одинаковых плеча из трех электропроводно соединенных отрезков. Установите их зеркально на изолирующей центральной опоре.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_step_two">Подключите каждое плечо к своей клемме. Положение и углы изгибов заложите в модель, измерьте импеданс, затем проверьте диаграмму в выбранной плоскости установки.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_wikipedia">Википедия, «Radiation pattern», плоскости E и H</string>
+    <string name="handbook_landstorfer_tribroken_dipole_wireless_world">Electronics &amp; Wireless World, сентябрь 1984. Обзор «Tribroken-line dipoles»</string>
+    <string name="handbook_landstorfer_tribroken_dipole_tum">Технический университет Мюнхена. Библиография работ Фридриха Ландсторфера за 1976 год</string>
+</resources>

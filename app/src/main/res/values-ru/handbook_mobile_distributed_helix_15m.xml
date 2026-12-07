@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_distributed_helix_15m_title">Автомобильная антенна-катушка на 15 м</string>
+    <string name="handbook_mobile_distributed_helix_15m_summary">Укороченный КВ-излучатель с переменным шагом намотки</string>
+    <string name="handbook_mobile_distributed_helix_15m_search">15 м 21 МГц спираль намотка распределенная индуктивность КВ автомобильная антенна</string>
+    <string name="handbook_mobile_distributed_helix_15m_illustration_description">Тонкий вертикальный излучатель со спиральной обмоткой установлен на металлической крыше автомобиля.</string>
+    <string name="handbook_mobile_distributed_helix_15m_intro">Укороченная автомобильная КВ-антенна из медного провода, намотанного на стеклопластиковый стержень. Намотка образует сам излучатель. У основания витки разрежены, к вершине шаг уменьшается, а на верхнем участке витки лежат вплотную.</string>
+    <string name="handbook_mobile_distributed_helix_15m_scenarios">Прием и передача на 15 м из автомобиля. Антенну крепят вертикально на металлической части кузова. Вокруг излучателя желательно оставить свободное пространство.</string>
+    <string name="handbook_mobile_distributed_helix_15m_frequencies">Любительский диапазон 15 м, около 21 МГц. Пример рассчитан на один диапазон.</string>
+    <string name="handbook_mobile_distributed_helix_15m_advantages">Длина излучателя 1,35 м. Распределенная намотка позволяет обойтись без тяжелой сосредоточенной катушки на стержне.</string>
+    <string name="handbook_mobile_distributed_helix_15m_drawbacks">Геометрия намотки, установка и обратный путь ВЧ-тока по кузову влияют на резонанс и потери. Настраивать антенну нужно в рабочем месте крепления.</string>
+    <string name="handbook_mobile_distributed_helix_15m_pages">Том 2, § 28.2, с. 188–189, рис. 28.8–28.9.</string>
+    <string name="handbook_mobile_distributed_helix_15m_wikipedia">Википедия, «Helical antenna». Раздел об автомобильных КВ-антеннах.</string>
+    <string name="handbook_mobile_distributed_helix_15m_geometry">Основание слева, вершина справа. Над участками указана их длина, под ними шаг намотки в миллиметрах. Значение 0,8 на верхнем участке обозначает укладку виток к витку проводом диаметром 0,8 мм. Число штрихов на схеме условное.</string>
+    <string name="handbook_mobile_distributed_helix_15m_connections">Пример установки на металлической крыше. Центральная жила коаксиала идет к нижнему концу намотки через согласование при необходимости, экран подключен к кузову. Кабель уходит под крышу.</string>
+    <string name="handbook_mobile_distributed_helix_15m_feed">Измерьте входной импеданс после установки. Если после настройки резонанса активное сопротивление отличается от волнового сопротивления фидера, подберите согласование по измеренным значениям.</string>
+    <string name="handbook_mobile_distributed_helix_15m_dimensions">Стеклопластиковый стержень длиной 1350 мм сужается от 10 до 4 мм. Нижние 10 мм свободны для крепления. Для намотки в описанном образце предусмотрено 12,45 м медного провода диаметром 0,8 мм с запасом на настройку.</string>
+    <string name="handbook_mobile_distributed_helix_15m_spacing">От основания к вершине: 130 мм с шагом 25 мм, 190 мм с шагом 12 мм, 280 мм с шагом 6 мм, 360 мм с шагом 3 мм и 380 мм плотной намотки.</string>
+    <string name="handbook_mobile_distributed_helix_15m_limits">Для описанного образца указана полоса около 500 кГц. Порог КСВ для этой цифры не указан. Для другой установки полосу определяют по собственному измерению с выбранным порогом.</string>
+    <string name="handbook_mobile_distributed_helix_15m_practical">Длина провода в намотке и высота излучателя описывают разные вещи. По суммарной длине провода нельзя надежно предсказать резонанс без учета шага, диаметра стержня и кузова.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_one">Разметьте стержень и уложите непрерывный провод от основания, последовательно уменьшая шаг. На вершине оставьте запас провода для настройки.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_two">Закрепите антенну на автомобиле. Измерьте резонанс и при необходимости постепенно укоротите провод у вершины, повторяя измерения после каждого изменения.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_three">Зафиксируйте намотку после настройки. После окончательной установки измерьте КСВ в нужной части диапазона и при необходимости уточните согласование.</string>
+</resources>

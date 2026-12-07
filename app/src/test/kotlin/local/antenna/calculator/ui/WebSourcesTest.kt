@@ -6,7 +6,10 @@ import org.junit.Test
 
 class WebSourcesTest {
     @Test fun handbookSourcesRequireTheExactHttpsAddress() {
-        assertEquals(215, handbookSourceAddresses.size)
+        assertTrue("https://en.wikipedia.org/wiki/Curtain_array" in handbookSourceAddresses)
+        assertTrue("https://www.worldradiohistory.com/Archive-DX/QST/80s/QST-1984-12.pdf#page=191" in handbookSourceAddresses)
+        assertTrue("https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1975.2.pdf#page=46" in handbookSourceAddresses)
+        assertTrue("https://hf5l.pl/wp-content/uploads/2020/07/anteny_ukf.pdf#page=44" in handbookSourceAddresses)
         for (url in handbookSourceAddresses) {
             assertEquals(url, validatedSourceAddress(url))
             assertNull(validatedSourceAddress(url.replaceFirst("https:", "http:")))

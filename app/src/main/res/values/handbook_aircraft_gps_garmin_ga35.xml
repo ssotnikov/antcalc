@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_gps_garmin_ga35_title">Garmin GA 35 airborne GPS/WAAS antenna</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_search">garmin ga 35 ga35 gps waas sbas l1 1575 42 aircraft navigation 013 00235 00</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_summary">Active GPS L1 receive antenna in a teardrop housing</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_illustration_description">A white Garmin GA 35 teardrop antenna on the cabin roof, with the narrow end pointing toward the tail.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_intro">The Garmin GA 35 is an active receive antenna for a compatible airborne GPS/WAAS navigator. The radiating element and preamplifier sit under a teardrop radome. A single coax carries the received RF signal to the navigator and DC power back to the preamplifier.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_scenarios">Reception of GPS signals for aircraft positioning and WAAS corrections and integrity data where coverage is available. A compatible navigator can use them en route and for supported approaches.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_frequencies">GPS L1 and WAAS satellite messages are received at 1575.42 MHz. The GPS L1 signal uses right-hand circular polarization.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_advantages">The built-in preamplifier boosts weak signals before they travel through the feed line. The low-profile housing leaves little exposed above the aircraft skin.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_drawbacks">Reception is affected by airframe blockage and interference from nearby transmitters. Preamp power and allowed cable losses depend on the navigator requirements.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_pages">Volume 2, § 35.2, p. 339, NAVSTAR satellite navigation subsection for GPS L1 context. § 35.3.3, p. 341, for general airborne antenna placement considerations.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_wikipedia">Wikipedia, “Wide Area Augmentation System”, WAAS architecture</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_garmin_drawing">Garmin, Figure A‑1: GA 35 outline, mounting pattern and orientation</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_garmin_manual">Garmin, 190‑00848‑00 installation manual: power and mounting location</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_faa_aim">FAA, Aeronautical Information Manual: WAAS and GPS L1 transmission</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_photo">Southeast Aerospace, photograph of Garmin GA 35, 013‑00235‑00</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_gps_interface">IS‑GPS‑200N, § 3.3.1.9: GPS signal polarization</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_caption">Illustrative upper-fuselage installation of the GA 35. Four screws hold the housing, with the connector and cable below the skin.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_geometry">Left: top view. The arrow points toward the nose, with the broad end of the housing facing forward. Right: side view with the mounting surface, TNC connector and feed to the navigator.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_feed">The TNC female connector is underneath. The navigator powers the preamp and receives the RF signal over the coax. The antenna sits on top with a clear view of the sky and as level as practical in cruise attitude.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_formula">Drawing A‑1 shows a housing about 119 mm long, 76 mm wide and 21 mm high above the mounting plane.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_example">Free-space wavelength at 1575.42 MHz is about 190 mm. This provides a reference for comparing the size of the housing and nearby structures.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_one">Use the diagram arrow to identify the end of the housing that faces the nose.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_two">Trace the signal and power paths over the shared coax.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_three">Compare the GPS L1 frequency with the frequency used to broadcast WAAS corrections.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_limits">The dimensions and mounting pattern apply to the GA 35. Operation depends on navigator compatibility, documentation for the aircraft and WAAS service coverage.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_practical">The GNSS receiver calculates position from satellite signals. WAAS adds corrections and integrity information via geostationary satellites, and the same antenna receives both signals.</string>
+</resources>

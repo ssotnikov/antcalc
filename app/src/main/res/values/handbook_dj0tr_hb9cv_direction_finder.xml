@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_title">DJ0TR/OE8AK handheld HB9CV direction finder</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_summary">Two phased elements on a short plastic boom</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_search">DJ0TR OE8AK Krischke HB9CV direction finding 2 m 145 MHz fox hunt portable 28.19</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_illustration_description">Two long parallel aluminium tubes cross a short handheld boom. A coaxial cable runs to the receiver.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_intro">A handheld HB9CV built by Alois Krischke, DJ0TR/OE8AK, in 1970 for amateur radio direction finding. Two rigid aluminium tubes cross a short plastic boom that also serves as the handgrip.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_scenarios">Finding beacons on 2 metres. Aim the boom along the bearing to the source. Align the elements with the signal polarization.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_frequencies">The 2-metre amateur band, around 145 MHz. Check tuning at the beacon frequency.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_advantages">The short boom is easy to hold in one hand. Part of the feedline runs inside it, protecting that section while walking.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_drawbacks">The antenna is about one metre wide. Rigid elements need clearance for rotation. Hand position and the exposed feedline can affect bearings.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_pages">Volume 2, § 28.4.2, p. 195, fig. 28.19.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_article">IARU Region 2. Equipment for 2-metre amateur radio direction finding.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_wikipedia">Wikipedia, “HB9CV-Antenne.” Phasing of two driven elements.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_geometry">Top view. The 960 mm front element is at the top and the 1000 mm rear element at the bottom. Dots mark taps 150 mm from the element centres. The arrow points forward. The phasing link is schematic.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_connections">Feedline routing. Of the 1500 mm total, the first 200 mm run inside the boom. The cable exits near the rear element. The remaining 1300 mm run to the receiver.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_feed">The phasing line feeds both HB9CV elements. Check tap connections, clearances and matching against a full circuit for the chosen build. Identify the direction of maximum reception before use.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_dimensions">The boom is a 330 mm length of grey plastic electrical conduit, 36 mm in diameter. Both elements use polished, non-anodized aluminium tubing 8 mm in diameter.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_spacing">The published description gives the boom length and tap positions. Confirm element centre spacing and matching details for this build from a full drawing or measurement.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_limits">The illustration reconstructs the layout from the photograph and description. No numerical gain or front-to-back ratio is given for this build.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_practical">Lower the antenna when moving between stations and keep protruding tube ends clear of branches. Turn the antenna and receiver together when repeating a bearing.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_one">Fix the tubes to the insulating boom. Mark the taps and fit the phasing line according to the chosen HB9CV circuit.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_two">Route the feedline inside the boom to the rear element. Strain-relieve the cable where it exits and connect the receiver.</string>
+    <string name="handbook_dj0tr_hb9cv_direction_finder_step_three">Compare forward and rear reception from a known beacon with matching polarization. Attenuate a strong signal if the indicator saturates. Keep the same grip and cable position when taking bearings.</string>
+</resources>

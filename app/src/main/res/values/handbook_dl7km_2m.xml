@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_2m_title">DL7KM narrow-beam antenna for 2 m</string>
+    <string name="handbook_dl7km_2m_summary">One driven double quad, two director rows and three reflectors</string>
+    <string name="handbook_dl7km_2m_search">DL7KM 2 m 144–146 MHz twin quad beam hybrid double quad two-bay Yagi</string>
+    <string name="handbook_dl7km_2m_illustration_description">Two stacked rows of rod directors, one center-fed double quad, and three rod reflectors behind it.</string>
+    <string name="handbook_dl7km_2m_intro">Two parallel booms each carry eight directors. A shared, vertically stacked double quad drives both bays. Three rod reflectors sit behind it, two on the booms and one on a short support midway between them.</string>
+    <string name="handbook_dl7km_2m_scenarios">Fixed directional operation with horizontal polarization on 2 m. The narrow elevation beam can help reject signals from sources below the antenna.</string>
+    <string name="handbook_dl7km_2m_frequencies">The 2 m amateur band. The original article specifies 144–146 MHz. Check the match across the intended operating segment after installation.</string>
+    <string name="handbook_dl7km_2m_advantages">The described design is rated at over 13 dBd gain, about 25 dB front-to-back, and beamwidths near 35° in azimuth and 32° in elevation. Both bays share one feedpoint.</string>
+    <string name="handbook_dl7km_2m_drawbacks">The roughly 4.1 m booms require a rigid support. The double quad needs insulation from the metal frame. Direct coax feed can make the azimuth lobe slightly asymmetric.</string>
+    <string name="handbook_dl7km_2m_pages">Volume 2, § 24.2.5, pp. 98–101, figs. 24.36–24.38. Also: D. Roggensack (DL7KM), “Hybrid-Doppelquad-Antenne für VHF/UHF,” Funktechnik No. 9, 1974, pp. 327–328.</string>
+    <string name="handbook_dl7km_2m_wikipedia">Wikipedia, “Quad antenna,” directional loop antenna construction</string>
+    <string name="handbook_dl7km_2m_geometry">The main beam points from reflectors R₁–R₃ towards the end directors D₈. Both director rows are identical. The middle reflector R₂ sits on a short support behind the double quad. Both squares lie one above the other in the same vertical plane across the booms. Each square’s line between its side corners is parallel to the rods.</string>
+    <string name="handbook_dl7km_2m_connections">The double quad is viewed from the main-beam direction. Each square has 510 mm sides. The two central feed terminals are about 20 mm apart.</string>
+    <string name="handbook_dl7km_2m_feed">The nominal input is balanced at about 60 Ω. The original design allows 50–75 Ω coax. Connect the center conductor and shield to separate terminals. After installation, check SWR and see whether changing the cable route affects it.</string>
+    <string name="handbook_dl7km_2m_dimensions">Boom separation is 1200 mm. The three reflectors are 1050 mm long. On each bay, director lengths D₁–D₈ are 935, 930, 925, 920, 915, 910, 905 and 890 mm. Passive elements use 6–8 mm aluminum tubing.</string>
+    <string name="handbook_dl7km_2m_spacing">The frame plane is 460 mm from the reflector array and 300 mm from the first director. Copper wire up to 5 mm in diameter can be used for the loops. Account for the insulator thickness when marking the booms.</string>
+    <string name="handbook_dl7km_2m_limits">The figures apply to the 2 m, three-reflector construction. Changing tube diameter, cable routing or the reflector array calls for fresh measurements.</string>
+    <string name="handbook_dl7km_2m_practical">Weatherproof the feed connection. Check rear rejection separately from SWR. A low SWR alone does not establish the radiation pattern.</string>
+    <string name="handbook_dl7km_2m_step_one">Mark both booms with the same template and fit matching director rows. Mount the three reflectors in a common plane behind the driver.</string>
+    <string name="handbook_dl7km_2m_step_two">Form the double quad, mount it on insulating supports, and bring out two separate terminals at the center. Secure the feeder to the support to relieve strain at the terminals.</string>
+    <string name="handbook_dl7km_2m_step_three">Measure SWR at operating height. For fine adjustment, move the double quad and reflectors together slightly relative to D₁, preserving the frame-to-reflector spacing.</string>
+</resources>

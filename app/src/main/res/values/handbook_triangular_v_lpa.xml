@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_triangular_v_lpa_title">V-shaped triangular-tooth log-periodic antenna</string>
+    <string name="handbook_triangular_v_lpa_summary">Two separate wire planes set 45° apart</string>
+    <string name="handbook_triangular_v_lpa_search">log periodic triangular teeth wire zigzag V antenna VHF wideband 76 230 MHz</string>
+    <string name="handbook_triangular_v_lpa_illustration_description">Two triangular-tooth wire planes diverge from a narrow apex and are held apart by insulating spacers.</string>
+    <string name="handbook_triangular_v_lpa_intro">Each plane uses a continuous wire that alternates from one side to the other. The wire is electrically bonded to its boom at the crossings. The teeth shrink toward the narrow end. Two identical, mirrored planes make a V in side view.</string>
+    <string name="handbook_triangular_v_lpa_scenarios">Wideband directional reception on VHF. The wire construction suits experiments on a light frame. For transmission, check the match at the operating frequency.</string>
+    <string name="handbook_triangular_v_lpa_frequencies">The shortened configuration with τ = 0.84 is described as covering approximately 76–230 MHz. The lower limit depends on the longest retained sections and should be checked by measurement.</string>
+    <string name="handbook_triangular_v_lpa_advantages">Wire teeth can be supported by a light frame. The densely spaced geometry with τ = 0.84 suits applications requiring both wide bandwidth and directivity.</string>
+    <string name="handbook_triangular_v_lpa_drawbacks">Long teeth need space and stable tension. Removing long sections raises the lower operating frequency. Spacer dimensions and mounting influence symmetry.</string>
+    <string name="handbook_triangular_v_lpa_pages">Volume 2, § 26.6, pp. 159–161, fig. 26.48 and table 26.5</string>
+    <string name="handbook_triangular_v_lpa_wikipedia">Wikipedia, “Log-periodic antenna”</string>
+    <string name="handbook_triangular_v_lpa_geometry">One plane. Triangular teeth lie on both sides of the conductive axis and are electrically bonded at the crossings. The main beam points toward the narrow apex.</string>
+    <string name="handbook_triangular_v_lpa_article">R. DuHamel and F. Ore. US patent 3079602, fig. 5. A log-periodic structure with triangular teeth.</string>
+    <string name="handbook_triangular_v_lpa_connections">In side view, the two planes are 45° apart. Insulating spacers maintain the separation and the two apex terminals connect to different planes.</string>
+    <string name="handbook_triangular_v_lpa_feed">Feed both planes symmetrically at the narrow apex. Measure input impedance across the operating band before choosing a matching device. For coax, use a balun rated for the working frequencies.</string>
+    <string name="handbook_triangular_v_lpa_dimensions">Nominal section lengths 1–14 in one plane, mm — 1560, 1280, 1080, 900, 760, 640, 540, 450, 380, 320, 270, 225, 190, 375.</string>
+    <string name="handbook_triangular_v_lpa_spacing">Axial distances I–XII from the apex, mm — 2370, 2000, 1680, 1400, 1185, 1000, 840, 707, 600, 560, 420, 353.</string>
+    <string name="handbook_triangular_v_lpa_angles">The plane flare is 60°, and the planes are 45° apart. After removing sections 1–2 and 2–3, the longest span, 3–4, is 1980 mm. The half-wave estimate gives approximately 76 MHz.</string>
+    <string name="handbook_triangular_v_lpa_limits">The 76–230 MHz range is for the shortening example. A different tooth count, different angles or feedpoint changes require separate verification.</string>
+    <string name="handbook_triangular_v_lpa_practical">Cross-check section lengths and axial coordinates before cutting. Keep the two tooth patterns mirrored and prevent metal hardware from joining the planes.</string>
+    <string name="handbook_triangular_v_lpa_step_one">Lay out two identical planes. Tension the wire through the alternating vertices and bond it to the conductive axis at every crossing.</string>
+    <string name="handbook_triangular_v_lpa_step_two">Mount the planes as mirrored counterparts, 45° apart. Fit the spacers and verify insulation between planes before connecting the feedline.</string>
+    <string name="handbook_triangular_v_lpa_step_three">Connect the feedline at the apex. Sweep the operating band and compare directional reception against a known tuned antenna.</string>
+</resources>

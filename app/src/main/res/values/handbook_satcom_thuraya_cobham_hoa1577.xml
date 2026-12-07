@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_title">Cobham HOA2‑1577 vehicle antenna for Thuraya with passive GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_search">thuraya cobham chelton hoa2 1577 hoa2-159l-gps/1577 vehicle passive gps hemi omni magnetic</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_summary">Omnidirectional azimuth coverage and a passive GPS path</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_illustration_description">White Cobham HOA2‑1577 cylinder on a magnetic vehicle-roof base, with two cables connected at the side of the lower housing.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_intro">The Cobham HOA2‑159L‑GPS/1577 combines a Thuraya communications antenna and a passive GPS receive antenna. Two lines connect at the side of the base. The housing has no active GPS amplifier, so the passive element needs no power over coax.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_scenarios">Connect a compatible satellite-phone dock or Thuraya SM2500 module on a vehicle or at a fixed site. Cobham primarily recommends the HOA series for areas with low satellite elevation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_frequencies">The catalog lists 1.52–1.66 GHz with left-hand circular polarization for communications, and 1.56–1.59 GHz with right-hand circular polarization for GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_advantages">Azimuth coverage of 360° lets the housing stay fixed as the vehicle changes heading. GPS and communications use separate leads, and a magnetic base is available for temporary installation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_drawbacks">The catalog lists 2 dBi gain for the communications path. At low satellite elevation, bodywork, cargo or terrain can block the view. Long cable runs are particularly significant for the passive GPS path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth and elevation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_product">Cobham Thuraya catalogue, p. 3: housing photograph, ports and model specifications</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_install">Cobham Thuraya catalogue, p. 2: passive GPS and magnetic mount option</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_datasheet">Chelton catalogue, p. 56: product photograph and both RF paths</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_caption">Example installation on the optional magnetic base. Both cables connect at the side and run along the roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_geometry">The side view shows the two ports low on the cylinder and the magnetic base. The circular arrow denotes azimuth coverage. The catalog gives approximately 150° elevation beamwidth for the communications path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_feed">There are two TNC female ports at the base. Connect the communications and GPS lines according to port labels and terminal instructions. Verify that the receiver supports a passive GPS antenna, including its input power mode.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_formula">Catalog housing dimensions are 127 mm tall and 78 mm in diameter.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_example">Both paths use TNC female ports. Chelton lists 2 dBi gain for each path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_one">Fit the antenna upright on a roof area with a clear sky view. For the magnetic base, follow the mount instructions and verify that the surface is suitable.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_two">Connect both leads, secure them near the antenna and route them to the equipment without pinching.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_three">At an open site, verify Thuraya network registration and a GPS fix.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_limits">Refer to the mount documentation for permitted vehicle speed and roof suitability. For longer runs, check cable loss and GPS receiver requirements.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_practical">If GPS acquisition is slow, check the sky view, cable integrity and passive-antenna input compatibility. When replacing a cable, compare its loss at 1.575 GHz.</string>
+</resources>

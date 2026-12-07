@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_stacked_bent_dipole_title">Многоэтажный волновый вибратор</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_search">многоэтажный волновый вибратор двухэтажная антенна с изломом 90 градусов lazy-h угловой</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_summary">Два горизонтальных угловых вибратора с общей фазовой линией</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_illustration_description">Два одинаковых горизонтальных угловых вибратора один над другим. Их вершины связаны перекрещенными проводниками. Фидер отходит от нижней вершины.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_intro">Два одинаковых волновых вибратора расположены по этажам. У каждого два полуволновых плеча, развернутых под 90° в горизонтальной плоскости. Перекрещенная двухпроводная линия связывает точки питания этажей так, чтобы они излучали синфазно. За счет излома диаграмма по азимуту близка к круговой, а два этажа сужают диаграмму по углу места.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_scenarios">Стационарная КВ-связь с горизонтальной поляризацией в разных азимутах, когда можно подвесить два этажа и важна концентрация излучения по углу места.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_frequencies">Схему рассчитывают под выбранный КВ-диапазон. На 29 МГц длина плеч и разнос этажей укладываются примерно в 5 м. С понижением частоты необходимая высота и ширина растут.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_advantages">Прямой угол помогает заполнить глубокие азимутальные провалы прямого вибратора. Для двух синфазных этажей приведен прирост усиления до примерно 3 дБ за счет сужения диаграммы по углу места.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_drawbacks">Нужна высокая симметричная подвеска. Высота, грунт, близкий металл и ошибки в фазовой линии влияют на форму диаграммы и согласование. Азимутальная диаграмма остается неравномерной.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_pages">Том 1, § 13.4.6, с. 238, рис. 13.20; диаграммы угловых вибраторов — § 10.4.1, рис. 10.36</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_wikipedia">Википедия, «Antenna array»: сложение полей элементов решетки</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_laport">Edmund A. Laport, Radio Antenna Engineering: влияние этажности на вертикальную диаграмму</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_carter">Патент Филипа Картера US2258406A: одиночный угловой вибратор и диаграмма</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_caption">Каждый этаж образует открытый угол в горизонтальной плоскости. Оба угла раскрыты в одну сторону и питаются в вершинах.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_geometry">Условная проекция двух этажей. Угол между плечами измеряют в плане, и он равен 90°. Соединены противоположные клеммы этажей. Проводники в перекрестии разнесены изолятором.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_plan_geometry">Вид сверху. Плечи расходятся от вершины под 90°. Нижний этаж в этой проекции расположен прямо под верхним.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_feed">Настроенный двухпроводный фидер подключают к двум клеммам нижнего этажа. От этих клемм перекрестная линия идет к противоположным клеммам верхнего. Ввод согласуют на стороне радиостанции, а при настройке проверяют фазу токов соответствующих плеч.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_formula">Длина каждого плеча по схеме составляет примерно 142,5 / f(МГц) м, разнос этажей — около λ/2. Для 29 МГц это около 4,91 м на плечо и 5,17 м между этажами.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_example">Высота нижнего этажа, разнос проводников и параметры согласующего устройства в этой схеме не заданы. Их выбирают для конкретной установки и проверяют измерением.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_one">Подвесьте четыре одинаковых плеча. В каждом этаже выставьте 90° в плане, а нижний этаж совместите с верхним по азимуту.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_two">Соедините противоположные клеммы этажей и проверьте изоляцию проводников в перекрестии. Подключите фидер к нижней паре клемм.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_step_three">Проверьте импеданс в рабочем положении и сравните токи соответствующих плеч при малой мощности. Корректируйте длину плеч симметрично.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_limits">Форма азимутальной диаграммы зависит от угла излома, электрической длины плеч и окружающих предметов. Прирост от этажности относится к синфазному режиму.</string>
+    <string name="handbook_hf_wire_stacked_bent_dipole_practical">У Inverted V плечи наклонены вниз в вертикальной плоскости. Здесь плечи каждого этажа остаются горизонтальными, а угол образуется при взгляде сверху.</string>
+</resources>

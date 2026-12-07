@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_coaxial_j_pole_title">Coaxial sleeve J-pole for 2 m</string>
+    <string name="handbook_coaxial_j_pole_summary">Half-wave whip and a coaxial matching section</string>
+    <string name="handbook_coaxial_j_pole_search">coaxial J-pole Sperrtopf 2 m 145 MHz coaxial matching stub sleeve shorted transformer</string>
+    <string name="handbook_coaxial_j_pole_illustration_description">A thin vertical whip above a cylindrical sleeve, with the feed line leaving the base and running down the support.</string>
+    <string name="handbook_coaxial_j_pole_intro">A vertical half-wave whip is fed at its lower end. Beneath it, two concentric tubes form a quarter-wave matching line. A metal base shorts the tubes together, while an insulating cap keeps them apart at the top.</string>
+    <string name="handbook_coaxial_j_pole_scenarios">Fixed local operation with vertical polarization on 2 m. The antenna can be mounted at the top of a support or on a short bracket near the sleeve base.</string>
+    <string name="handbook_coaxial_j_pole_frequencies">The 2 m amateur band. The example dimensions are a starting point. Tune the intended operating segment with the feeder and mounting bracket in place.</string>
+    <string name="handbook_coaxial_j_pole_advantages">The matching section fits inside a cylinder below the radiator. No horizontal radials are required. The base feed allows the cable to run down the support.</string>
+    <string name="handbook_coaxial_j_pole_drawbacks">The build needs a conductive base, an insulating cap, and a drain. Tap position, tube diameter, hardware and feeder routing affect tuning.</string>
+    <string name="handbook_coaxial_j_pole_pages">Volume 2, § 25.1.2, pp. 104–105, figs. 25.2a and c.</string>
+    <string name="handbook_coaxial_j_pole_wikipedia">Wikipedia, “J-pole antenna,” the quarter-wave matching principle</string>
+    <string name="handbook_coaxial_j_pole_geometry">The whip extends the inner tube above the cap. The metal bottom shorts the inner and outer tubes. Put the bracket close to the bottom. Dimensions are in millimeters.</string>
+    <string name="handbook_coaxial_j_pole_connections">The cutaway is rotated, with the base to the left. B is the metal base and E is the tap on the inside wall of the outer tube. A short insulated lead runs from the connector center to E. The connector shell bonds to the base.</string>
+    <string name="handbook_coaxial_j_pole_feed">The half-wave radiator presents a high impedance at its end. The quarter-wave matching line provides a tap closer to the 50 Ω feed impedance. The diagram shows the base-connector version.</string>
+    <string name="handbook_coaxial_j_pole_dimensions">The sleeve is 495 mm long. The free radiator above the cap starts at 960 mm for a thin rod or 950 mm for a tube at least 10 mm in diameter. The coaxial line example uses D = 28 mm and d = 8 mm.</string>
+    <string name="handbook_coaxial_j_pole_spacing">D is the bore of the outer tube and d is the outside diameter of the inner tube. The tap starts about 100 mm from the bottom. Mount the bracket as close to the bottom as practicable.</string>
+    <string name="handbook_coaxial_j_pole_limits">Dimensions and wiring describe the shown 2 m build. If the materials, tube sizes or mounting position change, measure the match and check feed-line interaction.</string>
+    <string name="handbook_coaxial_j_pole_practical">Check the drain after assembly and secure the cable near the bracket. If moving the cable visibly changes SWR, check the connector-shell bond and common-mode feed-line current.</string>
+    <string name="handbook_coaxial_j_pole_step_one">Mount both concentric tubes and bond them electrically at the metal base. Center the inner tube at the cap while preserving insulation from the outer tube.</string>
+    <string name="handbook_coaxial_j_pole_step_two">Fit the connector to the bottom and bond its shell to the base. Wire the center contact to tap E. Provide a separate drainage hole.</string>
+    <string name="handbook_coaxial_j_pole_step_three">Fit the whip and mount the antenna on the intended support. Measure SWR, adjust the tap E, then trim the free radiator if needed.</string>
+</resources>

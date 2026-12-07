@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_staggered_cross_yagi_title">Crossed Yagi with axial element offset</string>
+    <string name="handbook_staggered_cross_yagi_summary">Two Yagis offset by a quarter wavelength along a shared boom</string>
+    <string name="handbook_staggered_cross_yagi_search">cross yagi crossed yagi staggered axial spatial offset quarter wavelength circular polarization 2 m 145 MHz</string>
+    <string name="handbook_staggered_cross_yagi_illustration_description">Mast-mounted crossed Yagi with two perpendicular folded dipoles offset along the shared boom. Their cables meet at the feed junction.</string>
+    <string name="handbook_staggered_cross_yagi_intro">Two identical Yagis share a boom. One set of elements is horizontal and the other vertical. One whole array is shifted along the boom by a quarter wavelength. With equal in-phase feeds, this separation gives the axial fields a 90° relative phase and produces circular polarization.</string>
+    <string name="handbook_staggered_cross_yagi_scenarios">Directional VHF communication, including 2 m satellites. The required polarization sense depends on the operating channel.</string>
+    <string name="handbook_staggered_cross_yagi_frequencies">The offset example uses 145 MHz. Design both Yagis for the same operating frequency.</string>
+    <string name="handbook_staggered_cross_yagi_advantages">The spacing between arrays provides the phase difference. Both feed branches can use identical baluns and equal coax lengths.</string>
+    <string name="handbook_staggered_cross_yagi_drawbacks">The offset increases the required boom length. Circular polarization is designed for the main-beam direction and depends on frequency, branch balance and mutual coupling.</string>
+    <string name="handbook_staggered_cross_yagi_pages">Volume 2, § 26.5.2, pp. 152–153, fig. 26.35</string>
+    <string name="handbook_staggered_cross_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna”</string>
+    <string name="handbook_staggered_cross_yagi_geometry">H and V mark the horizontal and vertical folded dipoles, and R marks the reflector end. Offset the entire V array by the same distance, including its reflector and directors. The main beams point toward the front end, to the left in this illustration.</string>
+    <string name="handbook_staggered_cross_yagi_article">Terry Bittan (G3JVQ). “Zirkular-Polarisation im 2-meter-Band,” UKW-Berichte, no. 3, 1973. Section 2.2 describes the axial offset of the early J-Beam Moonbouncer.</string>
+    <string name="handbook_staggered_cross_yagi_archive_photo">Archival photograph from the article, fig. 1. Two ten-element Yagis with axial offset.</string>
+    <string name="handbook_staggered_cross_yagi_connections">Feed block diagram. A and B are identical baluns at the driven elements. Sections l₁ and l₂ have equal electrical lengths and meet at the junction leading to feeder E.</string>
+    <string name="handbook_staggered_cross_yagi_feed">Feed both branches in phase at corresponding terminals. With identical coax, use equal physical lengths from the baluns to the junction. Check the combined input match to the feeder. It depends on each branch impedance and the properties of the joining lines.</string>
+    <string name="handbook_staggered_cross_yagi_dimensions">The axial offset is a free-space quarter wavelength: Δ = c / (4f). At 145 MHz it is about 517 mm. The coax velocity factor does not apply to this spacing.</string>
+    <string name="handbook_staggered_cross_yagi_spacing">The diagram shows a reflector, a folded dipole and five directors per plane. The chosen underlying Yagi design determines the exact element spans and internal spacing.</string>
+    <string name="handbook_staggered_cross_yagi_limits">A 90° phase shift from spacing alone applies on the design frequency and along the boom. A low combined SWR alone does not demonstrate circular polarization.</string>
+    <string name="handbook_staggered_cross_yagi_practical">When moving to another frequency, recalculate both the offset and each Yagi geometry. Recheck impedance and polarization after installation.</string>
+    <string name="handbook_staggered_cross_yagi_step_one">Choose one underlying Yagi geometry for both arrays. Mark two series of mounting stations with identical internal spacings and a λ/4 axial offset.</string>
+    <string name="handbook_staggered_cross_yagi_step_two">Mount the elements in two perpendicular planes. Route equal electrical feed lengths, secure them to the boom and strain-relieve the driven-element terminals.</string>
+    <string name="handbook_staggered_cross_yagi_step_three">Measure each branch and the combined input. Check circular polarization and its sense in the forward direction. Weatherproof the connectors after tuning.</string>
+</resources>

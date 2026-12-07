@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_bidirectional_bisquare_title">Двусторонний проволочный биквадрат</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_search">биквадрат двусторонник двусторонний квадрат бисквер проволочная ромбическая 10 м</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_summary">Два волновых проводника образуют ромб с разрывом наверху</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_illustration_description">Один вертикальный проволочный ромб на мачте. Верхние концы разделены изолятором, двухпроводный фидер подключен внизу, боковые углы натянуты оттяжками.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_intro">В вертикальном ромбе четыре стороны длиной примерно по полволны. Левая и правая половины представляют собой два отдельных согнутых волновых проводника. Вверху их концы разомкнуты, внизу подключены к двум клеммам фидера. На расчетной частоте горизонтальные составляющие токов складываются и дают два главных направления поперек плоскости ромба.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_scenarios">Стационарная КВ-связь с горизонтальной поляризацией в двух противоположных направлениях. Для подвеса достаточно одной высокой мачты и двух боковых оттяжек.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_frequencies">Наиболее удобен диапазон 10 м. Для других КВ-частот геометрию масштабируют, учитывая рост высоты и ширины. На частоте вдвое ниже описан режим с вертикальной поляризацией, который требует отдельной проверки согласования.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_advantages">Одна мачта вместо двух высоких опор. Питание находится в нижней вершине, поэтому точка подключения доступнее, чем верхний узел подвеса.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_drawbacks">Высокий входной импеданс и ВЧ-напряжение требуют согласования и надежных изоляторов. Земля и недостаточная высота нижней вершины меняют диаграмму. Главные лепестки направлены в обе стороны.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_pages">Том 1, § 13.4.5, с. 236–237, рис. 13.17 и 13.18</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_wikipedia">Википедия, «Loop antenna»: полноволновая рамка Quad для сравнения</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_practical_article">Practical Antennas: разомкнутый ромб, токи и согласование биквадрата</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_caption">Два отдельных проводника согнуты под прямым углом в боковых вершинах. Верхние концы закреплены через изоляторы, а снизу к раздельным клеммам подключен фидер.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_geometry">Левая и правая половины соединены только через источник питания в нижней точке. Каждый боковой угол непрерывен. Стрелки показывают относительное направление токов на основной частоте. Их горизонтальные составляющие в выбранный момент направлены одинаково.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_feed">Подключите симметричный настроенный двухпроводный фидер к нижним клеммам и согласуйте его на стороне радиостанции. Другой вариант для одной полосы — четвертьволновой трансформатор из двухпроводной линии, подобранный по измеренному импедансу.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_formula">Суммарная длина двух сторон одной половины в монтажном примере — около 292,5 / f(МГц) м. На 29 МГц это около 10,09 м на половину, или 5,04 м на одну сторону. Диагональ ромба получается около 7,1 м.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_example">Для этого примера мачта порядка 10 м оставляет под точкой питания около 2,9 м, то есть больше четверти волны. Реальный пролет уточняют с учетом изоляторов, положения оттяжек и запаса на подстройку.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_one">Подготовьте два одинаковых провода, согните каждый в середине и закрепите боковые вершины через изоляторы.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_two">Поднимите верхние концы, сохраняя изолированный разрыв. Подключите фидер к нижним клеммам и отведите его от проводников.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_three">Проверьте импеданс в рабочем положении. Подстраивайте половины одинаково и снова проверьте согласование после натяжения оттяжек.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_limits">Форма напоминает Quad, но у полноволновой рамки Quad периметр около λ, а у этого ромба около 2λ и есть верхний разрыв. Паразитный ромб для однонаправленного варианта показан в другой схеме.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_practical">Соблюдайте зазор у мачты и проверьте симметрию фидера. Согласование на второй частоте проверяют отдельно: изменение поляризации и диаграммы может быть важнее самого КСВ.</string>
+</resources>

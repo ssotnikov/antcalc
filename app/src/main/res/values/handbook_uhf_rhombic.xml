@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_uhf_rhombic_title">400–800 MHz UHF rhombic antenna</string>
+    <string name="handbook_uhf_rhombic_summary">Horizontal rhombus terminated with a 470 Ω resistor</string>
+    <string name="handbook_uhf_rhombic_search">UHF rhombic loaded diamond 470 ohm 400 800 70 cm Rothammel</string>
+    <string name="handbook_uhf_rhombic_illustration_description">Four sides of a horizontal rhombus on supports. The feedline and terminating resistor are at opposite acute vertices.</string>
+    <string name="handbook_uhf_rhombic_intro">Four equal sides form a horizontal rhombus. A balanced feedline connects to one acute vertex and a non-inductive 470 Ω termination to the opposite one. The main lobe points along the long diagonal from the feedline toward the termination.</string>
+    <string name="handbook_uhf_rhombic_scenarios">Fixed directional reception of UHF signals from a chosen bearing. For amateur transmission on 70 cm, choose the termination power rating and verify the match.</string>
+    <string name="handbook_uhf_rhombic_frequencies">The published band for these dimensions is 400–800 MHz, including the 70 cm amateur band.</string>
+    <string name="handbook_uhf_rhombic_advantages">A single flat array is easy to aim along its long diagonal. Termination reduces reflections from the far vertex and weakens the rear lobe.</string>
+    <string name="handbook_uhf_rhombic_drawbacks">The array and supports require a site over a metre wide. The resistor dissipates part of the input power, and gain varies substantially across the band.</string>
+    <string name="handbook_uhf_rhombic_pages">Volume 2, § 27.2, pp. 167–168, figs. 27.6–27.7\nVol. 2, § 29.3.12, pp. 226–227.</string>
+    <string name="handbook_uhf_rhombic_wikipedia">Wikipedia, “Rhombic antenna.” Rhombus geometry and the role of termination.</string>
+    <string name="handbook_uhf_rhombic_geometry">Top view. Each side is 1630 mm long. The acute and side angles are 50° and 130°. The arrow shows the main beam direction.</string>
+    <string name="handbook_uhf_rhombic_connections">Separate views of the two junctions. At left, X–X connects to the two feedline conductors. At right, the resistor bridges the branches at the far vertex.</string>
+    <string name="handbook_uhf_rhombic_feed">With a 470 Ω load, the reported input impedance is about 400 Ω. With a 300 Ω balanced line, the source reports an SWR of 2 or less across the band. With coax, use a broadband balanced interface with a suitable transformation ratio.</string>
+    <string name="handbook_uhf_rhombic_dimensions">At a 1630 mm side length and 50° acute angle, the diagonals are approximately 2.95 × 1.38 m. The four sides require 6.52 m of conductor before installation allowance.</string>
+    <string name="handbook_uhf_rhombic_spacing">The published gain curve reaches about 12 dB near 700 MHz and is appreciably lower at the band edges. The results apply to the stated geometry.</string>
+    <string name="handbook_uhf_rhombic_limits">Input impedance and radiation pattern depend on height, supports, and nearby objects. SWR indicates the match. Use measurements to verify beam direction and width.</string>
+    <string name="handbook_uhf_rhombic_practical">The book also describes a stacked version with 350 mm vertical spacing and 600 Ω terminations. It uses a different feed arrangement. The figures here apply to the single-tier rhombus.</string>
+    <string name="handbook_uhf_rhombic_step_one">Lay out the long axis along the intended bearing and mark the supports along the diagonals. Make two branches from four equal sides.</string>
+    <string name="handbook_uhf_rhombic_step_two">Fix the array in a horizontal plane. Connect the feedline at the near acute vertex and bridge both branch ends at the far vertex with the 470 Ω load.</string>
+    <string name="handbook_uhf_rhombic_step_three">Check the match at the operating frequencies and compare the signal level in both axial directions.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_title">Two stacked rhombics for UHF TV reception</string>
+    <string name="handbook_uhf_rhombic_tv_pair_artwork_description">Two horizontal wire rhombics on shared posts. The feeder joins the line halfway between the tiers.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_diagram_caption">Left shows the two conductors between the tiers. Dots mark the feeder taps at the midpoint. The break in the feeder line on the drawing indicates a crossing without contact. Each rhombic has its own termination at right.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_spacing">Stack two identical horizontal rhombics 800 mm apart. Align the long diagonals and point both terminated tips toward the transmitter.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_feed">Join the corresponding terminals on the two tiers with a parallel 500-ohm two-wire line. Keep its conductors uncrossed between tiers. Connect a 240–300-ohm balanced feeder to the midpoint of both conductors so that the two paths to the tiers are equal.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_loads">Each rhombic has its own resistor at the far tip. A termination value is unspecified for the pair spaced 800 mm apart. The 600-ohm value applies to a design spaced 350 mm apart, and 470 ohms to the single-tier example. Choose the terminations for the pair by modeling or measurement.</string>
+    <string name="handbook_uhf_rhombic_tv_pair_gain">A gain figure of 2.5 dB is quoted for the 800 mm spacing without a stated reference. Compare the pair with a single rhombic at the same frequency and under the same matching conditions to establish any improvement.</string>
+</resources>

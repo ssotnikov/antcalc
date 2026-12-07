@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_lazy_h_title">Lazy-H phased wire array</string>
+    <string name="handbook_hf_wire_lazy_h_search">lazy h lazy-h broadside collinear crossed phasing line</string>
+    <string name="handbook_hf_wire_lazy_h_summary">Two horizontal tiers with two half-wave elements each</string>
+    <string name="handbook_hf_wire_lazy_h_illustration_description">Two horizontal wire tiers between supports, a crossed line between their centers, and a matching stub with an outgoing feeder below.</string>
+    <string name="handbook_hf_wire_lazy_h_intro">The antenna consists of two horizontal tiers. Each tier has two collinear half-wave arms and is about one wavelength long overall. With roughly half-wave tier spacing, the crossed balanced line provides phasing in the single-band arrangement. Radiation adds in two directions normal to the plane of the array.</string>
+    <string name="handbook_hf_wire_lazy_h_scenarios">Fixed horizontally polarized HF communication in two opposite directions, where a wide and tall wire installation is practical.</string>
+    <string name="handbook_hf_wire_lazy_h_frequencies">Single-band dimensions are available for 10, 12, 15, 17 and 20 m. The multiband version is dimensioned for 15 m, with 10 and 20 m obtained by tuning the matching network. Check operation on 12 and 17 m by measurement.</string>
+    <string name="handbook_hf_wire_lazy_h_advantages">Two tiers narrow the main lobe in elevation. The wire installation provides gain without a rotating boom.</string>
+    <string name="handbook_hf_wire_lazy_h_drawbacks">The lower tier and phasing line need clearance. Phasing errors, antenna height and ground properties change elevation angle and matching. The array is especially large on 20 m.</string>
+    <string name="handbook_hf_wire_lazy_h_pages">Volume 1, § 13.4.3, pp. 233–235, figs. 13.12–13.15, table 13.2</string>
+    <string name="handbook_hf_wire_lazy_h_wikipedia">Wikipedia, “Antenna array”: array phasing and directivity</string>
+    <string name="handbook_hf_wire_lazy_h_an_sof">AN-SOF: 10 m Lazy-H diagram with a crossover and matching stub</string>
+    <string name="handbook_hf_wire_lazy_h_qst">QST: VHF Lazy-H example with a phasing-line diagram</string>
+    <string name="handbook_hf_wire_lazy_h_caption">Single-band installation. The two phasing-line conductors remain separate at the crossover. The feeder connects to taps on the shorted stub below the lower tier.</string>
+    <string name="handbook_hf_wire_lazy_h_geometry">The crossed line between tiers has no electrical contact at the crossover. A shorted quarter-wave stub is shown below the lower tier. The two dots mark feeder taps.</string>
+    <string name="handbook_hf_wire_lazy_h_center_feed_geometry">Center feeding. The straight inter-tier line is fed at its midpoint, about one electrical quarter wavelength from either tier.</string>
+    <string name="handbook_hf_wire_lazy_h_feed">In the crossed single-band design, a matched balanced feeder connects to taps on the shorted quarter-wave stub. In another variant, a tuned line connects directly to the lower tier. Feeding at the center of the straight inter-tier line excites both branches symmetrically. The example calculates about 45 ohms for this design; measure the installed impedance.</string>
+    <string name="handbook_hf_wire_lazy_h_formula">With roughly λ/2 tier separation, span and spacing are 10.20 and 5.30 m on 10 m, 13.60 and 7.10 m on 15 m, and 20.30 and 10.40 m on 20 m. These are single-band examples. The center-fed three-band version spans 12 m and has 7 m spacing.</string>
+    <string name="handbook_hf_wire_lazy_h_example">Reference gain at λ/2 spacing is 5.6 dBd. The tabulated values at 3λ/8 and 5λ/8 are 4.3 and 6.4 dBd. Recheck phasing and matching after changing separation.</string>
+    <string name="handbook_hf_wire_lazy_h_step_one">Choose the feed arrangement. Suspend two identical tiers at the intended separation.</string>
+    <string name="handbook_hf_wire_lazy_h_step_two">Build the inter-tier line. In the crossed version, use an insulator to keep the wires apart. Connect the chosen stub or feeder to its feedpoints.</string>
+    <string name="handbook_hf_wire_lazy_h_step_three">Route the feeder away at right angles to the array plane where possible. Check matching at the intended frequencies and repeat the measurement after securing the installation.</string>
+    <string name="handbook_hf_wire_lazy_h_limits">Bottom feeding through a tuned line can introduce phase differences between tiers and raise the main lobe. With a center-fed multiband design and tuner, assess VSWR and pattern on each band.</string>
+    <string name="handbook_hf_wire_lazy_h_practical">For a 50-ohm center feed, provide balancing and check current on the outside of the coax shield. Tuner settings alone do not establish that the tier currents are in phase.</string>
+</resources>

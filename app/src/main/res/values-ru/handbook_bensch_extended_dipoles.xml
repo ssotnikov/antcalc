@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_bensch_extended_dipoles_title">Удлиненные вибраторы Бенша (DL4KCJ)</string>
+    <string name="handbook_bensch_extended_dipoles_search">бенш dl4kcj dc8az удлиненный скомпенсированный петлевой вибратор рамка 70 см 418 90 160</string>
+    <string name="handbook_bensch_extended_dipoles_summary">Прямой вибратор с компенсацией и петлевой вариант на 70 см</string>
+    <string name="handbook_bensch_extended_dipoles_caption">Прямой вариант. Узкая петля под вводом относится к согласованию. Фидер 50 Ом подходит к центральному узлу отдельно.</string>
+    <string name="handbook_bensch_extended_dipoles_intro">Хельмут Бенш, DL4KCJ, описал прямой вибратор, удлиненный относительно полуволнового, и применил тот же принцип к рамке. У прямого варианта рост индуктивной составляющей компенсируется емкостью. Для прямоугольной рамки показано согласование отдельным четвертьволновым отрезком линии.</string>
+    <string name="handbook_bensch_extended_dipoles_scenarios">Прямой вариант подходит для экспериментов с удлиненным диполем и измерения входного импеданса. Рамочный вариант рассчитан на работу в 70-сантиметровом диапазоне. Обе конструкции требуют настройки в фактическом месте установки.</string>
+    <string name="handbook_bensch_extended_dipoles_frequencies">Для прямого варианта размеры заданы в долях длины волны и привязываются к выбранной частоте. Для рамки приведены размеры примера на 70 см. Рабочую полосу определяют по измеренному КСВ.</string>
+    <string name="handbook_bensch_extended_dipoles_advantages">Обе конструкции можно согласовать с фидером 50 Ом. У прямого вибратора один излучающий элемент, у рамки простой прямоугольный контур.</string>
+    <string name="handbook_bensch_extended_dipoles_drawbacks">Удлинение повышает реактивность прямого вибратора. Размеры шлейфа, емкость и окружающие предметы влияют на согласование. У рамки дополнительный отрезок 90 Ом должен иметь нужную электрическую длину.</string>
+    <string name="handbook_bensch_extended_dipoles_geometry">Прямой вариант. Два равных плеча, ввод в центре. Полуволновая согласующая петля дает преобразование импеданса 4:1. У ввода 50 Ом показан общий компенсирующий конденсатор Xc.</string>
+    <string name="handbook_bensch_extended_dipoles_feed">Для длины 0,60–0,65 λ приведена индуктивная составляющая порядка 200–300 Ом. Подбирайте емкость по импедансу, измеренному в той точке согласования, где она будет включена. Если перед компенсацией стоит узел 4:1, реактивность на его входе изменится.</string>
+    <string name="handbook_bensch_extended_dipoles_limits">Для прямого варианта приведена оценка выигрыша 0,5–1 дБ с зависимостью от размеров. Для рамки подписаны 4 dBd и преимущество 3 дБ относительно рамки периметром λ. Условия этих сравнений не детализированы. Результат конкретной установки проверяют измерением.</string>
+    <string name="handbook_bensch_extended_dipoles_practical">Прокладывайте фидер в стороне от излучающих проводников, закрепляйте у опоры и защищайте согласующий узел от влаги. Смотрите на R и X при настройке: минимум КСВ сам по себе не показывает, какой вклад дала компенсация.</string>
+    <string name="handbook_bensch_extended_dipoles_illustration_description">Два прямых плеча и узкая полуволновая петля у центра. Отдельный фидер уходит по опоре.</string>
+    <string name="handbook_bensch_extended_dipoles_pages">Том 1, § 10.7.2, с. 198, рис. 10.45–10.46</string>
+    <string name="handbook_bensch_extended_dipoles_publication">Хельмут Бенш (DL4KCJ). Kompensierter Extended Dipol. Funk, № 3, 1993, с. 50–60. Библиографическая ссылка</string>
+    <string name="handbook_bensch_extended_dipoles_example">Общая длина прямого вибратора — 0,60–0,65 λ, по 0,30–0,325 λ на плечо. Полуволновая петля имеет электрическую длину λ/2. Для кабеля физическую длину отрезка рассчитывают с его коэффициентом скорости.</string>
+    <string name="handbook_bensch_extended_dipoles_step_one">Для прямого варианта отмерьте равные плечи, установите согласующую петлю и подберите емкость в точке включения. Измерьте входной импеданс до и после компенсации.</string>
+    <string name="handbook_bensch_extended_dipoles_step_two">Для варианта на 70 см выдержите габариты рамки. Проверьте согласование с установленным четвертьволновым отрезком и фидером. Зафиксируйте кабель так, чтобы его перемещение не меняло КСВ заметно.</string>
+    <string name="handbook_bensch_extended_dipoles_wikipedia">Википедия, «Quarter-wave impedance transformer», расчет волнового сопротивления</string>
+    <string name="handbook_bensch_extended_dipoles_steer">Майкл Стир, Microwave and RF Design II, четвертьволновое согласование</string>
+    <string name="handbook_bensch_extended_dipoles_loop_title">Петлевой вибратор DL4KCJ на 70 см</string>
+    <string name="handbook_bensch_extended_dipoles_loop_illustration_description">Вытянутая замкнутая рамка с узлом питания около середины и фидером вдоль опоры.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_geometry">Геометрия рамки. Длинные стороны по 418 мм, короткие по 90 мм. A и B обозначают середины противоположных длинных сторон. Пунктир отмечает ось между ними.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_matching">Согласование рамочного варианта. Между фидером 50 Ом и входом около 160 Ом ставят отрезок линии с электрической длиной λ/4 и волновым сопротивлением около 90 Ом.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_dimensions">На иллюстрации показан один способ механического крепления. Периметр по размерам рамки — 1016 мм, приблизительно 1,5 λ для этого диапазона. Для согласующего отрезка √(50 × 160) ≈ 89,4 Ом. Его физическую длину выбирают по коэффициенту скорости линии.</string>
+    <string name="handbook_bensch_extended_dipoles_loop_detail">На исходном эскизе рядом с кривой тока есть отметка «18 = λ/20». В диапазоне 70 см λ/20 составляет около 35 мм. Для изготовления здесь указаны только однозначные габариты контура 418 × 90 мм. Точная механика ввода по этому эскизу не определяется.</string>
+</resources>

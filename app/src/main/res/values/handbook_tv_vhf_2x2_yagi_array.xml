@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_2x2_yagi_array_title">2 × 2 VHF television Yagi array</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_summary">Four Yagis arranged in two rows and two columns</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_search">VHF TV television Band III four bay two by two matrix 2x2 stacked side-by-side Yagi 240 ohms</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_illustration_description">Four identical Yagis form two rows of two. Feed branches from the four dipoles meet at the central junction.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_intro">Four identical horizontally polarized Yagis form two rows and two columns. All booms are parallel and point toward the transmitter. The two antennas in each column are connected in parallel, and the columns are connected in series. Four equal lines combine the signals in phase when terminal polarity is preserved.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_scenarios">Receiving weak VHF television from one direction when a narrower beam is needed in both azimuth and elevation. The array suits locations with room for a wide cross support.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_frequencies">The example uses VHF television Band III, 174–230 MHz. All four antennas are designed for the same channel or group of channels.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_advantages">Horizontal and vertical spacing can be selected independently. Two 120-ohm parallel columns connected in series give a nominal balanced input of 240 ohms.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_drawbacks">The wide support frame increases wind loading. Differences in spacing and branch length affect the pattern. Increasing spacing can increase sidelobes.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_pages">Volume 2, § 29.3.11, pp. 220–221, fig. 29.21</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_wikipedia">Wikipedia, “Antenna array”, general principles of feeding antenna arrays.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_geometry">View from the driven-element side. Units 1 and 2 form the lower row, with 3 and 4 above. A and C are the common feed terminals X₁ and X₂. B is the centre junction connecting the columns in series. Arrows mark the horizontal and vertical centre-to-centre spacings.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_feed">Use identical 240-ohm balanced lines for four 240-ohm inputs. Connect a₁ and a₃ to X₁, and b₂ and b₄ to X₂. The centre junction joins b₁, b₃, a₂ and a₄. A 75-ohm coaxial feed requires a matching balun for the common 240-ohm input.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_dimensions">The diagram specifies horizontal spacing greater than 0.75λ between dipole centres and a gap greater than λ/4 between adjacent dipole tips. Vertical row spacing is at least λ/2. Account for both horizontal conditions when sizing the support.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_spacing">At 200 MHz the wavelength is about 1.50 m. The dimensions to check against are 1.125 m horizontally between centres, 0.375 m between the nearest tips and 0.75 m between row centres. Obtain the individual Yagi dimensions from the chosen design.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_limits">The quoted dimensions describe the four-antenna arrangement. Verify gain, beamwidth and impedance for the chosen Yagis, supports and actual spacings.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_practical">Check the junctions against the unit numbers and a/b markings before attaching the dipoles. Mark both ends of each branch to preserve polarity during service.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_step_one">Mount four identical Yagis in a 2 × 2 rectangle. Check both horizontal dimensions and the vertical spacing. Align all booms in parallel.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_step_two">Number the positions and mark the corresponding terminals. Prepare four equal branches and make the three junctions shown in the diagram.</string>
+    <string name="handbook_tv_vhf_2x2_yagi_array_step_three">Connect the feed to X₁ and X₂. Check matching and compare reception with one antenna on several operating frequencies.</string>
+</resources>

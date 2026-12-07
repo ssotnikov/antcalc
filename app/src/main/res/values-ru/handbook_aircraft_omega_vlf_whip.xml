@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_omega_vlf_whip_title">Бортовая штыревая антенна OMEGA</string>
+    <string name="handbook_aircraft_omega_vlf_whip_search">омега сверхдлинные волны сдв историческая авиационная навигация активный штырь 10 14 кгц</string>
+    <string name="handbook_aircraft_omega_vlf_whip_summary">Активный вертикальный штырь для приема сверхдлинных волн</string>
+    <string name="handbook_aircraft_omega_vlf_whip_illustration_description">Вертикальный штырь закреплен на изоляторе в металлической панели. Под панелью находятся предусилитель и подключенный кабель.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_intro">Активный вертикальный штырь принимает электрическую составляющую поля наземных станций OMEGA. Короткий проводник соединен с высокоомным входом предусилителя рядом с основанием, металлическая обшивка служит опорой для сигнала. Самолетный приемник сравнивал фазы сигналов станций для определения положения.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_scenarios">Историческая дальняя радионавигация самолетов по сверхдлинноволновым станциям. Сеть OMEGA прекратила работу 30 сентября 1997 г.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_frequencies">Сверхдлинные волны (VLF). Исторический стандарт бортовых приемников OMEGA указывал диапазон 10,2–13,6 кГц.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_advantages">Короткий штырь и активный вход позволяли принимать сигналы при длине волны в десятки километров. Предусилитель у основания отделял высокоомный вход от емкости кабеля.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_drawbacks">Электрическая антенна чувствительна к помехам бортового оборудования и разрядам статического электричества, в том числе при полете в осадках.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_pages">Том 2, § 35.3.3, с. 342, подраздел «OMEGA»</string>
+    <string name="handbook_aircraft_omega_vlf_whip_wikipedia">Википедия, «Omega (navigation system)», принцип и история сети</string>
+    <string name="handbook_aircraft_omega_vlf_whip_catalog">Архив NASA, рис. 2–4, штырь и предусилители OMEGA/VLF</string>
+    <string name="handbook_aircraft_omega_vlf_whip_drawing">FAA AC 20-101C, историческое руководство OMEGA/VLF</string>
+    <string name="handbook_aircraft_omega_vlf_whip_faa">FAA, диапазон исторической аппаратуры и дата отключения OMEGA</string>
+    <string name="handbook_aircraft_omega_vlf_whip_caption">Условный стендовый образец штыревой антенны. Под металлической панелью видны предусилитель и коаксиальный вывод.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_geometry">Над панелью показан вертикальный штырь. Он проходит через изолированный ввод к предусилителю под панелью. Из блока выходит коаксиальная линия к приемнику.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_feed">Штырь подключен к высокоомному входу рядом с проходным изолятором. Выход предусилителя передает сигнал приемнику по коаксиалу. В одном из опубликованных вариантов по этому же кабелю подавалось питание предусилителя.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_formula">На 10,2 кГц длина волны в свободном пространстве около 29,4 км, а на 13,6 кГц — около 22,0 км. Размах длин волн показывает, насколько мал бортовой штырь по сравнению с длиной волны.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_example">Для приема важна совместная работа штыря, высокоомного входа и обшивки. Резонансный четвертьволновый штырь для этой задачи имел бы непрактичные размеры.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_one">В исторической схеме определяют, где находится высокоомный вход и как он соединен со штырем.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_two">По документации приемника прослеживают линию сигнала и способ питания предусилителя.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_step_three">Для музейного или учебного стенда приемную цепь можно изучать с помощью локального измерительного сигнала.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_limits">Карточка описывает историческое приемное оборудование и принцип активного штыря. Навигационная сеть выведена из эксплуатации.</string>
+    <string name="handbook_aircraft_omega_vlf_whip_practical">В аппаратуре OMEGA/VLF применялись также антенны магнитного поля. Их выбирали в том числе из-за меньшей чувствительности к помехам от статических разрядов на самолете.</string>
+</resources>

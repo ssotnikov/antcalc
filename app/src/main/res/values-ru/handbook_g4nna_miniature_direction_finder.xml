@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g4nna_miniature_direction_finder_title">Миниатюрный пеленгатор G4NNA на 145 МГц</string>
+    <string name="handbook_g4nna_miniature_direction_finder_summary">Две укороченные квадратные рамки с фазированным питанием</string>
+    <string name="handbook_g4nna_miniature_direction_finder_search">G4NNA Сеймур HB9CV миниатюрная рамка квадрат спортивная радиопеленгация 2 м 28.20</string>
+    <string name="handbook_g4nna_miniature_direction_finder_illustration_description">Две параллельные квадратные рамки, у каждой разрыв сверху и короткий разомкнутый шлейф. Внизу проходит фазовая линия.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_intro">Пеленгаторная антенна К. Дж. Сеймура, G4NNA, построена по принципу HB9CV. Два укороченных элемента согнуты в квадраты. Разомкнутые двухпроводные шлейфы на верхней стороне дают емкостную нагрузку. Снизу элементы соединяет перекрестная фазовая линия.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_scenarios">Поиск маяков на 2 м. Малая ширина рамок удобна на местности с кустарником. Направление максимума сверяют по известному передатчику перед первым пеленгом.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_frequencies">Рабочая частота примера 145 МГц. При раздельной настройке элементов переднюю рамку настраивают на 145 МГц, заднюю — на 135 МГц.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_advantages">Ширина полотна менее 200 мм. Подавление сигнала сзади помогает различать направления вперед и назад.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_drawbacks">Усиление ниже, чем у полноразмерной HB9CV. Согласование и направленность чувствительны к длине шлейфов и геометрии фазовой линии.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_pages">Том 2, § 28.4.2, с. 195–196, рис. 28.20.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_article">C. J. Seymour (G4NNA). VHF Direction Finding with a Miniaturized Beam Antenna. Radio Communication, октябрь 1983, с. 886–888.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_wikipedia">Википедия, «HB9CV-Antenne». Базовая схема двухэлементной направленной антенны.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_geometry">Передний квадрат слева, задний справа. В верхних разрывах видны незамкнутые концы шлейфов. Внизу фазовая линия соединяет гамма-узлы и перекрещена с изоляцией в месте пересечения. X1 и X2 ведут к блоку согласования.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_connections">Согласование между входом X1–X2 и коаксиалом 50 Ом. В двух индуктивно связанных контурах стоят подстроечные конденсаторы C1 и C2 по 10 пФ. Блок экранируют.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_feed">Двухпроводная фазовая линия рассчитана примерно на 150 Ом. При диаметре медных проводников 1,6 мм расстояние 3 мм указано между их осями. Эту пару размеров выбирают совместно, чтобы сохранить волновое сопротивление линии.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_dimensions">Сторона переднего квадрата 172 мм, заднего 183 мм. Разнос плоскостей по оси 370 мм. Для рамок используют медную проволоку диаметром 1,6 мм.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_spacing">В согласующем узле указаны две бифилярные обмотки по три витка эмалированного медного провода диаметром 0,9 мм. Диаметр намотки 10 мм, длина 14 мм.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_limits">Частота 135 МГц служит только для отдельной настройки задней рамки. После сборки КСВ проверяют на 145 МГц, а подавление сзади оценивают по отдельному измерению.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_practical">Настраивайте рамки при слабой связи с измерителем. При поиске близкого маяка ослабьте сигнал на входе приемника, чтобы перегрузка не скрыла разницу уровней при повороте антенны.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_one">Отсоедините рамки от фазовой линии и согласования. При слабой связи с измерителем настройте шлейфом переднюю рамку на 145 МГц, заднюю на 135 МГц.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_two">Подключите гамма-узлы, перекрестную линию и согласование. Поочередно подстройте C1 и C2 по минимуму КСВ на рабочей частоте 145 МГц.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_three">Проверьте прием вперед и назад на известном маяке. Сохраняйте поляризацию и положение кабеля при повторных измерениях.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_title">Пассивная автомобильная антенна Thuraya Cobham LPA7‑1405</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_search">thuraya cobham chelton lpa7 1405 lpa7-1.6l/1405 турайя плоская автомобильная антенна sma</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_summary">Направленная панель на крыше с одним боковым кабелем</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_illustration_description">Белая круглая Cobham LPA7‑1405 установлена горизонтально на крыше. Один кабель выходит сбоку и идет к вводу.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_intro">Cobham LPA7‑1.6L/1405 — пассивная направленная антенна связи Thuraya для автомобиля. Низкий круглый обтекатель крепят горизонтально, чтобы основной лепесток диаграммы был направлен вверх. Коаксиальный кабель выходит с боковой стороны корпуса между точками крепления.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_scenarios">Подключение совместимого терминала Thuraya на автомобиле в зоне, где спутник высоко над горизонтом. Для установленных горизонтально антенн этого семейства производитель приводит ориентир выше 45° по углу места.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_frequencies">Полоса 1,52–1,66 ГГц. Поляризация левая круговая. Паспорт описывает один пассивный тракт связи.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_advantages">Корпус высотой 21,8 мм почти не выступает над крышей. Для тракта связи указано типичное усиление 6,3 дБик. Один штатный кабель со штекером SMA упрощает подключение к совместимому оборудованию.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_drawbacks">При низком угле места спутник оказывается сбоку от основного луча. Груз на крыше может дополнительно закрывать обзор. При удлинении штатного кабеля растут потери до терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_beam_product">European Antennas, GA 1405‑2: паспорт, чертеж и боковой вывод кабеля</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_beam_install">Cobham, каталог Thuraya, с. 3: параметры модели, угол места и потери фидера</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_beam_datasheet">Chelton, каталог, с. 42: фотография корпуса и параметры модели</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_caption">Пример установки на крыше при открытом обзоре неба. Коаксиальный кабель выходит сбоку корпуса и проходит к герметичному вводу.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_geometry">Слева вид сверху с четырьмя крепежными отверстиями и одним боковым кабелем, справа — горизонтальное положение корпуса. Стрелка показывает направление оси основного луча.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_feed">Штатный коаксиальный кабель длиной 2,5 м заканчивается штекером SMA(M). Прокладывайте кабель с плавным изгибом у выхода и герметизируйте ввод по требованиям автомобиля.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_formula">Диаметр 132,6 мм, высота 21,8 мм, масса около 300 г. Четыре отверстия Ø4,5 мм расположены по окружности Ø110 мм.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_example">По паспорту ширина луча около 71,6° × 72,5°, КСВ меньше 1,5:1, допустимая мощность 20 Вт.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_step_one">Выберите ровный участок крыши с открытым обзором. Сверьте крепеж с чертежом GA 1405‑2 и проверьте, дотягивается ли кабель до терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_step_two">Закрепите корпус горизонтально и проложите кабель до терминала. Зафиксируйте кабель рядом с вводом и обеспечьте герметичность.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_step_three">Проверьте связь на открытом месте при подходящем угле места спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_limits">Ориентир по углу места относится к горизонтальному автомобильному монтажу. Для оценки работы на конкретном маршруте учитывайте рельеф, надстройки и положение спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1405_practical">При выборе переходника или удлинителя оцените суммарные потери линии на рабочей частоте. После установки проверьте, остался ли обзор неба свободным с обычным грузом на крыше.</string>
+</resources>

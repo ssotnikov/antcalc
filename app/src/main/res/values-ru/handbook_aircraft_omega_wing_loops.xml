@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_omega_wing_loops_title">Бортовая магнитная антенна OMEGA</string>
+    <string name="handbook_aircraft_omega_wing_loops_search">омега omega vlf снч магнитная рамочная антенна h поле крыло 10,2 11,33 13,6</string>
+    <string name="handbook_aircraft_omega_wing_loops_summary">Две приемные рамки под диэлектрической панелью крыла</string>
+    <string name="handbook_aircraft_omega_wing_loops_illustration_description">Частичный разрез крыла с двумя взаимно перпендикулярными рамками под снятой панелью.</string>
+    <string name="handbook_aircraft_omega_wing_loops_intro">Две приемные рамки воспринимают магнитную составляющую сигнала. В показанном исполнении рамки стоят вертикально под стеклопластиковой панелью крыла: одна вдоль размаха, другая вдоль хорды. При изменении курса вклад рамок меняется, поэтому приемник может использовать сигналы с двух направлений чувствительности.</string>
+    <string name="handbook_aircraft_omega_wing_loops_scenarios">Историческая дальняя навигация, в том числе над океаном. Бортовой приемник сравнивал фазы сигналов наземных станций OMEGA для определения линий положения.</string>
+    <string name="handbook_aircraft_omega_wing_loops_frequencies">Сверхдлинные волны (VLF). Общие навигационные частоты сети включали 10,2, 11⅓ и 13,6 кГц. Заявка рассматривает работу крыльевой антенны в области 10–14 кГц.</string>
+    <string name="handbook_aircraft_omega_wing_loops_advantages">Прием магнитного поля уменьшал чувствительность к импульсным помехам от электризации при осадках. Панель заподлицо сохраняла внешний профиль крыла.</string>
+    <string name="handbook_aircraft_omega_wing_loops_drawbacks">Токи в обшивке и бортовом оборудовании создают магнитные помехи. Сплошная металлическая обшивка ослабляет переменное магнитное поле внутри крыла. Поэтому для этой конструкции важны материал, положение и площадь панели.</string>
+    <string name="handbook_aircraft_omega_wing_loops_pages">Том 2, § 35.3.3, с. 342, подраздел «OMEGA», для сведений о системе и активном штыре</string>
+    <string name="handbook_aircraft_omega_wing_loops_wikipedia">Википедия, «Omega (navigation system)», принцип и история системы</string>
+    <string name="handbook_aircraft_omega_wing_loops_catalog">Патентная заявка GB2024522A, Aerofoil-Mounted Antenna, рис. 1 и 2, устройство крыльевой антенны</string>
+    <string name="handbook_aircraft_omega_wing_loops_drawing">ITU-R TF.768-3, приложение, общие и индивидуальные частоты станций OMEGA</string>
+    <string name="handbook_aircraft_omega_wing_loops_faa">Смитсоновский институт, архив системы OMEGA и сроки эксплуатации</string>
+    <string name="handbook_aircraft_omega_wing_loops_patent">Патент US4332032A, сравнение бортового приема электрического и магнитного поля</string>
+    <string name="handbook_aircraft_omega_wing_loops_caption">Условный разрез крыла по рис. 1 и 2 заявки GB2024522A. В штатном положении стеклопластиковая панель закрывает рамки заподлицо с обшивкой.</string>
+    <string name="handbook_aircraft_omega_wing_loops_geometry">Слева вид сверху: рамки видны с ребра и образуют крест в проекции. Справа разрез: одна рамка показана целиком, вторая видна с ребра, а обе подвешены под панелью. Пересечение на видах обозначает проекцию двух отдельных элементов.</string>
+    <string name="handbook_aircraft_omega_wing_loops_feed">Каждая рамка дает сигнал вдоль своей оси чувствительности. Способ сложения или выбора каналов определяется приемником. На рис. 1 и 2 заявки показано размещение рамок, а разводка и параметры входного тракта в этих видах не заданы.</string>
+    <string name="handbook_aircraft_omega_wing_loops_formula">На 10,2 кГц длина волны в свободном пространстве около 29,4 км, на 13,6 кГц — около 22,0 км. Рамки электрически малы.</string>
+    <string name="handbook_aircraft_omega_wing_loops_example">По схеме панель выходит за край рамок в обоих направлениях. Линейные размеры рамок на рис. 1 и 2 не указаны.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_one">На виде сверху найдите направления размаха и хорды крыла и сопоставьте их с плоскостями рамок.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_two">По разрезу проследите положение монтажной опоры и стеклопластиковой панели относительно обшивки.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_three">Оцените, как изменение направления прихода сигнала меняет проекцию магнитного поля на нормаль к каждой рамке.</string>
+    <string name="handbook_aircraft_omega_wing_loops_limits">Иллюстрация показывает испытанное крыльевое исполнение из заявки. Наземные передачи навигационной системы OMEGA завершились в сентябре 1997 года.</string>
+    <string name="handbook_aircraft_omega_wing_loops_practical">У других бортовых установок OMEGA встречались наружные рамочные блоки и активные антенны электрического поля. При сравнении магнитных вариантов учитывайте местные помехи и влияние обшивки.</string>
+</resources>

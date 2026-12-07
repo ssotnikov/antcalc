@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_hf_probe_747_title">Крыльевой КВ-зонд Boeing 747 Classic</string>
+    <string name="handbook_aircraft_hf_probe_747_search">боинг 747 classic 747-100 747-200 747-300 крыльевой зонд штырь кв антенна дальняя связь</string>
+    <string name="handbook_aircraft_hf_probe_747_summary">Короткий сужающийся излучатель, направленный назад от законцовки крыла</string>
+    <string name="handbook_aircraft_hf_probe_747_illustration_description">Сужающийся зонд выступает назад из законцовки крыла Boeing 747 Classic.</string>
+    <string name="handbook_aircraft_hf_probe_747_intro">На части самолетов Boeing 747 ранних серий антенну дальней КВ-связи выполняли в виде зонда на законцовке крыла. Его утолщенное основание плавно переходит в тонкий хвостовик, направленный назад. Зонд электрически короткий, а токи на металлических частях крыла и планера влияют на излучение всей установки.</string>
+    <string name="handbook_aircraft_hf_probe_747_scenarios">Связь экипажа с наземными станциями на дальних маршрутах, в том числе над океаном. КВ-сигнал может возвращаться к поверхности Земли после преломления в ионосфере, поэтому связь возможна за пределами прямой видимости.</string>
+    <string name="handbook_aircraft_hf_probe_747_frequencies">Авиационные системы КВ-связи такого класса охватывают примерно 2–30 МГц. Это диапазон аппаратуры с согласованием. Для связи используют назначенные каналы с учетом маршрута и условий распространения.</string>
+    <string name="handbook_aircraft_hf_probe_747_advantages">Короткий зонд закреплен за одно основание и обходится без длинного провода над фюзеляжем. Согласующее устройство находится рядом, под собственной крышкой доступа в законцовке.</string>
+    <string name="handbook_aircraft_hf_probe_747_drawbacks">На нижних частотах зонд составляет малую долю длины волны, поэтому согласование особенно важно. Крыло и фюзеляж влияют на диаграмму, а обледенение и повреждение выступающего элемента могут менять его характеристики.</string>
+    <string name="handbook_aircraft_hf_probe_747_pages">Том 2, § 35.3.3, с. 341, подраздел «КВ диапазон», об электрически коротких самолетных антеннах и влиянии планера</string>
+    <string name="handbook_aircraft_hf_probe_747_wikipedia">Википедия, «Skywave», связь через ионосферу</string>
+    <string name="handbook_aircraft_hf_probe_747_training_manual">SR Technics, Basic Maintenance Training Manual, рис. 88, схема крыльевого зонда Boeing 747</string>
+    <string name="handbook_aircraft_hf_probe_747_archive">Electronic Design, 19 июля 1969 г., размеры и ориентация раннего зонда</string>
+    <string name="handbook_aircraft_hf_probe_747_installation_photo">Aircraft Recognition Guide, фотография установленного зонда Boeing 747‑300</string>
+    <string name="handbook_aircraft_hf_probe_747_retrofit">ASB Avionics, документация переоборудования 747 Classic и сведения о крыльевых согласующих устройствах</string>
+    <string name="handbook_aircraft_hf_probe_747_caption">КВ-зонд выступает назад от законцовки. Согласующее устройство установлено внутри крыла рядом с основанием зонда.</string>
+    <string name="handbook_aircraft_hf_probe_747_geometry">Условный вид сверху. Зонд выходит из внешнего угла крыла и направлен к хвосту. Стрелка показывает направление к хвосту. Прямоугольник внутри законцовки обозначает согласующее устройство, точка у основания — ввод в зонд.</string>
+    <string name="handbook_aircraft_hf_probe_747_feed">От бортового приемопередатчика сигнал идет по коаксиальной линии к согласующему устройству в законцовке. Короткое соединение ведет от устройства к основанию зонда. При смене частоты согласующее устройство подстраивает вход антенной системы к линии.</string>
+    <string name="handbook_aircraft_hf_probe_747_formula">Для раннего исполнения опубликована длина около 1,52 м. Ширина сужается примерно с 18 см у основания до 2,5 см у конца.</string>
+    <string name="handbook_aircraft_hf_probe_747_example">На 10 МГц длина волны в свободном пространстве около 30 м. Зонд длиной 1,52 м составляет около 5 % длины волны. Это отношение описывает только геометрию.</string>
+    <string name="handbook_aircraft_hf_probe_747_step_one">На виде крыла найдите наружную законцовку и направление зонда относительно продольной оси самолета.</string>
+    <string name="handbook_aircraft_hf_probe_747_step_two">Проследите связь приемопередатчика с согласующим устройством и основанием зонда.</string>
+    <string name="handbook_aircraft_hf_probe_747_step_three">При сравнении установок учитывайте серию самолета, место установки и антенный блок.</string>
+    <string name="handbook_aircraft_hf_probe_747_limits">Расположение зондов и распределение между каналами зависели от исполнения самолета. Для расчета диаграммы и КПД нужны параметры всей установки, включая окружающие металлические части и результаты измерений.</string>
+    <string name="handbook_aircraft_hf_probe_747_practical">На некоторых 747 Classic крыльевые зонды заменяли антенной, встроенной в обтекатель перед килем. Такое переоборудование меняло расположение излучателя и согласующих устройств.</string>
+</resources>

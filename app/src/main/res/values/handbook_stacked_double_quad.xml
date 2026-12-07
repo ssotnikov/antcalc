@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_stacked_double_quad_title">Two-tier double quad for 2 metres</string>
+    <string name="handbook_stacked_double_quad_summary">Two tiers, each with a driven loop and a reflector</string>
+    <string name="handbook_stacked_double_quad_search">two tier stacked cubical quad double quad 2 metres 144 145 Rothammel 27.9</string>
+    <string name="handbook_stacked_double_quad_illustration_description">Two pairs of square loops on a mast. Twin conductors link the driven loops, with the feedline tapped at their midpoint.</string>
+    <string name="handbook_stacked_double_quad_intro">Each tier has two vertical square loops. The front loop is driven, and the rear loop is a passive reflector. A balanced line links the two driven loops and the feedline taps its midpoint.</string>
+    <string name="handbook_stacked_double_quad_scenarios">Directional communication and reception on 2 metres when a narrower elevation pattern is useful. Feeding the horizontal sides gives horizontal polarization.</string>
+    <string name="handbook_stacked_double_quad_frequencies">The 2-metre amateur band. The published example resonates at 144.5 MHz.</string>
+    <string name="handbook_stacked_double_quad_advantages">Stacking the tiers vertically narrows the elevation pattern. The reported gain is 7.5 dB relative to a half-wave dipole.</string>
+    <string name="handbook_stacked_double_quad_drawbacks">Four loops add height and load to the support. In-phase operation requires symmetric line sections and consistent tier alignment.</string>
+    <string name="handbook_stacked_double_quad_pages">Volume 2, § 27.3.2, p. 169, fig. 27.9</string>
+    <string name="handbook_stacked_double_quad_arrl">ARRL. The Radio Amateur’s VHF Manual. Fig. 9-35, mechanical layout of a two-element quad for 144 MHz.</string>
+    <string name="handbook_stacked_double_quad_wikipedia">Wikipedia, “Quad antenna.” Driven-loop and reflector arrangement.</string>
+    <string name="handbook_stacked_double_quad_geometry">A marks the driven loop and R the closed reflector. Their planes are 230 mm apart in each tier. The feed gap is on the bottom edge of the upper loop and the top edge of the lower loop.</string>
+    <string name="handbook_stacked_double_quad_connections">Feed junction detail. A 180 Ω two-wire line runs between the loop gaps. It is 990 mm long, with 495 mm from the midpoint to each loop. X–X is the balanced 240 Ω input.</string>
+    <string name="handbook_stacked_double_quad_feed">Connect a 240 Ω balanced line directly to X–X. With 75 Ω coax, the published arrangement uses a half-wave balun loop sized using the cable velocity factor.</string>
+    <string name="handbook_stacked_double_quad_dimensions">Driven-loop sides are 527 mm and reflector sides are 578 mm. For the inter-tier line, the conductor centre spacing is about 2.5 times the conductor diameter.</string>
+    <string name="handbook_stacked_double_quad_spacing">The 990 mm figure is the line length between feedpoints. With the mirrored loop placement shown, their centres are about 1.52 m apart vertically.</string>
+    <string name="handbook_stacked_double_quad_materials">The published example has an SWR below 1.2 across the 2-metre band. Narrowing the elevation pattern adds about 2.5 dB over a single tier.</string>
+    <string name="handbook_stacked_double_quad_limits">The figures apply to the example near 144.5 MHz. Metal mounting parts and feed imbalance can change the match and radiation pattern.</string>
+    <string name="handbook_stacked_double_quad_practical">Bring the feedline to the line midpoint and strain-relieve it on the support. Check that the reflectors are closed and each driven-loop terminal pair is isolated.</string>
+    <string name="handbook_stacked_double_quad_step_one">Make two driven loops and two closed reflectors. Mount them parallel, 230 mm apart in each tier.</string>
+    <string name="handbook_stacked_double_quad_step_two">Orient the driven loops with their feed gaps facing one another. Link the corresponding terminals and keep the two sections from X–X equal.</string>
+    <string name="handbook_stacked_double_quad_step_three">Aim the antenna toward the driven loops. Check the match and signal level at the operating frequency after installation.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst740_title">Активная мачтовая антенна Iridium Beam RST740</string>
+    <string name="handbook_satcom_iridium_beam_rst740_search">beam rst740 rst 740 aeroantenna at1621-20 iridium иридиум активная мачтовая морская судовая питание по коаксиалу</string>
+    <string name="handbook_satcom_iridium_beam_rst740_summary">Антенна Iridium для длинного коаксиального фидера</string>
+    <string name="handbook_satcom_iridium_beam_rst740_illustration_description">Белый обтекатель Beam RST740 установлен через втулку на верхушке трубчатой стойки судна.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_intro">Beam RST740 — активная мачтовая антенна для приема и передачи в сети Iridium. Электроника в антенной головке компенсирует часть потерь радиочастотной линии. Блок ввода питания рядом с терминалом подает постоянный ток к антенне по тому же коаксиальному кабелю, по которому идут радиосигналы.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_scenarios">Спутниковая связь на судне или наземном объекте, где антенну приходится выносить на мачту далеко от терминала Iridium. Beam указывает совместимые кабельные комплекты для трасс порядка 23–104 м.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_frequencies">Рабочая полоса приема и передачи 1616–1626,5 МГц. Это спутниковый L-диапазон Iridium.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_advantages">Активная головка рассчитана на кабельную трассу с заданными потерями, когда терминал расположен далеко от точки установки. По одному длинному кабелю передаются радиосигналы и питание.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_drawbacks">Требуются питание и совместимый кабельный комплект. Затухание длинного тракта должно попадать в установленный диапазон. Место установки по-прежнему должно обеспечивать обзор неба.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения судовых антенн.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_wikipedia">Википедия, «Bias tee»: передача питания и ВЧ по общему кабелю</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_product">Beam Communications, RST740: фотография, параметры и кабельные комплекты</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_install">Beam Communications, инструкция RST740, с. 2: монтаж и прокладка фидера</string>
+    <string name="handbook_satcom_iridium_beam_rst740_beam_datasheet">Beam Communications, паспорт RST740: габариты, частоты и потери кабеля</string>
+    <string name="handbook_satcom_iridium_beam_rst740_caption">Пример установки на судовой стойке. Кабель проходит внутри трубы и подключается под корпусом.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_geometry">Слева антенна и втулка на верхушке трубчатой стойки. Ось стойки смещена относительно центра обтекателя. Тонкая линия показывает кабель внутри трубы и его продолжение до блока ввода питания. Короткий кабель справа соединяет этот блок с терминалом. Линия снизу показывает питание.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_feed">На стороне антенны кабель подключается к гнезду TNC, на стороне блока ввода питания длинный кабель имеет соединение типа N. Тракт рассчитан на 50 Ом. Паспорт задает суммарное затухание кабельной трассы 11,5–13,5 дБ. В схеме монтажа указано питание 9–36 В постоянного тока, а в перечне характеристик на странице Beam указано 9–32 В. Сверяйте диапазон с маркировкой и документацией конкретного блока.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_formula">По паспорту высота корпуса около 209 мм, диаметр около 142 мм, масса около 0,51 кг. Крепление и трубу подбирают по монтажной документации.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_example">На частоте 1621 МГц длина волны в свободном пространстве около 185 мм. Габариты корпуса включают защитный обтекатель.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_one">Сопоставьте втулку на основании с верхним концом полой трубы.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_two">Проследите длинный коаксиальный тракт до блока ввода питания и короткий тракт до терминала.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_step_three">Проверьте выбранный кабельный комплект и требования к питанию по руководству Beam.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_limits">Допустимую длину определяет конкретный кабельный комплект, его потери и условия монтажа. Для морской установки руководство отдельно описывает защиту соединений и совместимость материалов опоры и адаптера.</string>
+    <string name="handbook_satcom_iridium_beam_rst740_practical">Одинаковая длина разных кабелей может дать разное затухание. Для RST740 при выборе трассы сверяют потери всего антенного кабельного тракта с паспортным диапазоном.</string>
+</resources>

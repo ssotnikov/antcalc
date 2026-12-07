@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vor_loc_title">Бортовая приемная антенна VOR/LOC</string>
+    <string name="handbook_aircraft_vor_loc_search">самолетная навигационная антенна ворт локалайзер курсовой маяк илс вор лок полупетлевые comant ci 120</string>
+    <string name="handbook_aircraft_vor_loc_summary">Два горизонтальных элемента по обе стороны киля</string>
+    <string name="handbook_aircraft_vor_loc_illustration_description">Две небольшие горизонтальные навигационные лопасти слева и справа на одной высоте киля самолета.</string>
+    <string name="handbook_aircraft_vor_loc_intro">Антенна принимает горизонтально поляризованные сигналы наземных маяков VOR и курсового канала системы посадки ILS. В описанном варианте два полупетлевых элемента установлены симметрично по обе стороны киля. В серийных лопастных комплектах излучатели закрыты обтекателями.</string>
+    <string name="handbook_aircraft_vor_loc_scenarios">Навигационный приемник VOR использует сигнал маяка для определения радиала. Канал LOC показывает боковое отклонение от оси посадочного курса. Оба сигнала может принимать один совместимый антенный комплект.</string>
+    <string name="handbook_aircraft_vor_loc_frequencies">VOR — 108,00–117,95 МГц. Курсовой маяк ILS (LOC) использует 108,10–111,95 МГц по выделенной сетке каналов. Некоторые комплекты, включая варианты Comant CI 120, дополнительно поддерживают глиссадный канал GS в отдельной полосе.</string>
+    <string name="handbook_aircraft_vor_loc_advantages">Два элемента по сторонам киля уменьшают зависимость приема от затенения одной стороной корпуса. Профиль обтекателей подходит для наружной установки на самолете.</string>
+    <string name="handbook_aircraft_vor_loc_drawbacks">Киль, стабилизатор и кабельные ветви влияют на симметрию приема. Изменение поляризации при крене и затенение конструкцией могут уменьшить уровень сигнала.</string>
+    <string name="handbook_aircraft_vor_loc_pages">Том 2, § 35.3.3, с. 342, «VOR/ILS курсовая»</string>
+    <string name="handbook_aircraft_vor_loc_wikipedia">Википедия, «VHF omnidirectional range», назначение бортового приемника</string>
+    <string name="handbook_aircraft_vor_loc_comant">Comant CI 120-200GS-LD, чертеж пары лопастей и объединителя</string>
+    <string name="handbook_aircraft_vor_loc_csobeech">CSOBeech, фотографии лопастной установки на самолете</string>
+    <string name="handbook_aircraft_vor_loc_faa">FAA Aeronautical Information Manual, VOR и курсовой канал ILS</string>
+    <string name="handbook_aircraft_vor_loc_caption">Показано лопастное исполнение на киле. Оба элемента расположены горизонтально, на одной высоте.</string>
+    <string name="handbook_aircraft_vor_loc_geometry">Вид сзади. В центре киль, по бокам два элемента с одинаковой ориентацией. Пунктир показывает две ветви внутри хвостовой части, они сходятся в штатном объединителе.</string>
+    <string name="handbook_aircraft_vor_loc_feed">В двухэлементном комплекте сигналы идут по парным линиям к согласованному объединителю. Выход подключают к входу навигационного приемника. Для комплектов с GS схема разделения или объединения полос зависит от модели.</string>
+    <string name="handbook_aircraft_vor_loc_formula">На 113 МГц свободнопространственная длина волны около 2,65 м, четверть волны около 0,66 м. Это опорные значения. Форма и размеры серийного элемента заданы изготовителем вместе с согласованием.</string>
+    <string name="handbook_aircraft_vor_loc_example">Пример Comant CI 120-200GS-LD: чертеж показывает два зеркальных лопастных элемента и отдельный объединитель. Допустимое исполнение проверяют по перечню изделий и документации конкретного борта.</string>
+    <string name="handbook_aircraft_vor_loc_step_one">По документации борта определяют применимый приемник, комплект антенн и поддерживаемые каналы.</string>
+    <string name="handbook_aircraft_vor_loc_step_two">По данным комплекта проверяют симметрию элементов, номера кабелей и тип объединителя.</string>
+    <string name="handbook_aircraft_vor_loc_step_three">После установки проверяют прием по установленной для оборудования процедуре.</string>
+    <string name="handbook_aircraft_vor_loc_limits">Макет показывает компоновку и принцип приема. Для реального монтажа действуют одобренные данные на самолет и выбранный комплект.</string>
+    <string name="handbook_aircraft_vor_loc_practical">Бортовые лопасти принимают сигнал маяка. Направленную систему передающих антенн курсового маяка устанавливают на аэродроме.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_wb0qh_collinear_title">WB0QH two-section vertical collinear for 2 m</string>
+    <string name="handbook_wb0qh_collinear_summary">Two 5λ/8 sections, a phasing stub and base matching</string>
+    <string name="handbook_wb0qh_collinear_search">WB0QH 2 m 145 MHz 5/8 5λ/8 collinear extended double Zepp vertical matching stub</string>
+    <string name="handbook_wb0qh_collinear_illustration_description">Two vertical sections aligned alongside a lattice tower. A sideways phasing stub joins them, with a matching section and coax at the base.</string>
+    <string name="handbook_wb0qh_collinear_intro">Two 5λ/8-class vertical sections share one axis. A sideways two-wire phasing stub joins them. A separate shorted transmission line at the base matches the antenna to the feeder.</string>
+    <string name="handbook_wb0qh_collinear_scenarios">Fixed communication with vertical polarization on 2 m. When mounting beside a lattice tower, consider the preferred coverage bearings because the metal support affects the pattern.</string>
+    <string name="handbook_wb0qh_collinear_frequencies">The 2 m amateur band. Use the geometry as a starting point and tune the intended segment with the feeder and mounting structure in place.</string>
+    <string name="handbook_wb0qh_collinear_advantages">The phasing stub brings the two sections’ currents into phase. The tap position on the lower line can be adjusted when matching the input to 50 Ω.</string>
+    <string name="handbook_wb0qh_collinear_drawbacks">The roughly 3.16 m assembly needs secure mounting and clearance for the sideways stub. The tower and the outside of the feed line can distort the omnidirectional pattern.</string>
+    <string name="handbook_wb0qh_collinear_pages">Volume 2, § 25.1.5, p. 113, fig. 25.11, WB0QH end-fed construction.</string>
+    <string name="handbook_wb0qh_collinear_wikipedia">Wikipedia, “Collinear antenna array,” the principle of vertical collinear arrays</string>
+    <string name="handbook_wb0qh_collinear_geometry">The two main sections are straight and collinear. The sideways phasing stub projects towards the lattice tower and stops short of it. The lower matching line is shorter than either main section. Dimensions are in millimeters.</string>
+    <string name="handbook_wb0qh_collinear_connections">Left, the phasing stub with a shorting link at its far end. Right, the matching line with two feed taps at the same height. Tap height is measured from the shorted end.</string>
+    <string name="handbook_wb0qh_collinear_feed">For 50 Ω, start with the taps 100–115 mm above the shorted end of the lower line. Use a balancing device with coax and secure it near the support. Adjust the final tap position by measuring SWR.</string>
+    <string name="handbook_wb0qh_collinear_dimensions">Two 1250 mm main sections of 13 mm tube. The axial gap is 25 mm and the drawing shows 415 mm clearance to the lattice support. The phasing stub extends 278 mm with 50 mm between branches. Its specified aluminum wire is 3–4 mm in diameter.</string>
+    <string name="handbook_wb0qh_collinear_spacing">The lower matching section is 490 mm long. The phasing-stub spacing and the gap between the vertical sections are separate dimensions.</string>
+    <string name="handbook_wb0qh_collinear_limits">Dimensions and tap positions describe the WB0QH 2 m build. Changing the tower, stand-off, or feed routing can alter the match and radiation pattern.</string>
+    <string name="handbook_wb0qh_collinear_practical">Make sure the phasing stub clears the tower even in wind. Secure the feeder so its weight does not load the feed taps.</string>
+    <string name="handbook_wb0qh_collinear_step_one">Align the main sections with the specified gap. Connect one branch of the phasing stub to each section, short the branches at their far end, and preserve clearance to the tower.</string>
+    <string name="handbook_wb0qh_collinear_step_two">Mount the lower matching line and make a reliable short at its base. Connect the taps and coax via a balancing device.</string>
+    <string name="handbook_wb0qh_collinear_step_three">Tune the taps for SWR with the final feed routing. Check SWR again after tightening, and evaluate coverage at the relevant bearings separately when needed.</string>
+</resources>

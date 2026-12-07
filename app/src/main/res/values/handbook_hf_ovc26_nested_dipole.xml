@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_ovc26_nested_dipole_title">OV C26 / DF4MR nested HF dipole</string>
+    <string name="handbook_hf_ovc26_nested_dipole_search">ov c26 ovc26 df4mr nested folded-back dipole 29.9 80 40 20 15 four band 1988</string>
+    <string name="handbook_hf_ovc26_nested_dipole_summary">Three wire pairs for 80, 40 and 20 m. The 40 m pair also serves 15 m</string>
+    <string name="handbook_hf_ovc26_nested_dipole_illustration_description">Two long wires on spreaders with outer returns, two inline insulators on opposite levels and two short arms on opposite sides of the center.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_caption">Vertical spacing is exaggerated for readability. The feeder takes one possible route away from the center assembly.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_intro">A four-band wire dipole with three pairs of arms. The outer ends of the 80 m pair fold back. The 40 m pair occupies the remaining sections on opposite levels. The shortest pair, for 20 m, fits between the levels.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_scenarios">A fixed antenna for a span of about 30 m. The common suspension and spreaders hold all three pairs; the short arms need no independent supports.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_frequencies">Separate pairs serve 80, 40 and 20 m (around 3.5, 7 and 14 MHz). The 40 m pair serves 15 m, around 21 MHz, in a three-half-wave mode.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_advantages">About 30 m of span while covering 80 m. All three pairs share one suspension and feed assembly.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_drawbacks">Coupling between the nested wires complicates tuning. Since 15 and 40 m share one pair, changing its length affects both bands. Moving the antenna can require retuning.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_pages">Volume 1, § 10.3.1, p. 190, fig. 10.31. OV C26 design with the same dimensions as DF4MR, 1988</string>
+    <string name="handbook_hf_ovc26_nested_dipole_geometry">Orange shows the 80 m pair with its two outer returns. Green identifies the 40 m pair, and blue the short 20 m arms. Two inline insulators sit on opposite levels: lower left and upper right. Rectangles show spreaders; thin lines show mechanical suspension, including the short arm ties.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_feed">The upper terminal connects the left 80 m arm and the right 40 and 20 m arms. The lower terminal connects the other three arms. The reference drawing shows the central assembly. Choose feeder and matching details based on measurements.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_example">The documented span is 29.9 m. The center is 15.0 m from the left edge. On the right, the upper inline insulator is 9.4 m from the center and 5.5 m from the outer edge.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_measurements">Each 20 m arm is 4.9 m. The upper and lower wires are 0.5 m apart. The right 20 m arm sits 0.2 m below the top wire. At a different site, the documented installation was extended to a span of 31.4 m.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_step_one">Form the long pair’s outer returns and fit the spreaders. Maintain the specified separation between the upper and lower levels.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_step_two">Separate the pairs with egg insulators at the two marked locations. Secure the short arms and wire the center terminals as shown.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_step_three">Hang the complete antenna at operating height. Measure VSWR on 80, 40 and 20 m, then separately on 15 m. Repeat the measurements after changing a wire length or the suspension.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_limits">The dimensions describe one installation. Bends, wire insulation, height and nearby objects affect resonance and usable bandwidth. Tuning the 40 m pair may require a compromise on 15 m.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_practical">Guys and spreaders hold the geometry. The inline insulators must maintain their gaps under tension, and both outer ends of the 20 m pair remain electrically open.</string>
+    <string name="handbook_hf_ovc26_nested_dipole_wikipedia">Wikipedia, “Dipole antenna,” harmonic operation</string>
+    <string name="handbook_hf_ovc26_nested_dipole_arrl">ARRL, “Antenna Here Is a Dipole,” 40 and 15 m operation and parallel feeding</string>
+</resources>

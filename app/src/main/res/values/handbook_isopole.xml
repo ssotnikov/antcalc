@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_isopole_title">ISOPOLE vertical for 2 m</string>
+    <string name="handbook_isopole_summary">Two 5λ/8 sections and two decoupling cones</string>
+    <string name="handbook_isopole_search">IsoPole ISOPOLE AEA 144 146 MHz two cones decoupling base vertical</string>
+    <string name="handbook_isopole_illustration_description">A vertical antenna with two downward-flaring sleeves and a feed line inside the support.</string>
+    <string name="handbook_isopole_intro">A center-fed vertical with two conical sleeves. The upper cone is part of the lower radiator assembly and the lower cone helps decouple the feed line and mast. Both flare downward.</string>
+    <string name="handbook_isopole_scenarios">Fixed vertical operation on 2 m, including local contacts and repeater access.</string>
+    <string name="handbook_isopole_frequencies">For the described 146 MHz setup, SWR stayed at or below 2 within ±4 MHz. Use the tuning chart for the actual production model.</string>
+    <string name="handbook_isopole_advantages">The two cones reduce the effect of mast and feed-line currents on the radiator. In the described design this keeps more of the radiation near the horizon.</string>
+    <string name="handbook_isopole_drawbacks">The sleeves, their placement and the center matching unit need careful assembly. Nearby structures can change the elevation pattern.</string>
+    <string name="handbook_isopole_pages">Volume 2, § 25.1.5, pp. 114–115, fig. 25.13</string>
+    <string name="handbook_isopole_wikipedia">Wikipedia, “Collinear antenna array,” vertical collinear arrays</string>
+    <string name="handbook_isopole_geometry">Side view. The upper radiator extends above the feed junction. Two coaxial cones sit below it with narrow upper ends and open lower rims.</string>
+    <string name="handbook_isopole_connections">Simplified center matching diagram. L and C mark the inductor and capacitor. Two decoupling sleeves surround the lower assembly.</string>
+    <string name="handbook_isopole_feed">Coax runs up the axis from below. An LC network at the center matches the radiator to the line. Use the documentation for the actual model for component values and physical dimensions.</string>
+    <string name="handbook_isopole_dimensions">The electrical starting point is two sections of about 5λ/8. The described radiating section totals about 1.28λ. Each decoupling cone is about a quarter wavelength.</string>
+    <string name="handbook_isopole_spacing">At 146 MHz, a free-space quarter wavelength is roughly 513 mm. This explains the electrical scale. The manufacturer chart gives the cone positions and installation dimensions.</string>
+    <string name="handbook_isopole_limits">SWR and geometry apply to the stated design. Pattern and gain depend on height, support and surroundings.</string>
+    <string name="handbook_isopole_practical">Before raising the antenna, check that the cones are secure and their wide edges clear the mast.</string>
+    <string name="handbook_isopole_step_one">Assemble the vertical sections and matching base using the manufacturer instructions.</string>
+    <string name="handbook_isopole_step_two">Fit both cones with their wide ends down, preserve their spacing and route the feeder through the support.</string>
+    <string name="handbook_isopole_step_three">Check SWR after installation. If the manual calls for it, adjust the two cone positions together.</string>
+    <string name="handbook_isopole_manual">AEA. IsoPole 144 assembly and tuning instructions</string>
+</resources>

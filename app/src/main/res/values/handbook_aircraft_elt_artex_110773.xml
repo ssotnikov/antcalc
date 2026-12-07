@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_elt_artex_110773_title">ARTEX 110‑773 emergency locator transmitter whip</string>
+    <string name="handbook_aircraft_elt_artex_110773_search">elt artex 110 773 110773 345 cospas sarsat aircraft rescue beacon 121 406 whip</string>
+    <string name="handbook_aircraft_elt_artex_110773_summary">One whip for satellite alerting and local homing</string>
+    <string name="handbook_aircraft_elt_artex_110773_illustration_description">An ARTEX 110‑773 antenna with a black base and a thin metal whip is mounted on the upper skin of a light airplane.</string>
+    <string name="handbook_aircraft_elt_artex_110773_intro">The ARTEX 110‑773 is a dual-band transmitting antenna for the ELT 345 aviation distress beacon. A thicker base and a thin vertical whip sit above the skin. A single coaxial cable carries both signals from the beacon.</string>
+    <string name="handbook_aircraft_elt_artex_110773_scenarios">If the beacon activates on impact or the crew activates it, the antenna transmits a digital alert via Cospas–Sarsat and a separate homing signal that helps rescuers pinpoint the aircraft.</string>
+    <string name="handbook_aircraft_elt_artex_110773_frequencies">406.040 MHz is the ELT 345 digital satellite alert frequency. 121.5 MHz is the local radio homing frequency. Both use a single vertical whip.</string>
+    <string name="handbook_aircraft_elt_artex_110773_advantages">Both signals use one connector and feed line. At 381 mm tall, the compact version fits installations with limited clearance.</string>
+    <string name="handbook_aircraft_elt_artex_110773_drawbacks">Performance depends on the mounting location, the conductive surface beneath the base and the feed line condition. The external whip and cable need to remain functional after crash loads.</string>
+    <string name="handbook_aircraft_elt_artex_110773_pages">Volume 2, § 35.3.3, pp. 341–342, airborne antennas and general fuselage installation context.</string>
+    <string name="handbook_aircraft_elt_artex_110773_wikipedia">Wikipedia, “Emergency position-indicating radio beacon”, aviation ELT section</string>
+    <string name="handbook_aircraft_elt_artex_110773_manufacturer_manual">ARTEX, ELT 345 manual, Figure 14: outline, base profile, and connection</string>
+    <string name="handbook_aircraft_elt_artex_110773_manufacturer_product">ACR Electronics, ELT 345: operating frequencies and shared RF output</string>
+    <string name="handbook_aircraft_elt_artex_110773_noaa_sarsat">NOAA SARSAT, 406 MHz emergency beacon applications</string>
+    <string name="handbook_aircraft_elt_artex_110773_faa_aip">FAA, Aeronautical Information Publication, GEN 3.6: satellite alerting and the local homing signal</string>
+    <string name="handbook_aircraft_elt_artex_110773_photo">Photograph of an ARTEX 110‑773 unit, external appearance</string>
+    <string name="handbook_aircraft_elt_artex_110773_caption">Illustrative external installation of the compact ARTEX 110‑773 whip. The coax runs beneath the skin.</string>
+    <string name="handbook_aircraft_elt_artex_110773_geometry">The base sits on the mounting surface. Below it a connector joins the whip to the feed line. The box on the right represents the beacon. The diagram shows the external shape and connection.</string>
+    <string name="handbook_aircraft_elt_artex_110773_feed">One coax connects the ELT 345 RF output to the antenna BNC connector. Conductive skin serves as the ground plane. For nonconductive skin, the manual provides for a separate ground plane where the installation requires one.</string>
+    <string name="handbook_aircraft_elt_artex_110773_formula">The 110‑773 outline drawing gives 381 mm from base to tip.</string>
+    <string name="handbook_aircraft_elt_artex_110773_example">A free-space quarter wavelength is about 617 mm at 121.5 MHz and 185 mm at 406.040 MHz. These are reference lengths for comparison with the installed whip height.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_one">Identify the compact 110‑773 whip and its connector below the mounting surface in the drawing.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_two">Trace the shared coaxial path between the antenna and beacon.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_three">Match satellite alerting to 406.040 MHz and local homing to 121.5 MHz.</string>
+    <string name="handbook_aircraft_elt_artex_110773_limits">The dimensions and appearance apply to the compact 110‑773. The ELT 345 also supports the longer A3‑06‑2892‑1 whip. Aircraft and beacon documentation govern a specific installation.</string>
+    <string name="handbook_aircraft_elt_artex_110773_practical">The two signals support different stages of the search. Satellites receive the digital distress alert, and the search team uses the homing signal during the final approach.</string>
+</resources>

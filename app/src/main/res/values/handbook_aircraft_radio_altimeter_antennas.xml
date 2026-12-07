@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_radio_altimeter_antennas_title">Airborne radar altimeter antennas</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_search">radar radio altimeter rad alt fmcw ra-4000e freeflight sensor systems s67-2002 9-1203-115-00 4.3 ghz belly</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_summary">Two low-profile belly antennas for transmission and reception of the ground echo</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_illustration_description">Two flat square radar-altimeter panels are secured in line on the lower fuselage skin.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_intro">In the FreeFlight RA‑4000e example, the altimeter unit connects to two identical low-profile antennas. The transmit antenna radiates downward and the receive antenna picks up the echo. The unit compares transmitted and received frequencies during the sweep to determine the echo delay and estimate height above the surface.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_scenarios">Measuring low height above land or water, especially during approach and flight close to the surface. The data can feed a display or other aircraft systems.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_frequencies">The aviation radar-altimeter band is 4.2–4.4 GHz. The RA‑4000e sweeps from 4.25 to 4.35 GHz, a 100 MHz span centred at 4.30 GHz.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_advantages">Separate antennas support concurrent continuous transmission and reception of a weak echo. The flat housings project only slightly above the skin.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_drawbacks">Direct leakage from the transmit antenna reduces isolation at the receiver. Protruding structures near the antennas and aircraft attitude affect the echo.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_pages">Volume 2, § 35.3.3, p. 341, radiation-pattern discussion, for the direction of RAD ALT antennas</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_wikipedia">Wikipedia, “Radar altimeter”, altitude measurement principle</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ra_4000e_manual">FreeFlight Systems, RA‑4000e archived manual, Fig. 5‑3 and § 6.3, in-line antenna installation</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ra_4000_manual">FreeFlight Systems, RA‑4000/RA‑4500 manual 84629 Rev J, dimensions and specifications</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_sensor_systems">Sensor Systems, S67‑2002, photograph and outline drawing</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_installation_photo">Southeast Aerospace, photograph of equipment with 9‑1203‑115‑00 antennas</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ntia">NTIA, 4200–4400 MHz band and radar-altimeter operation</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_caption">Illustrative installation on a light aircraft belly. Both antenna faces point downward, with the coaxial lines inside the fuselage.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_geometry">The nose is to the left. Two separate feed lines run from the altimeter unit to the belly antennas. With the RA‑4000e in-line installation, the transmit antenna is ahead of the receive antenna. The lower line is the surface, and the arrows show the signal reflecting toward the receive antenna.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_feed">The transmit and receive antennas connect to the TX and RX ports through separate coaxial lines. Positioning and feed-line requirements depend on the documentation for the specific system.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_formula">The nominal housing dimensions of antenna 9‑1203‑115‑00 are about 89 × 93 × 3.8 mm, according to the dimensions table.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_example">At 4.30 GHz the free-space wavelength is about 69.7 mm. For an ideal vertical echo, a 100 ns delay corresponds to roughly 15 m using h ≈ c × τ / 2.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_one">Locate the separate transmit and receive ports in the diagram and trace their lines to the two antennas.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_two">Use the installation drawing to relate the nose direction to the positions of the transmit and receive antennas.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_three">Compare the system’s frequency allocation with the sweep range in the altimeter specifications.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_limits">The delay calculation illustrates an ideal vertical echo. The actual measurement depends on the geometry of both antennas, the installation and the instrument’s signal path.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_practical">The identical antennas in the RA‑4000e installation take on different roles according to their connection to the TX and RX ports.</string>
+</resources>

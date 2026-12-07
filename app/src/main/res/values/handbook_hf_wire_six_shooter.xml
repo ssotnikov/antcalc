@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_six_shooter_title">Six-Shooter broadside wire array</string>
+    <string name="handbook_hf_wire_six_shooter_search">six-shooter six shooter six element broadside wire curtain phasing 240 ohm</string>
+    <string name="handbook_hf_wire_six_shooter_summary">Three half-wave sections per tier, fed at the lower center</string>
+    <string name="handbook_hf_wire_six_shooter_illustration_description">Two horizontal rows of three wire radiators, two crossovers between tiers and a separate balanced feeder at the center of the lower row.</string>
+    <string name="handbook_hf_wire_six_shooter_intro">Six horizontal half-wave sections form two rows of three. At each column boundary, a crossed line transfers excitation between tiers and brings the horizontal currents into phase. The fields add in two directions normal to the curtain. Polarization is horizontal.</string>
+    <string name="handbook_hf_wire_six_shooter_scenarios">Fixed directional HF communication in two opposing bearings where a wide suspension span is available. The side nulls can help suppress signals arriving along the curtain.</string>
+    <string name="handbook_hf_wire_six_shooter_frequencies">Choose dimensions for the intended HF band. At 29 MHz one reference half-wave section is about 4.95 m. The curtain becomes wider and taller at lower frequencies.</string>
+    <string name="handbook_hf_wire_six_shooter_advantages">Adding a third column to the four-element Lazy-H narrows the azimuth lobes. The reference design is quoted at up to 7 dBd.</string>
+    <string name="handbook_hf_wire_six_shooter_drawbacks">The wide curtain needs tall supports and clearance below the lower row. Crossover wiring errors change phasing, and asymmetrical feeder routing can distort the pattern.</string>
+    <string name="handbook_hf_wire_six_shooter_pages">Volume 1, § 13.4.7, pp. 238–239, equation 13.3 and fig. 13.21</string>
+    <string name="handbook_hf_wire_six_shooter_wikipedia">Wikipedia, “Antenna array”: broadside array principles</string>
+    <string name="handbook_hf_wire_six_shooter_carr">Joe Carr, Popular Communications: Type-II Six-Shooter diagram and variants</string>
+    <string name="handbook_hf_wire_six_shooter_caption">Three radiating sections occupy each of the two rows. Two narrow crossed lines connect neighboring sections on opposite tiers.</string>
+    <string name="handbook_hf_wire_six_shooter_geometry">Six horizontal sections form three columns. The two conductors at each crossover remain insulated from each other. The four outer ends stay open. The feed gap splits the lower middle section in half.</string>
+    <string name="handbook_hf_wire_six_shooter_feed">Connect a balanced feeder across the center gap of the lower middle section. The reference feedpoint resistance is about 240 ohms for the book geometry. With a 50-ohm feeder, choose matching and balancing based on the measured impedance.</string>
+    <string name="handbook_hf_wire_six_shooter_formula">The reference length is l₁ = 143.5 / f(MHz) m. In the diagram, tier spacing A equals l₁, while l denotes the physical length of a half-wave section after shortening. The crossover wire separation shown is 100 mm.</string>
+    <string name="handbook_hf_wire_six_shooter_example">At 29 MHz, l₁ and A are about 4.95 m. With three sections per row, the curtain is roughly 15 m wide. The recommended lower-tier clearance is at least λ/2 above ground, about 5.17 m at this frequency.</string>
+    <string name="handbook_hf_wire_six_shooter_step_one">Lay out three horizontal sections per tier. Leave all four outer ends open and support them through insulators.</string>
+    <string name="handbook_hf_wire_six_shooter_step_two">Build both crossovers according to the diagram and verify insulation between the conductors. Bring the feeder to the gap in the lower middle section.</string>
+    <string name="handbook_hf_wire_six_shooter_step_three">Check impedance and relative current phase at low power. After trimming, verify matching in the installed position.</string>
+    <string name="handbook_hf_wire_six_shooter_limits">The nominal 240 ohms and gain apply to the reference geometry. Other Six-Shooter designs can use different spacing, lengths and matching. A six-element Yagi, by comparison, uses parasitic elements on a boom to shape its pattern.</string>
+    <string name="handbook_hf_wire_six_shooter_practical">Before raising the curtain, continuity-test the crossovers. The upper middle section connects to both lower outer sections. Each half of the lower middle section connects to its respective upper outer section. This helps detect an accidental crossover short.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_loran_a_tail_cap_title">DC‑6B tail-cap LORAN‑A antenna</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_search">LORAN-A Loran A DC-6B Douglas fin tail cap antenna mesh screen 1850 1950 MF</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_summary">A receiving mesh electrode inside the dielectric fin cap</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_illustration_description">A partial cutaway of the fin cap reveals a conducting mesh beneath the light-colored shell and above the metal skin.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_intro">The receiving element is a conductive mesh inside the dielectric fin cap of a Douglas DC‑6B. The mesh is electrically isolated from the metal skin. The receiver uses the signal between the mesh and airframe. The design was developed to receive pulses from the LORAN‑A long-range navigation system.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_scenarios">Historical navigation on long routes, including ocean crossings. The airborne receiver measured the difference in arrival times of ground station pulses to establish a line of position.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_frequencies">Historical LORAN‑A channels were in the 1.75–1.95 MHz range. Common examples are 1.85 and 1.95 MHz. The selected channel set the reception frequency.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_advantages">The cap preserved the external fin contour. Locating the element near the top made use of the stronger local electric field at the edge of the metal skin.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_drawbacks">The pattern depends on the entire airframe. The documented DC‑6B showed a stronger response to horizontal polarization, while the desired signals were predominantly vertically polarized. This increased the contribution of atmospheric noise.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_pages">Volume 2, § 35.3.3, p. 342, LORAN‑A subsection, for system background and the rod version</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_wikipedia">Wikipedia, “LORAN”, system principle and history</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_catalog">J. V. N. Granger and J. T. Bolljahn, Aircraft Antennas, Fig. 3, DC‑6B antenna and measurements</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_drawing">J. V. N. Granger, Designing Flush Antennas, DC‑6B antenna locations</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_faa">Jon Proctor, archival photograph of a Douglas DC‑6B</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_caption">Illustrative cutaway of the fin cap. In service the mesh is enclosed by a dielectric shell that follows the fin contour.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_geometry">The upper outline is the dielectric shell. The hatched shape within it is the mesh electrode. Below it are the gap to the metal skin and the preselector at the base. The line from the preselector runs to the receiver inside the aircraft.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_feed">The documented installation places a preselector, a front-end frequency filter, at the base. Its characteristics and the mesh-to-airframe capacitance both affect the signal at the receiver input.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_formula">At 1.85 MHz the free-space wavelength is about 162 m. The documented dielectric cap was about 58 cm high.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_example">For the specific preselector, the published plot peaks near a 25 cm gap. The value applies to the installation studied.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_one">Identify the mesh electrode and the gap to the conductive skin in the installation drawing.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_two">Trace the electrode connection through the preselector to the airborne receiver.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_three">Compare sensitivity together with the measurement setup and the receiver front end.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_limits">This is a historical DC‑6B receiving installation. Its dimensions and measured sensitivity apply to the particular fin and input circuit.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_practical">An airborne horizontal-rod version also existed. The mesh in the tail cap is a separate implementation for the same navigation system.</string>
+</resources>

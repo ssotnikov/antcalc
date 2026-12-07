@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_franklin_broadcast_mast_title">Sectionalized Franklin broadcast mast</string>
+    <string name="handbook_franklin_broadcast_mast_summary">Two collinear half-wave sections with a center feed</string>
+    <string name="handbook_franklin_broadcast_mast_search">franklin collinear sectionalized mast anti-fading medium wave AM KFBK center-fed broadcast</string>
+    <string name="handbook_franklin_broadcast_mast_illustration_description">Two lattice masts in a field. On the nearer mast, the feedline rises to the insulated joint between the sections.</string>
+    <string name="handbook_franklin_broadcast_mast_intro">Two vertical sections are stacked one above the other and separated by structural insulators. In the center-fed version, a feedline runs up the lower section to the joint. The RF currents in the upper and lower sections are excited so their fields add near the horizon.</string>
+    <string name="handbook_franklin_broadcast_mast_pages">Volume 2, § 34.1.1, p. 325, sectionalization and high-angle radiation suppression</string>
+    <string name="handbook_franklin_broadcast_mast_wikipedia">Wikipedia, “Mast radiator”, sectionalized mast radiators.</string>
+    <string name="handbook_franklin_broadcast_mast_geometry">Left: mast with an insulated base and a feedline beside the lower section. Right: enlarged center gap. Insulators support the upper section and the matching network feeds both sides of the joint. The arrows show the same current direction at one instant in the idealized case.</string>
+    <string name="handbook_franklin_broadcast_mast_bbc">BBC Research Department, RD 1970/20, fig. 4(a), center-fed Franklin principle.</string>
+    <string name="handbook_franklin_broadcast_mast_broadcasting">Broadcasting, 14 June 1948, KFBK engineering report on mast insulation and sectionalization.</string>
+    <string name="handbook_franklin_broadcast_mast_archive">Broadcast Archive, photographs of KFBK, its central insulator and feedline.</string>
+    <string name="handbook_franklin_broadcast_mast_visit">Scott Fybush, visit with KFBK’s chief engineer, mast height and feed arrangement.</string>
+    <string name="handbook_franklin_broadcast_mast_station">iHeartMedia, KFBK station and the 1530 kHz frequency.</string>
+    <string name="handbook_franklin_broadcast_mast_scenarios">Medium-wave broadcasting where stronger ground wave and less high-angle radiation are desired. This can reduce fading when ground wave and ionospherically returned wave combine. At KFBK, two such masts form a separate directional system.</string>
+    <string name="handbook_franklin_broadcast_mast_frequencies">Medium-wave broadcasting. KFBK near Sacramento uses sectionalized masts at 1530 kHz. At that frequency the free-space wavelength is about 196 m.</string>
+    <string name="handbook_franklin_broadcast_mast_advantages">In-phase addition of the section fields concentrates more radiation near the horizon. The current distribution can be adjusted at the junction between the sections.</string>
+    <string name="handbook_franklin_broadcast_mast_drawbacks">The center insulators carry structural loads, while the feed and matching network sit high on the mast. Current phase and vertical pattern are sensitive to tuning. The surroundings and feedline can also affect measured performance.</string>
+    <string name="handbook_franklin_broadcast_mast_feed">At KFBK an open-wire line approaches the mast and rises on standoffs to a matching network at the midpoint. The drawing shows the connections to the two sections. Exact routing and matching components depend on the installation.</string>
+    <string name="handbook_franklin_broadcast_mast_limits">This card covers the center-fed sectionalized mast. Some sectionalized antennas use base feed and a phase-shifting network in the center joint. The drawing follows the KFBK principle, with schematic site details and feedline routing.</string>
+    <string name="handbook_franklin_broadcast_mast_practical">The insulated joint within each mast defines the vertical radiator. In a directional system, the phase relationship between entire masts shapes the horizontal pattern.</string>
+    <string name="handbook_franklin_broadcast_mast_formula">The idealized Franklin uses two sections of about 180 electrical degrees (λ/2). At 1530 kHz, a free-space half wavelength is about 98 m. These values describe the model and give a sense of scale.</string>
+    <string name="handbook_franklin_broadcast_mast_example">The published height of the KFBK masts is about 202 m. Electrical length depends on section geometry, input impedance and current distribution. Overall mast height alone does not determine the phase relationship.</string>
+    <string name="handbook_franklin_broadcast_mast_step_one">Determine section lengths, target currents and the desired vertical pattern.</string>
+    <string name="handbook_franklin_broadcast_mast_step_two">Design the insulated joint and feed arrangement for the mechanical loads and the feedline’s effect on the field.</string>
+    <string name="handbook_franklin_broadcast_mast_step_three">During tuning, check the section currents and phases. For a multi-mast system, verify the azimuth pattern separately.</string>
+</resources>

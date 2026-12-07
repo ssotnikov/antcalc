@@ -14,7 +14,7 @@
     <string name="handbook_corner_reflector_limits">The reference estimate at 90° and D near 0.33λ is about 10 dBi and 60 Ω. Actual values depend on the screens, conductors and mounting. Check gain and rear rejection independently of impedance match.</string>
     <string name="handbook_corner_reflector_practical">Here the angle is between passive panels. An angled planar dipole places its two driven arms at an angle, so its dimensions and feed arrangement differ.</string>
     <string name="handbook_corner_reflector_illustration_description">A vertical split dipole in front of two wire screens against the Kola Peninsula tundra.</string>
-    <string name="handbook_corner_reflector_pages">Vol. 2, § 26.2.3, pp. 136–139, Figs. 26.12–26.15, Table 26.1.</string>
+    <string name="handbook_corner_reflector_pages">Vol. 2, § 26.2.3, pp. 136–139, Figs. 26.12–26.15, Table 26.1. Volume 2, § 29.3.12, pp. 223, 225, fig. 29.25.</string>
     <string name="handbook_corner_reflector_wikipedia">Wikipedia, “Corner reflector antenna”, physical design</string>
     <string name="handbook_corner_reflector_patent">John D. Kraus, patent US2270314A, Corner reflector antenna</string>
     <string name="handbook_corner_reflector_dimensions">435 MHz example at 90°. The dipole axis is 228 mm from the seam, the dipole is about 290 mm long and each panel extends more than 460 mm from the seam. The screen dimension parallel to the dipole exceeds 420 mm and rod spacing is under 40 mm.</string>
@@ -23,4 +23,11 @@
     <string name="handbook_corner_reflector_step_one">Make two identical conductive panels. Join their inner edges, brace the opening and verify the angle with a template.</string>
     <string name="handbook_corner_reflector_step_two">Mount the dipole parallel to the seam on an insulating support, center it on the bisector and set the distance from the seam to its axis. Keep the feedline clear of the active rods.</string>
     <string name="handbook_corner_reflector_step_three">Measure SWR and impedance. Compare forward and rear signal levels at the same polarization. Repeat both checks after changing the angle or dipole position.</string>
+    <string name="handbook_corner_reflector_tv_title">TV version for 470–790 MHz</string>
+    <string name="handbook_corner_reflector_tv_artwork_description">Two wire mesh panels meet at an angle. A pair of triangular sheet-metal plates forms the dipole between them.</string>
+    <string name="handbook_corner_reflector_tv_diagram_caption">Left shows the reflector from the side. The dot marks the dipole on the angle bisector. Right shows the unfolded dipole. Dashed lines mark the fold axes and dots mark the feed terminals.</string>
+    <string name="handbook_corner_reflector_tv_reflector">At a 45° opening, each reflector panel extends at least 650 mm from the seam and measures at least 450 mm along it. The dipole runs parallel to the seam and sits on the angle bisector, 315 mm from the seam.</string>
+    <string name="handbook_corner_reflector_tv_dipole">The unfolded dipole spans 376 mm. Each triangular plate is 178 mm long and 153 mm high at its outer edge, with a 20 mm gap between the tips. Fold each plate along its longitudinal axis. The 45° shown at a plate tip defines its outline. The balanced feed terminals sit on either side of the gap.</string>
+    <string name="handbook_corner_reflector_tv_results">Indicative figures for the 45° version are a 240-ohm input, SWR below 3, gain of 9–12 dBd depending on frequency, and a front-to-back ratio above 24 dB. Use a broadband matching balun with a 75-ohm coaxial feed.</string>
+    <string name="handbook_corner_reflector_tv_alternate">At a 60° opening, each panel extends 500 mm from the seam and the dipole sits 248 mm from the seam on the angle bisector. Gain reaches 10 dBd in this version.</string>
 </resources>

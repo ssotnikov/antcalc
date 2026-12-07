@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_inmarsat_beam_isd720_title">Активная автомобильная антенна Inmarsat и GPS Beam ISD720</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_search">beam isd720 isd 720 инмарсат inmarsat gsps isatdock oceana gps автомобильная транспортная болтовая aeroantenna at1595-83</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_summary">Низкопрофильная антенна Inmarsat GSPS и GPS L1 с болтовым креплением</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_illustration_description">Белый купол с черным ребристым основанием на крыше автомобиля.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_intro">Beam ISD720 — компактная активная антенна для приема и передачи Inmarsat GSPS с отдельным приемным трактом GPS L1. Белый купол закрывает излучатель, под ним расположено черное ребристое основание. При сквозном монтаже резьбовая втулка удерживает антенну на крыше и служит вводом для обоих кабелей.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_scenarios">Связь с совместимой док-станцией Beam IsatDock или терминалом Oceana на автомобиле. Допускается стационарная установка на подходящей площадке с открытым обзором неба.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_frequencies">В основных полосах Inmarsat прием идет на 1525–1559 МГц, передача на 1626,5–1660,5 МГц. Центр тракта GPS L1 — 1575,42 МГц. Паспорт отдельно указывает расширенные полосы 1518–1525 МГц при приеме и 1668–1675 МГц при передаче. Доступность расширений зависит от оборудования и сервиса.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_advantages">Круговая диаграмма по азимуту позволяет менять курс без ручного наведения. Низкий корпус занимает мало места над крышей, сквозной ввод защищает кабели, а отдельный порт GPS упрощает подключение к совместимому терминалу.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_drawbacks">Для показанного монтажа нужно отверстие в крыше и доступ к ней изнутри. Надстройки и соседнее оборудование могут закрывать часть неба. Требуется сертифицированный Beam комплект для активных антенн.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_wikipedia">Википедия, «Inmarsat»: обзор спутниковых сервисов</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_product">Beam Communications, ISD720: фотографии и характеристики</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_install">Beam Communications, инструкция ISD720, с. 2: сквозное крепление и кабели</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_datasheet">Beam Communications, паспорт ISD720: полосы, разъемы и габариты</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_caption">Пример установки на крыше автомобиля. Два кабеля проходят через крепление под крышу.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_geometry">На схеме в разрезе видны корпус, монтажная втулка и крепеж под крышей. Две линии внутри втулки показывают проход коаксиальных кабелей Inmarsat и GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_feed">На основании два гнезда SMA: ISAT для Inmarsat и GPS для приема навигационного сигнала. Номинальное ВЧ-сопротивление — 50 Ом. В исполнении AT1595‑83 производитель указывает усилители приемного и передающего трактов Inmarsat и отдельный усилитель GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_formula">Габариты корпуса 146 × 146 × 75 мм, масса около 0,87 кг. Монтажное руководство задает отверстие диаметром 42 мм для варианта со сквозным креплением.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_example">Длина волны в свободном пространстве около 194 мм в центре основной полосы приема Inmarsat, 182 мм в центре полосы передачи и 190 мм на GPS L1.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_one">Выберите место с обзором неба, проверьте доступ под крышей и подготовьте отверстие по монтажной инструкции.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_two">Пропустите оба кабеля через крепление, установите уплотнительное кольцо и подключите кабели к гнездам ISAT и GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_three">Поставьте антенну на крышу, закрепите снизу шайбой и гайкой, загерметизируйте ввод по инструкции и проверьте связь и прием GPS на терминале.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_limits">Источник дает рабочий диапазон температур от −25 до +55 °C и требует выдерживать не менее 55 см между работающей передающей антенной и людьми для соответствия требованиям FCC, указанным в монтажной инструкции.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_practical">Промаркируйте оба кабеля до укладки. Проверьте герметичность со стороны салона и закрепите кабели так, чтобы вибрация и кромка отверстия не повредили оболочку или разъемы.</string>
+</resources>

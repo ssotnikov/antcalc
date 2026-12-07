@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_matched_three_band_dipole_title">Matched three-band dipole</string>
+    <string name="handbook_hf_matched_three_band_dipole_search">matched three-band dipole triband tapped open wire 40 20 10</string>
+    <string name="handbook_hf_matched_three_band_dipole_summary">Two arms and three pairs of taps for 40, 20 and 10 m</string>
+    <string name="handbook_hf_matched_three_band_dipole_illustration_description">Two horizontal wire arms, an open-ended two-wire section at the center and one coaxial feeder at the middle tap.</string>
+    <string name="handbook_hf_matched_three_band_dipole_caption">The illustration shows the 10 m hookup. Use the stated dimensions for construction. For 40 or 20 m, move the same coax to the corresponding pair of terminals.</string>
+    <string name="handbook_hf_matched_three_band_dipole_intro">A horizontal wire dipole with an open-ended two-wire line. To change band, connect the coaxial feeder to one of three pairs of terminals. On 20 and 10 m, the line section above the selected tap acts as a quarter-wave transformer.</string>
+    <string name="handbook_hf_matched_three_band_dipole_scenarios">Suitable for portable or fixed installations where the center can be lowered to move the coax connection. Suspend the arms symmetrically and make all three taps accessible.</string>
+    <string name="handbook_hf_matched_three_band_dipole_frequencies">40 m (around 7 MHz), 20 m (around 14 MHz) and 10 m (around 28 MHz). Check the VSWR minimum at the intended operating frequency.</string>
+    <string name="handbook_hf_matched_three_band_dipole_advantages">One pair of arms serves three bands. On the two higher bands, a section of the two-wire line provides matching.</string>
+    <string name="handbook_hf_matched_three_band_dipole_drawbacks">Changing bands requires access to the taps. On 20 and 10 m the pattern differs from a half-wave dipole. A direct coax connection can produce common-mode current on the outside of its shield.</string>
+    <string name="handbook_hf_matched_three_band_dipole_pages">Volume 1, § 10.2.3, p. 178, fig. 10.18</string>
+    <string name="handbook_hf_matched_three_band_dipole_wikipedia">Wikipedia, “Quarter-wave impedance transformer,” matching principle</string>
+    <string name="handbook_hf_matched_three_band_dipole_butler">Lloyd Butler, VK5BR, “Merits of Open Wire Lines,” open-wire construction and insulating spacers</string>
+    <string name="handbook_hf_matched_three_band_dipole_geometry">A–A is for 40 m, B–B for 10 m and C–C for 20 m. The diagonal cable shows the 10 m coax hookup. The two lower ends remain separate.</string>
+    <string name="handbook_hf_matched_three_band_dipole_feed">Connect the center conductor to one terminal of the selected pair and the shield to the other. On 40 m the feeder connects directly to the arms at A–A. On 10 m, B–B is approximately halfway down the line. On 20 m, C–C is near its open end.</string>
+    <string name="handbook_hf_matched_three_band_dipole_example">Arms 10.10 m each, total span 20.20 m. The two-wire line is 5.20 m long. The starting position of B–B is about 2.50 m below A–A.</string>
+    <string name="handbook_hf_matched_three_band_dipole_line">The line is intended for 500–600 ohms. The example uses 1.5 mm wires approximately 70 mm apart. A–A on 40 m and C–C on 20 m are reported at about 60 ohms.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_one">Hang the two arms. Connect each arm to its own line conductor and use insulating spacers to maintain the separation.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_two">Start on 10 m. Move both B–B contacts together to find the VSWR minimum at the intended frequency.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_three">Repeat the measurement on 20 m near the lower end, mark C–C and verify 40 m with the feed at A–A.</string>
+    <string name="handbook_hf_matched_three_band_dipole_limits">The span is about half a wavelength on 40 m, one wavelength on 20 m and two wavelengths on 10 m. On 10 m the idealized pattern has a broadside null. Height and surroundings affect the actual directions and depths of the nulls.</string>
+    <string name="handbook_hf_matched_three_band_dipole_practical">Check VSWR after final installation. If rerouting the coax changes readings substantially, check for common-mode current. A feedpoint current choke can be evaluated by repeating the measurement.</string>
+</resources>

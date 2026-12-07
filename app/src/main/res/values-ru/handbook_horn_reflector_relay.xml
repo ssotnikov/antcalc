@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_horn_reflector_relay_title">Рупорно-параболическая антенна</string>
+    <string name="handbook_horn_reflector_relay_search">рупорная параболическая антенна Хогга Хогг радиорелейная линия СВЧ Bell KS-15676</string>
+    <string name="handbook_horn_reflector_relay_summary">Рупор и смещенный параболический отражатель в общем корпусе</string>
+    <string name="handbook_horn_reflector_relay_illustration_description">Рупорно-параболическая антенна на крыше, с вертикальным защитным окном и волноводом снизу.</string>
+    <string name="handbook_horn_reflector_relay_intro">Расширяющийся рупор освещает внеосевой сегмент параболоида. Отражатель направляет энергию через боковой раскрыв. Рупор и отражатель заключены в общий корпус, а волновод и облучатель находятся вне выходного пучка.</string>
+    <string name="handbook_horn_reflector_relay_scenarios">Стационарные радиорелейные линии прямой видимости. Высокая направленность помогает развязать соседние трассы, если их азимуты различаются. Для приема антенна работает по тому же принципу, с обратным ходом волн.</string>
+    <string name="handbook_horn_reflector_relay_frequencies">СВЧ. Bell System применяла семейство KS-15676 на радиорелейных линиях диапазонов 4, 6 и 11 ГГц. Это диапазоны конкретного семейства, с соответствующими волноводными трактами.</string>
+    <string name="handbook_horn_reflector_relay_advantages">Свободный от затенения раскрыв, высокое усиление, низкие боковые лепестки и хорошее подавление обратного излучения. Общее исполнение подходит для широкой полосы, если ее поддерживает волноводный тракт.</string>
+    <string name="handbook_horn_reflector_relay_drawbacks">Массивный корпус требует прочной опоры. Узкий луч чувствителен к ошибкам наведения. Защитное окно может отражать часть энергии, поэтому согласование проверяют с установленным окном.</string>
+    <string name="handbook_horn_reflector_relay_pages">Том 2, § 34.2.2, с. 333, рис. 34.6в на с. 330</string>
+    <string name="handbook_horn_reflector_relay_wikipedia">Википедия, «Horn antenna», раздел Horn-reflector antenna</string>
+    <string name="handbook_horn_reflector_relay_bell">Bell System Practices 402-421-201, устройство и монтаж KS-15676</string>
+    <string name="handbook_horn_reflector_relay_photo">В. Меньков, фотография крышной установки в Сиэтле</string>
+    <string name="handbook_horn_reflector_relay_labs">Bell Labs, исследование отражений от защитного окна</string>
+    <string name="handbook_horn_reflector_relay_caption">Показано крышное исполнение по типу Bell System KS-15676. Волновод подходит снизу, а главный луч выходит через вертикальное защитное окно.</string>
+    <string name="handbook_horn_reflector_relay_geometry">Боковой разрез. Снизу волновод расширяется в рупор. Точка отмечает фокус параболоида, дуга показывает рабочий сегмент, три стрелки выходят параллельно через окно слева. Лучи даны в приближении геометрической оптики.</string>
+    <string name="handbook_horn_reflector_relay_feed">В KS-15676 излучатель соединяется с волноводом снизу через фланец. На выходе корпуса стоит радиопрозрачное окно. Поляризацию задают подводящий тракт и его возбуждение.</string>
+    <string name="handbook_horn_reflector_relay_formula">На 6 ГГц длина волны в свободном пространстве около 50 мм. Усиление зависит от эффективной площади раскрыва Aₑ: G = 4πAₑ/λ² в линейных единицах. Эффективная площадь учитывает качество облучения и потери.</string>
+    <string name="handbook_horn_reflector_relay_example">Монтажное руководство Bell System приводит для антенны на транспортной раме габариты около 6,05 × 3,51 × 2,34 м и массу около 1,59 т. Это параметры узла с рамой.</string>
+    <string name="handbook_horn_reflector_relay_step_one">Выбирают диапазон, поляризацию и волноводный тракт под требования линии.</string>
+    <string name="handbook_horn_reflector_relay_step_two">Проверяют опору, ориентацию раскрыва, состояние окна и герметичность фланцев.</string>
+    <string name="handbook_horn_reflector_relay_step_three">Наводят антенну по уровню сигнала и проверяют согласование на рабочих частотах с закрытым окном.</string>
+    <string name="handbook_horn_reflector_relay_limits">Оценка по площади раскрыва дает усиление в направлении максимума. Уровень боковых лепестков, развязку поляризаций и вклад окна проверяют моделированием или измерением.</string>
+    <string name="handbook_horn_reflector_relay_practical">На монтажных фотографиях волновод идет вдоль опоры, а сам рупор находится под отражателем. Снаружи видны защитное окно и корпус. Положение отражателя внутри показано на разрезе.</string>
+</resources>

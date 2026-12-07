@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_distributed_helix_80m_title">80 m mobile helical whip</string>
+    <string name="handbook_mobile_distributed_helix_80m_summary">Shortened HF radiator with alternating winding sections</string>
+    <string name="handbook_mobile_distributed_helix_80m_search">80 m mobile HF helical whip alternating pitch distributed loading 28.10</string>
+    <string name="handbook_mobile_distributed_helix_80m_illustration_description">A vertical plastic tube with alternating closely and widely spaced turns on a vehicle roof.</string>
+    <string name="handbook_mobile_distributed_helix_80m_intro">A shortened mobile antenna for the 80-metre band. One continuous copper wire is wound on a constant-diameter plastic tube. Closely wound groups alternate with widely spaced turns across the wound length.</string>
+    <string name="handbook_mobile_distributed_helix_80m_scenarios">Mobile receiving and transmitting on 80 metres. Mount the radiator vertically on a metal part of the vehicle with a reliable RF connection from the feedline shield to the body. Tune it in its final mounting position.</string>
+    <string name="handbook_mobile_distributed_helix_80m_frequencies">The 80-metre amateur band. Adjust resonance to the intended operating frequency.</string>
+    <string name="handbook_mobile_distributed_helix_80m_advantages">The radiator is under two metres long and can be made from plastic pipe and enamelled wire. Loading is distributed along the winding.</string>
+    <string name="handbook_mobile_distributed_helix_80m_drawbacks">The radiator is very short for 80 metres. Losses in the winding and vehicle RF return can reduce efficiency substantially. Moving the mount may require retuning.</string>
+    <string name="handbook_mobile_distributed_helix_80m_pages">Volume 2, § 28.2, pp. 189–190, fig. 28.10.</string>
+    <string name="handbook_mobile_distributed_helix_80m_wikipedia">Wikipedia, “Helical antenna.” Mobile HF helicals.</string>
+    <string name="handbook_mobile_distributed_helix_80m_geometry">The base is at left and the tip at right. The 30 mm diameter tube is 1850 mm long. The bottom 250 mm is clear of turns, and the winding occupies the top 1600 mm. The repeat count is schematic.</string>
+    <string name="handbook_mobile_distributed_helix_80m_connections">Winding detail. The 50 mm sparse section has a pitch of 25 mm and sits between dense zones labelled 25 mm wide. The callout gives 14 turns per dense group.</string>
+    <string name="handbook_mobile_distributed_helix_80m_feed">Bring the lower winding lead to the insulated feedthrough. Connect the coax shield to the vehicle body and match the measured input impedance after setting resonance.</string>
+    <string name="handbook_mobile_distributed_helix_80m_dimensions">The published example specifies 37 m of enamelled copper wire, 0.6–0.8 mm in diameter. A polyethylene pipe of the appropriate diameter can serve as the former.</string>
+    <string name="handbook_mobile_distributed_helix_80m_spacing">Fourteen touching turns of 0.6–0.8 mm wire occupy about 8–11 mm. The drawing allows 25 mm for the dense zone without specifying the exact position of the turns within it. Treat the published figures as starting dimensions and check resonance by measurement.</string>
+    <string name="handbook_mobile_distributed_helix_80m_limits">The description gives no numerical efficiency or bandwidth for this design. A low SWR indicates a match to the feedline. SWR alone cannot establish efficiency.</string>
+    <string name="handbook_mobile_distributed_helix_80m_practical">Check resonance with the antenna and feedline installed. The measured values apply to that vehicle and mounting position.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_one">Mark the tube, leaving the bottom section clear. Wind one continuous wire, alternating dense groups with widely spaced turns. Leave extra wire at the tip.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_two">Install the antenna on the vehicle and measure resonance. If necessary, trim the wire at the tip in small steps and measure again.</string>
+    <string name="handbook_mobile_distributed_helix_80m_step_three">Secure the winding and check SWR in the intended part of the band. Repeat the measurements after changing the mounting position.</string>
+</resources>

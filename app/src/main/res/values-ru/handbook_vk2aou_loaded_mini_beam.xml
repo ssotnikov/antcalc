@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2aou_loaded_mini_beam_title">Укороченная направленная антенна VK2AOU</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_search">VK2AOU mini-beam миниатюрная мини-бим Ханс Рукерт Hans Ruckert 20 м center-loaded Yagi</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_summary">Три элемента с центральными катушками на 20 м</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_intro">Трехэлементная направленная антенна Ханса Рукерта, VK2AOU, на 20 м. Директор, активный вибратор и рефлектор состоят из двух трубчатых плеч с удлиняющей катушкой посередине. Отдельная катушка связи передает энергию от фидера к вибратору.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_scenarios">Для стационарной направленной связи на 20 м, когда длину элементов требуется уменьшить. Расстояния между элементами и место для поворота траверсы по-прежнему учитывают при выборе опоры.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_frequencies">20 м, область 14 МГц. Частоты настройки отдельных элементов ниже приведены для двух разных условий. Рабочую полосу по КСВ определяют после сборки и подъема.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_advantages">Катушки позволяют уменьшить длину трубчатых элементов. Настройку можно корректировать изменением межвиткового шага. Индуктивная связь дает возможность подобрать согласование фидера.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_drawbacks">Укорочение с катушками увеличивает потери и обычно сужает рабочую полосу. Влага, соседние проводящие детали и близость земли влияют на настройку. Для трех катушек важно сохранять геометрию витков после регулировки.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_illustration_description">Три параллельных укороченных элемента на деревянной траверсе. Посередине каждого элемента видна катушка. Коаксиал подходит к среднему элементу.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_geometry">Вид сверху. Передний элемент — директор Lᴅ, средний — вибратор Lₛ, задний — рефлектор Lᵣ. Катушки Lᴅ, Lₛ и Lᵣ включены последовательно между плечами. Lₖ электрически отделена от Lₛ и связана с ней магнитным полем. Трубки закрепляют на траверсе через изоляцию.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_feed">Коаксиальный фидер подключают к катушке связи Lₖ. Исходная намотка дана для фидера 60–70 Ом. При другом волновом сопротивлении число витков и положение катушки связи подбирают по измерению КСВ. В одном из вариантов реактивность компенсируют последовательным переменным конденсатором с максимальной емкостью около 100 пФ.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_dimensions_one">От директора до вибратора 1,53 м, от вибратора до рефлектора 2,75 м. Ориентировочная длина деревянной траверсы 4,30 м. Для трубчатых элементов указан диаметр 20–40 мм.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_dimensions_two">Размеры катушек ниже даны как число витков, длина намотки и диаметр. Катушка связи Lₖ — 3 витка, длина намотки 50 мм, диаметр 100 мм. Ее свободно размещают поверх Lₛ. Для удлиняющих катушек указан алюминиевый или медный провод диаметром от 3 мм, для катушки связи — медный того же минимального диаметра.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_table_title">Элементы и катушки</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_limits">Частоты из схемы и поправки для предварительной настройки относятся к разным условиям измерения. В описании заниженный набор приведен для установки примерно в 1,8 м над хорошо проводящим грунтом. Над другим грунтом величина сдвига меняется.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_practical">У Рукерта есть также трехдиапазонная направленная антенна, в которой работают отдельные резонансные цепи разных диапазонов. В приведенной здесь однодиапазонной конструкции три удлиняющие катушки настраивают элементы на 20 м.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_pages">Том 1, § 17.1, с. 287–289, рис. 17.2–17.4</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_one">Закрепите трубки на изоляторах и включите центральную катушку последовательно в каждый элемент. Сохраняйте одинаковую длину двух плеч каждого элемента.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_two">При предварительной настройке измеряйте резонанс каждого элемента отдельно. Если элементы уже установлены на траверсе, временно замкните катушки двух соседних элементов по описанной методике. Для короткой установки у земли используйте соответствующий набор исходных частот.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_three">Подключите фидер через Lₖ. После подъема измерьте КСВ и при необходимости уточните связь и настройку. Для оценки подавления тыла сравните отклик при повороте на 180°.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_wikipedia">Википедия, «Yagi–Uda antenna». Роли директора и рефлектора</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_article">Ханс Рукерт, VK2AOU. «Can We Tune a Beam Correctly Near the Ground?», Amateur Radio, февраль 1957. Фотографии и настройка трехэлементной антенны</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_triband">Ханс Рукерт, VK2AOU. Amateur Radio, 1958. Опыты с центральной индуктивной нагрузкой и развитие трехдиапазонной антенны</string>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_header">
+        <item>Параметр</item>
+        <item>Директор</item>
+        <item>Вибратор</item>
+        <item>Рефлектор</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_arm">
+        <item>Одно плечо, м</item>
+        <item>3,10</item>
+        <item>3,40</item>
+        <item>3,65</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_turns">
+        <item>Витки</item>
+        <item>9</item>
+        <item>11</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_coil_length">
+        <item>Длина намотки, мм</item>
+        <item>65</item>
+        <item>80</item>
+        <item>75</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_coil_diameter">
+        <item>Диаметр намотки, мм</item>
+        <item>60</item>
+        <item>60</item>
+        <item>60</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_resonance">
+        <item>Резонанс, МГц</item>
+        <item>15,50</item>
+        <item>14,15</item>
+        <item>13,65</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_ground">
+        <item>У земли, МГц</item>
+        <item>15,20</item>
+        <item>13,90</item>
+        <item>13,40</item>
+    </string-array>
+</resources>

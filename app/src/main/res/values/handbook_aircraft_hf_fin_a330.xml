@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_hf_fin_a330_title">Airbus A330 fin leading-edge HF antenna</string>
+    <string name="handbook_aircraft_hf_fin_a330_search">airbus a330 hf fin leading edge vertical stabilizer airframe shunt antenna exciter plate dual coupler</string>
+    <string name="handbook_aircraft_hf_fin_a330_summary">A shared shunt antenna for two HF radios</string>
+    <string name="handbook_aircraft_hf_fin_a330_illustration_description">An illustrative cutaway at the base of an Airbus A330 fin exposes the sloping plate and two antenna couplers.</string>
+    <string name="handbook_aircraft_hf_fin_a330_intro">The shunt antenna is integrated into the lower portion of the fin leading edge. A long metal plate on insulating supports runs along the front spar behind the composite fairing. The coupler feeds the plate, and the aircraft structure contributes to radiation.</string>
+    <string name="handbook_aircraft_hf_fin_a330_scenarios">Long-range voice communication with ground stations, including on ocean routes. Ionospheric propagation lets HF reach beyond line of sight.</string>
+    <string name="handbook_aircraft_hf_fin_a330_frequencies">A330 training documentation specifies two transceiver ranges: wide, 2.0000–29.9999 MHz, and narrow, 2.8000–23.9999 MHz. These are radio specifications. The antenna system’s matching and efficiency depend on frequency and installation.</string>
+    <string name="handbook_aircraft_hf_fin_a330_advantages">The fairing preserves the leading edge profile. The common built-in element serves two HF radios through separate couplers.</string>
+    <string name="handbook_aircraft_hf_fin_a330_drawbacks">Input impedance varies with frequency. Airframe bonds and the matching of both paths affect the shared antenna’s operation.</string>
+    <string name="handbook_aircraft_hf_fin_a330_pages">Volume 2, § 35.3.3, p. 341, HF subsection, for electrically short aircraft antennas and the contribution of the airframe</string>
+    <string name="handbook_aircraft_hf_fin_a330_wikipedia">Wikipedia, “Airbus A330”, aircraft family</string>
+    <string name="handbook_aircraft_hf_fin_a330_airbus">Airbus, A330 Aircraft Characteristics, A330‑200 antenna locations</string>
+    <string name="handbook_aircraft_hf_fin_a330_bea">BEA, technical description of the A330 HF system, § 1.6.8.2</string>
+    <string name="handbook_aircraft_hf_fin_a330_ata_23">A330 Technical Training Manual, ATA 23, antenna, couplers and transceiver ranges</string>
+    <string name="handbook_aircraft_hf_fin_a330_pa0sny">PA0SNY, drawings of the HF antenna plate, supports and connections</string>
+    <string name="handbook_aircraft_hf_fin_a330_ata_55">A330‑200, ATA 55 training material, removable leading-edge section</string>
+    <string name="handbook_aircraft_hf_fin_a330_caption">Illustrative cutaway of the lower fin leading edge. A single antenna element serves two HF paths, with the couplers at the fin root.</string>
+    <string name="handbook_aircraft_hf_fin_a330_geometry">The side view shows the plate along the lower fin leading edge. The two boxes at the root represent the couplers, and their leads converge at the shared plate. The diagram shows the relative positions of the components.</string>
+    <string name="handbook_aircraft_hf_fin_a330_feed">A coaxial line runs from each transceiver to its own coupler. Short connections link the two couplers to the shared plate. Each coupler transforms the antenna input impedance to the line impedance at the selected frequency.</string>
+    <string name="handbook_aircraft_hf_fin_a330_formula">At 10 MHz the free-space wavelength is about 30 m. The plate occupies only a fraction of that length.</string>
+    <string name="handbook_aircraft_hf_fin_a330_example">Estimating electrical characteristics requires considering the plate profile, supports and nearby airframe structures together.</string>
+    <string name="handbook_aircraft_hf_fin_a330_step_one">Locate the lower fin leading edge on the aircraft view.</string>
+    <string name="handbook_aircraft_hf_fin_a330_step_two">Trace the two separate paths from the radios through the couplers to the shared plate.</string>
+    <string name="handbook_aircraft_hf_fin_a330_step_three">When comparing aircraft antennas, distinguish the transceiver bandwidth from the capabilities of the matched antenna system.</string>
+    <string name="handbook_aircraft_hf_fin_a330_limits">The component locations follow A330 documentation. Estimating pattern and efficiency requires the specific installation geometry, airframe material data and measurements.</string>
+    <string name="handbook_aircraft_hf_fin_a330_practical">On the A330‑200, access is through the removable lower leading-edge section. The location can be identified on the aircraft’s access drawing.</string>
+</resources>

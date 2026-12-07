@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_title">Honeywell AMT‑3800 airborne Inmarsat phased-array antenna</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_search">honeywell amt 3800 amt3800 inmarsat swiftbroadband aspire 200 arinc 781 satcom hga active phased array airborne satellite</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_summary">Directional L-band antenna with electronic beam steering</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_illustration_description">The low, elongated white Honeywell AMT‑3800 radome is installed along the top of the fuselage.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_intro">The AMT‑3800 is a directional phased array for airborne Inmarsat satellite communications. The array and beam-steering controller sit under a low-profile radome. Electronics adjust phase relationships across the array to keep the beam on the selected satellite as the aircraft moves.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_scenarios">Two-way voice and data over Inmarsat SwiftBroadband with compatible onboard equipment such as the Aspire 200. The network satellites are in geostationary orbit.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_frequencies">Specified reception is 1525–1559 MHz, and transmission is 1626.5–1660.5 MHz. Full-duplex operation is supported. An integrated diplexer separates the paths.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_advantages">Electronic steering maintains beam direction as aircraft attitude changes. The low-profile housing is designed for longitudinal upper-fuselage mounting. The manufacturer specifies operation at low elevation angles.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_drawbacks">The tail and other airframe structures can obstruct the satellite in some directions. Steering needs aircraft navigation and attitude data, and operation needs power, control and an RF connection to the communications equipment.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_pages">Volume 2, § 35.3.3, p. 341, subsection on airborne antenna radiation patterns: upward coverage for SATCOM.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_wikipedia">Wikipedia, “Phased array”, electronic steering principle</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_drawing">Honeywell, Aspire 200, Figure 3‑8: AMT‑3800 outline, connectors and mounting</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_brochure">Honeywell, Aspire 200 brochure, p. 5: photograph and dimensions</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_datasheet">Honeywell, AMT‑3800 data sheet: transmit, receive and array specifications</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_product">Honeywell, AMT‑3800: phased array, beam steering and duplex communications</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_inmarsat_network">Inmarsat, BGAN: geostationary L-band network</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_caption">Illustrative external installation of the AMT‑3800. Cables pass into the fuselage beneath the aft access cover.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_geometry">The arrows show two possible electronic steering directions. The horizontal line represents the mounting surface. At the aft end, the diagram shows the RF cable and power/control harness running to onboard equipment.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_feed">Under the aft access cover are a TNC jack for the transmit and receive path and a separate multipin connector for power and digital control. In the Aspire 200 system the antenna connects to the IPLD RF unit. The integrated low-noise amplifier serves the receive path.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_formula">The brochure gives a housing about 109 cm long, 36 cm wide and 6.4 cm high, with mass up to 9 kg. These antenna dimensions exclude the aircraft-specific mounting adapter.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_example">Free-space wavelength near the band centers is about 194 mm on receive and 182 mm on transmit. These values give a scale for comparing the housing dimensions.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_one">Identify longitudinal mounting and the aft access cover in the diagram.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_two">Trace the RF cable and the separate power/control harness.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_three">Relate the beam direction to the satellite position and possible airframe blockage by the tail.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_limits">The installed pattern depends on the steering angle, radome and airframe. The arrows illustrate the steering principle. The aircraft and communications-system documentation govern a specific installation.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_practical">A geostationary satellite is nearly fixed relative to Earth. Banking or changing heading alters its bearing relative to the aircraft, so the onboard controller updates beam steering.</string>
+</resources>

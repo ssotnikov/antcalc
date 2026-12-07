@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_iridium_comant_ci490_title">Бортовая антенна Iridium Comant CI 490‑490</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_search">иридиум iridium comant flightcell ci 490 490 ci490 anp 00045 l диапазон satcom спутниковая связь самолет 1616 1626</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_summary">Круглый низкопрофильный корпус для спутниковой связи L-диапазона</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_illustration_description">Круглая белая антенна Comant CI 490‑490 с четырьмя винтами закреплена сверху на фюзеляже.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_intro">Comant CI 490‑490, обозначение Flightcell ANP_00045, — бортовая антенна спутниковой связи Iridium. Под круглым обтекателем расположен плоский микрополосковый излучатель. Антенна работает с правой круговой поляризацией и обеспечивает широкий обзор верхней полусферы, пока низкоорбитальные спутники перемещаются по небу.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_scenarios">Двусторонняя спутниковая связь на самолете. С совместимым терминалом антенну используют для передачи координат и телеметрии, сообщений или голосовой связи. Доступные функции зависят от терминала и сервиса.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_frequencies">Паспортная полоса передачи и приема — 1616,0–1626,5 МГц. Номинальное сопротивление 50 Ом. Паспортный КСВ в полосе — до 1,5.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_advantages">Широкая диаграмма позволяет работать со спутниками на разных углах места без механического наведения. Низкий корпус занимает мало места над обшивкой.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_drawbacks">При крене часть неба может закрываться фюзеляжем или крылом. Потери коаксиальной линии входят в бюджет связи на передачу и прием. Характеристики на самолете зависят от места установки.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_pages">Том 2, § 35.3.3, с. 341, подраздел «Влияния на диаграмму направленности»: обзор вверх для бортовых антенн спутниковой связи.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_wikipedia">Википедия, «Iridium satellite constellation», орбиты и устройство сети</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_flightcell_drawing">Flightcell, чертеж DRW_ANP_010: корпус, разъем и паспортные характеристики</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_flightcell_manual">Flightcell, руководство модема Iridium, раздел 4: выбор антенны и место установки</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_comant_datasheet">Comant, паспорт CI 490‑490 с фотографией корпуса</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_caption">Пример установки антенны на верхней стороне фюзеляжа. Разъем и коаксиальная линия находятся под обшивкой.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_geometry">Слева — вид сверху с четырьмя точками крепления. Справа — вид сбоку на корпус, монтажную поверхность, центральный разъем и линию к терминалу. Число и расположение винтов показаны по чертежу Flightcell.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_feed">Передача и прием идут по одной коаксиальной линии. Гнездо TNC расположено по центру нижней стороны и проходит под обшивку. Flightcell указывает верхнее размещение с открытым обзором неба и ориентацию как можно ближе к горизонтальной.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_formula">Диаметр корпуса до 90,2 мм, высота над монтажной плоскостью до 22,9 мм. Разъем выступает под корпус примерно на 18,3 мм.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_example">Свободная длина волны в центре полосы составляет около 185 мм. Паспортное усиление в зените +3 дБик измерено с круглым противовесом диаметром около 1,22 м.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_one">На виде сверху найдите четыре крепежные точки, на виде сбоку — разъем под монтажной поверхностью.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_two">Проследите общую коаксиальную линию передачи и приема между антенной и терминалом.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_three">Сопоставьте ориентацию корпуса с полусферой обзора над самолетом.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_limits">Размеры, КСВ и усиление относятся к CI 490‑490. Для антенн Iridium других моделей условия измерения и корпус могут отличаться. Рабочая полоса этой модели указана для связи Iridium.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_practical">Круговая поляризация уменьшает чувствительность к повороту антенн друг относительно друга вокруг направления связи. Связь со спутником также зависит от его угла места и затенения самолетом.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_twenty_element_title">20-element multichannel VHF television antenna</string>
+    <string name="handbook_tv_vhf_twenty_element_summary">Four reflectors, a folded dipole and 15 directors on a long boom</string>
+    <string name="handbook_tv_vhf_twenty_element_search">VHF TV television rooftop aerial 20 element twenty multichannel long Yagi folded dipole four reflectors fifteen directors Band III</string>
+    <string name="handbook_tv_vhf_twenty_element_illustration_description">A long boom carries a folded dipole and 15 directors. Four horizontal reflector rods are stacked on the rear vertical support.</string>
+    <string name="handbook_tv_vhf_twenty_element_intro">A long directional antenna for receiving multiple VHF television channels. A horizontal boom carries a folded dipole and 15 directors. Behind the dipole, four identical horizontal reflectors are stacked in one vertical plane.</string>
+    <string name="handbook_tv_vhf_twenty_element_scenarios">Receiving weak signals from a group of transmitters in the same direction. The narrow beam helps reject signals from the sides, while the reflector bank reduces reception from behind.</string>
+    <string name="handbook_tv_vhf_twenty_element_frequencies">Two sets of dimensions cover VHF Band III. The E5–E8 version targets 174–202 MHz and the E9–E12 version targets 202–230 MHz.</string>
+    <string name="handbook_tv_vhf_twenty_element_advantages">Indicative gain is 15.5 dBd and front-to-back ratio is 27 dB. Main-lobe beamwidth is about 26° horizontally and 27° vertically.</string>
+    <string name="handbook_tv_vhf_twenty_element_drawbacks">A boom of about 5–6 m needs rigid support. The narrow beam requires precise aiming. Removing directors reduces gain and broadens the horizontal pattern.</string>
+    <string name="handbook_tv_vhf_twenty_element_pages">Volume 2, § 29.3.9, pp. 217, 219, fig. 29.17, table 29.9</string>
+    <string name="handbook_tv_vhf_twenty_element_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the reflector and director</string>
+    <string name="handbook_tv_vhf_twenty_element_geometry">A is the bank of four reflectors, B the folded dipole, C the 15 directors and D the balanced feed terminals. The arrow shows the direction to the transmitter.</string>
+    <string name="handbook_tv_vhf_twenty_element_feed">The balanced input impedance is about 240 ohms. Use a matching balun suitable for the operating channel with a 75-ohm feed line. Secure the downlead to the mast and weatherproof the connection.</string>
+    <string name="handbook_tv_vhf_twenty_element_dimensions">E5–E8 version. Folded-dipole span is 844 mm. Each reflector is 1055 mm long with 226 mm vertical spacing. D1–D3 are 642, 621 and 609 mm long, D4–D7 are each 604 mm, and D8–D15 are each 590 mm. Successive boom spacings are 232, 112, 136 and 445 mm, then twelve intervals of 422 mm. The reflector support and D15 are 5989 mm apart.</string>
+    <string name="handbook_tv_vhf_twenty_element_spacing">E9–E12 version. Folded-dipole span is 743 mm. Each reflector is 928 mm long with 199 mm vertical spacing. D1–D3 are 564, 547 and 535 mm long, D4–D7 are each 530 mm, and D8–D15 are each 520 mm. Successive boom spacings are 204, 98, 120 and 395 mm, then twelve intervals of 372 mm. The reflector support and D15 are 5281 mm apart.</string>
+    <string name="handbook_tv_vhf_twenty_element_limits">Directors can be removed in sequence starting at the front, from D15 through D4. The smallest eight-element version retains four reflectors, the dipole and three directors. The quoted pattern and gain are for the complete antenna.</string>
+    <string name="handbook_tv_vhf_twenty_element_practical">If reception is poor, verify which end of the boom faces the transmitter and compare signal quality while turning it slightly. Rooftop reflections can shift the best azimuth.</string>
+    <string name="handbook_tv_vhf_twenty_element_step_one">Choose the set of dimensions for the intended channel group. Mark all 16 boom spacings. Element tubing is nominally 10 mm in diameter (±20%) and the metal boom is 20–30 mm in diameter.</string>
+    <string name="handbook_tv_vhf_twenty_element_step_two">Mount the four reflectors on the rear vertical support. Fit the dipole and all 15 directors across the boom. Insulate the folded dipole terminals from the boom.</string>
+    <string name="handbook_tv_vhf_twenty_element_step_three">Connect the feed line, secure the downlead to the mast and aim the directors at the transmitter. Check reception on all intended channels.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hb9cv_four_bay_title">Four-antenna HB9CV array for 145 MHz</string>
+    <string name="handbook_hb9cv_four_bay_summary">Four in-phase HB9CV beams in a two-by-two array</string>
+    <string name="handbook_hb9cv_four_bay_search">DL1RWD HB9CV four bay stacked phased array 2 m 145 MHz horizontal polarization</string>
+    <string name="handbook_hb9cv_four_bay_illustration_description">A two-element HB9CV in each corner of the frame. The four feeders join in pairs toward the mast.</string>
+    <string name="handbook_hb9cv_four_bay_intro">DL1RWD\'s array uses four identical two-element HB9CV beams on a common frame. Both elements in each beam are driven. All four booms point in the same direction. The radiating elements lie horizontally for horizontal polarization.</string>
+    <string name="handbook_hb9cv_four_bay_scenarios">Directional 2 m operation with horizontal polarization. The array suits a fixed installation where gain and beamwidth matter.</string>
+    <string name="handbook_hb9cv_four_bay_frequencies">The 2 m amateur band, with this example around 145 MHz. Measure the individual antennas and complete array to determine usable bandwidth.</string>
+    <string name="handbook_hb9cv_four_bay_advantages">The cited design gives up to 11 dBd gain and a vertical beamwidth of about 55°. Its compact two-element units can be aligned and checked individually.</string>
+    <string name="handbook_hb9cv_four_bay_drawbacks">Differences between feed lengths or gamma-match connections affect phase. Column spacing near one wavelength narrows the main beam and makes sidelobes more prominent.</string>
+    <string name="handbook_hb9cv_four_bay_pages">Volume 2, § 24.1.4, pp. 83–85, fig. 24.17. Single HB9CV geometry: § 23.1.2, fig. 23.2.</string>
+    <string name="handbook_hb9cv_four_bay_wikipedia">Wikipedia, “HB9CV-Antenne,” single two-element antenna geometry</string>
+    <string name="handbook_hb9cv_four_bay_geometry">Two uprights on one crossbar, with one HB9CV at each corner. The longer elements are all on the same side of their respective booms.</string>
+    <string name="handbook_hb9cv_four_bay_connections">In the 3λ/4 version, cables a–d are identical. The left pair joins at E and the right pair at F. Both identical transformers meet at G, where the main feeder runs down the mast.</string>
+    <string name="handbook_hb9cv_four_bay_feed">Each beam is matched to about 60 Ω. The parallel pairs present 30 Ω at E and F. An odd-quarter-wave transformer made of 60 Ω coax transforms 30 Ω to 120 Ω, and the two 120 Ω inputs in parallel give 60 Ω at G.</string>
+    <string name="handbook_hb9cv_four_bay_dimensions">The upper and lower antennas are 1250 mm apart, center to center. The illustrated column spacing is 2060 mm. The 1250–1450 mm alternative broadens the main beam and reduces sidelobes.</string>
+    <string name="handbook_hb9cv_four_bay_spacing">The λ/4 version uses four 1285 mm branches and two 330 mm transformers. The 3λ/4 version uses four 625 mm branches and two 990 mm transformers. The transformer lengths assume a velocity factor of 0.66.</string>
+    <string name="handbook_hb9cv_four_bay_step_one">Build and tune four identical HB9CV beams to the same input impedance. Mount them pointing the same way, with the gamma taps nearest the feedpoints oriented consistently.</string>
+    <string name="handbook_hb9cv_four_bay_step_two">Choose a combiner layout and make four identical branch lines and two identical transformers. Assemble and weatherproof E, F and G, then secure the main feeder along the mast.</string>
+    <string name="handbook_hb9cv_four_bay_step_three">Measure SWR on the completed array and use a distant signal to confirm the main beam. Recalculate the match and electrical lengths for cable with a different impedance or velocity factor.</string>
+    <string name="handbook_hb9cv_four_bay_limits">The listed cable lengths describe the 60 Ω feed. Check the match at the combined input when using a 50 Ω feeder. The HB9CV calculator covers a single antenna. Array spacing, phasing and combining need a separate calculation.</string>
+    <string name="handbook_hb9cv_four_bay_practical">Label branches A–D before mounting and check their electrical lengths. Measure the two halves and the combined input before closing the junctions.</string>
+</resources>

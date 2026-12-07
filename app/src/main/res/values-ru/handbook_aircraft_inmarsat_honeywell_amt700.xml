@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_title">Бортовая антенна Inmarsat с механическим наведением Honeywell AMT‑700</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_search">honeywell amt 700 amt700 инмарсат aspire 200 arinc 781 satcom hga swiftbroadband механический привод спираль спутниковая связь самолет</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_summary">Направленная антенна L-диапазона на поворотном узле</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_illustration_description">Антенный блок AMT‑700 с четырьмя спиральными элементами на общем наклонном узле и поворотном основании.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_intro">AMT‑700 — направленная антенна для двусторонней бортовой связи Inmarsat. Четыре спиральных излучателя наклоняются вместе, а поворотное основание меняет азимут. Привод удерживает луч на спутнике при изменении ориентации самолета.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_scenarios">Голос и данные через Inmarsat SwiftBroadband Class 6 с совместимым комплектом бортовой связи, например Aspire 200. Один из предусмотренных вариантов размещения — в хвостовой части воздушного судна.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_frequencies">Прием 1525–1559 МГц, передача 1626,5–1660,5 МГц. Обе полосы относятся к L-диапазону.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_advantages">Производитель указывает усиление свыше 13,5 дБ относительно изотропного излучателя с круговой поляризацией во всей заявленной области покрытия Inmarsat. Направленный луч и компактный блок подходят для бортовой спутниковой связи.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_drawbacks">Приводу нужно свободное пространство для движения. Детали воздушного судна могут затенять луч. Антенне требуются питание, данные для наведения и отдельный радиочастотный блок.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_pages">Том 2, § 35.3.3, с. 341, обзор диаграмм направленности бортовых антенн для спутниковой связи.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_wikipedia">Википедия, «Helical antenna»: принципы работы спиральных излучателей</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_honeywell_drawing">Honeywell, Aspire 200, рис. 3‑9: чертеж AMT‑700</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_honeywell_brochure">Honeywell, Aspire 200, с. 5: фотография и габариты AMT‑700</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_honeywell_datasheet">Honeywell, паспорт AMT‑700: полосы, наведение и усиление</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_honeywell_install">Honeywell, руководство Aspire 200: требования к установке AMT‑700</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_caption">Антенный блок AMT‑700 на стенде. На борту его устанавливают под радиопрозрачным обтекателем.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_geometry">На схеме показаны основание, общий наклонный узел излучателей и два движения. Дуга у основания обозначает поворот по азимуту. Стрелка у излучателей показывает условное направление луча при выбранном наклоне.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_feed">Радиочастотная линия связывает антенну с отдельным диплексером и малошумящим усилителем. Диплексер разделяет полосы приема и передачи, а отдельное соединение служит для питания и управления. Паспортное напряжение питания составляет 28 В постоянного тока.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_formula">По каталогу габариты антенного блока около 25,4 × 25,4 × 24,6 см, масса около 1,95 кг.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_example">Длина волны в свободном пространстве около 194 мм в центре полосы приема и 182 мм в центре полосы передачи.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_step_one">Найдите плоскость крепления, поворотное основание и общий наклонный узел.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_step_two">Проследите, где проходит радиочастотная линия и где подключаются питание и управление.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_step_three">При оценке установки учитывайте свободный ход привода и обзор направления на спутник.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_limits">Руководство Aspire 200 требует обеспечить обзор от 5° до 90° по углу места и 360° по азимуту. Паспорт отдельно указывает механический ход до 10° ниже горизонта. Реальный обзор зависит от места установки и положения борта.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt700_practical">Во время крена меняется направление на спутник в координатах борта. Поворот основания и наклон общего блока позволяют компенсировать это изменение по двум осям.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_title">Антенна Thuraya со штатным кабелем Cobham HOA2‑1404</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_search">thuraya cobham chelton hoa2 1404 hoa2-1.6l/1404 турайя спутниковая sma кабель круговая</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_summary">Круговая диаграмма по азимуту и штатный кабель со штекером SMA</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_illustration_description">Светло-бежевый корпус Cobham HOA2‑1404 с золотистым фланцем на крыше шкафа телеметрии.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_intro">Cobham HOA2‑1.6L/1404 — антенна связи Thuraya с круговой диаграммой по азимуту. Излучатель закрыт цилиндрическим обтекателем на круглом фланце. От корпуса к оборудованию идет один штатный коаксиальный кабель длиной 2,5 м.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_scenarios">Внешняя антенна для совместимого оборудования на неподвижном посту или транспорте. Для связи при малом угле места спутника выбирают площадку с открытым горизонтом и коротким путем кабеля до терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_frequencies">Каталожная полоса — 1,52–1,66 ГГц. Для тракта связи указана левая круговая поляризация. Модель относится к серии HOA для наземной спутниковой связи Thuraya.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_advantages">Охват 360° по азимуту позволяет выбирать ориентацию корпуса по условиям монтажа. Штатный кабель уже оконцован штекером SMA, поэтому при подходящем входе и расстоянии переходник не требуется.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_drawbacks">Запас по длине ограничен штатными 2,5 м. Удлинитель и переходники увеличивают потери. При малом угле места кузов, оборудование или рельеф могут заслонить спутник.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_wikipedia">Википедия, «Omnidirectional antenna»: азимутальная и угломестная диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_product">Chelton, каталог, с. 12: фотография HOA2‑1404 и место в линейке Thuraya</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_install">Cobham, каталог Thuraya, с. 3: параметры модели и рекомендации по потерям фидера</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_beam_datasheet">Chelton, каталог, с. 56: габариты, диаграмма и кабель со штекером SMA</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_caption">Пример установки на открытом посту телеметрии. Обтекатель и основание показаны по фотографии Chelton.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_geometry">На схеме показаны силуэт корпуса и одна коаксиальная линия со штекером SMA. Точка выхода кабеля и крепеж показаны условно. Каталожная ширина диаграммы по углу места — 150°.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_feed">Штатный коаксиал длиной 2,5 м оканчивается штекером SMA(M). Перед монтажом проверьте тип входа терминала. Для этой модели в каталоге описан один тракт спутниковой связи. При необходимости GPS подключают средствами совместимого терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_formula">Высота 103 мм, диаметр основания 100 мм. Каталожное усиление 3 дБи.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_example">Ширина диаграммы по каталогу — 360° по азимуту и 150° по углу места.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_one">Выберите жесткую площадку с открытым обзором неба и проверьте, дотягивается ли штатный кабель до терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_two">Закрепите корпус в рабочем положении, проложите кабель с плавными изгибами и закрепите возле входа.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_step_three">Подключите SMA к совместимому оборудованию и проверьте регистрацию в сети на открытом месте.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_limits">Фото и таблица Chelton подтверждают форму корпуса, габариты и штатный кабель. Схему крепежа и ввод кабеля сверяйте по документации конкретного экземпляра.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1404_practical">Если нужен удлинитель, учитывайте потери всего пути до терминала на рабочей частоте, включая переходники. Для семейства HOA при угле места ниже 45° Cobham приводит ориентир менее 1 дБ на линии до док-станции или SM2500.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_gps_l1_quadrifilar_title">Квадрифилярная спиральная антенна GPS L1</string>
+    <string name="handbook_gps_l1_quadrifilar_search">квадрифилярная четырехзаходная спираль gps l1 жпс гнсс 1575.42 1575,42 qfh qha rhcp</string>
+    <string name="handbook_gps_l1_quadrifilar_summary">Четыре спиральных проводника для приема круговой поляризации</string>
+    <string name="handbook_gps_l1_quadrifilar_illustration_description">Компактная цилиндрическая антенна с медными спиральными дорожками на диэлектрике.</string>
+    <string name="handbook_gps_l1_quadrifilar_intro">Четыре проводника закручены вокруг общей оси в одном направлении. Их сигналы складывают с заданными фазами для приема правой круговой поляризации GPS. Компоновку подбирают так, чтобы антенна принимала спутники в широком секторе над горизонтом.</string>
+    <string name="handbook_gps_l1_quadrifilar_scenarios">Прием GPS на судне, в переносном навигационном приемнике или в приборе, которому нужен обзор неба при изменении ориентации. Антенну размещают так, чтобы над ней оставалось открытое пространство.</string>
+    <string name="handbook_gps_l1_quadrifilar_frequencies">GPS L1 — 1575,42 МГц, правая круговая поляризация. Многодиапазонные GNSS-антенны могут дополнительно принимать другие сигналы. Поддерживаемые полосы сверяют с паспортом.</string>
+    <string name="handbook_gps_l1_quadrifilar_advantages">Круговая поляризация согласуется с сигналом GPS. Хорошо спроектированная спираль дает широкий угловой обзор верхней полусферы. Печатное исполнение удобно для компактных устройств.</string>
+    <string name="handbook_gps_l1_quadrifilar_drawbacks">Размеры и диэлектрик влияют на настройку. Металл и корпус рядом с антенной могут изменить согласование и поляризацию. Активной версии нужно питание усилителя.</string>
+    <string name="handbook_gps_l1_quadrifilar_pages">Том 2, § 35.2, с. 339, «Навигация на VHF/UHF»</string>
+    <string name="handbook_gps_l1_quadrifilar_wikipedia">Википедия, «Helical antenna», спирали с несколькими проводниками</string>
+    <string name="handbook_gps_l1_quadrifilar_radix">Radix-2 Technologies, фотографии и измерения спирали GPS из радиозонда</string>
+    <string name="handbook_gps_l1_quadrifilar_quectel">Quectel, GNSS Antenna Application Guide, § 2.3.2, корпус и диаграммы</string>
+    <string name="handbook_gps_l1_quadrifilar_esa">ESA Navipedia, частота и поляризация GPS L1</string>
+    <string name="handbook_gps_l1_quadrifilar_jotron">Jotron, приложение с паспортом судовой антенны Procom GPS 4</string>
+    <string name="handbook_gps_l1_quadrifilar_kent">Кентский университет, пример печатной квадрифилярной антенны для GNSS</string>
+    <string name="handbook_gps_l1_quadrifilar_caption">Показано печатное исполнение со снятым защитным колпаком. Часть дорожек находится на обратной стороне цилиндра.</string>
+    <string name="handbook_gps_l1_quadrifilar_geometry">Слева развертка цилиндра с четырьмя проводниками. Дорожки, доходящие до правого края, продолжаются с левого края. Справа вид сверху: четыре положения разнесены на 90°. Размеры и длина дорожек на схеме условны.</string>
+    <string name="handbook_gps_l1_quadrifilar_feed">Один из вариантов использует фазирующую сеть с последовательными сдвигами 0°, 90°, 180° и 270°. Порядок фаз вместе с направлением намотки задает поляризацию. В активном модуле малошумящий усилитель ставят рядом с антенной, а способ подачи питания выбирают по паспорту модуля.</string>
+    <string name="handbook_gps_l1_quadrifilar_formula">На 1575,42 МГц длина волны в свободном пространстве около 190,3 мм. Четверть волны около 47,6 мм. Это масштаб задачи, а размеры дорожек выбирают с учетом изгиба, диэлектрика, межпроводниковой связи и фазирующей цепи.</string>
+    <string name="handbook_gps_l1_quadrifilar_example">Судовой пример Procom GPS 4 описан как активный приемный модуль с квадрифилярным элементом и закрытым кожухом. Перед подключением проверяют питающее напряжение и совместимость входа приемника.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_one">Выбирают модель с GPS L1 и нужным типом подключения. Ориентируют рабочую полусферу к небу.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_two">Размещают антенну с учетом металлических деталей и корпуса. Герметизируют наружное подключение по инструкции.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_three">После установки проверяют прием по показателям C/N₀ при разных положениях спутников. Для проверки поляризации используют отдельные измерения диаграммы и осевого отношения.</string>
+    <string name="handbook_gps_l1_quadrifilar_limits">Иллюстрация и развертка объясняют устройство. Для рабочего изделия проверяют согласование, осевое отношение и обзор неба в окончательном корпусе.</string>
+    <string name="handbook_gps_l1_quadrifilar_practical">Кожух следует учитывать при проверке антенны. На компактном приемнике резонанс может сдвинуться после установки крышки, кабеля или соседней платы.</string>
+</resources>

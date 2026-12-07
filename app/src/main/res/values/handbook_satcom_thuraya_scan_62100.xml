@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_scan_62100_title">SCAN 62 100 portable directional antenna for Thuraya IP</string>
+    <string name="handbook_satcom_thuraya_scan_62100_search">scan 62 100 62100 scan antenna thuraya ip hughes 9103 active portable directional panel</string>
+    <string name="handbook_satcom_thuraya_scan_62100_summary">Active L-band panel with manual pointing at a geostationary satellite</string>
+    <string name="handbook_satcom_thuraya_scan_62100_illustration_description">Light-gray SCAN 62 100 panel on a U-shaped support with a side-connected coaxial cable.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_intro">The SCAN 62 100 is a portable active directional antenna for a Thuraya IP terminal. The light-gray radome houses a radiating element, uplink power amplifier and low-noise receive amplifier. The panel is manually aimed at a geostationary satellite. A swing handle with side knobs supports the panel and locks its tilt.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_scenarios">Temporary broadband and data service from a stationary field site. The antenna sits on a level surface or mounts to a compatible camera tripod. Separate placement lets the panel face open sky while the terminal stays sheltered.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_frequencies">Thuraya bands are 1525–1559 MHz for reception and 1626.5–1660.5 MHz for transmission, both with left-hand circular polarization. The separate GPS receive antenna uses right-hand circular polarization at 1575.42 MHz.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_advantages">The handle doubles as a stand, and the panel can be aimed in both angles. Its own battery supports portable operation, and specified cable kits reach up to 30 m for separated placement.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_drawbacks">The unit needs power and manual aiming. Obstructions in the satellite direction can block the link, and pointing needs to be checked after moving the setup or changing its tilt.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_wikipedia">Wikipedia, “Thuraya”: satellite communications network overview</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_product">SCAN Antenna, 62 100 manual, p. 5: construction and Hughes 9103 terminal</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_install">SCAN Antenna, 62 100 manual, p. 7: support handle and tripod mount</string>
+    <string name="handbook_satcom_thuraya_scan_62100_beam_datasheet">SCAN Antenna, datasheet: bands, connectors, power and dimensions</string>
+    <string name="handbook_satcom_thuraya_scan_62100_caption">Field installation on a level surface. The handle supports the tilted panel and the side SAT cable runs to the Thuraya IP terminal.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_geometry">The sketch shows the tilted panel, handle pivot and support on a level surface. The arrow shows the front face pointing toward the satellite. The cable connects at the side SAT port.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_feed">The panel has two QMA jacks. SAT links the active panel to the terminal, and GPS carries the built-in navigation antenna output. Use the GPS cable when the terminal’s own reception is insufficient. The panel can run from its battery, the supplied charger, or a 12–24 V DC injector on the SAT cable.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_formula">The panel measures 270 × 155 × 60 mm and weighs about 1.55 kg without the battery or 1.8 kg with it.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_example">Free-space wavelength at the Thuraya band centers is about 194 mm for receive and 182 mm for transmit. At GPS L1 it is about 190 mm.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_one">Set the panel on a stable support with an unobstructed view in the satellite direction.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_two">Connect SAT and a supported power source. Connect GPS separately if the terminal’s own navigation reception is limited.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_step_three">Read the azimuth and elevation from the terminal interface, aim the panel, and refine the pointing using the signal indicator. Lock the handle tilt.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_limits">The SCAN manual specifies the Hughes Thuraya IP 9103 for this configuration and requires people to stay at least 60 cm in front of the panel during operation. Check equipment documentation for compatibility with other variants.</string>
+    <string name="handbook_satcom_thuraya_scan_62100_practical">Check signal strength again after tightening the side knobs. Leave enough cable slack to keep tension from changing the panel tilt.</string>
+</resources>

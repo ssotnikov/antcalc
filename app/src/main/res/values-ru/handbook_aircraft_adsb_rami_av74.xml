@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_adsb_rami_av74_title">Лопастная антенна ADS‑B RAMI AV‑74</string>
+    <string name="handbook_aircraft_adsb_rami_av74_search">rami av 74 av74 ads b adsb адс б uat 978 1090 1090es транспондер ответчик dme лопасть самолет</string>
+    <string name="handbook_aircraft_adsb_rami_av74_summary">Широкополосная бортовая лопасть с питанием через BNC</string>
+    <string name="handbook_aircraft_adsb_rami_av74_illustration_description">Белая антенна RAMI AV‑74 выступает вниз из-под фюзеляжа легкого самолета.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_intro">RAMI AV‑74 — широкополосная бортовая антенна в низком лопастном корпусе. Паспортная полоса включает рабочие частоты двух линий ADS‑B в США. Для конкретной установки лопасть подключают к совместимому приемнику, приемопередатчику или ответчику.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_scenarios">В составе ADS‑B Out антенна излучает сообщения с данными о самолете, которые формирует бортовое оборудование. В составе ADS‑B In она принимает сигналы для совместимой системы индикации. Производитель также указывает применение с DME и бортовыми ответчиками.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_frequencies">Паспортная полоса AV‑74 — 960–1220 МГц. В нее входят 978 МГц (UAT) и 1090 МГц (1090ES). Поляризация вертикальная, номинальное сопротивление 50 Ом, паспортный КСВ до 1,5.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_advantages">Одна и та же модель лопасти подходит для совместимых систем в разных частях полосы. Производитель указывает круговую азимутальную диаграмму. Компактный корпус мало выступает за обшивку.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_drawbacks">Шасси, крыло и другие металлические детали меняют установленную диаграмму и могут затенять часть направлений. Уровень сигнала зависит от потерь коаксиального тракта и качества контакта основания с монтажной поверхностью.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_pages">Том 2, § 35.3.3, с. 341–342, бортовые антенны, подразделы DME/TACAN и SSR, для контекста лопастных антенн.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_wikipedia">Википедия, «Automatic Dependent Surveillance–Broadcast», линии ADS‑B</string>
+    <string name="handbook_aircraft_adsb_rami_av74_rami_datasheet">RAMI, паспорт AV‑74: профиль, габариты, полоса и КСВ</string>
+    <string name="handbook_aircraft_adsb_rami_av74_rami_install">RAMI, монтажная инструкция AV‑74: установка и подключение BNC</string>
+    <string name="handbook_aircraft_adsb_rami_av74_faa_ac">FAA, AC 90‑114C: работа ADS‑B на 978 и 1090 МГц</string>
+    <string name="handbook_aircraft_adsb_rami_av74_photo">AeroExpo, фотография и описание RAMI AV‑74</string>
+    <string name="handbook_aircraft_adsb_rami_av74_caption">Пример нижней установки AV‑74. Две шпильки и разъем BNC находятся по другую сторону обшивки вместе с фидером.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_geometry">Внизу показана наружная лопасть, горизонтальная линия изображает обшивку. Две шпильки находятся по сторонам центрального разъема. Фидер соединяет BNC с бортовым блоком внутри фюзеляжа.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_feed">На основании расположен разъем BNC. Коаксиальный тракт рассчитан на 50 Ом. Нижняя установка типична, когда требуется обзор в сторону наземных станций. Размещение и совместимость определяются документацией бортового оборудования и самолета.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_formula">По чертежу AV‑74 длина основания до 105 мм, выступ лопасти до 86 мм, расстояние между крепежными шпильками 44,5 мм.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_example">Свободная четверть волны около 76,6 мм на 978 МГц и 68,8 мм на 1090 МГц. Это справочные длины для сравнения с высотой корпуса.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_step_one">На схеме найдите лопасть под обшивкой, центральный разъем и две шпильки.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_step_two">Сопоставьте 978 МГц с UAT, а 1090 МГц с 1090ES.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_step_three">Проследите путь сигнала от антенны до бортового блока.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_limits">Частоту и протокол задает бортовая аппаратура. Применимость AV‑74 в конкретной конфигурации зависит от требований и допустимых характеристик всего антенного тракта.</string>
+    <string name="handbook_aircraft_adsb_rami_av74_practical">В карточке DME в справочнике примером служит Comant CI‑105. RAMI указывает базовую AV‑74 как ее замену. Для эксплуатации нужно учитывать вариант крепления, разъем и установленную систему.</string>
+</resources>

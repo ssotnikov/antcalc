@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_lband_chelton_fpa1258_title">Узконаправленная спутниковая панель Chelton FPA21‑1258</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_search">chelton cobham fpa21 1258 fpa21-16l/1258 спутниковая панель узкий луч левая круговая</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_summary">Панель L-диапазона с лучом 11° и регулируемой опорой</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_illustration_description">Белая квадратная панель Chelton FPA21‑1258 видна сзади. На мачте закреплена рама с тягой регулировки и подключен один кабель.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_intro">Chelton FPA21‑16L/1258 — квадратная панель L-диапазона с левой круговой поляризацией. Тонкий корпус держит тыльная рама с поперечинами. Наклон задает регулируемый узел между рамой и опорой. Один ВЧ-разъем расположен на задней стороне панели сбоку от центральной тяги.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_scenarios">Наземный спутниковый пост с совместимой аппаратурой, устойчивой опорой и возможностью точно выставить направление. В паспорте показаны напольное основание с перекрестными балками и альтернативный монтаж на мачте.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_frequencies">Полоса 1525–1660,5 МГц, поляризация левая круговая. Рабочие частоты и поляризация спутниковой системы должны соответствовать параметрам панели.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_advantages">Паспортное усиление превышает 21 дБик. Отношение излучения вперед и назад превышает 40 дБ. Регулируемый узел позволяет выставить угол места и зафиксировать его при стационарной установке.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_drawbacks">Типичная ширина луча 11° по азимуту и углу места требует точного наведения. Порывы ветра и люфт крепежа могут вывести узкий луч из нужного направления. Для панели и рамы нужна жесткая опора.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_beam_product">Chelton, GA 1258, 2014: паспорт, диаграммы и монтаж на мачте</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_beam_install">Cobham, GA 1258, 2010: ранний чертеж и габариты</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_beam_datasheet">Chelton, каталог, с. 43: параметры модели в линейке</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_caption">Монтаж на неподвижной мачте по альтернативному варианту GA 1258. Сзади видны несущая рама, тяга регулировки и один подключенный фидер.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_geometry">На виде сзади показаны прямоугольная несущая рама с поперечинами, мачта и разъем, смещенный влево. На виде сбоку показана тяга регулировки наклона. Стрелка обозначает направление оси луча.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_feed">На тыльной стороне одно гнездо N(F) с обозначением IP65 в паспорте. Подберите фидер и ответную часть разъема под выход терминала. На мачте закрепите кабель с запасом на регулировку наклона.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_formula">По чертежу Chelton от 2014 года панель 890 × 890 мм, толщина 10,6 мм. В более раннем чертеже Cobham указаны габариты 896 × 896 × 16,3 мм. Перед подбором крепежа сверьте исполнение.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_example">Масса панели 6,2 кг, масса кронштейнов 16,8 кг по паспорту. КСВ 1,5:1, допустимая мощность 10 Вт.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_step_one">Установите панель на жесткой опоре с прямой видимостью спутника. Сверьте исполнение рамы и крепеж с чертежом.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_step_two">Подключите фидер к тыльному гнезду N и зафиксируйте кабель на опоре с запасом на перемещение панели.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_step_three">Выставьте расчетные азимут и угол места, уточните максимум по индикатору сигнала терминала и зафиксируйте регулировки.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_limits">Диапазон механической регулировки угла места — 0–90°. Допустимая нагрузка на опору и способ анкеровки зависят от места монтажа и исполнения кронштейна.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1258_practical">После затяжки повторно проверьте уровень сигнала. Если он падает на ветру, проверьте люфт кронштейна и жесткость опоры.</string>
+</resources>

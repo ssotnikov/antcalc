@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_stormscope_ny163_title">Stormscope NY‑163 airborne lightning detector antenna</string>
+    <string name="handbook_aircraft_stormscope_ny163_search">stormscope wx 500 wx500 ny 163 ny163 l3 lightning weather detector crossed loop sense 805 10930</string>
+    <string name="handbook_aircraft_stormscope_ny163_summary">Two loop channels and an electric-field sensor in one housing</string>
+    <string name="handbook_aircraft_stormscope_ny163_illustration_description">The low white elongated NY‑163 housing is attached to the upper fuselage with two screws.</string>
+    <string name="handbook_aircraft_stormscope_ny163_intro">The NY‑163 is the receiving antenna of the Stormscope WX‑500 airborne lightning detector. Two orthogonal loop channels sense the magnetic component of the pulse, and the auxiliary SENSE channel senses its electric component. The processor uses these signals to determine the direction to the discharge and estimate the range.</string>
+    <string name="handbook_aircraft_stormscope_ny163_scenarios">Displays thunderstorm electrical activity around the aircraft. A compatible display shows individual detected discharges or grouped storm cells. The system detects intracloud, cloud-to-cloud and cloud-to-ground discharges.</string>
+    <string name="handbook_aircraft_stormscope_ny163_frequencies">The antenna receives naturally generated impulses. Lightning emissions span a wide spectrum, including VLF and LF. The available WX‑500 manual does not specify the exact NY‑163 operating band.</string>
+    <string name="handbook_aircraft_stormscope_ny163_advantages">Fixed loops let the processor estimate the direction of a short impulse. The lightning detector operates in receive mode and sends discharge data to the aircraft display.</string>
+    <string name="handbook_aircraft_stormscope_ny163_drawbacks">Pulse strength and shape vary between discharges, so displayed range is approximate. Aircraft equipment interference and static charge on the airframe can affect reception.</string>
+    <string name="handbook_aircraft_stormscope_ny163_pages">Volume 2, § 35.2, p. 338, and § 35.3.3, p. 342, for general crossed-loop direction finding.</string>
+    <string name="handbook_aircraft_stormscope_ny163_wikipedia">Wikipedia, “Lightning detector”, direction finding and range estimation</string>
+    <string name="handbook_aircraft_stormscope_ny163_l3_drawing">L‑3, WX‑500 Installation Manual, Figure 1‑3: NY‑163 housing and dimensions</string>
+    <string name="handbook_aircraft_stormscope_ny163_l3_user_guide">L‑3, WX‑500 User’s Guide: display modes and operating principle</string>
+    <string name="handbook_aircraft_stormscope_ny163_l3_mounting">L‑3, WX‑500 Installation Manual, NY‑163 mounting drawing</string>
+    <string name="handbook_aircraft_stormscope_ny163_photo">Nexair AeroParts, photographs of NY‑163, 805‑10930‑001</string>
+    <string name="handbook_aircraft_stormscope_ny163_wmo">WMO, Guide to Instruments and Methods of Observation, Chapter 6: lightning spectrum and detection methods</string>
+    <string name="handbook_aircraft_stormscope_ny163_caption">Illustrative upper-fuselage installation of the NY‑163. Two mounting points lie on the housing centerline. The connector and cable are below the skin.</string>
+    <string name="handbook_aircraft_stormscope_ny163_geometry">Left: outer face of the housing and two holes on its centerline, with the arrow pointing forward. Right: side view of the housing, mounting surface and cable to the processor. The loops and electric-field sensor remain inside.</string>
+    <string name="handbook_aircraft_stormscope_ny163_feed">One multiconductor cable and a 10-pin connector join the NY‑163 to the WX‑500. The harness carries separate X_LOOP, Y_LOOP and SENSE signals as well as power and control circuits. The manual describes top and bottom fuselage mounting.</string>
+    <string name="handbook_aircraft_stormscope_ny163_formula">Figure 1‑3 gives a housing about 174 mm long, 88 mm wide and 25 mm high. Attachment points are 152.4 mm apart.</string>
+    <string name="handbook_aircraft_stormscope_ny163_example">The WX‑500 maximum display range is a 200 nautical mile radius, about 370 km. Actual detection depends on the discharge and reception conditions.</string>
+    <string name="handbook_aircraft_stormscope_ny163_step_one">Use the housing arrow to identify the antenna orientation relative to the aircraft nose.</string>
+    <string name="handbook_aircraft_stormscope_ny163_step_two">Trace the three receive channels through the shared cable to the processor.</string>
+    <string name="handbook_aircraft_stormscope_ny163_step_three">Identify the individual strike and grouped cell display modes of the WX‑500.</string>
+    <string name="handbook_aircraft_stormscope_ny163_limits">Display marks represent detected electrical activity. They do not delineate precipitation. The manufacturer specifies a conductive housing finish to reduce static accumulation.</string>
+    <string name="handbook_aircraft_stormscope_ny163_practical">The sense channel helps distinguish opposite bearings that yield equal loop response magnitudes. The processor derives display positions from the antenna signals.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g3ydx_mini_quad_title">G3YDX capacity-loaded mini-quad</string>
+    <string name="handbook_g3ydx_mini_quad_search">G3YDX mini-quad мини-квадрат емкостная нагрузка укороченная рамка 20 м capacity hat Стоун</string>
+    <string name="handbook_g3ydx_mini_quad_summary">20 m square loop with capacitive side loads</string>
+    <string name="handbook_g3ydx_mini_quad_intro">Stone’s square loop for 20 m has two symmetrical capacitive loads inside the loop. Each connects through a short link to the middle of a vertical side. This reduces the outer perimeter by about 40% compared with a full-size square.</string>
+    <string name="handbook_g3ydx_mini_quad_scenarios">For 20 m installations with limited space for a mast-mounted loop. Use it alone or as the driven element of a two-element beam with a separate reflector.</string>
+    <string name="handbook_g3ydx_mini_quad_frequencies">The 20 m amateur band, around 14 MHz. Trim the diagonal tails to refine the standalone loop’s resonance and check it after installation.</string>
+    <string name="handbook_g3ydx_mini_quad_advantages">A compact square frame with one central support. The tuning tails are accessible on the spreaders. The main side loading uses wire without coils.</string>
+    <string name="handbook_g3ydx_mini_quad_drawbacks">Side-load placement and nearby conductors affect resonance. A reflector changes the feed impedance. The two-element version needs separate adjustment of matching and rear rejection.</string>
+    <string name="handbook_g3ydx_mini_quad_illustration_description">Square wire loop with two side loads, four wires following the spreaders, and the coaxial feed at the bottom.</string>
+    <string name="handbook_g3ydx_mini_quad_caption">The illustration shows a single loop. Two short side links connect the loads to the loop perimeter. All four diagonal tail ends are open.</string>
+    <string name="handbook_g3ydx_mini_quad_geometry">Front view. The blue wire is the outer square with the X–X feed gap. Copper indicates the side loads. A short link from each side midpoint feeds its inside vertical wire. Both ends continue inward along the spreaders and stop before the center. Dashed lines indicate insulating spreaders.</string>
+    <string name="handbook_g3ydx_mini_quad_feed">On the standalone loop, X–X is at the midpoint of the bottom side. The drawing indicates about 70 Ω. The documented connection is 75 Ω coax through a balun. The two-element example with a reflector gives about 22 Ω and uses a separate gamma-match option.</string>
+    <string name="handbook_g3ydx_mini_quad_dimensions_one">The outer square side is 3.17 m. Each of the four insulating spreaders is about 2.25 m from the center to a corner. The two short side links are marked 0.40 m and each of the four diagonal tuning tails is marked 0.97 m.</string>
+    <string name="handbook_g3ydx_mini_quad_dimensions_two">The two-element build uses a reflector of the same outer size, spaced 2.60 m from the driven loop. The reflector uses a 1.50 m tuning stub. These dimensions apply to the reflector-equipped version.</string>
+    <string name="handbook_g3ydx_mini_quad_limits">The drawing labels the vertical load wire as 1.67 m. With a 3.17 m square and a load 0.40 m inboard, the straight distance between the diagonals would be 2.37 m. The dimensions therefore do not define a unique cutting layout. The diagram shows connectivity and the load lengths require measurement and tuning.</string>
+    <string name="handbook_g3ydx_mini_quad_practical">The two-element example reports about 200 kHz at SWR up to 2. Measure the usable window for the actual installation. Other designs in the same section use diagonal capacitive loading or a tuning capacitor in a diamond loop.</string>
+    <string name="handbook_g3ydx_mini_quad_pages">Volume 1, § 17.4, pp. 290–292, figs. 17.8–17.9</string>
+    <string name="handbook_g3ydx_mini_quad_step_one">Assemble the spreader cross and tension the outer square. Leave separate terminals at the bottom midpoint and provide cable strain relief.</string>
+    <string name="handbook_g3ydx_mini_quad_step_two">Connect each side load to its own side midpoint. Mount all four tuning tails on the spreaders so that their open ends remain separate and clear of the mast.</string>
+    <string name="handbook_g3ydx_mini_quad_step_three">Check resonance and SWR at operating height. Trim the diagonal tails symmetrically. If a reflector is fitted, remeasure impedance and assess the front-to-back response.</string>
+    <string name="handbook_g3ydx_mini_quad_wikipedia">Wikipedia, Quad antenna. Loop element and feedpoint</string>
+    <string name="handbook_g3ydx_mini_quad_r3rt">R3RT radio club. G3YDX mini-quad schematic and two-element examples</string>
+    <string name="handbook_g3ydx_mini_quad_cebik">L. B. Cebik, W4RNL. Shrunken Quads. Models of capacity-loaded loops</string>
+</resources>

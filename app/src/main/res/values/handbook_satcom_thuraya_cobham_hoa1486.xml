@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_title">Cobham HOA2‑1486 flange-mount antenna for Thuraya and GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_search">thuraya cobham chelton hoa2 1486 hoa2-159l-gps/1486 flange underside ports active gps</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_summary">Two underside ports beneath a round flange, with active GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_illustration_description">White Cobham HOA2‑1486 cylinder fixed by a round metal flange on a cabin roof, with the cables routed below the roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_intro">The Cobham HOA2‑159L‑GPS/1486 combines a Thuraya satellite communications path and an active GPS receive antenna. The cylindrical radome sits on a round flange with four mounting holes. Drawing GA 1486 shows both ports underneath, within the flange footprint.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_scenarios">Connect a compatible satellite-phone dock or Thuraya SM2500 module using a rigid mounting surface with a clear sky view. Cobham lists the HOA family for applications that include low satellite elevation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_frequencies">The communications path is rated for 1525–1660.5 MHz with left-hand circular polarization. The catalogue lists 1560–1590 MHz for the GPS receive path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_advantages">The rated communications pattern covers 360° in azimuth. The flange secures the housing to a surface and allows the leads to run beneath it. The GPS receive path has its own amplifier.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_drawbacks">Nominal communications gain is 2.4 dBic. At low elevation, bodywork, structures or terrain can block the satellite. Installation requires clearance beneath the flange and access to both ports.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth and elevation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_product">Chelton GA 1486: flange and port drawing, patterns and specifications</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_install">Cobham Thuraya catalogue, p. 2: active GPS and base connectors</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_beam_datasheet">Cobham Thuraya catalogue, p. 3: installation photo, bands and feeder losses</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_caption">Example installation on a flat roof. The flange is fixed to the surface, and both leads connect underneath and run inside.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_geometry">The underside view at left shows the two ports on a common diameter and four holes on the mounting circle. The side view shows the flange and connections below the mounting surface.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_feed">Two TNC female ports underneath are 50 mm apart. A compatible receiver supplies 5 V DC over coax to the active GPS port. The drawing lists 30 dBic for GPS, while the datasheet gives 2.4 dBic separately for the communications path.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_formula">Housing height is 107 mm, radome diameter about 79 mm, flange diameter 110 mm, and total weight about 220 g.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_example">Four 5.5 mm holes sit on a 96.2 mm pitch circle. Rated communications beamwidth is about 360° × 163°, typical VSWR is 2:1, and power rating is 20 W.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_one">Choose a flat rigid surface with a clear sky view, and check underside access to the ports and fasteners.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_two">Fit the flange using the mounting drawing. Connect SAT and GPS according to their labels, with suitable strain relief and entry sealing.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_step_three">Verify Thuraya connectivity and a GPS fix on compatible equipment.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_limits">This card describes the GA 1486 version with underside ports. Before drilling, check the dimensions of the actual unit and verify that the roof or mounting surface supports the chosen hardware.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1486_practical">Evaluate loss separately for each long lead. Cobham allows up to 10 dB GPS cable loss for the listed active GPS antennas. Use the separate loss budget for the satellite communications path.</string>
+</resources>

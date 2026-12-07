@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ils_glide_slope_title">Бортовая глиссадная антенна ILS</string>
+    <string name="handbook_aircraft_ils_glide_slope_search">глиссада илс 329 335 мгц s41422-6 sensor systems</string>
+    <string name="handbook_aircraft_ils_glide_slope_summary">Прием сигнала вертикального наведения при заходе на посадку</string>
+    <string name="handbook_aircraft_ils_glide_slope_illustration_description">Светлый радиопрозрачный корпус глиссадной антенны закреплен на стенде. Снизу подключен коаксиальный кабель.</string>
+    <string name="handbook_aircraft_ils_glide_slope_intro">Бортовая антенна принимает сигнал наземного глиссадного передатчика ILS. По этому сигналу приемник показывает отклонение самолета выше или ниже заданной траектории снижения. В примере Ротхаммеля используется открытый четвертьволновый монополь с центральным заземлением и горизонтальной поляризацией.</string>
+    <string name="handbook_aircraft_ils_glide_slope_scenarios">Вертикальное наведение при заходе на посадку по ILS. Курсовой приемник по отдельному сигналу показывает боковое отклонение от оси захода.</string>
+    <string name="handbook_aircraft_ils_glide_slope_frequencies">Частоты глиссадных каналов ILS по FAA AIM лежат в пределах 329,15–335,00 МГц. Для S41422-6 производитель указывает прием в полосе 329–335 МГц.</string>
+    <string name="handbook_aircraft_ils_glide_slope_advantages">Антенна рассчитана на узкую рабочую полосу глиссадного приемника. Закрытое исполнение защищает излучатель и пригодно для монтажа в предусмотренном месте под обтекателем самолета.</string>
+    <string name="handbook_aircraft_ils_glide_slope_drawbacks">На прием влияют место установки, окружающие детали и свойства обтекателя. Показание глиссады выражает вертикальное отклонение от траектории снижения. Для измерения высоты нужны другие бортовые приборы.</string>
+    <string name="handbook_aircraft_ils_glide_slope_pages">Том 2, § 35.3.3, с. 341–342, рис. 35.6г</string>
+    <string name="handbook_aircraft_ils_glide_slope_wikipedia">Википедия, «Instrument landing system», назначение глиссады</string>
+    <string name="handbook_aircraft_ils_glide_slope_catalog">Sensor Systems S41422-6, паспорт и фотография</string>
+    <string name="handbook_aircraft_ils_glide_slope_faa">FAA Aeronautical Information Manual, каналы глиссады ILS</string>
+    <string name="handbook_aircraft_ils_glide_slope_installation">Universitat Politècnica de Catalunya, пример установки S41422-6, рис. 20–21</string>
+    <string name="handbook_aircraft_ils_glide_slope_caption">Глиссадная антенна в закрытом корпусе на стенде. Художественная иллюстрация по внешнему виду S41422-6.</string>
+    <string name="handbook_aircraft_ils_glide_slope_geometry">Слева передана форма открытого излучателя по рис. 35.6г, с округлым возвратным участком и выводами со стороны крепления. Справа показаны закрытый корпус S41422-6, фланец и фидер. Внутреннее устройство S41422-6 в паспорте не раскрыто.</string>
+    <string name="handbook_aircraft_ils_glide_slope_feed">Коаксиальный фидер идет к глиссадному входу бортового приемника. У S41422-6 один разъем N (гнездо), сопротивление 50 Ом, линейная горизонтальная поляризация и КСВ не выше 2:1 в рабочей полосе.</string>
+    <string name="handbook_aircraft_ils_glide_slope_formula">На 332 МГц длина волны в свободном пространстве около 903 мм, четверть волны около 226 мм.</string>
+    <string name="handbook_aircraft_ils_glide_slope_example">Габариты S41422-6 по паспорту около 175 × 117 × 51 мм. Это внешние габариты изделия.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_one">Сверяют рабочую полосу антенны, вход приемника и тип соединителя.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_two">Место установки, прокладку фидера и крепление определяют по одобренной документации борта.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_three">Работу приемника и индикации проверяют по процедуре для конкретного оборудования.</string>
+    <string name="handbook_aircraft_ils_glide_slope_limits">Размеры внешнего корпуса дают представление о компоновке. Для подбора и установки антенны на самолет применяют одобренные данные для конкретного борта.</string>
+    <string name="handbook_aircraft_ils_glide_slope_practical">В одном опубликованном примере установки S41422-6 размещена внутри носового обтекателя самолета. Место на другом борту следует сверять с его документацией.</string>
+</resources>

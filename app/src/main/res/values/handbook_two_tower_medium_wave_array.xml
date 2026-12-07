@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_two_tower_medium_wave_array_title">Two-tower directional medium-wave antenna</string>
+    <string name="handbook_two_tower_medium_wave_array_summary">Two separately fed towers with a controlled phase difference</string>
+    <string name="handbook_two_tower_medium_wave_array_search">two tower directional medium wave MF AM broadcast cardioid WDAE WFLA WSUN phasing array</string>
+    <string name="handbook_two_tower_medium_wave_array_illustration_description">Two lattice broadcast towers stand on opposite sides of a causeway by Tampa Bay. Each tower has its own base and tuning enclosure.</string>
+    <string name="handbook_two_tower_medium_wave_array_intro">Two vertical towers work together as one directional antenna. A shared transmitter feeds each over its own line. Tower spacing, the current ratio and the current phase difference determine the directions of the main lobe and the null.</string>
+    <string name="handbook_two_tower_medium_wave_array_pages">Volume 2, § 34.1.1, p. 326, directional medium-wave broadcasting</string>
+    <string name="handbook_two_tower_medium_wave_array_wikipedia">Wikipedia, “Directional antenna”, definition of a directional antenna.</string>
+    <string name="handbook_two_tower_medium_wave_array_geometry">Left: separate lines link the transmitter and phasing network φ to the towers. Right: normalized horizontal field-amplitude pattern for two identical radiators at equal current, spacing d = λ/4 and 90° phase difference. The null is to the left and the maximum to the right. Choosing which tower leads sets the orientation.</string>
+    <string name="handbook_two_tower_medium_wave_array_wilmotte">Raymond M. Wilmotte, Directional Broadcasting, 1934. Description and photograph of the WFLA installation.</string>
+    <string name="handbook_two_tower_medium_wave_array_history">Radio Guide, Radio History by the Bay, parameters of the 1932 installation.</string>
+    <string name="handbook_two_tower_medium_wave_array_eri">Electronics Research, Inc., photograph and specifications of the WDAE towers installed in 2005.</string>
+    <string name="handbook_two_tower_medium_wave_array_photo">Scott Fybush, photographs of the WDAE tower pair by Tampa Bay.</string>
+    <string name="handbook_two_tower_medium_wave_array_scenarios">Medium-wave broadcasting where the signal must be stronger in the service area and weaker toward another station on the same frequency. For example, the WFLA–WSUN array reduced nighttime interference to WTMJ in Milwaukee.</string>
+    <string name="handbook_two_tower_medium_wave_array_frequencies">Medium-wave broadcasting. The historical WFLA–WSUN system in Florida operated at 620 kHz. WDAE uses the same frequency. Its modern two-tower installation is the reference for the illustration.</string>
+    <string name="handbook_two_tower_medium_wave_array_advantages">The array can place a null in the required azimuth and strengthen the signal in the opposite direction. A phasing network allows the pattern to be adjusted for the site.</string>
+    <string name="handbook_two_tower_medium_wave_array_drawbacks">The site needs space for two towers, separate matching networks and current monitoring for each tower. Mutual coupling changes input impedances. Phase or amplitude errors fill a deep null.</string>
+    <string name="handbook_two_tower_medium_wave_array_feed">Each tower has its own branch of the phasing network and its own matching network. Phase and amplitude are adjusted from RF currents at the feedpoints. The schematic shows the signal paths. Each tower ground system is specified by the station design.</string>
+    <string name="handbook_two_tower_medium_wave_array_limits">The right-hand plot is the idealized field pattern of the pair. Actual null depth depends on frequency, mutual coupling, ground conditions and current stability.</string>
+    <string name="handbook_two_tower_medium_wave_array_practical">Each mast in the illustration has a separate base. Directionality comes from feeding the two together with controlled currents.</string>
+    <string name="handbook_two_tower_medium_wave_array_formula">At 620 kHz the free-space wavelength is about 484 m, and a quarter wavelength is about 121 m. The towers of the 1932 WFLA–WSUN array were spaced about that far apart. The historical towers were about 61 m high.</string>
+    <string name="handbook_two_tower_medium_wave_array_example">The WDAE towers installed by ERI in 2005 are about 110 m tall and have insulated bases. The illustration shows the site in representative proportions.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_one">Choose the null direction and calculate the spacing, current ratio and phase offset.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_two">Connect both branches, measure the input impedances with mutual coupling accounted for, and adjust the currents.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_three">Verify the pattern with field measurements along the important bearings.</string>
+</resources>

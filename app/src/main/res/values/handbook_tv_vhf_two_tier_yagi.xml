@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_two_tier_yagi_title">Two-tier VHF television Yagi array</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_summary">Two identical Yagis on one mast with equal feed lines</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_search">VHF TV television Band III two-tier stacked pair two bay Yagi director antenna 120 ohms</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_illustration_description">Two identical three-element Yagis are stacked on one mast. Their feed branches meet at a common feed junction.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_intro">Two identical Yagis are mounted one above the other on one mast. Their booms point toward the same transmitter and the elements are horizontal. Equal lines from the folded dipoles meet at one junction so the two signals combine in phase.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_scenarios">Receiving weak VHF TV or reducing interference arriving at a steep angle from below. Stacking narrows the vertical beam while leaving horizontal beamwidth roughly unchanged.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_frequencies">The example uses VHF television Band III, 174–230 MHz. The usable band depends on the two identical antennas selected for the intended channel or group.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_advantages">For two short Yagis spaced about half a wavelength apart, the indicative gain improvement is 2 dB. The result depends on the antennas, spacing, losses and matching.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_drawbacks">The design requires a second antenna, a more rigid mast and two lines of equal electrical length. Reversing one branch changes how the signals combine.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_pages">Volume 2, § 29.3.11, pp. 217–221, fig. 29.19</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_wikipedia">Wikipedia, “Antenna array”, general principles of feeding antenna arrays.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_geometry">A marks the two folded dipoles, B the equal-length lines, C the balanced 120-ohm input and D the vertical spacing. The wiring diagram shows the driven elements; the remaining Yagi elements are shown in the illustration.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_feed">Use identical 240-ohm balanced lines for two antennas with 240-ohm inputs. Join corresponding terminals, left to left and right to right. The parallel junction is about 120 ohms. For a 75-ohm coaxial feed, choose a balun intended to match that input.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_dimensions">Example for two short antennas at 200 MHz. The wavelength is about 1.50 m, and a starting spacing between boom axes is about 0.75 m (λ/2). Element dimensions come from the chosen single-antenna design.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_spacing">For two long Yagis, choose the spacing from their radiation pattern and check it at the intended frequency. The two feed branches must have equal lengths, including the terminal sections.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_limits">The half-wavelength figure is a starting point for short antennas. The approximate 120-ohm value assumes both antennas are close to 240 ohms and use identical lines. Coupling between tiers also affects the actual impedance.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_practical">If reception worsens after combining, check terminal pairing and equal branch lengths. Compare reception and SWR at the same frequency or channel group.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_step_one">Build two identical antennas. Mount them on one mast with the selected spacing and both booms pointing in the same direction.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_step_two">Mark corresponding terminals, install the two equal branches and join them in parallel. Secure the junction so the downlead does not pull on the terminals.</string>
+    <string name="handbook_tv_vhf_two_tier_yagi_step_three">Connect the downlead, check matching and compare reception with one antenna on the intended channels.</string>
+</resources>

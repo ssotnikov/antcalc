@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_title">Бортовая фазированная антенна Inmarsat Honeywell AMT‑3800</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_search">honeywell amt 3800 amt3800 inmarsat инмарсат swiftbroadband aspire 200 arinc 781 satcom hga фазированная решетка спутниковая связь самолет</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_summary">Направленная антенна L-диапазона с электронным наведением</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_illustration_description">Белый продолговатый низкий обтекатель Honeywell AMT‑3800 установлен вдоль верхней части фюзеляжа.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_intro">AMT‑3800 — направленная фазированная антенна для бортовой спутниковой связи Inmarsat. Под низким обтекателем находятся решетка и блок управления лучом. Меняя фазовые соотношения сигналов в решетке, электроника удерживает луч на выбранном спутнике при движении самолета.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_scenarios">Двусторонняя передача речи и данных через Inmarsat SwiftBroadband с совместимым комплектом бортового оборудования, например Aspire 200. Спутники сети находятся на геостационарной орбите.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_frequencies">Паспортная полоса приема 1525–1559 МГц, передачи 1626,5–1660,5 МГц. Поддерживается одновременная передача и прием. Встроенный диплексер разделяет эти тракты.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_advantages">Электронное наведение сохраняет направление луча при изменении пространственного положения самолета. Низкий корпус рассчитан на верхнюю установку вдоль фюзеляжа. Производитель указывает работу на малых углах места.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_drawbacks">Киль и другие части самолета могут закрывать спутник на отдельных направлениях. Для наведения нужны данные о положении и ориентации борта, а для работы — питание, управление и радиочастотное соединение с оборудованием связи.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_pages">Том 2, § 35.3.3, с. 341, подраздел о диаграмме направленности бортовых антенн: обзор вверх для SATCOM.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_wikipedia">Википедия, «Phased array», принцип электронного наведения</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_drawing">Honeywell, Aspire 200, рис. 3‑8: корпус, разъемы и монтаж AMT‑3800</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_brochure">Honeywell, каталог Aspire 200, с. 5: фотография и габариты</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_datasheet">Honeywell, паспорт AMT‑3800: прием, передача и параметры решетки</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_product">Honeywell, AMT‑3800: фазированная решетка, управление и дуплексная связь</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_inmarsat_network">Inmarsat, BGAN: геостационарная сеть L-диапазона</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_caption">Пример внешней установки AMT‑3800. Кабели проходят в фюзеляж под задней сервисной крышкой.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_geometry">Стрелки над корпусом показывают два возможных направления электронного сканирования. Горизонтальная линия обозначает монтажную поверхность. Справа под задней крышкой условно показаны радиочастотная линия и жгут управления и питания к бортовому оборудованию.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_feed">Под задней сервисной крышкой находятся гнездо TNC для тракта приема и передачи и отдельный многоконтактный разъем для питания и цифрового управления. В системе Aspire 200 антенна связана с бортовым радиочастотным блоком IPLD. Встроенный малошумящий усилитель работает в приемном тракте.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_formula">По каталогу корпус имеет длину около 109 см, ширину 36 см и высоту 6,4 см. Масса до 9 кг. Это размеры антенны без учета формы монтажного адаптера самолета.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_example">Свободная длина волны в центрах полос около 194 мм на приеме и 182 мм на передаче. Длины волн приведены для сопоставления с габаритами корпуса.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_one">По схеме найдите продольную установку обтекателя и заднюю сервисную крышку.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_two">Проследите отдельно радиочастотный кабель и жгут управления и питания.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_step_three">Сопоставьте направление луча с положением спутника и возможным затенением килем.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_limits">Реальная диаграмма зависит от угла наведения, обтекателя и самолета. Стрелки на схеме поясняют принцип сканирования. Конкретную установку определяет документация самолета и комплекта связи.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt3800_practical">Геостационарный спутник почти неподвижен относительно поверхности Земли. При крене или изменении курса его направление относительно самолета меняется, поэтому бортовой контроллер обновляет наведение луча.</string>
+</resources>

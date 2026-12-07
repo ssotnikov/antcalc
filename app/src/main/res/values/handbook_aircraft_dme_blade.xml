@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_dme_blade_title">Airborne DME blade antenna</string>
+    <string name="handbook_aircraft_dme_blade_search">DME aircraft distance measuring equipment blade Comant CI 105 960 1215 MHz</string>
+    <string name="handbook_aircraft_dme_blade_summary">Transmits interrogations and receives replies from a ground DME station</string>
+    <string name="handbook_aircraft_dme_blade_illustration_description">A short white DME blade projects downward from the aircraft\'s metal skin.</string>
+    <string name="handbook_aircraft_dme_blade_intro">One airborne antenna transmits a pulse interrogation and receives a reply from the ground DME station. The airborne unit derives slant range from the round-trip timing, accounting for the ground station\'s reply delay. Rothammel describes a vertically polarized quarter-wave monopole. The Comant CI 105 encloses its radiator in a blade-shaped fairing.</string>
+    <string name="handbook_aircraft_dme_blade_scenarios">Determining range to a station en route or on approach, for example with VOR/DME or ILS/DME. The corresponding systems supply course and glide-slope guidance.</string>
+    <string name="handbook_aircraft_dme_blade_frequencies">The DME system operates from 960 to 1215 MHz. The CI 105 antenna is specified for 960 to 1220 MHz.</string>
+    <string name="handbook_aircraft_dme_blade_advantages">One compact blade handles both interrogations and replies. The CI 105 is specified for vertical polarization and a radiation pattern equivalent to that of a quarter-wave stub.</string>
+    <string name="handbook_aircraft_dme_blade_drawbacks">Reception depends on line of sight to the station and airframe shielding. Directly above the station, slant range approaches the aircraft\'s height above it even when horizontal separation is very small.</string>
+    <string name="handbook_aircraft_dme_blade_pages">Volume 2, § 35.3.3, pp. 341–342, DME/TACAN subsection</string>
+    <string name="handbook_aircraft_dme_blade_wikipedia">Wikipedia, “Distance measuring equipment”, operating principle</string>
+    <string name="handbook_aircraft_dme_blade_catalog">Comant CI 105 data sheet and photograph</string>
+    <string name="handbook_aircraft_dme_blade_drawing">Comant CI 105 reference installation drawing</string>
+    <string name="handbook_aircraft_dme_blade_faa">FAA, DME operation and frequency band</string>
+    <string name="handbook_aircraft_dme_blade_caption">External installation under the fuselage. The blade fairing is visible, with the connector and feed line inside the aircraft.</string>
+    <string name="handbook_aircraft_dme_blade_geometry">Simplified side view. The blade body points downward, its base sits against the skin and coax reaches the connector from inside. The diagram shows the exterior and feed arrangement.</string>
+    <string name="handbook_aircraft_dme_blade_feed">The CI 105 has a 50 Ω impedance and a female BNC connector. Specified VSWR is 1.5:1 maximum from 960 to 1220 MHz. Coax connects the antenna to the airborne DME transceiver.</string>
+    <string name="handbook_aircraft_dme_blade_formula">At 1090 MHz, free-space wavelength is about 275 mm and a quarter wavelength is about 69 mm.</string>
+    <string name="handbook_aircraft_dme_blade_example">The CI 105 blade is about 82 mm high. Its base length is about 102 mm in the reference drawing. These are external product dimensions.</string>
+    <string name="handbook_aircraft_dme_blade_step_one">Check the antenna band, connector and compatibility with the installed DME equipment.</string>
+    <string name="handbook_aircraft_dme_blade_step_two">Use the approved aircraft data to determine placement, mounting conditions and feed-line routing.</string>
+    <string name="handbook_aircraft_dme_blade_step_three">Check DME operation after installation using the applicable equipment procedure.</string>
+    <string name="handbook_aircraft_dme_blade_limits">Slant range is the straight-line distance from aircraft to ground station. Approved aircraft documentation governs equipment selection and installation.</string>
+    <string name="handbook_aircraft_dme_blade_practical">The CI 105 family is specified for DME or transponder applications. Installation documentation determines compatibility with individual units.</string>
+</resources>

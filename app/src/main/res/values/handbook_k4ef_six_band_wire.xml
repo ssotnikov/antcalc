@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_k4ef_six_band_wire_title">K4EF six-band long-wire antenna</string>
+    <string name="handbook_k4ef_six_band_wire_search">k4ef six band long wire т-образная длинный провод 30 20 17 15 12 10</string>
+    <string name="handbook_k4ef_six_band_wire_summary">Three legs and one feed for 30–10 m</string>
+    <string name="handbook_k4ef_six_band_wire_intro">Three long wires meet at the central support. The two opposite legs share one terminal and the perpendicular leg connects to the other. Each opposite leg forms a resonant path with the common wire for three bands.</string>
+    <string name="handbook_k4ef_six_band_wire_scenarios">Suited to a fixed HF station with room for three legs about 36–40 m long, spaced support points, and a central mast.</string>
+    <string name="handbook_k4ef_six_band_wire_frequencies">The 30, 20, 17, 15, 12, and 10 m amateur bands. The wire system has multiple resonances. Measure the usable width on each band after installation.</string>
+    <string name="handbook_k4ef_six_band_wire_advantages">One feed for six bands. There are no traps in the radiator. With suitable supports, the wires can run horizontally or slope down from the center.</string>
+    <string name="handbook_k4ef_six_band_wire_drawbacks">Requires a large site. Main-lobe directions change by band. On 10 m, the published SWR 2:1 window covers only part of the band.</string>
+    <string name="handbook_k4ef_six_band_wire_illustration_description">Three K4EF wire legs on poles above a field, with the feed by the central support.</string>
+    <string name="handbook_k4ef_six_band_wire_geometry">Plan view. The left L₂ and right L₃ legs connect to the upper terminal. L₁ connects to the lower terminal. Dashed lines mark the X–X feed terminals. All three outer ends are electrically open and supported through insulators.</string>
+    <string name="handbook_k4ef_six_band_wire_feed">The X–X feed is balanced and about 200 Ω in the documented example. Use a broadband 4:1 impedance-ratio balun with 50 Ω coax. If the balun is placed at the base, use a balanced line of about 200 Ω between it and the radiator.</string>
+    <string name="handbook_k4ef_six_band_wire_dimensions_one">Common leg L₁ is 37.8 m. Opposite legs L₂ and L₃ are 35.7 and 39.6 m. These are the wire dimensions from the drawing, excluding the feed line and guys.</string>
+    <string name="handbook_k4ef_six_band_wire_dimensions_two">In plan, L₂ and L₃ point in opposite directions and L₁ is perpendicular to them. The recommended center-mast height for this example is at least 10 m.</string>
+    <string name="handbook_k4ef_six_band_wire_limits">The table gives measured windows for the published installation. Height, ground, leg angles, and surroundings affect SWR and the radiation pattern.</string>
+    <string name="handbook_k4ef_six_band_wire_practical">On 17 and 12 m the reported resonance is above the respective amateur allocation, while the published SWR 2:1 window includes it. Check SWR at the intended operating frequency as well as at the minimum.</string>
+    <string name="handbook_k4ef_six_band_wire_pages">Volume 1, § 11.7, pp. 214–215, fig. 11.23 and table 11.3</string>
+    <string name="handbook_k4ef_six_band_wire_wikipedia">Wikipedia, Twin-lead. Balanced two-conductor lines</string>
+    <string name="handbook_k4ef_six_band_wire_ham_radio">Ham Radio, January 1985, The K4EF antenna for 10–30 MHz, figs. 5A–5B</string>
+    <string name="handbook_k4ef_six_band_wire_step_one">Mark the support locations. Leave room for insulators and guys beyond each wire end.</string>
+    <string name="handbook_k4ef_six_band_wire_step_two">Assemble the two-terminal feed. Connect L₂ and L₃ to one terminal and L₁ to the other. Suspend the wires and secure the feed line at the center support.</string>
+    <string name="handbook_k4ef_six_band_wire_step_three">Connect an antenna analyzer on the 50 Ω side. Sweep all six bands separately and check where an antenna tuner is needed.</string>
+    <string name="handbook_k4ef_six_band_wire_measurements">Measurements by band</string>
+    <string name="handbook_k4ef_six_band_wire_measurement_key">Each row lists the number of half-waves, resonant frequency and the SWR 2:1 window. Frequencies are in MHz.</string>
+    <string name="handbook_k4ef_six_band_wire_bands_low">Path L₁ + L₂</string>
+    <string name="handbook_k4ef_six_band_wire_bands_high">Path L₁ + L₃</string>
+    <string name="handbook_k4ef_six_band_wire_measurements_low">30 m · 5 · 10.105 · 9.953–10.256\n20 m · 7 · 14.188 · 13.975–14.400\n17 m · 9 · 18.270 · 17.995–18.544</string>
+    <string name="handbook_k4ef_six_band_wire_measurements_high">15 m · 11 · 21.210 · 20.892–21.528\n12 m · 13 · 25.080 · 24.707–25.460\n10 m · 15 · 28.950 · 28.523–29.305</string>
+</resources>

@@ -1,0 +1,3 @@
+• The handbook now has 342 cards. It adds designs from both Rothammel volumes, illustrations, feed diagrams and source links.
+• Added bookmarks and a Send feedback button. Search and filters help find designs by family, band and purpose.
+• Added a unit converter for amateur radio. Updated the embedded OpenNEC engine to 2.5.0.\n

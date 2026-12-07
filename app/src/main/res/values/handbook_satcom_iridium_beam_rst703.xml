@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst703_title">Beam RST703 bulkhead patch antenna for Iridium and GPS</string>
+    <string name="handbook_satcom_iridium_beam_rst703_search">beam rst703 rst 703 iridium gps bulkhead panel mount patch iriditrak</string>
+    <string name="handbook_satcom_iridium_beam_rst703_summary">Compact four-screw antenna with connectors below the mounting panel</string>
+    <string name="handbook_satcom_iridium_beam_rst703_illustration_description">White rectangular Beam RST703 radome on a telemetry cabinet with four visible mounting screws.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_intro">The Beam RST703 combines a passive patch antenna for two-way Iridium communications with an active GPS L1 receive antenna. The low rounded rectangular housing fastens to a mounting panel with four screws. Both connectors are on the underside, sheltered behind the panel when installed.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_scenarios">Asset and vehicle monitoring via a compatible Iridium tracker with GPS reception. The installation guide shows road, marine and rail applications. The antenna needs a clear sky view and the installer needs access to the back of the panel.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_frequencies">Beam lists 1621 ± 5 MHz for Iridium and 1575 ± 5 MHz for GPS. The nominal GPS L1 frequency is 1575.42 MHz. Both paths use right-hand circular polarization.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_advantages">The approximately 20 mm housing fits on a lid or upper panel. Through-panel mounting keeps cable runs inside, and separate connectors let communications and navigation connect independently.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_drawbacks">Permanent installation requires a prepared panel, screw holes and clearance for the underside connections. Feeders are selected separately, and a long passive Iridium line adds loss.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_wikipedia">Wikipedia, “Patch antenna”: patch antenna principles</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_product">Beam Communications, RST703: model information and specifications</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_install">Beam Communications, RST701/703: mounting, housing views and connectors</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_datasheet">Beam Communications, IridiTRAK quick start, p. 2: RST703 photograph</string>
+    <string name="handbook_satcom_iridium_beam_rst703_caption">Example of installation on a telemetry cabinet lid. Both connectors and cables sit beneath the mounting panel.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_geometry">The top view on the left shows four screw holes. The section on the right shows both underside connectors and cables. The larger TNC connector serves Iridium, and SMA serves GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_feed">Iridium uses a TNC jack and GPS an SMA jack. Both paths are nominally 50 ohms. Beam lists 3 V, 35 mA and 26 dB gain for the GPS amplifier. The Iridium path is passive.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_formula">The housing measures 87.38 × 55.63 × 19.56 mm and weighs about 127 g. Beam shows four mounting points. Transfer their position from the mounting template or actual housing.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_example">Free-space wavelength is about 185 mm at 1621 MHz and 190 mm at GPS L1.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_one">Choose an upper panel with a clear sky view and enough room beneath it for connectors and cable bends.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_two">Prepare an opening for the connectors and four mounting points. Seat the housing on the panel and fasten it with screws.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_three">Connect the feeders from below, provide strain relief, and verify Iridium communications and GPS reception separately.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_limits">Beam discontinued the RST703. When selecting cables, account for loss at the operating frequencies and check the terminal’s GPS bias compatibility.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_practical">Before drilling, check the installed depth of both connectors with plugs attached. Keep the connections accessible for servicing and preserve the panel seal after installation.</string>
+</resources>

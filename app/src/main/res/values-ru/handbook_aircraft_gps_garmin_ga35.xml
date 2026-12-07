@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_gps_garmin_ga35_title">Бортовая GPS/WAAS-антенна Garmin GA 35</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_search">garmin ga 35 ga35 gps waas sbas l1 1575 42 гармин бортовая навигация самолет 013 00235 00</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_summary">Активная приемная антенна GPS L1 с каплевидным корпусом</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_illustration_description">Белая каплевидная антенна Garmin GA 35 на крыше кабины. Узкий конец корпуса направлен к хвосту самолета.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_intro">Garmin GA 35 — активная приемная антенна для совместимого бортового навигатора GPS/WAAS. Приемный элемент и предусилитель находятся под каплевидным обтекателем. По одному коаксиальному кабелю принятый радиосигнал идет к навигатору, а постоянное питание поступает к усилителю.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_scenarios">Прием сигналов GPS для определения положения самолета и прием поправок и данных целостности WAAS там, где есть покрытие. Совместимый навигатор может использовать эти данные при полете по маршруту и на поддерживаемых заходах на посадку.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_frequencies">GPS L1 и спутниковые сообщения WAAS принимаются на 1575,42 МГц. У сигнала GPS L1 правая круговая поляризация.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_advantages">Встроенный предусилитель усиливает слабый сигнал до прохождения по фидеру. Низкий корпус оставляет мало выступающих деталей на обшивке.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_drawbacks">Прием меняется при затенении неба корпусом самолета и при помехах от соседних передатчиков. Питание предусилителя и допустимые потери кабеля зависят от требований навигатора.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_pages">Том 2, § 35.2, с. 339, подраздел о спутниковой навигации NAVSTAR, для контекста GPS L1. § 35.3.3, с. 341, для общих требований к размещению бортовых антенн.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_wikipedia">Википедия, «Wide Area Augmentation System», устройство WAAS</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_garmin_drawing">Garmin, чертеж A‑1: корпус, крепление и ориентация GA 35</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_garmin_manual">Garmin, руководство 190‑00848‑00: питание и размещение</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_faa_aim">FAA, Aeronautical Information Manual: WAAS и передача на частоте GPS L1</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_photo">Southeast Aerospace, фотография Garmin GA 35, 013‑00235‑00</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_gps_interface">IS‑GPS‑200N, § 3.3.1.9: поляризация сигнала GPS</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_caption">Пример установки GA 35 на верхней стороне фюзеляжа. Четыре винта держат корпус, разъем и кабель находятся под обшивкой.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_geometry">Слева — вид сверху. Стрелка указывает к носу самолета, широкая сторона корпуса обращена вперед. Справа — вид сбоку с монтажной поверхностью, разъемом TNC и линией к навигатору.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_feed">Гнездо TNC расположено снизу. По коаксиалу навигатор подает питание на предусилитель и получает радиосигнал. Антенну размещают сверху с открытым обзором неба и по возможности горизонтально в крейсерском положении.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_formula">По чертежу A‑1 корпус имеет длину около 119 мм, ширину 76 мм и высоту 21 мм над монтажной плоскостью.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_example">Свободная длина волны на 1575,42 МГц около 190 мм. Эта величина нужна для сравнения с габаритами корпуса и окружения антенны.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_one">По стрелке на схеме определите, каким концом корпус обращен к носу.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_two">Проследите путь сигнала и питания по общему коаксиалу.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_step_three">Сопоставьте частоту GPS L1 с частотой передачи поправок WAAS.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_limits">Размеры и крепежная компоновка относятся к GA 35. Для эксплуатации нужно учитывать совместимость навигатора, документацию на конкретный борт и зону обслуживания WAAS.</string>
+    <string name="handbook_aircraft_gps_garmin_ga35_practical">GNSS-приемник определяет положение по спутниковым сигналам. WAAS добавляет поправки и сведения о целостности через геостационарные спутники, а антенна принимает оба вида сигналов.</string>
+</resources>

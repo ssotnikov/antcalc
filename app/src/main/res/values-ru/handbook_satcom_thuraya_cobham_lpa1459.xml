@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_title">Направленная антенна Thuraya и GPS Cobham LPA7‑1459</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_search">thuraya cobham chelton lpa7 1459 lpa7-1.6l-gps/1459 турайя спутниковая телеметрия gps</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_summary">Круглая низкопрофильная панель с отдельным выходом GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_illustration_description">Круглая белая панель Cobham LPA7‑1459 наклонена к небу. С тыльной стороны к опоре подходят два кабеля.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_intro">Cobham LPA7‑1.6L‑GPS/1459 объединяет направленную антенну связи Thuraya и активную приемную антенну GPS в одном круглом корпусе. Для спутниковой связи предусмотрен пассивный тракт, а для GPS — отдельный выход со встроенным усилителем.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_scenarios">Стационарная спутниковая телеметрия, например передача показаний удаленного поста через совместимый модуль. На такой установке антенну один раз наводят на спутник и фиксируют опору.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_frequencies">Каталог Cobham указывает для связи две полосы: 1,52–1,56 и 1,62–1,66 ГГц, с левой круговой поляризацией. Для GPS приведена полоса 1,56–1,59 ГГц и правая круговая поляризация.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_advantages">Низкопрофильный корпус диаметром 132 мм объединяет два тракта. Каталог указывает усиление тракта связи 7 дБи и ширину луча 70° в обеих плоскостях.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_drawbacks">Требуются открытый обзор спутника и настройка направления. Кронштейн должен сохранять положение после затяжки. Для GPS нужно питание активного тракта от совместимого оборудования.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_product">Cobham, каталог Thuraya, с. 2: фотография стационарной установки и подключение</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_install">Cobham, каталог Thuraya, с. 3: полосы, поляризация и параметры модели</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_beam_datasheet">Chelton, каталог, с. 46: фотография и габариты</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_caption">Пример установки на неподвижном посту телеметрии. Лицевая сторона направлена на спутник, два кабеля проложены вдоль опоры.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_geometry">Слева показана лицевая сторона круглого корпуса. На виде сбоку стрелка проходит по нормали к лицевой стороне и указывает направление наведения. Обе линии выходят с тыльной стороны.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_feed">В основании два гнезда N: SAT для связи и GPS для приема навигационных сигналов. Сверьте маркировку, способ подачи питания на активный GPS-тракт и допустимые потери кабелей по руководству терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_formula">Диаметр 132 мм, высота корпуса 37 мм. Номинальная ширина луча связи по азимуту и углу места — 70° × 70°.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_example">Для GPS каталог указывает усиление активного тракта 32 дБи. Усиление тракта спутниковой связи — 7 дБи.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_one">Закрепите антенну на регулируемой опоре с обзором в сторону спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_two">Подключите SAT и GPS к соответствующим входам и зафиксируйте кабели возле опоры.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_step_three">Выставьте азимут и угол места, уточните направление по показанию сигнала и зафиксируйте кронштейн.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_limits">Материалы производителя описывают стационарное применение и приводят пример кронштейна. Проверьте механическую совместимость крепежа и требования к месту монтажа по документации используемого оборудования.</string>
+    <string name="handbook_satcom_thuraya_cobham_lpa1459_practical">После затяжки крепежа повторно проверьте уровень связи и получение координат. Для длинного фидера оцените его потери на рабочих частотах до монтажа.</string>
+</resources>

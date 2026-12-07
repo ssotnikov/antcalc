@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g4nna_miniature_direction_finder_title">G4NNA miniature 145 MHz direction-finding antenna</string>
+    <string name="handbook_g4nna_miniature_direction_finder_summary">Two shortened square elements with phased feeding</string>
+    <string name="handbook_g4nna_miniature_direction_finder_search">G4NNA Seymour miniature beam HB9CV square loops ARDF two metres 28.20</string>
+    <string name="handbook_g4nna_miniature_direction_finder_illustration_description">Two parallel square elements with top gaps and short open stubs. The phasing line runs along their bases.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_intro">C. J. Seymour, G4NNA, used the HB9CV principle for this direction-finding antenna. Two shortened elements are bent into squares. Open two-wire stubs on their upper sides provide capacitive loading. A crossed phasing line links the lower sides.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_scenarios">Finding beacons on 2 metres. Narrow elements are easier to handle in scrub. Verify the direction of maximum reception against a known transmitter before taking the first bearing.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_frequencies">The example operates at 145 MHz. Tune the isolated front element to 145 MHz and the isolated rear element to 135 MHz.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_advantages">The antenna is under 200 mm wide. Rear rejection helps distinguish forward and backward directions.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_drawbacks">Gain is lower than for a full-size HB9CV. Matching and directivity depend on stub lengths and phasing-line geometry.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_pages">Volume 2, § 28.4.2, pp. 195–196, fig. 28.20.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_article">C. J. Seymour (G4NNA). VHF Direction Finding with a Miniaturized Beam Antenna. Radio Communication, October 1983, pp. 886–888.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_wikipedia">Wikipedia, “HB9CV-Antenne.” Basic two-element directional design.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_geometry">The front square is on the left and the rear square on the right. The top gaps show the open stub ends. The lower phasing line connects the gamma sections and is insulated at the crossover. X1 and X2 lead to the matching unit.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_connections">Matching between X1–X2 and 50 Ω coax. The two inductively coupled circuits use 10 pF trimmers C1 and C2. The unit is shielded.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_feed">The two-wire phasing line is about 150 Ω. With 1.6 mm copper wire, the 3 mm spacing is measured between wire centres. Choose these two dimensions together to preserve the line impedance.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_dimensions">The front square is 172 mm per side and the rear square 183 mm per side. The planes are 370 mm apart along the axis. The square elements use 1.6 mm copper wire.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_spacing">The matching unit uses two bifilar windings of three turns each, made from 0.9 mm enamelled copper wire. Winding diameter is 10 mm and length is 14 mm.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_limits">The 135 MHz value is for tuning the isolated rear element. Check assembled SWR at 145 MHz and measure rear rejection separately.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_practical">Use weak coupling to the measuring instrument during element tuning. Near a beacon, attenuate the receiver input so that overload does not mask changes in signal level as you turn the antenna.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_one">Disconnect both squares from the phasing line and matcher. With weak coupling to the measuring instrument, adjust the stubs for 145 MHz on the front element and 135 MHz on the rear.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_two">Connect the gamma sections, crossed phasing line, and matcher. Adjust C1 and C2 in turn for minimum SWR at the 145 MHz operating frequency.</string>
+    <string name="handbook_g4nna_miniature_direction_finder_step_three">Check forward and rear reception on a known beacon. Keep polarization and feedline position the same during repeat measurements.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_matched_four_band_dipole_title">Matched four-band dipole</string>
+    <string name="handbook_hf_matched_four_band_dipole_search">matched four-band dipole quad-band fixed tap open stub 300 ohm 80 40 20 10</string>
+    <string name="handbook_hf_matched_four_band_dipole_summary">Dipole for 80, 40, 20 and 10 m with one fixed tap on an open stub</string>
+    <string name="handbook_hf_matched_four_band_dipole_illustration_description">Two horizontal arms, a long open-ended ribbon stub below the center and a separate feeder leaving the tap one third of the way down the stub.</string>
+    <string name="handbook_hf_matched_four_band_dipole_caption">The diagonal ribbon runs to the station. The vertical ribbon continues below the tap and has an open end. Use the schematic and the stated dimensions for construction.</string>
+    <string name="handbook_hf_matched_four_band_dipole_intro">A horizontal dipole with one fixed connection for 80, 40, 20 and 10 m. An open two-wire stub drops from the dipole center. The balanced feeder taps in about one third of the way down from the dipole.</string>
+    <string name="handbook_hf_matched_four_band_dipole_scenarios">A fixed HF antenna for a site that can accommodate about 41 m of horizontal span and more than 16 m of clear space for the stub. The feeder stays connected when changing bands.</string>
+    <string name="handbook_hf_matched_four_band_dipole_frequencies">Primary bands are 80, 40, 20 and 10 m (around 3.5, 7, 14 and 28 MHz). The reference installation also has measurement data on 15 m.</string>
+    <string name="handbook_hf_matched_four_band_dipole_advantages">One pair of arms and one tap serve all four primary bands. Coaxial feeding is possible through a balun transformer at the tap.</string>
+    <string name="handbook_hf_matched_four_band_dipole_drawbacks">The antenna needs a long span and clear space below it. VSWR varies with frequency, and the higher bands produce additional lobes and nulls.</string>
+    <string name="handbook_hf_matched_four_band_dipole_pages">Volume 1, § 10.2.4, pp. 178–179, fig. 10.19</string>
+    <string name="handbook_hf_matched_four_band_dipole_wikipedia">Wikipedia, “Stub (electronics),” properties of an open stub</string>
+    <string name="handbook_hf_matched_four_band_dipole_butler">Lloyd Butler, VK5BR, “Merits of Open Wire Lines,” tapping a balanced line into a matching stub</string>
+    <string name="handbook_hf_matched_four_band_dipole_geometry">S is the full stub length. The two feeder conductors (diagonal lines) connect to their respective stub conductors at S/3 from the dipole center. Below the tap, the stub remains open at its end.</string>
+    <string name="handbook_hf_matched_four_band_dipole_feed">The reference stub and outgoing feeder use flat 300-ohm balanced line. For a 50-ohm coax feed, the alternative is a balun transformer at the tap with a 300:50-ohm, or 6:1, impedance ratio.</string>
+    <string name="handbook_hf_matched_four_band_dipole_example">Total span 40.84 m (two arms of 20.42 m). The stub length S is 16.36 m. The tap is 5.45 m along the stub from the dipole center. If the line type changes, use its velocity factor to adjust the length.</string>
+    <string name="handbook_hf_matched_four_band_dipole_matching">Matching by band</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_one">Hang the two arms symmetrically. Connect each arm to its own stub conductor at the center insulator.</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_two">Keep the lower stub ends electrically separate. Measure 5.45 m along the stub from the center and connect both feed conductors to their matching terminals.</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_three">After installation, measure VSWR in the intended sub-bands. To adjust the tap, move both terminals by the same amount and recheck all bands.</string>
+    <string name="handbook_hf_matched_four_band_dipole_limits">The VSWR figures describe one installation. Changes in height, nearby metal and ribbon properties can affect matching and the radiation pattern.</string>
+    <string name="handbook_hf_matched_four_band_dipole_practical">Keep the vertical and diagonal lines clear of metal. Route the feeder away from the stub so the two do not run parallel immediately after the tap.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_80">80 m. The stub is electrically about a quarter wavelength. In the example, VSWR is about 1.8 at 3.5 MHz and rises to about 4 near the upper band edge.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_40">40 m. The stub is about half a wavelength. Reported VSWR stays at or below 1.5.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_20">20 m. The stub is about one wavelength. Reported VSWR is below 2 from 14.0 to 14.2 MHz.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_10">10 m. The stub is about two wavelengths. Reported VSWR is around 1.2 at 29.5 MHz and around 3 at the low end of the band.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_15">Additional 15 m operation. The same installation was reported below 2.5 VSWR. Check this band separately after installation.</string>
+</resources>

@@ -60,6 +60,31 @@ class HandbookBookmarkRepositoryTest {
             }
         }
     }
+    @Test fun groupedBookmarksPreserveVariantAndUndoLegacyDuplicatesInOrder() = runBlocking {
+        withTimeout(10_000) {
+            val session = SupervisorJob()
+            try {
+                val repository = repository(folder.root.resolve("grouped.preferences_pb"), CoroutineScope(session + Dispatchers.IO))
+                val group = setOf("t2fd", "vertical-t2fd")
+                assertTrue(repository.saveVariant("t2fd", group))
+                assertFalse(repository.saveVariant("vertical-t2fd", group))
+                assertTrue(repository.setSaved("dipole", true))
+                assertTrue(repository.setSaved("vertical-t2fd", true))
+                val legacyOrder = listOf("vertical-t2fd", "dipole", "t2fd")
+                assertEquals(legacyOrder, repository.bookmarks.first())
+
+                val removed = repository.removeSaved(group)
+                assertEquals(listOf("dipole"), repository.bookmarks.first())
+                assertTrue(repository.removeSaved(group).isEmpty())
+                assertTrue(repository.restoreSaved(removed))
+                assertFalse(repository.restoreSaved(removed))
+                assertEquals(legacyOrder, repository.bookmarks.first())
+            } finally {
+                session.cancelAndJoin()
+            }
+        }
+    }
+
     private fun repository(file: File, scope: CoroutineScope) =
         HandbookBookmarkRepository(file, scope, atomicPreferencesTestStorage(file))
 }

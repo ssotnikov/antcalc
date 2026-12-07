@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_passive_microwave_reflector_title">Passive microwave relay reflector</string>
+    <string name="handbook_passive_microwave_reflector_search">passive repeater billboard reflector radio mirror microwave relay microflect</string>
+    <string name="handbook_passive_microwave_reflector_summary">A flat metal panel redirects the beam between two stations</string>
+    <string name="handbook_passive_microwave_reflector_illustration_description">A wide, flat metal panel on a steel support along a mountain ridge.</string>
+    <string name="handbook_passive_microwave_reflector_intro">A metal panel reflects part of the incident energy toward the other station. The angles of incidence and reflection are measured from the panel normal. Both stations need a clear path to the panel, even if terrain blocks the direct path between them.</string>
+    <string name="handbook_passive_microwave_reflector_scenarios">Fixed microwave links that must turn around a ridge or other obstruction. A panel suits an intermediate site where mains power is difficult to provide.</string>
+    <string name="handbook_passive_microwave_reflector_frequencies">Terrestrial microwave links. The Mount Juneau installation is an example of a link near 2 GHz. The stations determine the operating frequencies, and panel dimensions are chosen with wavelength in mind.</string>
+    <string name="handbook_passive_microwave_reflector_advantages">The intermediate site needs no electrical power or active transmitting equipment. With unchanged geometry, the same panel serves both link directions.</string>
+    <string name="handbook_passive_microwave_reflector_drawbacks">Both path segments incur propagation loss. Some energy misses the panel or scatters. A large reflector creates wind load, and movement of its support can deflect the reflected beam.</string>
+    <string name="handbook_passive_microwave_reflector_pages">Volume 2, § 34.2.2, pp. 333–334, Fig. 34.9</string>
+    <string name="handbook_passive_microwave_reflector_wikipedia">Wikipedia, “Passive repeater”, passive reflection principle</string>
+    <string name="handbook_passive_microwave_reflector_ntia">NTIA TM-13-489, § 3.7, photograph and microwave link diagram</string>
+    <string name="handbook_passive_microwave_reflector_microflect">Microflect, Passive Repeater Engineering, mounting and design examples</string>
+    <string name="handbook_passive_microwave_reflector_ktoo">KTOO, photograph and history of the Mount Juneau reflector</string>
+    <string name="handbook_passive_microwave_reflector_caption">A single flat reflector on a mountain ridge. Its orientation is set by the bearings and elevation angles to both stations.</string>
+    <string name="handbook_passive_microwave_reflector_geometry">Section through the plane of the rays. The dots at left are the stations and the line at right is the panel. The lower ray reaches the panel and the upper ray leaves toward the other station. The thin line is the normal, and the two angles to it are equal.</string>
+    <string name="handbook_passive_microwave_reflector_feed">An incident wave from the remote station excites the reflector. Feed lines and power are at the ends of the link. Calculate panel orientation in three dimensions from the directions to both stations.</string>
+    <string name="handbook_passive_microwave_reflector_formula">At incidence angle θ from the normal, the projected area is A × cos θ. An 8 × 5 m panel at θ = 30° has a projected area of about 34.6 m². This is the geometrical projection used alongside the actual field distribution to estimate interception.</string>
+    <string name="handbook_passive_microwave_reflector_example">Wavelength at 2 GHz is about 0.15 m. Check link margin and reflected beamwidth, as well as line of sight and Fresnel-zone clearance on both paths.</string>
+    <string name="handbook_passive_microwave_reflector_step_one">Use terrain data to choose a site with visibility to both stations.</string>
+    <string name="handbook_passive_microwave_reflector_step_two">Calculate orientation, area and link margin. Account for wind load and panel alignment tolerances.</string>
+    <string name="handbook_passive_microwave_reflector_step_three">After installation, check received levels at both ends and link stability under variations from the design conditions.</string>
+    <string name="handbook_passive_microwave_reflector_limits">Beamwidth depends on projected panel dimensions and frequency. The area formula gives geometry. Link margin also depends on path lengths, station patterns and propagation conditions.</string>
+    <string name="handbook_passive_microwave_reflector_practical">Both rectangular and diamond-shaped panels have been used. Microwave link manuals also show paths using several reflectors in succession.</string>
+</resources>

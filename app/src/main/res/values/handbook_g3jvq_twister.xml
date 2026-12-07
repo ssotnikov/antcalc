@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g3jvq_twister_title">G3JVQ Twister crossed Yagi</string>
+    <string name="handbook_g3jvq_twister_summary">Two five-element Yagis on one boom for circular polarization</string>
+    <string name="handbook_g3jvq_twister_search">cross yagi cross-yagi circular polarization 2 m 145 MHz satellite Terry Bittan</string>
+    <string name="handbook_g3jvq_twister_illustration_description">Mast-mounted crossed Yagi with a pair of folded dipoles, a crossed reflector and three director pairs.</string>
+    <string name="handbook_g3jvq_twister_intro">Two identical five-element Yagis sit at right angles on a shared boom. Each plane has a reflector, a folded dipole and three directors. With equal amplitudes and a 90° phase difference, the antenna radiates with circular polarization along the boom.</string>
+    <string name="handbook_g3jvq_twister_scenarios">Directional communication on 2 m, including satellites using the band. Useful for signals whose linear polarization changes orientation.</string>
+    <string name="handbook_g3jvq_twister_frequencies">The 2 m amateur band. Near 145 MHz, a free-space quarter wavelength is about 517 mm. The physical length of the phasing line depends on the cable velocity factor.</string>
+    <string name="handbook_g3jvq_twister_advantages">Circular polarization makes signal strength less sensitive to the orientation of a linearly polarized station. The reflectors and directors provide a directional beam.</string>
+    <string name="handbook_g3jvq_twister_drawbacks">An ideally circularly polarized antenna incurs about 3 dB of polarization loss on a linear signal compared with aligned linear antennas. Good circular polarization requires amplitude balance and correct phasing. SWR alone does not confirm either.</string>
+    <string name="handbook_g3jvq_twister_pages">Volume 2, § 26.5.2, pp. 149–151, figs. 26.30–26.32</string>
+    <string name="handbook_g3jvq_twister_wikipedia">Wikipedia, “Yagi–Uda antenna”</string>
+    <string name="handbook_g3jvq_twister_publication">Terry Bittan (G3JVQ), Zirkular-Polarisation im 2-meter-Band, UKW-Berichte 3/1973, pp. 148–153</string>
+    <string name="handbook_g3jvq_twister_geometry">From rear to front are the R reflectors, two folded dipoles A/B, and director pairs D1, D2 and D3. The two elements of each pair are close together along the boom and at right angles. The main beam points toward D3.</string>
+    <string name="handbook_g3jvq_twister_connections">Feed block diagram. A and B are the two driven branches with baluns. C sets the phase shift, D matches the combined input, and E goes to the station. The feeder is shown on branch A. Feeding from branch B reverses the polarization sense.</string>
+    <string name="handbook_g3jvq_twister_feed">In the 75 Ω feeder version, the folded dipoles use half-wave 75 Ω coax baluns A and B. A quarter-wave 75 Ω coax section C links the two branches. A quarter-wave 50 Ω transformer D connects the feed junction to feeder E. A–D are electrical lengths. Use the velocity factor of each cable to find its physical length.</string>
+    <string name="handbook_g3jvq_twister_dimensions">Element spans, the same in both planes — R 1016 mm, folded dipole 978 mm, D1 914 mm, D2 907.5 mm, D3 890 mm.</string>
+    <string name="handbook_g3jvq_twister_spacing">The reflector-to-driven-element spacing is 500 mm, followed by three 300 mm intervals. R to D3 spans 1400 mm. The original specifies 6–9 mm diameter elements.</string>
+    <string name="handbook_g3jvq_twister_line_lengths">At 145 MHz with a 0.66 velocity factor, a quarter-wave coax section is about 341 mm and a half-wave section about 682 mm. Confirm the electrical length accounting for the terminations and junctions.</string>
+    <string name="handbook_g3jvq_twister_limits">The reported gain for this geometry is about 7.5 dBd. Rotating both planes by 45° relative to a vertical mast helps reduce mast interaction. Check the match separately if used with a 50 Ω system.</string>
+    <string name="handbook_g3jvq_twister_practical">For a satellite station, check the frequency and polarization of the intended channel. These dimensions apply to the 2 m version.</string>
+    <string name="handbook_g3jvq_twister_step_one">Mark the boom from the reflector end. Install two identical sets at right angles, keeping axial offset within each pair as small as possible.</string>
+    <string name="handbook_g3jvq_twister_step_two">Build the baluns and phasing line. Check each branch before combining them. Secure the coax to the boom and support and strain-relieve the driven-element terminals.</string>
+    <string name="handbook_g3jvq_twister_step_three">Connect the transformer and sweep SWR across the operating band. Where circular polarization matters, also verify phasing and polarization sense. Weatherproof the junctions after testing.</string>
+</resources>

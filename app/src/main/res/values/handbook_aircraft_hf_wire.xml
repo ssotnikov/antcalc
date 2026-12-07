@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_hf_wire_title">Airborne HF wire antenna</string>
+    <string name="handbook_aircraft_hf_wire_search">aircraft HF long-wire antenna fuselage fin antenna coupler longwire SSB</string>
+    <string name="handbook_aircraft_hf_wire_summary">A wire from fuselage to fin with an onboard antenna coupler</string>
+    <string name="handbook_aircraft_hf_wire_illustration_description">One taut wire runs from a short mast on the upper fuselage to an insulated attachment at the fin.</string>
+    <string name="handbook_aircraft_hf_wire_intro">An external wire runs along the upper fuselage between a forward mast and the fin. In the illustrated version, the far end is supported through an insulator and the antenna is fed from the front. An antenna coupler interfaces the wire with the HF radio. The metal airframe serves as the RF counterpoise.</string>
+    <string name="handbook_aircraft_hf_wire_scenarios">Long-range airborne communications, including oceanic and remote areas beyond VHF line of sight. External wire antennas have been used on piston aircraft.</string>
+    <string name="handbook_aircraft_hf_wire_frequencies">The HF band spans 3–30 MHz. Available aeronautical channels and the matching range depend on the equipment and radio service.</string>
+    <string name="handbook_aircraft_hf_wire_advantages">The fuselage length accommodates a longer conductor than a short rod. A coupler helps match a single wire to the radio on several frequencies.</string>
+    <string name="handbook_aircraft_hf_wire_drawbacks">At lower frequencies the wire is electrically short. A good match at the radio does not determine radiation efficiency by itself. External mounts are exposed to aerodynamic loads and vibration.</string>
+    <string name="handbook_aircraft_hf_wire_pages">Volume 2, § 35.3.3, p. 341, Wire antennas subsection</string>
+    <string name="handbook_aircraft_hf_wire_wikipedia">Wikipedia, “Random wire antenna”, nonresonant wire principle</string>
+    <string name="handbook_aircraft_hf_wire_catalog">FAA Airframe Handbook, Fig. 13-5, HF transceiver and antenna coupler</string>
+    <string name="handbook_aircraft_hf_wire_drawing">Dayton-Granger 45ARM300-141, rear-fed wire installation diagram</string>
+    <string name="handbook_aircraft_hf_wire_faa">NTSB, photograph and drawing of a different HF wire installation on a King Air</string>
+    <string name="handbook_aircraft_hf_wire_caption">An example of a straight wire installation on a piston aircraft. The front mast and fin attachment are visible. The feed assembly is inside the fuselage.</string>
+    <string name="handbook_aircraft_hf_wire_geometry">Schematic profile. The line above the fuselage is the external wire. It connects to the forward feedthrough at left and to an insulated fin attachment at right. The box inside the fuselage represents the coupler.</string>
+    <string name="handbook_aircraft_hf_wire_feed">Coax runs from the radio to the antenna coupler. A separate lead passes through an insulator to the external wire. Other arrangements are documented, including rear-fed installations.</string>
+    <string name="handbook_aircraft_hf_wire_formula">Consider a straight wire 8 m long. That is about 0.19 wavelength at 7 MHz and 0.37 at 14 MHz, using free-space wavelengths.</string>
+    <string name="handbook_aircraft_hf_wire_example">The electrical behavior also depends on the feed point, lead routing and airframe. Usable wire length and attachment positions come from the aircraft documentation.</string>
+    <string name="handbook_aircraft_hf_wire_step_one">Check the radio band, compatible antennas and operating limits of the coupler.</string>
+    <string name="handbook_aircraft_hf_wire_step_two">Use the aircraft-specific approved documentation to establish attachment locations, wire and feedthrough.</string>
+    <string name="handbook_aircraft_hf_wire_step_three">Check the wire assembly and matching operation using the procedure for the installed equipment.</string>
+    <string name="handbook_aircraft_hf_wire_limits">The illustration and diagram show the principle of a straight external wire. Mount construction and allowable loads depend on the aircraft and its approved equipment.</string>
+    <string name="handbook_aircraft_hf_wire_practical">A similar-looking external wire can serve other systems. Its function is identified by the equipment connected to its feedthrough.</string>
+</resources>

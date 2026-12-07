@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2aou_loaded_mini_beam_title">VK2AOU loaded mini-beam</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_search">VK2AOU mini-beam миниатюрная мини-бим Ханс Рукерт Hans Ruckert 20 м center-loaded Yagi</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_summary">Three center-loaded elements for 20 m</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_intro">Hans Ruckert’s three-element directional antenna for 20 m. The director, driven element and reflector each use two tubular halves with a loading coil at the center. A separate link winding couples the feed to the driven element.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_scenarios">For fixed directional operation on 20 m where the element span must be reduced. Element spacing and boom turning clearance still matter when choosing the support.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_frequencies">The 20 m band, around 14 MHz. The individual element tuning frequencies below are for two different setups. Check usable SWR bandwidth after assembly and erection.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_advantages">Loading coils shorten the tubular elements. Changing turn spacing provides tuning adjustment. Inductive coupling allows the feed match to be adjusted.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_drawbacks">Coil loading increases loss and generally narrows usable bandwidth. Moisture, nearby conductors and proximity to ground affect tuning. The three coils must retain their geometry after adjustment.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_illustration_description">Three parallel shortened elements on a wooden boom. Each has a center loading coil, with the coax running to the middle element.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_geometry">Plan view. The front element is the director Lᴅ, the middle is the driven element Lₛ, and the rear is the reflector Lᵣ. The Lᴅ, Lₛ and Lᵣ coils are in series between their respective tubular halves. Lₖ is electrically separate from Lₛ and magnetically coupled to it. Insulating mounts secure the tubes to the boom.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_feed">Coax connects to the Lₖ link winding. The initial winding suits a 60–70 Ω feed line. With another line impedance, adjust the turn count and link position based on measured SWR. One matching variant compensates reactance with a series variable capacitor with about 100 pF maximum capacitance.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_dimensions_one">Director-to-driven spacing is 1.53 m, driven-to-reflector spacing is 2.75 m. The wooden boom is about 4.30 m long. The specified tube diameter is 20–40 mm.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_dimensions_two">Coil sizes below give turn count, winding length and diameter. The Lₖ coupling coil has 3 turns, a 50 mm winding length and a 100 mm diameter. It fits loosely over Lₛ. The loading coils use aluminum or copper wire of at least 3 mm diameter, and the link uses copper of the same minimum diameter.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_table_title">Elements and coils</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_limits">The drawing values and preliminary tuning offsets describe different measurement conditions. The lower targets refer to a setup about 1.8 m above well-conducting ground. The shift varies with soil conditions.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_practical">Ruckert also developed a triband beam using resonant circuits for the different bands. In the single-band build shown here, the three loading coils tune the elements for 20 m.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_pages">Volume 1, § 17.1, pp. 287–289, figs. 17.2–17.4</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_one">Mount the tubes on insulators and insert the center coil in series with each element. Keep both halves of each element the same length.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_two">For preliminary tuning, measure each element resonance separately. If the elements are already mounted on the boom, temporarily short the coils of the other two elements as described in the procedure. Use the appropriate starting frequencies for the low-height setup.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_step_three">Connect the feeder through Lₖ. After erection, measure SWR and refine coupling and tuning if needed. To assess rear rejection, compare signal levels after turning the beam by 180°.</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Director and reflector roles</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_article">Hans Ruckert, VK2AOU. Can We Tune a Beam Correctly Near the Ground?, Amateur Radio, February 1957. Photographs and tuning of the three-element beam</string>
+    <string name="handbook_vk2aou_loaded_mini_beam_triband">Hans Ruckert, VK2AOU. Amateur Radio, 1958. Center-loading tests and development of the triband beam</string>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_header">
+        <item>Parameter</item>
+        <item>Director</item>
+        <item>Driven</item>
+        <item>Reflector</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_arm">
+        <item>One arm, m</item>
+        <item>3.10</item>
+        <item>3.40</item>
+        <item>3.65</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_turns">
+        <item>Turns</item>
+        <item>9</item>
+        <item>11</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_coil_length">
+        <item>Winding length, mm</item>
+        <item>65</item>
+        <item>80</item>
+        <item>75</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_coil_diameter">
+        <item>Winding diameter, mm</item>
+        <item>60</item>
+        <item>60</item>
+        <item>60</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_resonance">
+        <item>Resonance, MHz</item>
+        <item>15.50</item>
+        <item>14.15</item>
+        <item>13.65</item>
+    </string-array>
+    <string-array name="handbook_vk2aou_loaded_mini_beam_table_ground">
+        <item>Near ground, MHz</item>
+        <item>15.20</item>
+        <item>13.90</item>
+        <item>13.40</item>
+    </string-array>
+</resources>

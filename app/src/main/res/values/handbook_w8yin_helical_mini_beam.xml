@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w8yin_helical_mini_beam_title">W8YIN helical mini-beam</string>
+    <string name="handbook_w8yin_helical_mini_beam_search">W8YIN mini-beam мини-бим спиральные элементы волновой канал helical Yagi</string>
+    <string name="handbook_w8yin_helical_mini_beam_summary">Two horizontal helical elements for 20 m</string>
+    <string name="handbook_w8yin_helical_mini_beam_intro">A two-element directional antenna for 20 m. The driven element and parasitic director run parallel on a shared boom. Each arm is wound into a broad helix around an insulating rod. A short center coil joins the two arms of each element.</string>
+    <string name="handbook_w8yin_helical_mini_beam_scenarios">For a rotatable HF antenna when transverse clearance is limited. The helical elements reduce the span to 2.55 m, with about 2 m between elements.</string>
+    <string name="handbook_w8yin_helical_mini_beam_frequencies">The example is for 20 m. The book’s preliminary tuning targets are 14.10 MHz for the driven element and 14.50 MHz for the director. Check the usable range after installation.</string>
+    <string name="handbook_w8yin_helical_mini_beam_advantages">A small span with two elements on one boom. Director tuning uses changes in turn spacing. Inductive coupling allows the feed match to be adjusted.</string>
+    <string name="handbook_w8yin_helical_mini_beam_drawbacks">Strong shortening makes conductor losses more important and may narrow the usable bandwidth. The turns require secure spacers. Low SWR alone does not establish directivity.</string>
+    <string name="handbook_w8yin_helical_mini_beam_illustration_description">Two parallel helical elements on insulating rods. The small center coil, coupling winding and feed line are visible on the near element.</string>
+    <string name="handbook_w8yin_helical_mini_beam_geometry">Plan view. X is the driven element and D the passive director. Both are horizontal. The broad helices run along the support rods. Lₖ is a separate link winding around the driven element’s narrow center coil, offset in the drawing for clarity.</string>
+    <string name="handbook_w8yin_helical_mini_beam_feed">Connect 60–70 Ω coax to the 2–4-turn link winding. The link and the driven center coil are electrically separate. For a different feed-line impedance, adjust the coupling against measured SWR.</string>
+    <string name="handbook_w8yin_helical_mini_beam_dimensions_one">Each element spans 2.55 m: 1.21 m per side plus 0.13 m at the center. Element spacing is 2.05 m. Both elements start with the same overall dimensions.</string>
+    <string name="handbook_w8yin_helical_mini_beam_dimensions_two">Each arm has eight turns at 230 mm diameter. The narrow center coil has eight turns at 30 mm diameter. The broad helices use a recommended 4–6 mm aluminum wire. Insulating spacers hold the turns away from the rod.</string>
+    <string name="handbook_w8yin_helical_mini_beam_limits">The opening paragraph mentions 40 m, while the Fig. 17.5 caption and listed frequencies correspond to 20 m. Another published description gives 15.40 MHz for the director. The 14.50 MHz value here follows Rothammel as a starting target.</string>
+    <string name="handbook_w8yin_helical_mini_beam_practical">Keep turn spacing and each element’s symmetry consistent. Make the final director adjustment against forward response and rear rejection, then recheck matching.</string>
+    <string name="handbook_w8yin_helical_mini_beam_pages">Volume 1, § 17.2, pp. 289–290, figs. 17.5–17.6</string>
+    <string name="handbook_w8yin_helical_mini_beam_step_one">Assemble two identical insulating frames. Form and support the broad helices. Join each element’s arms with its narrow center coil.</string>
+    <string name="handbook_w8yin_helical_mini_beam_step_two">Mount the elements on a shared boom. Fit the link winding on the driven element only, and secure the coax along the support with strain relief.</string>
+    <string name="handbook_w8yin_helical_mini_beam_step_three">Check driven and director resonances with a dip meter or loosely coupled analyzer. After installation, check SWR and use a reference signal to assess the front-to-back response.</string>
+    <string name="handbook_w8yin_helical_mini_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Role of the parasitic director</string>
+    <string name="handbook_w8yin_helical_mini_beam_pzk">K. Dąbrowski, OE1KDA. Anteny łatwe do ukrycia, § 2.12, W8YIN layout and tuning</string>
+    <string name="handbook_w8yin_helical_mini_beam_magazine">Rádiový konstruktér, 1969. Mini-beam W8YIN, fig. 119 and an alternative director tuning target</string>
+    <string name="handbook_w8yin_helical_mini_beam_dresden">TU Dresden amateur radio club. Historical photograph of a rooftop W8YIN</string>
+</resources>

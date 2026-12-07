@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_group_t2fd_title">Terminated folded dipole (T2FD)</string>
+    <string name="handbook_group_twelve_element_title">12-element antenna array</string>
+    <string name="handbook_group_tv_uhf_yagi_title">UHF TV Yagi</string>
+    <string name="handbook_variant_t2fd">Sloping</string>
+    <string name="handbook_variant_vertical_t2fd">Vertical</string>
+    <string name="handbook_variant_twelve_element_vhf_array">145 MHz</string>
+    <string name="handbook_variant_twelve_element_uhf_array">70 cm</string>
+    <string name="handbook_variant_tv_uhf_eight_element">8 elements</string>
+    <string name="handbook_variant_tv_uhf_sixteen_element">16 elements</string>
+    <string name="handbook_variant_tv_uhf_twenty_four_element">24 elements</string>
+    <string name="handbook_variant_search_vertical_t2fd">vertical T2FD</string>
+    <string name="handbook_variant_search_twelve_element_uhf_array">12 elements 70 cm</string>
+    <string name="handbook_variant_search_tv_uhf_sixteen_element">16 elements UHF</string>
+    <string name="handbook_variant_search_tv_uhf_twenty_four_element">24 elements UHF</string>
+</resources>

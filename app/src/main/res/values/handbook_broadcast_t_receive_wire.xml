@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_broadcast_t_receive_wire_title">T-wire receiving antenna for longwave and medium wave</string>
+    <string name="handbook_broadcast_t_receive_wire_summary">Suspended horizontal wire with a downlead near its centre</string>
+    <string name="handbook_broadcast_t_receive_wire_search">T antenna T aerial flat top broadcast receive longwave medium wave LF MF AM top loading wire downlead</string>
+    <string name="handbook_broadcast_t_receive_wire_illustration_description">A wire is suspended between two poles through insulators. A downlead from near the centre runs to the wall entry.</string>
+    <string name="handbook_broadcast_t_receive_wire_intro">An outdoor wire antenna for broadcast reception. A horizontal wire is suspended between two insulated supports. A single downlead branches from near the middle. The horizontal wire increases capacitance to ground, while the vertical section couples to vertically polarized signals.</string>
+    <string name="handbook_broadcast_t_receive_wire_scenarios">Receiving weak or distant longwave and medium-wave broadcasts on a set with an external antenna input. Shortwave reception is also possible, depending on the input and the local noise level.</string>
+    <string name="handbook_broadcast_t_receive_wire_frequencies">Mainly for longwave and medium wave. Example broadcast bands in ITU Region 1 are 148.5–283.5 kHz and 526.5–1606.5 kHz. These are broadcast allocations. The response of the actual installation depends on its dimensions and the receiver input.</string>
+    <string name="handbook_broadcast_t_receive_wire_advantages">One wire and two supports. The downlead can branch near the middle and route to a convenient entry point. The exact geometric centre is unnecessary.</string>
+    <string name="handbook_broadcast_t_receive_wire_drawbacks">The outdoor span needs room. An exposed downlead can pick up interference from wiring and appliances. Strong signals can overload a sensitive receiver input.</string>
+    <string name="handbook_broadcast_t_receive_wire_pages">Volume 2, §§ 29.2–29.2.1, pp. 205–206, fig. 29.2</string>
+    <string name="handbook_broadcast_t_receive_wire_article">ITU, regional LF and MF broadcasting plans</string>
+    <string name="handbook_broadcast_t_receive_wire_wikipedia">Wikipedia, “T-antenna,” structure and capacitive top loading</string>
+    <string name="handbook_broadcast_t_receive_wire_geometry">A is the continuous horizontal wire, B the single-wire downlead, C the receiver entry point and D an end insulator. The downlead is connected to the horizontal wire. Ground or a counterpoise provides the RF return path.</string>
+    <string name="handbook_broadcast_t_receive_wire_feed">At longwave and medium-wave frequencies the wire is electrically short, so its impedance has a substantial capacitive component. Use a high-impedance antenna input or a matching device designed for the frequencies of interest. The downlead is part of the antenna, so replacing it with coax changes the receiving arrangement.</string>
+    <string name="handbook_broadcast_t_receive_wire_dimensions">A practical starting point is 15–30 m of total wire, depending on available space. Strong 1.5–3 mm bronze antenna wire or mechanically suitable copper wire can be used.</string>
+    <string name="handbook_broadcast_t_receive_wire_spacing">At 1 MHz the wavelength is about 300 m. Even 30 m of wire is only about 0.1 λ of conductor length, so the installation should not be treated as a resonant quarter-wave whip.</string>
+    <string name="handbook_broadcast_t_receive_wire_limits">Evaluate the signal-to-noise ratio on longwave and medium wave, since stronger signals can come with more noise. Wire, downlead and return-path placement all affect the result.</string>
+    <string name="handbook_broadcast_t_receive_wire_practical">If nearby appliances cause interference, compare reception with a different downlead route. If a strong station appears at multiple frequencies, check whether an input attenuator or preselector helps.</string>
+    <string name="handbook_broadcast_t_receive_wire_step_one">Choose a clear span away from power lines. Fit end insulators and allow for sag and movement of the supports.</string>
+    <string name="handbook_broadcast_t_receive_wire_step_two">Connect the downlead near the centre of the wire and route it to a protected entry point, keeping it away from mains wiring where possible.</string>
+    <string name="handbook_broadcast_t_receive_wire_step_three">Fit lightning protection at the outdoor entry in line with local installation requirements and the receiver instructions. Compare intelligibility and noise on the stations of interest.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_80m_ferrite_direction_finder_title">80 m ferrite-rod direction finder</string>
+    <string name="handbook_80m_ferrite_direction_finder_summary">Ferrite-rod receiving coil and a switchable sense whip</string>
+    <string name="handbook_80m_ferrite_direction_finder_search">80 m 3.5 MHz ferrite rod ARDF fox hunt magnetic sense antenna Manifer 240 28.18</string>
+    <string name="handbook_80m_ferrite_direction_finder_illustration_description">A horizontal ferrite rod with two windings sits on the receiver, beside a separate vertical whip.</string>
+    <string name="handbook_80m_ferrite_direction_finder_intro">A horizontal ferrite rod and coil act as a compact magnetic receiving antenna. When the receiver is rotated, the signal reaches a null with the rod axis pointing toward or away from the transmitter. A sense whip resolves which direction to follow.</string>
+    <string name="handbook_80m_ferrite_direction_finder_scenarios">Amateur radio direction finding on 80 metres and beacon-finding practice. Take the main bearing from the null with the whip off, then use the sense channel to choose the direction.</string>
+    <string name="handbook_80m_ferrite_direction_finder_frequencies">The 80-metre amateur band, around 3.5 MHz. Tune the resonant circuit to the beacon frequency.</string>
+    <string name="handbook_80m_ferrite_direction_finder_advantages">The rod and windings fit on a handheld receiver. A sharp null allows precise reading of the bearing line.</string>
+    <string name="handbook_80m_ferrite_direction_finder_drawbacks">Sensitivity depends on rod size, ferrite material and coil position. Nearby metal and currents in receiver wiring can fill in the null.</string>
+    <string name="handbook_80m_ferrite_direction_finder_pages">Volume 2, § 28.4.1, pp. 193–194, figs. 28.15–28.18.</string>
+    <string name="handbook_80m_ferrite_direction_finder_article">DARC. 80-m antennas for ARDF. Sensitivity and ferrite rod parameters.</string>
+    <string name="handbook_80m_ferrite_direction_finder_caption">The rod and windings are shown exposed to make their positions visible.</string>
+    <string name="handbook_80m_ferrite_direction_finder_wikipedia">Wikipedia, “Loop antenna.” Ferrite receiving antennas.</string>
+    <string name="handbook_80m_ferrite_direction_finder_geometry">Ferrite rod with a tuned winding and a separate two-turn coupling link. The dashed outline represents the optional shield. The fine upper line indicates its longitudinal slot. The winding strokes are schematic.</string>
+    <string name="handbook_80m_ferrite_direction_finder_connections">Top view. The horizontal bars indicate the rod axis. A shows two opposite axial nulls with the whip off. B is the ideal cardioid after combining both signals. Identify the stronger direction using a known beacon.</string>
+    <string name="handbook_80m_ferrite_direction_finder_feed">The main winding and variable capacitor form the tuned circuit. A two-turn link and coupling capacitor feed the receiver input. The sense whip connects through a loading inductor, an approximately 10 kΩ level control, and a switch.</string>
+    <string name="handbook_80m_ferrite_direction_finder_dimensions">The 10 mm diameter ferrite example is 160–200 mm long. Starting values for 80 metres are 25–30 turns of RF litz wire and 6–30 pF variable capacitance. The actual tuning range depends on the ferrite, winding and stray capacitance.</string>
+    <string name="handbook_80m_ferrite_direction_finder_spacing">Fit an insulating spacer of about 1 mm between the winding and rod. Allow the coil to move slightly along the rod for tuning. Leave a longitudinal slot in the metal shield to prevent a shorted turn.</string>
+    <string name="handbook_80m_ferrite_direction_finder_limits">The material\'s nominal permeability and the rod\'s effective permeability differ. Choose the final number of turns and capacitance from measured inductance and resonance.</string>
+    <string name="handbook_80m_ferrite_direction_finder_practical">Check both nulls with the receiver fully assembled and powered. If their depths differ, check the enclosure, wiring and shield connections before adjusting the sense channel.</string>
+    <string name="handbook_80m_ferrite_direction_finder_step_one">Mount the rod and connect the tuned circuit to the receiver through the coupling link. With the whip off, tune for maximum beacon signal.</string>
+    <string name="handbook_80m_ferrite_direction_finder_step_two">Rotate the receiver to a null, then verify the opposite null. Reduce receiver gain if a strong signal masks the dip.</string>
+    <string name="handbook_80m_ferrite_direction_finder_step_three">Turn about 90° from the null. Enable the sense whip and compare reception in that position and after a 180° turn. Mark the correct side after checking against a known beacon.</string>
+</resources>

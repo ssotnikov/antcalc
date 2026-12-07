@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_multi_element_quad_title">Multi-element VHF cubical quad</string>
+    <string name="handbook_vhf_multi_element_quad_summary">Four or six square loops on one boom</string>
+    <string name="handbook_vhf_multi_element_quad_search">VHF quad 2 m four-element six-element cubical loop G8CKU 144 MHz</string>
+    <string name="handbook_vhf_multi_element_quad_illustration_description">Six upright square loops mounted along one horizontal boom.</string>
+    <string name="handbook_vhf_multi_element_quad_intro">A directional antenna with parallel square loops on a shared boom. The feedline connects to one driven loop. One reflector sits behind it, and two or four directors sit ahead, depending on the version.</string>
+    <string name="handbook_vhf_multi_element_quad_scenarios">Fixed directional VHF communication. Weak-signal operation on 2 metres often uses horizontal polarization. Rotate the complete set of loops as needed to match a vertically polarized station.</string>
+    <string name="handbook_vhf_multi_element_quad_frequencies">Dimensions are selected for the intended VHF band. At 144.3 MHz, the free-space wavelength is about 2.08 m.</string>
+    <string name="handbook_vhf_multi_element_quad_advantages">One feedpoint and one shared boom. Extra directors can narrow the main beam when the loop dimensions and spacing are appropriately designed.</string>
+    <string name="handbook_vhf_multi_element_quad_drawbacks">The six-element version needs room for additional directors. Errors in loop sizes, spacing, and alignment affect the radiation pattern and match.</string>
+    <string name="handbook_vhf_multi_element_quad_pages">Volume 2, § 27.5, p. 177, fig. 27.18.</string>
+    <string name="handbook_vhf_multi_element_quad_wikipedia">Wikipedia, “Quad antenna.” Driven loop, reflector, and directors.</string>
+    <string name="handbook_vhf_multi_element_quad_geometry">Four-element layout. R is the reflector, DE is the driven loop, and D1 and D2 are the directors. The arrow shows the main beam direction.</string>
+    <string name="handbook_vhf_multi_element_quad_connections">Six-element layout. D3 and D4 follow D2. Each loop has its own plane. The diagrams are schematic and spacing is illustrative.</string>
+    <string name="handbook_vhf_multi_element_quad_feed">Feeding at the midpoint of the lower horizontal side gives predominantly horizontal polarization. For vertical polarization, feed at the midpoint of a vertical side or rotate the antenna 90° about the boom. Choose the coaxial matching arrangement for the input impedance of the assembled antenna.</string>
+    <string name="handbook_vhf_multi_element_quad_dimensions">A driven-loop perimeter around one wavelength is an initial estimate. At 144.3 MHz that is about 2.08 m around the loop or 0.52 m per side. Final dimensions depend on the conductor, supports, and parasitic loops.</string>
+    <string name="handbook_vhf_multi_element_quad_spacing">The reflector is typically larger than the driven loop, and the directors smaller. Design loop perimeters and spacing together for the operating frequency and boom length.</string>
+    <string name="handbook_vhf_multi_element_quad_limits">Element count alone does not determine gain, bandwidth, or input impedance. The 144.3 MHz example gives a starting scale for the driven loop. The other dimensions need a model or a verified dimensioned design.</string>
+    <string name="handbook_vhf_multi_element_quad_practical">Director performance depends on interactions with the other loops. When moving from four to six elements, recheck the complete geometry, SWR, and radiation pattern.</string>
+    <string name="handbook_vhf_multi_element_quad_step_one">Choose the working frequency and starting layout: four loops for two directors or six loops for four directors.</string>
+    <string name="handbook_vhf_multi_element_quad_step_two">Mount the loops parallel to one another. Connect the feedline to the driven loop and secure the cable to the support to relieve strain at the terminals.</string>
+    <string name="handbook_vhf_multi_element_quad_step_three">Measure SWR across the operating band. Check beam direction and front-to-back performance when the measurement setup allows it.</string>
+</resources>

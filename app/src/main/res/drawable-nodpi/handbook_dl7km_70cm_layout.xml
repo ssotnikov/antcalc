@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.48" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M39 31h235M39 79h235M140 31v76M274 19v72M236 21v68M236 55h38" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M35 39l16-16M62 39l16-16M89 39l16-16M117 39l16-16M145 39l16-16M172 39l16-16M190 39l16-16M207 39l16-16M35 87l16-16M62 87l16-16M89 87l16-16M117 87l16-16M145 87l16-16M172 87l16-16M190 87l16-16M207 87l16-16M264 28l20-18M264 40l20-18M264 52l20-18M264 64l20-18M264 76l20-18M264 88l20-18M264 100l20-18M233 55L223 50 236 23 249 24 239 55 249 56 236 87 223 86 233 55" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M231.4 55a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M237.4 55a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M38 7m0 0v7h2l3-2V2L2 0zM44 7m0 3h3v4H0zm0 2h3" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M204 8m0 0v7h2l3-2V2L2 0zM210 8m1 4l1-1v4" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M290 53m0 7V0h4v3H0m2 0 3 4" />
+</vector>

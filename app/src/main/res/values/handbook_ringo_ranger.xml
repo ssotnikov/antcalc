@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_ringo_ranger_title">Ringo Ranger for 2 m</string>
+    <string name="handbook_ringo_ranger_summary">Two telescoping sections with a phasing stub and a matching ring</string>
+    <string name="handbook_ringo_ranger_search">Ringo Ranger Cushcraft ARX-2 ARX2 145 MHz 2 m vertical collinear matching ring original</string>
+    <string name="handbook_ringo_ranger_illustration_description">A telescoping vertical radiator with a sideways phasing stub, a small matching ring at the base, and coax along the support.</string>
+    <string name="handbook_ringo_ranger_intro">Two telescoping sections share a vertical axis. A sideways phasing stub joins them, and a horizontal matching ring at the base provides an adjustable tap. This version is for 2 m.</string>
+    <string name="handbook_ringo_ranger_scenarios">Fixed vertical operation on 2 m, including local repeaters. Clear space around the radiator helps preserve near-omnidirectional coverage.</string>
+    <string name="handbook_ringo_ranger_frequencies">The 2 m amateur band. The geometry example is for 145 MHz. For a production ARX-2, use the dimensional chart for your version and verify SWR over the intended segment.</string>
+    <string name="handbook_ringo_ranger_advantages">Telescoping joints let you adjust each section. The factory ring assembly allows matching by changing the tap position.</string>
+    <string name="handbook_ringo_ranger_drawbacks">The two sections need a support that can take the wind load. Poor ring contacts, nearby metal and a change in cable routing can affect the tuning.</string>
+    <string name="handbook_ringo_ranger_pages">Volume 2, § 25.1.5, pp. 113–114, fig. 25.12.</string>
+    <string name="handbook_ringo_ranger_wikipedia">Wikipedia, “Collinear antenna array,” the principle of vertical collinear arrays</string>
+    <string name="handbook_ringo_ranger_manual">Cushcraft, Ringo Rangers ARX-2, ARX-220, ARX-450. Assembly and installation manual, 951289</string>
+    <string name="handbook_ringo_ranger_geometry">The U-shaped phasing stub projects across the radiator axis. Its branches connect to separate sections. Horizontal ring R belongs to a separate matching assembly at the base.</string>
+    <string name="handbook_ringo_ranger_connections">The base is shown enlarged. Ring ends attach to brackets on opposite sides of insulator K. On the production ARX-2, a tuning rod runs from the connector center to a movable clamp on the ring.</string>
+    <string name="handbook_ringo_ranger_feed">Connect the feeder at the base and measure SWR at the operating frequency. On a production ARX-2, loosen the tap clamp and move it along the ring in small steps. Repeat the measurement after tightening.</string>
+    <string name="handbook_ringo_ranger_dimensions">In the 145 MHz example, the dimension above the phasing junction is 1290 mm and the lower dimension to the ring assembly is 1420 mm. The stub projects 230 mm, its branches are 39 mm apart, and the ring is 125 mm in diameter.</string>
+    <string name="handbook_ringo_ranger_spacing">The sketch also shows a 65 mm open-ended cable segment. The ARX-2 factory manual describes adjustment using a tuning rod on the ring. Use the manual for the dimensions and connections of a production antenna.</string>
+    <string name="handbook_ringo_ranger_limits">This card describes the original Ringo Ranger for 2 m. Other models in the series have their own dimensions and tuning assemblies. SWR checks the input match. Assess omnidirectional coverage separately.</string>
+    <string name="handbook_ringo_ranger_practical">Mark the initial tap position before tuning. If tightening shifts the SWR minimum noticeably, check the ring clamp and repeat with the cable in its operating position.</string>
+    <string name="handbook_ringo_ranger_step_one">Set the telescoping lengths and phasing-stub extension for the working frequency. Check that the stub branches attach to two separate sections.</string>
+    <string name="handbook_ringo_ranger_step_two">Assemble the ring, check the insulator, and connect the feeder at the base. Secure the feeder along the mast.</string>
+    <string name="handbook_ringo_ranger_step_three">Find the minimum SWR by adjusting the tap. Tighten the hardware, protect the connections from moisture, and repeat the measurement at the operating frequency.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_elt_artex_110773_title">Штыревая антенна аварийного радиомаяка ARTEX 110‑773</string>
+    <string name="handbook_aircraft_elt_artex_110773_search">elt artex 110 773 110773 345 аварийный радиомаяк косспас сарсат 121 406 поиск штырь самолет</string>
+    <string name="handbook_aircraft_elt_artex_110773_summary">Один штырь для спутникового оповещения и ближнего поиска</string>
+    <string name="handbook_aircraft_elt_artex_110773_illustration_description">Антенна ARTEX 110‑773 с черным основанием и тонким металлическим штырем закреплена сверху на обшивке легкого самолета.</string>
+    <string name="handbook_aircraft_elt_artex_110773_intro">ARTEX 110‑773 — двухдиапазонная передающая антенна авиационного аварийного радиомаяка ELT 345. Над обшивкой видны утолщенное основание и тонкий вертикальный штырь. Оба сигнала поступают от маяка по одному коаксиальному кабелю.</string>
+    <string name="handbook_aircraft_elt_artex_110773_scenarios">Если маяк сработал при аварии или его включил экипаж, антенна передает цифровое извещение через спутниковую систему КОСПАС–САРСАТ и отдельный сигнал, по которому спасатели могут уточнить местоположение самолета.</string>
+    <string name="handbook_aircraft_elt_artex_110773_frequencies">406,040 МГц — цифровой сигнал спутникового оповещения для ELT 345. 121,5 МГц — сигнал ближнего радиопеленгования. Обе частоты использует один вертикальный штырь.</string>
+    <string name="handbook_aircraft_elt_artex_110773_advantages">Два сигнала проходят через один разъем и один фидер. Высота 381 мм позволяет использовать короткое исполнение там, где для длинного штыря мало места.</string>
+    <string name="handbook_aircraft_elt_artex_110773_drawbacks">На работу антенны влияют место установки, проводящая поверхность под основанием и состояние фидера. Наружный штырь и кабель должны сохранять работоспособность после аварийной нагрузки.</string>
+    <string name="handbook_aircraft_elt_artex_110773_pages">Том 2, § 35.3.3, с. 341–342, бортовые антенны и особенности размещения на фюзеляже.</string>
+    <string name="handbook_aircraft_elt_artex_110773_wikipedia">Википедия, «Emergency position-indicating radio beacon», раздел об авиационных маяках ELT</string>
+    <string name="handbook_aircraft_elt_artex_110773_manufacturer_manual">ARTEX, руководство ELT 345, рис. 14: габариты, профиль основания и подключение</string>
+    <string name="handbook_aircraft_elt_artex_110773_manufacturer_product">ACR Electronics, ELT 345: рабочие частоты и общий коаксиальный выход</string>
+    <string name="handbook_aircraft_elt_artex_110773_noaa_sarsat">NOAA SARSAT, назначение аварийных маяков на 406 МГц</string>
+    <string name="handbook_aircraft_elt_artex_110773_faa_aip">FAA, Aeronautical Information Publication, GEN 3.6: спутниковое оповещение и сигнал ближнего поиска</string>
+    <string name="handbook_aircraft_elt_artex_110773_photo">Фотография экземпляра ARTEX 110‑773, внешний вид</string>
+    <string name="handbook_aircraft_elt_artex_110773_caption">Пример внешней установки короткого штыря ARTEX 110‑773. Коаксиальный кабель уходит под обшивку.</string>
+    <string name="handbook_aircraft_elt_artex_110773_geometry">Основание стоит на монтажной поверхности. Под ней разъем соединяет штырь с фидером. Прямоугольник справа обозначает радиомаяк. Схема показывает внешнюю форму и подключение.</string>
+    <string name="handbook_aircraft_elt_artex_110773_feed">Выход ELT 345 соединен с антенным разъемом BNC одним коаксиалом. Проводящая обшивка служит противовесом. Для непроводящей обшивки руководство предусматривает отдельный противовес, если он необходим для выбранной установки.</string>
+    <string name="handbook_aircraft_elt_artex_110773_formula">Высота от основания до конца штыря — 381 мм по чертежу 110‑773.</string>
+    <string name="handbook_aircraft_elt_artex_110773_example">Свободная четверть волны составляет около 617 мм на 121,5 МГц и 185 мм на 406,040 МГц. Это справочные длины для сравнения с высотой штатного штыря.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_one">На чертеже найдите компактный штырь 110‑773 и его разъем под монтажной поверхностью.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_two">Проследите общий коаксиальный тракт от антенны до маяка.</string>
+    <string name="handbook_aircraft_elt_artex_110773_step_three">Сопоставьте спутниковое оповещение с 406,040 МГц и ближний поиск с 121,5 МГц.</string>
+    <string name="handbook_aircraft_elt_artex_110773_limits">Размеры и внешний вид относятся к компактному исполнению 110‑773. Для ELT 345 предусмотрен также более длинный штырь A3‑06‑2892‑1. Конкретную установку определяет документация самолета и маяка.</string>
+    <string name="handbook_aircraft_elt_artex_110773_practical">Назначение двух сигналов удобно различать по этапу поиска. Спутниковая система принимает цифровое извещение, а поисковая группа использует радиопеленг на заключительном участке.</string>
+</resources>

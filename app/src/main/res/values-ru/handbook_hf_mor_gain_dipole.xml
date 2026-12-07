@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_mor_gain_dipole_title">Двухдиапазонный диполь Mor-Gain</string>
+    <string name="handbook_hf_mor_gain_dipole_search">mor gain mor-gain morgain моргейн мор-гейн w4ggs ea6xd 80 40 диполь</string>
+    <string name="handbook_hf_mor_gain_dipole_summary">Сложенные провода и настроечные перемычки на 80 и 40 м</string>
+    <string name="handbook_hf_mor_gain_dipole_illustration_description">Две зеркальные половины с тремя проводами на распорках и фидером из центрального узла.</string>
+    <string name="handbook_hf_mor_gain_dipole_caption">Расстояние между проводами на иллюстрации увеличено для наглядности. Положение перемычек показано на схеме ниже.</string>
+    <string name="handbook_hf_mor_gain_dipole_intro">Диполь Дина Моргана, W4GGS, с проводом, дважды загнутым в каждом плече. Получаются три параллельных участка провода. В варианте EA6XD две пары перемычек позволяют настроить антенну на 80 и 40 м.</string>
+    <string name="handbook_hf_mor_gain_dipole_scenarios">Проволочная КВ-антенна для участка с пролетом около 20 м. Ее можно подвесить горизонтально или с приподнятым центром, удерживая три провода каждого плеча в вертикальной плоскости.</string>
+    <string name="handbook_hf_mor_gain_dipole_frequencies">Основные диапазоны — 80 и 40 м, примерно 3,5 и 7 МГц. Минимум КСВ на каждом диапазоне подбирают перемычками по измерениям.</string>
+    <string name="handbook_hf_mor_gain_dipole_advantages">Размах порядка 20 м при работе на 80 м. Согласование на двух диапазонах обеспечивают участки провода и перемычки. Отдельные катушки и конденсаторы в плечах не требуются.</string>
+    <string name="handbook_hf_mor_gain_dipole_drawbacks">Нужны распорки и защита от скручивания. Положение перемычек зависит от провода, высоты и окружения. После подстройки одного диапазона полезно перепроверить второй.</string>
+    <string name="handbook_hf_mor_gain_dipole_pages">Том 1, § 10.3.1, с. 189, рис. 10.28–10.29</string>
+    <string name="handbook_hf_mor_gain_dipole_geometry">В каждом плече три ряда. Внешний загиб соединяет верхний и нижний провода. Внутренний загиб соединяет верхний и средний. Наружная перемычка «80» соединяет верхний и нижний провода, обходя средний с зазором. Внутренняя «40» соединяет верхний и средний. Точки показывают электрические соединения.</string>
+    <string name="handbook_hf_mor_gain_dipole_feed">В исполнении EA6XD применяется коаксиальный кабель 50 Ом через балун 1:1 в центре. Фидер соединяет две зеркальные половины через балун. Оттяжки и распорки воспринимают механическую нагрузку.</string>
+    <string name="handbook_hf_mor_gain_dipole_example">Для сборки EA6XD длина продольного участка каждого плеча — 10 м. Соседние провода разнесены примерно на 42,5 мм. Примерный шаг распорок — 0,5 м.</string>
+    <string name="handbook_hf_mor_gain_dipole_measurements">Начальные ориентиры для перемычек — 0,74 м для 40 м со стороны центра и 1,4 м для 80 м со стороны наружной оконечности по монтажным размерам EA6XD. Уточняйте положение на рабочей высоте.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_one">Соберите два зеркальных плеча. Зафиксируйте три параллельных участка распорками, а тянущие точки на концах разнесите, чтобы плечи не закручивались.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_two">Временно поставьте перемычки. Измерьте КСВ на рабочей высоте. Начните с 40 м и перемещайте обе перемычки на одну и ту же величину. Затем настройте 80 м и еще раз проверьте оба диапазона.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_three">Закрепите и герметизируйте соединения после подстройки. У наружной перемычки проверьте зазор до среднего провода.</string>
+    <string name="handbook_hf_mor_gain_dipole_limits">На 80 м внутренний участок между близкими проводами электрически удлиняет короткий излучатель. На 40 м этот участок работает как распределенный параллельный резонатор. КСВ и полоса зависят от исполнения и места установки.</string>
+    <string name="handbook_hf_mor_gain_dipole_practical">Выдерживайте разнос проводов по всей длине. Для контроля резонанса сравнивайте измерения при одинаковой высоте и прокладке фидера.</string>
+    <string name="handbook_hf_mor_gain_dipole_wikipedia">Википедия, «Stub (electronics)», свойства согласующих шлейфов</string>
+    <string name="handbook_hf_mor_gain_dipole_patent">Дин О. Морган, W4GGS, патент US3229298A. Геометрия загнутого диполя</string>
+    <string name="handbook_hf_mor_gain_dipole_ea6xd">EA6XD, Radioaficionados. Строительная схема, размеры и настройка на 80 и 40 м</string>
+    <string name="handbook_hf_mor_gain_dipole_ea4dcu">EA4DCU. Фотографии подвески, оголовков, распорок и балуна</string>
+</resources>

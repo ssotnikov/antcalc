@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vor_loc_title">Aircraft VOR/LOC receiving antenna</string>
+    <string name="handbook_aircraft_vor_loc_search">aircraft tail vor loc localizer ils navigation receiving dual blade CI120 half loop</string>
+    <string name="handbook_aircraft_vor_loc_summary">Two horizontal elements on opposite sides of the vertical fin</string>
+    <string name="handbook_aircraft_vor_loc_illustration_description">Two small horizontal navigation blades on opposite sides of the aircraft fin at the same height.</string>
+    <string name="handbook_aircraft_vor_loc_intro">The antenna receives horizontally polarized signals from ground VOR beacons and the ILS localizer. The described configuration places two half-loop elements symmetrically on opposite sides of the fin. Production blade sets enclose their radiators in streamlined covers.</string>
+    <string name="handbook_aircraft_vor_loc_scenarios">A VOR receiver uses the beacon signal to determine the radial. The LOC channel indicates lateral deviation from the approach course. One compatible antenna set can receive both signals.</string>
+    <string name="handbook_aircraft_vor_loc_frequencies">VOR covers 108.00–117.95 MHz. The ILS localizer uses assigned channels from 108.10 to 111.95 MHz. Some sets, including versions of the Comant CI 120, also support the GS glide-slope channel in a separate band.</string>
+    <string name="handbook_aircraft_vor_loc_advantages">Elements on opposite sides of the fin can reduce sensitivity to airframe shielding on one side. Streamlined housings suit external installation.</string>
+    <string name="handbook_aircraft_vor_loc_drawbacks">The fin, stabilizers and cable branches affect reception symmetry. Bank angle and airframe blockage can reduce the received signal.</string>
+    <string name="handbook_aircraft_vor_loc_pages">Volume 2, § 35.3.3, p. 342, VOR/ILS localizer antenna</string>
+    <string name="handbook_aircraft_vor_loc_wikipedia">Wikipedia, “VHF omnidirectional range”, role of the airborne receiver</string>
+    <string name="handbook_aircraft_vor_loc_comant">Comant CI 120-200GS-LD, drawing of the paired blades and combiner</string>
+    <string name="handbook_aircraft_vor_loc_csobeech">CSOBeech, photographs of aircraft blade installation</string>
+    <string name="handbook_aircraft_vor_loc_faa">FAA Aeronautical Information Manual, VOR and the ILS localizer</string>
+    <string name="handbook_aircraft_vor_loc_caption">A fin-mounted blade configuration is shown. Both elements are horizontal and at the same height.</string>
+    <string name="handbook_aircraft_vor_loc_geometry">Rear view. The fin is in the center and the two elements share the same orientation. Thin lines show the two internal branches meeting at the specified combiner.</string>
+    <string name="handbook_aircraft_vor_loc_feed">In a two-element set, paired lines route the signals to a matched combiner. Its output connects to the navigation receiver. For GS-capable sets, the combining or band separation arrangement depends on the model.</string>
+    <string name="handbook_aircraft_vor_loc_formula">At 113 MHz the free-space wavelength is about 2.65 m, and a quarter wavelength is about 0.66 m. These are reference values. The manufacturer specifies the production element geometry together with its matching.</string>
+    <string name="handbook_aircraft_vor_loc_example">The Comant CI 120-200GS-LD drawing shows mirrored blade elements and a separate combiner. Aircraft applicability is checked against equipment listings and the aircraft documentation.</string>
+    <string name="handbook_aircraft_vor_loc_step_one">Use the aircraft documentation to identify the applicable receiver, antenna set and supported channels.</string>
+    <string name="handbook_aircraft_vor_loc_step_two">Use the kit data to verify element symmetry, cable identities and the combiner type.</string>
+    <string name="handbook_aircraft_vor_loc_step_three">After installation, verify reception using the applicable equipment procedure.</string>
+    <string name="handbook_aircraft_vor_loc_limits">The schematic shows layout and operating principle. Actual installation follows approved data for the aircraft and selected equipment.</string>
+    <string name="handbook_aircraft_vor_loc_practical">The onboard blades receive the beacon. The directional localizer transmitting array is installed at the aerodrome.</string>
+</resources>

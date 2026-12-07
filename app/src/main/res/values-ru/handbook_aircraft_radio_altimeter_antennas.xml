@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_radio_altimeter_antennas_title">Антенны бортового радиовысотомера</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_search">радиовысотомер радиолокационный высотомер rad alt ра 4000e freeflight sensor systems s67-2002 9-1203-115-00 4,3 ггц днище</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_summary">Две низкопрофильные антенны на днище для передачи и приема отраженного сигнала</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_illustration_description">Две плоские квадратные панели радиовысотомера закреплены одна за другой на нижней обшивке фюзеляжа.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_intro">На примере FreeFlight RA‑4000e блок радиовысотомера соединен с двумя одинаковыми низкопрофильными антеннами. Передающая излучает вниз, приемная улавливает отражение. Блок сравнивает частоты излученного и принятого сигналов при перестройке и по задержке отражения определяет высоту над поверхностью.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_scenarios">Измерение малой высоты над землей или водой, прежде всего при заходе на посадку и полете вблизи поверхности. Данные могут поступать на индикатор или в другие бортовые системы.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_frequencies">Полоса авиационных радиовысотомеров — 4,2–4,4 ГГц. В RA‑4000e сигнал меняет частоту от 4,25 до 4,35 ГГц. Центральная частота — 4,30 ГГц, ширина перестройки — 100 МГц.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_advantages">Раздельные антенны предназначены для одновременной передачи непрерывного сигнала и приема слабого отражения. Плоские корпуса мало выступают над обшивкой.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_drawbacks">Прямое попадание сигнала с передающей антенны в приемную ухудшает развязку. Выступающие детали рядом с антеннами и наклон фюзеляжа влияют на отраженный сигнал.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_pages">Том 2, § 35.3.3, с. 341, подраздел «Влияния на диаграмму направленности», для направления работы антенн RAD ALT</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_wikipedia">Википедия, «Radar altimeter», принцип измерения высоты</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ra_4000e_manual">FreeFlight Systems, RA‑4000e, архивное руководство, рис. 5‑3 и § 6.3, продольное расположение антенн</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ra_4000_manual">FreeFlight Systems, RA‑4000/RA‑4500, руководство 84629 Rev J, размеры и параметры</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_sensor_systems">Sensor Systems, S67‑2002, фотография и чертеж корпуса</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_installation_photo">Southeast Aerospace, фотография комплекта с антеннами 9‑1203‑115‑00</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_ntia">NTIA, полоса 4200–4400 МГц и принцип работы радиовысотомера</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_caption">Условный вид установки на днище легкого самолета. Рабочие поверхности обеих антенн обращены вниз, коаксиальные линии проходят внутри фюзеляжа.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_geometry">Нос самолета слева. От блока радиовысотомера идут две отдельные линии к антеннам на днище. При продольной установке RA‑4000e передающая расположена впереди приемной. Нижняя линия обозначает поверхность, а ломаная со стрелками показывает путь сигнала через отражение к приемной антенне.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_feed">Передающая и приемная антенны подключены отдельными коаксиальными линиями к портам TX и RX. Порядок расположения и требования к линиям задает документация конкретной системы.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_formula">Типоразмер корпуса антенны 9‑1203‑115‑00 — около 89 × 93 × 3,8 мм по таблице габаритов.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_example">На 4,30 ГГц длина волны в свободном пространстве около 69,7 мм. В идеальном вертикальном отражении задержка 100 нс соответствует высоте около 15 м по формуле h ≈ c × τ / 2.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_one">На схеме найдите отдельные порты передачи и приема и проследите линии до двух антенн.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_two">На монтажном рисунке сопоставьте направление носа с расположением передающей и приемной антенн.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_step_three">Сопоставьте полосу системы с полосой перестройки радиовысотомера в его технических данных.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_limits">Расчет по задержке иллюстрирует идеальное вертикальное отражение. Реальное измерение учитывает геометрию обеих антенн, антенную установку и характеристики измерительного тракта.</string>
+    <string name="handbook_aircraft_radio_altimeter_antennas_practical">Одни и те же антенны в комплекте RA‑4000e выполняют разные роли в зависимости от подключения к портам TX и RX.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_inmarsat_beam_isd700_title">Направленная антенна Inmarsat и GPS Beam ISD700</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_search">beam isd700 isd 700 инмарсат inmarsat gsps isatdock oceana gps стационарная направленная азимут угол места</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_summary">Стационарная антенна Inmarsat GSPS с отдельным портом GPS</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_illustration_description">Наклоненный белый обтекатель Beam ISD700 на черном шарнирном кронштейне с двумя кабелями снизу.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_intro">Beam ISD700 — пассивная направленная антенна для стационарного терминала Inmarsat GSPS с отдельным трактом приема GPS L1. Белый обтекатель установлен на регулируемом кронштейне. При установке азимут и наклон выставляют под выбранный геостационарный спутник Inmarsat и фиксируют.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_scenarios">Стационарная спутниковая связь на наземном объекте. Наружную антенну размещают с открытым обзором нужного сектора неба, а совместимый терминал Beam IsatDock или Oceana может находиться внутри здания.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_frequencies">Основные полосы Inmarsat: прием 1525–1559 МГц, передача 1626,5–1660,5 МГц. Производитель также указывает расширенные полосы 1518–1525 МГц на приеме и 1668–1675 МГц на передаче. Центр тракта GPS L1 — 1575,42 МГц.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_advantages">Кронштейн позволяет выставить и зафиксировать направление. Порты Inmarsat и GPS вынесены на основание корпуса, поэтому к стационарному терминалу можно проложить отдельные тракты.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_drawbacks">Антенну нужно точно направить и убедиться, что здания и рельеф не перекрывают выбранный сектор. Производитель предусматривает стационарную наземную установку. Для подключения требуются совместимые пассивные кабельные комплекты Beam.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_pages">Том 2, § 29.5.1, с. 227–229: общий контекст наведения антенн спутниковой связи.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_wikipedia">Википедия, «Geostationary orbit»: положение геостационарного спутника</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_product">Beam Communications, ISD700: фотография и технические характеристики</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_install">Beam Communications, руководство ISD700, с. 2: крепление и наклон</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_beam_datasheet">Beam Communications, паспорт ISD700: применение и комплектация</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_caption">Пример наземной установки на горизонтальном основании. Шарнир позволяет направить корпус на спутник, а два кабеля подключаются снизу.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_geometry">На схеме показаны наклоненный обтекатель, шарнир и неподвижная монтажная площадка. Два условных вывода находятся снизу корпуса. Стрелка показывает направление на спутник.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_feed">На основании корпуса находятся два гнезда SMA: GSPS для приема и передачи Inmarsat и GPS для навигационного приема. Номинальное сопротивление радиочастотного тракта — 50 Ом. Подключение и кабель выбирают по руководству терминала.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_formula">По карточке производителя размеры антенного узла около 231 × 142 × 142 мм, масса около 0,9 кг. Монтажное руководство показывает крепление на плоскую или вертикальную поверхность и на стойку.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_example">Свободная длина волны в центрах основных полос Inmarsat около 194 мм на приеме и 182 мм на передаче.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_one">Выберите наружное место с открытым направлением на спутник и закрепите основание кронштейна.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_two">При выставлении азимута и наклона ориентируйте метку THIS SIDE UP по монтажной схеме производителя.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_step_three">Подключите раздельные кабели GSPS и GPS, проверьте сигнал на терминале и зафиксируйте шарнир.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_limits">Положение спутника и доступность услуги зависят от места установки. Пример наклона на иллюстрации служит для пояснения работы шарнира. Рабочие углы определяются координатами площадки, выбранным спутником и местными препятствиями.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd700_practical">После затяжки кронштейна повторно проверьте сигнал. Для геостационарного спутника фиксированное направление сохраняется при неподвижной опоре, а поворот кронштейна или смещение мачты меняют наведение.</string>
+</resources>

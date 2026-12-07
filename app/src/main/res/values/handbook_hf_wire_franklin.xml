@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_franklin_title">Franklin wire collinear array</string>
+    <string name="handbook_hf_wire_franklin_search">franklin collinear wire antenna 3 5 elements shorted quarter-wave phasing stubs</string>
+    <string name="handbook_hf_wire_franklin_summary">Collinear half-wave sections joined by phasing stubs</string>
+    <string name="handbook_hf_wire_franklin_illustration_description">Three collinear wire sections, two outer stubs with bottom shorting bars and a separate center feeder.</string>
+    <string name="handbook_hf_wire_franklin_intro">Three or five half-wave sections lie along one line. Short-circuited quarter-wave stubs join neighboring sections and shift the phase so the horizontal-wire currents are in phase. The main lobes are broadside in opposite directions.</string>
+    <string name="handbook_hf_wire_franklin_scenarios">Fixed directional HF communication with horizontal polarization in two opposite directions. The three-element version requires a shorter span.</string>
+    <string name="handbook_hf_wire_franklin_frequencies">Dimensions are chosen for one operating band. Examples below cover 10, 15 and 20 m. The required span and stub drop grow rapidly on the lower HF bands.</string>
+    <string name="handbook_hf_wire_franklin_advantages">A directional horizontal wire installation with a single feeder. The center-fed three-element version presents about 300 ohms.</string>
+    <string name="handbook_hf_wire_franklin_drawbacks">The array needs a long span and clear space below it. Moisture, nearby conductors and changes in stub wire spacing can affect tuning.</string>
+    <string name="handbook_hf_wire_franklin_pages">Volume 1, § 13.4.2, p. 232, figs. 13.10a–b, table 13.1</string>
+    <string name="handbook_hf_wire_franklin_wikipedia">Wikipedia, “Collinear antenna array”: in-phase elements on one axis</string>
+    <string name="handbook_hf_wire_franklin_arrl">ARRL, W1FB’s Antenna Notebook: diagram with two phasing stubs</string>
+    <string name="handbook_hf_wire_franklin_caption">Three-element installation. The two outer stubs are shorted at the bottom. The center balanced line runs to the radio station.</string>
+    <string name="handbook_hf_wire_franklin_geometry">Three half-wave sections, two stubs shorted at the bottom and a line at the break in the middle section. Crosspieces above the shorting bar represent insulating spacers.</string>
+    <string name="handbook_hf_wire_franklin_five_element_geometry">Five-element version: four phasing stubs, with the feeder at the center.</string>
+    <string name="handbook_hf_wire_franklin_feed">Connect the feeder across the center gap of the middle section, near a current maximum. Reference feedpoint resistances are about 300 ohms for three sections and 550 ohms for five. The designs use 300- and 500-ohm balanced lines, respectively. For 50-ohm coax, choose matching based on the measured impedance.</string>
+    <string name="handbook_hf_wire_franklin_formula">The end sections are l₁, inner sections l₂, and each stub l₃. On 10 m, l₁ / l₂ / l₃ are 5.09 / 5.18 / 2.50 m. On 15 m they are 6.90 / 7.02 / 3.52 m, and on 20 m 10.30 / 10.50 / 5.27 m.</string>
+    <string name="handbook_hf_wire_franklin_example">Stub lengths apply to an open-wire line with about 100 mm spacing. Check the velocity factor if using ribbon line. Reference gain relative to a half-wave dipole is 3.2 dBd for three sections and 5.2 dBd for five.</string>
+    <string name="handbook_hf_wire_franklin_step_one">Choose the operating frequency and cut the wires with trimming allowance. Outer sections are shorter than the inner sections because of end effects.</string>
+    <string name="handbook_hf_wire_franklin_step_two">Build identical stubs with bottom shorting bars. Use insulating spacers to keep wire separation consistent. Connect the feeder at the center.</string>
+    <string name="handbook_hf_wire_franklin_step_three">Raise the antenna to its working height and check impedance. Adjust paired elements and stubs symmetrically. After matching, check the usable band.</string>
+    <string name="handbook_hf_wire_franklin_limits">Stub geometry, height and surroundings affect phasing, impedance and the pattern. The stated dimensions and gain apply to the reference designs.</string>
+    <string name="handbook_hf_wire_franklin_practical">The Franklin broadcast mast uses the same principle of in-phase addition. Its sections are vertical and use their own feed arrangement.</string>
+</resources>

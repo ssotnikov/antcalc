@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_franklin_broadcast_mast_title">Секционированная мачта Франклина</string>
+    <string name="handbook_franklin_broadcast_mast_summary">Две соосные полуволновые секции с питанием в центре</string>
+    <string name="handbook_franklin_broadcast_mast_search">франклин franklin антифединговая секционированная мачта два яруса средние волны kfbk центральное питание</string>
+    <string name="handbook_franklin_broadcast_mast_illustration_description">Две решетчатые мачты в поле. На ближней мачте фидер поднимается к изолированному стыку между секциями.</string>
+    <string name="handbook_franklin_broadcast_mast_intro">Две вертикальные секции установлены одна над другой и разделены опорными изоляторами. В варианте с центральным питанием фидер поднимается вдоль нижней секции к стыку. ВЧ-токи в верхней и нижней частях возбуждают так, чтобы их поля складывались близко к горизонту.</string>
+    <string name="handbook_franklin_broadcast_mast_pages">Том 2, § 34.1.1, с. 325, секционирование и подавление высокоуглового излучения</string>
+    <string name="handbook_franklin_broadcast_mast_wikipedia">Википедия, «Mast radiator», раздел о секционированных мачтах.</string>
+    <string name="handbook_franklin_broadcast_mast_geometry">Слева мачта с изолированным основанием и фидер вдоль нижней секции. Справа увеличен разрыв между секциями. Изоляторы держат верхнюю секцию, а согласующий узел подает сигнал на обе стороны стыка. Стрелки показывают одинаковое направление токов в один момент в идеализированном режиме.</string>
+    <string name="handbook_franklin_broadcast_mast_bbc">BBC Research Department, RD 1970/20, рис. 4а, принцип центрального питания Франклина.</string>
+    <string name="handbook_franklin_broadcast_mast_broadcasting">Broadcasting, 14 июня 1948 г., сообщение инженерной службы KFBK об изоляции и секциях мачт.</string>
+    <string name="handbook_franklin_broadcast_mast_archive">Broadcast Archive, фотографии KFBK, центрального изолятора и фидера.</string>
+    <string name="handbook_franklin_broadcast_mast_visit">Scott Fybush, осмотр KFBK с главным инженером станции, высота и подключение мачт.</string>
+    <string name="handbook_franklin_broadcast_mast_station">iHeartMedia, станция KFBK и частота 1530 кГц.</string>
+    <string name="handbook_franklin_broadcast_mast_scenarios">Средневолновое вещание, где нужно усилить поверхностную волну и ослабить излучение под большими углами. Это уменьшает вероятность замираний при сложении поверхностной и отраженной от ионосферы волн. Две такие мачты на станции KFBK образуют отдельную направленную систему.</string>
+    <string name="handbook_franklin_broadcast_mast_frequencies">Вещательный диапазон СВ. Станция KFBK в районе Сакраменто использует секционированные мачты на 1530 кГц. На этой частоте длина волны в свободном пространстве около 196 м.</string>
+    <string name="handbook_franklin_broadcast_mast_advantages">Синфазное сложение полей секций позволяет направить больше излучения к горизонту. Распределение тока можно корректировать в узле между секциями.</string>
+    <string name="handbook_franklin_broadcast_mast_drawbacks">Межсекционные изоляторы несут механическую нагрузку, а фидер и согласующий узел находятся высоко. Фаза токов и вертикальная диаграмма чувствительны к настройке. Окружение и фидер тоже могут влиять на измеренный результат.</string>
+    <string name="handbook_franklin_broadcast_mast_feed">На KFBK открытая линия подходит к мачте и поднимается по выносным держателям до согласующего узла у середины мачты. Показана схема подключения к двум секциям. Точная разводка и согласующие элементы зависят от исполнения.</string>
+    <string name="handbook_franklin_broadcast_mast_limits">Рассмотрен центрально питаемый вариант секционированной мачты. У секционированных антенн встречается и питание снизу с фазосдвигающей цепью в стыке. Вариант на рисунке следует принципу KFBK, детали площадки и прокладка фидера показаны условно.</string>
+    <string name="handbook_franklin_broadcast_mast_practical">Изолирующий стык внутри каждой мачты задает устройство вертикального излучателя. В направленной системе соотношение фаз между целыми мачтами задает диаграмму в горизонтальной плоскости.</string>
+    <string name="handbook_franklin_broadcast_mast_formula">Идеализированная схема Франклина использует две секции примерно по 180 электрических градусов (λ/2). На 1530 кГц половина длины волны в свободном пространстве составляет около 98 м. Эти значения характеризуют модель и помогают оценить масштаб.</string>
+    <string name="handbook_franklin_broadcast_mast_example">Опубликованная высота мачт KFBK составляет примерно 202 м. Электрическую длину секции уточняют по ее геометрии, входному импедансу и распределению тока. Высота всей мачты сама по себе не определяет фазировку.</string>
+    <string name="handbook_franklin_broadcast_mast_step_one">Определяют длины секций, требуемые токи и желаемую вертикальную диаграмму.</string>
+    <string name="handbook_franklin_broadcast_mast_step_two">Проектируют изолирующий стык и способ подачи питания с учетом механической нагрузки и влияния линии на поле.</string>
+    <string name="handbook_franklin_broadcast_mast_step_three">При настройке контролируют токи и фазы в секциях. Для системы из нескольких мачт отдельно проверяют азимутальную диаграмму.</string>
+</resources>

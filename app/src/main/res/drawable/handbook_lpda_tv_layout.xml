@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#207F75" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M15 52H305M20.00 52V40.55M31.06 52V70.68M43.12 52V38.09M56.04 52V73.13M69.97 52V35.40M85.13 52V76.07M101.29 52V32.46M119.18 52V79.25M137.83 52V29.03M157.96 52V82.69M179.59 52V25.36M202.71 52V86.85M227.32 52V20.70M254.16 52V91.75M283.00 52V15.55" />
+    <path android:strokeColor="#BA641B" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M15 58H305M20.00 58V69.45M31.06 58V39.32M43.12 58V71.91M56.04 58V36.87M69.97 58V74.60M85.13 58V33.93M101.29 58V77.54M119.18 58V30.75M137.83 58V80.97M157.96 58V27.32M179.59 58V84.64M202.71 58V23.15M227.32 58V89.30M254.16 58V18.25M283.00 58V94.44" />
+    <path android:strokeColor="#71818B" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M305 52v6M8 55h7" />
+    <path android:fillColor="#71818B"
+        android:pathData="M13.2,55 a1.8,1.8 0,1 0,3.6 0 a1.8,1.8 0,1 0,-3.6 0" />
+</vector>

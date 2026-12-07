@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_angular_folded_dipole_title">Угловой петлевой вибратор</string>
+    <string name="handbook_angular_folded_dipole_summary">Два сложенных плеча в горизонтальной плоскости</string>
+    <string name="handbook_angular_folded_dipole_search">угловой петлевой вибратор диполь излом 45 90 градусов картер 2 м 145 МГц</string>
+    <string name="handbook_angular_folded_dipole_illustration_description">Горизонтальный V-образный петлевой вибратор с двумя трубками на плечо, замкнутыми торцами и фидером у вершины.</string>
+    <string name="handbook_angular_folded_dipole_intro">Плечи петлевого диполя согнуты в одной горизонтальной плоскости. Внешние концы двух проводников соединены, а питание подано в разрыв одного проводника у вершины угла.</string>
+    <string name="handbook_angular_folded_dipole_scenarios">Связь с горизонтальной поляризацией в диапазоне 2 м по нескольким азимутам. Подходит, когда важны менее глубокие провалы по направлению, чем у прямого диполя.</string>
+    <string name="handbook_angular_folded_dipole_frequencies">Пример масштаба — 145 МГц. Для другого рабочего участка пересчитайте длину вибратора и согласующего шлейфа с учетом коэффициента скорости кабеля.</string>
+    <string name="handbook_angular_folded_dipole_advantages">Излом заполняет минимумы диаграммы прямого диполя. Форма азимутальной диаграммы зависит от угла раскрыва.</string>
+    <string name="handbook_angular_folded_dipole_drawbacks">Пиковый уровень падает по сравнению с главным лепестком прямого диполя. При питании коаксиальным кабелем нужен симметрирующий и согласующий узел.</string>
+    <string name="handbook_angular_folded_dipole_pages">Том 2, § 25.2.2, с. 117–119, рис. 25.18–25.19</string>
+    <string name="handbook_angular_folded_dipole_wikipedia">Википедия, «Dipole antenna», раздел Folded dipole</string>
+    <string name="handbook_angular_folded_dipole_geometry">Вид сверху, пример с раскрытием 45°. Обе трубки каждого плеча остаются в горизонтальной плоскости, а дальние торцы замкнуты накоротко.</string>
+    <string name="handbook_angular_folded_dipole_connections">Вибратор условно развернут в прямую линию, чтобы показать электрические соединения. Один проводник непрерывен, другой разрезан в центре и подключен к симметричному выходу согласующего узла.</string>
+    <string name="handbook_angular_folded_dipole_feed">Ориентир для равных проводников — около 240 Ом. Для коаксиального фидера можно применить симметрирующий трансформатор 4:1, например полуволновый коаксиальный шлейф соответствующей схемы. При 240 Ом на входе антенны идеальный пересчет дает около 60 Ом со стороны фидера.</string>
+    <string name="handbook_angular_folded_dipole_dimensions">Показаны варианты с углами раскрыва 45° и 90°. Для 145 МГц свободная полуволна около 1034 мм. Это ориентир для общей осевой длины вибратора до учета толщины, скруглений и монтажа.</string>
+    <string name="handbook_angular_folded_dipole_spacing">Сохраняйте одинаковые длины плеч и постоянное расстояние между двумя проводниками на каждом прямом участке. Длину измеряйте вдоль трубок, с учетом сгибов.</string>
+    <string name="handbook_angular_folded_dipole_limits">Около 240 Ом — ориентир для равных проводников, а не гарантированное значение для любого изгиба или установки. Пример 45° и вариант 90° имеют разную диаграмму.</string>
+    <string name="handbook_angular_folded_dipole_practical">После изменения угла проверьте симметрию и согласование. Держите фидер и металл опоры подальше от свободных участков плеч.</string>
+    <string name="handbook_angular_folded_dipole_step_one">Изготовьте два симметричных плеча и надежно соедините проводники на каждом дальнем конце.</string>
+    <string name="handbook_angular_folded_dipole_step_two">Выставьте угол в горизонтальной плоскости. Соберите узел питания в разрыве одного проводника и разгрузите его от натяжения кабеля.</string>
+    <string name="handbook_angular_folded_dipole_step_three">Измерьте КСВ на рабочей высоте. Для оценки покрытия сравните сигналы отдельно по нескольким азимутам.</string>
+</resources>

@@ -174,7 +174,7 @@ internal fun validatedSourceAddress(address: String): String? {
     val uri = try { URI(address) } catch (_: URISyntaxException) { return null }
     val allowedHosts = setOf(
         "physics.nist.gov", "rsgb.org", "www.arrl.org", "www.n1fd.org", "ssotnikov.pro",
-        "www.itu.int", "www.rigexpert.com", "www.kadamm.com", "scdn.rohde-schwarz.com",
+        "www.rigexpert.com", "www.kadamm.com", "scdn.rohde-schwarz.com",
         "eng.libretexts.org", "www.analog.com", "helpfiles.keysight.com",
         "radiojove.gsfc.nasa.gov",
     )
@@ -183,6 +183,7 @@ internal fun validatedSourceAddress(address: String): String? {
     val url = uri.toASCIIString()
     if (url == authorSupportPaymentUrl) return url
     if (url == PRIVACY_POLICY_URL) return url
+    if (url == "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-WET-2007-PDF-R.pdf#page=115") return url
     if (url == NEC2_URL || url == OpenNec.SOURCE || url in archivedOpenNecSources ||
         url == NGSOLVE_PML_SOURCE || url in licenseSourceAddresses) return url
     if (url in guideExampleUrls || url in handbookSourceAddresses || url == COAX_DL2KQ_URL ||

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_flat_satellite_panel_title">Flat-panel satellite antenna</string>
+    <string name="handbook_flat_satellite_panel_summary">Receiving elements arranged behind a flat cover</string>
+    <string name="handbook_flat_satellite_panel_search">flat panel planar satellite antenna microstrip slot patch array ku dbs bas 65 kathrein</string>
+    <string name="handbook_flat_satellite_panel_illustration_description">A square flat antenna on a wall bracket. Its coaxial cable leaves from below and is secured along the mount.</string>
+    <string name="handbook_flat_satellite_panel_intro">Rows of receiving elements form a flat array. A combining network brings their signals to a common path with controlled phases. When the panel points at the satellite, the signals add constructively. A consumer panel covers the array with a protective housing and usually contains the LNB.</string>
+    <string name="handbook_flat_satellite_panel_pages">Volume 2, § 29.5.3, p. 233, flat-panel antennas</string>
+    <string name="handbook_flat_satellite_panel_wikipedia">Wikipedia, “Patch antenna”, how a microstrip element is constructed.</string>
+    <string name="handbook_flat_satellite_panel_geometry">At left is a representative 16-element array. The combiner Σ combines their signals. The LNB translates the signal to an intermediate band sent to the receiver over 75-ohm coax. This is a block diagram of the architecture, without product-specific wiring.</string>
+    <string name="handbook_flat_satellite_panel_kathrein">Kathrein BAS 65, photographs, dimensions and specifications of the fixed panel.</string>
+    <string name="handbook_flat_satellite_panel_subarray">M. Rubelj, P. F. Wahid, C. G. Christodoulou, a 16-element microstrip subarray for DBS.</string>
+    <string name="handbook_flat_satellite_panel_patent">European patent application EP 0266925 A1, an example of flat antenna modules and a common combining network.</string>
+    <string name="handbook_flat_satellite_panel_scenarios">Fixed reception of satellite television and radio from one orbital position. The flat housing suits a wall, balcony or mast where the satellite direction is unobstructed.</string>
+    <string name="handbook_flat_satellite_panel_frequencies">A Ku-band example is the Kathrein BAS 65, covering 10.7–12.75 GHz. Its low band is 10.7–11.7 GHz and its high band is 11.7–12.75 GHz. The built-in universal LNB supports selection of horizontal or vertical polarization.</string>
+    <string name="handbook_flat_satellite_panel_advantages">A shallow housing and integrated LNB simplify installation. The BAS 65 has two outputs, allowing two connected receivers to select their band and polarization independently.</string>
+    <string name="handbook_flat_satellite_panel_drawbacks">Gain is limited by aperture area and efficiency. Loss in the combining network reduces sensitivity. The panel needs accurate pointing, and obstacles in its receive direction reduce signal margin.</string>
+    <string name="handbook_flat_satellite_panel_feed">On the BAS 65, the receiver powers and controls the LNB over the same cable that carries the signal. With two receivers, run a separate cable from each output.</string>
+    <string name="handbook_flat_satellite_panel_limits">Element count, polarization, combining network and gain depend on the design. In the fixed example, the mount sets the receive direction by rotating the housing.</string>
+    <string name="handbook_flat_satellite_panel_practical">The illustration shows the outside of a fixed panel with its cover in place. The adjacent block diagram explains the array principle.</string>
+    <string name="handbook_flat_satellite_panel_formula">A historical direct-broadcast television example used a 40 × 40 cm panel with left-hand circular polarization. These figures describe that particular design. The modern BAS 65 measures 500 × 500 × 121 mm without its bracket and receives linear polarizations.</string>
+    <string name="handbook_flat_satellite_panel_example">Wavelength at 12 GHz is about 25 mm, which gives a sense of scale. Element dimensions and spacing depend on element type, dielectric and bandwidth. One published DBS example tested a 4 × 4 subarray of stacked circular microstrip patches.</string>
+    <string name="handbook_flat_satellite_panel_step_one">Choose a location with a clear view of the satellite and secure the supplied bracket.</string>
+    <string name="handbook_flat_satellite_panel_step_two">Connect the coaxial cable to the LNB output. Set azimuth and elevation. If the antenna provides a polarization rotation adjustment, set it according to the manual.</string>
+    <string name="handbook_flat_satellite_panel_step_three">Peak the received signal quality, tighten the mount and secure the cable with a drip loop.</string>
+</resources>

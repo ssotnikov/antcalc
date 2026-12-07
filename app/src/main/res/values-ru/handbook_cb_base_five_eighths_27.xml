@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cb_base_five_eighths_27_title">Стационарная антенна 5/8 λ на 27 МГц</string>
+    <string name="handbook_cb_base_five_eighths_27_summary">Вертикальный штырь с противовесами и согласованием у основания</string>
+    <string name="handbook_cb_base_five_eighths_27_search">Си-Би CB 27 МГц 11 м базовая стационарная Ground Plane 5/8 5λ/8 пять восьмых Hirschmann 275/8 Sirio 827</string>
+    <string name="handbook_cb_base_five_eighths_27_illustration_description">Длинный вертикальный штырь на мачте и короткие радиальные противовесы у узла питания.</string>
+    <string name="handbook_cb_base_five_eighths_27_intro">Вертикальный излучатель длиной около 5/8 волны. У основания находятся согласующий узел и радиальные противовесы, образующие вторую сторону питания. Поляризация вертикальная. При симметричной установке в горизонтальной плоскости диаграмма близка к круговой.</string>
+    <string name="handbook_cb_base_five_eighths_27_scenarios">Стационарная Си-Би станция для связи с автомобилями и другими базовыми станциями. Полезна, когда нужно покрытие по всем азимутам и есть место для высокого штыря.</string>
+    <string name="handbook_cb_base_five_eighths_27_frequencies">Около 27 МГц, Си-Би диапазон 11 м. Для сравнения размеров использована частота 27,12 МГц.</string>
+    <string name="handbook_cb_base_five_eighths_27_advantages">При подходящей высоте и окружающих условиях длинный штырь способен перераспределить излучение в сторону малых углов над горизонтом.</string>
+    <string name="handbook_cb_base_five_eighths_27_drawbacks">Штырь высотой около 7 м создает заметную ветровую нагрузку. Фактическая диаграмма зависит от высоты, земли, мачты и ближайших металлических предметов.</string>
+    <string name="handbook_cb_base_five_eighths_27_pages">Том 2, § 28.5.3, с. 199–200</string>
+    <string name="handbook_cb_base_five_eighths_27_article">Sirio Antenne. SIRIO 827, паспорт и монтажное руководство</string>
+    <string name="handbook_cb_base_five_eighths_27_wikipedia">Википедия, «Monopole antenna», принцип работы монополя и роль отражающей поверхности</string>
+    <string name="handbook_cb_base_five_eighths_27_geometry">Слева вид сбоку. A — вертикальный штырь, B — согласование у основания, C — противовесы. Справа вид сверху на восемь противовесов по окружности в исполнении Sirio 827. Противовесы сходятся к одному узлу и не соединяются по внешнему краю.</string>
+    <string name="handbook_cb_base_five_eighths_27_feed">Коаксиал 50 Ом подключают к согласующему узлу у основания. В Sirio 827 это трансформатор с заземлением по постоянному току и разъемом SO-239. Монтажное заземление мачты выполняют отдельно по инструкции к оборудованию.</string>
+    <string name="handbook_cb_base_five_eighths_27_dimensions">При 27,12 МГц расчетная длина 5/8 волны в свободном пространстве около 6,91 м. У Hirschmann 27 5/8 длина штыря 6,76 м. Для этой модели приведено около 3 дБ относительно четвертьволновой Ground Plane.</string>
+    <string name="handbook_cb_base_five_eighths_27_spacing">У Sirio 827 паспортная высота около 6,70 м, восемь противовесов по 1,40 м. Производитель приводит усиление 1,5 dBd (3,65 dBi) для этой модели.</string>
+    <string name="handbook_cb_base_five_eighths_27_limits">Паспортные данные относятся к конкретным моделям и условиям измерения. По одному КСВ нельзя определить угол излучения или выигрыш относительно другой антенны.</string>
+    <string name="handbook_cb_base_five_eighths_27_practical">После подъема на мачту повторите измерение. Крыша и окружение могут изменить частоту минимума КСВ.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_one">Соберите секции штыря и закрепите все противовесы вокруг основания. Установите начальный вылет регулируемой секции по инструкции к своей модели.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_two">Закрепите антенну на подходящей мачте вдали от линий электропередачи. Закрепите фидер на мачте и защитите наружное соединение от влаги.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_three">Проверьте КСВ в месте установки. Подстройте верхнюю секцию на основной канал и проверьте значения на краях используемой полосы.</string>
+</resources>

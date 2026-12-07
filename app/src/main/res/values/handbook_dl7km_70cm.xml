@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_70cm_title">DL7KM narrow-beam antenna for 70 cm</string>
+    <string name="handbook_dl7km_70cm_summary">One driven double quad, two director rows and seven reflectors</string>
+    <string name="handbook_dl7km_70cm_search">DL7KM DB8NP 70 cm 430 432 440 MHz UHF twin quad beam hybrid double quad two-bay Yagi seven reflectors</string>
+    <string name="handbook_dl7km_70cm_illustration_description">Two stacked rows of rod directors, one center-fed double quad, and seven horizontal reflectors on one upright.</string>
+    <string name="handbook_dl7km_70cm_intro">In the DB8NP version, each boom carries eight directors. A shared, center-fed double quad drives both bays. Seven horizontal reflectors stand on one upright behind the loops.</string>
+    <string name="handbook_dl7km_70cm_scenarios">Fixed directional operation with horizontal polarization on 70 cm, for example when receiving a weak signal from a known bearing.</string>
+    <string name="handbook_dl7km_70cm_frequencies">The 70 cm amateur band. Check SWR across the intended operating segment, for example near 432 MHz, after installing the antenna on its mast.</string>
+    <string name="handbook_dl7km_70cm_advantages">Both bays share a single feedpoint. The span from the last director to the reflector plane is about 1.32 m. The double quad and reflector array can be adjusted as one assembly.</string>
+    <string name="handbook_dl7km_70cm_drawbacks">Two bays and seven reflectors require a rigid support. Matching is sensitive to spacing and feed placement. The effect of the seven reflectors on gain and pattern calls for measurements.</string>
+    <string name="handbook_dl7km_70cm_pages">Volume 2, § 24.2.5, p. 101, fig. 24.39. The reflector paragraph gives a rod length of 350 mm. The 100 mm figure matches the drawing’s pitch. Also: K. Weiner (ed.), UHF-Unterlage I/II § E.4.6.1, pp. 98–99.</string>
+    <string name="handbook_dl7km_70cm_wikipedia">Wikipedia, “Quad antenna,” directional loop antenna construction</string>
+    <string name="handbook_dl7km_70cm_geometry">The main beam points from the reflector array towards the end directors D₈. Both squares lie one above the other in the same vertical plane across the booms. The top and bottom booms meet the upright at the second and sixth reflector levels.</string>
+    <string name="handbook_dl7km_70cm_connections">The double quad viewed from the main-beam direction. Each square has 175 mm sides. The two feed terminals are at the shared center.</string>
+    <string name="handbook_dl7km_70cm_feed">Coax connects to the two terminals at the center of the double quad. Mount the loops on insulators. In the described build, SWR is tuned to a minimum of about 1.2 by moving the loops and reflector array together relative to D₁.</string>
+    <string name="handbook_dl7km_70cm_dimensions">Boom separation is 400 mm. The seven reflectors are 350 mm long and spaced 100 mm apart vertically. Director lengths D₁–D₈ in each row are 312, 310, 308, 307, 305, 303, 302 and 297 mm. Passive rods are 6–8 mm in diameter.</string>
+    <string name="handbook_dl7km_70cm_spacing">The reflector plane is 215 mm behind the loops, and the loops start 35 mm behind D₁. Spacings from D₁ to D₈ are 100, 110 and 167 mm, then four intervals of 173 mm. The booms and reflector upright are 20 × 20 mm.</string>
+    <string name="handbook_dl7km_70cm_limits">The dimensions describe the 70 cm DB8NP build. The 2 m version’s gain and front-to-back figures do not carry over. Verify SWR and directivity separately.</string>
+    <string name="handbook_dl7km_70cm_practical">When cutting and marking parts, distinguish the full rod length from center-to-center spacing. At UHF, check the passive elements’ bond to the booms and weatherproof the feed.</string>
+    <string name="handbook_dl7km_70cm_step_one">Mark both booms with the same template and fit identical director rows. Mount the seven reflectors on a single upright at 100 mm centers.</string>
+    <string name="handbook_dl7km_70cm_step_two">Make the double quad and fit it across the booms on insulating supports. Connect the feed line to the two center terminals and provide strain relief.</string>
+    <string name="handbook_dl7km_70cm_step_three">Measure SWR across the operating segment. Tune the gap at D₁ by moving the double quad and reflector array together. Repeat the sweep after tightening the mounts.</string>
+</resources>

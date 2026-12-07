@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst714b_title">Beam RST714B vehicle whip antenna for Iridium</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_search">beam rst714b rst 714b iridium single mode whip vehicle spring bull bar</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_summary">Passive Iridium antenna with a fiberglass radome and spring base</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_illustration_description">Black Beam RST714B with a spring mounted on a steel bracket on the vehicle roof-rack crossbar.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_intro">The Beam RST714B is a passive antenna for two-way Iridium communications. An elongated fiberglass radome encloses the radiating element. A stainless-steel spring at the base lets the assembly deflect under mechanical load. The unit mounts upright through a bracket opening.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_scenarios">Iridium communications on off-road vehicles, pickups or trucks. Beam lists a roof rack, a bull bar and a separate support as mounting options. A clear roof-rack crossbar raises the antenna above the bodywork and increases the overall vehicle height.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_frequencies">The Iridium operating band is 1616–1626.5 MHz. Beam specifies right-hand circular polarization and a VSWR below 2:1. The RST714B has a single Iridium path.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_advantages">The elongated body raises the upper section above the mounting point. A spring base provides mechanical compliance, and one supplied cable simplifies connection.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_drawbacks">The tall housing needs clearance above and around its mount. Bodywork and equipment can block part of the sky. Extension of the passive feeder adds loss.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_pages">Volume 2, § 35.2, pp. 337–339: general background on satellite antennas.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_wikipedia">Wikipedia, “Iridium satellite constellation”: Iridium network overview</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_product">Beam Communications, RST714B: photographs and specifications</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_install">Beam Communications, RST714B installation guide, p. 2: tab, nut and cable</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_datasheet">Beam Communications, RST714B datasheet: dimensions, band and feeder</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_caption">Roof-rack crossbar installation. The feeder exits below the steel bracket and runs to the rack foot.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_geometry">The sketch shows the long radome, spring, mounting tab and nut beneath it. The coaxial cable exits downward through the hollow base.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_feed">The passive path is nominally 50 ohms. Beam lists a five-metre LMR240UF cable and connection to the terminal’s TNC input. The datasheet also describes a supplied SMA plug with a TNC adapter, so check the connector on the actual unit before installation.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_formula">The antenna is 800 mm long. Its installation guide gives an opening of 12–13 mm and plate thickness of 2–3 mm.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_example">Free-space wavelength at the center of the Iridium band is about 185 mm. The 800 mm dimension is the size of the full antenna assembly with radome and base.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_one">Choose a rigid mounting tab with a clear sky view and check clearance around the whip.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_two">Feed the cable through the opening, stand the antenna upright and tighten the locknut beneath the tab.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_three">Route and restrain the cable to the terminal, protecting it from sharp edges and tight bends. Verify Iridium network registration.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_limits">The housing is rated IP65. The spring accommodates temporary deflection. For a roof installation, measure the full vehicle height to the antenna tip.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_practical">After tightening, check that spring movement does not pull the cable at its exit or bring it into contact with moving parts. Include any added adapter in the feeder loss budget.</string>
+</resources>

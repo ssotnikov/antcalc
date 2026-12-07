@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_title">Eight-dipole VHF and UHF transmitting panel</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_search">eight dipole four full wave panel Belco BAN02 Marconi B8241 band III IV V broadcast antenna</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_summary">Four tiers of full-wave radiators before a common reflector</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_illustration_description">Four rows of horizontal tubular radiators in front of a tall grid reflector, with the cable fastened along the tower.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_intro">Eight half-wave sections are paired into four full-wave radiators. In the illustrated design they are horizontal, stacked one above another in front of a common flat reflector. The panel acts as one directional module of a broadcast antenna.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_scenarios">Television broadcasting into a specified sector. Panels on several tower faces cover different bearings. Multiple tiers with controlled phasing allow control of elevation beamwidth and tilt.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_frequencies">Television Bands III and IV/V. The individual Belco BAN02 panel is specified for 174–230 MHz. The Marconi B 8241 system had separate UHF versions for 470–580, 580–720 and 695–860 MHz.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_advantages">Four tiers can provide higher gain and a narrower elevation beam than two tiers of comparable geometry. The shared reflector reduces radiation toward the tower.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_drawbacks">The tall panel increases wind loading. Gain and beam shape depend on frequency and feed amplitudes and phases. With more tiers, check pattern null angles and coverage near the site.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_pages">Volume 2, § 34.1.3, pp. 328–329, eight-dipole panel</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_wikipedia">Wikipedia, “Reflective array antenna”, operating principle of elements in front of a reflector</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_belco">Belco, BAN02 datasheet, illustration, dimensions and radiation patterns</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_belco_page">Belco, BAN02 product page</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_marconi">Marconi, B 8241 four-tier UHF panel datasheet and photographs</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_itu">ITU-R BS.1195-1, transmitting antenna characteristics at VHF and UHF</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_caption">Configuration based on the Belco BAN02. Its eight half-wave sections form four horizontal rows.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_geometry">Front view at left and side view at right. At each of the four levels, two arms form one full-wave radiator, and the dot marks its feed region. The side view shows the gap to the reflector. The arrow shows the main beam direction. Feed distribution is schematic.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_feed">The Belco BAN02 has one 50 Ω input. Internal lines feed the four tiers. In a panel array, the distribution network sets each panel input amplitude and phase. A single panel and the complete system are measured separately.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_formula">The Belco BAN02 datasheet gives 2.90 × 1.26 × 0.63 m, 75 kg, 10.8 dBd gain and SWR up to 1.10. Full −3 dB beamwidths are 56° in the E-plane and 25° in the H-plane.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_example">The free-space wavelength at 200 MHz is about 1.50 m. Overall depth includes supports and the enclosure. Reflector clearance and tier spacing require design-specific dimensions.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_one">Select the band version, polarization and the individual panel or panel group for the desired sector.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_two">For an array, calculate tower placement and feeding parameters. Check for possible nulls in the elevation pattern.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_step_three">After installation, check matching across the operating band and compare the radiation pattern with the design.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_limits">The Belco datasheet states gain in dBd. The product page gives dBi for the same number. This card follows the datasheet.</string>
+    <string name="handbook_vhf_uhf_eight_dipole_panel_practical">The Marconi B 8241 used four panels per tier around a square support. The archive photograph shows one panel with its cover removed, revealing four radiator levels.</string>
+</resources>

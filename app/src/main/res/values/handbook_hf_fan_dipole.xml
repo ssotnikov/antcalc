@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_fan_dipole_title">HF fan dipole</string>
+    <string name="handbook_hf_fan_dipole_search">fan dipole multi-dipole parallel dipoles multiband hf dk7zb shortwave wire antenna G3ESP GI4JTF Claudet parallel dipole blocks</string>
+    <string name="handbook_hf_fan_dipole_summary">Multiple wire pairs of different lengths sharing one feedpoint</string>
+    <string name="handbook_hf_fan_dipole_illustration_description">Three dipoles fan out from a shared feedpoint on a mast. The coax runs down along the mast.</string>
+    <string name="handbook_hf_fan_dipole_intro">Several dipoles of different lengths connect in parallel at the center. Each consists of a symmetric pair of arms. At a given frequency, the pair nearest resonance usually carries the largest current. The other pairs still couple to it and can shift the resonance.</string>
+    <string name="handbook_hf_fan_dipole_scenarios">A wire HF antenna for several separate bands on one feedline. Broadcasting uses horizontal fan dipoles covering multiple bands. Amateur stations can hang the wires horizontally or let them slope down from the center.</string>
+    <string name="handbook_hf_fan_dipole_frequencies">One DK7ZB version covers 20, 15 and 10 m. The author also has a separate 30, 17 and 12 m design. Wire-pair lengths set the bands. Measured SWR determines the usable portions between resonances.</string>
+    <string name="handbook_hf_fan_dipole_advantages">One feedline and one feedpoint serve several bands. Each band has a dedicated dipole to adjust when using separate wire pairs.</string>
+    <string name="handbook_hf_fan_dipole_drawbacks">Mutual coupling makes closely spaced bands difficult to tune. Spreaders or separate support ropes maintain the spacing. Height and droop angle change feed impedance and radiation pattern.</string>
+    <string name="handbook_hf_fan_dipole_pages">Volume 2, § 34.1.2, p. 326, fan dipoles</string>
+    <string name="handbook_hf_fan_dipole_wikipedia">Wikipedia, “Shortwave broadband antenna”, fan dipoles and separate resonances.</string>
+    <string name="handbook_hf_fan_dipole_dk7zb">Martin Steyer, DK7ZB, photographs, dimensions and tested band combinations.</string>
+    <string name="handbook_hf_fan_dipole_jota">JOTA–JOTI manual, photographs and hanging diagrams for a fan dipole.</string>
+    <string name="handbook_hf_fan_dipole_geometry">Six wires form three pairs. All left arms connect to one terminal, and all right arms to the other. Thin lines show insulating spreaders and support ropes. Colored dots at the wire ends mark insulators. A current balun sits below the feedpoint, with the coax running down from it.</string>
+    <string name="handbook_hf_fan_dipole_feed">The DK7ZB design connects the pairs in parallel and feeds them through a current balun. The coax is strain-relieved on the mast. The wires fan outward from the center and insulating spreaders hold them apart.</string>
+    <string name="handbook_hf_fan_dipole_formula">For an initial estimate, one arm is a quarter wavelength in free space. At 14.2, 21.2 and 28.5 MHz this is about 5.28, 3.54 and 2.63 m respectively. These give the scale of the antenna, rather than cut lengths.</string>
+    <string name="handbook_hf_fan_dipole_example">Trim the lengths after hanging the complete antenna. Wire insulation, pair spacing and nearby objects affect them. The DK7ZB build uses insulated stranded copper wire with a cross-section of 1.5 mm².</string>
+    <string name="handbook_hf_fan_dipole_step_one">Leave a small trimming allowance on each pair and connect them in parallel at the center.</string>
+    <string name="handbook_hf_fan_dipole_step_two">Separate the arms with insulating spreaders or separate support ropes. Hang the whole antenna at its operating height.</string>
+    <string name="handbook_hf_fan_dipole_step_three">Measure SWR in every band. Trim the longest pair first, then the shorter pairs. Recheck the other bands after each change.</string>
+    <string name="handbook_hf_fan_dipole_limits">Matching can degrade between resonances. The illustration shows the overall layout of a three-band amateur dipole, with no dimensions implied for a broadcast installation.</string>
+    <string name="handbook_hf_fan_dipole_practical">Shorter pairs have their own end insulators. When they share an anchor with the longest pair, rope continues the mechanical support from each insulator to the anchor.</string>
+    <string name="handbook_hf_fan_dipole_parallel_title">Parallel dipole blocks</string>
+    <string name="handbook_hf_fan_dipole_parallel_pages">Volume 1, § 10.2.5, pp. 179–181, fig. 10.20a–c</string>
+    <string name="handbook_hf_fan_dipole_parallel_squance">E. Squance, GI4JTF, Radio Communication, March 1982, p. 225. Original article, terminal and installation drawings</string>
+    <string name="handbook_hf_fan_dipole_parallel_farrar">W. Farrar, G3ESP. A Multiband Dipole for the HF Bands. Radio Communication, June 1979, p. 527</string>
+    <string name="handbook_hf_fan_dipole_parallel_claudet_paper">A. Claudet. Erfahrungen mit Mehrband-Dipol-Antennen. QRV, January 1979, pp. 31–32</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_title">G3ESP · 600 mm spacing</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_legend">Keep 600 mm between adjacent wires and between adjacent pairs of center terminals. The 75-ohm feeder connects to the middle dipole. The short diagonal lines show how the cable conductors reach the terminals.</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_1">The top span is 20.77 m (21.3 MHz in the 3λ/2 mode and around 6.85 MHz in the λ/2 mode). The middle span is 10.03 m at 14.2 MHz. The bottom span is 4.96 m at 28.75 MHz.</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_2">For a 40 m adjustment, the reference top span was shortened to 20.21 m, yielding a resonance near 7.05 MHz. Check the match on 15 m again after this change. The reference installation uses 75-ohm coax. A feedpoint current choke can be tried if needed.</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_3">The middle pair uses insulated copper strand. The top and bottom pairs use bare hard-drawn copper wire 2 mm in diameter. Insulating spreaders maintain the spacing.</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_alt">Three horizontal dipoles in a coastal meadow. The longest is on top and the shortest at the bottom. The feeder drops from the middle pair.</string>
+    <string name="handbook_hf_fan_dipole_parallel_g3esp_art_caption">The illustration exaggerates the spacing between levels for readability.</string>
+    <string name="handbook_hf_fan_dipole_parallel_gi4jtf_title">GI4JTF · 50 mm spacing</string>
+    <string name="handbook_hf_fan_dipole_parallel_gi4jtf_legend">The top, middle and bottom pairs are parallel, 50 mm apart. Each side connects to its own conductor of the common feeder. Vertical separation is exaggerated for readability.</string>
+    <string name="handbook_hf_fan_dipole_parallel_gi4jtf_1">Top to bottom, the spans are 20.57 m at 7.05 MHz, 10.31 m at 14.25 MHz and 5.08 m at 28.775 MHz. The author measured the antenna at about 10.7 m using a 75-ohm flat twin feeder. He reported VSWR of 1.8 across 15 m.</string>
+    <string name="handbook_hf_fan_dipole_parallel_gi4jtf_2">The original center plate is polyethylene, about 11.4 × 7 × 0.5 cm. The arms are soldered to separate brass strips on the back. Each strip connects only the arms on its side.</string>
+    <string name="handbook_hf_fan_dipole_parallel_gi4jtf_3">For this spacing and a height of about 10 m, estimated full lengths in meters are 145.02/f for the top pair, 146.9/f for the middle and 146.18/f for the bottom, with f in MHz. Reference spans near 14.05 and 28.1 MHz are 10.46 and 5.20 m respectively. Check the assembled antenna at its operating height.</string>
+    <string name="handbook_hf_fan_dipole_parallel_claudet_title">Claudet experiment · mutual coupling</string>
+    <string name="handbook_hf_fan_dipole_parallel_claudet_legend">The 20 m dipole is horizontal. The ends of the shorter 10 m pair drop by 450 mm, while the center terminals are wired in parallel.</string>
+    <string name="handbook_hf_fan_dipole_parallel_claudet_1">After tuning the pairs together, the long span was 9.91 m at 14.0 MHz and the short one was 5.19 m at 28.8 MHz. The initial calculated spans were 10.04 and 4.94 m. This shift illustrates why the complete assembly must be tuned as a unit.</string>
+</resources>

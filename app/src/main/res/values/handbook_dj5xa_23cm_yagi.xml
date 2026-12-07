@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dj5xa_23cm_yagi_title">DJ5XA four-element Yagi for 23 cm</string>
+    <string name="handbook_dj5xa_23cm_yagi_summary">Folded dipole, two directors and a 50-ohm stripline feed</string>
+    <string name="handbook_dj5xa_23cm_yagi_search">DJ5XA DJ 5 XA Люббе Lübbe 1300 1296 полосковый симметрирующий трансформатор stripline balun</string>
+    <string name="handbook_dj5xa_23cm_yagi_illustration_description">Compact copper Yagi with a folded dipole and two directors</string>
+    <string name="handbook_dj5xa_23cm_yagi_intro">A compact antenna by B. Lübbe, DJ5XA. A brass boom carries a reflector, folded dipole and two directors. A stripline balun connects the balanced dipole to 50-ohm coax.</string>
+    <string name="handbook_dj5xa_23cm_yagi_scenarios">Equipment testing, portable operation and directional local contacts on 23 cm.</string>
+    <string name="handbook_dj5xa_23cm_yagi_frequencies">The 23 cm band, around 1.3 GHz. The author gives about 6 dB without specifying a reference antenna. OE1KDA lists it as 6 dBd.</string>
+    <string name="handbook_dj5xa_23cm_yagi_advantages">The outer elements are only 120 mm apart. A board with short feed tabs and a BNC connector suits a compact bench or portable setup.</string>
+    <string name="handbook_dj5xa_23cm_yagi_drawbacks">Lead lengths, board position and solder joints matter at this frequency. Check matching at the intended operating frequency after assembly.</string>
+    <string name="handbook_dj5xa_23cm_yagi_pages">Volume 2, § 36.2.1, p. 343, fig. 36.1</string>
+    <string name="handbook_dj5xa_23cm_yagi_wikipedia">Wikipedia, Yagi–Uda antenna. Reflector and director roles</string>
+    <string name="handbook_dj5xa_23cm_yagi_geometry">Element positions along the boom. R is the reflector, DE is the folded dipole, D1 and D2 are the directors. Dimensions are in millimetres.</string>
+    <string name="handbook_dj5xa_23cm_yagi_feed_geometry">View along the boom. The continuous side of the folded dipole passes through the boom. The split side is offset from that plane. Color identifies the schematic board terminals and coaxial output.</string>
+    <string name="handbook_dj5xa_23cm_yagi_feed">The author connects board DJ5XA 002 a/b to the dipole terminals with short metal tabs. A short wire connects the BNC center contact to the trace. The BNC flange is soldered to the ground plane, and a spacer supports it from the boom.</string>
+    <string name="handbook_dj5xa_23cm_yagi_limits">These dimensions apply to the build with a metal boom and the DJ5XA stripline board. Boom contact, diameter and feed construction are part of the original geometry.</string>
+    <string name="handbook_dj5xa_23cm_yagi_practical">The main beam points from the reflector toward the two directors. The orientation of the transverse elements sets linear polarization.</string>
+    <string name="handbook_dj5xa_23cm_yagi_dimensions_one">Brass boom, 7 mm diameter. Copper wire elements, 2.3 mm diameter. Lengths from the reflector toward the front director are 123, 101, 91 and 91 mm. Center spacings are 50, 35 and 35 mm.</string>
+    <string name="handbook_dj5xa_23cm_yagi_dimensions_two">In the end view, both the spacing between sides of the folded dipole and the gap in the fed side are marked 10 mm.</string>
+    <string name="handbook_dj5xa_23cm_yagi_step_one">Mark the element centers along the boom. Drill holes for the copper wire and solder the parts that pass through the boom.</string>
+    <string name="handbook_dj5xa_23cm_yagi_step_two">Form the folded dipole. Connect the balun board to its terminals with short tabs and brace the BNC flange with a spacer.</string>
+    <string name="handbook_dj5xa_23cm_yagi_step_three">Connect a meter through a 50-ohm feed and check SWR at the operating frequency with the antenna in its mounting position.</string>
+    <string name="handbook_dj5xa_23cm_yagi_article">B. Lübbe, DJ5XA. VHF Communications, 2/1975, pp. 106–107. Prototype photograph, feed and dimensions</string>
+    <string name="handbook_dj5xa_23cm_yagi_drawing">K. Dąbrowski, OE1KDA. Anteny ultrakrótkofalowe, vol. 1, fig. 1.16. Dimensioned drawing</string>
+</resources>

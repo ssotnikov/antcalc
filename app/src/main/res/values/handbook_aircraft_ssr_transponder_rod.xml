@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ssr_transponder_rod_title">Airborne SSR transponder rod antenna</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_search">SSR secondary surveillance radar transponder rod RAMI AV-22 1030 1090 MHz</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_summary">Vertical rod for receiving interrogations and transmitting replies</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_illustration_description">A short metal rod with a ball tip projects vertically beneath the aircraft skin.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_intro">This antenna connects to an airborne secondary surveillance radar (SSR) transponder. The transponder receives interrogations and transmits coded replies through it. Rothammel describes vertically polarized blade monopoles, annular-slot antennas and slot arrays. The RAMI AV-22 is a separate production example of a monopole built as a rod.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_scenarios">Replies to secondary radar interrogations. Depending on the mode, the transponder sends the assigned code, pressure altitude or other aircraft data.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_frequencies">Mode S uses 1030 MHz for interrogations and 1090 MHz for replies. The specified band of the RAMI AV-22 covers both frequencies.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_advantages">A short external rod and a single coax feed. The AV-22 is specified for vertical polarization and an omnidirectional azimuth pattern.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_drawbacks">The installed pattern depends on placement and surrounding airframe structures. The exposed rod can be damaged during aircraft servicing.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_pages">Volume 2, § 35.3.3, p. 342, SSR antennas subsection</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_wikipedia">Wikipedia, “Secondary surveillance radar”, operating principle</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_catalog">RAMI AV-22 photograph and specifications</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_drawing">RAMI AV-22 installation diagram</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_faa">FAA AC 90-114B, Mode S transponder frequencies and function</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_caption">Rod-style installation based on the RAMI AV-22. The base and ball-tipped rod are visible outside, with the connector and feed line inside the fuselage.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_geometry">The diagram shows the vertical rod below the skin, the through-skin mount and coax above the skin. The small circle at the bottom is the ball tip.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_feed">The RAMI AV-22 has 50 Ω nominal impedance, a female BNC connector and a maximum 1.3:1 VSWR. The manufacturer\'s instructions place the coax connection on the inside of the skin.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_formula">A quarter wavelength in free space is about 73 mm at 1030 MHz and 69 mm at 1090 MHz. These values show the electrical scale of the radiator.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_example">The base, aircraft skin and nearby conductors affect the installed rod\'s electrical behavior. Refer to the equipment and aircraft manufacturers\' data for the actual installation.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_step_one">Check compatibility with the onboard transponder and its feed line.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_step_two">Check the location and mounting conditions against the approved aircraft data.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_step_three">Check transponder operation using the procedure for the installed equipment.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_limits">Operating modes are determined by the onboard transponder. Confirm suitability for a specific installation using the equipment and aircraft documentation.</string>
+    <string name="handbook_aircraft_ssr_transponder_rod_practical">Frequency overlap with DME is insufficient to establish compatibility. A DME antenna must suit the equipment\'s operating band and installation conditions.</string>
+</resources>

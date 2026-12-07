@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_helikon_title">Helikon discone antenna (Racal Helicone)</string>
+    <string name="handbook_helikon_summary">Flexible helical elements form the disc and cone</string>
+    <string name="handbook_helikon_search">helicone helikon Racal HC 225 475 compact discone helical spring radials UHF VHF</string>
+    <string name="handbook_helikon_illustration_description">Handheld view of the Racal Helicone. Short horizontal elements form the upper disc and longer sloping elements form the lower cone.</string>
+    <string name="handbook_helikon_intro">Separate flexible elements form the upper horizontal disc and lower cone. Each element contains a helical winding inside a protective sleeve. In its upright position, the antenna is vertically polarized and intended for coverage over different bearings.</string>
+    <string name="handbook_helikon_scenarios">Wideband reception in a portable or fixed installation when one antenna needs to cover multiple VHF and UHF segments.</string>
+    <string name="handbook_helikon_frequencies">The Racal HC225-475 specification table and Rothammel give 225–475 MHz. The catalogue page heading reads 225–400 MHz.</string>
+    <string name="handbook_helikon_advantages">A portable construction with flexible neoprene-covered elements. The moulded nylon hub and integral connector are weather-protected.</string>
+    <string name="handbook_helikon_drawbacks">The specified maximum SWR of 3.5:1 allows a significant mismatch. Mounting and the condition of the sleeves and connector matter when evaluating a particular unit.</string>
+    <string name="handbook_helikon_pages">Volume 2, § 26.9, pp. 162–163, fig. 26.52</string>
+    <string name="handbook_helikon_racal_catalogue">Racal Antennas Limited. Antenna Catalogue, 1986, p. 24. HC225-475 UHF Helicone, specifications and photograph.</string>
+    <string name="handbook_helikon_wikipedia">Wikipedia, “Discone antenna”</string>
+    <string name="handbook_helikon_geometry">A denotes the short disc radials and B the longer sloping cone elements. Both groups attach to the central assembly. The connector sits underneath on the mounting axis. Element count and lengths in this diagram are schematic.</string>
+    <string name="handbook_helikon_connections">Schematic cutaway of one Racal element. The neoprene jacket (1) protects the flexible helical winding (2).</string>
+    <string name="handbook_helikon_feed">The HC225-475 has an integral 50 Ω BNC connector. In a conventional discone, the center conductor feeds the disc and the shield connects to the cone. The sources identify the Racal connector without detailing the internal junction.</string>
+    <string name="handbook_helikon_dimensions">Racal catalogue data. Band 225–475 MHz, impedance 50 Ω, maximum SWR 3.5:1.</string>
+    <string name="handbook_helikon_spacing">Average power 50 W, gain 1.5 dBi, operating temperature −40 to +65 °C.</string>
+    <string name="handbook_helikon_materials">The mounting spigot is 9.6 mm in diameter. Neoprene-covered elements are moulded into the nylon hub on that spigot. The external BNC connector is integral with the base.</string>
+    <string name="handbook_helikon_limits">Rothammel gives approximately −3 dB relative to a quarter-wave radiator. The catalogue gives 1.5 dBi relative to an isotropic source. The comparison conditions are unspecified, so the two figures cannot be reconciled directly.</string>
+    <string name="handbook_helikon_practical">The sources do not give enough element lengths and winding details to reproduce the factory antenna. The published specifications apply to the HC225-475 model.</string>
+    <string name="handbook_helikon_step_one">Mount the central assembly vertically. Keep clearance around the ends of the horizontal and sloping elements.</string>
+    <string name="handbook_helikon_step_two">Connect a 50 Ω feedline and secure it along the support to strain-relieve the BNC connector.</string>
+    <string name="handbook_helikon_step_three">Check SWR at the desired frequencies with the actual feedline and the antenna in its final position.</string>
+</resources>

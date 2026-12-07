@@ -7,6 +7,9 @@
     <string name="handbook_bookmarks_empty_hint">Open an antenna card and tap Add bookmark to save it here.</string>
     <string name="handbook_bookmark_add">Add bookmark</string>
     <string name="handbook_bookmark_remove">Remove bookmark</string>
+    <string name="handbook_send_feedback">Send feedback</string>
+    <string name="handbook_feedback_subject">Feedback: %1$s</string>
+    <string name="handbook_feedback_no_email_app">No email app is available to open the draft.</string>
     <string name="handbook_bookmark_added">Bookmark added</string>
     <string name="handbook_bookmark_removed">Bookmark removed</string>
     <string name="handbook_bookmark_restored">Bookmark restored</string>
@@ -32,6 +35,8 @@
     <string name="handbook_hf">HF</string>
     <string name="handbook_vhf">VHF</string>
     <string name="handbook_uhf">UHF</string>
+    <string name="handbook_vlf">VLF</string>
+    <string name="handbook_shf">SHF</string>
     <string name="handbook_all_uses">All uses</string>
     <string name="handbook_receive">Receive</string>
     <string name="handbook_transmit">Transmit</string>

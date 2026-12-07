@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ils_glide_slope_title">Airborne ILS glide-slope antenna</string>
+    <string name="handbook_aircraft_ils_glide_slope_search">glideslope ILS 329 335 MHz S41422-6 Sensor Systems</string>
+    <string name="handbook_aircraft_ils_glide_slope_summary">Receives vertical guidance on approach</string>
+    <string name="handbook_aircraft_ils_glide_slope_illustration_description">A light-colored glide-slope antenna radome on a test stand with coax connected underneath.</string>
+    <string name="handbook_aircraft_ils_glide_slope_intro">The airborne antenna receives the ground-based ILS glide-slope signal. The receiver indicates whether the aircraft is above or below the prescribed descent path. Rothammel shows an exposed, horizontally polarized quarter-wave monopole with a grounded center.</string>
+    <string name="handbook_aircraft_ils_glide_slope_scenarios">Vertical guidance on an ILS approach. The localizer receiver uses a separate signal to indicate lateral deviation from the approach centerline.</string>
+    <string name="handbook_aircraft_ils_glide_slope_frequencies">FAA AIM lists ILS glide-slope channel frequencies from 329.15 to 335.00 MHz. The S41422-6 is specified for reception from 329 to 335 MHz.</string>
+    <string name="handbook_aircraft_ils_glide_slope_advantages">The antenna serves the glide-slope receiver\'s narrow operating band. An enclosed design protects the radiator and can be installed in a designated location under an aircraft radome.</string>
+    <string name="handbook_aircraft_ils_glide_slope_drawbacks">Reception depends on placement, surrounding structures, and the aircraft radome. Glide-slope indication is vertical deviation from the approach path. Altitude is measured by other aircraft instruments.</string>
+    <string name="handbook_aircraft_ils_glide_slope_pages">Volume 2, § 35.3.3, pp. 341–342, Fig. 35.6(d)</string>
+    <string name="handbook_aircraft_ils_glide_slope_wikipedia">Wikipedia, “Instrument landing system”, glide-slope function</string>
+    <string name="handbook_aircraft_ils_glide_slope_catalog">Sensor Systems S41422-6 data sheet and photograph</string>
+    <string name="handbook_aircraft_ils_glide_slope_faa">FAA Aeronautical Information Manual, ILS glide-slope channels</string>
+    <string name="handbook_aircraft_ils_glide_slope_installation">Universitat Politècnica de Catalunya, S41422-6 installation example, Figs. 20–21</string>
+    <string name="handbook_aircraft_ils_glide_slope_caption">An enclosed glide-slope antenna on a test stand. Artistic rendering based on the S41422-6 exterior.</string>
+    <string name="handbook_aircraft_ils_glide_slope_geometry">Left, the exposed radiator outline from Fig. 35.6(d), with a rounded return and leads on the mounting side. Right, the S41422-6 enclosure, flange and feed line. The manufacturer does not disclose its internal geometry in the data sheet.</string>
+    <string name="handbook_aircraft_ils_glide_slope_feed">Coax leads to the airborne receiver\'s glide-slope input. The S41422-6 has one N female connector, 50 Ω impedance, horizontal linear polarization and a maximum 2:1 VSWR over its operating band.</string>
+    <string name="handbook_aircraft_ils_glide_slope_formula">At 332 MHz, free-space wavelength is about 903 mm and a quarter wavelength is about 226 mm.</string>
+    <string name="handbook_aircraft_ils_glide_slope_example">S41422-6 data sheet dimensions are approximately 175 × 117 × 51 mm. These are external product dimensions.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_one">Check the antenna band, receiver input and connector type.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_two">Use approved aircraft documentation for location, cable routing and mounting.</string>
+    <string name="handbook_aircraft_ils_glide_slope_step_three">Check receiver operation and indication using the equipment-specific procedure.</string>
+    <string name="handbook_aircraft_ils_glide_slope_limits">External housing dimensions illustrate the packaging. Aircraft-specific approved data governs antenna selection and installation.</string>
+    <string name="handbook_aircraft_ils_glide_slope_practical">A published example places the S41422-6 inside the aircraft nose radome. Consult the aircraft documentation for other installations.</string>
+</resources>

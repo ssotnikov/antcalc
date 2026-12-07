@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_combined_com_vor_title">Комбинированная бортовая антенна COM/VOR</string>
+    <string name="handbook_aircraft_combined_com_vor_search">комбинированная самолетная антенна ком вор навигация авиационная связь vhf nav com vor collins</string>
+    <string name="handbook_aircraft_combined_com_vor_summary">Вертикальная лопасть связи и горизонтальный V-диполь навигации</string>
+    <string name="handbook_aircraft_combined_com_vor_illustration_description">На верхней обшивке легкого самолета установлена вертикальная лопасть. Два верхних плеча образуют букву V в горизонтальной плоскости.</string>
+    <string name="handbook_aircraft_combined_com_vor_intro">В одном бортовом узле размещены две УКВ-антенны. Нижняя вертикальная лопасть обслуживает радиосвязь COM. Навигационная антенна VOR расположена выше и имеет два отведенных назад плеча в горизонтальной плоскости. Такая компоновка соответствует разной поляризации сигналов связи и навигации.</string>
+    <string name="handbook_aircraft_combined_com_vor_scenarios">Радиопереговоры с диспетчером и прием сигналов наземных маяков VOR на борту легкого самолета. COM обслуживает приемопередатчик связи, VOR — навигационный приемник.</string>
+    <string name="handbook_aircraft_combined_com_vor_frequencies">В американском примере FAA голосовая УКВ-связь использует 118,000–136,975 МГц, а наземные маяки VOR — 108,00–117,95 МГц. Это полосы служб. Полосы конкретного изделия уточняют по его паспорту.</string>
+    <string name="handbook_aircraft_combined_com_vor_advantages">Одна наружная сборка занимает одно место на обшивке. При этом у антенны связи сохраняется вертикальная поляризация, а у навигационной части — горизонтальная.</string>
+    <string name="handbook_aircraft_combined_com_vor_drawbacks">Близко расположенные антенны могут взаимодействовать. Форма обшивки и соседние конструкции меняют диаграммы, поэтому пригодность узла зависит и от места установки.</string>
+    <string name="handbook_aircraft_combined_com_vor_pages">Том 2, § 35.3.3, с. 341, рис. 35.6б</string>
+    <string name="handbook_aircraft_combined_com_vor_wikipedia">Википедия, «VHF omnidirectional range», назначение VOR и частоты</string>
+    <string name="handbook_aircraft_combined_com_vor_catalog">FAA AC 43.13-2B, рис. 3-15, фотография установленной COM/VOR</string>
+    <string name="handbook_aircraft_combined_com_vor_drawing">Aviation Electronics, рис. 2-10, комбинированная антенна Collins</string>
+    <string name="handbook_aircraft_combined_com_vor_faa">FAA Instrument Flying Handbook, УКВ-связь и навигация</string>
+    <string name="handbook_aircraft_combined_com_vor_caption">Установка на верхней обшивке легкого самолета. Вертикальная лопасть и два верхних плеча образуют единый внешний узел.</string>
+    <string name="handbook_aircraft_combined_com_vor_geometry">Слева вид сбоку. Вертикальная лопасть COM закреплена на обшивке, а навигационная часть расположена у ее вершины. Справа вид сверху. Два плеча VOR лежат в одной плоскости. Линии под основанием обозначают подключение к бортовым приборам.</string>
+    <string name="handbook_aircraft_combined_com_vor_feed">Связную часть подключают к УКВ-радиостанции, навигационную — к приемнику VOR. Порты и схему прокладки коаксиальных линий определяет документация антенны и самолета. На внешней иллюстрации фидеры скрыты обшивкой.</string>
+    <string name="handbook_aircraft_combined_com_vor_formula">На 127 МГц четверть длины волны в свободном пространстве около 0,59 м. На 113 МГц половина длины волны около 1,33 м.</string>
+    <string name="handbook_aircraft_combined_com_vor_example">Эти величины показывают электрический масштаб связной и навигационной частей. Габариты корпуса и плеч берут по чертежу конкретной антенны.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_one">Сверяют частотные полосы, поляризацию и назначение каждого порта по документации комплекта.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_two">Место установки, фидеры и крепление определяют по одобренной документации борта.</string>
+    <string name="handbook_aircraft_combined_com_vor_step_three">Проверяют связной и навигационный тракты по процедурам для установленного оборудования.</string>
+    <string name="handbook_aircraft_combined_com_vor_limits">Карточка описывает геометрию комбинированного узла. Поддержку курсового или глиссадного приема ILS проверяют по характеристикам конкретной модели.</string>
+    <string name="handbook_aircraft_combined_com_vor_practical">Внешне узел напоминает лопасть с двумя верхними крыльями. На виде сбоку горизонтальные плечи могут перекрываться, поэтому их взаимное положение лучше видно сверху.</string>
+</resources>

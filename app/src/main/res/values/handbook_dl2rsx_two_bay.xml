@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2rsx_two_bay_title">Two-bay DL2RSX Yagi stack for 2 m</string>
+    <string name="handbook_dl2rsx_two_bay_summary">Two six-element Yagis on one mast, spaced 2 m apart</string>
+    <string name="handbook_dl2rsx_two_bay_search">DL2RSX Y23RD twin stack Yagi Uda 145 MHz 2 m equal-length phasing</string>
+    <string name="handbook_dl2rsx_two_bay_illustration_description">Two parallel six-element Yagis stacked vertically. The folded-dipole feedlines join on the mast between bays.</string>
+    <string name="handbook_dl2rsx_two_bay_intro">Two identical six-element DL2RSX Yagis are stacked vertically. Each has a folded dipole, one reflector and four directors. The elements are horizontal and both booms point in the same direction. Equal electrical lengths in the feed branches excite both bays in phase.</string>
+    <string name="handbook_dl2rsx_two_bay_scenarios">Directional contacts on 2 m with horizontal polarization. The vertical stack narrows the elevation beam while retaining roughly the azimuth coverage of a single antenna.</string>
+    <string name="handbook_dl2rsx_two_bay_frequencies">The 2 m amateur band. The single-Yagi geometry was designed for approximately 143.5–145.5 MHz. Sweep SWR on the completed stack to determine its usable bandwidth.</string>
+    <string name="handbook_dl2rsx_two_bay_advantages">The tested stack is reported to achieve at least 13.5 dBd gain, with beamwidths of about 39° horizontally and 22° vertically.</string>
+    <string name="handbook_dl2rsx_two_bay_drawbacks">Increasing the spacing to the calculated 2.62 m raised the sidelobes in the tests. The two long booms require a rigid mast. Misalignment or unequal feed branches changes the combined pattern.</string>
+    <string name="handbook_dl2rsx_two_bay_pages">Volume 2, § 24.2.4, pp. 91–92, fig. 24.25. Single-antenna geometry: § 23.3.3, pp. 59–60, fig. 23.19.</string>
+    <string name="handbook_dl2rsx_two_bay_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_dl2rsx_two_bay_geometry">Two schematic top views, one for each bay. The booms stack vertically on the mast. The doubled mark denotes the folded dipole, and the leftmost element is the reflector.</string>
+    <string name="handbook_dl2rsx_two_bay_connections">The feed diagram shows only the two folded dipoles. Their terminals connect with matching polarity through equal 75 Ω branches. A quarter-wave transformer and 75 Ω feeder follow the junction.</string>
+    <string name="handbook_dl2rsx_two_bay_feed">The two 75 Ω inputs in parallel give 37.5 Ω at the junction. The ideal transformer impedance for a 75 Ω feeder is √(37.5 × 75) ≈ 53 Ω. The described build uses standard 50 Ω coax for the λ/4 section, allowing for its velocity factor.</string>
+    <string name="handbook_dl2rsx_two_bay_dimensions">Vertical boom center spacing is 2.0 m. The single-antenna boom is about 2.63 m long. Keep dimensions and element order identical on both bays.</string>
+    <string name="handbook_dl2rsx_two_bay_spacing">At 145 MHz and velocity factor 0.66 the matching section is about 341 mm physically. This is a calculation example. Use the specified or measured velocity factor of the actual cable.</string>
+    <string name="handbook_dl2rsx_two_bay_step_one">Check each dipole input, then mount both antennas horizontally, facing the same way, at 2 m spacing.</string>
+    <string name="handbook_dl2rsx_two_bay_step_two">Route equal branches to the center junction. Match the driven-element terminal polarity. Connect the transformer and feeder and secure the cables to the mast.</string>
+    <string name="handbook_dl2rsx_two_bay_step_three">Sweep SWR across the band, then verify beam direction and look for sidelobes. Recheck after changing bay spacing or the feeder.</string>
+    <string name="handbook_dl2rsx_two_bay_limits">The radiation-pattern figures apply to the tested geometry and feed. The Yagi calculator addresses single-antenna geometry. Stacking, phasing and combining need a separate calculation.</string>
+    <string name="handbook_dl2rsx_two_bay_practical">Make both branches from the same coax with identical connectors. Compare their electrical lengths and test the junction before sealing it.</string>
+</resources>

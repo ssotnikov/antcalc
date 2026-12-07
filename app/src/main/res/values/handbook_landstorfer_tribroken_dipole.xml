@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_landstorfer_tribroken_dipole_title">Landstorfer-inspired tribroken-line dipole</string>
+    <string name="handbook_landstorfer_tribroken_dipole_search">landstorfer tribroken-line dipole du jia-cong zhang zhong-pei 203 mhz bent wing</string>
+    <string name="handbook_landstorfer_tribroken_dipole_summary">Two mirror-image three-segment arms with centre feed</string>
+    <string name="handbook_landstorfer_tribroken_dipole_caption">Example of a centre-supported installation. The drawing shows the positions of the segments.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_intro">Du Jia-Cong and Zhang Zhong-Pei approximated the curved arms of Landstorfer’s gain-optimised dipole with straight segments. Each arm has three segments and two bends. The arms lie in one plane and mirror one another about the symmetry axis. Their inner ends form the feed gap.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_scenarios">An experimental directional VHF antenna for studying how bends affect the radiation pattern. It can serve as a receiving element where a simple construction and the ability to aim it towards the signal are useful.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_frequencies">The reference example gives parameters at 203 MHz. Dimensions can be scaled by wavelength for another frequency. The matching and pattern then need to be checked.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_advantages">Straight segments are easier to make and hold in place than a smooth curve. One symmetrically fed element produces a pronounced main lobe.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_drawbacks">Bend angles, a conductive support and feed routing affect the result. The main lobe alone gives no front-to-back figure. The feedpoint requires matching to 50 Ω coax.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_geometry">View in the dipole plane. A marks the centre feed gap, B and C the two bends in the right arm, and D its free end. Angles α₁, α₂ and α₃ are measured from lines parallel to Y. The drawing does not specify numerical angles.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_feed">The 203 MHz example lists a feedpoint impedance of (118.64 + j15.7) Ω. Use a balun and choose the matching network from the measured impedance. Relieve strain at the feedpoint and route the feeder away perpendicular to the element plane.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_limits">The tribroken example lists 6.6 dBi and main-lobe widths of 37.5° in the E plane and 110° in the H plane. A 1984 review describes 6.6 dB as directivity at 2000 MHz. The references give different frequencies and use different terms for the 6.6 dB figure. Landstorfer’s smooth form is listed at 7.8 dBi (5.65 dBd).</string>
+    <string name="handbook_landstorfer_tribroken_dipole_practical">Keep both arms mirrored when building the antenna. To evaluate polarisation and front-to-back response, check the pattern in the chosen orientation with the actual mast and feeder.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_illustration_description">Two mirror-image bent arms on a centre support, with coax secured to the mast.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_pages">Volume 1, § 10.7.1, p. 198, fig. 10.44</string>
+    <string name="handbook_landstorfer_tribroken_dipole_publication">Du Jia-Cong and Zhang Zhong-Pei. Tribroken-Line Dipole. Electronics Letters, vol. 20, no. 11, 1984, pp. 468–469</string>
+    <string name="handbook_landstorfer_tribroken_dipole_example">For each arm, AB = 0.150 λ, BC = 0.225 λ and CD = 0.375 λ. One arm is 0.75 λ along the conductor, giving 1.5 λ for both.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_measurements">At 203 MHz, λ ≈ 1.477 m. The three centreline lengths in each arm are about 22.2, 33.2 and 55.4 cm. These starting dimensions omit corrections for conductor diameter and feed hardware.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_step_one">Assemble two identical arms, each with three electrically continuous segments. Mount them as mirror images on an insulated centre support.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_step_two">Connect each arm to its own terminal. Model the bend positions and angles, measure the impedance, and check the pattern in the chosen mounting plane.</string>
+    <string name="handbook_landstorfer_tribroken_dipole_wikipedia">Wikipedia, “Radiation pattern,” E and H planes</string>
+    <string name="handbook_landstorfer_tribroken_dipole_wireless_world">Electronics &amp; Wireless World, September 1984. “Tribroken-line dipoles” review</string>
+    <string name="handbook_landstorfer_tribroken_dipole_tum">Technical University of Munich. Friedrich Landstorfer’s publications from 1976</string>
+</resources>

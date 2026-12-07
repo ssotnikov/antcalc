@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_full_wave_dipole_title">Full-wave dipole</string>
+    <string name="handbook_hf_full_wave_dipole_search">one wavelength dipole 1λ center-fed full-wave doublet</string>
+    <string name="handbook_hf_full_wave_dipole_summary">Two half-wave arms with a balanced center feed</string>
+    <string name="handbook_hf_full_wave_dipole_illustration_description">Two straight wire arms are suspended horizontally between supports. The feed line descends from the center assembly.</string>
+    <string name="handbook_hf_full_wave_dipole_intro">A straight balanced radiator with an electrical length of about one wavelength. The two half-wave arms are separated by a small gap where the feed connects. Current is low and RF voltage is high at the center, giving a high feedpoint impedance. The current peaks are near the middles of the arms.</string>
+    <string name="handbook_hf_full_wave_dipole_scenarios">A horizontal wire version is suitable for HF experiments where there is room for a long span and a high-impedance feed can be matched. A tubular version can serve as an element in a VHF antenna system.</string>
+    <string name="handbook_hf_full_wave_dipole_frequencies">Scale the design for the intended HF or VHF frequency. At 14.2 MHz the free-space wavelength is about 21.1 m, a starting point for estimating installation space.</string>
+    <string name="handbook_hf_full_wave_dipole_advantages">For a balanced center feed in free space, radiation peaks broadside to the wire. The main lobes in the plane of the dipole are narrower than those of a half-wave dipole.</string>
+    <string name="handbook_hf_full_wave_dipole_drawbacks">For the same frequency the span is roughly twice that of a half-wave dipole. The high-impedance feed needs matching, and the feedpoint insulator must withstand elevated RF voltage.</string>
+    <string name="handbook_hf_full_wave_dipole_pages">Volume 1, § 3.5, pp. 66–68, figures 3.26–3.28.</string>
+    <string name="handbook_hf_full_wave_dipole_wikipedia">Wikipedia, “Dipole antenna”: dipoles of various lengths</string>
+    <string name="handbook_hf_full_wave_dipole_radio_science">Radio Science: parallel resonance and center current in a full-wave dipole</string>
+    <string name="handbook_hf_full_wave_dipole_caption">Wire implementation with a center matching unit and symmetrical suspension.</string>
+    <string name="handbook_hf_full_wave_dipole_geometry">The line shows the two arms and the center gap. The two arcs above the wire show relative current magnitude. In a center-fed half-wave dipole, current peaks at the middle of the entire antenna.</string>
+    <string name="handbook_hf_full_wave_dipole_feed">Connect a balanced matching network across the two gap terminals. With 50-ohm coax, the feed assembly should transform the impedance and suppress current on the outside of the shield. End-feeding an unbroken wire about λ long changes the current phases and gives a four-lobed pattern in the plane of the radiator.</string>
+    <string name="handbook_hf_full_wave_dipole_formula">The physical length is usually shorter than λ. The correction depends on arm diameter, the feed gap, insulation and surroundings.</string>
+    <string name="handbook_hf_full_wave_dipole_example">Example: at 150 MHz with 20 mm tubing, λ/d is about 100. The graph gives a shortening factor of 0.868 and feedpoint resistance near 800 ohms. The approximate total length is 1.74 m, or about 0.87 m per arm with a small gap.</string>
+    <string name="handbook_hf_full_wave_dipole_step_one">Calculate the wavelength and prepare two equal arms with trimming allowance. Select an insulator and feed assembly for the expected voltage.</string>
+    <string name="handbook_hf_full_wave_dipole_step_two">Suspend the arms in a straight line and route the feeder away from the radiator. Measure the feedpoint impedance with a setup appropriate for high impedances.</string>
+    <string name="handbook_hf_full_wave_dipole_step_three">Trim the arms in equal steps. After matching, check VSWR at the feeder input at the final mounting height.</string>
+    <string name="handbook_hf_full_wave_dipole_limits">The shortening factor and resistance in the example apply to the stated tube diameter and a small gap. Re-evaluate them for thin wire and a different frequency.</string>
+    <string name="handbook_hf_full_wave_dipole_practical">Use feedpoint R and X when locating resonance. A deep VSWR minimum at the feeder also depends on the matching network and line loss.</string>
+</resources>

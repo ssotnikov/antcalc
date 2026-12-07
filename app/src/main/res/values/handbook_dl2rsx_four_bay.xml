@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2rsx_four_bay_title">Four-bay DL2RSX Yagi stack for 2 m</string>
+    <string name="handbook_dl2rsx_four_bay_summary">Four six-element Yagis stacked vertically at 2.25 m intervals</string>
+    <string name="handbook_dl2rsx_four_bay_search">DL2RSX Y23RD four bay vertical stack Yagi Uda 145 MHz 2 m 24 elements</string>
+    <string name="handbook_dl2rsx_four_bay_illustration_description">Four complete six-element Yagis are mounted on one mast and point in the same direction.</string>
+    <string name="handbook_dl2rsx_four_bay_intro">Four identical six-element DL2RSX Yagis are stacked at equal intervals. Their elements are horizontal and their booms parallel. Driving them in phase narrows the main elevation beam.</string>
+    <string name="handbook_dl2rsx_four_bay_scenarios">Fixed directional 2 m operation with horizontal polarization. A tall mast accommodates four bays spaced 2.25 m apart.</string>
+    <string name="handbook_dl2rsx_four_bay_frequencies">The 2 m amateur band. The single-Yagi geometry was designed for approximately 143.5–145.5 MHz. Sweep SWR on the completed stack to determine its usable bandwidth.</string>
+    <string name="handbook_dl2rsx_four_bay_advantages">The reported gain is at least 16 dBd. Beamwidth is about 39° in azimuth and 12° in elevation.</string>
+    <string name="handbook_dl2rsx_four_bay_drawbacks">The outer booms are 6.75 m apart. Four long antennas increase mast loading. Phasing and mounting errors matter more with the narrow elevation beam.</string>
+    <string name="handbook_dl2rsx_four_bay_pages">Volume 2, § 24.2.4, pp. 93–94, fig. 24.28. Single-antenna geometry: § 23.3.3, pp. 59–60, fig. 23.19.</string>
+    <string name="handbook_dl2rsx_four_bay_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_dl2rsx_four_bay_geometry">Four schematic top views, one per bay. The antennas mount one above another. The leftmost element is the reflector, followed by the folded dipole and four directors.</string>
+    <string name="handbook_dl2rsx_four_bay_connections">Four equal 75 Ω lines l₁–l₄ join in pairs at A and B. One 3λ/4 transformer from each junction connects in parallel at XX. The diagram shows electrical connections.</string>
+    <string name="handbook_dl2rsx_four_bay_feed">Each pair presents 75 Ω ∥ 75 Ω = 37.5 Ω. A 75 Ω section electrically 3λ/4 long transforms 37.5 Ω to 150 Ω. Two 150 Ω branches in parallel present 75 Ω at the main input.</string>
+    <string name="handbook_dl2rsx_four_bay_dimensions">Adjacent boom spacing is 2.25 m, and the outer booms are 6.75 m apart. Each single-Yagi boom is about 2.63 m long.</string>
+    <string name="handbook_dl2rsx_four_bay_spacing">At 145 MHz and velocity factor 0.66 each 3λ/4 transformer is about 1.02 m long. Place the junctions so each section reaches its terminals without tension. Use four electrically equal antenna branches.</string>
+    <string name="handbook_dl2rsx_four_bay_step_one">Check the four individual antennas. Mount them facing the same way, at 2.25 m intervals.</string>
+    <string name="handbook_dl2rsx_four_bay_step_two">Run four electrically equal branches to A and B. Check the folded-dipole polarity and connect both junctions to XX through identical transformers.</string>
+    <string name="handbook_dl2rsx_four_bay_step_three">Measure SWR for the assembled system, and compare the signal on the main beam and at different elevation angles. Recheck after changes to the routing.</string>
+    <string name="handbook_dl2rsx_four_bay_limits">Dimensions, gain and beamwidths apply to this arrangement and its 75 Ω feed. Recalculate the transformers for different feeder impedance. The pattern depends on the mast, mutual coupling and phasing.</string>
+    <string name="handbook_dl2rsx_four_bay_practical">Lay out and label the lines and matching terminals on the ground. Compare the electrical lengths of the four branches and both transformers before raising the array.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_hb9kl_nested_dipole_title">Вложенный КВ-диполь HB9KL</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_search">hb9kl роберт кэги вложенный многодиапазонный двойной диполь загнутые концы 80 40 15</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_summary">Двойной диполь на 80, 40 и 15 м с загнутыми концами длинной пары</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_illustration_description">Два яруса провода между опорами. Края верхнего проводника загнуты внутрь и отделены изоляторами от нижней центральной пары. Коаксиал идет вниз от центра.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_caption">Показана горизонтальная подвеска. Разнос проводов увеличен для наглядности.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_intro">Двойной диполь Роберта Кэги, HB9KL. В каждом плече длинный провод на 80 м идет к внешнему краю и возвращается к центру. Между свободными концами этой пары помещен диполь на 40 м. Он же работает на 15 м. Обе пары подключены параллельно в центре.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_scenarios">Проволочная антенна для участка с пролетом около 31 м, где полноразмерный прямой диполь на 80 м разместить трудно. Возможна подвеска с приподнятым центром, если ниже концов достаточно свободного места.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_frequencies">В описанном экземпляре длинная пара настроена на 3,70 МГц, короткая — на 7,05 МГц. На 15 м короткая пара возбуждается в режиме трех полуволн, около 21 МГц.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_advantages">Размах около 31 м. Укорочение достигнуто загибом провода, без нагрузочных катушек. Все три диапазона доступны с одним фидером.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_drawbacks">Нужны распорки, чтобы выдержать разнос проводов. Настройка короткой пары влияет на 40 и 15 м. Подвеска и окружение могут сдвигать резонансы.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_pages">Том 1, § 10.3.1, с. 189–190, рис. 10.30</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_geometry">Длинная пара проходит по верхнему ряду и возвращается снизу с обоих краев. Короткая пара занимает середину нижнего ряда. Зазоры на нижнем ряду удерживают концевые изоляторы. Тонкими линиями показаны распорки и участки механической подвески.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_feed">В центре левые плечи обеих пар подключены к одному выводу, правые — к другому. В исходной установке коаксиальный фидер идет через симметрирующий узел 1:1. Внешние концы короткой пары и возвращенные концы длинной пары разделены изоляторами.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_example">Размах 31,1 м, полная длина провода длинной пары 42,48 м, короткой — 20,18 м. Разнос рядов 0,40 м. Длину провода считают по всему его пути, включая обратные участки.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_measurements">Автор подвешивал антенну с центром примерно на 10 м над землей и углом раскрыва около 115°. На 80 м сообщалась полоса 142 кГц, на 40 м — 255 кГц при КСВ не выше 2. Эти значения относятся к этой установке.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_one">Подготовьте две симметричные пары проводов. Загните оба конца длинной пары к центру и установите распорки из диэлектрика.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_two">Подвесьте короткую пару между возвращенными концами. Соедините их механически через изоляторы. Подключите одноименные плечи в центре и разгрузите кабель у точки питания.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_step_three">После установки проверьте КСВ на 80, 40 и 15 м. Подстраивайте плечи выбранной пары симметрично. После изменения короткой пары повторите измерения на 40 и 15 м.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_limits">Металлические предметы рядом с загнутыми концами и изменение разноса влияют на настройку. Для 15 м опубликован принцип возбуждения, а рабочую полосу определяют измерением конкретной установки.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_practical">Используйте наружные изолирующие распорки и закрепите возвратные участки от смещения ветром. Проверьте, чтобы нижние концы проводов и фидер оставались вне досягаемости.</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_wikipedia">Википедия, «HB9KL-Antenne», конструкция двойного диполя</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_old_man">Роберт Кэги, HB9KL, Old Man, февраль 1994, с. 23–24. Оригинальная статья</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_drawing">Роберт Кэги, HB9KL, исходный чертеж на Wikimedia Commons</string>
+    <string name="handbook_hf_hb9kl_nested_dipole_sones">Гил Соунс, VK3AUI, «Triband Dipole», Communications Quarterly, 1995. Измеренные параметры</string>
+</resources>

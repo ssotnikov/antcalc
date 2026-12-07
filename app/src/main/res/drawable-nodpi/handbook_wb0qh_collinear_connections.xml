@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M62 15v31h63v13H62v29m133-70v78h45V40" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.48" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M62 34h63m-63-4v8m63-8v8m10 8v13m-4-13h8m-8 13h8M195 81l14 7m31-7-15 7m-16 0 7 11 9-11m-9 11v9" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M193 81a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M238 81a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M80 22m0 0h4v3h-4v4h4M86 22m0 0h4l-3 7M92 22m0 0h4v7h-4zm0 3h4" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M141 48m4 0h-4v3h4v4h-4M147 48m0 0h4v7h-4z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M246 75m1 2l2-2v7M252 75m0 0h4v7h-4zM258 75m0 0h4v7h-4zM264 75m0 4h4M270 75m1 2l2-2v7M276 75m1 2l2-2v7M282 75m4 0h-4v3h4v4h-4" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M249 41m0 0v4h4m0-4v7M255 41m4 7v-7h-4v4h4M261 41m0 0h4v7h-4z" />
+</vector>

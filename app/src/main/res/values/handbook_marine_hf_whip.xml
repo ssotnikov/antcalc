@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_marine_hf_whip_title">Marine HF whip with antenna tuner</string>
+    <string name="handbook_marine_hf_whip_search">marine ship deck mount MF HF SSB whip 7 m Icom AT-140 Banten</string>
+    <string name="handbook_marine_hf_whip_summary">A long deck-mounted whip with an antenna tuner near its base</string>
+    <string name="handbook_marine_hf_whip_illustration_description">A long white whip in a deck mounting at the stern of a working vessel.</string>
+    <string name="handbook_marine_hf_whip_intro">A long vertical radiator is mounted on the deck. A tuner near its base matches the whip to the feed line when the operating frequency changes. The RF return is through the metal hull or a dedicated marine RF ground.</string>
+    <string name="handbook_marine_hf_whip_scenarios">Marine MF/HF radio, including single-sideband ship-to-shore voice. A long whip can be installed where the vessel lacks suitable support for a suspended wire.</string>
+    <string name="handbook_marine_hf_whip_frequencies">Coverage depends on whip length, the vessel and tuner. For example, Icom specifies 1.6–30 MHz for the AT-140 with a radiator at least 7 m long. This is the tuner range under the stated conditions.</string>
+    <string name="handbook_marine_hf_whip_advantages">One long radiator can be matched on several frequencies. Keeping the tuner near the whip makes the lead from its output to the radiator short.</string>
+    <string name="handbook_marine_hf_whip_drawbacks">At lower frequencies the whip is electrically short. Loss in the tuner and RF return can reduce radiation efficiency. Whip height requires clearance and allowance for vessel motion and wind.</string>
+    <string name="handbook_marine_hf_whip_pages">Volume 2, § 35.2.2, p. 337, shipboard whip antennas</string>
+    <string name="handbook_marine_hf_whip_wikipedia">Wikipedia, “Maritime mobile amateur radio”, shipboard tuner use</string>
+    <string name="handbook_marine_hf_whip_banten">Banten 700P, photograph and specifications of the seven-metre whip</string>
+    <string name="handbook_marine_hf_whip_icom">Icom AT-140, tuning range and minimum radiator length</string>
+    <string name="handbook_marine_hf_whip_manual">Icom AT-140 manual, shipboard installation diagram</string>
+    <string name="handbook_marine_hf_whip_caption">A self-supporting deck whip with a fiberglass shell is shown. The tuner is inside the vessel near its base.</string>
+    <string name="handbook_marine_hf_whip_geometry">The radio is at left inside the hull, the tuner at right. Coax connects the radio to the tuner. A short insulated lead runs from the tuner to the whip feed point, and the RF ground terminal is bonded to the designated part of the hull.</string>
+    <string name="handbook_marine_hf_whip_feed">The tuner input is fed with 50 Ω coax. Use the specified insulated lead between tuner output and whip. Installation of the RF return depends on hull construction and manufacturer instructions.</string>
+    <string name="handbook_marine_hf_whip_formula">A 7–12 m whip is typical of this class. Banten 700P is a self-supporting 7 m example, with two sections and a deck flange.</string>
+    <string name="handbook_marine_hf_whip_example">A 7 m whip is about 0.047 λ at 2 MHz and 0.23 λ at 10 MHz, using the free-space wavelength. These ratios show why the tuner sees very different loads across the band.</string>
+    <string name="handbook_marine_hf_whip_step_one">Select the deck mounting and a tuner location near the whip. Follow the equipment manual for clearance.</string>
+    <string name="handbook_marine_hf_whip_step_two">Route the coax, short whip lead and separate RF return bond. Seal the penetrations.</string>
+    <string name="handbook_marine_hf_whip_step_three">After installation, verify matching on the required operating frequencies and perform an on-air check.</string>
+    <string name="handbook_marine_hf_whip_limits">Low SWR at the tuner input confirms matching to the radio. Radiation efficiency also depends on whip electrical length and loss throughout the system.</string>
+    <string name="handbook_marine_hf_whip_practical">A metal vessel generally provides a designated RF bond to the hull. On fiberglass vessels, the installation design determines the RF return method.</string>
+</resources>

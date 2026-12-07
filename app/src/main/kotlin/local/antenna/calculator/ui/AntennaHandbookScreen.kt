@@ -7,6 +7,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,24 +21,29 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,6 +67,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
@@ -70,6 +77,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import local.antenna.calculator.R
+import kotlinx.coroutines.launch
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 private val families = listOf(
     R.string.handbook_all_families, R.string.handbook_wire, R.string.handbook_vertical,
@@ -77,7 +88,8 @@ private val families = listOf(
 )
 private val bands = listOf(
     R.string.handbook_all_bands, R.string.handbook_hf, R.string.handbook_vhf, R.string.handbook_uhf,
-    R.string.handbook_lf_mf,
+    R.string.handbook_lf_mf, R.string.handbook_shf,
+    R.string.handbook_vlf,
 )
 private val uses = listOf(R.string.handbook_all_uses, R.string.handbook_receive, R.string.handbook_transmit, R.string.handbook_mobile)
 
@@ -85,6 +97,7 @@ private const val DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Dipole_anten
 private const val GROUND_PLANE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Monopole_antenna#Ground_plane"
 private const val NIJ_ANTENNA_GUIDE = "https://www.ojp.gov/pdffiles1/nij/185030.pdf"
 private const val J_POLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/J-pole_antenna#Environment"
+private const val COAXIAL_J_POLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/J-pole_antenna"
 private const val J_POLE_HUGGINS = "https://www.hamradio.me/antennas/j-pole-antenna-grounding-have-your-j-pole-and-ground-it-too.html"
 private const val J_POLE_DBJ = "https://www.arrl.org/files/file/Technology/tis/info/pdf/0302038.pdf"
 private const val SLIM_JIM_WIKIPEDIA = "https://en.wikipedia.org/wiki/J-pole_antenna#Slim_Jim_antenna"
@@ -98,6 +111,16 @@ private const val DELTA_CEBIK_FEED = "https://antenna2.github.io/cebik/content/g
 private const val HB9CV_WIKIPEDIA = "https://de.wikipedia.org/wiki/HB9CV-Antenne"
 private const val YAGI_WIKIPEDIA = "https://en.wikipedia.org/wiki/Yagi%E2%80%93Uda_antenna#Theory_of_operation"
 private const val YAGI_UDA_PAPER = "https://doi.org/10.2183/pjab1912.2.49"
+private const val G3JVQ_TWISTER_ARTICLE = "https://www.robkalmeijer.nl/techniek/electronica/radiotechniek/hambladen/ukw-berichte/1973/page148/index.html"
+private const val MOONBOUNCER_ARCHIVE_PHOTO = "https://www.robkalmeijer.nl/techniek/electronica/radiotechniek/hambladen/ukw-berichte/1973/page148/bild1.jpg"
+private const val TRANSVERSE_CROSS_YAGI_ARRL = "https://www.qrz.ru/schemes/contribute/arrl/chap19.pdf#page=2"
+private const val V_MEANDER_LPA_PATENT = "https://patents.google.com/patent/RU2253926C1/ru"
+private const val V_MEANDER_LPA_BROADCAST_RIYADH = "https://www.classicbroadcast.de/stories/stories_kurzwell_riyadh.pdf#page=1"
+private const val V_MEANDER_LPA_BROADCAST_KNAPPICH = "https://www.worldradiohistory.com/INTERNATIONAL/Funkschau/1963/Funkschau-1963-09.pdf#page=43"
+private const val V_MEANDER_LPA_BROADCAST_MOOSBRUNN = "https://commons.wikimedia.org/wiki/File:Moosbrunn_drehbare_logarithmisch-periodische_Antenne_(2).JPG"
+private const val TRIANGULAR_V_LPA_PATENT = "https://patents.google.com/patent/US3079602/en"
+private const val SHORT_NORMAL_HELIX_TONG = "https://electronicsandbooks.com/edt/manual/Magazine/R/RadCom%20RSGB%20UK/RSGB%20RadCom%201974/RSGB%20Radcom%201974%2007.pdf#page=18"
+private const val SHORT_NORMAL_HELIX_WIKIPEDIA = "https://en.wikipedia.org/wiki/Rubber_ducky_antenna"
 private const val INVERTED_WIKIPEDIA = "https://en.wikipedia.org/wiki/Inverted_vee_antenna#Use"
 private const val W2EGH_DELTA_WIKIPEDIA = "https://en.wikipedia.org/wiki/Inverted_vee_antenna"
 private const val INVERTED_CEBIK_SLOPE = "https://antenna2.github.io/cebik/content/gup/gup4.html"
@@ -118,6 +141,7 @@ private const val FOLDED_WIKIPEDIA = "https://en.wikipedia.org/wiki/Dipole_anten
 private const val FOLDED_CEBIK = "https://www.antentop.org/w4rnl.001/fdpl.html"
 private const val FOLDED_NIST = "https://www.nist.gov/publications/yagi-antenna-design"
 private const val DISCONE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Discone_antenna"
+private const val STACKED_V_UHF_WIKIPEDIA = "https://en.wikipedia.org/wiki/Twin-lead"
 private const val DISCONE_PATENT = "https://patents.google.com/patent/US2368663A/en"
 private const val DISCONE_RESEARCH = "https://arxiv.org/abs/physics/0612043"
 private const val CANTENNA_WIKIPEDIA = "https://en.wikipedia.org/wiki/Cantenna"
@@ -180,6 +204,7 @@ private const val T2FD_CEBIK = "https://antenna2.github.io/cebik/content/wire/t2
 private const val RHOMBIC_WIKIPEDIA = "https://en.wikipedia.org/wiki/Rhombic_antenna"
 private const val RHOMBIC_BELL = "https://www.nokia.com/bell-labs/publications-and-media/publications/horizontal-rhombic-antennas/"
 private const val RHOMBIC_CEBIK = "https://antenna2.github.io/cebik/content/wire/lw4.html"
+private const val OPEN_RHOMBIC_ARRL = "https://hamradio.vazenterprises.com/wp-content/uploads/The-ARRL-antenna-book-by-R.-Dean-Straw-z-lib.org_-1.pdf#page=335"
 
 private const val BEVERAGE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Beverage_antenna"
 private const val BEVERAGE_PAPER = "https://www.i1wqrlinkradio.com/archive/beverage.pdf"
@@ -194,6 +219,25 @@ private const val TURNSTILE_BROWN = "https://patents.google.com/patent/US2086976
 private const val TURNSTILE_MATHWORKS = "https://uk.mathworks.com/help/antenna/ug/crossed-dipole-turnstile-antenna-and-array.html"
 
 private const val AXIAL_HELIX_WIKIPEDIA = "https://en.wikipedia.org/wiki/Helical_antenna"
+private const val MOBILE_DISTRIBUTED_HELIX_WIKIPEDIA = "https://en.wikipedia.org/wiki/Helical_antenna#Mobile_HF_helicals"
+private const val MOBILE_END_FED_HALF_WAVE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Whip_antenna"
+private const val DIRECTION_FINDING_WIKIPEDIA = "https://en.wikipedia.org/wiki/Amateur_radio_direction_finding"
+private const val DIRECTION_FINDING_IARU = "https://www.ardf-r2.org/wb6byu/getting_started_bearings.shtml"
+private const val FERRITE_DIRECTION_FINDER_DARC = "https://ardf.darc.de/contest/technik/fpe80d.htm"
+private const val DIRECTION_FINDING_EQUIPMENT_IARU = "https://www.ardf-r2.org/equipment/"
+private const val G4NNA_DIRECTION_FINDER_RADCOM = "https://electronicsandbooks.com/edt/manual/Magazine/R/RadCom%20RSGB%20UK/RSGB%20RadCom%201983/RSGB%20Radcom%201983%2010.pdf#page=40"
+private const val BROADCAST_T_WIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/T-antenna"
+private const val BROADCAST_T_WIRE_ITU = "https://www.itu.int/en/ITU-R/terrestrial/broadcast/Pages/LFMF.aspx"
+private const val BROADCAST_LONG_WIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Random_wire_antenna"
+private const val DL2ANM_WIKIPEDIA = "https://en.wikipedia.org/wiki/Shortwave_broadband_antenna"
+private const val TV_VHF_WIKIPEDIA = "https://en.wikipedia.org/wiki/Television_antenna"
+private const val TV_VHF_YAGI_WIKIPEDIA = "https://en.wikipedia.org/wiki/Yagi%E2%80%93Uda_antenna"
+private const val CB_MINI_PHASED_BEAM_WIKIPEDIA = "https://en.wikipedia.org/wiki/Phased_array"
+private const val HANDHELD_CB_WHIP_WIKIPEDIA = "https://en.wikipedia.org/wiki/Citizens_band_radio#Antennas"
+private const val HANDHELD_CB_WHIP_MIDLAND = "https://support.midlandusa.com/hc/en-us/articles/34305040047639-Midland-75-785-CB-Radio-Owner-s-Manual"
+private const val MOBILE_CB_WHIP_SIRIO = "https://www.sirioantenne.it/en/products/hf/turbo-blue-line-series"
+private const val CB_BASE_FIVE_EIGHTHS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Monopole_antenna"
+private const val CB_BASE_FIVE_EIGHTHS_SIRIO = "https://www.sirioantenne.it/en/products/hf/sirio-827"
 private const val AXIAL_HELIX_KRAUS = "https://astro.abhinav.ac.in/Literature/Antennae/Kraus_Helix_Idea.pdf"
 private const val AXIAL_HELIX_CEBIK = "https://antenna2.github.io/cebik/content/ao/ao15.html"
 
@@ -252,6 +296,7 @@ private const val ZL_SPECIAL_PRICHARD = "https://worldradiohistory.com/UK/Short-
 private const val W8JK_WIKIPEDIA = "https://en.wikipedia.org/wiki/John_D._Kraus"
 private const val W8JK_QST = "https://www.worldradiohistory.com/INTERNATIONAL/QST/QST-1938-01.pdf#page=23"
 private const val STERBA_CURTAIN_WIKIPEDIA = "https://en.wikipedia.org/wiki/Sterba_antenna"
+private const val W1HBQ_WIKIPEDIA = "https://en.wikipedia.org/wiki/Curtain_array"
 private const val STERBA_CURTAIN_PATENT = "https://patents.google.com/patent/US1885151A/en"
 private const val STERBA_CURTAIN_CEBIK = "https://www.antentop.org/w4rnl.001/amod8.html"
 private const val FOUR_BAY_VHF_ARRAY_WIKIPEDIA = "https://en.wikipedia.org/wiki/Antenna_array#Principle"
@@ -290,6 +335,8 @@ private const val DDRR_PATENT = "https://patents.google.com/patent/US3151328A/en
 private const val HALF_WAVE_DDRR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Ground_plane"
 private const val HALF_WAVE_DDRR_HORN = "https://electronicsandbooks.com/edt/manual/Articles/Antennas%20Homemade/The_half_wave_DDRR_antenna_1967.pdf#page=4"
 private const val VERTICAL_COLLINEAR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Collinear_antenna_array"
+private const val RINGO_RANGER_MANUAL = "https://rigpix.com/antennas/cushcraft_arx-series_manual.pdf"
+private const val ISOPOLE_MANUAL = "https://www.qsl.net/bandasaltas/files/Isopole%20AEA.pdf"
 private const val FIVE_EIGHTHS_CEBIK = "https://antenna2.github.io/cebik/content/gp/58-2.html"
 private const val CONTOUR_SLOT_PATENT = "https://patents.google.com/patent/US2755465A/en"
 private const val CYLINDRICAL_SLOT_PATENT = "https://patents.google.com/patent/US2799017A/en"
@@ -313,30 +360,783 @@ private const val PAIRED_HELIX_BROADCAST = "https://www.worldradiohistory.com/Ar
 
 private const val OK1DE_ORIGINAL = "https://www.ok2kkw.com/next/ok1de_1962.htm"
 
+private const val PARABOLIC_ANTENNA_WIKIPEDIA = "https://en.wikipedia.org/wiki/Parabolic_antenna"
+private const val SATELLITE_DISH_EUMETSAT = "https://resources.eumetrain.org/data/7/727/MTG-EW/LectureSlides/MTG_Data%20Access_EUMETrain.pdf#page=14"
+private const val PRIME_FOCUS_JONSA = "https://www.jonsa.com.tw/prime-antenna-solutions"
+
+private const val OFFSET_DISH_WIKIPEDIA = "https://en.wikipedia.org/wiki/Offset_dish_antenna"
+private const val OFFSET_DISH_KATHREIN = "https://www.kathrein-ds.com/en/produkt/cas-80/"
+
+private const val CASSEGRAIN_WIKIPEDIA = "https://en.wikipedia.org/wiki/Cassegrain_antenna"
+private const val CASSEGRAIN_NASA = "https://ntrs.nasa.gov/api/citations/19700023213/downloads/19700023213.pdf#page=51"
+private const val CASSEGRAIN_NRAO = "https://library.nrao.edu/public/memos/vla/misc/VLAU_20.pdf#page=26"
+private const val CASSEGRAIN_ESA = "https://cesar.esa.int/index.php?LookingFor=8&Section=Observatories_Radio_Telescope"
+
+private const val GREGORIAN_WIKIPEDIA = "https://en.wikipedia.org/wiki/Gregorian_telescope"
+private const val GREGORIAN_NASA = "https://ntrs.nasa.gov/api/citations/19740000041/downloads/19740000041.pdf?attachment=true#page=2"
+private const val GREGORIAN_PHOTOS = "https://www.mpifr-bonn.mpg.de/412820/eric_kreindl"
+private const val GREGORIAN_MIRRORS = "https://eff100mwiki.mpifr-bonn.mpg.de/doku.php?id=information_for_astronomers%3Auser_guide%3Aantenna"
+private const val GREGORIAN_RECEIVERS = "https://eff100mwiki.mpifr-bonn.mpg.de/doku.php?id=information_for_astronomers%3Arx_list"
+
+private const val OFFSET_CASSEGRAIN_VLBA_REPORT = "https://library.nrao.edu/public/memos/vlba/tech/VLBATR_15A.pdf#page=12"
+private const val OFFSET_CASSEGRAIN_VLBA_PHOTOS = "https://www.vlba.nrao.edu/antennatour/dish.shtml"
+private const val OFFSET_CASSEGRAIN_VLBA_FEEDS = "https://www.vlba.nrao.edu/antennatour/feedmount.shtml"
+private const val OFFSET_CASSEGRAIN_VLBA_SIGNAL_PATH = "https://science.nrao.edu/facilities/vlba/docs/manuals/oss2019B/sig-proc/signal-path"
+
+private const val GREEN_BANK_WIKIPEDIA = "https://en.wikipedia.org/wiki/Green_Bank_Telescope"
+private const val GREEN_BANK_GUIDE = "https://greenbankobservatory.org/wp-content/uploads/2017/06/GBTog.pdf#page=25"
+private const val GREEN_BANK_SPECIFICATION = "https://greenbankobservatory.org/about/telescopes/gbt/"
+private const val GREEN_BANK_RECEIVERS = "https://greenbankobservatory.org/portal/gbt/instruments/"
+private const val GREEN_BANK_PHOTO = "https://commons.wikimedia.org/wiki/File:Green_Bank_Telescope_-_Gregorian_focus_operation.jpg"
+
+private const val FLAT_SATELLITE_PANEL_WIKIPEDIA = "https://en.wikipedia.org/wiki/Patch_antenna"
+private const val FLAT_SATELLITE_PANEL_KATHREIN = "https://www.kathrein-ds.com/en/produkt/bas-65/"
+private const val FLAT_SATELLITE_PANEL_SUBARRAY = "https://stars.library.ucf.edu/facultybib1990/2081/"
+private const val FLAT_SATELLITE_PANEL_PATENT = "https://data.epo.org/publication-server/rest/v1.2/patents/EP0266925NWA1/document.pdf#page=2"
+
+private const val BROADCAST_MAST_RADIATOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Blaw-Knox_tower"
+private const val BROADCAST_MAST_RADIATOR_REGISTER = "https://npgallery.nps.gov/GetAsset/0c62fb27-6072-41e0-9a67-dc92e44e3151#page=7"
+private const val BROADCAST_MAST_RADIATOR_WSM = "https://wsmradio.com/about/"
+private const val BROADCAST_MAST_RADIATOR_PHOTO = "https://commons.wikimedia.org/wiki/File:WSM_tower_2002-03-05.jpg"
+
+private const val FRANKLIN_BROADCAST_MAST_WIKIPEDIA = "https://en.wikipedia.org/wiki/Mast_radiator"
+private const val FRANKLIN_BROADCAST_MAST_BBC = "https://downloads.bbc.co.uk/rd/pubs/reports/1970-20.pdf#page=8"
+private const val FRANKLIN_BROADCAST_MAST_BROADCASTING = "https://www.worldradiohistory.com/Archive-BC/BC-1948/1948-06-14-BC.pdf#page=84"
+private const val FRANKLIN_BROADCAST_MAST_ARCHIVE = "https://www.oldradio.com/archives/stations/ccs/kfbkpix.htm"
+private const val FRANKLIN_BROADCAST_MAST_VISIT = "https://www.fybush.com/sites/2005/site-051028.html"
+private const val FRANKLIN_BROADCAST_MAST_STATION = "https://www.iheart.com/live/newsradio-931-1530-kfbk-217/"
+
+private const val TWO_TOWER_MEDIUM_WAVE_ARRAY_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val TWO_TOWER_MEDIUM_WAVE_ARRAY_WILMOTTE = "https://www.worldradiohistory.com/Archive-Radio-Engineering/30s/1934/Radio-Engineering-1934-06.pdf#page=14"
+private const val TWO_TOWER_MEDIUM_WAVE_ARRAY_HISTORY = "https://www.worldradiohistory.com/Archive-All-BC-Engineering/Radio-Guide/2003/Radio-Guide-2003-05.pdf#page=4"
+private const val TWO_TOWER_MEDIUM_WAVE_ARRAY_ERI = "https://eriinc.com/wdae-am-620-tampa-st-petersburg-the-first-directional-am-array/"
+private const val TWO_TOWER_MEDIUM_WAVE_ARRAY_PHOTO = "https://www.fybush.com/sites/2011/site-111014.html"
+
+private const val HF_FAN_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Shortwave_broadband_antenna"
+private const val HF_FAN_DIPOLE_DK7ZB = "https://www.qsl.net/dk7zb/Wire-Antennas/fandipoles.htm"
+private const val HF_FAN_DIPOLE_JOTA = "https://www.scout.or.jp/wp-content/uploads/2025/05/2024-Jota-Joti-Manual-for-amateur-radio-activity-ENG.pdf#page=52"
+
+private const val HF_QUADRANT_WIKIPEDIA = "https://en.wikipedia.org/wiki/Cage_aerial"
+private const val HF_QUADRANT_WELLS = "https://www.blunham.com/Radar/SignalsMuseum/PDFs/Aerials/TheQuadrantAerial.pdf#page=2"
+private const val HF_QUADRANT_MOOSBRUNN = "https://commons.wikimedia.org/wiki/File:Moosbrunn_Quadrantantennen.JPG"
+private const val HF_QUADRANT_BEAUMONT = "https://www.mwrs.org.au/wp-content/uploads/2016/05/014_Quadrant_Aerial_v3.pdf"
+private const val HF_QUADRANT_HQ = "https://www.antenna.be/hq.html"
+
+private const val HF_CURTAIN_HRS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Curtain_array"
+private const val HF_CURTAIN_HRS_ITU = "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1698-0-200502-S%21%21PDF-E.pdf#page=39"
+private const val HF_CURTAIN_HRS_APC = "https://www.antenna.be/ant-hr445.html"
+private const val HF_CURTAIN_HRS_MOOSBRUNN = "https://commons.wikimedia.org/wiki/File:Moosbrunn_Doppelwandantenne_300kW.JPG"
+private const val HF_CURTAIN_HRS_BBC = "https://www.worldradiohistory.com/UK/BBC/BBC-Books/50%20Years%20of%20Transmitting%20at%20BBC%20Wooferton%201943-1993.pdf#page=8"
+
+private const val VHF_FOUR_DIPOLE_PANEL_WIKIPEDIA = "https://en.wikipedia.org/wiki/Reflective_array_antenna"
+private const val VHF_FOUR_DIPOLE_PANEL_MARCONI = "https://themarconifamily.pbworks.com/w/file/fetch/108778783/1968%20Section%20D%20-%20Broadcasting%20Transmitter%20equipment%20-%20Part%202.pdf#page=20"
+private const val VHF_FOUR_DIPOLE_PANEL_BELCO = "https://belcoproducts.com/antenna-pdf/BAN010A_r01.pdf#page=1"
+private const val VHF_FOUR_DIPOLE_PANEL_ITU = "https://www.itu.int/dms_pubrec/itu-r/rec/bs/r-rec-bs.1195-1-201301-i%21%21pdf-e.pdf#page=15"
+
+private const val VHF_UHF_EIGHT_DIPOLE_PANEL_WIKIPEDIA = "https://en.wikipedia.org/wiki/Reflective_array_antenna"
+private const val VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO = "https://www.belcoproducts.com/prodotti/wp-content/uploads/BAN02.pdf"
+private const val VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO_PAGE = "https://www.belcoproducts.com/prodotti/prodotto/02/"
+private const val VHF_UHF_EIGHT_DIPOLE_PANEL_MARCONI = "https://themarconifamily.pbworks.com/w/file/fetch/108778783/1968%20Section%20D%20-%20Broadcasting%20Transmitter%20equipment%20-%20Part%202.pdf#page=22"
+private const val VHF_UHF_EIGHT_DIPOLE_PANEL_ITU = "https://www.itu.int/dms_pubrec/itu-r/rec/bs/r-rec-bs.1195-1-201301-i%21%21pdf-e.pdf#page=15"
+
+private const val UHF_FOUR_FACE_BROADCAST_ARRAY_WIKIPEDIA = "https://en.wikipedia.org/wiki/Phased_array"
+private const val UHF_FOUR_FACE_BROADCAST_ARRAY_KATHREIN = "https://www.kathrein-bca.com/files/vorstellung-neues-uhf-antennenfeld-fuer-stahltraeger-en-09-2023.pdf"
+private const val UHF_FOUR_FACE_BROADCAST_ARRAY_MARCONI = "https://themarconifamily.pbworks.com/w/file/fetch/108778783/1968%20Section%20D%20-%20Broadcasting%20Transmitter%20equipment%20-%20Part%202.pdf#page=22"
+private const val UHF_FOUR_FACE_BROADCAST_ARRAY_BBC = "https://themarconifamily.pbworks.com/w/file/fetch/123803745/Marconi%20News%20No.9%20June%201968.pdf#page=3"
+
+private const val HORN_REFLECTOR_RELAY_WIKIPEDIA = "https://en.wikipedia.org/wiki/Horn_antenna#Horn-reflector_antenna"
+private const val HORN_REFLECTOR_RELAY_BELL = "https://vintage-phones.com/phonefiles/Bell%20System%20Practices%20000-000-000%20to%20%20500-000-000/402-421-201_I5.pdf#page=3"
+private const val HORN_REFLECTOR_RELAY_PHOTO = "https://commons.wikimedia.org/wiki/File:Hogg_horn_antennas.jpg"
+private const val HORN_REFLECTOR_RELAY_LABS = "https://www.nokia.com/bell-labs/publications-and-media/publications/horn-reflector-antenna-eliminating-weather-cover-reflections/"
+
+private const val PASSIVE_MICROWAVE_REFLECTOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Passive_repeater"
+private const val PASSIVE_MICROWAVE_REFLECTOR_NTIA = "https://its.ntia.gov/publications/download/13-489.pdf#page=71"
+private const val PASSIVE_MICROWAVE_REFLECTOR_MICROFLECT = "https://www.gbppr.net/splat/Passive-Repeater-Engineering.pdf"
+private const val PASSIVE_MICROWAVE_REFLECTOR_KTOO = "https://www.ktoo.org/2017/06/02/mount-juneau-billboard-used-sending-microwave-signals/"
+
+private const val MOBILE_UHF_COLLINEAR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Collinear_antenna_array"
+private const val MOBILE_UHF_COLLINEAR_PCTEL = "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7160/PCTEL2010MobileAntennas.pdf#page=29"
+private const val MOBILE_UHF_COLLINEAR_DPD = "https://dpdproductions.com/products/custom-400-mhz-double-5-8-wave-mobile-antenna"
+
+private const val MARINE_HF_WHIP_WIKIPEDIA = "https://en.wikipedia.org/wiki/Maritime_mobile_amateur_radio"
+private const val MARINE_HF_WHIP_BANTEN = "https://www.banten.it/en/hfssb/206-800-navy-2p.html"
+private const val MARINE_HF_WHIP_ICOM = "https://www.icomamerica.com/lineup/options/AT-140/"
+private const val MARINE_HF_WHIP_MANUAL = "https://www.fujiyachts.net/manuals/Icom%20AT-140.pdf#page=4"
+
+private const val MARINE_CROSSED_LOOP_DF_WIKIPEDIA = "https://en.wikipedia.org/wiki/Bellini%E2%80%93Tosi_direction_finder"
+private const val MARINE_CROSSED_LOOP_DF_MARCONI = "https://www.invaluable.com/auction-lot/marconi-goniometer-radio-antenna-extremely-rare-m-372-c-c4341999f8"
+private const val MARINE_CROSSED_LOOP_DF_IALA = "https://www.iala.int/wiki/dictionary/index.php/Bellini-Tosi_direction_finder"
+private const val MARINE_CROSSED_LOOP_DF_NAVIGATION = "https://api.pageplace.de/preview/DT0400.9781134963102_A23794260/preview-9781134963102_A23794260.pdf#page=43"
+private const val MARINE_CROSSED_LOOP_DF_JAPAN = "https://bunka.nii.ac.jp/heritages/detail/212115"
+
+private const val ADCOCK_H_DIRECTION_FINDER_WIKIPEDIA = "https://en.wikipedia.org/wiki/Adcock_antenna"
+private const val ADCOCK_H_DIRECTION_FINDER_PATENT = "https://patents.google.com/patent/US4636796A/en"
+private const val ADCOCK_H_DIRECTION_FINDER_AN006 = "https://www.rdfproducts.com/an006_apl_01.pdf#page=9"
+private const val ADCOCK_H_DIRECTION_FINDER_RDF = "https://rdfproducts.com/dfa-1333b1.htm"
+
+private const val DOPPLER_DF_ARRAY_WIKIPEDIA = "https://en.wikipedia.org/wiki/Doppler_radio_direction_finding"
+private const val DOPPLER_DF_ARRAY_AVITEC = "https://ejournals.itda.ac.id/index.php/avitec/article/download/4018/pdf#page=4"
+private const val DOPPLER_DF_ARRAY_MODELS = "https://dopsys.com/direction-finding-products/direction-finder-components/"
+private const val DOPPLER_DF_ARRAY_SUMMING = "https://dopsys.com/smooth-summing-results-in-excellent-df-sensitvity/"
+
+private const val GPS_L1_QUADRIFILAR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Helical_antenna"
+private const val GPS_L1_QUADRIFILAR_RADIX = "https://radix2tech.com/blog/gps-quadrifilar-helix-model/"
+private const val GPS_L1_QUADRIFILAR_QUECTEL = "https://quectel.com/content/uploads/2024/04/Quectel_GNSS_Antenna_Application_Note_V1.0.pdf#page=18"
+private const val GPS_L1_QUADRIFILAR_ESA = "https://gssc.esa.int/navipedia/index.php/GPS_General_Introduction"
+private const val GPS_L1_QUADRIFILAR_JOTRON = "https://www.jotron.com/Downloads/maritime/historic-products/Manual-Operator-and-Installation-UAIS-TR2500.pdf#page=72"
+private const val GPS_L1_QUADRIFILAR_KENT = "https://kar.kent.ac.uk/35690/"
+
+private const val AIRCRAFT_VHF_COM_BLADE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Monopole_antenna"
+private const val AIRCRAFT_VHF_COM_BLADE_COMANT = "https://www.dallasavionics.com/comant/ci119.pdf"
+private const val AIRCRAFT_VHF_COM_BLADE_FAA_HANDBOOK = "https://www.faa.gov/sites/faa.gov/files/pilots/FAA-H-8083-15B.pdf#page=53"
+private const val AIRCRAFT_VHF_COM_BLADE_FAA_AC = "https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.information/documentID/1045438"
+
+private const val AIRCRAFT_VOR_LOC_WIKIPEDIA = "https://en.wikipedia.org/wiki/VHF_omnidirectional_range"
+private const val AIRCRAFT_VOR_LOC_COMANT = "https://www.aircraftspruce.com/catalog/pdf/11-06803dims.pdf"
+private const val AIRCRAFT_VOR_LOC_CSOBEECH = "https://www.csobeech.com/nav-blades.html"
+private const val AIRCRAFT_VOR_LOC_FAA = "https://www.faa.gov/air_traffic/publications/ATpubs/AIM_html/chap1_section_1.html"
+
+private const val AIRCRAFT_ILS_MARKER_WIKIPEDIA = "https://en.wikipedia.org/wiki/Marker_beacon"
+private const val AIRCRAFT_ILS_MARKER_CATALOG = "https://www.euroga.org/system/1/user_files/files/000/044/333/44333/98b913962/original/General_Aviation_Antennas_Catalog.pdf#page=130"
+private const val AIRCRAFT_ILS_MARKER_DRAWING = "https://edmo-sf.s3.amazonaws.com/docs/default-source/documentation/ci-118-1-product-drawing.pdf"
+private const val AIRCRAFT_ILS_MARKER_FAA = "https://www.faa.gov/air_traffic/publications/ATpubs/AIM_html/chap1_section_1.html"
+
+private const val AIRCRAFT_ILS_GLIDE_SLOPE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Instrument_landing_system"
+private const val AIRCRAFT_ILS_GLIDE_SLOPE_CATALOG = "https://www.sensorantennas.com/wp-content/uploads/2024/07/S41422-6.pdf#page=1"
+private const val AIRCRAFT_ILS_GLIDE_SLOPE_FAA = "https://www.faa.gov/air_traffic/publications/ATpubs/AIM_html/chap1_section_1.html"
+private const val AIRCRAFT_ILS_GLIDE_SLOPE_INSTALLATION = "https://upcommons.upc.edu/server/api/core/bitstreams/b066cc1b-d05c-464d-8619-8dfa5322b11d/content#page=50"
+
+private const val AIRCRAFT_DME_BLADE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Distance_measuring_equipment"
+private const val AIRCRAFT_DME_BLADE_CATALOG = "https://kadexaero.com/wp-content/uploads/KADEX-Comant-CI-105-DME-Transponder-1.pdf#page=1"
+private const val AIRCRAFT_DME_BLADE_DRAWING = "https://edmo-assets.s3.us-west-2.amazonaws.com/products/documents/ci-105/ci-105-product-drawing-320f0fd42e8e.pdf"
+private const val AIRCRAFT_DME_BLADE_FAA = "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gbng/lpdme"
+
+private const val AIRCRAFT_SSR_TRANSPONDER_ROD_WIKIPEDIA = "https://en.wikipedia.org/wiki/Secondary_surveillance_radar"
+private const val AIRCRAFT_SSR_TRANSPONDER_ROD_CATALOG = "https://www.rami.com/product/transponder_av-22/"
+private const val AIRCRAFT_SSR_TRANSPONDER_ROD_DRAWING = "https://www.rami.com/wp-content/uploads/2020/03/NEW-27-3414-1-AV-22-INSTALLATION-INSTRUCTION-Rev-E.pdf"
+private const val AIRCRAFT_SSR_TRANSPONDER_ROD_FAA = "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-114B.pdf#page=55"
+
+private const val AIRCRAFT_SSR_ANNULAR_SLOT_WIKIPEDIA = "https://de.wikipedia.org/wiki/Ringschlitzantenne"
+private const val AIRCRAFT_SSR_ANNULAR_SLOT_CATALOG = "https://ntrs.nasa.gov/citations/19740002896"
+private const val AIRCRAFT_SSR_ANNULAR_SLOT_DRAWING = "https://patents.google.com/patent/US2931036A/en"
+private const val AIRCRAFT_SSR_ANNULAR_SLOT_FAA = "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-114B.pdf#page=55"
+
+private const val AIRCRAFT_COMBINED_COM_VOR_WIKIPEDIA = "https://en.wikipedia.org/wiki/VHF_omnidirectional_range"
+private const val AIRCRAFT_COMBINED_COM_VOR_CATALOG = "https://www.faa.gov/documentlibrary/media/advisory_circular/ac%2043.13-2b.pdf#page=32"
+private const val AIRCRAFT_COMBINED_COM_VOR_DRAWING = "https://device.report/m/2c7fafcbc46d72c0a2e70ffe84b1e8919f69008dbd7cc63edd52d3084e9a2c5c"
+private const val AIRCRAFT_COMBINED_COM_VOR_FAA = "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf#page=53"
+
+private const val AIRCRAFT_HF_WIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Random_wire_antenna"
+private const val AIRCRAFT_HF_WIRE_CATALOG = "https://www.faa.gov/documentlibrary/media/advisory_circular/ac_65-15a.pdf#page=535"
+private const val AIRCRAFT_HF_WIRE_DRAWING = "https://daytongranger.com/app/uploads/2022/01/45ARM300-141.pdf#page=1"
+private const val AIRCRAFT_HF_WIRE_FAA = "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Attachment+8+-+N256TA+FAA+Records+%28FINAL%29_Redacted-Rel.pdf&ID=9964756#page=28"
+
+private const val AIRCRAFT_ADF_CROSSED_LOOP_WIKIPEDIA = "https://en.wikipedia.org/wiki/Non-directional_beacon"
+private const val AIRCRAFT_ADF_CROSSED_LOOP_CATALOG = "https://www.faa.gov/sites/faa.gov/files/2022-06/amt_airframe_hb_vol_2.pdf#page=157"
+private const val AIRCRAFT_ADF_CROSSED_LOOP_DRAWING = "https://patents.google.com/patent/GB1511126A/en"
+private const val AIRCRAFT_ADF_CROSSED_LOOP_FAA = "https://opendevices.ru/wp-content/uploads/2025/02/king-kr-87-maintenance-pdf-free.pdf#page=24"
+private const val AIRCRAFT_ADF_CROSSED_LOOP_SPECIFICATION = "https://www.seaerospace.com/sales/product/bendixking/ka-44b/071-1234-00"
+
+private const val AIRCRAFT_VHF_COM_SLOT_WIKIPEDIA = "https://en.wikipedia.org/wiki/Slot_antenna"
+private const val AIRCRAFT_VHF_COM_SLOT_CATALOG = "https://www.scipedia.com/public/Lansink-Rotgerink_et_al_2020a"
+private const val AIRCRAFT_VHF_COM_SLOT_DRAWING = "https://www.acasias-project.eu/files/D1.1%20%20Requirements%20and%20specification%20document.pdf#page=76"
+private const val AIRCRAFT_VHF_COM_SLOT_FAA = "https://congress.cimne.com/emus2019/frontal/doc/EbookEMuS2019.pdf#page=111"
+
+private const val AIRCRAFT_OMEGA_VLF_WHIP_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omega_(navigation_system)"
+private const val AIRCRAFT_OMEGA_VLF_WHIP_CATALOG = "https://ntrs.nasa.gov/api/citations/19770025455/downloads/19770025455.pdf?attachment=true#page=7"
+private const val AIRCRAFT_OMEGA_VLF_WHIP_DRAWING = "https://openairdocs.org/ac/20-101"
+private const val AIRCRAFT_OMEGA_VLF_WHIP_FAA = "https://www.govinfo.gov/content/pkg/FR-2008-08-08/pdf/E8-18133.pdf#page=1"
+
+private const val AIRCRAFT_LORAN_A_TAIL_CAP_WIKIPEDIA = "https://en.wikipedia.org/wiki/LORAN"
+private const val AIRCRAFT_LORAN_A_TAIL_CAP_CATALOG = "https://www.worldradiohistory.com/Archive-IRE/50s/IRE-1955-05.pdf#page=103"
+private const val AIRCRAFT_LORAN_A_TAIL_CAP_DRAWING = "https://www.worldradiohistory.com/Archive-Electronics/50s/Electronics-1954-03.pdf#page=150"
+private const val AIRCRAFT_LORAN_A_TAIL_CAP_FAA = "https://commons.wikimedia.org/wiki/File:Douglas_DC-6B,_Eastern_Air_Lines_JP7765773.jpg"
+
+private const val AIRCRAFT_OMEGA_WING_LOOPS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omega_%28navigation_system%29"
+private const val AIRCRAFT_OMEGA_WING_LOOPS_CATALOG = "https://patents.google.com/patent/GB2024522A/en"
+private const val AIRCRAFT_OMEGA_WING_LOOPS_DRAWING = "https://www.itu.int/dms_pubrec/itu-r/rec/tf/R-REC-TF.768-3-199706-S%21%21PDF-E.pdf#page=22"
+private const val AIRCRAFT_OMEGA_WING_LOOPS_FAA = "https://sova.si.edu/record/nasm.2017.0038"
+private const val AIRCRAFT_OMEGA_WING_LOOPS_PATENT = "https://patents.google.com/patent/US4332032"
+
+private const val AIRCRAFT_LORAN_A_TRAILING_WIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/LORAN"
+private const val AIRCRAFT_LORAN_A_TRAILING_WIRE_MIT = "https://www.loran-history.info/research/loran_a/referencess/mit_volume_iv_loran.pdf#page=359"
+private const val AIRCRAFT_LORAN_A_TRAILING_WIRE_RECEIVER_MANUAL = "https://www.blunham.com/Radar/SignalsMuseum/PDFs/Navigation/LoranAPN4.pdf#page=63"
+private const val AIRCRAFT_LORAN_A_TRAILING_WIRE_REEL_MANUAL = "https://radionerds.com/images/e/e9/Reels_RL-41%2C_RL-42_and_Reel_Cont_Box_BC-461.pdf#page=20"
+private const val AIRCRAFT_LORAN_A_TRAILING_WIRE_INSTALLATION_PHOTO = "https://aafradio.org/docs/B-24D_Radio_Service_%26_Instruction_Manual.pdf#page=58"
+
+private const val AIRCRAFT_HF_PROBE_747_WIKIPEDIA = "https://en.wikipedia.org/wiki/Skywave"
+private const val AIRCRAFT_HF_PROBE_747_TRAINING_MANUAL = "https://shashibgroup.org/elearning/PDF/General-Books/170017389-Module-13-aircraft-Aerodynamics-Structures-and-System.pdf#page=186"
+private const val AIRCRAFT_HF_PROBE_747_ARCHIVE = "https://www.worldradiohistory.com/Archive-Electronic-Design/1969/Electronic-Design-V17-N15-1969-0719.pdf#page=36"
+private const val AIRCRAFT_HF_PROBE_747_INSTALLATION_PHOTO = "https://www.aircraftrecognitionguide.com/boeing-747"
+private const val AIRCRAFT_HF_PROBE_747_RETROFIT = "https://www.asbavionics.com/downloads/747%20HF%20Shunt%20Flyer%2010-07-2013.pdf#page=1"
+
+private const val AIRCRAFT_HF_TAILCONE_DC9_WIKIPEDIA = "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80"
+private const val AIRCRAFT_HF_TAILCONE_DC9_CONFIGURATION_GUIDE = "https://static.bslabs.net/super80/DC-9%20Super%2080%20Configuration%20Guide.pdf#page=42"
+private const val AIRCRAFT_HF_TAILCONE_DC9_TRAINING_MANUAL = "https://shashibgroup.org/elearning/PDF/General-Books/170017389-Module-13-aircraft-Aerodynamics-Structures-and-System.pdf#page=186"
+private const val AIRCRAFT_HF_TAILCONE_DC9_COLLINS_CATALOG = "https://www.worldradiohistory.com/Archive-Catalogs/Collins/Collins-Communications-Equipment-1964-1965.pdf#page=47"
+private const val AIRCRAFT_HF_TAILCONE_DC9_INSTALLATION_PHOTO = "https://www.aircraftrecognitionguide.com/douglas-dc-9-mcdonnell-douglas-md-80-md-90"
+private const val AIRCRAFT_HF_TAILCONE_DC9_FAA = "https://upload.wikimedia.org/wikipedia/commons/b/b4/Federal_Register_1969-12-31-_Vol_34_Iss_249_%28IA_sim_federal-register-find_1969-12-31_34_249%29.pdf#page=43"
+
+private const val AIRCRAFT_HF_FIN_A330_WIKIPEDIA = "https://en.wikipedia.org/wiki/Airbus_A330"
+private const val AIRCRAFT_HF_FIN_A330_AIRBUS = "https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330_20251201.pdf#page=192"
+private const val AIRCRAFT_HF_FIN_A330_BEA = "https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601.en/pdf/f-cp090601.en.pdf#page=36"
+private const val AIRCRAFT_HF_FIN_A330_ATA_23 = "https://www.scribd.com/document/811816083/23-COMMUNICATIONS"
+private const val AIRCRAFT_HF_FIN_A330_PA0SNY = "https://www.qsl.net/pa0sny/SNY-AM%20A330%20details.html"
+private const val AIRCRAFT_HF_FIN_A330_ATA_55 = "https://lae.life/wp-content/uploads/2024/03/ATA-51-57.pdf#page=55"
+
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_WIKIPEDIA = "https://en.wikipedia.org/wiki/Radar_altimeter"
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000E_MANUAL = "https://fccid.io/m/5ca5907f12fa3c56e64f8929de9d24e5b5ffaeb834757609488fd9d791204633.pdf#page=17"
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000_MANUAL = "https://studylib.net/doc/25346723/ra4500-installation-manual-rev-j"
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_SENSOR_SYSTEMS = "https://www.sensorantennas.com/product/altimeter-antenna-10/"
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_INSTALLATION_PHOTO = "https://www.seaerospace.com/sales/product/FreeFlight/9-1203-115-00/9-1203-115-00"
+private const val AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_NTIA = "https://www.ntia.doc.gov/files/ntia/publications/compendium/4200.00-4400.00_01MAR14.pdf#page=1"
+
+private const val AIRCRAFT_WEATHER_RADAR_GWX75_WIKIPEDIA = "https://en.wikipedia.org/wiki/Weather_radar#Avionics_weather_radar"
+private const val AIRCRAFT_WEATHER_RADAR_GWX75_TEXTRON_MANUAL = "https://static.garmin.com/pumac/190-02128-05_03.pdf#page=18"
+private const val AIRCRAFT_WEATHER_RADAR_GWX75_GARMIN_CATALOG = "https://www8.garmin.com/aviation/brochures/gen_aviation_solutions.pdf#page=19"
+private const val AIRCRAFT_WEATHER_RADAR_GWX75_INSTALLATION_MANUAL = "https://www.scribd.com/document/669568963/GWX-75-Processor-Installation-Manual"
+private const val AIRCRAFT_WEATHER_RADAR_GWX75_PHENOM_MANUAL = "https://manualzz.com/doc/o/1me7pn/garmin-embraer-prodigy-100-nxi-maintenance-manual-control-and-operation"
+
+private const val AIRCRAFT_TCAS_ANT67A_WIKIPEDIA = "https://en.wikipedia.org/wiki/Traffic_collision_avoidance_system"
+private const val AIRCRAFT_TCAS_ANT67A_HONEYWELL_INSTALL = "https://studylib.net/doc/27986936/470299235-ticas-67a-instalation"
+private const val AIRCRAFT_TCAS_ANT67A_HONEYWELL_GUIDE = "https://drabpol.pl/wp-content/uploads/drabpol-honeywell-pilots-guide-acas-II-cas-67a-rev-7.pdf#page=5"
+private const val AIRCRAFT_TCAS_ANT67A_FAA_GUIDE = "https://www.faa.gov/documentLibrary/media/Advisory_Circular/TCAS%20II%20V7.1%20Intro%20booklet.pdf#page=12"
+private const val AIRCRAFT_TCAS_ANT67A_COLLINS_STC = "https://prd-sc102-cdn.rtx.com/collinsaerospace/-/media/ca/product-assets/marketing/s/stcs/be-stcs/stc-st03269at-j3132.pdf?hash=3E617701244FA148CEC82D1488B6C50E&rev=523fa087e2974e8a8442f3e7a481a406&rid=bf1e2c065ad246dd95d80f1bbfd8be0a#page=1"
+
+private const val AIRCRAFT_ELT_ARTEX_110773_WIKIPEDIA = "https://en.wikipedia.org/wiki/Emergency_position-indicating_radio_beacon"
+private const val AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_MANUAL = "https://www.acrartex.com/wp-content/uploads/downloads/1861/ELT_345_Manual_Y1-03-0282P.pdf#page=43"
+private const val AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_PRODUCT = "https://www.acrartex.com/products/elt-345-transmitter/"
+private const val AIRCRAFT_ELT_ARTEX_110773_NOAA_SARSAT = "https://www.sarsat.noaa.gov/emergency-406-beacons/"
+private const val AIRCRAFT_ELT_ARTEX_110773_FAA_AIP = "https://www.faa.gov/air_traffic/publications/atpubs/aIP_html/part1_gen_section_3.6.html"
+private const val AIRCRAFT_ELT_ARTEX_110773_PHOTO = "https://www.ebay.com/itm/196914453833"
+
+private const val AIRCRAFT_IRIDIUM_COMANT_CI490_WIKIPEDIA = "https://en.wikipedia.org/wiki/Iridium_satellite_constellation"
+private const val AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_DRAWING = "https://cdn.flightcell.com/drawings/antennas/DRW_ANP_010_FlightcellComantIridiumAntenna_1.0.pdf"
+private const val AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_MANUAL = "https://cdn.flightcell.com/manuals/iridium-standalone-modem/117-00020%2BRev%2B4.0%2BMOP_00010%2BInstallation%2BManual%2BReleased.pdf#page=6"
+private const val AIRCRAFT_IRIDIUM_COMANT_CI490_COMANT_DATASHEET = "https://www.dallasavionics.com/comant/ci490-490.pdf#page=1"
+
+private const val AIRCRAFT_GPS_GARMIN_GA35_WIKIPEDIA = "https://en.wikipedia.org/wiki/Wide_Area_Augmentation_System"
+private const val AIRCRAFT_GPS_GARMIN_GA35_GARMIN_DRAWING = "https://static.garmin.com/pumac/190-00848-00_f.pdf#page=14"
+private const val AIRCRAFT_GPS_GARMIN_GA35_GARMIN_MANUAL = "https://static.garmin.com/pumac/190-00848-00_f.pdf#page=10"
+private const val AIRCRAFT_GPS_GARMIN_GA35_FAA_AIM = "https://www.faa.gov/air_traffic/publications/ATpubs/AIM_html/chap1_section_1.html"
+private const val AIRCRAFT_GPS_GARMIN_GA35_PHOTO = "https://www.seaerospace.com/sales/product/Garmin/GA-35/013-00235-00"
+private const val AIRCRAFT_GPS_GARMIN_GA35_GPS_INTERFACE = "https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS-GPS-200N.pdf#page=37"
+
+private const val AIRCRAFT_STORMSCOPE_NY163_WIKIPEDIA = "https://en.wikipedia.org/wiki/Lightning_detector"
+private const val AIRCRAFT_STORMSCOPE_NY163_L3_DRAWING = "https://peter-ftp.co.uk/aviation/L3--im-WX-500-RevE-unlocked.pdf#page=12"
+private const val AIRCRAFT_STORMSCOPE_NY163_L3_USER_GUIDE = "https://www.manualslib.com/manual/3892534/L3-Wx-500.html"
+private const val AIRCRAFT_STORMSCOPE_NY163_L3_MOUNTING = "https://peter-ftp.co.uk/aviation/L3--im-WX-500-RevE-unlocked.pdf#page=25"
+private const val AIRCRAFT_STORMSCOPE_NY163_PHOTO = "https://www.nexairaeroparts.com/products/l3-communications-ny-163-antenna-stormscope-part-number-805-10930-001"
+private const val AIRCRAFT_STORMSCOPE_NY163_WMO = "https://amc.namem.gov.mn/wp-content/uploads/WMO/1.%208_III-2023_en.pdf#page=299"
+
+private const val AIRCRAFT_ADSB_RAMI_AV74_WIKIPEDIA = "https://en.wikipedia.org/wiki/Automatic_Dependent_Surveillance%E2%80%93Broadcast"
+private const val AIRCRAFT_ADSB_RAMI_AV74_RAMI_DATASHEET = "https://www.rami.com/wp-content/uploads/2022/08/SP-AV-74.pdf"
+private const val AIRCRAFT_ADSB_RAMI_AV74_RAMI_INSTALL = "https://www.rami.com/wp-content/uploads/2020/09/AV-74-Install-Instructions-9-2020.pdf"
+private const val AIRCRAFT_ADSB_RAMI_AV74_FAA_AC = "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-114C.pdf#page=6"
+private const val AIRCRAFT_ADSB_RAMI_AV74_PHOTO = "https://www.aeroexpo.online/es/prod/rami/product-176676-27397.html"
+
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_WIKIPEDIA = "https://en.wikipedia.org/wiki/Phased_array"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DRAWING = "https://fccid.io/m/e9ba808ff36eb7940746754d1b2a8028e9da0d3e1488a4020a0a2a743596d508.pdf#page=55"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_BROCHURE = "https://www.honeywellaerospace.com/content/dam/aerobt/en/documents/landing-pages/brochures/N61-1449-000-000-ASPIRE200HELO-bro.pdf#page=5"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DATASHEET = "https://fccid.io/m/aba82024dc7309f7abc8b9566c8d2ea5499296e3aa3c0cad6a90e76f240e7393.pdf#page=1"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_PRODUCT = "https://www.honeywellaerospace.com/us/en/products-and-services/products/cabin-and-cockpit/satellite-communications/antennas-and-diplexers/amt-3800.view-all"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_INMARSAT_NETWORK = "https://developer.inmarsat.com/technology/bgan/"
+
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT700_WIKIPEDIA = "https://en.wikipedia.org/wiki/Helical_antenna"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DRAWING = "https://fccid.io/m/e9ba808ff36eb7940746754d1b2a8028e9da0d3e1488a4020a0a2a743596d508.pdf#page=57"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_BROCHURE = "https://www.honeywellaerospace.com/content/dam/aerobt/en/documents/landing-pages/brochures/N61-1449-000-000-ASPIRE200HELO-bro.pdf#page=5"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DATASHEET = "https://prod-edam.honeywell.com/content/dam/honeywell-edam/aero/en-us/products/cabin-and-cockpit/satellite-communications/antennas-and-diplexers/amt-700-antenna/documents/hon-aero-n61-1625-000-000-amt-700-brochure-en.pdf?download=false#page=1"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_INSTALL = "https://fccid.io/m/e9ba808ff36eb7940746754d1b2a8028e9da0d3e1488a4020a0a2a743596d508.pdf#page=83"
+
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_WIKIPEDIA = "https://en.wikipedia.org/wiki/Phased_array"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DRAWING = "https://fccid.io/m/e9ba808ff36eb7940746754d1b2a8028e9da0d3e1488a4020a0a2a743596d508.pdf#page=51"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_BROCHURE = "https://aerospace.honeywell.com/content/dam/aerobt/en/documents/learn/products/satellite-communications/broucheres/A60-1412-000-006-Aspire200-bro_New.pdf#page=4"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DATASHEET = "https://performanceaccel.honeywell.com/~/media/Brochures/BizAvPlatforms/A60-1264-000-001-AMT1800%20Antenna.ashx#page=2"
+private const val AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_PHOTO = "https://www.honeywellaerospace.com/content/dam/aerobt/en/documents/landing-pages/brochures/N61-1449-000-000-ASPIRE200HELO-bro.pdf#page=5"
+
+private const val AIRCRAFT_SATCOM_SENSOR_S658282101_WIKIPEDIA = "https://en.wikipedia.org/wiki/Circular_polarization"
+private const val AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_DATASHEET = "https://www.sensorantennas.com/wp-content/uploads/2024/07/S65-8282-101.pdf#page=1"
+private const val AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_PRODUCT = "https://www.sensorantennas.com/product/inmarsat-aeroiridium-antenna/"
+private const val AIRCRAFT_SATCOM_SENSOR_S658282101_INMARSAT_APPROVAL = "https://www.inmarsat.com/content/dam/inmarsat/corporate/support/SBB%20Type%20Approvals%20-10%20March%202023.pdf.coredownload.inline.pdf#page=34"
+
+private const val AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_WIKIPEDIA = "https://en.wikipedia.org/wiki/Diplexer"
+private const val AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_MANUAL = "https://fccid.io/m/3a3a959da9f5c42bb3c83f4bd78ac3f0baf916f5cd033588b0bfd3bf9be90149.pdf#page=1"
+private const val AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_DRAWING = "https://fcc.report/FCC-ID/K6KSATCOM5G/7162973.pdf#page=1"
+private const val AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_INMARSAT_APPROVAL = "https://www.inmarsat.com/content/dam/inmarsat/corporate/support/SBB%20Type%20Approvals%20-10%20March%202023.pdf.coredownload.inline.pdf#page=5"
+
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_WIKIPEDIA = "https://en.wikipedia.org/wiki/Patch_antenna"
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_FCC = "https://docs.fcc.gov/public/attachments/DOC-385903A1.pdf#page=20"
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_ASG = "https://asginc.net/wp-content/uploads/2021/03/ST04276AT.pdf#page=1"
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_GPS_WORLD = "https://www.gpsworld.com/wp-content/uploads/2017/02/GPS0217_S001_AntSurvey17_spreads-1.pdf#page=3"
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_SEA = "https://www.seaerospace.com/sales/product/AeroAntenna/AT1621-23/AT1621-23"
+private const val AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_PHOTO = "https://baspartsales.com/products/at1621-23-aeroantenna-technology-dual-antenna"
+
+private const val SATCOM_GPS_AEROANTENNA_AT1621262_WIKIPEDIA = "https://en.wikipedia.org/wiki/Bias_tee"
+private const val SATCOM_GPS_AEROANTENNA_AT1621262_AEROANTENNA_DRAWING = "https://hypertech.co.il/wp-content/uploads/2015/12/AT1621-262.pdf#page=1"
+private const val SATCOM_GPS_AEROANTENNA_AT1621262_APOLLO_PHOTO = "https://www.apollosatellite.com/products/aero-at1621-262-iridium-gps-patch-antenna"
+private const val SATCOM_GPS_AEROANTENNA_AT1621262_HYPERTECH = "https://www.hypertech.co.il/product/gps-antennas/gps-iridium-antennas-aviation-marine-ground/"
+
+private const val SATCOM_IRIDIUM_AEROANTENNA_AT162173_WIKIPEDIA = "https://en.wikipedia.org/wiki/Iridium_satellite_constellation"
+private const val SATCOM_IRIDIUM_AEROANTENNA_AT162173_UNIVERSAT_DATASHEET = "https://universatitalia.it/wp-content/plugins/file-manager-plugin/serve-file.php?file=Iridium+Files%2FCommerciale%2FAccessories%2FIridium+Antennas%2FFixed+Mast+IRIDIUM+U-BOULT+Antenna.pdf#page=1"
+private const val SATCOM_IRIDIUM_AEROANTENNA_AT162173_APOLLO_CATALOG = "https://www.apollosatellite.com/collections/antennas/products/iridium-mast-mount-u-bolt-antenna-at1621-73"
+private const val SATCOM_IRIDIUM_AEROANTENNA_AT162173_SATTRANS_PHOTO = "https://www.mysatphone.com/products/iridium-fixed-mast-antenna-u-bolt"
+
+private const val SATCOM_IRIDIUM_BEAM_RST740_WIKIPEDIA = "https://en.wikipedia.org/wiki/Bias_tee"
+private const val SATCOM_IRIDIUM_BEAM_RST740_BEAM_PRODUCT = "https://beamcommunications.com/products/iridium-beam-active-antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST740_BEAM_INSTALL = "https://www.marinea.fi/files/products/RST740-install.pdf#page=2"
+private const val SATCOM_IRIDIUM_BEAM_RST740_BEAM_DATASHEET = "https://www.marinea.fi/files/products/RST740-Active-Antenna021323500-1537966939.pdf#page=1"
+
+private const val SATCOM_INMARSAT_BEAM_ISD700_WIKIPEDIA = "https://en.wikipedia.org/wiki/Geostationary_orbit"
+private const val SATCOM_INMARSAT_BEAM_ISD700_BEAM_PRODUCT = "https://beamcommunications.com/products/inmarsat-beam-fixed-directional-antenna-passive"
+private const val SATCOM_INMARSAT_BEAM_ISD700_BEAM_INSTALL = "https://www.remotesatellite.com/supportdocs/support/beam/Isat%20Dock%20Fixed%20Passive%20Antenna%20Quick%20Start%20Guide.pdf#page=2"
+private const val SATCOM_INMARSAT_BEAM_ISD700_BEAM_DATASHEET = "https://www.marinea.fi/files/products/ISD700-Directional-Fixed-Antenna080966600-1537880379.pdf#page=1"
+
+private const val SATCOM_INMARSAT_BEAM_ISD710_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_INMARSAT_BEAM_ISD710_BEAM_PRODUCT = "https://beamcommunications.com/products/inmarsat-beam-mast-pole-marine-antenna-active"
+private const val SATCOM_INMARSAT_BEAM_ISD710_BEAM_INSTALL = "https://m-cramer.shop/documents/0371_ISD710_Installation_manual.pdf#page=2"
+private const val SATCOM_INMARSAT_BEAM_ISD710_BEAM_DATASHEET = "https://www.marinea.fi/files/products/ISD2MARINE-Manual-Web.pdf#page=17"
+
+private const val SATCOM_INMARSAT_BEAM_ISD720_WIKIPEDIA = "https://en.wikipedia.org/wiki/Inmarsat"
+private const val SATCOM_INMARSAT_BEAM_ISD720_BEAM_PRODUCT = "https://beamcommunications.com/products/inmarsat-beam-bolt-mount-transport-antenna-active"
+private const val SATCOM_INMARSAT_BEAM_ISD720_BEAM_INSTALL = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-482b0200dc24-USRMAN006302-BOLT-AntennaGuide-web.pdf?v=1792643856#page=2"
+private const val SATCOM_INMARSAT_BEAM_ISD720_BEAM_DATASHEET = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-c5f91d81a296-ISD720_Bolt_Mount_Transport_Antenna_Active_2.pdf?v=1792643856"
+
+private const val SATCOM_IRIDIUM_BEAM_RST702_WIKIPEDIA = "https://en.wikipedia.org/wiki/Iridium_satellite_constellation"
+private const val SATCOM_IRIDIUM_BEAM_RST702_BEAM_PRODUCT = "https://beamcommunications.com/products/iridium-beam-mast-dual-mode-antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST702_BEAM_INSTALL = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-8e4ab9d38a5a-USRMAN004303_Beam_Antenna_RST700-702_Installation_Guide.pdf?v=1792643919"
+private const val SATCOM_IRIDIUM_BEAM_RST702_BEAM_DATASHEET = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-50f9ed80e25d-Installation_Guide_RST702.pdf?v=1792643919"
+
+private const val SATCOM_IRIDIUM_BEAM_RST202_WIKIPEDIA = "https://en.wikipedia.org/wiki/Satellite_navigation"
+private const val SATCOM_IRIDIUM_BEAM_RST202_BEAM_PRODUCT = "https://beamcommunications.com/products/beam-mast-pole-rail-mount-dual-mode-antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST202_BEAM_INSTALL = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-9f6068fe92ff-rst202-beam-mast-pole-rail-installation-guide.pdf?v=1792643856#page=2"
+private const val SATCOM_IRIDIUM_BEAM_RST202_BEAM_DATASHEET = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-18e02be0a8d1-Certificate_of_Compliance_-_C65000_-_REV-A.pdf?v=1792643856"
+
+private const val SATCOM_IRIDIUM_BEAM_RST205_WIKIPEDIA = "https://en.wikipedia.org/wiki/Iridium_satellite_constellation"
+private const val SATCOM_IRIDIUM_BEAM_RST205_BEAM_PRODUCT = "https://beamcommunications.com/products/beam-magnetic-dual-mode-antenna-heavy-duty"
+private const val SATCOM_IRIDIUM_BEAM_RST205_BEAM_INSTALL = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-86e2db357a21-rst205-installation-guide.pdf?v=1792643856#page=2"
+private const val SATCOM_IRIDIUM_BEAM_RST205_BEAM_DATASHEET = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-6aad81837e85-rst205-beam-magnetic-dual-mode-antenna-datasheet.pdf?v=1792643856"
+
+private const val SATCOM_IRIDIUM_BEAM_RST714B_WIKIPEDIA = "https://en.wikipedia.org/wiki/Iridium_satellite_constellation"
+private const val SATCOM_IRIDIUM_BEAM_RST714B_BEAM_PRODUCT = "https://beamcommunications.com/products/beam-single-mode-whip-antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST714B_BEAM_INSTALL = "https://www.marinea.fi/files/products/rst714b-installation-guide.pdf#page=2"
+private const val SATCOM_IRIDIUM_BEAM_RST714B_BEAM_DATASHEET = "https://www.marinea.fi/files/products/rst714B-datasheet.pdf#page=1"
+
+private const val SATCOM_IRIDIUM_BEAM_RST703_WIKIPEDIA = "https://en.wikipedia.org/wiki/Patch_antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST703_BEAM_PRODUCT = "https://beamcommunications.com/products/iridium-beam-patch-dual-mode-antenna"
+private const val SATCOM_IRIDIUM_BEAM_RST703_BEAM_INSTALL = "https://cdn.shopify.com/s/files/1/1024/1235/3668/files/beam-fa2bf33994fc-Beam_Antenna_RST703.pdf?v=1792643941"
+private const val SATCOM_IRIDIUM_BEAM_RST703_BEAM_DATASHEET = "https://www.remotesatellite.com/supportdocs/support/iridium/IridiTRAK-Quick-Start-Guide.pdf#page=2"
+
+private const val SATCOM_THURAYA_SCAN_62100_WIKIPEDIA = "https://en.wikipedia.org/wiki/Thuraya"
+private const val SATCOM_THURAYA_SCAN_62100_BEAM_PRODUCT = "https://www.satcomdv.ru/files/thuraya_ip_antenna_userguide_en.pdf#page=5"
+private const val SATCOM_THURAYA_SCAN_62100_BEAM_INSTALL = "https://www.satcomdv.ru/files/thuraya_ip_antenna_userguide_en.pdf#page=7"
+private const val SATCOM_THURAYA_SCAN_62100_BEAM_DATASHEET = "https://www.asiasatellite.co/media/wysiwyg/PDFs/Internet/Thuraya/SCAN/Active-SCAN-Fact-Sheet-62100.pdf#page=2"
+
+private const val SATCOM_THURAYA_SPACECOM_IP221_WIKIPEDIA = "https://en.wikipedia.org/wiki/Thuraya"
+private const val SATCOM_THURAYA_SPACECOM_IP221_BEAM_PRODUCT = "https://www.spacecom.dk/_files/ugd/f850cd_29694060b76943c09c8f9de4887cbd76.pdf#page=3"
+private const val SATCOM_THURAYA_SPACECOM_IP221_BEAM_INSTALL = "https://www.spacecom.dk/_files/ugd/f850cd_29694060b76943c09c8f9de4887cbd76.pdf#page=6"
+private const val SATCOM_THURAYA_SPACECOM_IP221_BEAM_DATASHEET = "https://www.spacecom.dk/_files/ugd/f850cd_29694060b76943c09c8f9de4887cbd76.pdf#page=8"
+
+private const val SATCOM_THURAYA_MARINESTAR_MNB01_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_PRODUCT = "https://www.thuraya.com/en/products-list/marine/thuraya-marinestar/"
+private const val SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_INSTALL = "https://m-cramer-satellitenservices.de/wp-content/uploads/Marine-Star-Usermanual-2.0.pdf#page=22"
+private const val SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_DATASHEET = "https://m-cramer-satellitenservices.de/wp-content/uploads/Marine-Star-Usermanual-2.0.pdf#page=23"
+
+private const val SATCOM_THURAYA_COBHAM_EA1426_WIKIPEDIA = "https://en.wikipedia.org/wiki/Panel_antenna"
+private const val SATCOM_THURAYA_COBHAM_EA1426_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1615/ds1426-160910.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_EA1426_BEAM_INSTALL = "https://european-antennas.co.uk/media/7050/ds1426i4.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_EA1426_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+
+private const val SATCOM_THURAYA_COBHAM_EA1535_WIKIPEDIA = "https://en.wikipedia.org/wiki/Panel_antenna"
+private const val SATCOM_THURAYA_COBHAM_EA1535_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/7057/ds1535i3r.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_EA1535_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1657/ds1535-080710.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_EA1535_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+
+private const val SATCOM_THURAYA_COBHAM_HOA1548_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_COBHAM_HOA1548_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1663/ds1548-110310.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_HOA1548_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_HOA1548_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=12"
+
+private const val SATCOM_THURAYA_COBHAM_LPA1459_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_THURAYA_COBHAM_LPA1459_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_LPA1459_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_LPA1459_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=46"
+
+private const val SATCOM_THURAYA_COBHAM_FPA1563_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_THURAYA_COBHAM_FPA1563_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1720/ds1563.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_FPA1563_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_FPA1563_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+
+private const val SATCOM_THURAYA_COBHAM_HOA1577_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_COBHAM_HOA1577_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_HOA1577_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_HOA1577_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=56"
+
+private const val SATCOM_THURAYA_COBHAM_HOA1486_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_COBHAM_HOA1486_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/7198/ds1486-260210r.pdf#page=1"
+private const val SATCOM_THURAYA_COBHAM_HOA1486_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_HOA1486_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+
+private const val SATCOM_THURAYA_COBHAM_FPA2019_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_THURAYA_COBHAM_FPA2019_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_FPA2019_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_FPA2019_BEAM_DATASHEET = "https://www.european-antennas.co.uk/markets/satellite/thuraya/"
+
+private const val SATCOM_THURAYA_COBHAM_HOA1977_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_COBHAM_HOA1977_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_HOA1977_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=2"
+private const val SATCOM_THURAYA_COBHAM_HOA1977_BEAM_DATASHEET = "https://www.european-antennas.co.uk/markets/satellite/thuraya/"
+
+private const val SATCOM_THURAYA_COBHAM_HOA1404_WIKIPEDIA = "https://en.wikipedia.org/wiki/Omnidirectional_antenna"
+private const val SATCOM_THURAYA_COBHAM_HOA1404_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=12"
+private const val SATCOM_THURAYA_COBHAM_HOA1404_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_HOA1404_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=56"
+
+private const val SATCOM_THURAYA_COBHAM_LPA1405_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_THURAYA_COBHAM_LPA1405_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/1733/ds1405.pdf"
+private const val SATCOM_THURAYA_COBHAM_LPA1405_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1084/cobham-antenna-systems-antennas-for-thuraya-satellite-gps-gsm.pdf#page=3"
+private const val SATCOM_THURAYA_COBHAM_LPA1405_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=42"
+
+private const val SATCOM_LBAND_CHELTON_FPA1265_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_LBAND_CHELTON_FPA1265_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/7175/ds1265-230910r.pdf"
+private const val SATCOM_LBAND_CHELTON_FPA1265_BEAM_INSTALL = "https://www.european-antennas.co.uk/markets/satellite/ground-fixed/"
+private const val SATCOM_LBAND_CHELTON_FPA1265_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=42"
+
+private const val SATCOM_LBAND_CHELTON_FPA1258_WIKIPEDIA = "https://en.wikipedia.org/wiki/Directional_antenna"
+private const val SATCOM_LBAND_CHELTON_FPA1258_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/6999/ds1258-161014r.pdf#page=1"
+private const val SATCOM_LBAND_CHELTON_FPA1258_BEAM_INSTALL = "https://www.european-antennas.co.uk/media/1780/ds1258-230910.pdf#page=1"
+private const val SATCOM_LBAND_CHELTON_FPA1258_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=43"
+
+private const val SATCOM_LBAND_CHELTON_AMH082_WIKIPEDIA = "https://en.wikipedia.org/wiki/Helical_antenna#Axial-mode_helical"
+private const val SATCOM_LBAND_CHELTON_AMH082_BEAM_PRODUCT = "https://www.european-antennas.co.uk/media/7275/ds0082i5r.pdf"
+private const val SATCOM_LBAND_CHELTON_AMH082_BEAM_INSTALL = "https://www.european-antennas.co.uk/markets/satellite/ground-fixed/"
+private const val SATCOM_LBAND_CHELTON_AMH082_BEAM_DATASHEET = "https://www.european-antennas.co.uk/media/2988/chelton-ltd-antenna-theory-product-catalogue-2021-reduced-size-i1.pdf#page=47"
+
+private const val SATCOM_AMATEUR_M2_436CP16_WIKIPEDIA = "https://en.wikipedia.org/wiki/Yagi%E2%80%93Uda_antenna#Theory_of_operation"
+private const val SATCOM_AMATEUR_M2_436CP16_BEAM_PRODUCT = "https://www.m2inc.com/FG436CP16"
+private const val SATCOM_AMATEUR_M2_436CP16_BEAM_INSTALL = "https://www.m2inc.com/content/PDF%20MANUALS/70CMANTS/436CP16MAN04-W.pdf#page=2"
+private const val SATCOM_AMATEUR_M2_436CP16_BEAM_DATASHEET = "https://www.m2inc.com/content/PDF%20MANUALS/70CMANTS/436CP16MAN04-W.pdf#page=4"
+
+private const val SATCOM_AMATEUR_M2_EB432_WIKIPEDIA = "https://en.wikipedia.org/wiki/Circular_polarization"
+private const val SATCOM_AMATEUR_M2_EB432_BEAM_PRODUCT = "https://www.m2inc.com/FGEB432RK70CM"
+private const val SATCOM_AMATEUR_M2_EB432_BEAM_INSTALL = "https://www.m2inc.com/content/PDF%20MANUALS/EGGBEATERS/EB432RK70CMMAN02-W.pdf#page=2"
+private const val SATCOM_AMATEUR_M2_EB432_BEAM_DATASHEET = "https://www.m2inc.com/content/PDF%20MANUALS/EGGBEATERS/EB432RK70CMMAN02-W.pdf#page=5"
+
+private const val SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_WIKIPEDIA = "https://en.wikipedia.org/wiki/Circular_polarization"
+private const val SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_PRODUCT = "https://www.klofas.com/amsat_symposium/2007_symposium.pdf#page=136"
+private const val SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_INSTALL = "https://www.klofas.com/amsat_symposium/2007_symposium.pdf#page=146"
+private const val SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_DATASHEET = "https://www.klofas.com/amsat_symposium/2007_symposium.pdf#page=147"
+
+private const val SATCOM_AMATEUR_ARROW_II_146437_WIKIPEDIA = "https://en.wikipedia.org/wiki/Yagi%E2%80%93Uda_antenna#Theory_of_operation"
+private const val SATCOM_AMATEUR_ARROW_II_146437_BEAM_PRODUCT = "https://www.arrowantennas.com/arrowii/146-437.html"
+private const val SATCOM_AMATEUR_ARROW_II_146437_BEAM_INSTALL = "https://www.arrowantennas.com/inst/146437-10_All%20Suffixes_Instruction_Sheet.pdf#page=2"
+private const val SATCOM_AMATEUR_ARROW_II_146437_BEAM_DATASHEET = "https://www.arrowantennas.com/inst/146437-10_All%20Suffixes_Instruction_Sheet.pdf#page=4"
+private const val SATCOM_AMATEUR_ARROW_II_146437_PHOTO = "https://shop.amsat-uk.org/product/arrow-ii-146-437-10wbp-handheld-portable-satellite-antenna-%28with-duplexer%29"
+
+private const val SATCOM_AMATEUR_ELK_2M440L5_WIKIPEDIA = "https://en.wikipedia.org/wiki/Log-periodic_antenna"
+private const val SATCOM_AMATEUR_ELK_2M440L5_BEAM_PRODUCT = "https://elkantennas.com/product/dual-band-2m440l5-log-periodic-antenna/"
+private const val SATCOM_AMATEUR_ELK_2M440L5_BEAM_INSTALL = "https://elkantennas.com/faq/element-color-schemes/"
+private const val SATCOM_AMATEUR_ELK_2M440L5_BEAM_DATASHEET = "https://elkantennas.com/faq/"
+private const val SATCOM_AMATEUR_ELK_2M440L5_PHOTO = "https://hamsinspace.com/resource/Sat_Radio_7_07_Dayton.pdf#page=33"
+
+private const val VHF_M2_HO_LOOP_STACK_WIKIPEDIA = "https://en.wikipedia.org/wiki/Halo_antenna"
+private const val VHF_M2_HO_LOOP_STACK_BEAM_PRODUCT = "https://www.m2inc.com/FG2MHOLOOP"
+private const val VHF_M2_HO_LOOP_STACK_BEAM_INSTALL = "https://www.m2inc.com/content/PDF%20MANUALS/HO-LOOPS/FGMAN2MHOLOOP.A.pdf#page=3"
+private const val VHF_M2_HO_LOOP_STACK_BEAM_DATASHEET = "https://www.m2inc.com/content/PDF%20MANUALS/HO-LOOPS/FGMAN2MHOLOOP.A.pdf#page=4"
+private const val VHF_M2_HO_LOOP_STACK_PHOTO = "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.2003.4.pdf#page=46"
+
+private const val HF_FULL_WAVE_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Dipole_antenna#Dipole_antennas_of_various_lengths"
+private const val HF_FULL_WAVE_DIPOLE_RADIO_SCIENCE = "https://doi.org/10.1029/2010RS004353"
+
+private const val HF_TWO_ELEMENT_WIRE_COLLINEAR_WIKIPEDIA = "https://en.wikipedia.org/wiki/Collinear_antenna_array"
+private const val HF_TWO_ELEMENT_WIRE_COLLINEAR_ARRL = "https://qsl.net/wb4bxw/books/ARRL_Antenna_Book_1974.pdf#page=136"
+
+private const val HF_WIRE_FRANKLIN_WIKIPEDIA = "https://en.wikipedia.org/wiki/Collinear_antenna_array"
+private const val HF_WIRE_FRANKLIN_ARRL = "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/ARRL/ARRL-W1FB%27s-Antenna-Notebook-1987-100824.pdf#page=40"
+
+private const val HF_WIRE_LAZY_H_WIKIPEDIA = "https://en.wikipedia.org/wiki/Antenna_array"
+private const val HF_WIRE_LAZY_H_AN_SOF = "https://antennasimulator.com/index.php/knowledge-base/the-lazy-h-antenna-a-10-meter-band-design-guide/"
+private const val HF_WIRE_LAZY_H_QST = "https://www.rfcafe.com/references/qst/vhf-lazy-h-antenna-december-1966-qst.htm"
+
+private const val HF_WIRE_BIDIRECTIONAL_BISQUARE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Loop_antenna#Large,_self-resonant_loop_antennas"
+private const val HF_WIRE_BIDIRECTIONAL_BISQUARE_PRACTICAL_ARTICLE = "https://practicalantennas.com/designs/loops/bisquare/"
+
+private const val HF_WIRE_STACKED_BENT_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Antenna_array#Principle"
+private const val HF_WIRE_STACKED_BENT_DIPOLE_LAPORT = "https://www.vias.org/radioanteng/radio_antenna_engineering_03_12.html"
+private const val HF_WIRE_STACKED_BENT_DIPOLE_CARTER = "https://patents.google.com/patent/US2258406A/en"
+
+private const val HF_WIRE_SIX_SHOOTER_WIKIPEDIA = "https://en.wikipedia.org/wiki/Antenna_array#Principle"
+private const val HF_WIRE_SIX_SHOOTER_CARR = "https://www.worldradiohistory.com/Archive-Popular-Communications/00s/Popular-Communications-2000-05.pdf#page=57"
+
+private const val YAGI_2M_CEBIK = "https://antenna2.github.io/cebik/content/wire/fdpl.html"
+
+private const val HF_MATCHED_THREE_BAND_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Quarter-wave_impedance_transformer"
+private const val HF_MATCHED_THREE_BAND_DIPOLE_BUTLER = "https://www.ahars.au/vk5br/TLMatching/Merits%20Open%20Wire%20Lines/MeritsOWLine.html"
+
+private const val HF_MATCHED_FOUR_BAND_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Stub_(electronics)"
+
+private const val HF_FAN_DIPOLE_SQUANCE = "https://electronicsandbooks.com/edt/manual/Magazine/R/RadCom%20RSGB%20UK/RSGB%20RadCom%201982/RSGB%20Radcom%201982%2003.pdf#page=39"
+
+private const val HF_HB9KL_NESTED_DIPOLE_WIKIPEDIA = "https://de.wikipedia.org/wiki/HB9KL-Antenne"
+private const val HF_HB9KL_NESTED_DIPOLE_OLD_MAN = "https://www.uska.ch/wp-content/uploads/2022/08/OM_1994_02.pdf"
+private const val HF_HB9KL_NESTED_DIPOLE_DRAWING = "https://commons.wikimedia.org/wiki/File:HB9KL-Doppeldipol_(Robert_K%C3%A4gi).png"
+private const val HF_HB9KL_NESTED_DIPOLE_SONES = "https://www.worldradiohistory.com/Archive-All-Communications/Communicationns-Quarterly/Communications-Quarterly-1995-04-Winter.pdf#page=85"
+
+private const val HF_OVC26_NESTED_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Dipole_antenna"
+private const val HF_OVC26_NESTED_DIPOLE_ARRL = "https://www.arrl.org/files/file/Technology/tis/info/pdf/9106023.pdf#page=4"
+
+private const val HF_MOR_GAIN_DIPOLE_PATENT = "https://patents.google.com/patent/US3229298A/en"
+private const val HF_MOR_GAIN_DIPOLE_EA6XD = "https://fondohistorico.ure.es/wp-content/uploads/tainacan-items/337/30007/601-02-2005.pdf#page=13"
+private const val HF_MOR_GAIN_DIPOLE_EA4DCU = "https://ea4dcu.jimdofree.com/montajes/antena-morgain/"
+
+private const val HF_WIRE_PYRAMID_WIKIPEDIA = "https://en.wikipedia.org/wiki/Loop_antenna"
+private const val HF_WIRE_PYRAMID_VESZPREMI = "https://www.worldradiohistory.com/INTERNATIONAL/Amaterske%20Radio/Amaterske%20Radio%201980-06.pdf#page=31"
+private const val HF_WIRE_PYRAMID_THIEME = "https://www.worldradiohistory.com/INTERNATIONAL/FunkAmateur/FunkAmateur-2004-07.pdf#page=66"
+private const val HF_CLOSED_BROADBAND_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Traveling-wave_antenna"
+private const val HF_CLOSED_BROADBAND_DIPOLE_GUERTLER_COLLYER = "https://www.americanradiohistory.com/AUSTRALIA/Amateur-Radio/Amateur-Radio-AU-1974.pdf#page=116"
+private const val HF_CLOSED_BROADBAND_DIPOLE_RSGB = "https://electronicsandbooks.com/edt/manual/Magazine/R/RadCom%20RSGB%20UK/RSGB%20RadCom%201974/RSGB%20Radcom%201974%2006.pdf#page=29"
+private const val LANDSTORFER_TRIBROKEN_DIPOLE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Radiation_pattern"
+private const val LANDSTORFER_TRIBROKEN_DIPOLE_WIRELESS_WORLD = "https://worldradiohistory.com/UK/Wireless-World/80s/Wireless-World-1984-09.pdf#page=16"
+private const val LANDSTORFER_TRIBROKEN_DIPOLE_TUM = "https://www.ee.cit.tum.de/en/hft/publications/publications-1976/"
+private const val BENSCH_EXTENDED_DIPOLES_STEER = "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/02%3A_Transmission_Lines/2.04%3A_Special_Cases_of_Lossless_Terminated_Lines"
+private const val DJ5XA_23CM_YAGI_ARTICLE = "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1975.2.pdf#page=44"
+private const val DJ5XA_23CM_YAGI_DRAWING = "https://hf5l.pl/wp-content/uploads/2020/07/anteny_ukf.pdf#page=21"
+private const val DK2LR_23CM_ARRAY_ARTICLE = "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1975.2.pdf#page=46"
+private const val DK2LR_23CM_ARRAY_DRAWING = "https://hf5l.pl/wp-content/uploads/2020/07/anteny_ukf.pdf#page=44"
+private const val DL3WR_23CM_LOOP_YAGI_ARTICLE = "https://www.robkalmeijer.nl/techniek/electronica/radiotechniek/hambladen/ukw-berichte/1977/page082/index.html"
+private const val DL3WR_23CM_LOOP_YAGI_DRAWING = "https://hf5l.pl/wp-content/uploads/2020/07/anteny_ukf.pdf#page=71"
+private const val DJ1SL_23CM_HELIX_ARTICLE = "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1983.3.pdf#page=58"
+private const val DJ1SL_23CM_HELIX_DRAWING = "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1983.3.pdf#page=62"
+private const val SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_WIKIPEDIA = "https://en.wikipedia.org/wiki/Horn_antenna#Types"
+private const val SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_CATALOG = "https://nscainc.com/wp-content/uploads/pdf/SA_12-12.pdf"
+private const val SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_JPL = "https://ntrs.nasa.gov/api/citations/19780016269/downloads/19780016269.pdf#page=98"
+private const val SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_DTU = "https://www.ems.elektro.dtu.dk/da/research/dtu_esa_facility/sgh1"
+private const val W3DZZ_TRIBAND_BEAM_QST = "https://www.robkalmeijer.nl/techniek/electronica/radiotechniek/hambladen/qst/1955/03/page22/index.html"
+private const val W3DZZ_TRIBAND_BEAM_FUNKTECHNIK = "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/50s/Funktechnik-1957-20.pdf#page=19"
+private const val DL1FK_TRIBAND_BEAM_QST = "https://www.robkalmeijer.nl/techniek/electronica/radiotechniek/hambladen/qst/1961/02/page36/index.html"
+private const val VK2AOU_TRIBAND_BEAM_AUTHOR = "https://www.americanradiohistory.com/AUSTRALIA/Amateur-Radio/Amateur-Radio-AU-1958.pdf#page=136"
+private const val VK2AOU_TRIBAND_BEAM_RADIOUNIVERSE = "https://radiouniverse.ru/book/antenny/7-5-trehdiapazonnaya-vrashchayushchayasya-antenna-volnovoy-kanal-vk2aou"
+private const val G4ZU_TRIBAND_BEAM_QST = "https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1959-06.pdf#page=20"
+private const val G3YDX_MINI_QUAD_R3RT = "https://r3rt.ru/%D1%83%D0%BA%D0%BE%D1%80%D0%BE%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D1%80%D0%B0%D0%BC%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D0%B0%D0%BD%D1%82%D0%B5%D0%BD%D0%BD%D0%B0/"
+private const val G3YDX_MINI_QUAD_CEBIK = "https://www.antentop.org/w4rnl.001/mu7a.html"
+private const val TEN_METER_FIBERGLASS_BEAM_CEBIK = "https://www.antentop.org/w4rnl.001/fdim1.html"
+private const val W8YIN_HELICAL_MINI_BEAM_PZK = "https://bpk.pzk.org.pl/2016/%5B32%5DUkryte-anteny.pdf#page=56"
+private const val W8YIN_HELICAL_MINI_BEAM_MAGAZINE = "https://www.worldradiohistory.com/INTERNATIONAL/Radiovy-Konstrukter/Radiovy%20Konstrukter%201969-01.pdf#page=45"
+private const val W8YIN_HELICAL_MINI_BEAM_DRESDEN = "https://dl0tud.tu-dresden.de/html/dm3vl_02.html"
+private const val VK2AOU_LOADED_MINI_BEAM_ARTICLE = "https://worldradiohistory.com/AUSTRALIA/Amateur-Radio/Amateur-Radio-AU-1957.pdf#page=28"
+private const val VK2AOU_LOADED_MINI_BEAM_TRIBAND = "https://www.americanradiohistory.com/AUSTRALIA/Amateur-Radio/Amateur-Radio-AU-1958.pdf#page=104"
+private const val G3LDO_DOUBLE_D_QST = "https://www.introni.it/pdf/QST%201984_1992.pdf#page=92"
+private const val G3LDO_DOUBLE_D_HAM_RADIO = "https://www.worldradiohistory.com/Archive-DX/Ham%20Radio/80s/Ham-Radio-198101.pdf#page=74"
+private const val G3LDO_DOUBLE_D_CQ_SK = "https://cq.sk/en/magic-two-element-antennas-for-kv-6-double-delta-beam-according-to-g3ldo/"
+private const val W9PNE_X_BEAM_WIKIPEDIA = "https://en.wikipedia.org/wiki/Yagi%E2%80%93Uda_antenna"
+private const val W9PNE_X_BEAM_QSL = "https://www.qsl.net/qrp/ant/xbeam.htm"
+private const val W9PNE_X_BEAM_MAGAZINE = "https://www.worldradiohistory.com/Archive-DX/73-magazine/73-magazine-1991/73-magazine-04-april-1991.pdf#page=54"
+private const val W9PNE_X_BEAM_CEBIK = "https://www.antentop.org/w4rnl.001/mu1a.html"
+private const val TERMINATED_LONG_WIRE_CEBIK = "https://antenna2.github.io/cebik/content/wire/lw2.html"
+private const val K4EF_SIX_BAND_WIRE_WIKIPEDIA = "https://en.wikipedia.org/wiki/Twin-lead#Window_line_and_ladder_line"
+private const val K4EF_SIX_BAND_WIRE_HAM_RADIO = "https://www.worldradiohistory.com/Archive-DX/Ham%20Radio/80s/Ham-Radio-198501.pdf#page=79"
+private const val DL7AB_MULTIBAND_WIRE_DK7ZB = "https://www.funkamateur.de/tl_files/downloads/hefte/2022/DK7ZB_Hamradio_2022.pdf#page=27"
+private const val DL7AB_MULTIBAND_WIRE_ARRL = "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/ARRL/ARRL-Antenna-Handbook-1949.pdf#page=91"
+private const val HORIZONTAL_VEE_BEAM_WIKIPEDIA = "https://en.wikipedia.org/wiki/Antenna_types"
+private const val COMPOUND_VEE_PHILCO = "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Philco-Training-Manual-on-Antennas-1951.pdf#page=119"
+private const val OBTUSE_VEE_ARRL = "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/ARRL/ARRL-Antenna-Handbook-1949.pdf#page=175"
+private const val OBTUSE_VEE_AMATEUR_RADIO = "https://www.worldradiohistory.com/UK/Amateur-Radio/Amateur-Radio-1984-02.pdf#page=61"
+private const val COMPOUND_VEE_DK8JB = "https://dk8jb.darc.de/dx-referat/rhombus.pdf#page=4"
+private const val HORIZONTAL_VEE_STAR_LZ2GL = "https://lz2gl.com/v-star-antenna/"
+private const val HORIZONTAL_VEE_BEAM_CEBIK = "https://antenna2.github.io/cebik/content/gup/gup42.html"
+private const val HORIZONTAL_VEE_BEAM_MUSICK_POINT = "https://musickpointradio.org/amateur-radio/vee-beam/"
+private const val HORIZONTAL_VEE_BEAM_ARRL = "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/ARRL/The-Radio-Amateur%27s-Handbook-ARRL-1943-20th.pdf#page=185"
+
 internal val handbookSourceAddresses = setOf(
+    HF_WIRE_PYRAMID_WIKIPEDIA, HF_WIRE_PYRAMID_VESZPREMI, HF_WIRE_PYRAMID_THIEME,
+    HF_CLOSED_BROADBAND_DIPOLE_WIKIPEDIA, HF_CLOSED_BROADBAND_DIPOLE_GUERTLER_COLLYER, HF_CLOSED_BROADBAND_DIPOLE_RSGB,
+    LANDSTORFER_TRIBROKEN_DIPOLE_WIKIPEDIA, LANDSTORFER_TRIBROKEN_DIPOLE_WIRELESS_WORLD, LANDSTORFER_TRIBROKEN_DIPOLE_TUM,
+    DJ5XA_23CM_YAGI_ARTICLE, DJ5XA_23CM_YAGI_DRAWING,
+    DK2LR_23CM_ARRAY_ARTICLE, DK2LR_23CM_ARRAY_DRAWING,
+    DL3WR_23CM_LOOP_YAGI_ARTICLE, DL3WR_23CM_LOOP_YAGI_DRAWING,
+    DJ1SL_23CM_HELIX_ARTICLE, DJ1SL_23CM_HELIX_DRAWING,
+    SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_WIKIPEDIA,
+    SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_CATALOG,
+    SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_JPL,
+    SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_DTU,
+    W3DZZ_TRIBAND_BEAM_QST, W3DZZ_TRIBAND_BEAM_FUNKTECHNIK,
+    DL1FK_TRIBAND_BEAM_QST,
+    VK2AOU_TRIBAND_BEAM_AUTHOR, VK2AOU_TRIBAND_BEAM_RADIOUNIVERSE,
+    G4ZU_TRIBAND_BEAM_QST,
+    G3YDX_MINI_QUAD_R3RT, G3YDX_MINI_QUAD_CEBIK,
+    TEN_METER_FIBERGLASS_BEAM_CEBIK,
+    W8YIN_HELICAL_MINI_BEAM_PZK, W8YIN_HELICAL_MINI_BEAM_MAGAZINE, W8YIN_HELICAL_MINI_BEAM_DRESDEN,
+    VK2AOU_LOADED_MINI_BEAM_ARTICLE, VK2AOU_LOADED_MINI_BEAM_TRIBAND,
+    G3LDO_DOUBLE_D_QST, G3LDO_DOUBLE_D_HAM_RADIO, G3LDO_DOUBLE_D_CQ_SK,
+    W9PNE_X_BEAM_WIKIPEDIA, W9PNE_X_BEAM_QSL, W9PNE_X_BEAM_MAGAZINE, W9PNE_X_BEAM_CEBIK,
+    TERMINATED_LONG_WIRE_CEBIK,
+    K4EF_SIX_BAND_WIRE_WIKIPEDIA, K4EF_SIX_BAND_WIRE_HAM_RADIO,
+    DL7AB_MULTIBAND_WIRE_DK7ZB, DL7AB_MULTIBAND_WIRE_ARRL,
+    HORIZONTAL_VEE_BEAM_WIKIPEDIA, HORIZONTAL_VEE_BEAM_CEBIK, HORIZONTAL_VEE_BEAM_MUSICK_POINT, HORIZONTAL_VEE_BEAM_ARRL,
+    HORIZONTAL_VEE_STAR_LZ2GL,
+    COMPOUND_VEE_PHILCO, COMPOUND_VEE_DK8JB,
+    OBTUSE_VEE_ARRL, OBTUSE_VEE_AMATEUR_RADIO,
+    HF_MOR_GAIN_DIPOLE_PATENT, HF_MOR_GAIN_DIPOLE_EA6XD, HF_MOR_GAIN_DIPOLE_EA4DCU,
+    HF_OVC26_NESTED_DIPOLE_WIKIPEDIA,
+    HF_HB9KL_NESTED_DIPOLE_WIKIPEDIA, HF_HB9KL_NESTED_DIPOLE_OLD_MAN, HF_HB9KL_NESTED_DIPOLE_DRAWING, HF_HB9KL_NESTED_DIPOLE_SONES,
+    HF_FAN_DIPOLE_SQUANCE,
+    HF_MATCHED_FOUR_BAND_DIPOLE_WIKIPEDIA,
+    HF_MATCHED_THREE_BAND_DIPOLE_WIKIPEDIA, HF_MATCHED_THREE_BAND_DIPOLE_BUTLER,
+    YAGI_2M_CEBIK,
+    HF_WIRE_SIX_SHOOTER_WIKIPEDIA, HF_WIRE_SIX_SHOOTER_CARR,
+    HF_WIRE_STACKED_BENT_DIPOLE_WIKIPEDIA, HF_WIRE_STACKED_BENT_DIPOLE_LAPORT, HF_WIRE_STACKED_BENT_DIPOLE_CARTER,
+    HF_WIRE_BIDIRECTIONAL_BISQUARE_WIKIPEDIA, HF_WIRE_BIDIRECTIONAL_BISQUARE_PRACTICAL_ARTICLE,
+    HF_WIRE_LAZY_H_WIKIPEDIA, HF_WIRE_LAZY_H_AN_SOF, HF_WIRE_LAZY_H_QST,
+    HF_WIRE_FRANKLIN_WIKIPEDIA, HF_WIRE_FRANKLIN_ARRL,
+    HF_TWO_ELEMENT_WIRE_COLLINEAR_WIKIPEDIA, HF_TWO_ELEMENT_WIRE_COLLINEAR_ARRL,
+    HF_FULL_WAVE_DIPOLE_WIKIPEDIA, HF_FULL_WAVE_DIPOLE_RADIO_SCIENCE,
+    VHF_M2_HO_LOOP_STACK_WIKIPEDIA, VHF_M2_HO_LOOP_STACK_BEAM_PRODUCT, VHF_M2_HO_LOOP_STACK_BEAM_INSTALL, VHF_M2_HO_LOOP_STACK_BEAM_DATASHEET, VHF_M2_HO_LOOP_STACK_PHOTO,
+    SATCOM_AMATEUR_ELK_2M440L5_WIKIPEDIA, SATCOM_AMATEUR_ELK_2M440L5_BEAM_PRODUCT, SATCOM_AMATEUR_ELK_2M440L5_BEAM_INSTALL, SATCOM_AMATEUR_ELK_2M440L5_BEAM_DATASHEET, SATCOM_AMATEUR_ELK_2M440L5_PHOTO,
+    SATCOM_AMATEUR_ARROW_II_146437_WIKIPEDIA, SATCOM_AMATEUR_ARROW_II_146437_BEAM_PRODUCT, SATCOM_AMATEUR_ARROW_II_146437_BEAM_INSTALL, SATCOM_AMATEUR_ARROW_II_146437_BEAM_DATASHEET, SATCOM_AMATEUR_ARROW_II_146437_PHOTO,
+    SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_WIKIPEDIA, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_PRODUCT, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_INSTALL, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_DATASHEET,
+    SATCOM_AMATEUR_M2_EB432_WIKIPEDIA, SATCOM_AMATEUR_M2_EB432_BEAM_PRODUCT, SATCOM_AMATEUR_M2_EB432_BEAM_INSTALL, SATCOM_AMATEUR_M2_EB432_BEAM_DATASHEET,
+    SATCOM_AMATEUR_M2_436CP16_WIKIPEDIA, SATCOM_AMATEUR_M2_436CP16_BEAM_PRODUCT, SATCOM_AMATEUR_M2_436CP16_BEAM_INSTALL, SATCOM_AMATEUR_M2_436CP16_BEAM_DATASHEET,
+    SATCOM_LBAND_CHELTON_AMH082_WIKIPEDIA, SATCOM_LBAND_CHELTON_AMH082_BEAM_PRODUCT, SATCOM_LBAND_CHELTON_AMH082_BEAM_INSTALL, SATCOM_LBAND_CHELTON_AMH082_BEAM_DATASHEET,
+    SATCOM_LBAND_CHELTON_FPA1258_WIKIPEDIA, SATCOM_LBAND_CHELTON_FPA1258_BEAM_PRODUCT, SATCOM_LBAND_CHELTON_FPA1258_BEAM_INSTALL, SATCOM_LBAND_CHELTON_FPA1258_BEAM_DATASHEET,
+    SATCOM_LBAND_CHELTON_FPA1265_WIKIPEDIA, SATCOM_LBAND_CHELTON_FPA1265_BEAM_PRODUCT, SATCOM_LBAND_CHELTON_FPA1265_BEAM_INSTALL, SATCOM_LBAND_CHELTON_FPA1265_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_LPA1405_WIKIPEDIA, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_HOA1404_WIKIPEDIA, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_HOA1977_WIKIPEDIA, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_FPA2019_WIKIPEDIA, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_HOA1486_WIKIPEDIA, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_HOA1577_WIKIPEDIA, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_FPA1563_WIKIPEDIA, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_LPA1459_WIKIPEDIA, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_HOA1548_WIKIPEDIA, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_EA1535_WIKIPEDIA, SATCOM_THURAYA_COBHAM_EA1535_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_EA1535_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_EA1535_BEAM_DATASHEET,
+    SATCOM_THURAYA_COBHAM_EA1426_WIKIPEDIA, SATCOM_THURAYA_COBHAM_EA1426_BEAM_PRODUCT, SATCOM_THURAYA_COBHAM_EA1426_BEAM_INSTALL, SATCOM_THURAYA_COBHAM_EA1426_BEAM_DATASHEET,
+    SATCOM_THURAYA_MARINESTAR_MNB01_WIKIPEDIA, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_PRODUCT, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_INSTALL, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_DATASHEET,
+    SATCOM_THURAYA_SPACECOM_IP221_WIKIPEDIA, SATCOM_THURAYA_SPACECOM_IP221_BEAM_PRODUCT, SATCOM_THURAYA_SPACECOM_IP221_BEAM_INSTALL, SATCOM_THURAYA_SPACECOM_IP221_BEAM_DATASHEET,
+    SATCOM_THURAYA_SCAN_62100_WIKIPEDIA, SATCOM_THURAYA_SCAN_62100_BEAM_PRODUCT, SATCOM_THURAYA_SCAN_62100_BEAM_INSTALL, SATCOM_THURAYA_SCAN_62100_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST703_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST703_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST703_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST703_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST714B_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST205_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST205_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST205_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST205_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST202_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST202_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST202_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST202_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST702_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST702_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST702_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST702_BEAM_DATASHEET,
+    SATCOM_INMARSAT_BEAM_ISD720_WIKIPEDIA, SATCOM_INMARSAT_BEAM_ISD720_BEAM_PRODUCT, SATCOM_INMARSAT_BEAM_ISD720_BEAM_INSTALL, SATCOM_INMARSAT_BEAM_ISD720_BEAM_DATASHEET,
+    SATCOM_INMARSAT_BEAM_ISD710_WIKIPEDIA, SATCOM_INMARSAT_BEAM_ISD710_BEAM_PRODUCT, SATCOM_INMARSAT_BEAM_ISD710_BEAM_INSTALL, SATCOM_INMARSAT_BEAM_ISD710_BEAM_DATASHEET,
+    SATCOM_INMARSAT_BEAM_ISD700_WIKIPEDIA, SATCOM_INMARSAT_BEAM_ISD700_BEAM_PRODUCT, SATCOM_INMARSAT_BEAM_ISD700_BEAM_INSTALL, SATCOM_INMARSAT_BEAM_ISD700_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_BEAM_RST740_WIKIPEDIA, SATCOM_IRIDIUM_BEAM_RST740_BEAM_PRODUCT, SATCOM_IRIDIUM_BEAM_RST740_BEAM_INSTALL, SATCOM_IRIDIUM_BEAM_RST740_BEAM_DATASHEET,
+    SATCOM_IRIDIUM_AEROANTENNA_AT162173_WIKIPEDIA, SATCOM_IRIDIUM_AEROANTENNA_AT162173_UNIVERSAT_DATASHEET, SATCOM_IRIDIUM_AEROANTENNA_AT162173_APOLLO_CATALOG, SATCOM_IRIDIUM_AEROANTENNA_AT162173_SATTRANS_PHOTO,
+    SATCOM_GPS_AEROANTENNA_AT1621262_WIKIPEDIA, SATCOM_GPS_AEROANTENNA_AT1621262_AEROANTENNA_DRAWING, SATCOM_GPS_AEROANTENNA_AT1621262_APOLLO_PHOTO, SATCOM_GPS_AEROANTENNA_AT1621262_HYPERTECH,
+    AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_WIKIPEDIA, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_FCC, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_ASG, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_GPS_WORLD, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_SEA, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_PHOTO,
+    AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_WIKIPEDIA, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_MANUAL, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_DRAWING, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_INMARSAT_APPROVAL,
+    AIRCRAFT_SATCOM_SENSOR_S658282101_WIKIPEDIA, AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_DATASHEET, AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_PRODUCT, AIRCRAFT_SATCOM_SENSOR_S658282101_INMARSAT_APPROVAL,
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_WIKIPEDIA, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DRAWING, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_BROCHURE, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DATASHEET, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_PHOTO,
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT700_WIKIPEDIA, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DRAWING, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_BROCHURE, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DATASHEET, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_INSTALL,
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_WIKIPEDIA, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DRAWING, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_BROCHURE, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DATASHEET, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_PRODUCT, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_INMARSAT_NETWORK,
+    AIRCRAFT_ADSB_RAMI_AV74_WIKIPEDIA, AIRCRAFT_ADSB_RAMI_AV74_RAMI_DATASHEET, AIRCRAFT_ADSB_RAMI_AV74_RAMI_INSTALL, AIRCRAFT_ADSB_RAMI_AV74_FAA_AC, AIRCRAFT_ADSB_RAMI_AV74_PHOTO,
+    AIRCRAFT_STORMSCOPE_NY163_WIKIPEDIA, AIRCRAFT_STORMSCOPE_NY163_L3_DRAWING, AIRCRAFT_STORMSCOPE_NY163_L3_USER_GUIDE, AIRCRAFT_STORMSCOPE_NY163_L3_MOUNTING, AIRCRAFT_STORMSCOPE_NY163_PHOTO, AIRCRAFT_STORMSCOPE_NY163_WMO,
+    AIRCRAFT_GPS_GARMIN_GA35_WIKIPEDIA, AIRCRAFT_GPS_GARMIN_GA35_GARMIN_DRAWING, AIRCRAFT_GPS_GARMIN_GA35_GARMIN_MANUAL, AIRCRAFT_GPS_GARMIN_GA35_FAA_AIM, AIRCRAFT_GPS_GARMIN_GA35_PHOTO, AIRCRAFT_GPS_GARMIN_GA35_GPS_INTERFACE,
+    AIRCRAFT_IRIDIUM_COMANT_CI490_WIKIPEDIA, AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_DRAWING, AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_MANUAL, AIRCRAFT_IRIDIUM_COMANT_CI490_COMANT_DATASHEET,
+    AIRCRAFT_ELT_ARTEX_110773_WIKIPEDIA, AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_MANUAL, AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_PRODUCT, AIRCRAFT_ELT_ARTEX_110773_NOAA_SARSAT, AIRCRAFT_ELT_ARTEX_110773_FAA_AIP, AIRCRAFT_ELT_ARTEX_110773_PHOTO,
+    AIRCRAFT_TCAS_ANT67A_WIKIPEDIA, AIRCRAFT_TCAS_ANT67A_HONEYWELL_INSTALL, AIRCRAFT_TCAS_ANT67A_HONEYWELL_GUIDE, AIRCRAFT_TCAS_ANT67A_FAA_GUIDE, AIRCRAFT_TCAS_ANT67A_COLLINS_STC,
+    AIRCRAFT_WEATHER_RADAR_GWX75_WIKIPEDIA, AIRCRAFT_WEATHER_RADAR_GWX75_TEXTRON_MANUAL, AIRCRAFT_WEATHER_RADAR_GWX75_GARMIN_CATALOG, AIRCRAFT_WEATHER_RADAR_GWX75_INSTALLATION_MANUAL, AIRCRAFT_WEATHER_RADAR_GWX75_PHENOM_MANUAL,
+    AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_WIKIPEDIA, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000E_MANUAL, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000_MANUAL, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_SENSOR_SYSTEMS, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_INSTALLATION_PHOTO, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_NTIA,
+    AIRCRAFT_HF_FIN_A330_WIKIPEDIA, AIRCRAFT_HF_FIN_A330_AIRBUS, AIRCRAFT_HF_FIN_A330_BEA, AIRCRAFT_HF_FIN_A330_ATA_23, AIRCRAFT_HF_FIN_A330_PA0SNY, AIRCRAFT_HF_FIN_A330_ATA_55,
+    AIRCRAFT_HF_TAILCONE_DC9_WIKIPEDIA, AIRCRAFT_HF_TAILCONE_DC9_CONFIGURATION_GUIDE, AIRCRAFT_HF_TAILCONE_DC9_TRAINING_MANUAL, AIRCRAFT_HF_TAILCONE_DC9_COLLINS_CATALOG, AIRCRAFT_HF_TAILCONE_DC9_INSTALLATION_PHOTO, AIRCRAFT_HF_TAILCONE_DC9_FAA,
+    AIRCRAFT_HF_PROBE_747_WIKIPEDIA, AIRCRAFT_HF_PROBE_747_TRAINING_MANUAL, AIRCRAFT_HF_PROBE_747_ARCHIVE, AIRCRAFT_HF_PROBE_747_INSTALLATION_PHOTO, AIRCRAFT_HF_PROBE_747_RETROFIT,
+    AIRCRAFT_LORAN_A_TRAILING_WIRE_WIKIPEDIA, AIRCRAFT_LORAN_A_TRAILING_WIRE_MIT, AIRCRAFT_LORAN_A_TRAILING_WIRE_RECEIVER_MANUAL, AIRCRAFT_LORAN_A_TRAILING_WIRE_REEL_MANUAL, AIRCRAFT_LORAN_A_TRAILING_WIRE_INSTALLATION_PHOTO,
+    AIRCRAFT_OMEGA_WING_LOOPS_WIKIPEDIA, AIRCRAFT_OMEGA_WING_LOOPS_CATALOG, AIRCRAFT_OMEGA_WING_LOOPS_DRAWING, AIRCRAFT_OMEGA_WING_LOOPS_FAA, AIRCRAFT_OMEGA_WING_LOOPS_PATENT,
+    AIRCRAFT_LORAN_A_TAIL_CAP_WIKIPEDIA, AIRCRAFT_LORAN_A_TAIL_CAP_CATALOG, AIRCRAFT_LORAN_A_TAIL_CAP_DRAWING, AIRCRAFT_LORAN_A_TAIL_CAP_FAA,
+    AIRCRAFT_OMEGA_VLF_WHIP_WIKIPEDIA, AIRCRAFT_OMEGA_VLF_WHIP_CATALOG, AIRCRAFT_OMEGA_VLF_WHIP_DRAWING, AIRCRAFT_OMEGA_VLF_WHIP_FAA,
+    AIRCRAFT_VHF_COM_SLOT_WIKIPEDIA, AIRCRAFT_VHF_COM_SLOT_CATALOG, AIRCRAFT_VHF_COM_SLOT_DRAWING, AIRCRAFT_VHF_COM_SLOT_FAA,
+    AIRCRAFT_ADF_CROSSED_LOOP_WIKIPEDIA, AIRCRAFT_ADF_CROSSED_LOOP_CATALOG, AIRCRAFT_ADF_CROSSED_LOOP_DRAWING, AIRCRAFT_ADF_CROSSED_LOOP_FAA, AIRCRAFT_ADF_CROSSED_LOOP_SPECIFICATION,
+    AIRCRAFT_HF_WIRE_WIKIPEDIA, AIRCRAFT_HF_WIRE_CATALOG, AIRCRAFT_HF_WIRE_DRAWING, AIRCRAFT_HF_WIRE_FAA,
+    AIRCRAFT_COMBINED_COM_VOR_WIKIPEDIA, AIRCRAFT_COMBINED_COM_VOR_CATALOG, AIRCRAFT_COMBINED_COM_VOR_DRAWING, AIRCRAFT_COMBINED_COM_VOR_FAA,
+    AIRCRAFT_SSR_ANNULAR_SLOT_WIKIPEDIA, AIRCRAFT_SSR_ANNULAR_SLOT_CATALOG, AIRCRAFT_SSR_ANNULAR_SLOT_DRAWING, AIRCRAFT_SSR_ANNULAR_SLOT_FAA,
+    AIRCRAFT_SSR_TRANSPONDER_ROD_WIKIPEDIA, AIRCRAFT_SSR_TRANSPONDER_ROD_CATALOG, AIRCRAFT_SSR_TRANSPONDER_ROD_DRAWING, AIRCRAFT_SSR_TRANSPONDER_ROD_FAA,
+    AIRCRAFT_DME_BLADE_WIKIPEDIA, AIRCRAFT_DME_BLADE_CATALOG, AIRCRAFT_DME_BLADE_DRAWING, AIRCRAFT_DME_BLADE_FAA,
+    AIRCRAFT_ILS_GLIDE_SLOPE_WIKIPEDIA, AIRCRAFT_ILS_GLIDE_SLOPE_CATALOG, AIRCRAFT_ILS_GLIDE_SLOPE_FAA, AIRCRAFT_ILS_GLIDE_SLOPE_INSTALLATION,
+    AIRCRAFT_ILS_MARKER_WIKIPEDIA, AIRCRAFT_ILS_MARKER_CATALOG, AIRCRAFT_ILS_MARKER_DRAWING, AIRCRAFT_ILS_MARKER_FAA,
+    AIRCRAFT_VOR_LOC_WIKIPEDIA, AIRCRAFT_VOR_LOC_COMANT, AIRCRAFT_VOR_LOC_CSOBEECH, AIRCRAFT_VOR_LOC_FAA,
+    AIRCRAFT_VHF_COM_BLADE_WIKIPEDIA, AIRCRAFT_VHF_COM_BLADE_COMANT, AIRCRAFT_VHF_COM_BLADE_FAA_HANDBOOK, AIRCRAFT_VHF_COM_BLADE_FAA_AC,
+    GPS_L1_QUADRIFILAR_WIKIPEDIA, GPS_L1_QUADRIFILAR_RADIX, GPS_L1_QUADRIFILAR_QUECTEL, GPS_L1_QUADRIFILAR_ESA, GPS_L1_QUADRIFILAR_JOTRON, GPS_L1_QUADRIFILAR_KENT,
+    DOPPLER_DF_ARRAY_WIKIPEDIA, DOPPLER_DF_ARRAY_AVITEC, DOPPLER_DF_ARRAY_MODELS, DOPPLER_DF_ARRAY_SUMMING,
+    ADCOCK_H_DIRECTION_FINDER_WIKIPEDIA, ADCOCK_H_DIRECTION_FINDER_PATENT, ADCOCK_H_DIRECTION_FINDER_AN006, ADCOCK_H_DIRECTION_FINDER_RDF,
+    MARINE_CROSSED_LOOP_DF_WIKIPEDIA, MARINE_CROSSED_LOOP_DF_MARCONI, MARINE_CROSSED_LOOP_DF_IALA, MARINE_CROSSED_LOOP_DF_NAVIGATION, MARINE_CROSSED_LOOP_DF_JAPAN,
+    MARINE_HF_WHIP_WIKIPEDIA, MARINE_HF_WHIP_BANTEN, MARINE_HF_WHIP_ICOM, MARINE_HF_WHIP_MANUAL,
+    MOBILE_UHF_COLLINEAR_WIKIPEDIA, MOBILE_UHF_COLLINEAR_PCTEL, MOBILE_UHF_COLLINEAR_DPD,
+    PASSIVE_MICROWAVE_REFLECTOR_WIKIPEDIA, PASSIVE_MICROWAVE_REFLECTOR_NTIA, PASSIVE_MICROWAVE_REFLECTOR_MICROFLECT, PASSIVE_MICROWAVE_REFLECTOR_KTOO,
+    HORN_REFLECTOR_RELAY_WIKIPEDIA, HORN_REFLECTOR_RELAY_BELL, HORN_REFLECTOR_RELAY_PHOTO, HORN_REFLECTOR_RELAY_LABS,
+    UHF_FOUR_FACE_BROADCAST_ARRAY_WIKIPEDIA, UHF_FOUR_FACE_BROADCAST_ARRAY_KATHREIN, UHF_FOUR_FACE_BROADCAST_ARRAY_MARCONI, UHF_FOUR_FACE_BROADCAST_ARRAY_BBC,
+    VHF_UHF_EIGHT_DIPOLE_PANEL_WIKIPEDIA, VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO, VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO_PAGE, VHF_UHF_EIGHT_DIPOLE_PANEL_MARCONI, VHF_UHF_EIGHT_DIPOLE_PANEL_ITU,
+    VHF_FOUR_DIPOLE_PANEL_WIKIPEDIA, VHF_FOUR_DIPOLE_PANEL_MARCONI, VHF_FOUR_DIPOLE_PANEL_BELCO, VHF_FOUR_DIPOLE_PANEL_ITU,
+    HF_CURTAIN_HRS_WIKIPEDIA, HF_CURTAIN_HRS_ITU, HF_CURTAIN_HRS_APC, HF_CURTAIN_HRS_MOOSBRUNN, HF_CURTAIN_HRS_BBC,
+    HF_QUADRANT_WIKIPEDIA, HF_QUADRANT_WELLS, HF_QUADRANT_MOOSBRUNN, HF_QUADRANT_BEAUMONT, HF_QUADRANT_HQ,
+    HF_FAN_DIPOLE_WIKIPEDIA, HF_FAN_DIPOLE_DK7ZB, HF_FAN_DIPOLE_JOTA,
+    TWO_TOWER_MEDIUM_WAVE_ARRAY_WIKIPEDIA, TWO_TOWER_MEDIUM_WAVE_ARRAY_WILMOTTE, TWO_TOWER_MEDIUM_WAVE_ARRAY_HISTORY,
+    TWO_TOWER_MEDIUM_WAVE_ARRAY_ERI, TWO_TOWER_MEDIUM_WAVE_ARRAY_PHOTO,
+    FRANKLIN_BROADCAST_MAST_WIKIPEDIA, FRANKLIN_BROADCAST_MAST_BBC, FRANKLIN_BROADCAST_MAST_BROADCASTING,
+    FRANKLIN_BROADCAST_MAST_ARCHIVE, FRANKLIN_BROADCAST_MAST_VISIT, FRANKLIN_BROADCAST_MAST_STATION,
+    BROADCAST_MAST_RADIATOR_WIKIPEDIA, BROADCAST_MAST_RADIATOR_REGISTER,
+    BROADCAST_MAST_RADIATOR_WSM, BROADCAST_MAST_RADIATOR_PHOTO,
+    FLAT_SATELLITE_PANEL_WIKIPEDIA, FLAT_SATELLITE_PANEL_KATHREIN,
+    FLAT_SATELLITE_PANEL_SUBARRAY, FLAT_SATELLITE_PANEL_PATENT,
+    GREEN_BANK_WIKIPEDIA, GREEN_BANK_GUIDE, GREEN_BANK_SPECIFICATION, GREEN_BANK_RECEIVERS, GREEN_BANK_PHOTO,
+    OFFSET_CASSEGRAIN_VLBA_REPORT, OFFSET_CASSEGRAIN_VLBA_PHOTOS,
+    OFFSET_CASSEGRAIN_VLBA_FEEDS, OFFSET_CASSEGRAIN_VLBA_SIGNAL_PATH,
+    GREGORIAN_WIKIPEDIA, GREGORIAN_NASA, GREGORIAN_PHOTOS,
+    GREGORIAN_MIRRORS, GREGORIAN_RECEIVERS,
+    CASSEGRAIN_WIKIPEDIA, CASSEGRAIN_NASA, CASSEGRAIN_NRAO, CASSEGRAIN_ESA,
+    OFFSET_DISH_WIKIPEDIA, OFFSET_DISH_KATHREIN,
+    PARABOLIC_ANTENNA_WIKIPEDIA, SATELLITE_DISH_EUMETSAT, PRIME_FOCUS_JONSA,
+    G3JVQ_TWISTER_ARTICLE,
+    MOONBOUNCER_ARCHIVE_PHOTO,
+    TRANSVERSE_CROSS_YAGI_ARRL,
+    V_MEANDER_LPA_PATENT, V_MEANDER_LPA_BROADCAST_RIYADH, V_MEANDER_LPA_BROADCAST_KNAPPICH, V_MEANDER_LPA_BROADCAST_MOOSBRUNN,
+    TRIANGULAR_V_LPA_PATENT,
+    SHORT_NORMAL_HELIX_TONG, SHORT_NORMAL_HELIX_WIKIPEDIA,
     OK1DE_ORIGINAL,
     DIPOLE_WIKIPEDIA, GROUND_PLANE_WIKIPEDIA, NIJ_ANTENNA_GUIDE,
-    J_POLE_WIKIPEDIA, J_POLE_HUGGINS, SLIM_JIM_WIKIPEDIA, SLIM_JIM_JUDD_VHF, SLIM_JIM_JUDD_HF,
+    J_POLE_WIKIPEDIA, J_POLE_HUGGINS, COAXIAL_J_POLE_WIKIPEDIA, SLIM_JIM_WIKIPEDIA, SLIM_JIM_JUDD_VHF, SLIM_JIM_JUDD_HF,
     FULL_WAVE_LOOP_WIKIPEDIA, QUAD_CEBIK_LAYOUT, QUAD_CEBIK_MATCHING, DELTA_CEBIK_CUTTING, DELTA_CEBIK_FEED,
+    "https://mwt-www.e-technik.uni-ulm.de/public/papers/2014/2014_GEMIC_WLAN_magn-Refl.pdf#page=1",
     HB9CV_WIKIPEDIA, YAGI_WIKIPEDIA, YAGI_UDA_PAPER,
     INVERTED_WIKIPEDIA, W2EGH_DELTA_WIKIPEDIA, INVERTED_CEBIK_SLOPE, INVERTED_CEBIK_PATTERNS,
     MOXON_WIKIPEDIA, MOXON_CEBIK_REVIEW,
     HALO_WIKIPEDIA, HALO_PATENT, HALO_CUSHCRAFT, TRAP_WIKIPEDIA, TRAP_ORIGINAL,
     CANTENNA_WIKIPEDIA, CantennaSource.MIT.url, CantennaSource.CHANGPUAK.url,
-    DISCONE_WIKIPEDIA, DISCONE_PATENT, DISCONE_RESEARCH,
+    DISCONE_WIKIPEDIA, DISCONE_PATENT, DISCONE_RESEARCH, STACKED_V_UHF_WIKIPEDIA,
+    "https://antennasimulator.com/index.php/knowledge-base/directional-v-antenna/",
     FOLDED_WIKIPEDIA, FOLDED_CEBIK, FOLDED_NIST,
     G5RV_WIKIPEDIA, G5RV_VARNEY, G5RV_CEBIK,
     ZS6BKW_WIKIPEDIA, ZS6BKW_AUSTIN, ZS6BKW_CEBIK,
     LPDA_WIKIPEDIA, LPDA_CARREL, LPDA_ISBELL, LOG_YAG_ARRL, K4EWG_V_QST, TELERANA_QST, TELERANA_ARRL, SLEEVE_DIPOLE_WIKIPEDIA, SLEEVE_DIPOLE_PATENT, HILLE_T_WIKIPEDIA, HILLE_T_PATENT, COAX_VERTICAL_WIKIPEDIA, MULTEE_WIKIPEDIA, MULTEE_RSGB, SWITCHED_GROUND_PLANE_WIKIPEDIA, TRIBAND_GROUND_PLANE_WIKIPEDIA, WB1FSB_WIKIPEDIA, WB1FSB_QST, LA1EI_WIKIPEDIA, LA1EI_RADCOM, DL2EO_WIKIPEDIA, OD5CG_WIKIPEDIA, OD5CG_QST, VK2AZN_WIKIPEDIA, VK2AZN_RADCOM, TRAP_VERTICAL_QST,
     BICONICAL_WIKIPEDIA, BICONICAL_ETS, BICONICAL_NIST, W5WEU_CQ, TLDL_HAM_RADIO, HALF_DELTA_HAM_RADIO, HALF_DELTA_QST, PA0LU_WIKIPEDIA, QH_BEAM_QST, DL6WD_DELTA_DARC, DL4KCJ_HELIX_WIKIPEDIA, FERRIS_WHEEL_73, AMA2_DK5CZ_DK3BA, AMA2_DK5CZ_WIKIPEDIA, EMGL_DL2FA_RADCOM, EMGL_DL2FA_WIKIPEDIA, G0JXU_MOBILE_LOOP_VHF_COMMUNICATIONS, W5QJR_OCTAGONAL_LOOP_QST, G2BZQ_TOP_BAND_FERRITER_AMATEUR_RADIO, DL7PE_SQUARE_LOOP_CQ_DL, DL6RAL_COPPER_LOOP_CQ_DL, DF8UL_MOVING_PLATE_LOOP_CQ_DL,
     T2FD_WIKIPEDIA, T2FD_COUNTRYMAN, T2FD_CEBIK,
-    RHOMBIC_WIKIPEDIA, RHOMBIC_BELL, RHOMBIC_CEBIK,
+    RHOMBIC_WIKIPEDIA, RHOMBIC_BELL, RHOMBIC_CEBIK, OPEN_RHOMBIC_ARRL,
     BEVERAGE_WIKIPEDIA, BEVERAGE_PAPER, BEVERAGE_W8JI,
     SMALL_LOOP_WIKIPEDIA, SMALL_LOOP_AA5TB, SMALL_LOOP_VK5BR,
     TURNSTILE_WIKIPEDIA, TURNSTILE_BROWN, TURNSTILE_MATHWORKS,
     AXIAL_HELIX_WIKIPEDIA, AXIAL_HELIX_KRAUS, AXIAL_HELIX_CEBIK,
+    MOBILE_DISTRIBUTED_HELIX_WIKIPEDIA,
+    MOBILE_END_FED_HALF_WAVE_WIKIPEDIA,
+    DIRECTION_FINDING_WIKIPEDIA, DIRECTION_FINDING_IARU,
+    FERRITE_DIRECTION_FINDER_DARC,
+    DIRECTION_FINDING_EQUIPMENT_IARU,
+    G4NNA_DIRECTION_FINDER_RADCOM,
+    BROADCAST_T_WIRE_WIKIPEDIA, BROADCAST_T_WIRE_ITU,
+    BROADCAST_LONG_WIRE_WIKIPEDIA,
+    DL2ANM_WIKIPEDIA,
+    TV_VHF_WIKIPEDIA,
+    TV_VHF_YAGI_WIKIPEDIA,
+    CB_MINI_PHASED_BEAM_WIKIPEDIA,
+    HANDHELD_CB_WHIP_WIKIPEDIA, HANDHELD_CB_WHIP_MIDLAND,
+    MOBILE_CB_WHIP_SIRIO,
+    CB_BASE_FIVE_EIGHTHS_WIKIPEDIA, CB_BASE_FIVE_EIGHTHS_SIRIO,
     QUAGI_OVERBECK_QST, QUAGI_OVERBECK_RETROSPECTIVE,
     DOUBLE_QUAD_WIKIPEDIA, DOUBLE_QUAD_CEBIK, LOW_BASE_QUAD_PATENT,
+    "https://www.worldradiohistory.com/Archive-DX/QST/80s/QST-1984-12.pdf#page=191",
+    "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1971.2.pdf#page=20",
+    "https://www.waklam.de/amateurfunk/amateurfunk/70cm-doppelquad-antennen.php",
+    "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/70s/Funktechnik-1974-09.pdf#page=28",
+    "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/70s/Funktechnik-1974-09.pdf#page=26", "https://www.qsl.net/dl1yov/quad.pdf#page=1",
+    "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/The%20Radio%20Amateurs%20VHF%20Manual%201972.CV01.pdf#page=194",
     DIRECTIONAL_DELTA_HABIG_QST,
     BIG_WHEEL_WIKIPEDIA, BIG_WHEEL_ORIGINAL_QST, BIG_WHEEL_CEBIK,
     BATWING_WIKIPEDIA, BATWING_MASTERS_RCA, BATWING_PATENT,
@@ -352,6 +1152,7 @@ internal val handbookSourceAddresses = setOf(
     FERRITE_ROD_WIKIPEDIA, FERRITE_ROD_AN383,
     ACTIVE_MONOPOLE_WIKIPEDIA, ACTIVE_MONOPOLE_PA3FWM_PRINCIPLE, ACTIVE_MONOPOLE_PA3FWM_CIRCUIT,
     ACTIVE_LOOP_WIKIPEDIA, ACTIVE_LOOP_LZ1AQ_DESIGN, ACTIVE_LOOP_LZ1AQ_MODEL,
+    RINGO_RANGER_MANUAL, ISOPOLE_MANUAL,
     WINDOM_WIKIPEDIA, WINDOM_QST,
     END_FED_ZEPP_WIKIPEDIA, END_FED_ZEPP_ARRL,
     FUCHS_WIKIPEDIA, FUCHS_QST, FUCHS_DARC,
@@ -361,6 +1162,7 @@ internal val handbookSourceAddresses = setOf(
     FOUR_BAY_VHF_ARRAY_WIKIPEDIA,
     BRUCE_ARRAY_WIKIPEDIA, BRUCE_ARRAY_PATENT, BRUCE_ARRAY_ARRL,
     STERBA_CURTAIN_WIKIPEDIA, STERBA_CURTAIN_PATENT, STERBA_CURTAIN_CEBIK,
+    W1HBQ_WIKIPEDIA,
     W8JK_WIKIPEDIA, W8JK_QST,
     ZL_SPECIAL_WIKIPEDIA, ZL_SPECIAL_CEBIK, ZL_SPECIAL_PRICHARD,
     REVERSIBLE_BEAM_WIKIPEDIA, REVERSIBLE_BEAM_ARRL,
@@ -1488,6 +2290,1477 @@ internal enum class HandbookAntenna(
         R.string.handbook_twelve_element_uhf_array_advantages, R.string.handbook_twelve_element_uhf_array_drawbacks,
         R.string.handbook_twelve_element_uhf_array_pages, R.string.handbook_twelve_element_uhf_array_wikipedia, STACKED_REFLECTOR_WIKIPEDIA,
         artworkCaption = R.string.handbook_twelve_element_uhf_array_artwork_caption),
+    HB9CV_FOUR_BAY("hb9cv-four-bay", R.string.handbook_hb9cv_four_bay_title, R.string.handbook_directional,
+        R.string.handbook_hb9cv_four_bay_search, R.string.handbook_hb9cv_four_bay_summary,
+        R.drawable.handbook_thumbnail_hb9cv_four_bay, R.drawable.handbook_hb9cv_four_bay_illustration,
+        R.string.handbook_hb9cv_four_bay_illustration_description, R.string.handbook_hb9cv_four_bay_intro,
+        R.string.handbook_hb9cv_four_bay_scenarios, R.string.handbook_hb9cv_four_bay_frequencies,
+        R.string.handbook_hb9cv_four_bay_advantages, R.string.handbook_hb9cv_four_bay_drawbacks,
+        R.string.handbook_hb9cv_four_bay_pages, R.string.handbook_hb9cv_four_bay_wikipedia, HB9CV_WIKIPEDIA),
+    HB9CV_FOUR_BAY_VERTICAL("hb9cv-four-bay-vertical", R.string.handbook_hb9cv_four_bay_vertical_title, R.string.handbook_directional,
+        R.string.handbook_hb9cv_four_bay_vertical_search, R.string.handbook_hb9cv_four_bay_vertical_summary,
+        R.drawable.handbook_thumbnail_hb9cv_four_bay_vertical, R.drawable.handbook_hb9cv_four_bay_vertical_illustration,
+        R.string.handbook_hb9cv_four_bay_vertical_illustration_description, R.string.handbook_hb9cv_four_bay_vertical_intro,
+        R.string.handbook_hb9cv_four_bay_vertical_scenarios, R.string.handbook_hb9cv_four_bay_vertical_frequencies,
+        R.string.handbook_hb9cv_four_bay_vertical_advantages, R.string.handbook_hb9cv_four_bay_vertical_drawbacks,
+        R.string.handbook_hb9cv_four_bay_vertical_pages, R.string.handbook_hb9cv_four_bay_vertical_wikipedia, HB9CV_WIKIPEDIA),
+    DL2RSX_TWO_BAY("dl2rsx-two-bay", R.string.handbook_dl2rsx_two_bay_title, R.string.handbook_directional,
+        R.string.handbook_dl2rsx_two_bay_search, R.string.handbook_dl2rsx_two_bay_summary,
+        R.drawable.handbook_thumbnail_dl2rsx_two_bay, R.drawable.handbook_dl2rsx_two_bay_illustration,
+        R.string.handbook_dl2rsx_two_bay_illustration_description, R.string.handbook_dl2rsx_two_bay_intro,
+        R.string.handbook_dl2rsx_two_bay_scenarios, R.string.handbook_dl2rsx_two_bay_frequencies,
+        R.string.handbook_dl2rsx_two_bay_advantages, R.string.handbook_dl2rsx_two_bay_drawbacks,
+        R.string.handbook_dl2rsx_two_bay_pages, R.string.handbook_dl2rsx_two_bay_wikipedia, YAGI_WIKIPEDIA),
+    DL2RSX_SIDE_BY_SIDE("dl2rsx-side-by-side", R.string.handbook_dl2rsx_side_by_side_title, R.string.handbook_directional,
+        R.string.handbook_dl2rsx_side_by_side_search, R.string.handbook_dl2rsx_side_by_side_summary,
+        R.drawable.handbook_thumbnail_dl2rsx_side_by_side, R.drawable.handbook_dl2rsx_side_by_side_illustration,
+        R.string.handbook_dl2rsx_side_by_side_illustration_description, R.string.handbook_dl2rsx_side_by_side_intro,
+        R.string.handbook_dl2rsx_side_by_side_scenarios, R.string.handbook_dl2rsx_side_by_side_frequencies,
+        R.string.handbook_dl2rsx_side_by_side_advantages, R.string.handbook_dl2rsx_side_by_side_drawbacks,
+        R.string.handbook_dl2rsx_side_by_side_pages, R.string.handbook_dl2rsx_side_by_side_wikipedia, YAGI_WIKIPEDIA),
+    DL2RSX_FOUR_BAY("dl2rsx-four-bay", R.string.handbook_dl2rsx_four_bay_title, R.string.handbook_directional,
+        R.string.handbook_dl2rsx_four_bay_search, R.string.handbook_dl2rsx_four_bay_summary,
+        R.drawable.handbook_thumbnail_dl2rsx_four_bay, R.drawable.handbook_dl2rsx_four_bay_illustration,
+        R.string.handbook_dl2rsx_four_bay_illustration_description, R.string.handbook_dl2rsx_four_bay_intro,
+        R.string.handbook_dl2rsx_four_bay_scenarios, R.string.handbook_dl2rsx_four_bay_frequencies,
+        R.string.handbook_dl2rsx_four_bay_advantages, R.string.handbook_dl2rsx_four_bay_drawbacks,
+        R.string.handbook_dl2rsx_four_bay_pages, R.string.handbook_dl2rsx_four_bay_wikipedia, YAGI_WIKIPEDIA),
+    DL2RSX_MATRIX("dl2rsx-matrix", R.string.handbook_dl2rsx_matrix_title, R.string.handbook_directional,
+        R.string.handbook_dl2rsx_matrix_search, R.string.handbook_dl2rsx_matrix_summary,
+        R.drawable.handbook_thumbnail_dl2rsx_matrix, R.drawable.handbook_dl2rsx_matrix_illustration,
+        R.string.handbook_dl2rsx_matrix_illustration_description, R.string.handbook_dl2rsx_matrix_intro,
+        R.string.handbook_dl2rsx_matrix_scenarios, R.string.handbook_dl2rsx_matrix_frequencies,
+        R.string.handbook_dl2rsx_matrix_advantages, R.string.handbook_dl2rsx_matrix_drawbacks,
+        R.string.handbook_dl2rsx_matrix_pages, R.string.handbook_dl2rsx_matrix_wikipedia, YAGI_WIKIPEDIA),
+    DL2RSX_SIX("dl2rsx-six", R.string.handbook_dl2rsx_six_title, R.string.handbook_directional,
+        R.string.handbook_dl2rsx_six_search, R.string.handbook_dl2rsx_six_summary,
+        R.drawable.handbook_thumbnail_dl2rsx_six, R.drawable.handbook_dl2rsx_six_illustration,
+        R.string.handbook_dl2rsx_six_illustration_description, R.string.handbook_dl2rsx_six_intro,
+        R.string.handbook_dl2rsx_six_scenarios, R.string.handbook_dl2rsx_six_frequencies,
+        R.string.handbook_dl2rsx_six_advantages, R.string.handbook_dl2rsx_six_drawbacks,
+        R.string.handbook_dl2rsx_six_pages, R.string.handbook_dl2rsx_six_wikipedia, YAGI_WIKIPEDIA),
+    OH2EW_6X6("oh2ew-6x6", R.string.handbook_oh2ew_6x6_title, R.string.handbook_directional,
+        R.string.handbook_oh2ew_6x6_search, R.string.handbook_oh2ew_6x6_summary,
+        R.drawable.handbook_thumbnail_oh2ew_6x6, R.drawable.handbook_oh2ew_6x6_illustration,
+        R.string.handbook_oh2ew_6x6_illustration_description, R.string.handbook_oh2ew_6x6_intro,
+        R.string.handbook_oh2ew_6x6_scenarios, R.string.handbook_oh2ew_6x6_frequencies,
+        R.string.handbook_oh2ew_6x6_advantages, R.string.handbook_oh2ew_6x6_drawbacks,
+        R.string.handbook_oh2ew_6x6_pages, R.string.handbook_oh2ew_6x6_wikipedia, YAGI_WIKIPEDIA),
+    SHORT_YAGI_4X4("short-yagi-4x4", R.string.handbook_short_yagi_4x4_title, R.string.handbook_directional,
+        R.string.handbook_short_yagi_4x4_search, R.string.handbook_short_yagi_4x4_summary,
+        R.drawable.handbook_thumbnail_short_yagi_4x4, R.drawable.handbook_short_yagi_4x4_illustration,
+        R.string.handbook_short_yagi_4x4_illustration_description, R.string.handbook_short_yagi_4x4_intro,
+        R.string.handbook_short_yagi_4x4_scenarios, R.string.handbook_short_yagi_4x4_frequencies,
+        R.string.handbook_short_yagi_4x4_advantages, R.string.handbook_short_yagi_4x4_drawbacks,
+        R.string.handbook_short_yagi_4x4_pages, R.string.handbook_short_yagi_4x4_wikipedia, YAGI_WIKIPEDIA),
+    DL7KM_2M("dl7km-2m", R.string.handbook_dl7km_2m_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_2m_search, R.string.handbook_dl7km_2m_summary,
+        R.drawable.handbook_thumbnail_dl7km_2m, R.drawable.handbook_dl7km_2m_illustration,
+        R.string.handbook_dl7km_2m_illustration_description, R.string.handbook_dl7km_2m_intro,
+        R.string.handbook_dl7km_2m_scenarios, R.string.handbook_dl7km_2m_frequencies,
+        R.string.handbook_dl7km_2m_advantages, R.string.handbook_dl7km_2m_drawbacks,
+        R.string.handbook_dl7km_2m_pages, R.string.handbook_dl7km_2m_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    DL7KM_70CM("dl7km-70cm", R.string.handbook_dl7km_70cm_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_70cm_search, R.string.handbook_dl7km_70cm_summary,
+        R.drawable.handbook_thumbnail_dl7km_70cm, R.drawable.handbook_dl7km_70cm_illustration,
+        R.string.handbook_dl7km_70cm_illustration_description, R.string.handbook_dl7km_70cm_intro,
+        R.string.handbook_dl7km_70cm_scenarios, R.string.handbook_dl7km_70cm_frequencies,
+        R.string.handbook_dl7km_70cm_advantages, R.string.handbook_dl7km_70cm_drawbacks,
+        R.string.handbook_dl7km_70cm_pages, R.string.handbook_dl7km_70cm_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    COAXIAL_J_POLE("coaxial-j-pole", R.string.handbook_coaxial_j_pole_title, R.string.handbook_vertical,
+        R.string.handbook_coaxial_j_pole_search, R.string.handbook_coaxial_j_pole_summary,
+        R.drawable.handbook_thumbnail_coaxial_j_pole, R.drawable.handbook_coaxial_j_pole_illustration,
+        R.string.handbook_coaxial_j_pole_illustration_description, R.string.handbook_coaxial_j_pole_intro,
+        R.string.handbook_coaxial_j_pole_scenarios, R.string.handbook_coaxial_j_pole_frequencies,
+        R.string.handbook_coaxial_j_pole_advantages, R.string.handbook_coaxial_j_pole_drawbacks,
+        R.string.handbook_coaxial_j_pole_pages, R.string.handbook_coaxial_j_pole_wikipedia, COAXIAL_J_POLE_WIKIPEDIA),
+    WB0QH_COLLINEAR("wb0qh-collinear", R.string.handbook_wb0qh_collinear_title, R.string.handbook_vertical,
+        R.string.handbook_wb0qh_collinear_search, R.string.handbook_wb0qh_collinear_summary,
+        R.drawable.handbook_thumbnail_wb0qh_collinear, R.drawable.handbook_wb0qh_collinear_illustration,
+        R.string.handbook_wb0qh_collinear_illustration_description, R.string.handbook_wb0qh_collinear_intro,
+        R.string.handbook_wb0qh_collinear_scenarios, R.string.handbook_wb0qh_collinear_frequencies,
+        R.string.handbook_wb0qh_collinear_advantages, R.string.handbook_wb0qh_collinear_drawbacks,
+        R.string.handbook_wb0qh_collinear_pages, R.string.handbook_wb0qh_collinear_wikipedia, VERTICAL_COLLINEAR_WIKIPEDIA),
+    RINGO_RANGER("ringo-ranger", R.string.handbook_ringo_ranger_title, R.string.handbook_vertical,
+        R.string.handbook_ringo_ranger_search, R.string.handbook_ringo_ranger_summary,
+        R.drawable.handbook_thumbnail_ringo_ranger, R.drawable.handbook_ringo_ranger_illustration,
+        R.string.handbook_ringo_ranger_illustration_description, R.string.handbook_ringo_ranger_intro,
+        R.string.handbook_ringo_ranger_scenarios, R.string.handbook_ringo_ranger_frequencies,
+        R.string.handbook_ringo_ranger_advantages, R.string.handbook_ringo_ranger_drawbacks,
+        R.string.handbook_ringo_ranger_pages, R.string.handbook_ringo_ranger_wikipedia, VERTICAL_COLLINEAR_WIKIPEDIA),
+    ISOPOLE("isopole", R.string.handbook_isopole_title, R.string.handbook_vertical,
+        R.string.handbook_isopole_search, R.string.handbook_isopole_summary,
+        R.drawable.handbook_thumbnail_isopole, R.drawable.handbook_isopole_illustration,
+        R.string.handbook_isopole_illustration_description, R.string.handbook_isopole_intro,
+        R.string.handbook_isopole_scenarios, R.string.handbook_isopole_frequencies,
+        R.string.handbook_isopole_advantages, R.string.handbook_isopole_drawbacks,
+        R.string.handbook_isopole_pages, R.string.handbook_isopole_wikipedia, VERTICAL_COLLINEAR_WIKIPEDIA),
+    HALO_145("halo-145", R.string.handbook_halo_145_title, R.string.handbook_loop,
+        R.string.handbook_halo_145_search, R.string.handbook_halo_145_summary,
+        R.drawable.handbook_thumbnail_halo_145, R.drawable.handbook_halo_145_illustration,
+        R.string.handbook_halo_145_illustration_description, R.string.handbook_halo_145_intro,
+        R.string.handbook_halo_145_scenarios, R.string.handbook_halo_145_frequencies,
+        R.string.handbook_halo_145_advantages, R.string.handbook_halo_145_drawbacks,
+        R.string.handbook_halo_145_pages, R.string.handbook_halo_145_wikipedia, HALO_WIKIPEDIA),
+    ANGULAR_FOLDED_DIPOLE("angular-folded-dipole", R.string.handbook_angular_folded_dipole_title, R.string.handbook_wire,
+        R.string.handbook_angular_folded_dipole_search, R.string.handbook_angular_folded_dipole_summary,
+        R.drawable.handbook_thumbnail_angular_folded_dipole, R.drawable.handbook_angular_folded_dipole_illustration,
+        R.string.handbook_angular_folded_dipole_illustration_description, R.string.handbook_angular_folded_dipole_intro,
+        R.string.handbook_angular_folded_dipole_scenarios, R.string.handbook_angular_folded_dipole_frequencies,
+        R.string.handbook_angular_folded_dipole_advantages, R.string.handbook_angular_folded_dipole_drawbacks,
+        R.string.handbook_angular_folded_dipole_pages, R.string.handbook_angular_folded_dipole_wikipedia, FOLDED_WIKIPEDIA),
+    G3JVQ_TWISTER("g3jvq-twister", R.string.handbook_g3jvq_twister_title, R.string.handbook_directional,
+        R.string.handbook_g3jvq_twister_search, R.string.handbook_g3jvq_twister_summary,
+        R.drawable.handbook_thumbnail_g3jvq_twister, R.drawable.handbook_g3jvq_twister_illustration,
+        R.string.handbook_g3jvq_twister_illustration_description, R.string.handbook_g3jvq_twister_intro,
+        R.string.handbook_g3jvq_twister_scenarios, R.string.handbook_g3jvq_twister_frequencies,
+        R.string.handbook_g3jvq_twister_advantages, R.string.handbook_g3jvq_twister_drawbacks,
+        R.string.handbook_g3jvq_twister_pages, R.string.handbook_g3jvq_twister_wikipedia, YAGI_WIKIPEDIA),
+    SEVEN_ELEMENT_CROSS_YAGI("seven-element-cross-yagi", R.string.handbook_seven_element_cross_yagi_title, R.string.handbook_directional,
+        R.string.handbook_seven_element_cross_yagi_search, R.string.handbook_seven_element_cross_yagi_summary,
+        R.drawable.handbook_thumbnail_seven_element_cross_yagi, R.drawable.handbook_seven_element_cross_yagi_illustration,
+        R.string.handbook_seven_element_cross_yagi_illustration_description, R.string.handbook_seven_element_cross_yagi_intro,
+        R.string.handbook_seven_element_cross_yagi_scenarios, R.string.handbook_seven_element_cross_yagi_frequencies,
+        R.string.handbook_seven_element_cross_yagi_advantages, R.string.handbook_seven_element_cross_yagi_drawbacks,
+        R.string.handbook_seven_element_cross_yagi_pages, R.string.handbook_seven_element_cross_yagi_wikipedia, YAGI_WIKIPEDIA),
+    STAGGERED_CROSS_YAGI("staggered-cross-yagi", R.string.handbook_staggered_cross_yagi_title, R.string.handbook_directional,
+        R.string.handbook_staggered_cross_yagi_search, R.string.handbook_staggered_cross_yagi_summary,
+        R.drawable.handbook_thumbnail_staggered_cross_yagi, R.drawable.handbook_staggered_cross_yagi_illustration,
+        R.string.handbook_staggered_cross_yagi_illustration_description, R.string.handbook_staggered_cross_yagi_intro,
+        R.string.handbook_staggered_cross_yagi_scenarios, R.string.handbook_staggered_cross_yagi_frequencies,
+        R.string.handbook_staggered_cross_yagi_advantages, R.string.handbook_staggered_cross_yagi_drawbacks,
+        R.string.handbook_staggered_cross_yagi_pages, R.string.handbook_staggered_cross_yagi_wikipedia, YAGI_WIKIPEDIA),
+    TRANSVERSE_CROSS_YAGI("transverse-cross-yagi", R.string.handbook_transverse_cross_yagi_title, R.string.handbook_directional,
+        R.string.handbook_transverse_cross_yagi_search, R.string.handbook_transverse_cross_yagi_summary,
+        R.drawable.handbook_thumbnail_transverse_cross_yagi, R.drawable.handbook_transverse_cross_yagi_illustration,
+        R.string.handbook_transverse_cross_yagi_illustration_description, R.string.handbook_transverse_cross_yagi_intro,
+        R.string.handbook_transverse_cross_yagi_scenarios, R.string.handbook_transverse_cross_yagi_frequencies,
+        R.string.handbook_transverse_cross_yagi_advantages, R.string.handbook_transverse_cross_yagi_drawbacks,
+        R.string.handbook_transverse_cross_yagi_pages, R.string.handbook_transverse_cross_yagi_wikipedia, YAGI_WIKIPEDIA),
+    V_MEANDER_LPA("v-meander-lpa", R.string.handbook_v_meander_lpa_title, R.string.handbook_broadband,
+        R.string.handbook_v_meander_lpa_search, R.string.handbook_v_meander_lpa_summary,
+        R.drawable.handbook_thumbnail_v_meander_lpa, R.drawable.handbook_v_meander_lpa_illustration,
+        R.string.handbook_v_meander_lpa_illustration_description, R.string.handbook_v_meander_lpa_intro,
+        R.string.handbook_v_meander_lpa_scenarios, R.string.handbook_v_meander_lpa_frequencies,
+        R.string.handbook_v_meander_lpa_advantages, R.string.handbook_v_meander_lpa_drawbacks,
+        R.string.handbook_v_meander_lpa_pages, R.string.handbook_v_meander_lpa_wikipedia, LPDA_WIKIPEDIA),
+    TRIANGULAR_V_LPA("triangular-v-lpa", R.string.handbook_triangular_v_lpa_title, R.string.handbook_broadband,
+        R.string.handbook_triangular_v_lpa_search, R.string.handbook_triangular_v_lpa_summary,
+        R.drawable.handbook_thumbnail_triangular_v_lpa, R.drawable.handbook_triangular_v_lpa_illustration,
+        R.string.handbook_triangular_v_lpa_illustration_description, R.string.handbook_triangular_v_lpa_intro,
+        R.string.handbook_triangular_v_lpa_scenarios, R.string.handbook_triangular_v_lpa_frequencies,
+        R.string.handbook_triangular_v_lpa_advantages, R.string.handbook_triangular_v_lpa_drawbacks,
+        R.string.handbook_triangular_v_lpa_pages, R.string.handbook_triangular_v_lpa_wikipedia, LPDA_WIKIPEDIA),
+    SHORT_NORMAL_HELIX("short-normal-helix", R.string.handbook_short_normal_helix_title, R.string.handbook_vertical,
+        R.string.handbook_short_normal_helix_search, R.string.handbook_short_normal_helix_summary,
+        R.drawable.handbook_thumbnail_short_normal_helix, R.drawable.handbook_short_normal_helix_illustration,
+        R.string.handbook_short_normal_helix_illustration_description, R.string.handbook_short_normal_helix_intro,
+        R.string.handbook_short_normal_helix_scenarios, R.string.handbook_short_normal_helix_frequencies,
+        R.string.handbook_short_normal_helix_advantages, R.string.handbook_short_normal_helix_drawbacks,
+        R.string.handbook_short_normal_helix_pages, R.string.handbook_short_normal_helix_wikipedia, SHORT_NORMAL_HELIX_WIKIPEDIA),
+    DOUBLE_NORMAL_HELIX("double-normal-helix", R.string.handbook_double_normal_helix_title, R.string.handbook_vertical,
+        R.string.handbook_double_normal_helix_search, R.string.handbook_double_normal_helix_summary,
+        R.drawable.handbook_thumbnail_double_normal_helix, R.drawable.handbook_double_normal_helix_illustration,
+        R.string.handbook_double_normal_helix_illustration_description, R.string.handbook_double_normal_helix_intro,
+        R.string.handbook_double_normal_helix_scenarios, R.string.handbook_double_normal_helix_frequencies,
+        R.string.handbook_double_normal_helix_advantages, R.string.handbook_double_normal_helix_drawbacks,
+        R.string.handbook_double_normal_helix_pages, R.string.handbook_double_normal_helix_wikipedia, AXIAL_HELIX_WIKIPEDIA),
+    HELIKON("helikon", R.string.handbook_helikon_title, R.string.handbook_broadband,
+        R.string.handbook_helikon_search, R.string.handbook_helikon_summary,
+        R.drawable.handbook_thumbnail_helikon, R.drawable.handbook_helikon_illustration,
+        R.string.handbook_helikon_illustration_description, R.string.handbook_helikon_intro,
+        R.string.handbook_helikon_scenarios, R.string.handbook_helikon_frequencies,
+        R.string.handbook_helikon_advantages, R.string.handbook_helikon_drawbacks,
+        R.string.handbook_helikon_pages, R.string.handbook_helikon_wikipedia, DISCONE_WIKIPEDIA),
+    STACKED_V_UHF("stacked-v-uhf", R.string.handbook_stacked_v_uhf_title, R.string.handbook_directional,
+        R.string.handbook_stacked_v_uhf_search, R.string.handbook_stacked_v_uhf_summary,
+        R.drawable.handbook_thumbnail_stacked_v_uhf, R.drawable.handbook_stacked_v_uhf_illustration,
+        R.string.handbook_stacked_v_uhf_illustration_description, R.string.handbook_stacked_v_uhf_intro,
+        R.string.handbook_stacked_v_uhf_scenarios, R.string.handbook_stacked_v_uhf_frequencies,
+        R.string.handbook_stacked_v_uhf_advantages, R.string.handbook_stacked_v_uhf_drawbacks,
+        R.string.handbook_stacked_v_uhf_pages, R.string.handbook_stacked_v_uhf_wikipedia, STACKED_V_UHF_WIKIPEDIA),
+    UHF_RHOMBIC("uhf-rhombic", R.string.handbook_uhf_rhombic_title, R.string.handbook_directional,
+        R.string.handbook_uhf_rhombic_search, R.string.handbook_uhf_rhombic_summary,
+        R.drawable.handbook_thumbnail_uhf_rhombic, R.drawable.handbook_uhf_rhombic_illustration,
+        R.string.handbook_uhf_rhombic_illustration_description, R.string.handbook_uhf_rhombic_intro,
+        R.string.handbook_uhf_rhombic_scenarios, R.string.handbook_uhf_rhombic_frequencies,
+        R.string.handbook_uhf_rhombic_advantages, R.string.handbook_uhf_rhombic_drawbacks,
+        R.string.handbook_uhf_rhombic_pages, R.string.handbook_uhf_rhombic_wikipedia, RHOMBIC_WIKIPEDIA),
+    STACKED_DOUBLE_QUAD("stacked-double-quad", R.string.handbook_stacked_double_quad_title, R.string.handbook_directional,
+        R.string.handbook_stacked_double_quad_search, R.string.handbook_stacked_double_quad_summary,
+        R.drawable.handbook_thumbnail_stacked_double_quad, R.drawable.handbook_stacked_double_quad_illustration,
+        R.string.handbook_stacked_double_quad_illustration_description, R.string.handbook_stacked_double_quad_intro,
+        R.string.handbook_stacked_double_quad_scenarios, R.string.handbook_stacked_double_quad_frequencies,
+        R.string.handbook_stacked_double_quad_advantages, R.string.handbook_stacked_double_quad_drawbacks,
+        R.string.handbook_stacked_double_quad_pages, R.string.handbook_stacked_double_quad_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    FOUR_DOUBLE_QUAD_ARRAY("four-double-quad-array", R.string.handbook_four_double_quad_array_title, R.string.handbook_directional,
+        R.string.handbook_four_double_quad_array_search, R.string.handbook_four_double_quad_array_summary,
+        R.drawable.handbook_thumbnail_four_double_quad_array, R.drawable.handbook_four_double_quad_array_illustration,
+        R.string.handbook_four_double_quad_array_illustration_description, R.string.handbook_four_double_quad_array_intro,
+        R.string.handbook_four_double_quad_array_scenarios, R.string.handbook_four_double_quad_array_frequencies,
+        R.string.handbook_four_double_quad_array_advantages, R.string.handbook_four_double_quad_array_drawbacks,
+        R.string.handbook_four_double_quad_array_pages, R.string.handbook_four_double_quad_array_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    DOUBLE_DIAMOND_RADIATOR("double-diamond-radiator", R.string.handbook_double_diamond_radiator_title, R.string.handbook_loop,
+        R.string.handbook_double_diamond_radiator_search, R.string.handbook_double_diamond_radiator_summary,
+        R.drawable.handbook_thumbnail_double_diamond_radiator, R.drawable.handbook_double_diamond_radiator_illustration,
+        R.string.handbook_double_diamond_radiator_illustration_description, R.string.handbook_double_diamond_radiator_intro,
+        R.string.handbook_double_diamond_radiator_scenarios, R.string.handbook_double_diamond_radiator_frequencies,
+        R.string.handbook_double_diamond_radiator_advantages, R.string.handbook_double_diamond_radiator_drawbacks,
+        R.string.handbook_double_diamond_radiator_pages, R.string.handbook_double_diamond_radiator_wikipedia, FULL_WAVE_LOOP_WIKIPEDIA),
+    DL7KM_HYBRID_DOUBLE_QUAD("dl7km-hybrid-double-quad", R.string.handbook_dl7km_hybrid_double_quad_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_hybrid_double_quad_search, R.string.handbook_dl7km_hybrid_double_quad_summary,
+        R.drawable.handbook_thumbnail_dl7km_hybrid_double_quad, R.drawable.handbook_dl7km_hybrid_double_quad_illustration,
+        R.string.handbook_dl7km_hybrid_double_quad_illustration_description, R.string.handbook_dl7km_hybrid_double_quad_intro,
+        R.string.handbook_dl7km_hybrid_double_quad_scenarios, R.string.handbook_dl7km_hybrid_double_quad_frequencies,
+        R.string.handbook_dl7km_hybrid_double_quad_advantages, R.string.handbook_dl7km_hybrid_double_quad_drawbacks,
+        R.string.handbook_dl7km_hybrid_double_quad_pages, R.string.handbook_dl7km_hybrid_double_quad_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    DL7KM_HYBRID_PAIR("dl7km-hybrid-pair", R.string.handbook_dl7km_hybrid_pair_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_hybrid_pair_search, R.string.handbook_dl7km_hybrid_pair_summary,
+        R.drawable.handbook_thumbnail_dl7km_hybrid_pair, R.drawable.handbook_dl7km_hybrid_pair_illustration,
+        R.string.handbook_dl7km_hybrid_pair_illustration_description, R.string.handbook_dl7km_hybrid_pair_intro,
+        R.string.handbook_dl7km_hybrid_pair_scenarios, R.string.handbook_dl7km_hybrid_pair_frequencies,
+        R.string.handbook_dl7km_hybrid_pair_advantages, R.string.handbook_dl7km_hybrid_pair_drawbacks,
+        R.string.handbook_dl7km_hybrid_pair_pages, R.string.handbook_dl7km_hybrid_pair_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA),
+    DL7KM_HYBRID_FOUR("dl7km-hybrid-four", R.string.handbook_dl7km_hybrid_four_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_hybrid_four_search, R.string.handbook_dl7km_hybrid_four_summary,
+        R.drawable.handbook_thumbnail_dl7km_hybrid_four, R.drawable.handbook_dl7km_hybrid_four_illustration,
+        R.string.handbook_dl7km_hybrid_four_illustration_description, R.string.handbook_dl7km_hybrid_four_intro,
+        R.string.handbook_dl7km_hybrid_four_scenarios, R.string.handbook_dl7km_hybrid_four_frequencies,
+        R.string.handbook_dl7km_hybrid_four_advantages, R.string.handbook_dl7km_hybrid_four_drawbacks,
+        R.string.handbook_dl7km_hybrid_four_pages, R.string.handbook_dl7km_hybrid_four_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA),
+    DL7KM_HYBRID_435("dl7km-hybrid-435", R.string.handbook_dl7km_hybrid_435_title, R.string.handbook_directional,
+        R.string.handbook_dl7km_hybrid_435_search, R.string.handbook_dl7km_hybrid_435_summary,
+        R.drawable.handbook_thumbnail_dl7km_hybrid_435, R.drawable.handbook_dl7km_hybrid_435_illustration,
+        R.string.handbook_dl7km_hybrid_435_illustration_description, R.string.handbook_dl7km_hybrid_435_intro,
+        R.string.handbook_dl7km_hybrid_435_scenarios, R.string.handbook_dl7km_hybrid_435_frequencies,
+        R.string.handbook_dl7km_hybrid_435_advantages, R.string.handbook_dl7km_hybrid_435_drawbacks,
+        R.string.handbook_dl7km_hybrid_435_pages, R.string.handbook_dl7km_hybrid_435_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    DL6DW_QUADRUPLE_QUAD("dl6dw-quadruple-quad", R.string.handbook_dl6dw_quadruple_quad_title, R.string.handbook_directional,
+        R.string.handbook_dl6dw_quadruple_quad_search, R.string.handbook_dl6dw_quadruple_quad_summary,
+        R.drawable.handbook_thumbnail_dl6dw_quadruple_quad, R.drawable.handbook_dl6dw_quadruple_quad_illustration,
+        R.string.handbook_dl6dw_quadruple_quad_illustration_description, R.string.handbook_dl6dw_quadruple_quad_intro,
+        R.string.handbook_dl6dw_quadruple_quad_scenarios, R.string.handbook_dl6dw_quadruple_quad_frequencies,
+        R.string.handbook_dl6dw_quadruple_quad_advantages, R.string.handbook_dl6dw_quadruple_quad_drawbacks,
+        R.string.handbook_dl6dw_quadruple_quad_pages, R.string.handbook_dl6dw_quadruple_quad_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    VHF_MULTI_ELEMENT_QUAD("vhf-multi-element-quad", R.string.handbook_vhf_multi_element_quad_title, R.string.handbook_directional,
+        R.string.handbook_vhf_multi_element_quad_search, R.string.handbook_vhf_multi_element_quad_summary,
+        R.drawable.handbook_thumbnail_vhf_multi_element_quad, R.drawable.handbook_vhf_multi_element_quad_illustration,
+        R.string.handbook_vhf_multi_element_quad_illustration_description, R.string.handbook_vhf_multi_element_quad_intro,
+        R.string.handbook_vhf_multi_element_quad_scenarios, R.string.handbook_vhf_multi_element_quad_frequencies,
+        R.string.handbook_vhf_multi_element_quad_advantages, R.string.handbook_vhf_multi_element_quad_drawbacks,
+        R.string.handbook_vhf_multi_element_quad_pages, R.string.handbook_vhf_multi_element_quad_wikipedia, DOUBLE_QUAD_WIKIPEDIA),
+    MOBILE_DISTRIBUTED_HELIX_15M("mobile-distributed-helix-15m", R.string.handbook_mobile_distributed_helix_15m_title, R.string.handbook_vertical,
+        R.string.handbook_mobile_distributed_helix_15m_search, R.string.handbook_mobile_distributed_helix_15m_summary,
+        R.drawable.handbook_thumbnail_mobile_distributed_helix_15m, R.drawable.handbook_mobile_distributed_helix_15m_illustration,
+        R.string.handbook_mobile_distributed_helix_15m_illustration_description, R.string.handbook_mobile_distributed_helix_15m_intro,
+        R.string.handbook_mobile_distributed_helix_15m_scenarios, R.string.handbook_mobile_distributed_helix_15m_frequencies,
+        R.string.handbook_mobile_distributed_helix_15m_advantages, R.string.handbook_mobile_distributed_helix_15m_drawbacks,
+        R.string.handbook_mobile_distributed_helix_15m_pages, R.string.handbook_mobile_distributed_helix_15m_wikipedia, MOBILE_DISTRIBUTED_HELIX_WIKIPEDIA),
+    MOBILE_DISTRIBUTED_HELIX_80M("mobile-distributed-helix-80m", R.string.handbook_mobile_distributed_helix_80m_title, R.string.handbook_vertical,
+        R.string.handbook_mobile_distributed_helix_80m_search, R.string.handbook_mobile_distributed_helix_80m_summary,
+        R.drawable.handbook_thumbnail_mobile_distributed_helix_80m, R.drawable.handbook_mobile_distributed_helix_80m_illustration,
+        R.string.handbook_mobile_distributed_helix_80m_illustration_description, R.string.handbook_mobile_distributed_helix_80m_intro,
+        R.string.handbook_mobile_distributed_helix_80m_scenarios, R.string.handbook_mobile_distributed_helix_80m_frequencies,
+        R.string.handbook_mobile_distributed_helix_80m_advantages, R.string.handbook_mobile_distributed_helix_80m_drawbacks,
+        R.string.handbook_mobile_distributed_helix_80m_pages, R.string.handbook_mobile_distributed_helix_80m_wikipedia, MOBILE_DISTRIBUTED_HELIX_WIKIPEDIA),
+    MOBILE_END_FED_HALF_WAVE_145("mobile-end-fed-half-wave-145", R.string.handbook_mobile_end_fed_half_wave_145_title, R.string.handbook_vertical,
+        R.string.handbook_mobile_end_fed_half_wave_145_search, R.string.handbook_mobile_end_fed_half_wave_145_summary,
+        R.drawable.handbook_thumbnail_mobile_end_fed_half_wave_145, R.drawable.handbook_mobile_end_fed_half_wave_145_illustration,
+        R.string.handbook_mobile_end_fed_half_wave_145_illustration_description, R.string.handbook_mobile_end_fed_half_wave_145_intro,
+        R.string.handbook_mobile_end_fed_half_wave_145_scenarios, R.string.handbook_mobile_end_fed_half_wave_145_frequencies,
+        R.string.handbook_mobile_end_fed_half_wave_145_advantages, R.string.handbook_mobile_end_fed_half_wave_145_drawbacks,
+        R.string.handbook_mobile_end_fed_half_wave_145_pages, R.string.handbook_mobile_end_fed_half_wave_145_wikipedia, MOBILE_END_FED_HALF_WAVE_WIKIPEDIA),
+    DIRECTION_FINDING_LOOP_80M("80m-direction-finding-loop", R.string.handbook_80m_direction_finding_loop_title, R.string.handbook_special,
+        R.string.handbook_80m_direction_finding_loop_search, R.string.handbook_80m_direction_finding_loop_summary,
+        R.drawable.handbook_thumbnail_80m_direction_finding_loop, R.drawable.handbook_80m_direction_finding_loop_illustration,
+        R.string.handbook_80m_direction_finding_loop_illustration_description, R.string.handbook_80m_direction_finding_loop_intro,
+        R.string.handbook_80m_direction_finding_loop_scenarios, R.string.handbook_80m_direction_finding_loop_frequencies,
+        R.string.handbook_80m_direction_finding_loop_advantages, R.string.handbook_80m_direction_finding_loop_drawbacks,
+        R.string.handbook_80m_direction_finding_loop_pages, R.string.handbook_80m_direction_finding_loop_wikipedia, DIRECTION_FINDING_WIKIPEDIA),
+    FERRITE_DIRECTION_FINDER_80M("80m-ferrite-direction-finder", R.string.handbook_80m_ferrite_direction_finder_title, R.string.handbook_special,
+        R.string.handbook_80m_ferrite_direction_finder_search, R.string.handbook_80m_ferrite_direction_finder_summary,
+        R.drawable.handbook_thumbnail_80m_ferrite_direction_finder, R.drawable.handbook_80m_ferrite_direction_finder_illustration,
+        R.string.handbook_80m_ferrite_direction_finder_illustration_description, R.string.handbook_80m_ferrite_direction_finder_intro,
+        R.string.handbook_80m_ferrite_direction_finder_scenarios, R.string.handbook_80m_ferrite_direction_finder_frequencies,
+        R.string.handbook_80m_ferrite_direction_finder_advantages, R.string.handbook_80m_ferrite_direction_finder_drawbacks,
+        R.string.handbook_80m_ferrite_direction_finder_pages, R.string.handbook_80m_ferrite_direction_finder_wikipedia, SMALL_LOOP_WIKIPEDIA, artworkCaption = R.string.handbook_80m_ferrite_direction_finder_caption),
+    DJ0TR_HB9CV_DIRECTION_FINDER("dj0tr-hb9cv-direction-finder", R.string.handbook_dj0tr_hb9cv_direction_finder_title, R.string.handbook_directional,
+        R.string.handbook_dj0tr_hb9cv_direction_finder_search, R.string.handbook_dj0tr_hb9cv_direction_finder_summary,
+        R.drawable.handbook_thumbnail_dj0tr_hb9cv_direction_finder, R.drawable.handbook_dj0tr_hb9cv_direction_finder_illustration,
+        R.string.handbook_dj0tr_hb9cv_direction_finder_illustration_description, R.string.handbook_dj0tr_hb9cv_direction_finder_intro,
+        R.string.handbook_dj0tr_hb9cv_direction_finder_scenarios, R.string.handbook_dj0tr_hb9cv_direction_finder_frequencies,
+        R.string.handbook_dj0tr_hb9cv_direction_finder_advantages, R.string.handbook_dj0tr_hb9cv_direction_finder_drawbacks,
+        R.string.handbook_dj0tr_hb9cv_direction_finder_pages, R.string.handbook_dj0tr_hb9cv_direction_finder_wikipedia, HB9CV_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    G4NNA_MINIATURE_DIRECTION_FINDER("g4nna-miniature-direction-finder", R.string.handbook_g4nna_miniature_direction_finder_title, R.string.handbook_directional,
+        R.string.handbook_g4nna_miniature_direction_finder_search, R.string.handbook_g4nna_miniature_direction_finder_summary,
+        R.drawable.handbook_thumbnail_g4nna_miniature_direction_finder, R.drawable.handbook_g4nna_miniature_direction_finder_illustration,
+        R.string.handbook_g4nna_miniature_direction_finder_illustration_description, R.string.handbook_g4nna_miniature_direction_finder_intro,
+        R.string.handbook_g4nna_miniature_direction_finder_scenarios, R.string.handbook_g4nna_miniature_direction_finder_frequencies,
+        R.string.handbook_g4nna_miniature_direction_finder_advantages, R.string.handbook_g4nna_miniature_direction_finder_drawbacks,
+        R.string.handbook_g4nna_miniature_direction_finder_pages, R.string.handbook_g4nna_miniature_direction_finder_wikipedia, HB9CV_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    PRIME_FOCUS_SATELLITE_DISH("prime-focus-satellite-dish", R.string.handbook_prime_focus_satellite_dish_title, R.string.handbook_special,
+        R.string.handbook_prime_focus_satellite_dish_search, R.string.handbook_prime_focus_satellite_dish_summary,
+        R.drawable.handbook_thumbnail_prime_focus_satellite_dish, R.drawable.handbook_prime_focus_satellite_dish_illustration,
+        R.string.handbook_prime_focus_satellite_dish_illustration_description, R.string.handbook_prime_focus_satellite_dish_intro,
+        R.string.handbook_prime_focus_satellite_dish_scenarios, R.string.handbook_prime_focus_satellite_dish_frequencies,
+        R.string.handbook_prime_focus_satellite_dish_advantages, R.string.handbook_prime_focus_satellite_dish_drawbacks,
+        R.string.handbook_prime_focus_satellite_dish_pages, R.string.handbook_prime_focus_satellite_dish_wikipedia, PARABOLIC_ANTENNA_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    OFFSET_SATELLITE_DISH("offset-satellite-dish", R.string.handbook_offset_satellite_dish_title, R.string.handbook_special,
+        R.string.handbook_offset_satellite_dish_search, R.string.handbook_offset_satellite_dish_summary,
+        R.drawable.handbook_thumbnail_offset_satellite_dish, R.drawable.handbook_offset_satellite_dish_illustration,
+        R.string.handbook_offset_satellite_dish_illustration_description, R.string.handbook_offset_satellite_dish_intro,
+        R.string.handbook_offset_satellite_dish_scenarios, R.string.handbook_offset_satellite_dish_frequencies,
+        R.string.handbook_offset_satellite_dish_advantages, R.string.handbook_offset_satellite_dish_drawbacks,
+        R.string.handbook_offset_satellite_dish_pages, R.string.handbook_offset_satellite_dish_wikipedia, OFFSET_DISH_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    CASSEGRAIN_SATELLITE_DISH("cassegrain-satellite-dish", R.string.handbook_cassegrain_satellite_dish_title, R.string.handbook_special,
+        R.string.handbook_cassegrain_satellite_dish_search, R.string.handbook_cassegrain_satellite_dish_summary,
+        R.drawable.handbook_thumbnail_cassegrain_satellite_dish, R.drawable.handbook_cassegrain_satellite_dish_illustration,
+        R.string.handbook_cassegrain_satellite_dish_illustration_description, R.string.handbook_cassegrain_satellite_dish_intro,
+        R.string.handbook_cassegrain_satellite_dish_scenarios, R.string.handbook_cassegrain_satellite_dish_frequencies,
+        R.string.handbook_cassegrain_satellite_dish_advantages, R.string.handbook_cassegrain_satellite_dish_drawbacks,
+        R.string.handbook_cassegrain_satellite_dish_pages, R.string.handbook_cassegrain_satellite_dish_wikipedia, CASSEGRAIN_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    OFFSET_CASSEGRAIN_VLBA("offset-cassegrain-vlba", R.string.handbook_offset_cassegrain_vlba_title, R.string.handbook_special,
+        R.string.handbook_offset_cassegrain_vlba_search, R.string.handbook_offset_cassegrain_vlba_summary,
+        R.drawable.handbook_thumbnail_offset_cassegrain_vlba, R.drawable.handbook_offset_cassegrain_vlba_illustration,
+        R.string.handbook_offset_cassegrain_vlba_illustration_description, R.string.handbook_offset_cassegrain_vlba_intro,
+        R.string.handbook_offset_cassegrain_vlba_scenarios, R.string.handbook_offset_cassegrain_vlba_frequencies,
+        R.string.handbook_offset_cassegrain_vlba_advantages, R.string.handbook_offset_cassegrain_vlba_drawbacks,
+        R.string.handbook_offset_cassegrain_vlba_pages, R.string.handbook_offset_cassegrain_vlba_wikipedia, CASSEGRAIN_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    OFFSET_GREGORIAN_GREEN_BANK("offset-gregorian-green-bank", R.string.handbook_offset_gregorian_green_bank_title, R.string.handbook_special,
+        R.string.handbook_offset_gregorian_green_bank_search, R.string.handbook_offset_gregorian_green_bank_summary,
+        R.drawable.handbook_thumbnail_offset_gregorian_green_bank, R.drawable.handbook_offset_gregorian_green_bank_illustration,
+        R.string.handbook_offset_gregorian_green_bank_illustration_description, R.string.handbook_offset_gregorian_green_bank_intro,
+        R.string.handbook_offset_gregorian_green_bank_scenarios, R.string.handbook_offset_gregorian_green_bank_frequencies,
+        R.string.handbook_offset_gregorian_green_bank_advantages, R.string.handbook_offset_gregorian_green_bank_drawbacks,
+        R.string.handbook_offset_gregorian_green_bank_pages, R.string.handbook_offset_gregorian_green_bank_wikipedia, GREEN_BANK_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    FLAT_SATELLITE_PANEL("flat-satellite-panel", R.string.handbook_flat_satellite_panel_title, R.string.handbook_special,
+        R.string.handbook_flat_satellite_panel_search, R.string.handbook_flat_satellite_panel_summary,
+        R.drawable.handbook_thumbnail_flat_satellite_panel, R.drawable.handbook_flat_satellite_panel_illustration,
+        R.string.handbook_flat_satellite_panel_illustration_description, R.string.handbook_flat_satellite_panel_intro,
+        R.string.handbook_flat_satellite_panel_scenarios, R.string.handbook_flat_satellite_panel_frequencies,
+        R.string.handbook_flat_satellite_panel_advantages, R.string.handbook_flat_satellite_panel_drawbacks,
+        R.string.handbook_flat_satellite_panel_pages, R.string.handbook_flat_satellite_panel_wikipedia, FLAT_SATELLITE_PANEL_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    BROADCAST_MAST_RADIATOR("broadcast-mast-radiator", R.string.handbook_broadcast_mast_radiator_title, R.string.handbook_vertical,
+        R.string.handbook_broadcast_mast_radiator_search, R.string.handbook_broadcast_mast_radiator_summary,
+        R.drawable.handbook_thumbnail_broadcast_mast_radiator, R.drawable.handbook_broadcast_mast_radiator_illustration,
+        R.string.handbook_broadcast_mast_radiator_illustration_description, R.string.handbook_broadcast_mast_radiator_intro,
+        R.string.handbook_broadcast_mast_radiator_scenarios, R.string.handbook_broadcast_mast_radiator_frequencies,
+        R.string.handbook_broadcast_mast_radiator_advantages, R.string.handbook_broadcast_mast_radiator_drawbacks,
+        R.string.handbook_broadcast_mast_radiator_pages, R.string.handbook_broadcast_mast_radiator_wikipedia, BROADCAST_MAST_RADIATOR_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_special),
+    FRANKLIN_BROADCAST_MAST("franklin-broadcast-mast", R.string.handbook_franklin_broadcast_mast_title, R.string.handbook_vertical,
+        R.string.handbook_franklin_broadcast_mast_search, R.string.handbook_franklin_broadcast_mast_summary,
+        R.drawable.handbook_thumbnail_franklin_broadcast_mast, R.drawable.handbook_franklin_broadcast_mast_illustration,
+        R.string.handbook_franklin_broadcast_mast_illustration_description, R.string.handbook_franklin_broadcast_mast_intro,
+        R.string.handbook_franklin_broadcast_mast_scenarios, R.string.handbook_franklin_broadcast_mast_frequencies,
+        R.string.handbook_franklin_broadcast_mast_advantages, R.string.handbook_franklin_broadcast_mast_drawbacks,
+        R.string.handbook_franklin_broadcast_mast_pages, R.string.handbook_franklin_broadcast_mast_wikipedia, FRANKLIN_BROADCAST_MAST_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_special),
+    HF_WIRE_SIX_SHOOTER("hf-wire-six-shooter", R.string.handbook_hf_wire_six_shooter_title, R.string.handbook_directional,
+        R.string.handbook_hf_wire_six_shooter_search, R.string.handbook_hf_wire_six_shooter_summary,
+        R.drawable.handbook_thumbnail_hf_wire_six_shooter, R.drawable.handbook_hf_wire_six_shooter_illustration,
+        R.string.handbook_hf_wire_six_shooter_illustration_description, R.string.handbook_hf_wire_six_shooter_intro,
+        R.string.handbook_hf_wire_six_shooter_scenarios, R.string.handbook_hf_wire_six_shooter_frequencies,
+        R.string.handbook_hf_wire_six_shooter_advantages, R.string.handbook_hf_wire_six_shooter_drawbacks,
+        R.string.handbook_hf_wire_six_shooter_pages, R.string.handbook_hf_wire_six_shooter_wikipedia, HF_WIRE_SIX_SHOOTER_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_six_shooter_caption),
+    HF_WIRE_STACKED_BENT_DIPOLE("hf-wire-stacked-bent-dipole", R.string.handbook_hf_wire_stacked_bent_dipole_title, R.string.handbook_directional,
+        R.string.handbook_hf_wire_stacked_bent_dipole_search, R.string.handbook_hf_wire_stacked_bent_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_wire_stacked_bent_dipole, R.drawable.handbook_hf_wire_stacked_bent_dipole_illustration,
+        R.string.handbook_hf_wire_stacked_bent_dipole_illustration_description, R.string.handbook_hf_wire_stacked_bent_dipole_intro,
+        R.string.handbook_hf_wire_stacked_bent_dipole_scenarios, R.string.handbook_hf_wire_stacked_bent_dipole_frequencies,
+        R.string.handbook_hf_wire_stacked_bent_dipole_advantages, R.string.handbook_hf_wire_stacked_bent_dipole_drawbacks,
+        R.string.handbook_hf_wire_stacked_bent_dipole_pages, R.string.handbook_hf_wire_stacked_bent_dipole_wikipedia, HF_WIRE_STACKED_BENT_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_stacked_bent_dipole_caption),
+    HF_WIRE_BIDIRECTIONAL_BISQUARE("hf-wire-bidirectional-bisquare", R.string.handbook_hf_wire_bidirectional_bisquare_title, R.string.handbook_directional,
+        R.string.handbook_hf_wire_bidirectional_bisquare_search, R.string.handbook_hf_wire_bidirectional_bisquare_summary,
+        R.drawable.handbook_thumbnail_hf_wire_bidirectional_bisquare, R.drawable.handbook_hf_wire_bidirectional_bisquare_illustration,
+        R.string.handbook_hf_wire_bidirectional_bisquare_illustration_description, R.string.handbook_hf_wire_bidirectional_bisquare_intro,
+        R.string.handbook_hf_wire_bidirectional_bisquare_scenarios, R.string.handbook_hf_wire_bidirectional_bisquare_frequencies,
+        R.string.handbook_hf_wire_bidirectional_bisquare_advantages, R.string.handbook_hf_wire_bidirectional_bisquare_drawbacks,
+        R.string.handbook_hf_wire_bidirectional_bisquare_pages, R.string.handbook_hf_wire_bidirectional_bisquare_wikipedia, HF_WIRE_BIDIRECTIONAL_BISQUARE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_bidirectional_bisquare_caption),
+    HF_WIRE_LAZY_H("hf-wire-lazy-h", R.string.handbook_hf_wire_lazy_h_title, R.string.handbook_directional,
+        R.string.handbook_hf_wire_lazy_h_search, R.string.handbook_hf_wire_lazy_h_summary,
+        R.drawable.handbook_thumbnail_hf_wire_lazy_h, R.drawable.handbook_hf_wire_lazy_h_illustration,
+        R.string.handbook_hf_wire_lazy_h_illustration_description, R.string.handbook_hf_wire_lazy_h_intro,
+        R.string.handbook_hf_wire_lazy_h_scenarios, R.string.handbook_hf_wire_lazy_h_frequencies,
+        R.string.handbook_hf_wire_lazy_h_advantages, R.string.handbook_hf_wire_lazy_h_drawbacks,
+        R.string.handbook_hf_wire_lazy_h_pages, R.string.handbook_hf_wire_lazy_h_wikipedia, HF_WIRE_LAZY_H_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_lazy_h_caption),
+    HF_WIRE_FRANKLIN("hf-wire-franklin", R.string.handbook_hf_wire_franklin_title, R.string.handbook_directional,
+        R.string.handbook_hf_wire_franklin_search, R.string.handbook_hf_wire_franklin_summary,
+        R.drawable.handbook_thumbnail_hf_wire_franklin, R.drawable.handbook_hf_wire_franklin_illustration,
+        R.string.handbook_hf_wire_franklin_illustration_description, R.string.handbook_hf_wire_franklin_intro,
+        R.string.handbook_hf_wire_franklin_scenarios, R.string.handbook_hf_wire_franklin_frequencies,
+        R.string.handbook_hf_wire_franklin_advantages, R.string.handbook_hf_wire_franklin_drawbacks,
+        R.string.handbook_hf_wire_franklin_pages, R.string.handbook_hf_wire_franklin_wikipedia, HF_WIRE_FRANKLIN_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_franklin_caption),
+    HF_TWO_ELEMENT_WIRE_COLLINEAR("hf-two-element-wire-collinear", R.string.handbook_hf_two_element_wire_collinear_title, R.string.handbook_directional,
+        R.string.handbook_hf_two_element_wire_collinear_search, R.string.handbook_hf_two_element_wire_collinear_summary,
+        R.drawable.handbook_thumbnail_hf_two_element_wire_collinear, R.drawable.handbook_hf_two_element_wire_collinear_illustration,
+        R.string.handbook_hf_two_element_wire_collinear_illustration_description, R.string.handbook_hf_two_element_wire_collinear_intro,
+        R.string.handbook_hf_two_element_wire_collinear_scenarios, R.string.handbook_hf_two_element_wire_collinear_frequencies,
+        R.string.handbook_hf_two_element_wire_collinear_advantages, R.string.handbook_hf_two_element_wire_collinear_drawbacks,
+        R.string.handbook_hf_two_element_wire_collinear_pages, R.string.handbook_hf_two_element_wire_collinear_wikipedia, HF_TWO_ELEMENT_WIRE_COLLINEAR_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_two_element_wire_collinear_caption),
+    HF_FULL_WAVE_DIPOLE("hf-full-wave-dipole", R.string.handbook_hf_full_wave_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_full_wave_dipole_search, R.string.handbook_hf_full_wave_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_full_wave_dipole, R.drawable.handbook_hf_full_wave_dipole_illustration,
+        R.string.handbook_hf_full_wave_dipole_illustration_description, R.string.handbook_hf_full_wave_dipole_intro,
+        R.string.handbook_hf_full_wave_dipole_scenarios, R.string.handbook_hf_full_wave_dipole_frequencies,
+        R.string.handbook_hf_full_wave_dipole_advantages, R.string.handbook_hf_full_wave_dipole_drawbacks,
+        R.string.handbook_hf_full_wave_dipole_pages, R.string.handbook_hf_full_wave_dipole_wikipedia, HF_FULL_WAVE_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_full_wave_dipole_caption),
+    VHF_M2_HO_LOOP_STACK("vhf-m2-2m-ho-loop-stack", R.string.handbook_vhf_m2_ho_loop_stack_title, R.string.handbook_loop,
+        R.string.handbook_vhf_m2_ho_loop_stack_search, R.string.handbook_vhf_m2_ho_loop_stack_summary,
+        R.drawable.handbook_thumbnail_vhf_m2_ho_loop_stack, R.drawable.handbook_vhf_m2_ho_loop_stack_illustration,
+        R.string.handbook_vhf_m2_ho_loop_stack_illustration_description, R.string.handbook_vhf_m2_ho_loop_stack_intro,
+        R.string.handbook_vhf_m2_ho_loop_stack_scenarios, R.string.handbook_vhf_m2_ho_loop_stack_frequencies,
+        R.string.handbook_vhf_m2_ho_loop_stack_advantages, R.string.handbook_vhf_m2_ho_loop_stack_drawbacks,
+        R.string.handbook_vhf_m2_ho_loop_stack_pages, R.string.handbook_vhf_m2_ho_loop_stack_wikipedia, VHF_M2_HO_LOOP_STACK_WIKIPEDIA,
+        artworkCaption = R.string.handbook_vhf_m2_ho_loop_stack_caption),
+    SATCOM_AMATEUR_ELK_2M440L5("satcom-amateur-elk-2m440l5", R.string.handbook_satcom_amateur_elk_2m440l5_title, R.string.handbook_directional,
+        R.string.handbook_satcom_amateur_elk_2m440l5_search, R.string.handbook_satcom_amateur_elk_2m440l5_summary,
+        R.drawable.handbook_thumbnail_satcom_amateur_elk_2m440l5, R.drawable.handbook_satcom_amateur_elk_2m440l5_illustration,
+        R.string.handbook_satcom_amateur_elk_2m440l5_illustration_description, R.string.handbook_satcom_amateur_elk_2m440l5_intro,
+        R.string.handbook_satcom_amateur_elk_2m440l5_scenarios, R.string.handbook_satcom_amateur_elk_2m440l5_frequencies,
+        R.string.handbook_satcom_amateur_elk_2m440l5_advantages, R.string.handbook_satcom_amateur_elk_2m440l5_drawbacks,
+        R.string.handbook_satcom_amateur_elk_2m440l5_pages, R.string.handbook_satcom_amateur_elk_2m440l5_wikipedia, SATCOM_AMATEUR_ELK_2M440L5_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_amateur_elk_2m440l5_caption),
+    SATCOM_AMATEUR_ARROW_II_146437("satcom-amateur-arrow-ii-146437", R.string.handbook_satcom_amateur_arrow_ii_146437_title, R.string.handbook_directional,
+        R.string.handbook_satcom_amateur_arrow_ii_146437_search, R.string.handbook_satcom_amateur_arrow_ii_146437_summary,
+        R.drawable.handbook_thumbnail_satcom_amateur_arrow_ii_146437, R.drawable.handbook_satcom_amateur_arrow_ii_146437_illustration,
+        R.string.handbook_satcom_amateur_arrow_ii_146437_illustration_description, R.string.handbook_satcom_amateur_arrow_ii_146437_intro,
+        R.string.handbook_satcom_amateur_arrow_ii_146437_scenarios, R.string.handbook_satcom_amateur_arrow_ii_146437_frequencies,
+        R.string.handbook_satcom_amateur_arrow_ii_146437_advantages, R.string.handbook_satcom_amateur_arrow_ii_146437_drawbacks,
+        R.string.handbook_satcom_amateur_arrow_ii_146437_pages, R.string.handbook_satcom_amateur_arrow_ii_146437_wikipedia, SATCOM_AMATEUR_ARROW_II_146437_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_amateur_arrow_ii_146437_caption),
+    SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM("satcom-amateur-aa2tx-lindenblad-70cm", R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_title, R.string.handbook_special,
+        R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_search, R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_summary,
+        R.drawable.handbook_thumbnail_satcom_amateur_aa2tx_lindenblad_70cm, R.drawable.handbook_satcom_amateur_aa2tx_lindenblad_70cm_illustration,
+        R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_illustration_description, R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_intro,
+        R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_scenarios, R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_frequencies,
+        R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_advantages, R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_drawbacks,
+        R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_pages, R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_wikipedia, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_caption),
+    SATCOM_AMATEUR_M2_EB432("satcom-amateur-m2-eb432", R.string.handbook_satcom_amateur_m2_eb432_title, R.string.handbook_loop,
+        R.string.handbook_satcom_amateur_m2_eb432_search, R.string.handbook_satcom_amateur_m2_eb432_summary,
+        R.drawable.handbook_thumbnail_satcom_amateur_m2_eb432, R.drawable.handbook_satcom_amateur_m2_eb432_illustration,
+        R.string.handbook_satcom_amateur_m2_eb432_illustration_description, R.string.handbook_satcom_amateur_m2_eb432_intro,
+        R.string.handbook_satcom_amateur_m2_eb432_scenarios, R.string.handbook_satcom_amateur_m2_eb432_frequencies,
+        R.string.handbook_satcom_amateur_m2_eb432_advantages, R.string.handbook_satcom_amateur_m2_eb432_drawbacks,
+        R.string.handbook_satcom_amateur_m2_eb432_pages, R.string.handbook_satcom_amateur_m2_eb432_wikipedia, SATCOM_AMATEUR_M2_EB432_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_amateur_m2_eb432_caption),
+    SATCOM_AMATEUR_M2_436CP16("satcom-amateur-m2-436cp16", R.string.handbook_satcom_amateur_m2_436cp16_title, R.string.handbook_directional,
+        R.string.handbook_satcom_amateur_m2_436cp16_search, R.string.handbook_satcom_amateur_m2_436cp16_summary,
+        R.drawable.handbook_thumbnail_satcom_amateur_m2_436cp16, R.drawable.handbook_satcom_amateur_m2_436cp16_illustration,
+        R.string.handbook_satcom_amateur_m2_436cp16_illustration_description, R.string.handbook_satcom_amateur_m2_436cp16_intro,
+        R.string.handbook_satcom_amateur_m2_436cp16_scenarios, R.string.handbook_satcom_amateur_m2_436cp16_frequencies,
+        R.string.handbook_satcom_amateur_m2_436cp16_advantages, R.string.handbook_satcom_amateur_m2_436cp16_drawbacks,
+        R.string.handbook_satcom_amateur_m2_436cp16_pages, R.string.handbook_satcom_amateur_m2_436cp16_wikipedia, SATCOM_AMATEUR_M2_436CP16_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_amateur_m2_436cp16_caption),
+    SATCOM_LBAND_CHELTON_AMH082("satcom-lband-chelton-amh082", R.string.handbook_satcom_lband_chelton_amh082_title, R.string.handbook_special,
+        R.string.handbook_satcom_lband_chelton_amh082_search, R.string.handbook_satcom_lband_chelton_amh082_summary,
+        R.drawable.handbook_thumbnail_satcom_lband_chelton_amh082, R.drawable.handbook_satcom_lband_chelton_amh082_illustration,
+        R.string.handbook_satcom_lband_chelton_amh082_illustration_description, R.string.handbook_satcom_lband_chelton_amh082_intro,
+        R.string.handbook_satcom_lband_chelton_amh082_scenarios, R.string.handbook_satcom_lband_chelton_amh082_frequencies,
+        R.string.handbook_satcom_lband_chelton_amh082_advantages, R.string.handbook_satcom_lband_chelton_amh082_drawbacks,
+        R.string.handbook_satcom_lband_chelton_amh082_pages, R.string.handbook_satcom_lband_chelton_amh082_wikipedia, SATCOM_LBAND_CHELTON_AMH082_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_lband_chelton_amh082_caption),
+    SATCOM_LBAND_CHELTON_FPA1258("satcom-lband-chelton-fpa1258", R.string.handbook_satcom_lband_chelton_fpa1258_title, R.string.handbook_special,
+        R.string.handbook_satcom_lband_chelton_fpa1258_search, R.string.handbook_satcom_lband_chelton_fpa1258_summary,
+        R.drawable.handbook_thumbnail_satcom_lband_chelton_fpa1258, R.drawable.handbook_satcom_lband_chelton_fpa1258_illustration,
+        R.string.handbook_satcom_lband_chelton_fpa1258_illustration_description, R.string.handbook_satcom_lband_chelton_fpa1258_intro,
+        R.string.handbook_satcom_lband_chelton_fpa1258_scenarios, R.string.handbook_satcom_lband_chelton_fpa1258_frequencies,
+        R.string.handbook_satcom_lband_chelton_fpa1258_advantages, R.string.handbook_satcom_lband_chelton_fpa1258_drawbacks,
+        R.string.handbook_satcom_lband_chelton_fpa1258_pages, R.string.handbook_satcom_lband_chelton_fpa1258_wikipedia, SATCOM_LBAND_CHELTON_FPA1258_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_lband_chelton_fpa1258_caption),
+    SATCOM_LBAND_CHELTON_FPA1265("satcom-lband-chelton-fpa1265", R.string.handbook_satcom_lband_chelton_fpa1265_title, R.string.handbook_special,
+        R.string.handbook_satcom_lband_chelton_fpa1265_search, R.string.handbook_satcom_lband_chelton_fpa1265_summary,
+        R.drawable.handbook_thumbnail_satcom_lband_chelton_fpa1265, R.drawable.handbook_satcom_lband_chelton_fpa1265_illustration,
+        R.string.handbook_satcom_lband_chelton_fpa1265_illustration_description, R.string.handbook_satcom_lband_chelton_fpa1265_intro,
+        R.string.handbook_satcom_lband_chelton_fpa1265_scenarios, R.string.handbook_satcom_lband_chelton_fpa1265_frequencies,
+        R.string.handbook_satcom_lband_chelton_fpa1265_advantages, R.string.handbook_satcom_lband_chelton_fpa1265_drawbacks,
+        R.string.handbook_satcom_lband_chelton_fpa1265_pages, R.string.handbook_satcom_lband_chelton_fpa1265_wikipedia, SATCOM_LBAND_CHELTON_FPA1265_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_lband_chelton_fpa1265_caption),
+    SATCOM_THURAYA_COBHAM_LPA1405("satcom-thuraya-cobham-lpa1405", R.string.handbook_satcom_thuraya_cobham_lpa1405_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_lpa1405_search, R.string.handbook_satcom_thuraya_cobham_lpa1405_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_lpa1405, R.drawable.handbook_satcom_thuraya_cobham_lpa1405_illustration,
+        R.string.handbook_satcom_thuraya_cobham_lpa1405_illustration_description, R.string.handbook_satcom_thuraya_cobham_lpa1405_intro,
+        R.string.handbook_satcom_thuraya_cobham_lpa1405_scenarios, R.string.handbook_satcom_thuraya_cobham_lpa1405_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_lpa1405_advantages, R.string.handbook_satcom_thuraya_cobham_lpa1405_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_lpa1405_pages, R.string.handbook_satcom_thuraya_cobham_lpa1405_wikipedia, SATCOM_THURAYA_COBHAM_LPA1405_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_lpa1405_caption),
+    SATCOM_THURAYA_COBHAM_HOA1404("satcom-thuraya-cobham-hoa1404", R.string.handbook_satcom_thuraya_cobham_hoa1404_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_hoa1404_search, R.string.handbook_satcom_thuraya_cobham_hoa1404_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_hoa1404, R.drawable.handbook_satcom_thuraya_cobham_hoa1404_illustration,
+        R.string.handbook_satcom_thuraya_cobham_hoa1404_illustration_description, R.string.handbook_satcom_thuraya_cobham_hoa1404_intro,
+        R.string.handbook_satcom_thuraya_cobham_hoa1404_scenarios, R.string.handbook_satcom_thuraya_cobham_hoa1404_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_hoa1404_advantages, R.string.handbook_satcom_thuraya_cobham_hoa1404_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_hoa1404_pages, R.string.handbook_satcom_thuraya_cobham_hoa1404_wikipedia, SATCOM_THURAYA_COBHAM_HOA1404_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_hoa1404_caption),
+    SATCOM_THURAYA_COBHAM_HOA1977("satcom-thuraya-cobham-hoa1977", R.string.handbook_satcom_thuraya_cobham_hoa1977_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_hoa1977_search, R.string.handbook_satcom_thuraya_cobham_hoa1977_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_hoa1977, R.drawable.handbook_satcom_thuraya_cobham_hoa1977_illustration,
+        R.string.handbook_satcom_thuraya_cobham_hoa1977_illustration_description, R.string.handbook_satcom_thuraya_cobham_hoa1977_intro,
+        R.string.handbook_satcom_thuraya_cobham_hoa1977_scenarios, R.string.handbook_satcom_thuraya_cobham_hoa1977_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_hoa1977_advantages, R.string.handbook_satcom_thuraya_cobham_hoa1977_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_hoa1977_pages, R.string.handbook_satcom_thuraya_cobham_hoa1977_wikipedia, SATCOM_THURAYA_COBHAM_HOA1977_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_hoa1977_caption),
+    SATCOM_THURAYA_COBHAM_FPA2019("satcom-thuraya-cobham-fpa2019", R.string.handbook_satcom_thuraya_cobham_fpa2019_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_fpa2019_search, R.string.handbook_satcom_thuraya_cobham_fpa2019_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_fpa2019, R.drawable.handbook_satcom_thuraya_cobham_fpa2019_illustration,
+        R.string.handbook_satcom_thuraya_cobham_fpa2019_illustration_description, R.string.handbook_satcom_thuraya_cobham_fpa2019_intro,
+        R.string.handbook_satcom_thuraya_cobham_fpa2019_scenarios, R.string.handbook_satcom_thuraya_cobham_fpa2019_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_fpa2019_advantages, R.string.handbook_satcom_thuraya_cobham_fpa2019_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_fpa2019_pages, R.string.handbook_satcom_thuraya_cobham_fpa2019_wikipedia, SATCOM_THURAYA_COBHAM_FPA2019_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_fpa2019_caption),
+    SATCOM_THURAYA_COBHAM_HOA1486("satcom-thuraya-cobham-hoa1486", R.string.handbook_satcom_thuraya_cobham_hoa1486_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_hoa1486_search, R.string.handbook_satcom_thuraya_cobham_hoa1486_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_hoa1486, R.drawable.handbook_satcom_thuraya_cobham_hoa1486_illustration,
+        R.string.handbook_satcom_thuraya_cobham_hoa1486_illustration_description, R.string.handbook_satcom_thuraya_cobham_hoa1486_intro,
+        R.string.handbook_satcom_thuraya_cobham_hoa1486_scenarios, R.string.handbook_satcom_thuraya_cobham_hoa1486_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_hoa1486_advantages, R.string.handbook_satcom_thuraya_cobham_hoa1486_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_hoa1486_pages, R.string.handbook_satcom_thuraya_cobham_hoa1486_wikipedia, SATCOM_THURAYA_COBHAM_HOA1486_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_hoa1486_caption),
+    SATCOM_THURAYA_COBHAM_HOA1577("satcom-thuraya-cobham-hoa1577", R.string.handbook_satcom_thuraya_cobham_hoa1577_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_hoa1577_search, R.string.handbook_satcom_thuraya_cobham_hoa1577_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_hoa1577, R.drawable.handbook_satcom_thuraya_cobham_hoa1577_illustration,
+        R.string.handbook_satcom_thuraya_cobham_hoa1577_illustration_description, R.string.handbook_satcom_thuraya_cobham_hoa1577_intro,
+        R.string.handbook_satcom_thuraya_cobham_hoa1577_scenarios, R.string.handbook_satcom_thuraya_cobham_hoa1577_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_hoa1577_advantages, R.string.handbook_satcom_thuraya_cobham_hoa1577_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_hoa1577_pages, R.string.handbook_satcom_thuraya_cobham_hoa1577_wikipedia, SATCOM_THURAYA_COBHAM_HOA1577_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_hoa1577_caption),
+    SATCOM_THURAYA_COBHAM_FPA1563("satcom-thuraya-cobham-fpa1563", R.string.handbook_satcom_thuraya_cobham_fpa1563_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_fpa1563_search, R.string.handbook_satcom_thuraya_cobham_fpa1563_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_fpa1563, R.drawable.handbook_satcom_thuraya_cobham_fpa1563_illustration,
+        R.string.handbook_satcom_thuraya_cobham_fpa1563_illustration_description, R.string.handbook_satcom_thuraya_cobham_fpa1563_intro,
+        R.string.handbook_satcom_thuraya_cobham_fpa1563_scenarios, R.string.handbook_satcom_thuraya_cobham_fpa1563_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_fpa1563_advantages, R.string.handbook_satcom_thuraya_cobham_fpa1563_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_fpa1563_pages, R.string.handbook_satcom_thuraya_cobham_fpa1563_wikipedia, SATCOM_THURAYA_COBHAM_FPA1563_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_fpa1563_caption),
+    SATCOM_THURAYA_COBHAM_LPA1459("satcom-thuraya-cobham-lpa1459", R.string.handbook_satcom_thuraya_cobham_lpa1459_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_lpa1459_search, R.string.handbook_satcom_thuraya_cobham_lpa1459_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_lpa1459, R.drawable.handbook_satcom_thuraya_cobham_lpa1459_illustration,
+        R.string.handbook_satcom_thuraya_cobham_lpa1459_illustration_description, R.string.handbook_satcom_thuraya_cobham_lpa1459_intro,
+        R.string.handbook_satcom_thuraya_cobham_lpa1459_scenarios, R.string.handbook_satcom_thuraya_cobham_lpa1459_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_lpa1459_advantages, R.string.handbook_satcom_thuraya_cobham_lpa1459_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_lpa1459_pages, R.string.handbook_satcom_thuraya_cobham_lpa1459_wikipedia, SATCOM_THURAYA_COBHAM_LPA1459_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_lpa1459_caption),
+    SATCOM_THURAYA_COBHAM_HOA1548("satcom-thuraya-cobham-hoa1548", R.string.handbook_satcom_thuraya_cobham_hoa1548_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_hoa1548_search, R.string.handbook_satcom_thuraya_cobham_hoa1548_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_hoa1548, R.drawable.handbook_satcom_thuraya_cobham_hoa1548_illustration,
+        R.string.handbook_satcom_thuraya_cobham_hoa1548_illustration_description, R.string.handbook_satcom_thuraya_cobham_hoa1548_intro,
+        R.string.handbook_satcom_thuraya_cobham_hoa1548_scenarios, R.string.handbook_satcom_thuraya_cobham_hoa1548_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_hoa1548_advantages, R.string.handbook_satcom_thuraya_cobham_hoa1548_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_hoa1548_pages, R.string.handbook_satcom_thuraya_cobham_hoa1548_wikipedia, SATCOM_THURAYA_COBHAM_HOA1548_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_hoa1548_caption),
+    SATCOM_THURAYA_COBHAM_EA1535("satcom-thuraya-cobham-ea1535", R.string.handbook_satcom_thuraya_cobham_ea1535_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_ea1535_search, R.string.handbook_satcom_thuraya_cobham_ea1535_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_ea1535, R.drawable.handbook_satcom_thuraya_cobham_ea1535_illustration,
+        R.string.handbook_satcom_thuraya_cobham_ea1535_illustration_description, R.string.handbook_satcom_thuraya_cobham_ea1535_intro,
+        R.string.handbook_satcom_thuraya_cobham_ea1535_scenarios, R.string.handbook_satcom_thuraya_cobham_ea1535_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_ea1535_advantages, R.string.handbook_satcom_thuraya_cobham_ea1535_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_ea1535_pages, R.string.handbook_satcom_thuraya_cobham_ea1535_wikipedia, SATCOM_THURAYA_COBHAM_EA1535_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_ea1535_caption),
+    SATCOM_THURAYA_COBHAM_EA1426("satcom-thuraya-cobham-ea1426", R.string.handbook_satcom_thuraya_cobham_ea1426_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_cobham_ea1426_search, R.string.handbook_satcom_thuraya_cobham_ea1426_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_cobham_ea1426, R.drawable.handbook_satcom_thuraya_cobham_ea1426_illustration,
+        R.string.handbook_satcom_thuraya_cobham_ea1426_illustration_description, R.string.handbook_satcom_thuraya_cobham_ea1426_intro,
+        R.string.handbook_satcom_thuraya_cobham_ea1426_scenarios, R.string.handbook_satcom_thuraya_cobham_ea1426_frequencies,
+        R.string.handbook_satcom_thuraya_cobham_ea1426_advantages, R.string.handbook_satcom_thuraya_cobham_ea1426_drawbacks,
+        R.string.handbook_satcom_thuraya_cobham_ea1426_pages, R.string.handbook_satcom_thuraya_cobham_ea1426_wikipedia, SATCOM_THURAYA_COBHAM_EA1426_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_cobham_ea1426_caption),
+    SATCOM_THURAYA_MARINESTAR_MNB01("satcom-thuraya-marinestar-mnb01", R.string.handbook_satcom_thuraya_marinestar_mnb01_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_marinestar_mnb01_search, R.string.handbook_satcom_thuraya_marinestar_mnb01_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_marinestar_mnb01, R.drawable.handbook_satcom_thuraya_marinestar_mnb01_illustration,
+        R.string.handbook_satcom_thuraya_marinestar_mnb01_illustration_description, R.string.handbook_satcom_thuraya_marinestar_mnb01_intro,
+        R.string.handbook_satcom_thuraya_marinestar_mnb01_scenarios, R.string.handbook_satcom_thuraya_marinestar_mnb01_frequencies,
+        R.string.handbook_satcom_thuraya_marinestar_mnb01_advantages, R.string.handbook_satcom_thuraya_marinestar_mnb01_drawbacks,
+        R.string.handbook_satcom_thuraya_marinestar_mnb01_pages, R.string.handbook_satcom_thuraya_marinestar_mnb01_wikipedia, SATCOM_THURAYA_MARINESTAR_MNB01_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_marinestar_mnb01_caption),
+    SATCOM_THURAYA_SPACECOM_IP221("satcom-thuraya-spacecom-ip221", R.string.handbook_satcom_thuraya_spacecom_ip221_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_spacecom_ip221_search, R.string.handbook_satcom_thuraya_spacecom_ip221_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_spacecom_ip221, R.drawable.handbook_satcom_thuraya_spacecom_ip221_illustration,
+        R.string.handbook_satcom_thuraya_spacecom_ip221_illustration_description, R.string.handbook_satcom_thuraya_spacecom_ip221_intro,
+        R.string.handbook_satcom_thuraya_spacecom_ip221_scenarios, R.string.handbook_satcom_thuraya_spacecom_ip221_frequencies,
+        R.string.handbook_satcom_thuraya_spacecom_ip221_advantages, R.string.handbook_satcom_thuraya_spacecom_ip221_drawbacks,
+        R.string.handbook_satcom_thuraya_spacecom_ip221_pages, R.string.handbook_satcom_thuraya_spacecom_ip221_wikipedia, SATCOM_THURAYA_SPACECOM_IP221_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_spacecom_ip221_caption),
+    SATCOM_THURAYA_SCAN_62100("satcom-thuraya-scan-62100", R.string.handbook_satcom_thuraya_scan_62100_title, R.string.handbook_special,
+        R.string.handbook_satcom_thuraya_scan_62100_search, R.string.handbook_satcom_thuraya_scan_62100_summary,
+        R.drawable.handbook_thumbnail_satcom_thuraya_scan_62100, R.drawable.handbook_satcom_thuraya_scan_62100_illustration,
+        R.string.handbook_satcom_thuraya_scan_62100_illustration_description, R.string.handbook_satcom_thuraya_scan_62100_intro,
+        R.string.handbook_satcom_thuraya_scan_62100_scenarios, R.string.handbook_satcom_thuraya_scan_62100_frequencies,
+        R.string.handbook_satcom_thuraya_scan_62100_advantages, R.string.handbook_satcom_thuraya_scan_62100_drawbacks,
+        R.string.handbook_satcom_thuraya_scan_62100_pages, R.string.handbook_satcom_thuraya_scan_62100_wikipedia, SATCOM_THURAYA_SCAN_62100_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_thuraya_scan_62100_caption),
+    SATCOM_IRIDIUM_BEAM_RST703("satcom-iridium-beam-rst703", R.string.handbook_satcom_iridium_beam_rst703_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst703_search, R.string.handbook_satcom_iridium_beam_rst703_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst703, R.drawable.handbook_satcom_iridium_beam_rst703_illustration,
+        R.string.handbook_satcom_iridium_beam_rst703_illustration_description, R.string.handbook_satcom_iridium_beam_rst703_intro,
+        R.string.handbook_satcom_iridium_beam_rst703_scenarios, R.string.handbook_satcom_iridium_beam_rst703_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst703_advantages, R.string.handbook_satcom_iridium_beam_rst703_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst703_pages, R.string.handbook_satcom_iridium_beam_rst703_wikipedia, SATCOM_IRIDIUM_BEAM_RST703_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst703_caption),
+    SATCOM_IRIDIUM_BEAM_RST714B("satcom-iridium-beam-rst714b", R.string.handbook_satcom_iridium_beam_rst714b_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst714b_search, R.string.handbook_satcom_iridium_beam_rst714b_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst714b, R.drawable.handbook_satcom_iridium_beam_rst714b_illustration,
+        R.string.handbook_satcom_iridium_beam_rst714b_illustration_description, R.string.handbook_satcom_iridium_beam_rst714b_intro,
+        R.string.handbook_satcom_iridium_beam_rst714b_scenarios, R.string.handbook_satcom_iridium_beam_rst714b_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst714b_advantages, R.string.handbook_satcom_iridium_beam_rst714b_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst714b_pages, R.string.handbook_satcom_iridium_beam_rst714b_wikipedia, SATCOM_IRIDIUM_BEAM_RST714B_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst714b_caption),
+    SATCOM_IRIDIUM_BEAM_RST205("satcom-iridium-beam-rst205", R.string.handbook_satcom_iridium_beam_rst205_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst205_search, R.string.handbook_satcom_iridium_beam_rst205_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst205, R.drawable.handbook_satcom_iridium_beam_rst205_illustration,
+        R.string.handbook_satcom_iridium_beam_rst205_illustration_description, R.string.handbook_satcom_iridium_beam_rst205_intro,
+        R.string.handbook_satcom_iridium_beam_rst205_scenarios, R.string.handbook_satcom_iridium_beam_rst205_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst205_advantages, R.string.handbook_satcom_iridium_beam_rst205_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst205_pages, R.string.handbook_satcom_iridium_beam_rst205_wikipedia, SATCOM_IRIDIUM_BEAM_RST205_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst205_caption),
+    SATCOM_IRIDIUM_BEAM_RST202("satcom-iridium-beam-rst202", R.string.handbook_satcom_iridium_beam_rst202_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst202_search, R.string.handbook_satcom_iridium_beam_rst202_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst202, R.drawable.handbook_satcom_iridium_beam_rst202_illustration,
+        R.string.handbook_satcom_iridium_beam_rst202_illustration_description, R.string.handbook_satcom_iridium_beam_rst202_intro,
+        R.string.handbook_satcom_iridium_beam_rst202_scenarios, R.string.handbook_satcom_iridium_beam_rst202_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst202_advantages, R.string.handbook_satcom_iridium_beam_rst202_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst202_pages, R.string.handbook_satcom_iridium_beam_rst202_wikipedia, SATCOM_IRIDIUM_BEAM_RST202_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst202_caption),
+    SATCOM_IRIDIUM_BEAM_RST702("satcom-iridium-beam-rst702", R.string.handbook_satcom_iridium_beam_rst702_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst702_search, R.string.handbook_satcom_iridium_beam_rst702_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst702, R.drawable.handbook_satcom_iridium_beam_rst702_illustration,
+        R.string.handbook_satcom_iridium_beam_rst702_illustration_description, R.string.handbook_satcom_iridium_beam_rst702_intro,
+        R.string.handbook_satcom_iridium_beam_rst702_scenarios, R.string.handbook_satcom_iridium_beam_rst702_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst702_advantages, R.string.handbook_satcom_iridium_beam_rst702_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst702_pages, R.string.handbook_satcom_iridium_beam_rst702_wikipedia, SATCOM_IRIDIUM_BEAM_RST702_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst702_caption),
+    SATCOM_INMARSAT_BEAM_ISD720("satcom-inmarsat-beam-isd720", R.string.handbook_satcom_inmarsat_beam_isd720_title, R.string.handbook_special,
+        R.string.handbook_satcom_inmarsat_beam_isd720_search, R.string.handbook_satcom_inmarsat_beam_isd720_summary,
+        R.drawable.handbook_thumbnail_satcom_inmarsat_beam_isd720, R.drawable.handbook_satcom_inmarsat_beam_isd720_illustration,
+        R.string.handbook_satcom_inmarsat_beam_isd720_illustration_description, R.string.handbook_satcom_inmarsat_beam_isd720_intro,
+        R.string.handbook_satcom_inmarsat_beam_isd720_scenarios, R.string.handbook_satcom_inmarsat_beam_isd720_frequencies,
+        R.string.handbook_satcom_inmarsat_beam_isd720_advantages, R.string.handbook_satcom_inmarsat_beam_isd720_drawbacks,
+        R.string.handbook_satcom_inmarsat_beam_isd720_pages, R.string.handbook_satcom_inmarsat_beam_isd720_wikipedia, SATCOM_INMARSAT_BEAM_ISD720_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_inmarsat_beam_isd720_caption),
+    SATCOM_INMARSAT_BEAM_ISD710("satcom-inmarsat-beam-isd710", R.string.handbook_satcom_inmarsat_beam_isd710_title, R.string.handbook_special,
+        R.string.handbook_satcom_inmarsat_beam_isd710_search, R.string.handbook_satcom_inmarsat_beam_isd710_summary,
+        R.drawable.handbook_thumbnail_satcom_inmarsat_beam_isd710, R.drawable.handbook_satcom_inmarsat_beam_isd710_illustration,
+        R.string.handbook_satcom_inmarsat_beam_isd710_illustration_description, R.string.handbook_satcom_inmarsat_beam_isd710_intro,
+        R.string.handbook_satcom_inmarsat_beam_isd710_scenarios, R.string.handbook_satcom_inmarsat_beam_isd710_frequencies,
+        R.string.handbook_satcom_inmarsat_beam_isd710_advantages, R.string.handbook_satcom_inmarsat_beam_isd710_drawbacks,
+        R.string.handbook_satcom_inmarsat_beam_isd710_pages, R.string.handbook_satcom_inmarsat_beam_isd710_wikipedia, SATCOM_INMARSAT_BEAM_ISD710_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_inmarsat_beam_isd710_caption),
+    SATCOM_INMARSAT_BEAM_ISD700("satcom-inmarsat-beam-isd700", R.string.handbook_satcom_inmarsat_beam_isd700_title, R.string.handbook_special,
+        R.string.handbook_satcom_inmarsat_beam_isd700_search, R.string.handbook_satcom_inmarsat_beam_isd700_summary,
+        R.drawable.handbook_thumbnail_satcom_inmarsat_beam_isd700, R.drawable.handbook_satcom_inmarsat_beam_isd700_illustration,
+        R.string.handbook_satcom_inmarsat_beam_isd700_illustration_description, R.string.handbook_satcom_inmarsat_beam_isd700_intro,
+        R.string.handbook_satcom_inmarsat_beam_isd700_scenarios, R.string.handbook_satcom_inmarsat_beam_isd700_frequencies,
+        R.string.handbook_satcom_inmarsat_beam_isd700_advantages, R.string.handbook_satcom_inmarsat_beam_isd700_drawbacks,
+        R.string.handbook_satcom_inmarsat_beam_isd700_pages, R.string.handbook_satcom_inmarsat_beam_isd700_wikipedia, SATCOM_INMARSAT_BEAM_ISD700_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_inmarsat_beam_isd700_caption),
+    SATCOM_IRIDIUM_BEAM_RST740("satcom-iridium-beam-rst740", R.string.handbook_satcom_iridium_beam_rst740_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_beam_rst740_search, R.string.handbook_satcom_iridium_beam_rst740_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_beam_rst740, R.drawable.handbook_satcom_iridium_beam_rst740_illustration,
+        R.string.handbook_satcom_iridium_beam_rst740_illustration_description, R.string.handbook_satcom_iridium_beam_rst740_intro,
+        R.string.handbook_satcom_iridium_beam_rst740_scenarios, R.string.handbook_satcom_iridium_beam_rst740_frequencies,
+        R.string.handbook_satcom_iridium_beam_rst740_advantages, R.string.handbook_satcom_iridium_beam_rst740_drawbacks,
+        R.string.handbook_satcom_iridium_beam_rst740_pages, R.string.handbook_satcom_iridium_beam_rst740_wikipedia, SATCOM_IRIDIUM_BEAM_RST740_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_beam_rst740_caption),
+    SATCOM_IRIDIUM_AEROANTENNA_AT162173("satcom-iridium-aeroantenna-at1621-73", R.string.handbook_satcom_iridium_aeroantenna_at162173_title, R.string.handbook_special,
+        R.string.handbook_satcom_iridium_aeroantenna_at162173_search, R.string.handbook_satcom_iridium_aeroantenna_at162173_summary,
+        R.drawable.handbook_thumbnail_satcom_iridium_aeroantenna_at162173, R.drawable.handbook_satcom_iridium_aeroantenna_at162173_illustration,
+        R.string.handbook_satcom_iridium_aeroantenna_at162173_illustration_description, R.string.handbook_satcom_iridium_aeroantenna_at162173_intro,
+        R.string.handbook_satcom_iridium_aeroantenna_at162173_scenarios, R.string.handbook_satcom_iridium_aeroantenna_at162173_frequencies,
+        R.string.handbook_satcom_iridium_aeroantenna_at162173_advantages, R.string.handbook_satcom_iridium_aeroantenna_at162173_drawbacks,
+        R.string.handbook_satcom_iridium_aeroantenna_at162173_pages, R.string.handbook_satcom_iridium_aeroantenna_at162173_wikipedia, SATCOM_IRIDIUM_AEROANTENNA_AT162173_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_iridium_aeroantenna_at162173_caption),
+    SATCOM_GPS_AEROANTENNA_AT1621262("satcom-gps-aeroantenna-at1621-262", R.string.handbook_satcom_gps_aeroantenna_at1621262_title, R.string.handbook_special,
+        R.string.handbook_satcom_gps_aeroantenna_at1621262_search, R.string.handbook_satcom_gps_aeroantenna_at1621262_summary,
+        R.drawable.handbook_thumbnail_satcom_gps_aeroantenna_at1621262, R.drawable.handbook_satcom_gps_aeroantenna_at1621262_illustration,
+        R.string.handbook_satcom_gps_aeroantenna_at1621262_illustration_description, R.string.handbook_satcom_gps_aeroantenna_at1621262_intro,
+        R.string.handbook_satcom_gps_aeroantenna_at1621262_scenarios, R.string.handbook_satcom_gps_aeroantenna_at1621262_frequencies,
+        R.string.handbook_satcom_gps_aeroantenna_at1621262_advantages, R.string.handbook_satcom_gps_aeroantenna_at1621262_drawbacks,
+        R.string.handbook_satcom_gps_aeroantenna_at1621262_pages, R.string.handbook_satcom_gps_aeroantenna_at1621262_wikipedia, SATCOM_GPS_AEROANTENNA_AT1621262_WIKIPEDIA,
+        artworkCaption = R.string.handbook_satcom_gps_aeroantenna_at1621262_caption),
+    AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123("aircraft-iridium-aeroantenna-at1621-23", R.string.handbook_aircraft_iridium_aeroantenna_at162123_title, R.string.handbook_special,
+        R.string.handbook_aircraft_iridium_aeroantenna_at162123_search, R.string.handbook_aircraft_iridium_aeroantenna_at162123_summary,
+        R.drawable.handbook_thumbnail_aircraft_iridium_aeroantenna_at162123, R.drawable.handbook_aircraft_iridium_aeroantenna_at162123_illustration,
+        R.string.handbook_aircraft_iridium_aeroantenna_at162123_illustration_description, R.string.handbook_aircraft_iridium_aeroantenna_at162123_intro,
+        R.string.handbook_aircraft_iridium_aeroantenna_at162123_scenarios, R.string.handbook_aircraft_iridium_aeroantenna_at162123_frequencies,
+        R.string.handbook_aircraft_iridium_aeroantenna_at162123_advantages, R.string.handbook_aircraft_iridium_aeroantenna_at162123_drawbacks,
+        R.string.handbook_aircraft_iridium_aeroantenna_at162123_pages, R.string.handbook_aircraft_iridium_aeroantenna_at162123_wikipedia, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_iridium_aeroantenna_at162123_caption),
+    AIRCRAFT_INMARSAT_AEROANTENNA_AT159513("aircraft-inmarsat-aeroantenna-at1595-13", R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_title, R.string.handbook_special,
+        R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_search, R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_summary,
+        R.drawable.handbook_thumbnail_aircraft_inmarsat_aeroantenna_at159513, R.drawable.handbook_aircraft_inmarsat_aeroantenna_at159513_illustration,
+        R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_illustration_description, R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_intro,
+        R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_scenarios, R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_frequencies,
+        R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_advantages, R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_drawbacks,
+        R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_pages, R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_wikipedia, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_caption),
+    AIRCRAFT_SATCOM_SENSOR_S658282101("aircraft-satcom-sensor-s65-8282-101", R.string.handbook_aircraft_satcom_sensor_s658282101_title, R.string.handbook_special,
+        R.string.handbook_aircraft_satcom_sensor_s658282101_search, R.string.handbook_aircraft_satcom_sensor_s658282101_summary,
+        R.drawable.handbook_thumbnail_aircraft_satcom_sensor_s658282101, R.drawable.handbook_aircraft_satcom_sensor_s658282101_illustration,
+        R.string.handbook_aircraft_satcom_sensor_s658282101_illustration_description, R.string.handbook_aircraft_satcom_sensor_s658282101_intro,
+        R.string.handbook_aircraft_satcom_sensor_s658282101_scenarios, R.string.handbook_aircraft_satcom_sensor_s658282101_frequencies,
+        R.string.handbook_aircraft_satcom_sensor_s658282101_advantages, R.string.handbook_aircraft_satcom_sensor_s658282101_drawbacks,
+        R.string.handbook_aircraft_satcom_sensor_s658282101_pages, R.string.handbook_aircraft_satcom_sensor_s658282101_wikipedia, AIRCRAFT_SATCOM_SENSOR_S658282101_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_satcom_sensor_s658282101_caption),
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT1800("aircraft-inmarsat-honeywell-amt1800", R.string.handbook_aircraft_inmarsat_honeywell_amt1800_title, R.string.handbook_special,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt1800_search, R.string.handbook_aircraft_inmarsat_honeywell_amt1800_summary,
+        R.drawable.handbook_thumbnail_aircraft_inmarsat_honeywell_amt1800, R.drawable.handbook_aircraft_inmarsat_honeywell_amt1800_illustration,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt1800_illustration_description, R.string.handbook_aircraft_inmarsat_honeywell_amt1800_intro,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt1800_scenarios, R.string.handbook_aircraft_inmarsat_honeywell_amt1800_frequencies,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt1800_advantages, R.string.handbook_aircraft_inmarsat_honeywell_amt1800_drawbacks,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt1800_pages, R.string.handbook_aircraft_inmarsat_honeywell_amt1800_wikipedia, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_inmarsat_honeywell_amt1800_caption),
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT700("aircraft-inmarsat-honeywell-amt700", R.string.handbook_aircraft_inmarsat_honeywell_amt700_title, R.string.handbook_special,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt700_search, R.string.handbook_aircraft_inmarsat_honeywell_amt700_summary,
+        R.drawable.handbook_thumbnail_aircraft_inmarsat_honeywell_amt700, R.drawable.handbook_aircraft_inmarsat_honeywell_amt700_illustration,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt700_illustration_description, R.string.handbook_aircraft_inmarsat_honeywell_amt700_intro,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt700_scenarios, R.string.handbook_aircraft_inmarsat_honeywell_amt700_frequencies,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt700_advantages, R.string.handbook_aircraft_inmarsat_honeywell_amt700_drawbacks,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt700_pages, R.string.handbook_aircraft_inmarsat_honeywell_amt700_wikipedia, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_inmarsat_honeywell_amt700_caption),
+    AIRCRAFT_INMARSAT_HONEYWELL_AMT3800("aircraft-inmarsat-honeywell-amt3800", R.string.handbook_aircraft_inmarsat_honeywell_amt3800_title, R.string.handbook_special,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt3800_search, R.string.handbook_aircraft_inmarsat_honeywell_amt3800_summary,
+        R.drawable.handbook_thumbnail_aircraft_inmarsat_honeywell_amt3800, R.drawable.handbook_aircraft_inmarsat_honeywell_amt3800_illustration,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt3800_illustration_description, R.string.handbook_aircraft_inmarsat_honeywell_amt3800_intro,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt3800_scenarios, R.string.handbook_aircraft_inmarsat_honeywell_amt3800_frequencies,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt3800_advantages, R.string.handbook_aircraft_inmarsat_honeywell_amt3800_drawbacks,
+        R.string.handbook_aircraft_inmarsat_honeywell_amt3800_pages, R.string.handbook_aircraft_inmarsat_honeywell_amt3800_wikipedia, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_inmarsat_honeywell_amt3800_caption),
+    AIRCRAFT_ADSB_RAMI_AV74("aircraft-adsb-rami-av74", R.string.handbook_aircraft_adsb_rami_av74_title, R.string.handbook_special,
+        R.string.handbook_aircraft_adsb_rami_av74_search, R.string.handbook_aircraft_adsb_rami_av74_summary,
+        R.drawable.handbook_thumbnail_aircraft_adsb_rami_av74, R.drawable.handbook_aircraft_adsb_rami_av74_illustration,
+        R.string.handbook_aircraft_adsb_rami_av74_illustration_description, R.string.handbook_aircraft_adsb_rami_av74_intro,
+        R.string.handbook_aircraft_adsb_rami_av74_scenarios, R.string.handbook_aircraft_adsb_rami_av74_frequencies,
+        R.string.handbook_aircraft_adsb_rami_av74_advantages, R.string.handbook_aircraft_adsb_rami_av74_drawbacks,
+        R.string.handbook_aircraft_adsb_rami_av74_pages, R.string.handbook_aircraft_adsb_rami_av74_wikipedia, AIRCRAFT_ADSB_RAMI_AV74_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_adsb_rami_av74_caption),
+    AIRCRAFT_STORMSCOPE_NY163("aircraft-stormscope-ny163", R.string.handbook_aircraft_stormscope_ny163_title, R.string.handbook_special,
+        R.string.handbook_aircraft_stormscope_ny163_search, R.string.handbook_aircraft_stormscope_ny163_summary,
+        R.drawable.handbook_thumbnail_aircraft_stormscope_ny163, R.drawable.handbook_aircraft_stormscope_ny163_illustration,
+        R.string.handbook_aircraft_stormscope_ny163_illustration_description, R.string.handbook_aircraft_stormscope_ny163_intro,
+        R.string.handbook_aircraft_stormscope_ny163_scenarios, R.string.handbook_aircraft_stormscope_ny163_frequencies,
+        R.string.handbook_aircraft_stormscope_ny163_advantages, R.string.handbook_aircraft_stormscope_ny163_drawbacks,
+        R.string.handbook_aircraft_stormscope_ny163_pages, R.string.handbook_aircraft_stormscope_ny163_wikipedia, AIRCRAFT_STORMSCOPE_NY163_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_stormscope_ny163_caption),
+    AIRCRAFT_GPS_GARMIN_GA35("aircraft-gps-garmin-ga35", R.string.handbook_aircraft_gps_garmin_ga35_title, R.string.handbook_special,
+        R.string.handbook_aircraft_gps_garmin_ga35_search, R.string.handbook_aircraft_gps_garmin_ga35_summary,
+        R.drawable.handbook_thumbnail_aircraft_gps_garmin_ga35, R.drawable.handbook_aircraft_gps_garmin_ga35_illustration,
+        R.string.handbook_aircraft_gps_garmin_ga35_illustration_description, R.string.handbook_aircraft_gps_garmin_ga35_intro,
+        R.string.handbook_aircraft_gps_garmin_ga35_scenarios, R.string.handbook_aircraft_gps_garmin_ga35_frequencies,
+        R.string.handbook_aircraft_gps_garmin_ga35_advantages, R.string.handbook_aircraft_gps_garmin_ga35_drawbacks,
+        R.string.handbook_aircraft_gps_garmin_ga35_pages, R.string.handbook_aircraft_gps_garmin_ga35_wikipedia, AIRCRAFT_GPS_GARMIN_GA35_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_gps_garmin_ga35_caption),
+    AIRCRAFT_IRIDIUM_COMANT_CI490("aircraft-iridium-comant-ci490", R.string.handbook_aircraft_iridium_comant_ci490_title, R.string.handbook_special,
+        R.string.handbook_aircraft_iridium_comant_ci490_search, R.string.handbook_aircraft_iridium_comant_ci490_summary,
+        R.drawable.handbook_thumbnail_aircraft_iridium_comant_ci490, R.drawable.handbook_aircraft_iridium_comant_ci490_illustration,
+        R.string.handbook_aircraft_iridium_comant_ci490_illustration_description, R.string.handbook_aircraft_iridium_comant_ci490_intro,
+        R.string.handbook_aircraft_iridium_comant_ci490_scenarios, R.string.handbook_aircraft_iridium_comant_ci490_frequencies,
+        R.string.handbook_aircraft_iridium_comant_ci490_advantages, R.string.handbook_aircraft_iridium_comant_ci490_drawbacks,
+        R.string.handbook_aircraft_iridium_comant_ci490_pages, R.string.handbook_aircraft_iridium_comant_ci490_wikipedia, AIRCRAFT_IRIDIUM_COMANT_CI490_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_iridium_comant_ci490_caption),
+    AIRCRAFT_ELT_ARTEX_110773("aircraft-elt-artex-110773", R.string.handbook_aircraft_elt_artex_110773_title, R.string.handbook_special,
+        R.string.handbook_aircraft_elt_artex_110773_search, R.string.handbook_aircraft_elt_artex_110773_summary,
+        R.drawable.handbook_thumbnail_aircraft_elt_artex_110773, R.drawable.handbook_aircraft_elt_artex_110773_illustration,
+        R.string.handbook_aircraft_elt_artex_110773_illustration_description, R.string.handbook_aircraft_elt_artex_110773_intro,
+        R.string.handbook_aircraft_elt_artex_110773_scenarios, R.string.handbook_aircraft_elt_artex_110773_frequencies,
+        R.string.handbook_aircraft_elt_artex_110773_advantages, R.string.handbook_aircraft_elt_artex_110773_drawbacks,
+        R.string.handbook_aircraft_elt_artex_110773_pages, R.string.handbook_aircraft_elt_artex_110773_wikipedia, AIRCRAFT_ELT_ARTEX_110773_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_elt_artex_110773_caption),
+    AIRCRAFT_TCAS_ANT67A("aircraft-tcas-ant67a", R.string.handbook_aircraft_tcas_ant67a_title, R.string.handbook_special,
+        R.string.handbook_aircraft_tcas_ant67a_search, R.string.handbook_aircraft_tcas_ant67a_summary,
+        R.drawable.handbook_thumbnail_aircraft_tcas_ant67a, R.drawable.handbook_aircraft_tcas_ant67a_illustration,
+        R.string.handbook_aircraft_tcas_ant67a_illustration_description, R.string.handbook_aircraft_tcas_ant67a_intro,
+        R.string.handbook_aircraft_tcas_ant67a_scenarios, R.string.handbook_aircraft_tcas_ant67a_frequencies,
+        R.string.handbook_aircraft_tcas_ant67a_advantages, R.string.handbook_aircraft_tcas_ant67a_drawbacks,
+        R.string.handbook_aircraft_tcas_ant67a_pages, R.string.handbook_aircraft_tcas_ant67a_wikipedia, AIRCRAFT_TCAS_ANT67A_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_tcas_ant67a_caption),
+    AIRCRAFT_WEATHER_RADAR_GWX75("aircraft-weather-radar-gwx75", R.string.handbook_aircraft_weather_radar_gwx75_title, R.string.handbook_special,
+        R.string.handbook_aircraft_weather_radar_gwx75_search, R.string.handbook_aircraft_weather_radar_gwx75_summary,
+        R.drawable.handbook_thumbnail_aircraft_weather_radar_gwx75, R.drawable.handbook_aircraft_weather_radar_gwx75_illustration,
+        R.string.handbook_aircraft_weather_radar_gwx75_illustration_description, R.string.handbook_aircraft_weather_radar_gwx75_intro,
+        R.string.handbook_aircraft_weather_radar_gwx75_scenarios, R.string.handbook_aircraft_weather_radar_gwx75_frequencies,
+        R.string.handbook_aircraft_weather_radar_gwx75_advantages, R.string.handbook_aircraft_weather_radar_gwx75_drawbacks,
+        R.string.handbook_aircraft_weather_radar_gwx75_pages, R.string.handbook_aircraft_weather_radar_gwx75_wikipedia, AIRCRAFT_WEATHER_RADAR_GWX75_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_weather_radar_gwx75_caption),
+    AIRCRAFT_RADIO_ALTIMETER_ANTENNAS("aircraft-radio-altimeter-antennas", R.string.handbook_aircraft_radio_altimeter_antennas_title, R.string.handbook_special,
+        R.string.handbook_aircraft_radio_altimeter_antennas_search, R.string.handbook_aircraft_radio_altimeter_antennas_summary,
+        R.drawable.handbook_thumbnail_aircraft_radio_altimeter_antennas, R.drawable.handbook_aircraft_radio_altimeter_antennas_illustration,
+        R.string.handbook_aircraft_radio_altimeter_antennas_illustration_description, R.string.handbook_aircraft_radio_altimeter_antennas_intro,
+        R.string.handbook_aircraft_radio_altimeter_antennas_scenarios, R.string.handbook_aircraft_radio_altimeter_antennas_frequencies,
+        R.string.handbook_aircraft_radio_altimeter_antennas_advantages, R.string.handbook_aircraft_radio_altimeter_antennas_drawbacks,
+        R.string.handbook_aircraft_radio_altimeter_antennas_pages, R.string.handbook_aircraft_radio_altimeter_antennas_wikipedia, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_radio_altimeter_antennas_caption),
+    AIRCRAFT_HF_FIN_A330("aircraft-hf-fin-a330", R.string.handbook_aircraft_hf_fin_a330_title, R.string.handbook_special,
+        R.string.handbook_aircraft_hf_fin_a330_search, R.string.handbook_aircraft_hf_fin_a330_summary,
+        R.drawable.handbook_thumbnail_aircraft_hf_fin_a330, R.drawable.handbook_aircraft_hf_fin_a330_illustration,
+        R.string.handbook_aircraft_hf_fin_a330_illustration_description, R.string.handbook_aircraft_hf_fin_a330_intro,
+        R.string.handbook_aircraft_hf_fin_a330_scenarios, R.string.handbook_aircraft_hf_fin_a330_frequencies,
+        R.string.handbook_aircraft_hf_fin_a330_advantages, R.string.handbook_aircraft_hf_fin_a330_drawbacks,
+        R.string.handbook_aircraft_hf_fin_a330_pages, R.string.handbook_aircraft_hf_fin_a330_wikipedia, AIRCRAFT_HF_FIN_A330_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_hf_fin_a330_caption),
+    AIRCRAFT_HF_TAILCONE_DC9("aircraft-hf-tailcone-dc9", R.string.handbook_aircraft_hf_tailcone_dc9_title, R.string.handbook_special,
+        R.string.handbook_aircraft_hf_tailcone_dc9_search, R.string.handbook_aircraft_hf_tailcone_dc9_summary,
+        R.drawable.handbook_thumbnail_aircraft_hf_tailcone_dc9, R.drawable.handbook_aircraft_hf_tailcone_dc9_illustration,
+        R.string.handbook_aircraft_hf_tailcone_dc9_illustration_description, R.string.handbook_aircraft_hf_tailcone_dc9_intro,
+        R.string.handbook_aircraft_hf_tailcone_dc9_scenarios, R.string.handbook_aircraft_hf_tailcone_dc9_frequencies,
+        R.string.handbook_aircraft_hf_tailcone_dc9_advantages, R.string.handbook_aircraft_hf_tailcone_dc9_drawbacks,
+        R.string.handbook_aircraft_hf_tailcone_dc9_pages, R.string.handbook_aircraft_hf_tailcone_dc9_wikipedia, AIRCRAFT_HF_TAILCONE_DC9_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_hf_tailcone_dc9_caption),
+    AIRCRAFT_HF_PROBE_747("aircraft-hf-probe-747", R.string.handbook_aircraft_hf_probe_747_title, R.string.handbook_special,
+        R.string.handbook_aircraft_hf_probe_747_search, R.string.handbook_aircraft_hf_probe_747_summary,
+        R.drawable.handbook_thumbnail_aircraft_hf_probe_747, R.drawable.handbook_aircraft_hf_probe_747_illustration,
+        R.string.handbook_aircraft_hf_probe_747_illustration_description, R.string.handbook_aircraft_hf_probe_747_intro,
+        R.string.handbook_aircraft_hf_probe_747_scenarios, R.string.handbook_aircraft_hf_probe_747_frequencies,
+        R.string.handbook_aircraft_hf_probe_747_advantages, R.string.handbook_aircraft_hf_probe_747_drawbacks,
+        R.string.handbook_aircraft_hf_probe_747_pages, R.string.handbook_aircraft_hf_probe_747_wikipedia, AIRCRAFT_HF_PROBE_747_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_hf_probe_747_caption),
+    AIRCRAFT_LORAN_A_TRAILING_WIRE("aircraft-loran-a-trailing-wire", R.string.handbook_aircraft_loran_a_trailing_wire_title, R.string.handbook_special,
+        R.string.handbook_aircraft_loran_a_trailing_wire_search, R.string.handbook_aircraft_loran_a_trailing_wire_summary,
+        R.drawable.handbook_thumbnail_aircraft_loran_a_trailing_wire, R.drawable.handbook_aircraft_loran_a_trailing_wire_illustration,
+        R.string.handbook_aircraft_loran_a_trailing_wire_illustration_description, R.string.handbook_aircraft_loran_a_trailing_wire_intro,
+        R.string.handbook_aircraft_loran_a_trailing_wire_scenarios, R.string.handbook_aircraft_loran_a_trailing_wire_frequencies,
+        R.string.handbook_aircraft_loran_a_trailing_wire_advantages, R.string.handbook_aircraft_loran_a_trailing_wire_drawbacks,
+        R.string.handbook_aircraft_loran_a_trailing_wire_pages, R.string.handbook_aircraft_loran_a_trailing_wire_wikipedia, AIRCRAFT_LORAN_A_TRAILING_WIRE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_loran_a_trailing_wire_caption),
+    AIRCRAFT_OMEGA_WING_LOOPS("aircraft-omega-wing-loops", R.string.handbook_aircraft_omega_wing_loops_title, R.string.handbook_special,
+        R.string.handbook_aircraft_omega_wing_loops_search, R.string.handbook_aircraft_omega_wing_loops_summary,
+        R.drawable.handbook_thumbnail_aircraft_omega_wing_loops, R.drawable.handbook_aircraft_omega_wing_loops_illustration,
+        R.string.handbook_aircraft_omega_wing_loops_illustration_description, R.string.handbook_aircraft_omega_wing_loops_intro,
+        R.string.handbook_aircraft_omega_wing_loops_scenarios, R.string.handbook_aircraft_omega_wing_loops_frequencies,
+        R.string.handbook_aircraft_omega_wing_loops_advantages, R.string.handbook_aircraft_omega_wing_loops_drawbacks,
+        R.string.handbook_aircraft_omega_wing_loops_pages, R.string.handbook_aircraft_omega_wing_loops_wikipedia, AIRCRAFT_OMEGA_WING_LOOPS_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_omega_wing_loops_caption),
+    AIRCRAFT_LORAN_A_TAIL_CAP("aircraft-loran-a-tail-cap", R.string.handbook_aircraft_loran_a_tail_cap_title, R.string.handbook_special,
+        R.string.handbook_aircraft_loran_a_tail_cap_search, R.string.handbook_aircraft_loran_a_tail_cap_summary,
+        R.drawable.handbook_thumbnail_aircraft_loran_a_tail_cap, R.drawable.handbook_aircraft_loran_a_tail_cap_illustration,
+        R.string.handbook_aircraft_loran_a_tail_cap_illustration_description, R.string.handbook_aircraft_loran_a_tail_cap_intro,
+        R.string.handbook_aircraft_loran_a_tail_cap_scenarios, R.string.handbook_aircraft_loran_a_tail_cap_frequencies,
+        R.string.handbook_aircraft_loran_a_tail_cap_advantages, R.string.handbook_aircraft_loran_a_tail_cap_drawbacks,
+        R.string.handbook_aircraft_loran_a_tail_cap_pages, R.string.handbook_aircraft_loran_a_tail_cap_wikipedia, AIRCRAFT_LORAN_A_TAIL_CAP_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_loran_a_tail_cap_caption),
+    AIRCRAFT_OMEGA_VLF_WHIP("aircraft-omega-vlf-whip", R.string.handbook_aircraft_omega_vlf_whip_title, R.string.handbook_special,
+        R.string.handbook_aircraft_omega_vlf_whip_search, R.string.handbook_aircraft_omega_vlf_whip_summary,
+        R.drawable.handbook_thumbnail_aircraft_omega_vlf_whip, R.drawable.handbook_aircraft_omega_vlf_whip_illustration,
+        R.string.handbook_aircraft_omega_vlf_whip_illustration_description, R.string.handbook_aircraft_omega_vlf_whip_intro,
+        R.string.handbook_aircraft_omega_vlf_whip_scenarios, R.string.handbook_aircraft_omega_vlf_whip_frequencies,
+        R.string.handbook_aircraft_omega_vlf_whip_advantages, R.string.handbook_aircraft_omega_vlf_whip_drawbacks,
+        R.string.handbook_aircraft_omega_vlf_whip_pages, R.string.handbook_aircraft_omega_vlf_whip_wikipedia, AIRCRAFT_OMEGA_VLF_WHIP_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_omega_vlf_whip_caption),
+    AIRCRAFT_VHF_COM_SLOT("aircraft-vhf-com-slot", R.string.handbook_aircraft_vhf_com_slot_title, R.string.handbook_special,
+        R.string.handbook_aircraft_vhf_com_slot_search, R.string.handbook_aircraft_vhf_com_slot_summary,
+        R.drawable.handbook_thumbnail_aircraft_vhf_com_slot, R.drawable.handbook_aircraft_vhf_com_slot_illustration,
+        R.string.handbook_aircraft_vhf_com_slot_illustration_description, R.string.handbook_aircraft_vhf_com_slot_intro,
+        R.string.handbook_aircraft_vhf_com_slot_scenarios, R.string.handbook_aircraft_vhf_com_slot_frequencies,
+        R.string.handbook_aircraft_vhf_com_slot_advantages, R.string.handbook_aircraft_vhf_com_slot_drawbacks,
+        R.string.handbook_aircraft_vhf_com_slot_pages, R.string.handbook_aircraft_vhf_com_slot_wikipedia, AIRCRAFT_VHF_COM_SLOT_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_vhf_com_slot_caption),
+    AIRCRAFT_ADF_CROSSED_LOOP("aircraft-adf-crossed-loop", R.string.handbook_aircraft_adf_crossed_loop_title, R.string.handbook_special,
+        R.string.handbook_aircraft_adf_crossed_loop_search, R.string.handbook_aircraft_adf_crossed_loop_summary,
+        R.drawable.handbook_thumbnail_aircraft_adf_crossed_loop, R.drawable.handbook_aircraft_adf_crossed_loop_illustration,
+        R.string.handbook_aircraft_adf_crossed_loop_illustration_description, R.string.handbook_aircraft_adf_crossed_loop_intro,
+        R.string.handbook_aircraft_adf_crossed_loop_scenarios, R.string.handbook_aircraft_adf_crossed_loop_frequencies,
+        R.string.handbook_aircraft_adf_crossed_loop_advantages, R.string.handbook_aircraft_adf_crossed_loop_drawbacks,
+        R.string.handbook_aircraft_adf_crossed_loop_pages, R.string.handbook_aircraft_adf_crossed_loop_wikipedia, AIRCRAFT_ADF_CROSSED_LOOP_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_adf_crossed_loop_caption),
+    AIRCRAFT_HF_WIRE("aircraft-hf-wire", R.string.handbook_aircraft_hf_wire_title, R.string.handbook_special,
+        R.string.handbook_aircraft_hf_wire_search, R.string.handbook_aircraft_hf_wire_summary,
+        R.drawable.handbook_thumbnail_aircraft_hf_wire, R.drawable.handbook_aircraft_hf_wire_illustration,
+        R.string.handbook_aircraft_hf_wire_illustration_description, R.string.handbook_aircraft_hf_wire_intro,
+        R.string.handbook_aircraft_hf_wire_scenarios, R.string.handbook_aircraft_hf_wire_frequencies,
+        R.string.handbook_aircraft_hf_wire_advantages, R.string.handbook_aircraft_hf_wire_drawbacks,
+        R.string.handbook_aircraft_hf_wire_pages, R.string.handbook_aircraft_hf_wire_wikipedia, AIRCRAFT_HF_WIRE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_hf_wire_caption),
+    AIRCRAFT_COMBINED_COM_VOR("aircraft-combined-com-vor", R.string.handbook_aircraft_combined_com_vor_title, R.string.handbook_special,
+        R.string.handbook_aircraft_combined_com_vor_search, R.string.handbook_aircraft_combined_com_vor_summary,
+        R.drawable.handbook_thumbnail_aircraft_combined_com_vor, R.drawable.handbook_aircraft_combined_com_vor_illustration,
+        R.string.handbook_aircraft_combined_com_vor_illustration_description, R.string.handbook_aircraft_combined_com_vor_intro,
+        R.string.handbook_aircraft_combined_com_vor_scenarios, R.string.handbook_aircraft_combined_com_vor_frequencies,
+        R.string.handbook_aircraft_combined_com_vor_advantages, R.string.handbook_aircraft_combined_com_vor_drawbacks,
+        R.string.handbook_aircraft_combined_com_vor_pages, R.string.handbook_aircraft_combined_com_vor_wikipedia, AIRCRAFT_COMBINED_COM_VOR_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_combined_com_vor_caption),
+    AIRCRAFT_SSR_ANNULAR_SLOT("aircraft-ssr-annular-slot", R.string.handbook_aircraft_ssr_annular_slot_title, R.string.handbook_special,
+        R.string.handbook_aircraft_ssr_annular_slot_search, R.string.handbook_aircraft_ssr_annular_slot_summary,
+        R.drawable.handbook_thumbnail_aircraft_ssr_annular_slot, R.drawable.handbook_aircraft_ssr_annular_slot_illustration,
+        R.string.handbook_aircraft_ssr_annular_slot_illustration_description, R.string.handbook_aircraft_ssr_annular_slot_intro,
+        R.string.handbook_aircraft_ssr_annular_slot_scenarios, R.string.handbook_aircraft_ssr_annular_slot_frequencies,
+        R.string.handbook_aircraft_ssr_annular_slot_advantages, R.string.handbook_aircraft_ssr_annular_slot_drawbacks,
+        R.string.handbook_aircraft_ssr_annular_slot_pages, R.string.handbook_aircraft_ssr_annular_slot_wikipedia, AIRCRAFT_SSR_ANNULAR_SLOT_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_ssr_annular_slot_caption),
+    AIRCRAFT_SSR_TRANSPONDER_ROD("aircraft-ssr-transponder-rod", R.string.handbook_aircraft_ssr_transponder_rod_title, R.string.handbook_special,
+        R.string.handbook_aircraft_ssr_transponder_rod_search, R.string.handbook_aircraft_ssr_transponder_rod_summary,
+        R.drawable.handbook_thumbnail_aircraft_ssr_transponder_rod, R.drawable.handbook_aircraft_ssr_transponder_rod_illustration,
+        R.string.handbook_aircraft_ssr_transponder_rod_illustration_description, R.string.handbook_aircraft_ssr_transponder_rod_intro,
+        R.string.handbook_aircraft_ssr_transponder_rod_scenarios, R.string.handbook_aircraft_ssr_transponder_rod_frequencies,
+        R.string.handbook_aircraft_ssr_transponder_rod_advantages, R.string.handbook_aircraft_ssr_transponder_rod_drawbacks,
+        R.string.handbook_aircraft_ssr_transponder_rod_pages, R.string.handbook_aircraft_ssr_transponder_rod_wikipedia, AIRCRAFT_SSR_TRANSPONDER_ROD_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_ssr_transponder_rod_caption),
+    AIRCRAFT_DME_BLADE("aircraft-dme-blade", R.string.handbook_aircraft_dme_blade_title, R.string.handbook_special,
+        R.string.handbook_aircraft_dme_blade_search, R.string.handbook_aircraft_dme_blade_summary,
+        R.drawable.handbook_thumbnail_aircraft_dme_blade, R.drawable.handbook_aircraft_dme_blade_illustration,
+        R.string.handbook_aircraft_dme_blade_illustration_description, R.string.handbook_aircraft_dme_blade_intro,
+        R.string.handbook_aircraft_dme_blade_scenarios, R.string.handbook_aircraft_dme_blade_frequencies,
+        R.string.handbook_aircraft_dme_blade_advantages, R.string.handbook_aircraft_dme_blade_drawbacks,
+        R.string.handbook_aircraft_dme_blade_pages, R.string.handbook_aircraft_dme_blade_wikipedia, AIRCRAFT_DME_BLADE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_dme_blade_caption),
+    AIRCRAFT_ILS_GLIDE_SLOPE("aircraft-ils-glide-slope", R.string.handbook_aircraft_ils_glide_slope_title, R.string.handbook_special,
+        R.string.handbook_aircraft_ils_glide_slope_search, R.string.handbook_aircraft_ils_glide_slope_summary,
+        R.drawable.handbook_thumbnail_aircraft_ils_glide_slope, R.drawable.handbook_aircraft_ils_glide_slope_illustration,
+        R.string.handbook_aircraft_ils_glide_slope_illustration_description, R.string.handbook_aircraft_ils_glide_slope_intro,
+        R.string.handbook_aircraft_ils_glide_slope_scenarios, R.string.handbook_aircraft_ils_glide_slope_frequencies,
+        R.string.handbook_aircraft_ils_glide_slope_advantages, R.string.handbook_aircraft_ils_glide_slope_drawbacks,
+        R.string.handbook_aircraft_ils_glide_slope_pages, R.string.handbook_aircraft_ils_glide_slope_wikipedia, AIRCRAFT_ILS_GLIDE_SLOPE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_ils_glide_slope_caption),
+    AIRCRAFT_ILS_MARKER("aircraft-ils-marker", R.string.handbook_aircraft_ils_marker_title, R.string.handbook_special,
+        R.string.handbook_aircraft_ils_marker_search, R.string.handbook_aircraft_ils_marker_summary,
+        R.drawable.handbook_thumbnail_aircraft_ils_marker, R.drawable.handbook_aircraft_ils_marker_illustration,
+        R.string.handbook_aircraft_ils_marker_illustration_description, R.string.handbook_aircraft_ils_marker_intro,
+        R.string.handbook_aircraft_ils_marker_scenarios, R.string.handbook_aircraft_ils_marker_frequencies,
+        R.string.handbook_aircraft_ils_marker_advantages, R.string.handbook_aircraft_ils_marker_drawbacks,
+        R.string.handbook_aircraft_ils_marker_pages, R.string.handbook_aircraft_ils_marker_wikipedia, AIRCRAFT_ILS_MARKER_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_ils_marker_caption),
+    AIRCRAFT_VOR_LOC("aircraft-vor-loc", R.string.handbook_aircraft_vor_loc_title, R.string.handbook_special,
+        R.string.handbook_aircraft_vor_loc_search, R.string.handbook_aircraft_vor_loc_summary,
+        R.drawable.handbook_thumbnail_aircraft_vor_loc, R.drawable.handbook_aircraft_vor_loc_illustration,
+        R.string.handbook_aircraft_vor_loc_illustration_description, R.string.handbook_aircraft_vor_loc_intro,
+        R.string.handbook_aircraft_vor_loc_scenarios, R.string.handbook_aircraft_vor_loc_frequencies,
+        R.string.handbook_aircraft_vor_loc_advantages, R.string.handbook_aircraft_vor_loc_drawbacks,
+        R.string.handbook_aircraft_vor_loc_pages, R.string.handbook_aircraft_vor_loc_wikipedia, AIRCRAFT_VOR_LOC_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_vor_loc_caption),
+    AIRCRAFT_VHF_COM_BLADE("aircraft-vhf-com-blade", R.string.handbook_aircraft_vhf_com_blade_title, R.string.handbook_special,
+        R.string.handbook_aircraft_vhf_com_blade_search, R.string.handbook_aircraft_vhf_com_blade_summary,
+        R.drawable.handbook_thumbnail_aircraft_vhf_com_blade, R.drawable.handbook_aircraft_vhf_com_blade_illustration,
+        R.string.handbook_aircraft_vhf_com_blade_illustration_description, R.string.handbook_aircraft_vhf_com_blade_intro,
+        R.string.handbook_aircraft_vhf_com_blade_scenarios, R.string.handbook_aircraft_vhf_com_blade_frequencies,
+        R.string.handbook_aircraft_vhf_com_blade_advantages, R.string.handbook_aircraft_vhf_com_blade_drawbacks,
+        R.string.handbook_aircraft_vhf_com_blade_pages, R.string.handbook_aircraft_vhf_com_blade_wikipedia, AIRCRAFT_VHF_COM_BLADE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_aircraft_vhf_com_blade_caption),
+    GPS_L1_QUADRIFILAR("gps-l1-quadrifilar", R.string.handbook_gps_l1_quadrifilar_title, R.string.handbook_special,
+        R.string.handbook_gps_l1_quadrifilar_search, R.string.handbook_gps_l1_quadrifilar_summary,
+        R.drawable.handbook_thumbnail_gps_l1_quadrifilar, R.drawable.handbook_gps_l1_quadrifilar_illustration,
+        R.string.handbook_gps_l1_quadrifilar_illustration_description, R.string.handbook_gps_l1_quadrifilar_intro,
+        R.string.handbook_gps_l1_quadrifilar_scenarios, R.string.handbook_gps_l1_quadrifilar_frequencies,
+        R.string.handbook_gps_l1_quadrifilar_advantages, R.string.handbook_gps_l1_quadrifilar_drawbacks,
+        R.string.handbook_gps_l1_quadrifilar_pages, R.string.handbook_gps_l1_quadrifilar_wikipedia, GPS_L1_QUADRIFILAR_WIKIPEDIA,
+        artworkCaption = R.string.handbook_gps_l1_quadrifilar_caption),
+    DOPPLER_DF_ARRAY("doppler-df-array", R.string.handbook_doppler_df_array_title, R.string.handbook_special,
+        R.string.handbook_doppler_df_array_search, R.string.handbook_doppler_df_array_summary,
+        R.drawable.handbook_thumbnail_doppler_df_array, R.drawable.handbook_doppler_df_array_illustration,
+        R.string.handbook_doppler_df_array_illustration_description, R.string.handbook_doppler_df_array_intro,
+        R.string.handbook_doppler_df_array_scenarios, R.string.handbook_doppler_df_array_frequencies,
+        R.string.handbook_doppler_df_array_advantages, R.string.handbook_doppler_df_array_drawbacks,
+        R.string.handbook_doppler_df_array_pages, R.string.handbook_doppler_df_array_wikipedia, DOPPLER_DF_ARRAY_WIKIPEDIA,
+        artworkCaption = R.string.handbook_doppler_df_array_caption),
+    ADCOCK_H_DIRECTION_FINDER("adcock-h-direction-finder", R.string.handbook_adcock_h_direction_finder_title, R.string.handbook_special,
+        R.string.handbook_adcock_h_direction_finder_search, R.string.handbook_adcock_h_direction_finder_summary,
+        R.drawable.handbook_thumbnail_adcock_h_direction_finder, R.drawable.handbook_adcock_h_direction_finder_illustration,
+        R.string.handbook_adcock_h_direction_finder_illustration_description, R.string.handbook_adcock_h_direction_finder_intro,
+        R.string.handbook_adcock_h_direction_finder_scenarios, R.string.handbook_adcock_h_direction_finder_frequencies,
+        R.string.handbook_adcock_h_direction_finder_advantages, R.string.handbook_adcock_h_direction_finder_drawbacks,
+        R.string.handbook_adcock_h_direction_finder_pages, R.string.handbook_adcock_h_direction_finder_wikipedia, ADCOCK_H_DIRECTION_FINDER_WIKIPEDIA,
+        artworkCaption = R.string.handbook_adcock_h_direction_finder_caption),
+    MARINE_CROSSED_LOOP_DF("marine-crossed-loop-df", R.string.handbook_marine_crossed_loop_df_title, R.string.handbook_special,
+        R.string.handbook_marine_crossed_loop_df_search, R.string.handbook_marine_crossed_loop_df_summary,
+        R.drawable.handbook_thumbnail_marine_crossed_loop_df, R.drawable.handbook_marine_crossed_loop_df_illustration,
+        R.string.handbook_marine_crossed_loop_df_illustration_description, R.string.handbook_marine_crossed_loop_df_intro,
+        R.string.handbook_marine_crossed_loop_df_scenarios, R.string.handbook_marine_crossed_loop_df_frequencies,
+        R.string.handbook_marine_crossed_loop_df_advantages, R.string.handbook_marine_crossed_loop_df_drawbacks,
+        R.string.handbook_marine_crossed_loop_df_pages, R.string.handbook_marine_crossed_loop_df_wikipedia, MARINE_CROSSED_LOOP_DF_WIKIPEDIA,
+        artworkCaption = R.string.handbook_marine_crossed_loop_df_caption),
+    MARINE_HF_WHIP("marine-hf-whip", R.string.handbook_marine_hf_whip_title, R.string.handbook_vertical,
+        R.string.handbook_marine_hf_whip_search, R.string.handbook_marine_hf_whip_summary,
+        R.drawable.handbook_thumbnail_marine_hf_whip, R.drawable.handbook_marine_hf_whip_illustration,
+        R.string.handbook_marine_hf_whip_illustration_description, R.string.handbook_marine_hf_whip_intro,
+        R.string.handbook_marine_hf_whip_scenarios, R.string.handbook_marine_hf_whip_frequencies,
+        R.string.handbook_marine_hf_whip_advantages, R.string.handbook_marine_hf_whip_drawbacks,
+        R.string.handbook_marine_hf_whip_pages, R.string.handbook_marine_hf_whip_wikipedia, MARINE_HF_WHIP_WIKIPEDIA,
+        artworkCaption = R.string.handbook_marine_hf_whip_caption),
+    MOBILE_UHF_COLLINEAR("mobile-uhf-collinear", R.string.handbook_mobile_uhf_collinear_title, R.string.handbook_vertical,
+        R.string.handbook_mobile_uhf_collinear_search, R.string.handbook_mobile_uhf_collinear_summary,
+        R.drawable.handbook_thumbnail_mobile_uhf_collinear, R.drawable.handbook_mobile_uhf_collinear_illustration,
+        R.string.handbook_mobile_uhf_collinear_illustration_description, R.string.handbook_mobile_uhf_collinear_intro,
+        R.string.handbook_mobile_uhf_collinear_scenarios, R.string.handbook_mobile_uhf_collinear_frequencies,
+        R.string.handbook_mobile_uhf_collinear_advantages, R.string.handbook_mobile_uhf_collinear_drawbacks,
+        R.string.handbook_mobile_uhf_collinear_pages, R.string.handbook_mobile_uhf_collinear_wikipedia, MOBILE_UHF_COLLINEAR_WIKIPEDIA,
+        artworkCaption = R.string.handbook_mobile_uhf_collinear_caption),
+    PASSIVE_MICROWAVE_REFLECTOR("passive-microwave-reflector", R.string.handbook_passive_microwave_reflector_title, R.string.handbook_directional,
+        R.string.handbook_passive_microwave_reflector_search, R.string.handbook_passive_microwave_reflector_summary,
+        R.drawable.handbook_thumbnail_passive_microwave_reflector, R.drawable.handbook_passive_microwave_reflector_illustration,
+        R.string.handbook_passive_microwave_reflector_illustration_description, R.string.handbook_passive_microwave_reflector_intro,
+        R.string.handbook_passive_microwave_reflector_scenarios, R.string.handbook_passive_microwave_reflector_frequencies,
+        R.string.handbook_passive_microwave_reflector_advantages, R.string.handbook_passive_microwave_reflector_drawbacks,
+        R.string.handbook_passive_microwave_reflector_pages, R.string.handbook_passive_microwave_reflector_wikipedia, PASSIVE_MICROWAVE_REFLECTOR_WIKIPEDIA,
+        artworkCaption = R.string.handbook_passive_microwave_reflector_caption),
+    HORN_REFLECTOR_RELAY("horn-reflector-relay", R.string.handbook_horn_reflector_relay_title, R.string.handbook_directional,
+        R.string.handbook_horn_reflector_relay_search, R.string.handbook_horn_reflector_relay_summary,
+        R.drawable.handbook_thumbnail_horn_reflector_relay, R.drawable.handbook_horn_reflector_relay_illustration,
+        R.string.handbook_horn_reflector_relay_illustration_description, R.string.handbook_horn_reflector_relay_intro,
+        R.string.handbook_horn_reflector_relay_scenarios, R.string.handbook_horn_reflector_relay_frequencies,
+        R.string.handbook_horn_reflector_relay_advantages, R.string.handbook_horn_reflector_relay_drawbacks,
+        R.string.handbook_horn_reflector_relay_pages, R.string.handbook_horn_reflector_relay_wikipedia, HORN_REFLECTOR_RELAY_WIKIPEDIA,
+        artworkCaption = R.string.handbook_horn_reflector_relay_caption),
+    UHF_FOUR_FACE_BROADCAST_ARRAY("uhf-four-face-broadcast-array", R.string.handbook_uhf_four_face_broadcast_array_title, R.string.handbook_directional,
+        R.string.handbook_uhf_four_face_broadcast_array_search, R.string.handbook_uhf_four_face_broadcast_array_summary,
+        R.drawable.handbook_thumbnail_uhf_four_face_broadcast_array, R.drawable.handbook_uhf_four_face_broadcast_array_illustration,
+        R.string.handbook_uhf_four_face_broadcast_array_illustration_description, R.string.handbook_uhf_four_face_broadcast_array_intro,
+        R.string.handbook_uhf_four_face_broadcast_array_scenarios, R.string.handbook_uhf_four_face_broadcast_array_frequencies,
+        R.string.handbook_uhf_four_face_broadcast_array_advantages, R.string.handbook_uhf_four_face_broadcast_array_drawbacks,
+        R.string.handbook_uhf_four_face_broadcast_array_pages, R.string.handbook_uhf_four_face_broadcast_array_wikipedia, UHF_FOUR_FACE_BROADCAST_ARRAY_WIKIPEDIA,
+        artworkCaption = R.string.handbook_uhf_four_face_broadcast_array_caption),
+    VHF_UHF_EIGHT_DIPOLE_PANEL("vhf-uhf-eight-dipole-panel", R.string.handbook_vhf_uhf_eight_dipole_panel_title, R.string.handbook_directional,
+        R.string.handbook_vhf_uhf_eight_dipole_panel_search, R.string.handbook_vhf_uhf_eight_dipole_panel_summary,
+        R.drawable.handbook_thumbnail_vhf_uhf_eight_dipole_panel, R.drawable.handbook_vhf_uhf_eight_dipole_panel_illustration,
+        R.string.handbook_vhf_uhf_eight_dipole_panel_illustration_description, R.string.handbook_vhf_uhf_eight_dipole_panel_intro,
+        R.string.handbook_vhf_uhf_eight_dipole_panel_scenarios, R.string.handbook_vhf_uhf_eight_dipole_panel_frequencies,
+        R.string.handbook_vhf_uhf_eight_dipole_panel_advantages, R.string.handbook_vhf_uhf_eight_dipole_panel_drawbacks,
+        R.string.handbook_vhf_uhf_eight_dipole_panel_pages, R.string.handbook_vhf_uhf_eight_dipole_panel_wikipedia, VHF_UHF_EIGHT_DIPOLE_PANEL_WIKIPEDIA,
+        artworkCaption = R.string.handbook_vhf_uhf_eight_dipole_panel_caption),
+    VHF_FOUR_DIPOLE_PANEL("vhf-four-dipole-panel", R.string.handbook_vhf_four_dipole_panel_title, R.string.handbook_directional,
+        R.string.handbook_vhf_four_dipole_panel_search, R.string.handbook_vhf_four_dipole_panel_summary,
+        R.drawable.handbook_thumbnail_vhf_four_dipole_panel, R.drawable.handbook_vhf_four_dipole_panel_illustration,
+        R.string.handbook_vhf_four_dipole_panel_illustration_description, R.string.handbook_vhf_four_dipole_panel_intro,
+        R.string.handbook_vhf_four_dipole_panel_scenarios, R.string.handbook_vhf_four_dipole_panel_frequencies,
+        R.string.handbook_vhf_four_dipole_panel_advantages, R.string.handbook_vhf_four_dipole_panel_drawbacks,
+        R.string.handbook_vhf_four_dipole_panel_pages, R.string.handbook_vhf_four_dipole_panel_wikipedia, VHF_FOUR_DIPOLE_PANEL_WIKIPEDIA,
+        artworkCaption = R.string.handbook_vhf_four_dipole_panel_caption),
+    HF_CURTAIN_HRS("hf-curtain-hrs", R.string.handbook_hf_curtain_hrs_title, R.string.handbook_directional,
+        R.string.handbook_hf_curtain_hrs_search, R.string.handbook_hf_curtain_hrs_summary,
+        R.drawable.handbook_thumbnail_hf_curtain_hrs, R.drawable.handbook_hf_curtain_hrs_illustration,
+        R.string.handbook_hf_curtain_hrs_illustration_description, R.string.handbook_hf_curtain_hrs_intro,
+        R.string.handbook_hf_curtain_hrs_scenarios, R.string.handbook_hf_curtain_hrs_frequencies,
+        R.string.handbook_hf_curtain_hrs_advantages, R.string.handbook_hf_curtain_hrs_drawbacks,
+        R.string.handbook_hf_curtain_hrs_pages, R.string.handbook_hf_curtain_hrs_wikipedia, HF_CURTAIN_HRS_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_curtain_hrs_caption),
+    HF_QUADRANT("hf-quadrant", R.string.handbook_hf_quadrant_title, R.string.handbook_wire,
+        R.string.handbook_hf_quadrant_search, R.string.handbook_hf_quadrant_summary,
+        R.drawable.handbook_thumbnail_hf_quadrant, R.drawable.handbook_hf_quadrant_illustration,
+        R.string.handbook_hf_quadrant_illustration_description, R.string.handbook_hf_quadrant_intro,
+        R.string.handbook_hf_quadrant_scenarios, R.string.handbook_hf_quadrant_frequencies,
+        R.string.handbook_hf_quadrant_advantages, R.string.handbook_hf_quadrant_drawbacks,
+        R.string.handbook_hf_quadrant_pages, R.string.handbook_hf_quadrant_wikipedia, HF_QUADRANT_WIKIPEDIA),
+    HF_FAN_DIPOLE("hf-fan-dipole", R.string.handbook_hf_fan_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_fan_dipole_search, R.string.handbook_hf_fan_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_fan_dipole_illustration,
+        R.string.handbook_hf_fan_dipole_illustration_description, R.string.handbook_hf_fan_dipole_intro,
+        R.string.handbook_hf_fan_dipole_scenarios, R.string.handbook_hf_fan_dipole_frequencies,
+        R.string.handbook_hf_fan_dipole_advantages, R.string.handbook_hf_fan_dipole_drawbacks,
+        R.string.handbook_hf_fan_dipole_pages, R.string.handbook_hf_fan_dipole_wikipedia, HF_FAN_DIPOLE_WIKIPEDIA),
+    HF_MATCHED_THREE_BAND_DIPOLE("hf-matched-three-band-dipole", R.string.handbook_hf_matched_three_band_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_matched_three_band_dipole_search, R.string.handbook_hf_matched_three_band_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_matched_three_band_dipole_illustration,
+        R.string.handbook_hf_matched_three_band_dipole_illustration_description, R.string.handbook_hf_matched_three_band_dipole_intro,
+        R.string.handbook_hf_matched_three_band_dipole_scenarios, R.string.handbook_hf_matched_three_band_dipole_frequencies,
+        R.string.handbook_hf_matched_three_band_dipole_advantages, R.string.handbook_hf_matched_three_band_dipole_drawbacks,
+        R.string.handbook_hf_matched_three_band_dipole_pages, R.string.handbook_hf_matched_three_band_dipole_wikipedia, HF_MATCHED_THREE_BAND_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_matched_three_band_dipole_caption),
+    HF_MATCHED_FOUR_BAND_DIPOLE("hf-matched-four-band-dipole", R.string.handbook_hf_matched_four_band_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_matched_four_band_dipole_search, R.string.handbook_hf_matched_four_band_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_matched_four_band_dipole_illustration,
+        R.string.handbook_hf_matched_four_band_dipole_illustration_description, R.string.handbook_hf_matched_four_band_dipole_intro,
+        R.string.handbook_hf_matched_four_band_dipole_scenarios, R.string.handbook_hf_matched_four_band_dipole_frequencies,
+        R.string.handbook_hf_matched_four_band_dipole_advantages, R.string.handbook_hf_matched_four_band_dipole_drawbacks,
+        R.string.handbook_hf_matched_four_band_dipole_pages, R.string.handbook_hf_matched_four_band_dipole_wikipedia, HF_MATCHED_FOUR_BAND_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_matched_four_band_dipole_caption),
+    HF_HB9KL_NESTED_DIPOLE("hf-hb9kl-nested-dipole", R.string.handbook_hf_hb9kl_nested_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_hb9kl_nested_dipole_search, R.string.handbook_hf_hb9kl_nested_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_hb9kl_nested_dipole_illustration,
+        R.string.handbook_hf_hb9kl_nested_dipole_illustration_description, R.string.handbook_hf_hb9kl_nested_dipole_intro,
+        R.string.handbook_hf_hb9kl_nested_dipole_scenarios, R.string.handbook_hf_hb9kl_nested_dipole_frequencies,
+        R.string.handbook_hf_hb9kl_nested_dipole_advantages, R.string.handbook_hf_hb9kl_nested_dipole_drawbacks,
+        R.string.handbook_hf_hb9kl_nested_dipole_pages, R.string.handbook_hf_hb9kl_nested_dipole_wikipedia, HF_HB9KL_NESTED_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_hb9kl_nested_dipole_caption),
+    HF_OVC26_NESTED_DIPOLE("hf-ovc26-nested-dipole", R.string.handbook_hf_ovc26_nested_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_ovc26_nested_dipole_search, R.string.handbook_hf_ovc26_nested_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_ovc26_nested_dipole_illustration,
+        R.string.handbook_hf_ovc26_nested_dipole_illustration_description, R.string.handbook_hf_ovc26_nested_dipole_intro,
+        R.string.handbook_hf_ovc26_nested_dipole_scenarios, R.string.handbook_hf_ovc26_nested_dipole_frequencies,
+        R.string.handbook_hf_ovc26_nested_dipole_advantages, R.string.handbook_hf_ovc26_nested_dipole_drawbacks,
+        R.string.handbook_hf_ovc26_nested_dipole_pages, R.string.handbook_hf_ovc26_nested_dipole_wikipedia, HF_OVC26_NESTED_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_ovc26_nested_dipole_caption),
+    HF_MOR_GAIN_DIPOLE("hf-mor-gain-dipole", R.string.handbook_hf_mor_gain_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_mor_gain_dipole_search, R.string.handbook_hf_mor_gain_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_mor_gain_dipole_illustration,
+        R.string.handbook_hf_mor_gain_dipole_illustration_description, R.string.handbook_hf_mor_gain_dipole_intro,
+        R.string.handbook_hf_mor_gain_dipole_scenarios, R.string.handbook_hf_mor_gain_dipole_frequencies,
+        R.string.handbook_hf_mor_gain_dipole_advantages, R.string.handbook_hf_mor_gain_dipole_drawbacks,
+        R.string.handbook_hf_mor_gain_dipole_pages, R.string.handbook_hf_mor_gain_dipole_wikipedia, HF_MATCHED_FOUR_BAND_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_mor_gain_dipole_caption),
+    HF_WIRE_PYRAMID("hf-wire-pyramid", R.string.handbook_hf_wire_pyramid_title, R.string.handbook_wire,
+        R.string.handbook_hf_wire_pyramid_search, R.string.handbook_hf_wire_pyramid_summary,
+        R.drawable.handbook_thumbnail_hf_fan_dipole, R.drawable.handbook_hf_wire_pyramid_illustration,
+        R.string.handbook_hf_wire_pyramid_illustration_description, R.string.handbook_hf_wire_pyramid_intro,
+        R.string.handbook_hf_wire_pyramid_scenarios, R.string.handbook_hf_wire_pyramid_frequencies,
+        R.string.handbook_hf_wire_pyramid_advantages, R.string.handbook_hf_wire_pyramid_drawbacks,
+        R.string.handbook_hf_wire_pyramid_pages, R.string.handbook_hf_wire_pyramid_wikipedia, HF_WIRE_PYRAMID_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_wire_pyramid_caption),
+    HF_CLOSED_BROADBAND_DIPOLE("hf-closed-broadband-dipole", R.string.handbook_hf_closed_broadband_dipole_title, R.string.handbook_wire,
+        R.string.handbook_hf_closed_broadband_dipole_search, R.string.handbook_hf_closed_broadband_dipole_summary,
+        R.drawable.handbook_thumbnail_hf_closed_broadband_dipole, R.drawable.handbook_hf_closed_broadband_dipole_illustration,
+        R.string.handbook_hf_closed_broadband_dipole_illustration_description, R.string.handbook_hf_closed_broadband_dipole_intro,
+        R.string.handbook_hf_closed_broadband_dipole_scenarios, R.string.handbook_hf_closed_broadband_dipole_frequencies,
+        R.string.handbook_hf_closed_broadband_dipole_advantages, R.string.handbook_hf_closed_broadband_dipole_drawbacks,
+        R.string.handbook_hf_closed_broadband_dipole_pages, R.string.handbook_hf_closed_broadband_dipole_wikipedia, HF_CLOSED_BROADBAND_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_hf_closed_broadband_dipole_caption),
+    LANDSTORFER_TRIBROKEN_DIPOLE("landstorfer-tribroken-dipole", R.string.handbook_landstorfer_tribroken_dipole_title, R.string.handbook_wire,
+        R.string.handbook_landstorfer_tribroken_dipole_search, R.string.handbook_landstorfer_tribroken_dipole_summary,
+        R.drawable.handbook_thumbnail_landstorfer_tribroken_dipole, R.drawable.handbook_landstorfer_tribroken_dipole_illustration,
+        R.string.handbook_landstorfer_tribroken_dipole_illustration_description, R.string.handbook_landstorfer_tribroken_dipole_intro,
+        R.string.handbook_landstorfer_tribroken_dipole_scenarios, R.string.handbook_landstorfer_tribroken_dipole_frequencies,
+        R.string.handbook_landstorfer_tribroken_dipole_advantages, R.string.handbook_landstorfer_tribroken_dipole_drawbacks,
+        R.string.handbook_landstorfer_tribroken_dipole_pages, R.string.handbook_landstorfer_tribroken_dipole_wikipedia, LANDSTORFER_TRIBROKEN_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_landstorfer_tribroken_dipole_caption),
+    BENSCH_EXTENDED_DIPOLES("bensch-extended-dipoles", R.string.handbook_bensch_extended_dipoles_title, R.string.handbook_wire,
+        R.string.handbook_bensch_extended_dipoles_search, R.string.handbook_bensch_extended_dipoles_summary,
+        R.drawable.handbook_thumbnail_bensch_extended_dipoles, R.drawable.handbook_bensch_extended_dipoles_illustration,
+        R.string.handbook_bensch_extended_dipoles_illustration_description, R.string.handbook_bensch_extended_dipoles_intro,
+        R.string.handbook_bensch_extended_dipoles_scenarios, R.string.handbook_bensch_extended_dipoles_frequencies,
+        R.string.handbook_bensch_extended_dipoles_advantages, R.string.handbook_bensch_extended_dipoles_drawbacks,
+        R.string.handbook_bensch_extended_dipoles_pages, R.string.handbook_bensch_extended_dipoles_wikipedia, HF_MATCHED_THREE_BAND_DIPOLE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_bensch_extended_dipoles_caption),
+    DJ5XA_23CM_YAGI("dj5xa-23cm-yagi", R.string.handbook_dj5xa_23cm_yagi_title, R.string.handbook_directional,
+        R.string.handbook_dj5xa_23cm_yagi_search, R.string.handbook_dj5xa_23cm_yagi_summary,
+        R.drawable.handbook_thumbnail_dj5xa_23cm_yagi, R.drawable.handbook_dj5xa_23cm_yagi_illustration,
+        R.string.handbook_dj5xa_23cm_yagi_illustration_description, R.string.handbook_dj5xa_23cm_yagi_intro,
+        R.string.handbook_dj5xa_23cm_yagi_scenarios, R.string.handbook_dj5xa_23cm_yagi_frequencies,
+        R.string.handbook_dj5xa_23cm_yagi_advantages, R.string.handbook_dj5xa_23cm_yagi_drawbacks,
+        R.string.handbook_dj5xa_23cm_yagi_pages, R.string.handbook_dj5xa_23cm_yagi_wikipedia, YAGI_WIKIPEDIA),
+    DK2LR_23CM_ARRAY("dk2lr-23cm-array", R.string.handbook_dk2lr_23cm_array_title, R.string.handbook_directional,
+        R.string.handbook_dk2lr_23cm_array_search, R.string.handbook_dk2lr_23cm_array_summary,
+        R.drawable.handbook_thumbnail_dk2lr_23cm_array, R.drawable.handbook_dk2lr_23cm_array_illustration,
+        R.string.handbook_dk2lr_23cm_array_illustration_description, R.string.handbook_dk2lr_23cm_array_intro,
+        R.string.handbook_dk2lr_23cm_array_scenarios, R.string.handbook_dk2lr_23cm_array_frequencies,
+        R.string.handbook_dk2lr_23cm_array_advantages, R.string.handbook_dk2lr_23cm_array_drawbacks,
+        R.string.handbook_dk2lr_23cm_array_pages, R.string.handbook_dk2lr_23cm_array_wikipedia, "https://en.wikipedia.org/wiki/Collinear_antenna_array"),
+    DL3WR_23CM_LOOP_YAGI("dl3wr-23cm-loop-yagi", R.string.handbook_dl3wr_23cm_loop_yagi_title, R.string.handbook_directional,
+        R.string.handbook_dl3wr_23cm_loop_yagi_search, R.string.handbook_dl3wr_23cm_loop_yagi_summary,
+        R.drawable.handbook_thumbnail_dl3wr_23cm_loop_yagi, R.drawable.handbook_dl3wr_23cm_loop_yagi_illustration,
+        R.string.handbook_dl3wr_23cm_loop_yagi_illustration_description, R.string.handbook_dl3wr_23cm_loop_yagi_intro,
+        R.string.handbook_dl3wr_23cm_loop_yagi_scenarios, R.string.handbook_dl3wr_23cm_loop_yagi_frequencies,
+        R.string.handbook_dl3wr_23cm_loop_yagi_advantages, R.string.handbook_dl3wr_23cm_loop_yagi_drawbacks,
+        R.string.handbook_dl3wr_23cm_loop_yagi_pages, R.string.handbook_dl3wr_23cm_loop_yagi_wikipedia, YAGI_WIKIPEDIA),
+    DJ1SL_23CM_HELIX("dj1sl-23cm-helix", R.string.handbook_dj1sl_23cm_helix_title, R.string.handbook_directional,
+        R.string.handbook_dj1sl_23cm_helix_search, R.string.handbook_dj1sl_23cm_helix_summary,
+        R.drawable.handbook_thumbnail_dj1sl_23cm_helix, R.drawable.handbook_dj1sl_23cm_helix_illustration,
+        R.string.handbook_dj1sl_23cm_helix_illustration_description, R.string.handbook_dj1sl_23cm_helix_intro,
+        R.string.handbook_dj1sl_23cm_helix_scenarios, R.string.handbook_dj1sl_23cm_helix_frequencies,
+        R.string.handbook_dj1sl_23cm_helix_advantages, R.string.handbook_dj1sl_23cm_helix_drawbacks,
+        R.string.handbook_dj1sl_23cm_helix_pages, R.string.handbook_dj1sl_23cm_helix_wikipedia, "https://en.wikipedia.org/wiki/Helical_antenna"),
+    SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN("scientific-atlanta-standard-gain-horn", R.string.handbook_scientific_atlanta_standard_gain_horn_title, R.string.handbook_special,
+        R.string.handbook_scientific_atlanta_standard_gain_horn_search, R.string.handbook_scientific_atlanta_standard_gain_horn_summary,
+        R.drawable.handbook_thumbnail_scientific_atlanta_standard_gain_horn, R.drawable.handbook_scientific_atlanta_standard_gain_horn_illustration,
+        R.string.handbook_scientific_atlanta_standard_gain_horn_illustration_description, R.string.handbook_scientific_atlanta_standard_gain_horn_intro,
+        R.string.handbook_scientific_atlanta_standard_gain_horn_scenarios, R.string.handbook_scientific_atlanta_standard_gain_horn_frequencies,
+        R.string.handbook_scientific_atlanta_standard_gain_horn_advantages, R.string.handbook_scientific_atlanta_standard_gain_horn_drawbacks,
+        R.string.handbook_scientific_atlanta_standard_gain_horn_pages, R.string.handbook_scientific_atlanta_standard_gain_horn_wikipedia, SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_WIKIPEDIA,
+        artworkCaption = R.string.handbook_scientific_atlanta_standard_gain_horn_caption),
+    W3DZZ_TRIBAND_BEAM("w3dzz-triband-beam", R.string.handbook_w3dzz_triband_beam_title, R.string.handbook_directional,
+        R.string.handbook_w3dzz_triband_beam_search, R.string.handbook_w3dzz_triband_beam_summary,
+        R.drawable.handbook_thumbnail_w3dzz_triband_beam, R.drawable.handbook_w3dzz_triband_beam_illustration,
+        R.string.handbook_w3dzz_triband_beam_illustration_description, R.string.handbook_w3dzz_triband_beam_intro,
+        R.string.handbook_w3dzz_triband_beam_scenarios, R.string.handbook_w3dzz_triband_beam_frequencies,
+        R.string.handbook_w3dzz_triband_beam_advantages, R.string.handbook_w3dzz_triband_beam_drawbacks,
+        R.string.handbook_w3dzz_triband_beam_pages, R.string.handbook_w3dzz_triband_beam_wikipedia, YAGI_WIKIPEDIA,
+        artworkCaption = R.string.handbook_w3dzz_triband_beam_caption),
+    DL1FK_TRIBAND_BEAM("dl1fk-triband-beam", R.string.handbook_dl1fk_triband_beam_title, R.string.handbook_directional,
+        R.string.handbook_dl1fk_triband_beam_search, R.string.handbook_dl1fk_triband_beam_summary,
+        R.drawable.handbook_thumbnail_dl1fk_triband_beam, R.drawable.handbook_dl1fk_triband_beam_illustration,
+        R.string.handbook_dl1fk_triband_beam_illustration_description, R.string.handbook_dl1fk_triband_beam_intro,
+        R.string.handbook_dl1fk_triband_beam_scenarios, R.string.handbook_dl1fk_triband_beam_frequencies,
+        R.string.handbook_dl1fk_triband_beam_advantages, R.string.handbook_dl1fk_triband_beam_drawbacks,
+        R.string.handbook_dl1fk_triband_beam_pages, R.string.handbook_dl1fk_triband_beam_wikipedia, YAGI_WIKIPEDIA,
+        artworkCaption = R.string.handbook_dl1fk_triband_beam_caption),
+    VK2AOU_TRIBAND_BEAM("vk2aou-triband-beam", R.string.handbook_vk2aou_triband_beam_title, R.string.handbook_directional,
+        R.string.handbook_vk2aou_triband_beam_search, R.string.handbook_vk2aou_triband_beam_summary,
+        R.drawable.handbook_thumbnail_vk2aou_triband_beam, R.drawable.handbook_vk2aou_triband_beam_illustration,
+        R.string.handbook_vk2aou_triband_beam_illustration_description, R.string.handbook_vk2aou_triband_beam_intro,
+        R.string.handbook_vk2aou_triband_beam_scenarios, R.string.handbook_vk2aou_triband_beam_frequencies,
+        R.string.handbook_vk2aou_triband_beam_advantages, R.string.handbook_vk2aou_triband_beam_drawbacks,
+        R.string.handbook_vk2aou_triband_beam_pages, R.string.handbook_vk2aou_triband_beam_wikipedia, YAGI_WIKIPEDIA,
+        artworkCaption = R.string.handbook_vk2aou_triband_beam_caption),
+    G4ZU_TRIBAND_BEAM("g4zu-triband-beam", R.string.handbook_g4zu_triband_beam_title, R.string.handbook_directional,
+        R.string.handbook_g4zu_triband_beam_search, R.string.handbook_g4zu_triband_beam_summary,
+        R.drawable.handbook_thumbnail_g4zu_triband_beam, R.drawable.handbook_g4zu_triband_beam_illustration,
+        R.string.handbook_g4zu_triband_beam_illustration_description, R.string.handbook_g4zu_triband_beam_intro,
+        R.string.handbook_g4zu_triband_beam_scenarios, R.string.handbook_g4zu_triband_beam_frequencies,
+        R.string.handbook_g4zu_triband_beam_advantages, R.string.handbook_g4zu_triband_beam_drawbacks,
+        R.string.handbook_g4zu_triband_beam_pages, R.string.handbook_g4zu_triband_beam_wikipedia, YAGI_WIKIPEDIA,
+        artworkCaption = R.string.handbook_g4zu_triband_beam_caption),
+    G3YDX_MINI_QUAD("g3ydx-mini-quad", R.string.handbook_g3ydx_mini_quad_title, R.string.handbook_loop,
+        R.string.handbook_g3ydx_mini_quad_search, R.string.handbook_g3ydx_mini_quad_summary,
+        R.drawable.handbook_thumbnail_g3ydx_mini_quad, R.drawable.handbook_g3ydx_mini_quad_illustration,
+        R.string.handbook_g3ydx_mini_quad_illustration_description, R.string.handbook_g3ydx_mini_quad_intro,
+        R.string.handbook_g3ydx_mini_quad_scenarios, R.string.handbook_g3ydx_mini_quad_frequencies,
+        R.string.handbook_g3ydx_mini_quad_advantages, R.string.handbook_g3ydx_mini_quad_drawbacks,
+        R.string.handbook_g3ydx_mini_quad_pages, R.string.handbook_g3ydx_mini_quad_wikipedia, DOUBLE_QUAD_WIKIPEDIA,
+        artworkCaption = R.string.handbook_g3ydx_mini_quad_caption),
+    TEN_METER_FIBERGLASS_BEAM("ten-meter-fiberglass-beam", R.string.handbook_ten_meter_fiberglass_beam_title, R.string.handbook_directional,
+        R.string.handbook_ten_meter_fiberglass_beam_search, R.string.handbook_ten_meter_fiberglass_beam_summary,
+        R.drawable.handbook_thumbnail_ten_meter_fiberglass_beam, R.drawable.handbook_ten_meter_fiberglass_beam_illustration,
+        R.string.handbook_ten_meter_fiberglass_beam_illustration_description, R.string.handbook_ten_meter_fiberglass_beam_intro,
+        R.string.handbook_ten_meter_fiberglass_beam_scenarios, R.string.handbook_ten_meter_fiberglass_beam_frequencies,
+        R.string.handbook_ten_meter_fiberglass_beam_advantages, R.string.handbook_ten_meter_fiberglass_beam_drawbacks,
+        R.string.handbook_ten_meter_fiberglass_beam_pages, R.string.handbook_ten_meter_fiberglass_beam_wikipedia, YAGI_WIKIPEDIA),
+    W8YIN_HELICAL_MINI_BEAM("w8yin-helical-mini-beam", R.string.handbook_w8yin_helical_mini_beam_title, R.string.handbook_directional,
+        R.string.handbook_w8yin_helical_mini_beam_search, R.string.handbook_w8yin_helical_mini_beam_summary,
+        R.drawable.handbook_thumbnail_w8yin_helical_mini_beam, R.drawable.handbook_w8yin_helical_mini_beam_illustration,
+        R.string.handbook_w8yin_helical_mini_beam_illustration_description, R.string.handbook_w8yin_helical_mini_beam_intro,
+        R.string.handbook_w8yin_helical_mini_beam_scenarios, R.string.handbook_w8yin_helical_mini_beam_frequencies,
+        R.string.handbook_w8yin_helical_mini_beam_advantages, R.string.handbook_w8yin_helical_mini_beam_drawbacks,
+        R.string.handbook_w8yin_helical_mini_beam_pages, R.string.handbook_w8yin_helical_mini_beam_wikipedia, YAGI_WIKIPEDIA),
+    VK2AOU_LOADED_MINI_BEAM("vk2aou-loaded-mini-beam", R.string.handbook_vk2aou_loaded_mini_beam_title, R.string.handbook_directional,
+        R.string.handbook_vk2aou_loaded_mini_beam_search, R.string.handbook_vk2aou_loaded_mini_beam_summary,
+        R.drawable.handbook_thumbnail_vk2aou_loaded_mini_beam, R.drawable.handbook_vk2aou_loaded_mini_beam_illustration,
+        R.string.handbook_vk2aou_loaded_mini_beam_illustration_description, R.string.handbook_vk2aou_loaded_mini_beam_intro,
+        R.string.handbook_vk2aou_loaded_mini_beam_scenarios, R.string.handbook_vk2aou_loaded_mini_beam_frequencies,
+        R.string.handbook_vk2aou_loaded_mini_beam_advantages, R.string.handbook_vk2aou_loaded_mini_beam_drawbacks,
+        R.string.handbook_vk2aou_loaded_mini_beam_pages, R.string.handbook_vk2aou_loaded_mini_beam_wikipedia, YAGI_WIKIPEDIA),
+    G3LDO_DOUBLE_D("g3ldo-double-d", R.string.handbook_g3ldo_double_d_title, R.string.handbook_directional,
+        R.string.handbook_g3ldo_double_d_search, R.string.handbook_g3ldo_double_d_summary,
+        R.drawable.handbook_thumbnail_g3ldo_double_d, R.drawable.handbook_g3ldo_double_d_illustration,
+        R.string.handbook_g3ldo_double_d_illustration_description, R.string.handbook_g3ldo_double_d_intro,
+        R.string.handbook_g3ldo_double_d_scenarios, R.string.handbook_g3ldo_double_d_frequencies,
+        R.string.handbook_g3ldo_double_d_advantages, R.string.handbook_g3ldo_double_d_drawbacks,
+        R.string.handbook_g3ldo_double_d_pages, R.string.handbook_g3ldo_double_d_wikipedia, YAGI_WIKIPEDIA),
+    W9PNE_X_BEAM("w9pne-x-beam", R.string.handbook_w9pne_x_beam_title, R.string.handbook_directional,
+        R.string.handbook_w9pne_x_beam_search, R.string.handbook_w9pne_x_beam_summary,
+        R.drawable.handbook_thumbnail_w9pne_x_beam, R.drawable.handbook_w9pne_x_beam_illustration,
+        R.string.handbook_w9pne_x_beam_illustration_description, R.string.handbook_w9pne_x_beam_intro,
+        R.string.handbook_w9pne_x_beam_scenarios, R.string.handbook_w9pne_x_beam_frequencies,
+        R.string.handbook_w9pne_x_beam_advantages, R.string.handbook_w9pne_x_beam_drawbacks,
+        R.string.handbook_w9pne_x_beam_pages, R.string.handbook_w9pne_x_beam_wikipedia, W9PNE_X_BEAM_WIKIPEDIA),
+    TERMINATED_LONG_WIRE("terminated-long-wire", R.string.handbook_terminated_long_wire_title, R.string.handbook_wire,
+        R.string.handbook_terminated_long_wire_search, R.string.handbook_terminated_long_wire_summary,
+        R.drawable.handbook_thumbnail_terminated_long_wire, R.drawable.handbook_terminated_long_wire_illustration,
+        R.string.handbook_terminated_long_wire_illustration_description, R.string.handbook_terminated_long_wire_intro,
+        R.string.handbook_terminated_long_wire_scenarios, R.string.handbook_terminated_long_wire_frequencies,
+        R.string.handbook_terminated_long_wire_advantages, R.string.handbook_terminated_long_wire_drawbacks,
+        R.string.handbook_terminated_long_wire_pages, R.string.handbook_terminated_long_wire_wikipedia, BEVERAGE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_terminated_long_wire_caption),
+    K4EF_SIX_BAND_WIRE("k4ef-six-band-wire", R.string.handbook_k4ef_six_band_wire_title, R.string.handbook_wire,
+        R.string.handbook_k4ef_six_band_wire_search, R.string.handbook_k4ef_six_band_wire_summary,
+        R.drawable.handbook_thumbnail_k4ef_six_band_wire, R.drawable.handbook_k4ef_six_band_wire_illustration,
+        R.string.handbook_k4ef_six_band_wire_illustration_description, R.string.handbook_k4ef_six_band_wire_intro,
+        R.string.handbook_k4ef_six_band_wire_scenarios, R.string.handbook_k4ef_six_band_wire_frequencies,
+        R.string.handbook_k4ef_six_band_wire_advantages, R.string.handbook_k4ef_six_band_wire_drawbacks,
+        R.string.handbook_k4ef_six_band_wire_pages, R.string.handbook_k4ef_six_band_wire_wikipedia, K4EF_SIX_BAND_WIRE_WIKIPEDIA),
+    DL7AB_MULTIBAND_WIRE("dl7ab-multiband-wire", R.string.handbook_dl7ab_multiband_wire_title, R.string.handbook_wire,
+        R.string.handbook_dl7ab_multiband_wire_search, R.string.handbook_dl7ab_multiband_wire_summary,
+        R.drawable.handbook_thumbnail_dl7ab_multiband_wire, R.drawable.handbook_dl7ab_multiband_wire_illustration,
+        R.string.handbook_dl7ab_multiband_wire_illustration_description, R.string.handbook_dl7ab_multiband_wire_intro,
+        R.string.handbook_dl7ab_multiband_wire_scenarios, R.string.handbook_dl7ab_multiband_wire_frequencies,
+        R.string.handbook_dl7ab_multiband_wire_advantages, R.string.handbook_dl7ab_multiband_wire_drawbacks,
+        R.string.handbook_dl7ab_multiband_wire_pages, R.string.handbook_dl7ab_multiband_wire_wikipedia, BROADCAST_LONG_WIRE_WIKIPEDIA,
+        artworkCaption = R.string.handbook_dl7ab_multiband_wire_caption),
+    HORIZONTAL_VEE_BEAM("horizontal-vee-beam", R.string.handbook_horizontal_vee_beam_title, R.string.handbook_directional,
+        R.string.handbook_horizontal_vee_beam_search, R.string.handbook_horizontal_vee_beam_summary,
+        R.drawable.handbook_thumbnail_horizontal_vee_beam, R.drawable.handbook_horizontal_vee_beam_illustration,
+        R.string.handbook_horizontal_vee_beam_illustration_description, R.string.handbook_horizontal_vee_beam_intro,
+        R.string.handbook_horizontal_vee_beam_scenarios, R.string.handbook_horizontal_vee_beam_frequencies,
+        R.string.handbook_horizontal_vee_beam_advantages, R.string.handbook_horizontal_vee_beam_drawbacks,
+        R.string.handbook_horizontal_vee_beam_pages, R.string.handbook_horizontal_vee_beam_wikipedia, HORIZONTAL_VEE_BEAM_WIKIPEDIA,
+        artworkCaption = R.string.handbook_horizontal_vee_beam_caption),
+    TWO_TOWER_MEDIUM_WAVE_ARRAY("two-tower-medium-wave-array", R.string.handbook_two_tower_medium_wave_array_title, R.string.handbook_directional,
+        R.string.handbook_two_tower_medium_wave_array_search, R.string.handbook_two_tower_medium_wave_array_summary,
+        R.drawable.handbook_thumbnail_two_tower_medium_wave_array, R.drawable.handbook_two_tower_medium_wave_array_illustration,
+        R.string.handbook_two_tower_medium_wave_array_illustration_description, R.string.handbook_two_tower_medium_wave_array_intro,
+        R.string.handbook_two_tower_medium_wave_array_scenarios, R.string.handbook_two_tower_medium_wave_array_frequencies,
+        R.string.handbook_two_tower_medium_wave_array_advantages, R.string.handbook_two_tower_medium_wave_array_drawbacks,
+        R.string.handbook_two_tower_medium_wave_array_pages, R.string.handbook_two_tower_medium_wave_array_wikipedia, TWO_TOWER_MEDIUM_WAVE_ARRAY_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_special),
+    GREGORIAN_SATELLITE_DISH("gregorian-satellite-dish", R.string.handbook_gregorian_satellite_dish_title, R.string.handbook_special,
+        R.string.handbook_gregorian_satellite_dish_search, R.string.handbook_gregorian_satellite_dish_summary,
+        R.drawable.handbook_thumbnail_gregorian_satellite_dish, R.drawable.handbook_gregorian_satellite_dish_illustration,
+        R.string.handbook_gregorian_satellite_dish_illustration_description, R.string.handbook_gregorian_satellite_dish_intro,
+        R.string.handbook_gregorian_satellite_dish_scenarios, R.string.handbook_gregorian_satellite_dish_frequencies,
+        R.string.handbook_gregorian_satellite_dish_advantages, R.string.handbook_gregorian_satellite_dish_drawbacks,
+        R.string.handbook_gregorian_satellite_dish_pages, R.string.handbook_gregorian_satellite_dish_wikipedia, GREGORIAN_WIKIPEDIA,
+        secondaryFamily = R.string.handbook_directional),
+    TV_UHF_TWENTY_FOUR_ELEMENT("tv-uhf-twenty-four-element", R.string.handbook_tv_uhf_twenty_four_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_uhf_twenty_four_element_search, R.string.handbook_tv_uhf_twenty_four_element_summary,
+        R.drawable.handbook_thumbnail_tv_uhf_twenty_four_element, R.drawable.handbook_tv_uhf_twenty_four_element_illustration,
+        R.string.handbook_tv_uhf_twenty_four_element_illustration_description, R.string.handbook_tv_uhf_twenty_four_element_intro,
+        R.string.handbook_tv_uhf_twenty_four_element_scenarios, R.string.handbook_tv_uhf_twenty_four_element_frequencies,
+        R.string.handbook_tv_uhf_twenty_four_element_advantages, R.string.handbook_tv_uhf_twenty_four_element_drawbacks,
+        R.string.handbook_tv_uhf_twenty_four_element_pages, R.string.handbook_tv_uhf_twenty_four_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_UHF_SIXTEEN_ELEMENT("tv-uhf-sixteen-element", R.string.handbook_tv_uhf_sixteen_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_uhf_sixteen_element_search, R.string.handbook_tv_uhf_sixteen_element_summary,
+        R.drawable.handbook_thumbnail_tv_uhf_sixteen_element, R.drawable.handbook_tv_uhf_sixteen_element_illustration,
+        R.string.handbook_tv_uhf_sixteen_element_illustration_description, R.string.handbook_tv_uhf_sixteen_element_intro,
+        R.string.handbook_tv_uhf_sixteen_element_scenarios, R.string.handbook_tv_uhf_sixteen_element_frequencies,
+        R.string.handbook_tv_uhf_sixteen_element_advantages, R.string.handbook_tv_uhf_sixteen_element_drawbacks,
+        R.string.handbook_tv_uhf_sixteen_element_pages, R.string.handbook_tv_uhf_sixteen_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_UHF_EIGHT_ELEMENT("tv-uhf-eight-element", R.string.handbook_tv_uhf_eight_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_uhf_eight_element_search, R.string.handbook_tv_uhf_eight_element_summary,
+        R.drawable.handbook_thumbnail_tv_uhf_eight_element, R.drawable.handbook_tv_uhf_eight_element_illustration,
+        R.string.handbook_tv_uhf_eight_element_illustration_description, R.string.handbook_tv_uhf_eight_element_intro,
+        R.string.handbook_tv_uhf_eight_element_scenarios, R.string.handbook_tv_uhf_eight_element_frequencies,
+        R.string.handbook_tv_uhf_eight_element_advantages, R.string.handbook_tv_uhf_eight_element_drawbacks,
+        R.string.handbook_tv_uhf_eight_element_pages, R.string.handbook_tv_uhf_eight_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_TWO_BY_TWO_YAGI_ARRAY("tv-vhf-2x2-yagi-array", R.string.handbook_tv_vhf_2x2_yagi_array_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_2x2_yagi_array_search, R.string.handbook_tv_vhf_2x2_yagi_array_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_2x2_yagi_array, R.drawable.handbook_tv_vhf_2x2_yagi_array_illustration,
+        R.string.handbook_tv_vhf_2x2_yagi_array_illustration_description, R.string.handbook_tv_vhf_2x2_yagi_array_intro,
+        R.string.handbook_tv_vhf_2x2_yagi_array_scenarios, R.string.handbook_tv_vhf_2x2_yagi_array_frequencies,
+        R.string.handbook_tv_vhf_2x2_yagi_array_advantages, R.string.handbook_tv_vhf_2x2_yagi_array_drawbacks,
+        R.string.handbook_tv_vhf_2x2_yagi_array_pages, R.string.handbook_tv_vhf_2x2_yagi_array_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_FOUR_TIER_YAGI("tv-vhf-four-tier-yagi", R.string.handbook_tv_vhf_four_tier_yagi_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_four_tier_yagi_search, R.string.handbook_tv_vhf_four_tier_yagi_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_four_tier_yagi, R.drawable.handbook_tv_vhf_four_tier_yagi_illustration,
+        R.string.handbook_tv_vhf_four_tier_yagi_illustration_description, R.string.handbook_tv_vhf_four_tier_yagi_intro,
+        R.string.handbook_tv_vhf_four_tier_yagi_scenarios, R.string.handbook_tv_vhf_four_tier_yagi_frequencies,
+        R.string.handbook_tv_vhf_four_tier_yagi_advantages, R.string.handbook_tv_vhf_four_tier_yagi_drawbacks,
+        R.string.handbook_tv_vhf_four_tier_yagi_pages, R.string.handbook_tv_vhf_four_tier_yagi_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_TWO_TIER_YAGI("tv-vhf-two-tier-yagi", R.string.handbook_tv_vhf_two_tier_yagi_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_two_tier_yagi_search, R.string.handbook_tv_vhf_two_tier_yagi_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_two_tier_yagi, R.drawable.handbook_tv_vhf_two_tier_yagi_illustration,
+        R.string.handbook_tv_vhf_two_tier_yagi_illustration_description, R.string.handbook_tv_vhf_two_tier_yagi_intro,
+        R.string.handbook_tv_vhf_two_tier_yagi_scenarios, R.string.handbook_tv_vhf_two_tier_yagi_frequencies,
+        R.string.handbook_tv_vhf_two_tier_yagi_advantages, R.string.handbook_tv_vhf_two_tier_yagi_drawbacks,
+        R.string.handbook_tv_vhf_two_tier_yagi_pages, R.string.handbook_tv_vhf_two_tier_yagi_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_TWELVE_ELEMENT_ARRAY("tv-vhf-twelve-element-array", R.string.handbook_tv_vhf_twelve_element_array_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_twelve_element_array_search, R.string.handbook_tv_vhf_twelve_element_array_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_twelve_element_array, R.drawable.handbook_tv_vhf_twelve_element_array_illustration,
+        R.string.handbook_tv_vhf_twelve_element_array_illustration_description, R.string.handbook_tv_vhf_twelve_element_array_intro,
+        R.string.handbook_tv_vhf_twelve_element_array_scenarios, R.string.handbook_tv_vhf_twelve_element_array_frequencies,
+        R.string.handbook_tv_vhf_twelve_element_array_advantages, R.string.handbook_tv_vhf_twelve_element_array_drawbacks,
+        R.string.handbook_tv_vhf_twelve_element_array_pages, R.string.handbook_tv_vhf_twelve_element_array_wikipedia, FOUR_BAY_VHF_ARRAY_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_TWENTY_ELEMENT("tv-vhf-twenty-element", R.string.handbook_tv_vhf_twenty_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_twenty_element_search, R.string.handbook_tv_vhf_twenty_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_twenty_element, R.drawable.handbook_tv_vhf_twenty_element_illustration,
+        R.string.handbook_tv_vhf_twenty_element_illustration_description, R.string.handbook_tv_vhf_twenty_element_intro,
+        R.string.handbook_tv_vhf_twenty_element_scenarios, R.string.handbook_tv_vhf_twenty_element_frequencies,
+        R.string.handbook_tv_vhf_twenty_element_advantages, R.string.handbook_tv_vhf_twenty_element_drawbacks,
+        R.string.handbook_tv_vhf_twenty_element_pages, R.string.handbook_tv_vhf_twenty_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_THIRTEEN_ELEMENT("tv-vhf-thirteen-element", R.string.handbook_tv_vhf_thirteen_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_thirteen_element_search, R.string.handbook_tv_vhf_thirteen_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_thirteen_element, R.drawable.handbook_tv_vhf_thirteen_element_illustration,
+        R.string.handbook_tv_vhf_thirteen_element_illustration_description, R.string.handbook_tv_vhf_thirteen_element_intro,
+        R.string.handbook_tv_vhf_thirteen_element_scenarios, R.string.handbook_tv_vhf_thirteen_element_frequencies,
+        R.string.handbook_tv_vhf_thirteen_element_advantages, R.string.handbook_tv_vhf_thirteen_element_drawbacks,
+        R.string.handbook_tv_vhf_thirteen_element_pages, R.string.handbook_tv_vhf_thirteen_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_NINE_ELEMENT("tv-vhf-nine-element", R.string.handbook_tv_vhf_nine_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_nine_element_search, R.string.handbook_tv_vhf_nine_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_nine_element, R.drawable.handbook_tv_vhf_nine_element_illustration,
+        R.string.handbook_tv_vhf_nine_element_illustration_description, R.string.handbook_tv_vhf_nine_element_intro,
+        R.string.handbook_tv_vhf_nine_element_scenarios, R.string.handbook_tv_vhf_nine_element_frequencies,
+        R.string.handbook_tv_vhf_nine_element_advantages, R.string.handbook_tv_vhf_nine_element_drawbacks,
+        R.string.handbook_tv_vhf_nine_element_pages, R.string.handbook_tv_vhf_nine_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_EIGHT_ELEMENT("tv-vhf-eight-element", R.string.handbook_tv_vhf_eight_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_eight_element_search, R.string.handbook_tv_vhf_eight_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_eight_element, R.drawable.handbook_tv_vhf_eight_element_illustration,
+        R.string.handbook_tv_vhf_eight_element_illustration_description, R.string.handbook_tv_vhf_eight_element_intro,
+        R.string.handbook_tv_vhf_eight_element_scenarios, R.string.handbook_tv_vhf_eight_element_frequencies,
+        R.string.handbook_tv_vhf_eight_element_advantages, R.string.handbook_tv_vhf_eight_element_drawbacks,
+        R.string.handbook_tv_vhf_eight_element_pages, R.string.handbook_tv_vhf_eight_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_SIX_ELEMENT("tv-vhf-six-element", R.string.handbook_tv_vhf_six_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_six_element_search, R.string.handbook_tv_vhf_six_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_six_element, R.drawable.handbook_tv_vhf_six_element_illustration,
+        R.string.handbook_tv_vhf_six_element_illustration_description, R.string.handbook_tv_vhf_six_element_intro,
+        R.string.handbook_tv_vhf_six_element_scenarios, R.string.handbook_tv_vhf_six_element_frequencies,
+        R.string.handbook_tv_vhf_six_element_advantages, R.string.handbook_tv_vhf_six_element_drawbacks,
+        R.string.handbook_tv_vhf_six_element_pages, R.string.handbook_tv_vhf_six_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_FOUR_ELEMENT("tv-vhf-four-element", R.string.handbook_tv_vhf_four_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_four_element_search, R.string.handbook_tv_vhf_four_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_four_element, R.drawable.handbook_tv_vhf_four_element_illustration,
+        R.string.handbook_tv_vhf_four_element_illustration_description, R.string.handbook_tv_vhf_four_element_intro,
+        R.string.handbook_tv_vhf_four_element_scenarios, R.string.handbook_tv_vhf_four_element_frequencies,
+        R.string.handbook_tv_vhf_four_element_advantages, R.string.handbook_tv_vhf_four_element_drawbacks,
+        R.string.handbook_tv_vhf_four_element_pages, R.string.handbook_tv_vhf_four_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_THREE_ELEMENT("tv-vhf-three-element", R.string.handbook_tv_vhf_three_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_three_element_search, R.string.handbook_tv_vhf_three_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_three_element, R.drawable.handbook_tv_vhf_three_element_illustration,
+        R.string.handbook_tv_vhf_three_element_illustration_description, R.string.handbook_tv_vhf_three_element_intro,
+        R.string.handbook_tv_vhf_three_element_scenarios, R.string.handbook_tv_vhf_three_element_frequencies,
+        R.string.handbook_tv_vhf_three_element_advantages, R.string.handbook_tv_vhf_three_element_drawbacks,
+        R.string.handbook_tv_vhf_three_element_pages, R.string.handbook_tv_vhf_three_element_wikipedia, TV_VHF_YAGI_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    TV_VHF_TWO_ELEMENT("tv-vhf-two-element", R.string.handbook_tv_vhf_two_element_title, R.string.handbook_directional,
+        R.string.handbook_tv_vhf_two_element_search, R.string.handbook_tv_vhf_two_element_summary,
+        R.drawable.handbook_thumbnail_tv_vhf_two_element, R.drawable.handbook_tv_vhf_two_element_illustration,
+        R.string.handbook_tv_vhf_two_element_illustration_description, R.string.handbook_tv_vhf_two_element_intro,
+        R.string.handbook_tv_vhf_two_element_scenarios, R.string.handbook_tv_vhf_two_element_frequencies,
+        R.string.handbook_tv_vhf_two_element_advantages, R.string.handbook_tv_vhf_two_element_drawbacks,
+        R.string.handbook_tv_vhf_two_element_pages, R.string.handbook_tv_vhf_two_element_wikipedia, TV_VHF_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    CAR_BROADCAST_TELESCOPIC_WHIP("car-broadcast-telescopic-whip", R.string.handbook_car_broadcast_telescopic_whip_title, R.string.handbook_special,
+        R.string.handbook_car_broadcast_telescopic_whip_search, R.string.handbook_car_broadcast_telescopic_whip_summary,
+        R.drawable.handbook_thumbnail_car_broadcast_telescopic_whip, R.drawable.handbook_car_broadcast_telescopic_whip_illustration,
+        R.string.handbook_car_broadcast_telescopic_whip_illustration_description, R.string.handbook_car_broadcast_telescopic_whip_intro,
+        R.string.handbook_car_broadcast_telescopic_whip_scenarios, R.string.handbook_car_broadcast_telescopic_whip_frequencies,
+        R.string.handbook_car_broadcast_telescopic_whip_advantages, R.string.handbook_car_broadcast_telescopic_whip_drawbacks,
+        R.string.handbook_car_broadcast_telescopic_whip_pages, R.string.handbook_car_broadcast_telescopic_whip_wikipedia, MOBILE_END_FED_HALF_WAVE_WIKIPEDIA, secondaryFamily = R.string.handbook_vertical, artworkCaption = R.string.handbook_car_broadcast_telescopic_whip_caption),
+    DL2ANM_WIDEBAND_RECEIVE("dl2anm-wideband-receive", R.string.handbook_dl2anm_wideband_receive_title, R.string.handbook_broadband,
+        R.string.handbook_dl2anm_wideband_receive_search, R.string.handbook_dl2anm_wideband_receive_summary,
+        R.drawable.handbook_thumbnail_dl2anm_wideband_receive, R.drawable.handbook_dl2anm_wideband_receive_illustration,
+        R.string.handbook_dl2anm_wideband_receive_illustration_description, R.string.handbook_dl2anm_wideband_receive_intro,
+        R.string.handbook_dl2anm_wideband_receive_scenarios, R.string.handbook_dl2anm_wideband_receive_frequencies,
+        R.string.handbook_dl2anm_wideband_receive_advantages, R.string.handbook_dl2anm_wideband_receive_drawbacks,
+        R.string.handbook_dl2anm_wideband_receive_pages, R.string.handbook_dl2anm_wideband_receive_wikipedia, DL2ANM_WIKIPEDIA, secondaryFamily = R.string.handbook_special),
+    BROADCAST_PASSIVE_WHIP("broadcast-passive-whip", R.string.handbook_broadcast_passive_whip_title, R.string.handbook_special,
+        R.string.handbook_broadcast_passive_whip_search, R.string.handbook_broadcast_passive_whip_summary,
+        R.drawable.handbook_thumbnail_broadcast_passive_whip, R.drawable.handbook_broadcast_passive_whip_illustration,
+        R.string.handbook_broadcast_passive_whip_illustration_description, R.string.handbook_broadcast_passive_whip_intro,
+        R.string.handbook_broadcast_passive_whip_scenarios, R.string.handbook_broadcast_passive_whip_frequencies,
+        R.string.handbook_broadcast_passive_whip_advantages, R.string.handbook_broadcast_passive_whip_drawbacks,
+        R.string.handbook_broadcast_passive_whip_pages, R.string.handbook_broadcast_passive_whip_wikipedia, MOBILE_END_FED_HALF_WAVE_WIKIPEDIA, secondaryFamily = R.string.handbook_vertical),
+    BROADCAST_LONG_WIRE_TRANSFORMER("broadcast-long-wire-transformer", R.string.handbook_broadcast_long_wire_transformer_title, R.string.handbook_special,
+        R.string.handbook_broadcast_long_wire_transformer_search, R.string.handbook_broadcast_long_wire_transformer_summary,
+        R.drawable.handbook_thumbnail_broadcast_long_wire_transformer, R.drawable.handbook_broadcast_long_wire_transformer_illustration,
+        R.string.handbook_broadcast_long_wire_transformer_illustration_description, R.string.handbook_broadcast_long_wire_transformer_intro,
+        R.string.handbook_broadcast_long_wire_transformer_scenarios, R.string.handbook_broadcast_long_wire_transformer_frequencies,
+        R.string.handbook_broadcast_long_wire_transformer_advantages, R.string.handbook_broadcast_long_wire_transformer_drawbacks,
+        R.string.handbook_broadcast_long_wire_transformer_pages, R.string.handbook_broadcast_long_wire_transformer_wikipedia, BROADCAST_LONG_WIRE_WIKIPEDIA),
+    BROADCAST_T_RECEIVE_WIRE("broadcast-t-receive-wire", R.string.handbook_broadcast_t_receive_wire_title, R.string.handbook_special,
+        R.string.handbook_broadcast_t_receive_wire_search, R.string.handbook_broadcast_t_receive_wire_summary,
+        R.drawable.handbook_thumbnail_broadcast_t_receive_wire, R.drawable.handbook_broadcast_t_receive_wire_illustration,
+        R.string.handbook_broadcast_t_receive_wire_illustration_description, R.string.handbook_broadcast_t_receive_wire_intro,
+        R.string.handbook_broadcast_t_receive_wire_scenarios, R.string.handbook_broadcast_t_receive_wire_frequencies,
+        R.string.handbook_broadcast_t_receive_wire_advantages, R.string.handbook_broadcast_t_receive_wire_drawbacks,
+        R.string.handbook_broadcast_t_receive_wire_pages, R.string.handbook_broadcast_t_receive_wire_wikipedia, BROADCAST_T_WIRE_WIKIPEDIA, secondaryFamily = R.string.handbook_vertical),
+    CB_MINI_PHASED_BEAM_27("cb-mini-phased-beam-27", R.string.handbook_cb_mini_phased_beam_27_title, R.string.handbook_directional,
+        R.string.handbook_cb_mini_phased_beam_27_search, R.string.handbook_cb_mini_phased_beam_27_summary,
+        R.drawable.handbook_thumbnail_cb_mini_phased_beam_27, R.drawable.handbook_cb_mini_phased_beam_27_illustration,
+        R.string.handbook_cb_mini_phased_beam_27_illustration_description, R.string.handbook_cb_mini_phased_beam_27_intro,
+        R.string.handbook_cb_mini_phased_beam_27_scenarios, R.string.handbook_cb_mini_phased_beam_27_frequencies,
+        R.string.handbook_cb_mini_phased_beam_27_advantages, R.string.handbook_cb_mini_phased_beam_27_drawbacks,
+        R.string.handbook_cb_mini_phased_beam_27_pages, R.string.handbook_cb_mini_phased_beam_27_wikipedia, CB_MINI_PHASED_BEAM_WIKIPEDIA, artworkCaption = R.string.handbook_cb_mini_phased_beam_27_caption),
+    HANDHELD_CB_WHIP_27("handheld-cb-whip-27", R.string.handbook_handheld_cb_whip_27_title, R.string.handbook_vertical,
+        R.string.handbook_handheld_cb_whip_27_search, R.string.handbook_handheld_cb_whip_27_summary,
+        R.drawable.handbook_thumbnail_handheld_cb_whip_27, R.drawable.handbook_handheld_cb_whip_27_illustration,
+        R.string.handbook_handheld_cb_whip_27_illustration_description, R.string.handbook_handheld_cb_whip_27_intro,
+        R.string.handbook_handheld_cb_whip_27_scenarios, R.string.handbook_handheld_cb_whip_27_frequencies,
+        R.string.handbook_handheld_cb_whip_27_advantages, R.string.handbook_handheld_cb_whip_27_drawbacks,
+        R.string.handbook_handheld_cb_whip_27_pages, R.string.handbook_handheld_cb_whip_27_wikipedia, HANDHELD_CB_WHIP_WIKIPEDIA),
+    MOBILE_CB_LOADED_WHIP_27("mobile-cb-loaded-whip-27", R.string.handbook_mobile_cb_loaded_whip_27_title, R.string.handbook_vertical,
+        R.string.handbook_mobile_cb_loaded_whip_27_search, R.string.handbook_mobile_cb_loaded_whip_27_summary,
+        R.drawable.handbook_thumbnail_mobile_cb_loaded_whip_27, R.drawable.handbook_mobile_cb_loaded_whip_27_illustration,
+        R.string.handbook_mobile_cb_loaded_whip_27_illustration_description, R.string.handbook_mobile_cb_loaded_whip_27_intro,
+        R.string.handbook_mobile_cb_loaded_whip_27_scenarios, R.string.handbook_mobile_cb_loaded_whip_27_frequencies,
+        R.string.handbook_mobile_cb_loaded_whip_27_advantages, R.string.handbook_mobile_cb_loaded_whip_27_drawbacks,
+        R.string.handbook_mobile_cb_loaded_whip_27_pages, R.string.handbook_mobile_cb_loaded_whip_27_wikipedia, HANDHELD_CB_WHIP_WIKIPEDIA),
+    CB_BASE_FIVE_EIGHTHS_27("cb-base-five-eighths-27", R.string.handbook_cb_base_five_eighths_27_title, R.string.handbook_vertical,
+        R.string.handbook_cb_base_five_eighths_27_search, R.string.handbook_cb_base_five_eighths_27_summary,
+        R.drawable.handbook_thumbnail_cb_base_five_eighths_27, R.drawable.handbook_cb_base_five_eighths_27_illustration,
+        R.string.handbook_cb_base_five_eighths_27_illustration_description, R.string.handbook_cb_base_five_eighths_27_intro,
+        R.string.handbook_cb_base_five_eighths_27_scenarios, R.string.handbook_cb_base_five_eighths_27_frequencies,
+        R.string.handbook_cb_base_five_eighths_27_advantages, R.string.handbook_cb_base_five_eighths_27_drawbacks,
+        R.string.handbook_cb_base_five_eighths_27_pages, R.string.handbook_cb_base_five_eighths_27_wikipedia, CB_BASE_FIVE_EIGHTHS_WIKIPEDIA),
+    W1HBQ_CURTAIN_QUAD("w1hbq-curtain-quad", R.string.handbook_w1hbq_curtain_quad_title, R.string.handbook_directional,
+        R.string.handbook_w1hbq_curtain_quad_search, R.string.handbook_w1hbq_curtain_quad_summary,
+        R.drawable.handbook_thumbnail_w1hbq_curtain_quad, R.drawable.handbook_w1hbq_curtain_quad_illustration,
+        R.string.handbook_w1hbq_curtain_quad_illustration_description, R.string.handbook_w1hbq_curtain_quad_intro,
+        R.string.handbook_w1hbq_curtain_quad_scenarios, R.string.handbook_w1hbq_curtain_quad_frequencies,
+        R.string.handbook_w1hbq_curtain_quad_advantages, R.string.handbook_w1hbq_curtain_quad_drawbacks,
+        R.string.handbook_w1hbq_curtain_quad_pages, R.string.handbook_w1hbq_curtain_quad_wikipedia, W1HBQ_WIKIPEDIA),
     DL6MH_REFLECTOR_ARRAY("dl6mh-reflector-array", R.string.handbook_dl6mh_reflector_array_title, R.string.handbook_directional,
         R.string.handbook_dl6mh_reflector_array_search, R.string.handbook_dl6mh_reflector_array_summary,
         R.drawable.handbook_thumbnail_dl6mh_reflector_array, R.drawable.handbook_dl6mh_reflector_array_illustration,
@@ -1533,34 +3806,285 @@ internal fun AntennaHandbookScreen(
             val matchesFamily = family == 0 || families[family] == antenna.family || families[family] == antenna.secondaryFamily
             val matchesUse = when (uses[use]) {
                 R.string.handbook_mobile -> antenna == HandbookAntenna.HALO ||
-                    antenna == HandbookAntenna.BIG_WHEEL || antenna == HandbookAntenna.MOBILE_HF_WHIP
-                R.string.handbook_transmit -> antenna != HandbookAntenna.BEVERAGE &&
+                    antenna == HandbookAntenna.BIG_WHEEL || antenna == HandbookAntenna.MOBILE_HF_WHIP ||
+                    antenna == HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_15M ||
+                    antenna == HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP ||
+                    antenna == HandbookAntenna.MOBILE_CB_LOADED_WHIP_27 ||
+                    antenna == HandbookAntenna.HANDHELD_CB_WHIP_27 ||
+                    antenna == HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_80M ||
+                    antenna == HandbookAntenna.MOBILE_END_FED_HALF_WAVE_145 ||
+                    antenna == HandbookAntenna.SHORT_NORMAL_HELIX || antenna == HandbookAntenna.DOUBLE_NORMAL_HELIX
+                R.string.handbook_receive -> antenna != HandbookAntenna.BROADCAST_MAST_RADIATOR &&
+                    antenna != HandbookAntenna.FRANKLIN_BROADCAST_MAST &&
+                    antenna != HandbookAntenna.TWO_TOWER_MEDIUM_WAVE_ARRAY &&
+                    antenna != HandbookAntenna.HF_CURTAIN_HRS &&
+                    antenna != HandbookAntenna.VHF_FOUR_DIPOLE_PANEL &&
+                    antenna != HandbookAntenna.VHF_UHF_EIGHT_DIPOLE_PANEL &&
+                    antenna != HandbookAntenna.UHF_FOUR_FACE_BROADCAST_ARRAY
+                R.string.handbook_transmit -> antenna != HandbookAntenna.DIRECTION_FINDING_LOOP_80M &&
+                    antenna != HandbookAntenna.SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN &&
+                    antenna != HandbookAntenna.AIRCRAFT_STORMSCOPE_NY163 &&
+                    antenna != HandbookAntenna.AIRCRAFT_GPS_GARMIN_GA35 &&
+                    antenna != HandbookAntenna.AIRCRAFT_LORAN_A_TRAILING_WIRE &&
+                    antenna != HandbookAntenna.AIRCRAFT_OMEGA_WING_LOOPS &&
+                    antenna != HandbookAntenna.AIRCRAFT_LORAN_A_TAIL_CAP &&
+                    antenna != HandbookAntenna.AIRCRAFT_OMEGA_VLF_WHIP &&
+                    antenna != HandbookAntenna.AIRCRAFT_ADF_CROSSED_LOOP &&
+                    antenna != HandbookAntenna.AIRCRAFT_ILS_GLIDE_SLOPE &&
+                    antenna != HandbookAntenna.AIRCRAFT_ILS_MARKER &&
+                    antenna != HandbookAntenna.AIRCRAFT_VOR_LOC &&
+                    antenna != HandbookAntenna.GPS_L1_QUADRIFILAR &&
+                    antenna != HandbookAntenna.DOPPLER_DF_ARRAY &&
+                    antenna != HandbookAntenna.ADCOCK_H_DIRECTION_FINDER &&
+                    antenna != HandbookAntenna.MARINE_CROSSED_LOOP_DF &&
+                    antenna != HandbookAntenna.BROADCAST_T_RECEIVE_WIRE &&
+                    antenna != HandbookAntenna.BROADCAST_LONG_WIRE_TRANSFORMER &&
+                    antenna != HandbookAntenna.BROADCAST_PASSIVE_WHIP &&
+                    antenna != HandbookAntenna.DL2ANM_WIDEBAND_RECEIVE &&
+                    antenna != HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP &&
+                    antenna != HandbookAntenna.TV_VHF_TWO_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_THREE_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_FOUR_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_SIX_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_EIGHT_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_NINE_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_THIRTEEN_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_TWENTY_ELEMENT &&
+                    antenna != HandbookAntenna.TV_VHF_TWELVE_ELEMENT_ARRAY &&
+                    antenna != HandbookAntenna.TV_VHF_TWO_TIER_YAGI &&
+                    antenna != HandbookAntenna.TV_VHF_FOUR_TIER_YAGI &&
+                    antenna != HandbookAntenna.TV_VHF_TWO_BY_TWO_YAGI_ARRAY &&
+                    antenna != HandbookAntenna.TV_UHF_EIGHT_ELEMENT &&
+                    antenna != HandbookAntenna.TV_UHF_SIXTEEN_ELEMENT &&
+                    antenna != HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH &&
+                    antenna != HandbookAntenna.OFFSET_SATELLITE_DISH &&
+                    antenna != HandbookAntenna.OFFSET_CASSEGRAIN_VLBA &&
+                    antenna != HandbookAntenna.OFFSET_GREGORIAN_GREEN_BANK &&
+                    antenna != HandbookAntenna.FLAT_SATELLITE_PANEL &&
+                    antenna != HandbookAntenna.TV_UHF_TWENTY_FOUR_ELEMENT &&
+                    antenna != HandbookAntenna.FERRITE_DIRECTION_FINDER_80M &&
+                    antenna != HandbookAntenna.DJ0TR_HB9CV_DIRECTION_FINDER && antenna != HandbookAntenna.G4NNA_MINIATURE_DIRECTION_FINDER &&
+                    antenna != HandbookAntenna.BEVERAGE &&
                     antenna != HandbookAntenna.FERRITE_ROD && antenna != HandbookAntenna.G2BZQ_TOP_BAND_FERRITER &&
                     antenna != HandbookAntenna.ACTIVE_MONOPOLE && antenna != HandbookAntenna.ACTIVE_LOOP
                 else -> true
             }
-            val matchesBand = if (selectedBand == R.string.handbook_lf_mf) {
-                antenna == HandbookAntenna.FERRITE_ROD || antenna == HandbookAntenna.ACTIVE_MONOPOLE ||
-                    antenna == HandbookAntenna.ACTIVE_LOOP || antenna == HandbookAntenna.G2BZQ_TOP_BAND_FERRITER
+            val matchesBand = if (selectedBand == R.string.handbook_shf) {
+                    antenna == HandbookAntenna.AIRCRAFT_WEATHER_RADAR_GWX75 ||
+                    antenna == HandbookAntenna.AIRCRAFT_RADIO_ALTIMETER_ANTENNAS ||
+                    antenna == HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH ||
+                    antenna == HandbookAntenna.OFFSET_SATELLITE_DISH ||
+                    antenna == HandbookAntenna.CASSEGRAIN_SATELLITE_DISH ||
+                    antenna == HandbookAntenna.GREGORIAN_SATELLITE_DISH ||
+                    antenna == HandbookAntenna.OFFSET_CASSEGRAIN_VLBA ||
+                    antenna == HandbookAntenna.OFFSET_GREGORIAN_GREEN_BANK ||
+                    antenna == HandbookAntenna.FLAT_SATELLITE_PANEL ||
+                    antenna == HandbookAntenna.HORN_REFLECTOR_RELAY ||
+                    antenna == HandbookAntenna.PASSIVE_MICROWAVE_REFLECTOR
+            } else if (selectedBand == R.string.handbook_vlf) {
+                antenna == HandbookAntenna.AIRCRAFT_OMEGA_VLF_WHIP ||
+                    antenna == HandbookAntenna.AIRCRAFT_OMEGA_WING_LOOPS
+            } else if (selectedBand == R.string.handbook_lf_mf) {
+                antenna == HandbookAntenna.AIRCRAFT_LORAN_A_TRAILING_WIRE ||
+                antenna == HandbookAntenna.AIRCRAFT_LORAN_A_TAIL_CAP ||
+                antenna == HandbookAntenna.AIRCRAFT_ADF_CROSSED_LOOP ||
+                antenna == HandbookAntenna.MARINE_CROSSED_LOOP_DF ||
+                antenna == HandbookAntenna.MARINE_HF_WHIP ||
+                    antenna == HandbookAntenna.FERRITE_ROD || antenna == HandbookAntenna.ACTIVE_MONOPOLE ||
+                    antenna == HandbookAntenna.ACTIVE_LOOP || antenna == HandbookAntenna.G2BZQ_TOP_BAND_FERRITER ||
+                    antenna == HandbookAntenna.BROADCAST_T_RECEIVE_WIRE ||
+                    antenna == HandbookAntenna.BROADCAST_LONG_WIRE_TRANSFORMER ||
+                    antenna == HandbookAntenna.BROADCAST_PASSIVE_WHIP ||
+                    antenna == HandbookAntenna.DL2ANM_WIDEBAND_RECEIVE ||
+                    antenna == HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP ||
+                    antenna == HandbookAntenna.BROADCAST_MAST_RADIATOR ||
+                    antenna == HandbookAntenna.FRANKLIN_BROADCAST_MAST ||
+                    antenna == HandbookAntenna.TWO_TOWER_MEDIUM_WAVE_ARRAY
             } else when (antenna) {
-                HandbookAntenna.FERRITE_ROD, HandbookAntenna.G2BZQ_TOP_BAND_FERRITER -> band == 0
+                HandbookAntenna.FERRITE_ROD, HandbookAntenna.G2BZQ_TOP_BAND_FERRITER, HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP -> band == 0
+                HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_15M, HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_80M, HandbookAntenna.HANDHELD_CB_WHIP_27, HandbookAntenna.MOBILE_CB_LOADED_WHIP_27, HandbookAntenna.CB_BASE_FIVE_EIGHTHS_27, HandbookAntenna.CB_MINI_PHASED_BEAM_27 -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.BROADCAST_T_RECEIVE_WIRE, HandbookAntenna.BROADCAST_LONG_WIRE_TRANSFORMER,
+                HandbookAntenna.BROADCAST_PASSIVE_WHIP, HandbookAntenna.DL2ANM_WIDEBAND_RECEIVE ->
+                    band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH, HandbookAntenna.OFFSET_SATELLITE_DISH,
+                HandbookAntenna.CASSEGRAIN_SATELLITE_DISH, HandbookAntenna.GREGORIAN_SATELLITE_DISH,
+                HandbookAntenna.OFFSET_CASSEGRAIN_VLBA -> band == 0
+                HandbookAntenna.OFFSET_GREGORIAN_GREEN_BANK -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.FLAT_SATELLITE_PANEL, HandbookAntenna.BROADCAST_MAST_RADIATOR,
+                HandbookAntenna.FRANKLIN_BROADCAST_MAST, HandbookAntenna.TWO_TOWER_MEDIUM_WAVE_ARRAY -> band == 0
+                HandbookAntenna.W1HBQ_CURTAIN_QUAD, HandbookAntenna.TV_UHF_EIGHT_ELEMENT,
+                HandbookAntenna.TV_UHF_SIXTEEN_ELEMENT, HandbookAntenna.TV_UHF_TWENTY_FOUR_ELEMENT ->
+                    band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.TV_VHF_TWO_ELEMENT, HandbookAntenna.TV_VHF_THREE_ELEMENT,
+                HandbookAntenna.TV_VHF_FOUR_ELEMENT, HandbookAntenna.TV_VHF_SIX_ELEMENT,
+                HandbookAntenna.TV_VHF_EIGHT_ELEMENT, HandbookAntenna.TV_VHF_NINE_ELEMENT,
+                HandbookAntenna.TV_VHF_THIRTEEN_ELEMENT, HandbookAntenna.TV_VHF_TWENTY_ELEMENT,
+                HandbookAntenna.TV_VHF_TWELVE_ELEMENT_ARRAY, HandbookAntenna.TV_VHF_TWO_TIER_YAGI,
+                HandbookAntenna.TV_VHF_FOUR_TIER_YAGI, HandbookAntenna.TV_VHF_TWO_BY_TWO_YAGI_ARRAY ->
+                    band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.MOBILE_END_FED_HALF_WAVE_145, HandbookAntenna.DJ0TR_HB9CV_DIRECTION_FINDER, HandbookAntenna.G4NNA_MINIATURE_DIRECTION_FINDER -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.DIRECTION_FINDING_LOOP_80M, HandbookAntenna.FERRITE_DIRECTION_FINDER_80M -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.DOUBLE_DIAMOND_RADIATOR -> band == 0 || selectedBand == R.string.handbook_hf || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.HB9CV_FOUR_BAY, HandbookAntenna.HB9CV_FOUR_BAY_VERTICAL, HandbookAntenna.DL2RSX_TWO_BAY, HandbookAntenna.DL2RSX_SIDE_BY_SIDE,
+                HandbookAntenna.DL2RSX_FOUR_BAY, HandbookAntenna.DL2RSX_MATRIX, HandbookAntenna.DL2RSX_SIX,
+                HandbookAntenna.OH2EW_6X6,
+                HandbookAntenna.SHORT_YAGI_4X4,
+                HandbookAntenna.DL7KM_2M,
+                HandbookAntenna.DL6DW_QUADRUPLE_QUAD,
+                HandbookAntenna.VHF_MULTI_ELEMENT_QUAD,
+                HandbookAntenna.DL7KM_HYBRID_DOUBLE_QUAD,
+                HandbookAntenna.DL7KM_HYBRID_PAIR,
+                HandbookAntenna.DL7KM_HYBRID_FOUR,
+                HandbookAntenna.STACKED_DOUBLE_QUAD,
+                HandbookAntenna.FOUR_DOUBLE_QUAD_ARRAY,
+                HandbookAntenna.COAXIAL_J_POLE,
+                HandbookAntenna.WB0QH_COLLINEAR,
+                HandbookAntenna.RINGO_RANGER,
+                HandbookAntenna.ISOPOLE,
+                HandbookAntenna.HALO_145,
+                HandbookAntenna.ANGULAR_FOLDED_DIPOLE,
+                HandbookAntenna.G3JVQ_TWISTER,
+                HandbookAntenna.SEVEN_ELEMENT_CROSS_YAGI,
+                HandbookAntenna.STAGGERED_CROSS_YAGI,
+                HandbookAntenna.TRANSVERSE_CROSS_YAGI,
+                HandbookAntenna.TRIANGULAR_V_LPA,
                 HandbookAntenna.DL7QZ, HandbookAntenna.ROD_FAN, HandbookAntenna.DIRECTIONAL_VHF_RING,
                 HandbookAntenna.DK1MM_SIX_METER_LOOP, HandbookAntenna.G0JXU_MOBILE_LOOP, HandbookAntenna.YAGI_145_FOLDED, HandbookAntenna.YAGI_145_NARROW, HandbookAntenna.YAGI_145_SIX, HandbookAntenna.YAGI_145_NINE, HandbookAntenna.YAGI_DL2RSX, HandbookAntenna.YAGI_DL6WU_2M, HandbookAntenna.YAGI_2M_PORTABLE_SEVEN, HandbookAntenna.YAGI_OK1DE ->
                     band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.V_MEANDER_LPA ->
+                    band == 0 || selectedBand == R.string.handbook_hf || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.VHF_FOUR_DIPOLE_PANEL -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.VHF_UHF_EIGHT_DIPOLE_PANEL -> band == 0 || selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.UHF_FOUR_FACE_BROADCAST_ARRAY -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.MOBILE_UHF_COLLINEAR -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.MARINE_HF_WHIP -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.ADCOCK_H_DIRECTION_FINDER -> band == 0 || selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DOPPLER_DF_ARRAY -> band == 0 || selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.GPS_L1_QUADRIFILAR -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_VHF_COM_BLADE -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.AIRCRAFT_VOR_LOC -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.AIRCRAFT_ILS_MARKER -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.AIRCRAFT_ILS_GLIDE_SLOPE -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_DME_BLADE -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_SSR_TRANSPONDER_ROD -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_SSR_ANNULAR_SLOT -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_COMBINED_COM_VOR -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.AIRCRAFT_HF_WIRE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.AIRCRAFT_ADF_CROSSED_LOOP -> band == 0
+                HandbookAntenna.AIRCRAFT_VHF_COM_SLOT -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.AIRCRAFT_OMEGA_VLF_WHIP -> band == 0
+                HandbookAntenna.AIRCRAFT_LORAN_A_TAIL_CAP -> band == 0
+                HandbookAntenna.AIRCRAFT_OMEGA_WING_LOOPS -> band == 0
+                HandbookAntenna.AIRCRAFT_LORAN_A_TRAILING_WIRE -> band == 0
+                HandbookAntenna.AIRCRAFT_HF_PROBE_747 -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.AIRCRAFT_HF_TAILCONE_DC9 -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.AIRCRAFT_HF_FIN_A330 -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.AIRCRAFT_RADIO_ALTIMETER_ANTENNAS -> band == 0
+                HandbookAntenna.AIRCRAFT_WEATHER_RADAR_GWX75 -> band == 0
+                HandbookAntenna.AIRCRAFT_TCAS_ANT67A -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_ELT_ARTEX_110773 -> band == 0 ||
+                    selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_IRIDIUM_COMANT_CI490 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_GPS_GARMIN_GA35 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_STORMSCOPE_NY163 -> band == 0
+                HandbookAntenna.AIRCRAFT_ADSB_RAMI_AV74 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT3800 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT700 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT1800 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_SATCOM_SENSOR_S658282101 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_INMARSAT_AEROANTENNA_AT159513 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_GPS_AEROANTENNA_AT1621262 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_AEROANTENNA_AT162173 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST740 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD700 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD710 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD720 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST702 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST202 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST205 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST714B -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST703 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_SCAN_62100 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_SPACECOM_IP221 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_MARINESTAR_MNB01 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1426 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1535 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1548 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1459 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA1563 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1577 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1486 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA2019 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1977 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1404 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1405 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1265 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1258 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_LBAND_CHELTON_AMH082 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_AMATEUR_M2_436CP16 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_AMATEUR_M2_EB432 -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_AMATEUR_ARROW_II_146437 -> band == 0 || selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SATCOM_AMATEUR_ELK_2M440L5 -> band == 0 || selectedBand == R.string.handbook_vhf || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.VHF_M2_HO_LOOP_STACK -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.HF_FULL_WAVE_DIPOLE -> band == 0 || selectedBand in listOf(R.string.handbook_hf, R.string.handbook_vhf)
+                HandbookAntenna.HF_TWO_ELEMENT_WIRE_COLLINEAR -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_FRANKLIN -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_LAZY_H -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_BIDIRECTIONAL_BISQUARE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_STACKED_BENT_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_SIX_SHOOTER -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_MATCHED_THREE_BAND_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_MATCHED_FOUR_BAND_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_HB9KL_NESTED_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_OVC26_NESTED_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_MOR_GAIN_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_WIRE_PYRAMID -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HF_CLOSED_BROADBAND_DIPOLE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.LANDSTORFER_TRIBROKEN_DIPOLE -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.BENSCH_EXTENDED_DIPOLES -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DJ5XA_23CM_YAGI -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DK2LR_23CM_ARRAY -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DL3WR_23CM_LOOP_YAGI -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.DJ1SL_23CM_HELIX -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN -> band == 0 || selectedBand == R.string.handbook_uhf
+                HandbookAntenna.W3DZZ_TRIBAND_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.DL1FK_TRIBAND_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.VK2AOU_TRIBAND_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.G4ZU_TRIBAND_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.G3YDX_MINI_QUAD -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.TEN_METER_FIBERGLASS_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.W8YIN_HELICAL_MINI_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.VK2AOU_LOADED_MINI_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.G3LDO_DOUBLE_D -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.W9PNE_X_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.TERMINATED_LONG_WIRE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.K4EF_SIX_BAND_WIRE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.DL7AB_MULTIBAND_WIRE -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.HORIZONTAL_VEE_BEAM -> band == 0 || selectedBand == R.string.handbook_hf
                 HandbookAntenna.J_POLE -> selectedBand != R.string.handbook_hf
                 HandbookAntenna.DELTA, HandbookAntenna.DOUBLE_QUAD -> selectedBand != R.string.handbook_uhf
-                HandbookAntenna.DIRECTIONAL_DELTA -> band == 0 || selectedBand == R.string.handbook_hf
+                HandbookAntenna.DIRECTIONAL_DELTA, HandbookAntenna.HF_FAN_DIPOLE, HandbookAntenna.HF_QUADRANT, HandbookAntenna.HF_CURTAIN_HRS -> band == 0 || selectedBand == R.string.handbook_hf
                 HandbookAntenna.INVERTED_V, HandbookAntenna.HALO, HandbookAntenna.TRAP ->
                     band == 0 || selectedBand == R.string.handbook_hf
                 HandbookAntenna.CORNER_REFLECTOR, HandbookAntenna.LONG_BACKFIRE ->
                     band == 0 || selectedBand != R.string.handbook_hf
+                HandbookAntenna.DL7KM_70CM,
+                HandbookAntenna.DL7KM_HYBRID_435,
+                HandbookAntenna.STACKED_V_UHF,
+                HandbookAntenna.UHF_RHOMBIC,
                 HandbookAntenna.CANTENNA, HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR,
-                HandbookAntenna.TWELVE_ELEMENT_UHF_ARRAY, HandbookAntenna.SHORT_BACKFIRE, HandbookAntenna.PLANAR_SLOT, HandbookAntenna.FOLDED_SLOT, HandbookAntenna.YAGI_70CM_FOUR, HandbookAntenna.YAGI_70CM_SIX, HandbookAntenna.YAGI_DL6WU_70CM, HandbookAntenna.YAGI_70CM_WIDE, HandbookAntenna.FOUR_BAY_VHF_ARRAY, HandbookAntenna.FOUR_BAY_REFLECTOR_ARRAY, HandbookAntenna.THREE_BAY_VHF_ARRAY, HandbookAntenna.FIVE_BAY_VHF_ARRAY, HandbookAntenna.SECTIONED_VHF_ARRAY, HandbookAntenna.TWELVE_ELEMENT_VHF_ARRAY, HandbookAntenna.DL6MH_REFLECTOR_ARRAY, HandbookAntenna.SIXTEEN_ELEMENT_VHF_ARRAY ->
+                HandbookAntenna.TWELVE_ELEMENT_VHF_ARRAY -> band == 0 || selectedBand == R.string.handbook_vhf
+                HandbookAntenna.TWELVE_ELEMENT_UHF_ARRAY, HandbookAntenna.SHORT_BACKFIRE, HandbookAntenna.PLANAR_SLOT, HandbookAntenna.FOLDED_SLOT, HandbookAntenna.YAGI_70CM_FOUR, HandbookAntenna.YAGI_70CM_SIX, HandbookAntenna.YAGI_DL6WU_70CM, HandbookAntenna.YAGI_70CM_WIDE, HandbookAntenna.FOUR_BAY_VHF_ARRAY, HandbookAntenna.FOUR_BAY_REFLECTOR_ARRAY, HandbookAntenna.THREE_BAY_VHF_ARRAY, HandbookAntenna.FIVE_BAY_VHF_ARRAY, HandbookAntenna.SECTIONED_VHF_ARRAY, HandbookAntenna.DL6MH_REFLECTOR_ARRAY, HandbookAntenna.SIXTEEN_ELEMENT_VHF_ARRAY ->
                     band == 0 || selectedBand == R.string.handbook_uhf
                 HandbookAntenna.DDRR, HandbookAntenna.W5WEU -> selectedBand != R.string.handbook_uhf
                 HandbookAntenna.TLDL, HandbookAntenna.HALF_DELTA, HandbookAntenna.PA0LU, HandbookAntenna.QH_BEAM,
                 HandbookAntenna.DL6WD_DELTA, HandbookAntenna.DL4KCJ_HELIX, HandbookAntenna.FERRIS_WHEEL, HandbookAntenna.AMA2_DK5CZ, HandbookAntenna.EMGL_DL2FA, HandbookAntenna.W5QJR_OCTAGONAL_LOOP, HandbookAntenna.DL7PE_SQUARE_LOOP, HandbookAntenna.DL6RAL_COPPER_LOOP, HandbookAntenna.DF8UL_MOVING_PLATE_LOOP -> band == 0 || selectedBand == R.string.handbook_hf
                 HandbookAntenna.DISCONE, HandbookAntenna.TURNSTILE, HandbookAntenna.AXIAL_HELIX,
+                HandbookAntenna.SHORT_NORMAL_HELIX,
+                HandbookAntenna.DOUBLE_NORMAL_HELIX,
+                HandbookAntenna.HELIKON,
                 HandbookAntenna.QUAGI, HandbookAntenna.BIG_WHEEL, HandbookAntenna.BATWING,
                 HandbookAntenna.ALFORD, HandbookAntenna.MALTESE_CROSS, HandbookAntenna.PAIRED_HELIX,
                 HandbookAntenna.BOW_TIE, HandbookAntenna.ANGLED_PLANAR,
@@ -1585,10 +4109,19 @@ internal fun AntennaHandbookScreen(
                     band == 0 || selectedBand == R.string.handbook_hf
                 else -> true
             }
+            val catalogTitle = stringResource(antenna.catalogTitle)
+            val variantSearch = antenna.catalogVariantSearch?.let { stringResource(it) }.orEmpty()
             val matchesQuery = title.contains(searchQuery, ignoreCase = true) ||
-                aliases.contains(searchQuery, ignoreCase = true)
+                aliases.contains(searchQuery, ignoreCase = true) ||
+                catalogTitle.contains(searchQuery, ignoreCase = true) ||
+                variantSearch.contains(searchQuery, ignoreCase = true)
             matchesFamily && matchesBand && matchesUse && matchesQuery
-        }.groupBy { it.family }
+        }.groupBy { it.catalogCard }.map { (card, variants) ->
+            card.takeIf { it in variants } ?: variants.first()
+        }.groupBy { variant ->
+            variant.family.takeIf { family != 0 && variant.catalogVariants.size > 1 }
+                ?: variant.catalogCard.family
+        }
         if (matches.isEmpty()) {
             Text(stringResource(R.string.handbook_no_results), modifier = Modifier.testTag("handbook-empty"))
         } else {
@@ -1651,9 +4184,10 @@ internal fun HandbookBookmarksScreen(
 @Composable
 private fun HandbookBookmarkButton(antenna: HandbookAntenna) {
     val controls = LocalHandbookBookmarkControls.current ?: return
-    val saved = antenna.id in controls.savedIds
+    val saved = antenna.catalogVariants.any { it.id in controls.savedIds }
     OutlinedButton(
         modifier = Modifier.heightIn(min = 48.dp).testTag("handbook-toggle-bookmark"),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         onClick = { controls.onSetSaved(antenna, !saved) },
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1695,7 +4229,7 @@ private fun HandbookCatalogTile(antenna: HandbookAntenna, onClick: () -> Unit) {
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(antenna.title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(antenna.catalogTitle), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(antenna.summary), style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -1756,11 +4290,22 @@ private fun HandbookFilter(
 }
 
 @Composable
-internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() -> Unit)? = null) {
+internal fun HandbookCardScreen(
+    initialAntenna: HandbookAntenna,
+    onOpenCalculator: (() -> Unit)? = null,
+    onOpenRelated: (() -> Unit)? = null,
+) {
+    val variants = initialAntenna.catalogVariants
+    var selectedId by rememberSaveable(initialAntenna.id) { mutableStateOf(initialAntenna.id) }
+    val antenna = variants.firstOrNull { it.id == selectedId } ?: initialAntenna
     var showArtwork by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
     val title = stringResource(antenna.title)
+    val feedbackSubject = stringResource(R.string.handbook_feedback_subject, title)
     val description = stringResource(antenna.description)
     val dipole = antenna == HandbookAntenna.DIPOLE
+    val constructionExampleAnchor = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     Column(
         Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberPageScrollState())
             .padding(start = 20.dp, top = 4.dp, end = 20.dp, bottom = 20.dp)
@@ -1773,7 +4318,45 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag("handbook-card-family"),
         )
-        HandbookBookmarkButton(antenna)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            HandbookBookmarkButton(antenna)
+            OutlinedButton(
+                onClick = { openHandbookFeedback(context, feedbackSubject) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("handbook-send-feedback"),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        painterResource(R.drawable.ic_mail_outline),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Text(stringResource(R.string.handbook_send_feedback))
+                }
+            }
+        }
+        if (variants.size > 1) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (variant in variants) {
+                    FilterChip(
+                        selected = variant == antenna,
+                        onClick = { selectedId = variant.id },
+                        label = { Text(stringResource(variant.catalogVariantLabel)) },
+                        modifier = Modifier.testTag("handbook-variant-${variant.id}"),
+                    )
+                }
+            }
+        }
+        if (antenna == HandbookAntenna.RHOMBIC) {
+            Text(
+                stringResource(R.string.handbook_open_rhombic_terminated_title),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
         Image(
             painter = painterResource(antenna.artwork),
             contentDescription = description,
@@ -1789,6 +4372,27 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
         SelectionContainer {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(antenna.intro))
+                if (antenna == HandbookAntenna.YAGI) {
+                    TextButton(
+                        onClick = { scope.launch { constructionExampleAnchor.bringIntoView() } },
+                        modifier = Modifier.testTag("handbook-yagi-2m-jump"),
+                    ) {
+                        Text(stringResource(R.string.handbook_yagi_2m_title))
+                    }
+                }
+                if (antenna == HandbookAntenna.HF_FAN_DIPOLE) {
+                    TextButton(
+                        onClick = { scope.launch { constructionExampleAnchor.bringIntoView() } },
+                        modifier = Modifier.testTag("handbook-fan-dipole-parallel-jump"),
+                    ) {
+                        Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_title))
+                    }
+                }
+                if (antenna == HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH) {
+                    TextButton(onClick = { scope.launch { constructionExampleAnchor.bringIntoView() } }) {
+                        Text(stringResource(R.string.handbook_csa_dish_title))
+                    }
+                }
                 antenna.artworkCaption?.let { caption ->
                     Text(
                         text = stringResource(caption),
@@ -1806,7 +4410,7 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                             HandbookAntenna.QUAD -> QuadHandbookDetails()
                             HandbookAntenna.DELTA -> DeltaHandbookDetails()
                             HandbookAntenna.HB9CV -> Hb9cvHandbookDetails()
-                            HandbookAntenna.YAGI -> YagiHandbookDetails()
+                            HandbookAntenna.YAGI -> YagiHandbookDetails(constructionExampleAnchor)
                             HandbookAntenna.INVERTED_V -> InvertedVHandbookDetails()
                             HandbookAntenna.MOXON -> MoxonHandbookDetails()
                             HandbookAntenna.HALO -> HaloHandbookDetails()
@@ -1922,6 +4526,200 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                             HandbookAntenna.TWELVE_ELEMENT_VHF_ARRAY -> TwelveElementVhfArrayHandbookDetails()
                             HandbookAntenna.SIXTEEN_ELEMENT_VHF_ARRAY -> SixteenElementVhfArrayHandbookDetails()
                             HandbookAntenna.TWELVE_ELEMENT_UHF_ARRAY -> TwelveElementUhfArrayHandbookDetails()
+                            HandbookAntenna.HB9CV_FOUR_BAY -> Hb9cvFourBayHandbookDetails()
+                            HandbookAntenna.HB9CV_FOUR_BAY_VERTICAL -> Hb9cvFourBayVerticalHandbookDetails()
+                            HandbookAntenna.DL2RSX_TWO_BAY -> Dl2rsxTwoBayHandbookDetails()
+                            HandbookAntenna.DL2RSX_SIDE_BY_SIDE -> Dl2rsxSideBySideHandbookDetails()
+                            HandbookAntenna.DL2RSX_FOUR_BAY -> Dl2rsxFourBayHandbookDetails()
+                            HandbookAntenna.DL2RSX_MATRIX -> Dl2rsxMatrixHandbookDetails()
+                            HandbookAntenna.DL2RSX_SIX -> Dl2rsxSixHandbookDetails()
+                            HandbookAntenna.OH2EW_6X6 -> Oh2ew6x6HandbookDetails()
+                            HandbookAntenna.SHORT_YAGI_4X4 -> ShortYagi4x4HandbookDetails()
+                            HandbookAntenna.DL7KM_2M -> Dl7km2mHandbookDetails()
+                            HandbookAntenna.DL7KM_70CM -> Dl7km70cmHandbookDetails()
+                            HandbookAntenna.COAXIAL_J_POLE -> CoaxialJPoleHandbookDetails()
+                            HandbookAntenna.WB0QH_COLLINEAR -> Wb0qhCollinearHandbookDetails()
+                            HandbookAntenna.RINGO_RANGER -> RingoRangerHandbookDetails()
+                            HandbookAntenna.ISOPOLE -> IsoPoleHandbookDetails()
+                            HandbookAntenna.HALO_145 -> Halo145HandbookDetails()
+                            HandbookAntenna.ANGULAR_FOLDED_DIPOLE -> AngularFoldedDipoleHandbookDetails()
+                            HandbookAntenna.G3JVQ_TWISTER -> G3jvqTwisterHandbookDetails()
+                            HandbookAntenna.SEVEN_ELEMENT_CROSS_YAGI -> SevenElementCrossYagiHandbookDetails()
+                            HandbookAntenna.STAGGERED_CROSS_YAGI -> StaggeredCrossYagiHandbookDetails()
+                            HandbookAntenna.TRANSVERSE_CROSS_YAGI -> TransverseCrossYagiHandbookDetails()
+                            HandbookAntenna.V_MEANDER_LPA -> VMeanderLpaHandbookDetails()
+                            HandbookAntenna.TRIANGULAR_V_LPA -> TriangularVLpaHandbookDetails()
+                            HandbookAntenna.SHORT_NORMAL_HELIX -> ShortNormalHelixHandbookDetails()
+                            HandbookAntenna.DOUBLE_NORMAL_HELIX -> DoubleNormalHelixHandbookDetails()
+                            HandbookAntenna.HELIKON -> HelikonHandbookDetails()
+                            HandbookAntenna.STACKED_V_UHF -> StackedVUhfHandbookDetails()
+                            HandbookAntenna.UHF_RHOMBIC -> UhfRhombicHandbookDetails()
+                            HandbookAntenna.STACKED_DOUBLE_QUAD -> StackedDoubleQuadHandbookDetails()
+                            HandbookAntenna.FOUR_DOUBLE_QUAD_ARRAY -> FourDoubleQuadArrayHandbookDetails()
+                            HandbookAntenna.DOUBLE_DIAMOND_RADIATOR -> DoubleDiamondRadiatorHandbookDetails()
+                            HandbookAntenna.DL7KM_HYBRID_DOUBLE_QUAD -> Dl7kmHybridDoubleQuadHandbookDetails()
+                            HandbookAntenna.DL7KM_HYBRID_PAIR -> Dl7kmHybridPairHandbookDetails()
+                            HandbookAntenna.DL7KM_HYBRID_FOUR -> Dl7kmHybridFourHandbookDetails()
+                            HandbookAntenna.DL7KM_HYBRID_435 -> Dl7kmHybrid435HandbookDetails()
+                            HandbookAntenna.DL6DW_QUADRUPLE_QUAD -> Dl6dwQuadrupleQuadHandbookDetails()
+                            HandbookAntenna.VHF_MULTI_ELEMENT_QUAD -> VhfMultiElementQuadHandbookDetails()
+                            HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_15M -> MobileDistributedHelix15mHandbookDetails()
+                            HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_80M -> MobileDistributedHelix80mHandbookDetails()
+                            HandbookAntenna.MOBILE_END_FED_HALF_WAVE_145 -> MobileEndFedHalfWave145HandbookDetails()
+                            HandbookAntenna.DIRECTION_FINDING_LOOP_80M -> DirectionFindingLoop80mHandbookDetails()
+                            HandbookAntenna.FERRITE_DIRECTION_FINDER_80M -> FerriteDirectionFinder80mHandbookDetails()
+                            HandbookAntenna.DJ0TR_HB9CV_DIRECTION_FINDER -> Dj0trHb9cvDirectionFinderHandbookDetails()
+                            HandbookAntenna.G4NNA_MINIATURE_DIRECTION_FINDER -> G4nnaMiniatureDirectionFinderHandbookDetails()
+                            HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH -> PrimeFocusSatelliteDishHandbookDetails(constructionExampleAnchor)
+                            HandbookAntenna.OFFSET_SATELLITE_DISH -> OffsetSatelliteDishHandbookDetails()
+                            HandbookAntenna.CASSEGRAIN_SATELLITE_DISH -> CassegrainSatelliteDishHandbookDetails()
+                            HandbookAntenna.OFFSET_CASSEGRAIN_VLBA -> OffsetCassegrainVlbaHandbookDetails()
+                            HandbookAntenna.OFFSET_GREGORIAN_GREEN_BANK -> OffsetGregorianGreenBankHandbookDetails()
+                            HandbookAntenna.FLAT_SATELLITE_PANEL -> FlatSatellitePanelHandbookDetails()
+                            HandbookAntenna.BROADCAST_MAST_RADIATOR -> BroadcastMastRadiatorHandbookDetails()
+                            HandbookAntenna.FRANKLIN_BROADCAST_MAST -> FranklinBroadcastMastHandbookDetails()
+                            HandbookAntenna.HF_WIRE_SIX_SHOOTER -> HfWireSixShooterHandbookDetails()
+                            HandbookAntenna.HF_WIRE_STACKED_BENT_DIPOLE -> HfWireStackedBentDipoleHandbookDetails()
+                            HandbookAntenna.HF_WIRE_BIDIRECTIONAL_BISQUARE -> HfWireBidirectionalBisquareHandbookDetails()
+                            HandbookAntenna.HF_WIRE_LAZY_H -> HfWireLazyHHandbookDetails()
+                            HandbookAntenna.HF_WIRE_FRANKLIN -> HfWireFranklinHandbookDetails()
+                            HandbookAntenna.HF_TWO_ELEMENT_WIRE_COLLINEAR -> HfTwoElementWireCollinearHandbookDetails()
+                            HandbookAntenna.HF_FULL_WAVE_DIPOLE -> HfFullWaveDipoleHandbookDetails()
+                            HandbookAntenna.VHF_M2_HO_LOOP_STACK -> VhfM2HoLoopStackHandbookDetails()
+                            HandbookAntenna.SATCOM_AMATEUR_ELK_2M440L5 -> SatcomAmateurElk2m440l5HandbookDetails()
+                            HandbookAntenna.SATCOM_AMATEUR_ARROW_II_146437 -> SatcomAmateurArrowIi146437HandbookDetails()
+                            HandbookAntenna.SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM -> SatcomAmateurAa2txLindenblad70cmHandbookDetails()
+                            HandbookAntenna.SATCOM_AMATEUR_M2_EB432 -> SatcomAmateurM2Eb432HandbookDetails()
+                            HandbookAntenna.SATCOM_AMATEUR_M2_436CP16 -> SatcomAmateurM2436cp16HandbookDetails()
+                            HandbookAntenna.SATCOM_LBAND_CHELTON_AMH082 -> SatcomLbandCheltonAmh082HandbookDetails()
+                            HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1258 -> SatcomLbandCheltonFpa1258HandbookDetails()
+                            HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1265 -> SatcomLbandCheltonFpa1265HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1405 -> SatcomThurayaCobhamLpa1405HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1404 -> SatcomThurayaCobhamHoa1404HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1977 -> SatcomThurayaCobhamHoa1977HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA2019 -> SatcomThurayaCobhamFpa2019HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1486 -> SatcomThurayaCobhamHoa1486HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1577 -> SatcomThurayaCobhamHoa1577HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA1563 -> SatcomThurayaCobhamFpa1563HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1459 -> SatcomThurayaCobhamLpa1459HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1548 -> SatcomThurayaCobhamHoa1548HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1535 -> SatcomThurayaCobhamEa1535HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1426 -> SatcomThurayaCobhamEa1426HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_MARINESTAR_MNB01 -> SatcomThurayaMarinestarMnb01HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_SPACECOM_IP221 -> SatcomThurayaSpacecomIp221HandbookDetails()
+                            HandbookAntenna.SATCOM_THURAYA_SCAN_62100 -> SatcomThurayaScan62100HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST703 -> SatcomIridiumBeamRst703HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST714B -> SatcomIridiumBeamRst714bHandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST205 -> SatcomIridiumBeamRst205HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST202 -> SatcomIridiumBeamRst202HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST702 -> SatcomIridiumBeamRst702HandbookDetails()
+                            HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD720 -> SatcomInmarsatBeamIsd720HandbookDetails()
+                            HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD710 -> SatcomInmarsatBeamIsd710HandbookDetails()
+                            HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD700 -> SatcomInmarsatBeamIsd700HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST740 -> SatcomIridiumBeamRst740HandbookDetails()
+                            HandbookAntenna.SATCOM_IRIDIUM_AEROANTENNA_AT162173 -> SatcomIridiumAeroantennaAt162173HandbookDetails()
+                            HandbookAntenna.SATCOM_GPS_AEROANTENNA_AT1621262 -> SatcomGpsAeroantennaAt1621262HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123 -> AircraftIridiumAeroantennaAt162123HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_INMARSAT_AEROANTENNA_AT159513 -> AircraftInmarsatAeroantennaAt159513HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_SATCOM_SENSOR_S658282101 -> AircraftSatcomSensorS658282101HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT1800 -> AircraftInmarsatHoneywellAmt1800HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT700 -> AircraftInmarsatHoneywellAmt700HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT3800 -> AircraftInmarsatHoneywellAmt3800HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_ADSB_RAMI_AV74 -> AircraftAdsbRamiAv74HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_STORMSCOPE_NY163 -> AircraftStormscopeNy163HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_GPS_GARMIN_GA35 -> AircraftGpsGarminGa35HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_IRIDIUM_COMANT_CI490 -> AircraftIridiumComantCi490HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_ELT_ARTEX_110773 -> AircraftEltArtex110773HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_TCAS_ANT67A -> AircraftTcasAnt67aHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_WEATHER_RADAR_GWX75 -> AircraftWeatherRadarGwx75HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_RADIO_ALTIMETER_ANTENNAS -> AircraftRadioAltimeterAntennasHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_HF_FIN_A330 -> AircraftHfFinA330HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_HF_TAILCONE_DC9 -> AircraftHfTailconeDc9HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_HF_PROBE_747 -> AircraftHfProbe747HandbookDetails()
+                            HandbookAntenna.AIRCRAFT_LORAN_A_TRAILING_WIRE -> AircraftLoranATrailingWireHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_OMEGA_WING_LOOPS -> AircraftOmegaWingLoopsHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_LORAN_A_TAIL_CAP -> AircraftLoranATailCapHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_OMEGA_VLF_WHIP -> AircraftOmegaVlfWhipHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_VHF_COM_SLOT -> AircraftVhfComSlotHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_ADF_CROSSED_LOOP -> AircraftAdfCrossedLoopHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_HF_WIRE -> AircraftHfWireHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_COMBINED_COM_VOR -> AircraftCombinedComVorHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_SSR_ANNULAR_SLOT -> AircraftSsrAnnularSlotHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_SSR_TRANSPONDER_ROD -> AircraftSsrTransponderRodHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_DME_BLADE -> AircraftDmeBladeHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_ILS_GLIDE_SLOPE -> AircraftIlsGlideSlopeHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_ILS_MARKER -> AircraftIlsMarkerHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_VOR_LOC -> AircraftVorLocHandbookDetails()
+                            HandbookAntenna.AIRCRAFT_VHF_COM_BLADE -> AircraftVhfComBladeHandbookDetails()
+                            HandbookAntenna.GPS_L1_QUADRIFILAR -> GpsL1QuadrifilarHandbookDetails()
+                            HandbookAntenna.DOPPLER_DF_ARRAY -> DopplerDfArrayHandbookDetails()
+                            HandbookAntenna.ADCOCK_H_DIRECTION_FINDER -> AdcockHDirectionFinderHandbookDetails()
+                            HandbookAntenna.MARINE_CROSSED_LOOP_DF -> MarineCrossedLoopDfHandbookDetails()
+                            HandbookAntenna.MARINE_HF_WHIP -> MarineHfWhipHandbookDetails()
+                            HandbookAntenna.MOBILE_UHF_COLLINEAR -> MobileUhfCollinearHandbookDetails()
+                            HandbookAntenna.PASSIVE_MICROWAVE_REFLECTOR -> PassiveMicrowaveReflectorHandbookDetails()
+                            HandbookAntenna.HORN_REFLECTOR_RELAY -> HornReflectorRelayHandbookDetails()
+                            HandbookAntenna.UHF_FOUR_FACE_BROADCAST_ARRAY -> UhfFourFaceBroadcastArrayHandbookDetails()
+                            HandbookAntenna.VHF_UHF_EIGHT_DIPOLE_PANEL -> VhfUhfEightDipolePanelHandbookDetails()
+                            HandbookAntenna.VHF_FOUR_DIPOLE_PANEL -> VhfFourDipolePanelHandbookDetails()
+                            HandbookAntenna.HF_CURTAIN_HRS -> HfCurtainHrsHandbookDetails()
+                            HandbookAntenna.HF_QUADRANT -> HfQuadrantHandbookDetails()
+                            HandbookAntenna.HF_FAN_DIPOLE -> HfFanDipoleHandbookDetails(constructionExampleAnchor)
+                            HandbookAntenna.HF_MATCHED_THREE_BAND_DIPOLE -> HfMatchedThreeBandDipoleHandbookDetails()
+                            HandbookAntenna.HF_MATCHED_FOUR_BAND_DIPOLE -> HfMatchedFourBandDipoleHandbookDetails()
+                            HandbookAntenna.HF_HB9KL_NESTED_DIPOLE -> HfHb9klNestedDipoleHandbookDetails()
+                            HandbookAntenna.HF_OVC26_NESTED_DIPOLE -> HfOvc26NestedDipoleHandbookDetails()
+                            HandbookAntenna.HF_MOR_GAIN_DIPOLE -> HfMorGainDipoleHandbookDetails()
+                            HandbookAntenna.HF_WIRE_PYRAMID -> HfWirePyramidHandbookDetails()
+                            HandbookAntenna.HF_CLOSED_BROADBAND_DIPOLE -> HfClosedBroadbandDipoleHandbookDetails()
+                            HandbookAntenna.LANDSTORFER_TRIBROKEN_DIPOLE -> LandstorferTribrokenDipoleHandbookDetails()
+                            HandbookAntenna.BENSCH_EXTENDED_DIPOLES -> BenschExtendedDipolesHandbookDetails()
+                            HandbookAntenna.DJ5XA_23CM_YAGI -> Dj5xa23cmYagiHandbookDetails()
+                            HandbookAntenna.DK2LR_23CM_ARRAY -> Dk2lr23cmArrayHandbookDetails()
+                            HandbookAntenna.DL3WR_23CM_LOOP_YAGI -> Dl3wr23cmLoopYagiHandbookDetails()
+                            HandbookAntenna.DJ1SL_23CM_HELIX -> Dj1sl23cmHelixHandbookDetails()
+                            HandbookAntenna.SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN -> ScientificAtlantaStandardGainHornHandbookDetails()
+                            HandbookAntenna.W3DZZ_TRIBAND_BEAM -> W3dzzTribandBeamHandbookDetails()
+                            HandbookAntenna.DL1FK_TRIBAND_BEAM -> Dl1fkTribandBeamHandbookDetails()
+                            HandbookAntenna.VK2AOU_TRIBAND_BEAM -> Vk2aouTribandBeamHandbookDetails()
+                            HandbookAntenna.G4ZU_TRIBAND_BEAM -> G4zuTribandBeamHandbookDetails()
+                            HandbookAntenna.G3YDX_MINI_QUAD -> G3ydxMiniQuadHandbookDetails()
+                            HandbookAntenna.TEN_METER_FIBERGLASS_BEAM -> TenMeterFiberglassBeamHandbookDetails()
+                            HandbookAntenna.W8YIN_HELICAL_MINI_BEAM -> W8yinHelicalMiniBeamHandbookDetails()
+                            HandbookAntenna.VK2AOU_LOADED_MINI_BEAM -> Vk2aouLoadedMiniBeamHandbookDetails()
+                            HandbookAntenna.G3LDO_DOUBLE_D -> G3ldoDoubleDHandbookDetails()
+                            HandbookAntenna.W9PNE_X_BEAM -> W9pneXBeamHandbookDetails()
+                            HandbookAntenna.TERMINATED_LONG_WIRE -> TerminatedLongWireHandbookDetails()
+                            HandbookAntenna.K4EF_SIX_BAND_WIRE -> K4efSixBandWireHandbookDetails()
+                            HandbookAntenna.DL7AB_MULTIBAND_WIRE -> Dl7abMultibandWireHandbookDetails()
+                            HandbookAntenna.HORIZONTAL_VEE_BEAM -> HorizontalVeeBeamHandbookDetails()
+                            HandbookAntenna.TWO_TOWER_MEDIUM_WAVE_ARRAY -> TwoTowerMediumWaveArrayHandbookDetails()
+                            HandbookAntenna.GREGORIAN_SATELLITE_DISH -> GregorianSatelliteDishHandbookDetails()
+                            HandbookAntenna.TV_UHF_TWENTY_FOUR_ELEMENT -> TvUhfTwentyFourElementHandbookDetails()
+                            HandbookAntenna.TV_UHF_SIXTEEN_ELEMENT -> TvUhfSixteenElementHandbookDetails()
+                            HandbookAntenna.TV_UHF_EIGHT_ELEMENT -> TvUhfEightElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_TWO_BY_TWO_YAGI_ARRAY -> TvVhfTwoByTwoYagiArrayHandbookDetails()
+                            HandbookAntenna.TV_VHF_FOUR_TIER_YAGI -> TvVhfFourTierYagiHandbookDetails()
+                            HandbookAntenna.TV_VHF_TWO_TIER_YAGI -> TvVhfTwoTierYagiHandbookDetails()
+                            HandbookAntenna.TV_VHF_TWELVE_ELEMENT_ARRAY -> TvVhfTwelveElementArrayHandbookDetails()
+                            HandbookAntenna.TV_VHF_TWENTY_ELEMENT -> TvVhfTwentyElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_THIRTEEN_ELEMENT -> TvVhfThirteenElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_NINE_ELEMENT -> TvVhfNineElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_EIGHT_ELEMENT -> TvVhfEightElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_SIX_ELEMENT -> TvVhfSixElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_FOUR_ELEMENT -> TvVhfFourElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_THREE_ELEMENT -> TvVhfThreeElementHandbookDetails()
+                            HandbookAntenna.TV_VHF_TWO_ELEMENT -> TvVhfTwoElementHandbookDetails()
+                            HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP -> CarBroadcastTelescopicWhipHandbookDetails()
+                            HandbookAntenna.DL2ANM_WIDEBAND_RECEIVE -> Dl2anmWidebandReceiveHandbookDetails()
+                            HandbookAntenna.BROADCAST_PASSIVE_WHIP -> BroadcastPassiveWhipHandbookDetails()
+                            HandbookAntenna.BROADCAST_LONG_WIRE_TRANSFORMER -> BroadcastLongWireTransformerHandbookDetails()
+                            HandbookAntenna.BROADCAST_T_RECEIVE_WIRE -> BroadcastTReceiveWireHandbookDetails()
+                            HandbookAntenna.CB_MINI_PHASED_BEAM_27 -> CbMiniPhasedBeam27HandbookDetails()
+                            HandbookAntenna.HANDHELD_CB_WHIP_27 -> HandheldCbWhip27HandbookDetails()
+                            HandbookAntenna.MOBILE_CB_LOADED_WHIP_27 -> MobileCbLoadedWhip27HandbookDetails()
+                            HandbookAntenna.CB_BASE_FIVE_EIGHTHS_27 -> CbBaseFiveEighths27HandbookDetails()
+                            HandbookAntenna.W1HBQ_CURTAIN_QUAD -> W1hbqCurtainQuadHandbookDetails()
                             HandbookAntenna.DL6MH_REFLECTOR_ARRAY -> Dl6mhReflectorArrayHandbookDetails()
                             HandbookAntenna.NO_SWITCH_GROUND_PLANE -> NoSwitchGroundPlaneHandbookDetails()
                             HandbookAntenna.OD5CG -> Od5cgHandbookDetails()
@@ -1952,6 +4750,11 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                 }
             }
         }
+        if (onOpenRelated != null) {
+            OutlinedButton(onClick = onOpenRelated, modifier = Modifier.testTag("handbook-open-related-franklin-mast")) {
+                Text(stringResource(R.string.handbook_franklin_broadcast_mast_title))
+            }
+        }
         if (onOpenCalculator != null) {
             Button(onClick = onOpenCalculator, modifier = Modifier.fillMaxWidth().testTag("handbook-open-sizing")) {
                 Text(stringResource(R.string.handbook_open_sizing))
@@ -1964,15 +4767,732 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                         modifier = Modifier.semantics { heading() })
                     Text(stringResource(R.string.handbook_rothammel) + "\n" + stringResource(antenna.pages),
                         modifier = Modifier.testTag("handbook-book-source"))
+                    if (antenna == HandbookAntenna.YAGI) {
+                        Text(stringResource(R.string.handbook_yagi_2m_pages))
+                    }
+                    if (antenna == HandbookAntenna.HF_FAN_DIPOLE) {
+                        Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_pages))
+                    }
+                    if (antenna == HandbookAntenna.V_MEANDER_LPA) {
+                        Text(stringResource(R.string.handbook_v_meander_broadcast_book))
+                    }
                     HandbookSourceLink(antenna.wikipediaLabel, antenna.wikipediaUrl, "handbook-wikipedia")
                     when (antenna) {
+                        HandbookAntenna.ISOPOLE -> HandbookSourceLink(
+                            R.string.handbook_isopole_manual, ISOPOLE_MANUAL, "handbook-isopole-manual"
+                        )
+                        HandbookAntenna.RINGO_RANGER -> HandbookSourceLink(
+                            R.string.handbook_ringo_ranger_manual, RINGO_RANGER_MANUAL, "handbook-ringo-ranger-manual"
+                        )
                         HandbookAntenna.DIPOLE, HandbookAntenna.DL7QZ, HandbookAntenna.BOW_TIE,
                         HandbookAntenna.FLAT_REFLECTOR, HandbookAntenna.STACKED_REFLECTOR, HandbookAntenna.PLANAR_SLOT,
                         HandbookAntenna.VERTICAL_COLLINEAR, HandbookAntenna.DIRECTIONAL_VHF_RING,
                         HandbookAntenna.COMPACT_DUAL_BAND_DELTA, HandbookAntenna.GUYED_QUAD, HandbookAntenna.FOUR_ELEMENT_QUAD, HandbookAntenna.THREE_FIVE_ELEMENT_QUAD, HandbookAntenna.NESTED_DUAL_BAND_DELTA,
                         HandbookAntenna.SWITCHED_GROUND_PLANE, HandbookAntenna.TRIBAND_GROUND_PLANE,
                         HandbookAntenna.NO_SWITCH_GROUND_PLANE, HandbookAntenna.PA0LU,
-                        HandbookAntenna.YAGI_145_FOLDED, HandbookAntenna.YAGI_145_NARROW, HandbookAntenna.YAGI_145_SIX, HandbookAntenna.YAGI_145_NINE, HandbookAntenna.YAGI_70CM_FOUR, HandbookAntenna.YAGI_70CM_SIX, HandbookAntenna.YAGI_DL2RSX, HandbookAntenna.YAGI_DL6WU_2M, HandbookAntenna.YAGI_2M_PORTABLE_SEVEN, HandbookAntenna.YAGI_DL6WU_70CM, HandbookAntenna.YAGI_70CM_WIDE, HandbookAntenna.FOUR_BAY_VHF_ARRAY, HandbookAntenna.FOUR_BAY_REFLECTOR_ARRAY, HandbookAntenna.THREE_BAY_VHF_ARRAY, HandbookAntenna.FIVE_BAY_VHF_ARRAY, HandbookAntenna.SECTIONED_VHF_ARRAY, HandbookAntenna.TWELVE_ELEMENT_VHF_ARRAY, HandbookAntenna.SIXTEEN_ELEMENT_VHF_ARRAY, HandbookAntenna.TWELVE_ELEMENT_UHF_ARRAY -> Unit
+                        HandbookAntenna.YAGI_145_FOLDED, HandbookAntenna.YAGI_145_NARROW, HandbookAntenna.YAGI_145_SIX, HandbookAntenna.YAGI_145_NINE, HandbookAntenna.YAGI_70CM_FOUR, HandbookAntenna.YAGI_70CM_SIX, HandbookAntenna.YAGI_DL2RSX, HandbookAntenna.YAGI_DL6WU_2M, HandbookAntenna.YAGI_2M_PORTABLE_SEVEN, HandbookAntenna.YAGI_DL6WU_70CM, HandbookAntenna.YAGI_70CM_WIDE, HandbookAntenna.FOUR_BAY_VHF_ARRAY, HandbookAntenna.FOUR_BAY_REFLECTOR_ARRAY, HandbookAntenna.THREE_BAY_VHF_ARRAY, HandbookAntenna.FIVE_BAY_VHF_ARRAY, HandbookAntenna.SECTIONED_VHF_ARRAY, HandbookAntenna.TWELVE_ELEMENT_VHF_ARRAY, HandbookAntenna.SIXTEEN_ELEMENT_VHF_ARRAY, HandbookAntenna.TWELVE_ELEMENT_UHF_ARRAY, HandbookAntenna.HB9CV_FOUR_BAY, HandbookAntenna.HB9CV_FOUR_BAY_VERTICAL, HandbookAntenna.DL2RSX_TWO_BAY, HandbookAntenna.DL2RSX_SIDE_BY_SIDE, HandbookAntenna.DL2RSX_FOUR_BAY, HandbookAntenna.DL2RSX_MATRIX, HandbookAntenna.DL2RSX_SIX, HandbookAntenna.OH2EW_6X6, HandbookAntenna.SHORT_YAGI_4X4, HandbookAntenna.DL7KM_2M, HandbookAntenna.DL7KM_70CM, HandbookAntenna.COAXIAL_J_POLE, HandbookAntenna.WB0QH_COLLINEAR, HandbookAntenna.RINGO_RANGER, HandbookAntenna.ISOPOLE, HandbookAntenna.HALO_145, HandbookAntenna.ANGULAR_FOLDED_DIPOLE -> Unit
+                        HandbookAntenna.SEVEN_ELEMENT_CROSS_YAGI -> Unit
+                        HandbookAntenna.DOUBLE_NORMAL_HELIX -> Unit
+                        HandbookAntenna.UHF_RHOMBIC -> Unit
+                        HandbookAntenna.MOBILE_END_FED_HALF_WAVE_145 -> Unit
+                        HandbookAntenna.CB_BASE_FIVE_EIGHTHS_27 -> HandbookSourceLink(R.string.handbook_cb_base_five_eighths_27_article, CB_BASE_FIVE_EIGHTHS_SIRIO, "handbook-cb-base-sirio")
+                        HandbookAntenna.MOBILE_CB_LOADED_WHIP_27 -> HandbookSourceLink(R.string.handbook_mobile_cb_loaded_whip_27_article, MOBILE_CB_WHIP_SIRIO, "handbook-mobile-cb-sirio")
+                        HandbookAntenna.HANDHELD_CB_WHIP_27 -> HandbookSourceLink(R.string.handbook_handheld_cb_whip_27_article, HANDHELD_CB_WHIP_MIDLAND, "handbook-handheld-cb-midland")
+                        HandbookAntenna.CB_MINI_PHASED_BEAM_27 -> Unit
+                        HandbookAntenna.BROADCAST_T_RECEIVE_WIRE -> HandbookSourceLink(R.string.handbook_broadcast_t_receive_wire_article, BROADCAST_T_WIRE_ITU, "handbook-broadcast-t-wire-itu")
+                        HandbookAntenna.BROADCAST_LONG_WIRE_TRANSFORMER -> Unit
+                        HandbookAntenna.BROADCAST_PASSIVE_WHIP -> Unit
+                        HandbookAntenna.DL2ANM_WIDEBAND_RECEIVE -> Unit
+                        HandbookAntenna.CAR_BROADCAST_TELESCOPIC_WHIP -> Unit
+                        HandbookAntenna.TV_VHF_TWO_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_THREE_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_FOUR_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_SIX_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_EIGHT_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_NINE_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_THIRTEEN_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_TWENTY_ELEMENT -> Unit
+                        HandbookAntenna.TV_VHF_TWELVE_ELEMENT_ARRAY -> Unit
+                        HandbookAntenna.TV_VHF_TWO_TIER_YAGI -> Unit
+                        HandbookAntenna.TV_VHF_FOUR_TIER_YAGI -> Unit
+                        HandbookAntenna.TV_VHF_TWO_BY_TWO_YAGI_ARRAY -> Unit
+                        HandbookAntenna.TV_UHF_EIGHT_ELEMENT -> Unit
+                        HandbookAntenna.TV_UHF_SIXTEEN_ELEMENT -> Unit
+                        HandbookAntenna.GREGORIAN_SATELLITE_DISH -> {
+                            HandbookSourceLink(R.string.handbook_gregorian_satellite_dish_nasa, GREGORIAN_NASA, "handbook-gregorian-nasa")
+                            HandbookSourceLink(R.string.handbook_gregorian_satellite_dish_photos, GREGORIAN_PHOTOS, "handbook-gregorian-photos")
+                            HandbookSourceLink(R.string.handbook_gregorian_satellite_dish_mirrors, GREGORIAN_MIRRORS, "handbook-gregorian-mirrors")
+                            HandbookSourceLink(R.string.handbook_gregorian_satellite_dish_receivers, GREGORIAN_RECEIVERS, "handbook-gregorian-receivers")
+                        }
+                        HandbookAntenna.HF_WIRE_SIX_SHOOTER -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_six_shooter_carr, HF_WIRE_SIX_SHOOTER_CARR, "handbook-hf-wire-six-shooter-carr")
+                        }
+                        HandbookAntenna.HF_WIRE_STACKED_BENT_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_stacked_bent_dipole_laport, HF_WIRE_STACKED_BENT_DIPOLE_LAPORT, "handbook-hf-wire-stacked-bent-dipole-laport")
+                            HandbookSourceLink(R.string.handbook_hf_wire_stacked_bent_dipole_carter, HF_WIRE_STACKED_BENT_DIPOLE_CARTER, "handbook-hf-wire-stacked-bent-dipole-carter")
+                        }
+                        HandbookAntenna.HF_WIRE_BIDIRECTIONAL_BISQUARE -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_bidirectional_bisquare_practical_article, HF_WIRE_BIDIRECTIONAL_BISQUARE_PRACTICAL_ARTICLE, "handbook-hf-wire-bidirectional-bisquare-practical_article")
+                        }
+                        HandbookAntenna.HF_WIRE_LAZY_H -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_lazy_h_an_sof, HF_WIRE_LAZY_H_AN_SOF, "handbook-hf-wire-lazy-h-an_sof")
+                            HandbookSourceLink(R.string.handbook_hf_wire_lazy_h_qst, HF_WIRE_LAZY_H_QST, "handbook-hf-wire-lazy-h-qst")
+                        }
+                        HandbookAntenna.HF_WIRE_FRANKLIN -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_franklin_arrl, HF_WIRE_FRANKLIN_ARRL, "handbook-hf-wire-franklin-arrl")
+                        }
+                        HandbookAntenna.HF_TWO_ELEMENT_WIRE_COLLINEAR -> {
+                            HandbookSourceLink(R.string.handbook_hf_two_element_wire_collinear_arrl, HF_TWO_ELEMENT_WIRE_COLLINEAR_ARRL, "handbook-hf-two-element-wire-collinear-arrl")
+                        }
+                        HandbookAntenna.HF_FULL_WAVE_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_full_wave_dipole_radio_science, HF_FULL_WAVE_DIPOLE_RADIO_SCIENCE, "handbook-hf-full-wave-dipole-radio_science")
+                        }
+                        HandbookAntenna.VHF_M2_HO_LOOP_STACK -> {
+                            HandbookSourceLink(R.string.handbook_vhf_m2_ho_loop_stack_beam_product, VHF_M2_HO_LOOP_STACK_BEAM_PRODUCT, "handbook-vhf-m2-2m-ho-loop-stack-beam_product")
+                            HandbookSourceLink(R.string.handbook_vhf_m2_ho_loop_stack_beam_install, VHF_M2_HO_LOOP_STACK_BEAM_INSTALL, "handbook-vhf-m2-2m-ho-loop-stack-beam_install")
+                            HandbookSourceLink(R.string.handbook_vhf_m2_ho_loop_stack_beam_datasheet, VHF_M2_HO_LOOP_STACK_BEAM_DATASHEET, "handbook-vhf-m2-2m-ho-loop-stack-beam_datasheet")
+                            HandbookSourceLink(R.string.handbook_vhf_m2_ho_loop_stack_photo, VHF_M2_HO_LOOP_STACK_PHOTO, "handbook-vhf-m2-2m-ho-loop-stack-photo")
+                        }
+                        HandbookAntenna.SATCOM_AMATEUR_ELK_2M440L5 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_elk_2m440l5_beam_product, SATCOM_AMATEUR_ELK_2M440L5_BEAM_PRODUCT, "handbook-satcom-amateur-elk-2m440l5-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_elk_2m440l5_beam_install, SATCOM_AMATEUR_ELK_2M440L5_BEAM_INSTALL, "handbook-satcom-amateur-elk-2m440l5-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_elk_2m440l5_beam_datasheet, SATCOM_AMATEUR_ELK_2M440L5_BEAM_DATASHEET, "handbook-satcom-amateur-elk-2m440l5-beam_datasheet")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_elk_2m440l5_photo, SATCOM_AMATEUR_ELK_2M440L5_PHOTO, "handbook-satcom-amateur-elk-2m440l5-photo")
+                        }
+                        HandbookAntenna.SATCOM_AMATEUR_ARROW_II_146437 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_arrow_ii_146437_beam_product, SATCOM_AMATEUR_ARROW_II_146437_BEAM_PRODUCT, "handbook-satcom-amateur-arrow-ii-146437-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_arrow_ii_146437_beam_install, SATCOM_AMATEUR_ARROW_II_146437_BEAM_INSTALL, "handbook-satcom-amateur-arrow-ii-146437-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_arrow_ii_146437_beam_datasheet, SATCOM_AMATEUR_ARROW_II_146437_BEAM_DATASHEET, "handbook-satcom-amateur-arrow-ii-146437-beam_datasheet")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_arrow_ii_146437_photo, SATCOM_AMATEUR_ARROW_II_146437_PHOTO, "handbook-satcom-amateur-arrow-ii-146437-photo")
+                        }
+                        HandbookAntenna.SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM -> {
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_product, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_PRODUCT, "handbook-satcom-amateur-aa2tx-lindenblad-70cm-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_install, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_INSTALL, "handbook-satcom-amateur-aa2tx-lindenblad-70cm-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_datasheet, SATCOM_AMATEUR_AA2TX_LINDENBLAD_70CM_BEAM_DATASHEET, "handbook-satcom-amateur-aa2tx-lindenblad-70cm-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_AMATEUR_M2_EB432 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_eb432_beam_product, SATCOM_AMATEUR_M2_EB432_BEAM_PRODUCT, "handbook-satcom-amateur-m2-eb432-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_eb432_beam_install, SATCOM_AMATEUR_M2_EB432_BEAM_INSTALL, "handbook-satcom-amateur-m2-eb432-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_eb432_beam_datasheet, SATCOM_AMATEUR_M2_EB432_BEAM_DATASHEET, "handbook-satcom-amateur-m2-eb432-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_AMATEUR_M2_436CP16 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_436cp16_beam_product, SATCOM_AMATEUR_M2_436CP16_BEAM_PRODUCT, "handbook-satcom-amateur-m2-436cp16-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_436cp16_beam_install, SATCOM_AMATEUR_M2_436CP16_BEAM_INSTALL, "handbook-satcom-amateur-m2-436cp16-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_amateur_m2_436cp16_beam_datasheet, SATCOM_AMATEUR_M2_436CP16_BEAM_DATASHEET, "handbook-satcom-amateur-m2-436cp16-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_LBAND_CHELTON_AMH082 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_amh082_beam_product, SATCOM_LBAND_CHELTON_AMH082_BEAM_PRODUCT, "handbook-satcom-lband-chelton-amh082-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_amh082_beam_install, SATCOM_LBAND_CHELTON_AMH082_BEAM_INSTALL, "handbook-satcom-lband-chelton-amh082-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_amh082_beam_datasheet, SATCOM_LBAND_CHELTON_AMH082_BEAM_DATASHEET, "handbook-satcom-lband-chelton-amh082-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1258 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1258_beam_product, SATCOM_LBAND_CHELTON_FPA1258_BEAM_PRODUCT, "handbook-satcom-lband-chelton-fpa1258-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1258_beam_install, SATCOM_LBAND_CHELTON_FPA1258_BEAM_INSTALL, "handbook-satcom-lband-chelton-fpa1258-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1258_beam_datasheet, SATCOM_LBAND_CHELTON_FPA1258_BEAM_DATASHEET, "handbook-satcom-lband-chelton-fpa1258-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_LBAND_CHELTON_FPA1265 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1265_beam_product, SATCOM_LBAND_CHELTON_FPA1265_BEAM_PRODUCT, "handbook-satcom-lband-chelton-fpa1265-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1265_beam_install, SATCOM_LBAND_CHELTON_FPA1265_BEAM_INSTALL, "handbook-satcom-lband-chelton-fpa1265-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_lband_chelton_fpa1265_beam_datasheet, SATCOM_LBAND_CHELTON_FPA1265_BEAM_DATASHEET, "handbook-satcom-lband-chelton-fpa1265-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1405 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1405_beam_product, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-lpa1405-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1405_beam_install, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-lpa1405-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1405_beam_datasheet, SATCOM_THURAYA_COBHAM_LPA1405_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-lpa1405-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1404 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1404_beam_product, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-hoa1404-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1404_beam_install, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-hoa1404-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1404_beam_datasheet, SATCOM_THURAYA_COBHAM_HOA1404_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-hoa1404-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1977 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1977_beam_product, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-hoa1977-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1977_beam_install, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-hoa1977-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1977_beam_datasheet, SATCOM_THURAYA_COBHAM_HOA1977_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-hoa1977-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA2019 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa2019_beam_product, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-fpa2019-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa2019_beam_install, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-fpa2019-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa2019_beam_datasheet, SATCOM_THURAYA_COBHAM_FPA2019_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-fpa2019-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1486 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1486_beam_product, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-hoa1486-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1486_beam_install, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-hoa1486-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1486_beam_datasheet, SATCOM_THURAYA_COBHAM_HOA1486_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-hoa1486-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1577 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1577_beam_product, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-hoa1577-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1577_beam_install, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-hoa1577-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1577_beam_datasheet, SATCOM_THURAYA_COBHAM_HOA1577_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-hoa1577-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_FPA1563 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa1563_beam_product, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-fpa1563-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa1563_beam_install, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-fpa1563-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_fpa1563_beam_datasheet, SATCOM_THURAYA_COBHAM_FPA1563_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-fpa1563-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_LPA1459 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1459_beam_product, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-lpa1459-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1459_beam_install, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-lpa1459-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_lpa1459_beam_datasheet, SATCOM_THURAYA_COBHAM_LPA1459_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-lpa1459-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_HOA1548 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1548_beam_product, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-hoa1548-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1548_beam_install, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-hoa1548-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_hoa1548_beam_datasheet, SATCOM_THURAYA_COBHAM_HOA1548_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-hoa1548-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1535 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1535_beam_product, SATCOM_THURAYA_COBHAM_EA1535_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-ea1535-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1535_beam_install, SATCOM_THURAYA_COBHAM_EA1535_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-ea1535-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1535_beam_datasheet, SATCOM_THURAYA_COBHAM_EA1535_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-ea1535-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_COBHAM_EA1426 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1426_beam_product, SATCOM_THURAYA_COBHAM_EA1426_BEAM_PRODUCT, "handbook-satcom-thuraya-cobham-ea1426-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1426_beam_install, SATCOM_THURAYA_COBHAM_EA1426_BEAM_INSTALL, "handbook-satcom-thuraya-cobham-ea1426-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_cobham_ea1426_beam_datasheet, SATCOM_THURAYA_COBHAM_EA1426_BEAM_DATASHEET, "handbook-satcom-thuraya-cobham-ea1426-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_MARINESTAR_MNB01 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_marinestar_mnb01_beam_product, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_PRODUCT, "handbook-satcom-thuraya-marinestar-mnb01-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_marinestar_mnb01_beam_install, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_INSTALL, "handbook-satcom-thuraya-marinestar-mnb01-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_marinestar_mnb01_beam_datasheet, SATCOM_THURAYA_MARINESTAR_MNB01_BEAM_DATASHEET, "handbook-satcom-thuraya-marinestar-mnb01-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_SPACECOM_IP221 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_spacecom_ip221_beam_product, SATCOM_THURAYA_SPACECOM_IP221_BEAM_PRODUCT, "handbook-satcom-thuraya-spacecom-ip221-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_spacecom_ip221_beam_install, SATCOM_THURAYA_SPACECOM_IP221_BEAM_INSTALL, "handbook-satcom-thuraya-spacecom-ip221-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_spacecom_ip221_beam_datasheet, SATCOM_THURAYA_SPACECOM_IP221_BEAM_DATASHEET, "handbook-satcom-thuraya-spacecom-ip221-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_THURAYA_SCAN_62100 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_scan_62100_beam_product, SATCOM_THURAYA_SCAN_62100_BEAM_PRODUCT, "handbook-satcom-thuraya-scan-62100-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_scan_62100_beam_install, SATCOM_THURAYA_SCAN_62100_BEAM_INSTALL, "handbook-satcom-thuraya-scan-62100-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_thuraya_scan_62100_beam_datasheet, SATCOM_THURAYA_SCAN_62100_BEAM_DATASHEET, "handbook-satcom-thuraya-scan-62100-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST703 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst703_beam_product, SATCOM_IRIDIUM_BEAM_RST703_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst703-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst703_beam_install, SATCOM_IRIDIUM_BEAM_RST703_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst703-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst703_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST703_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst703-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST714B -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst714b_beam_product, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst714b-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst714b_beam_install, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst714b-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst714b_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST714B_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst714b-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST205 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst205_beam_product, SATCOM_IRIDIUM_BEAM_RST205_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst205-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst205_beam_install, SATCOM_IRIDIUM_BEAM_RST205_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst205-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst205_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST205_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst205-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST202 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst202_beam_product, SATCOM_IRIDIUM_BEAM_RST202_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst202-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst202_beam_install, SATCOM_IRIDIUM_BEAM_RST202_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst202-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst202_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST202_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst202-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST702 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst702_beam_product, SATCOM_IRIDIUM_BEAM_RST702_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst702-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst702_beam_install, SATCOM_IRIDIUM_BEAM_RST702_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst702-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst702_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST702_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst702-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD720 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd720_beam_product, SATCOM_INMARSAT_BEAM_ISD720_BEAM_PRODUCT, "handbook-satcom-inmarsat-beam-isd720-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd720_beam_install, SATCOM_INMARSAT_BEAM_ISD720_BEAM_INSTALL, "handbook-satcom-inmarsat-beam-isd720-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd720_beam_datasheet, SATCOM_INMARSAT_BEAM_ISD720_BEAM_DATASHEET, "handbook-satcom-inmarsat-beam-isd720-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD710 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd710_beam_product, SATCOM_INMARSAT_BEAM_ISD710_BEAM_PRODUCT, "handbook-satcom-inmarsat-beam-isd710-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd710_beam_install, SATCOM_INMARSAT_BEAM_ISD710_BEAM_INSTALL, "handbook-satcom-inmarsat-beam-isd710-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd710_beam_datasheet, SATCOM_INMARSAT_BEAM_ISD710_BEAM_DATASHEET, "handbook-satcom-inmarsat-beam-isd710-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_INMARSAT_BEAM_ISD700 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd700_beam_product, SATCOM_INMARSAT_BEAM_ISD700_BEAM_PRODUCT, "handbook-satcom-inmarsat-beam-isd700-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd700_beam_install, SATCOM_INMARSAT_BEAM_ISD700_BEAM_INSTALL, "handbook-satcom-inmarsat-beam-isd700-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_inmarsat_beam_isd700_beam_datasheet, SATCOM_INMARSAT_BEAM_ISD700_BEAM_DATASHEET, "handbook-satcom-inmarsat-beam-isd700-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_BEAM_RST740 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst740_beam_product, SATCOM_IRIDIUM_BEAM_RST740_BEAM_PRODUCT, "handbook-satcom-iridium-beam-rst740-beam_product")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst740_beam_install, SATCOM_IRIDIUM_BEAM_RST740_BEAM_INSTALL, "handbook-satcom-iridium-beam-rst740-beam_install")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_beam_rst740_beam_datasheet, SATCOM_IRIDIUM_BEAM_RST740_BEAM_DATASHEET, "handbook-satcom-iridium-beam-rst740-beam_datasheet")
+                        }
+                        HandbookAntenna.SATCOM_IRIDIUM_AEROANTENNA_AT162173 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_aeroantenna_at162173_universat_datasheet, SATCOM_IRIDIUM_AEROANTENNA_AT162173_UNIVERSAT_DATASHEET, "handbook-satcom-iridium-aeroantenna-at1621-73-universat_datasheet")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_aeroantenna_at162173_apollo_catalog, SATCOM_IRIDIUM_AEROANTENNA_AT162173_APOLLO_CATALOG, "handbook-satcom-iridium-aeroantenna-at1621-73-apollo_catalog")
+                            HandbookSourceLink(R.string.handbook_satcom_iridium_aeroantenna_at162173_sattrans_photo, SATCOM_IRIDIUM_AEROANTENNA_AT162173_SATTRANS_PHOTO, "handbook-satcom-iridium-aeroantenna-at1621-73-sattrans_photo")
+                        }
+                        HandbookAntenna.SATCOM_GPS_AEROANTENNA_AT1621262 -> {
+                            HandbookSourceLink(R.string.handbook_satcom_gps_aeroantenna_at1621262_aeroantenna_drawing, SATCOM_GPS_AEROANTENNA_AT1621262_AEROANTENNA_DRAWING, "handbook-satcom-gps-aeroantenna-at1621-262-aeroantenna_drawing")
+                            HandbookSourceLink(R.string.handbook_satcom_gps_aeroantenna_at1621262_apollo_photo, SATCOM_GPS_AEROANTENNA_AT1621262_APOLLO_PHOTO, "handbook-satcom-gps-aeroantenna-at1621-262-apollo_photo")
+                            HandbookSourceLink(R.string.handbook_satcom_gps_aeroantenna_at1621262_hypertech, SATCOM_GPS_AEROANTENNA_AT1621262_HYPERTECH, "handbook-satcom-gps-aeroantenna-at1621-262-hypertech")
+                        }
+                        HandbookAntenna.AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_aeroantenna_at162123_fcc, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_FCC, "handbook-aircraft-iridium-aeroantenna-at1621-23-fcc")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_aeroantenna_at162123_asg, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_ASG, "handbook-aircraft-iridium-aeroantenna-at1621-23-asg")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_aeroantenna_at162123_gps_world, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_GPS_WORLD, "handbook-aircraft-iridium-aeroantenna-at1621-23-gps_world")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_aeroantenna_at162123_sea, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_SEA, "handbook-aircraft-iridium-aeroantenna-at1621-23-sea")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_aeroantenna_at162123_photo, AIRCRAFT_IRIDIUM_AEROANTENNA_AT162123_PHOTO, "handbook-aircraft-iridium-aeroantenna-at1621-23-photo")
+                        }
+                        HandbookAntenna.AIRCRAFT_INMARSAT_AEROANTENNA_AT159513 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_manual, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_MANUAL, "handbook-aircraft-inmarsat-aeroantenna-at1595-13-aeroantenna_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_aeroantenna_drawing, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_AEROANTENNA_DRAWING, "handbook-aircraft-inmarsat-aeroantenna-at1595-13-aeroantenna_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_inmarsat_approval, AIRCRAFT_INMARSAT_AEROANTENNA_AT159513_INMARSAT_APPROVAL, "handbook-aircraft-inmarsat-aeroantenna-at1595-13-inmarsat_approval")
+                        }
+                        HandbookAntenna.AIRCRAFT_SATCOM_SENSOR_S658282101 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_satcom_sensor_s658282101_sensor_datasheet, AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_DATASHEET, "handbook-aircraft-satcom-sensor-s65-8282-101-sensor_datasheet")
+                            HandbookSourceLink(R.string.handbook_aircraft_satcom_sensor_s658282101_sensor_product, AIRCRAFT_SATCOM_SENSOR_S658282101_SENSOR_PRODUCT, "handbook-aircraft-satcom-sensor-s65-8282-101-sensor_product")
+                            HandbookSourceLink(R.string.handbook_aircraft_satcom_sensor_s658282101_inmarsat_approval, AIRCRAFT_SATCOM_SENSOR_S658282101_INMARSAT_APPROVAL, "handbook-aircraft-satcom-sensor-s65-8282-101-inmarsat_approval")
+                        }
+                        HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT1800 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_drawing, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DRAWING, "handbook-aircraft-inmarsat-honeywell-amt1800-honeywell_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_brochure, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_BROCHURE, "handbook-aircraft-inmarsat-honeywell-amt1800-honeywell_brochure")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_datasheet, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_DATASHEET, "handbook-aircraft-inmarsat-honeywell-amt1800-honeywell_datasheet")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_photo, AIRCRAFT_INMARSAT_HONEYWELL_AMT1800_HONEYWELL_PHOTO, "handbook-aircraft-inmarsat-honeywell-amt1800-honeywell_photo")
+                        }
+                        HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT700 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt700_honeywell_drawing, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DRAWING, "handbook-aircraft-inmarsat-honeywell-amt700-honeywell_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt700_honeywell_brochure, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_BROCHURE, "handbook-aircraft-inmarsat-honeywell-amt700-honeywell_brochure")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt700_honeywell_datasheet, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_DATASHEET, "handbook-aircraft-inmarsat-honeywell-amt700-honeywell_datasheet")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt700_honeywell_install, AIRCRAFT_INMARSAT_HONEYWELL_AMT700_HONEYWELL_INSTALL, "handbook-aircraft-inmarsat-honeywell-amt700-honeywell_install")
+                        }
+                        HandbookAntenna.AIRCRAFT_INMARSAT_HONEYWELL_AMT3800 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_drawing, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DRAWING, "handbook-aircraft-inmarsat-honeywell-amt3800-honeywell_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_brochure, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_BROCHURE, "handbook-aircraft-inmarsat-honeywell-amt3800-honeywell_brochure")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_datasheet, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_DATASHEET, "handbook-aircraft-inmarsat-honeywell-amt3800-honeywell_datasheet")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_honeywell_product, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_HONEYWELL_PRODUCT, "handbook-aircraft-inmarsat-honeywell-amt3800-honeywell_product")
+                            HandbookSourceLink(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_inmarsat_network, AIRCRAFT_INMARSAT_HONEYWELL_AMT3800_INMARSAT_NETWORK, "handbook-aircraft-inmarsat-honeywell-amt3800-inmarsat_network")
+                        }
+                        HandbookAntenna.AIRCRAFT_ADSB_RAMI_AV74 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_adsb_rami_av74_rami_datasheet, AIRCRAFT_ADSB_RAMI_AV74_RAMI_DATASHEET, "handbook-aircraft-adsb-rami-av74-rami_datasheet")
+                            HandbookSourceLink(R.string.handbook_aircraft_adsb_rami_av74_rami_install, AIRCRAFT_ADSB_RAMI_AV74_RAMI_INSTALL, "handbook-aircraft-adsb-rami-av74-rami_install")
+                            HandbookSourceLink(R.string.handbook_aircraft_adsb_rami_av74_faa_ac, AIRCRAFT_ADSB_RAMI_AV74_FAA_AC, "handbook-aircraft-adsb-rami-av74-faa_ac")
+                            HandbookSourceLink(R.string.handbook_aircraft_adsb_rami_av74_photo, AIRCRAFT_ADSB_RAMI_AV74_PHOTO, "handbook-aircraft-adsb-rami-av74-photo")
+                        }
+                        HandbookAntenna.AIRCRAFT_STORMSCOPE_NY163 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_stormscope_ny163_l3_drawing, AIRCRAFT_STORMSCOPE_NY163_L3_DRAWING, "handbook-aircraft-stormscope-ny163-l3_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_stormscope_ny163_l3_user_guide, AIRCRAFT_STORMSCOPE_NY163_L3_USER_GUIDE, "handbook-aircraft-stormscope-ny163-l3_user_guide")
+                            HandbookSourceLink(R.string.handbook_aircraft_stormscope_ny163_l3_mounting, AIRCRAFT_STORMSCOPE_NY163_L3_MOUNTING, "handbook-aircraft-stormscope-ny163-l3_mounting")
+                            HandbookSourceLink(R.string.handbook_aircraft_stormscope_ny163_photo, AIRCRAFT_STORMSCOPE_NY163_PHOTO, "handbook-aircraft-stormscope-ny163-photo")
+                            HandbookSourceLink(R.string.handbook_aircraft_stormscope_ny163_wmo, AIRCRAFT_STORMSCOPE_NY163_WMO, "handbook-aircraft-stormscope-ny163-wmo")
+                        }
+                        HandbookAntenna.AIRCRAFT_GPS_GARMIN_GA35 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_gps_garmin_ga35_garmin_drawing, AIRCRAFT_GPS_GARMIN_GA35_GARMIN_DRAWING, "handbook-aircraft-gps-garmin-ga35-garmin_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_gps_garmin_ga35_garmin_manual, AIRCRAFT_GPS_GARMIN_GA35_GARMIN_MANUAL, "handbook-aircraft-gps-garmin-ga35-garmin_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_gps_garmin_ga35_faa_aim, AIRCRAFT_GPS_GARMIN_GA35_FAA_AIM, "handbook-aircraft-gps-garmin-ga35-faa_aim")
+                            HandbookSourceLink(R.string.handbook_aircraft_gps_garmin_ga35_photo, AIRCRAFT_GPS_GARMIN_GA35_PHOTO, "handbook-aircraft-gps-garmin-ga35-photo")
+                            HandbookSourceLink(R.string.handbook_aircraft_gps_garmin_ga35_gps_interface, AIRCRAFT_GPS_GARMIN_GA35_GPS_INTERFACE, "handbook-aircraft-gps-garmin-ga35-gps_interface")
+                        }
+                        HandbookAntenna.AIRCRAFT_IRIDIUM_COMANT_CI490 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_comant_ci490_flightcell_drawing, AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_DRAWING, "handbook-aircraft-iridium-comant-ci490-flightcell_drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_comant_ci490_flightcell_manual, AIRCRAFT_IRIDIUM_COMANT_CI490_FLIGHTCELL_MANUAL, "handbook-aircraft-iridium-comant-ci490-flightcell_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_iridium_comant_ci490_comant_datasheet, AIRCRAFT_IRIDIUM_COMANT_CI490_COMANT_DATASHEET, "handbook-aircraft-iridium-comant-ci490-comant_datasheet")
+                        }
+                        HandbookAntenna.AIRCRAFT_ELT_ARTEX_110773 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_elt_artex_110773_manufacturer_manual, AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_MANUAL, "handbook-aircraft-elt-artex-110773-manufacturer_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_elt_artex_110773_manufacturer_product, AIRCRAFT_ELT_ARTEX_110773_MANUFACTURER_PRODUCT, "handbook-aircraft-elt-artex-110773-manufacturer_product")
+                            HandbookSourceLink(R.string.handbook_aircraft_elt_artex_110773_noaa_sarsat, AIRCRAFT_ELT_ARTEX_110773_NOAA_SARSAT, "handbook-aircraft-elt-artex-110773-noaa_sarsat")
+                            HandbookSourceLink(R.string.handbook_aircraft_elt_artex_110773_faa_aip, AIRCRAFT_ELT_ARTEX_110773_FAA_AIP, "handbook-aircraft-elt-artex-110773-faa_aip")
+                            HandbookSourceLink(R.string.handbook_aircraft_elt_artex_110773_photo, AIRCRAFT_ELT_ARTEX_110773_PHOTO, "handbook-aircraft-elt-artex-110773-photo")
+                        }
+                        HandbookAntenna.AIRCRAFT_TCAS_ANT67A -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_tcas_ant67a_honeywell_install, AIRCRAFT_TCAS_ANT67A_HONEYWELL_INSTALL, "handbook-aircraft-tcas-ant67a-honeywell_install")
+                            HandbookSourceLink(R.string.handbook_aircraft_tcas_ant67a_honeywell_guide, AIRCRAFT_TCAS_ANT67A_HONEYWELL_GUIDE, "handbook-aircraft-tcas-ant67a-honeywell_guide")
+                            HandbookSourceLink(R.string.handbook_aircraft_tcas_ant67a_faa_guide, AIRCRAFT_TCAS_ANT67A_FAA_GUIDE, "handbook-aircraft-tcas-ant67a-faa_guide")
+                            HandbookSourceLink(R.string.handbook_aircraft_tcas_ant67a_collins_stc, AIRCRAFT_TCAS_ANT67A_COLLINS_STC, "handbook-aircraft-tcas-ant67a-collins_stc")
+                        }
+                        HandbookAntenna.AIRCRAFT_WEATHER_RADAR_GWX75 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_weather_radar_gwx75_textron_manual, AIRCRAFT_WEATHER_RADAR_GWX75_TEXTRON_MANUAL, "handbook-aircraft-weather-radar-gwx75-textron_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_weather_radar_gwx75_garmin_catalog, AIRCRAFT_WEATHER_RADAR_GWX75_GARMIN_CATALOG, "handbook-aircraft-weather-radar-gwx75-garmin_catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_weather_radar_gwx75_installation_manual, AIRCRAFT_WEATHER_RADAR_GWX75_INSTALLATION_MANUAL, "handbook-aircraft-weather-radar-gwx75-installation_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_weather_radar_gwx75_phenom_manual, AIRCRAFT_WEATHER_RADAR_GWX75_PHENOM_MANUAL, "handbook-aircraft-weather-radar-gwx75-phenom_manual")
+                        }
+                        HandbookAntenna.AIRCRAFT_RADIO_ALTIMETER_ANTENNAS -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_radio_altimeter_antennas_ra_4000e_manual, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000E_MANUAL, "handbook-aircraft-radio-altimeter-antennas-ra_4000e_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_radio_altimeter_antennas_ra_4000_manual, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_RA_4000_MANUAL, "handbook-aircraft-radio-altimeter-antennas-ra_4000_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_radio_altimeter_antennas_sensor_systems, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_SENSOR_SYSTEMS, "handbook-aircraft-radio-altimeter-antennas-sensor_systems")
+                            HandbookSourceLink(R.string.handbook_aircraft_radio_altimeter_antennas_installation_photo, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_INSTALLATION_PHOTO, "handbook-aircraft-radio-altimeter-antennas-installation_photo")
+                            HandbookSourceLink(R.string.handbook_aircraft_radio_altimeter_antennas_ntia, AIRCRAFT_RADIO_ALTIMETER_ANTENNAS_NTIA, "handbook-aircraft-radio-altimeter-antennas-ntia")
+                        }
+                        HandbookAntenna.AIRCRAFT_HF_FIN_A330 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_fin_a330_airbus, AIRCRAFT_HF_FIN_A330_AIRBUS, "handbook-aircraft-hf-fin-a330-airbus")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_fin_a330_bea, AIRCRAFT_HF_FIN_A330_BEA, "handbook-aircraft-hf-fin-a330-bea")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_fin_a330_ata_23, AIRCRAFT_HF_FIN_A330_ATA_23, "handbook-aircraft-hf-fin-a330-ata_23")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_fin_a330_pa0sny, AIRCRAFT_HF_FIN_A330_PA0SNY, "handbook-aircraft-hf-fin-a330-pa0sny")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_fin_a330_ata_55, AIRCRAFT_HF_FIN_A330_ATA_55, "handbook-aircraft-hf-fin-a330-ata_55")
+                        }
+                        HandbookAntenna.AIRCRAFT_HF_TAILCONE_DC9 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_tailcone_dc9_configuration_guide, AIRCRAFT_HF_TAILCONE_DC9_CONFIGURATION_GUIDE, "handbook-aircraft-hf-tailcone-dc9-configuration_guide")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_tailcone_dc9_training_manual, AIRCRAFT_HF_TAILCONE_DC9_TRAINING_MANUAL, "handbook-aircraft-hf-tailcone-dc9-training_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_tailcone_dc9_collins_catalog, AIRCRAFT_HF_TAILCONE_DC9_COLLINS_CATALOG, "handbook-aircraft-hf-tailcone-dc9-collins_catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_tailcone_dc9_installation_photo, AIRCRAFT_HF_TAILCONE_DC9_INSTALLATION_PHOTO, "handbook-aircraft-hf-tailcone-dc9-installation_photo")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_tailcone_dc9_faa, AIRCRAFT_HF_TAILCONE_DC9_FAA, "handbook-aircraft-hf-tailcone-dc9-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_HF_PROBE_747 -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_probe_747_training_manual, AIRCRAFT_HF_PROBE_747_TRAINING_MANUAL, "handbook-aircraft-hf-probe-747-training_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_probe_747_archive, AIRCRAFT_HF_PROBE_747_ARCHIVE, "handbook-aircraft-hf-probe-747-archive")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_probe_747_installation_photo, AIRCRAFT_HF_PROBE_747_INSTALLATION_PHOTO, "handbook-aircraft-hf-probe-747-installation_photo")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_probe_747_retrofit, AIRCRAFT_HF_PROBE_747_RETROFIT, "handbook-aircraft-hf-probe-747-retrofit")
+                        }
+                        HandbookAntenna.AIRCRAFT_LORAN_A_TRAILING_WIRE -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_trailing_wire_mit, AIRCRAFT_LORAN_A_TRAILING_WIRE_MIT, "handbook-aircraft-loran-a-trailing-wire-mit")
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_trailing_wire_receiver_manual, AIRCRAFT_LORAN_A_TRAILING_WIRE_RECEIVER_MANUAL, "handbook-aircraft-loran-a-trailing-wire-receiver_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_trailing_wire_reel_manual, AIRCRAFT_LORAN_A_TRAILING_WIRE_REEL_MANUAL, "handbook-aircraft-loran-a-trailing-wire-reel_manual")
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_trailing_wire_installation_photo, AIRCRAFT_LORAN_A_TRAILING_WIRE_INSTALLATION_PHOTO, "handbook-aircraft-loran-a-trailing-wire-installation_photo")
+                        }
+                        HandbookAntenna.AIRCRAFT_OMEGA_WING_LOOPS -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_wing_loops_catalog, AIRCRAFT_OMEGA_WING_LOOPS_CATALOG, "handbook-aircraft-omega-wing-loops-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_wing_loops_drawing, AIRCRAFT_OMEGA_WING_LOOPS_DRAWING, "handbook-aircraft-omega-wing-loops-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_wing_loops_faa, AIRCRAFT_OMEGA_WING_LOOPS_FAA, "handbook-aircraft-omega-wing-loops-faa")
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_wing_loops_patent, AIRCRAFT_OMEGA_WING_LOOPS_PATENT, "handbook-aircraft-omega-wing-loops-patent")
+                        }
+                        HandbookAntenna.AIRCRAFT_LORAN_A_TAIL_CAP -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_tail_cap_catalog, AIRCRAFT_LORAN_A_TAIL_CAP_CATALOG, "handbook-aircraft-loran-a-tail-cap-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_tail_cap_drawing, AIRCRAFT_LORAN_A_TAIL_CAP_DRAWING, "handbook-aircraft-loran-a-tail-cap-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_loran_a_tail_cap_faa, AIRCRAFT_LORAN_A_TAIL_CAP_FAA, "handbook-aircraft-loran-a-tail-cap-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_OMEGA_VLF_WHIP -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_vlf_whip_catalog, AIRCRAFT_OMEGA_VLF_WHIP_CATALOG, "handbook-aircraft-omega-vlf-whip-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_vlf_whip_drawing, AIRCRAFT_OMEGA_VLF_WHIP_DRAWING, "handbook-aircraft-omega-vlf-whip-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_omega_vlf_whip_faa, AIRCRAFT_OMEGA_VLF_WHIP_FAA, "handbook-aircraft-omega-vlf-whip-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_VHF_COM_SLOT -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_slot_catalog, AIRCRAFT_VHF_COM_SLOT_CATALOG, "handbook-aircraft-vhf-com-slot-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_slot_drawing, AIRCRAFT_VHF_COM_SLOT_DRAWING, "handbook-aircraft-vhf-com-slot-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_slot_faa, AIRCRAFT_VHF_COM_SLOT_FAA, "handbook-aircraft-vhf-com-slot-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_ADF_CROSSED_LOOP -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_adf_crossed_loop_catalog, AIRCRAFT_ADF_CROSSED_LOOP_CATALOG, "handbook-aircraft-adf-crossed-loop-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_adf_crossed_loop_drawing, AIRCRAFT_ADF_CROSSED_LOOP_DRAWING, "handbook-aircraft-adf-crossed-loop-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_adf_crossed_loop_faa, AIRCRAFT_ADF_CROSSED_LOOP_FAA, "handbook-aircraft-adf-crossed-loop-faa")
+                            HandbookSourceLink(R.string.handbook_aircraft_adf_crossed_loop_specification, AIRCRAFT_ADF_CROSSED_LOOP_SPECIFICATION, "handbook-aircraft-adf-crossed-loop-specification")
+                        }
+                        HandbookAntenna.AIRCRAFT_HF_WIRE -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_wire_catalog, AIRCRAFT_HF_WIRE_CATALOG, "handbook-aircraft-hf-wire-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_wire_drawing, AIRCRAFT_HF_WIRE_DRAWING, "handbook-aircraft-hf-wire-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_hf_wire_faa, AIRCRAFT_HF_WIRE_FAA, "handbook-aircraft-hf-wire-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_COMBINED_COM_VOR -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_combined_com_vor_catalog, AIRCRAFT_COMBINED_COM_VOR_CATALOG, "handbook-aircraft-combined-com-vor-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_combined_com_vor_drawing, AIRCRAFT_COMBINED_COM_VOR_DRAWING, "handbook-aircraft-combined-com-vor-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_combined_com_vor_faa, AIRCRAFT_COMBINED_COM_VOR_FAA, "handbook-aircraft-combined-com-vor-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_SSR_ANNULAR_SLOT -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_annular_slot_catalog, AIRCRAFT_SSR_ANNULAR_SLOT_CATALOG, "handbook-aircraft-ssr-annular-slot-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_annular_slot_drawing, AIRCRAFT_SSR_ANNULAR_SLOT_DRAWING, "handbook-aircraft-ssr-annular-slot-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_annular_slot_faa, AIRCRAFT_SSR_ANNULAR_SLOT_FAA, "handbook-aircraft-ssr-annular-slot-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_SSR_TRANSPONDER_ROD -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_transponder_rod_catalog, AIRCRAFT_SSR_TRANSPONDER_ROD_CATALOG, "handbook-aircraft-ssr-transponder-rod-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_transponder_rod_drawing, AIRCRAFT_SSR_TRANSPONDER_ROD_DRAWING, "handbook-aircraft-ssr-transponder-rod-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_ssr_transponder_rod_faa, AIRCRAFT_SSR_TRANSPONDER_ROD_FAA, "handbook-aircraft-ssr-transponder-rod-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_DME_BLADE -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_dme_blade_catalog, AIRCRAFT_DME_BLADE_CATALOG, "handbook-aircraft-dme-blade-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_dme_blade_drawing, AIRCRAFT_DME_BLADE_DRAWING, "handbook-aircraft-dme-blade-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_dme_blade_faa, AIRCRAFT_DME_BLADE_FAA, "handbook-aircraft-dme-blade-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_ILS_GLIDE_SLOPE -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_glide_slope_catalog, AIRCRAFT_ILS_GLIDE_SLOPE_CATALOG, "handbook-aircraft-ils-glide-slope-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_glide_slope_faa, AIRCRAFT_ILS_GLIDE_SLOPE_FAA, "handbook-aircraft-ils-glide-slope-faa")
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_glide_slope_installation, AIRCRAFT_ILS_GLIDE_SLOPE_INSTALLATION, "handbook-aircraft-ils-glide-slope-installation")
+                        }
+                        HandbookAntenna.AIRCRAFT_ILS_MARKER -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_marker_catalog, AIRCRAFT_ILS_MARKER_CATALOG, "handbook-aircraft-ils-marker-catalog")
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_marker_drawing, AIRCRAFT_ILS_MARKER_DRAWING, "handbook-aircraft-ils-marker-drawing")
+                            HandbookSourceLink(R.string.handbook_aircraft_ils_marker_faa, AIRCRAFT_ILS_MARKER_FAA, "handbook-aircraft-ils-marker-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_VOR_LOC -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_vor_loc_comant, AIRCRAFT_VOR_LOC_COMANT, "handbook-aircraft-vor-loc-comant")
+                            HandbookSourceLink(R.string.handbook_aircraft_vor_loc_csobeech, AIRCRAFT_VOR_LOC_CSOBEECH, "handbook-aircraft-vor-loc-csobeech")
+                            HandbookSourceLink(R.string.handbook_aircraft_vor_loc_faa, AIRCRAFT_VOR_LOC_FAA, "handbook-aircraft-vor-loc-faa")
+                        }
+                        HandbookAntenna.AIRCRAFT_VHF_COM_BLADE -> {
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_blade_comant, AIRCRAFT_VHF_COM_BLADE_COMANT, "handbook-aircraft-vhf-com-blade-comant")
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_blade_faa_handbook, AIRCRAFT_VHF_COM_BLADE_FAA_HANDBOOK, "handbook-aircraft-vhf-com-blade-faa_handbook")
+                            HandbookSourceLink(R.string.handbook_aircraft_vhf_com_blade_faa_ac, AIRCRAFT_VHF_COM_BLADE_FAA_AC, "handbook-aircraft-vhf-com-blade-faa_ac")
+                        }
+                        HandbookAntenna.GPS_L1_QUADRIFILAR -> {
+                            HandbookSourceLink(R.string.handbook_gps_l1_quadrifilar_radix, GPS_L1_QUADRIFILAR_RADIX, "handbook-gps-l1-quadrifilar-radix")
+                            HandbookSourceLink(R.string.handbook_gps_l1_quadrifilar_quectel, GPS_L1_QUADRIFILAR_QUECTEL, "handbook-gps-l1-quadrifilar-quectel")
+                            HandbookSourceLink(R.string.handbook_gps_l1_quadrifilar_esa, GPS_L1_QUADRIFILAR_ESA, "handbook-gps-l1-quadrifilar-esa")
+                            HandbookSourceLink(R.string.handbook_gps_l1_quadrifilar_jotron, GPS_L1_QUADRIFILAR_JOTRON, "handbook-gps-l1-quadrifilar-jotron")
+                            HandbookSourceLink(R.string.handbook_gps_l1_quadrifilar_kent, GPS_L1_QUADRIFILAR_KENT, "handbook-gps-l1-quadrifilar-kent")
+                        }
+                        HandbookAntenna.DOPPLER_DF_ARRAY -> {
+                            HandbookSourceLink(R.string.handbook_doppler_df_array_avitec, DOPPLER_DF_ARRAY_AVITEC, "handbook-doppler-df-array-avitec")
+                            HandbookSourceLink(R.string.handbook_doppler_df_array_models, DOPPLER_DF_ARRAY_MODELS, "handbook-doppler-df-array-models")
+                            HandbookSourceLink(R.string.handbook_doppler_df_array_summing, DOPPLER_DF_ARRAY_SUMMING, "handbook-doppler-df-array-summing")
+                        }
+                        HandbookAntenna.ADCOCK_H_DIRECTION_FINDER -> {
+                            HandbookSourceLink(R.string.handbook_adcock_h_direction_finder_patent, ADCOCK_H_DIRECTION_FINDER_PATENT, "handbook-adcock-h-direction-finder-patent")
+                            HandbookSourceLink(R.string.handbook_adcock_h_direction_finder_an006, ADCOCK_H_DIRECTION_FINDER_AN006, "handbook-adcock-h-direction-finder-an006")
+                            HandbookSourceLink(R.string.handbook_adcock_h_direction_finder_rdf, ADCOCK_H_DIRECTION_FINDER_RDF, "handbook-adcock-h-direction-finder-rdf")
+                        }
+                        HandbookAntenna.MARINE_CROSSED_LOOP_DF -> {
+                            HandbookSourceLink(R.string.handbook_marine_crossed_loop_df_marconi, MARINE_CROSSED_LOOP_DF_MARCONI, "handbook-marine-crossed-loop-df-marconi")
+                            HandbookSourceLink(R.string.handbook_marine_crossed_loop_df_iala, MARINE_CROSSED_LOOP_DF_IALA, "handbook-marine-crossed-loop-df-iala")
+                            HandbookSourceLink(R.string.handbook_marine_crossed_loop_df_navigation, MARINE_CROSSED_LOOP_DF_NAVIGATION, "handbook-marine-crossed-loop-df-navigation")
+                            HandbookSourceLink(R.string.handbook_marine_crossed_loop_df_japan, MARINE_CROSSED_LOOP_DF_JAPAN, "handbook-marine-crossed-loop-df-japan")
+                        }
+                        HandbookAntenna.MARINE_HF_WHIP -> {
+                            HandbookSourceLink(R.string.handbook_marine_hf_whip_banten, MARINE_HF_WHIP_BANTEN, "handbook-marine-hf-whip-banten")
+                            HandbookSourceLink(R.string.handbook_marine_hf_whip_icom, MARINE_HF_WHIP_ICOM, "handbook-marine-hf-whip-icom")
+                            HandbookSourceLink(R.string.handbook_marine_hf_whip_manual, MARINE_HF_WHIP_MANUAL, "handbook-marine-hf-whip-manual")
+                        }
+                        HandbookAntenna.MOBILE_UHF_COLLINEAR -> {
+                            HandbookSourceLink(R.string.handbook_mobile_uhf_collinear_pctel, MOBILE_UHF_COLLINEAR_PCTEL, "handbook-mobile-uhf-collinear-pctel")
+                            HandbookSourceLink(R.string.handbook_mobile_uhf_collinear_dpd, MOBILE_UHF_COLLINEAR_DPD, "handbook-mobile-uhf-collinear-dpd")
+                        }
+                        HandbookAntenna.PASSIVE_MICROWAVE_REFLECTOR -> {
+                            HandbookSourceLink(R.string.handbook_passive_microwave_reflector_ntia, PASSIVE_MICROWAVE_REFLECTOR_NTIA, "handbook-passive-microwave-reflector-ntia")
+                            HandbookSourceLink(R.string.handbook_passive_microwave_reflector_microflect, PASSIVE_MICROWAVE_REFLECTOR_MICROFLECT, "handbook-passive-microwave-reflector-microflect")
+                            HandbookSourceLink(R.string.handbook_passive_microwave_reflector_ktoo, PASSIVE_MICROWAVE_REFLECTOR_KTOO, "handbook-passive-microwave-reflector-ktoo")
+                        }
+                        HandbookAntenna.HORN_REFLECTOR_RELAY -> {
+                            HandbookSourceLink(R.string.handbook_horn_reflector_relay_bell, HORN_REFLECTOR_RELAY_BELL, "handbook-horn-reflector-relay-bell")
+                            HandbookSourceLink(R.string.handbook_horn_reflector_relay_photo, HORN_REFLECTOR_RELAY_PHOTO, "handbook-horn-reflector-relay-photo")
+                            HandbookSourceLink(R.string.handbook_horn_reflector_relay_labs, HORN_REFLECTOR_RELAY_LABS, "handbook-horn-reflector-relay-labs")
+                        }
+                        HandbookAntenna.UHF_FOUR_FACE_BROADCAST_ARRAY -> {
+                            HandbookSourceLink(R.string.handbook_uhf_four_face_broadcast_array_kathrein, UHF_FOUR_FACE_BROADCAST_ARRAY_KATHREIN, "handbook-uhf-four-face-broadcast-array-kathrein")
+                            HandbookSourceLink(R.string.handbook_uhf_four_face_broadcast_array_marconi, UHF_FOUR_FACE_BROADCAST_ARRAY_MARCONI, "handbook-uhf-four-face-broadcast-array-marconi")
+                            HandbookSourceLink(R.string.handbook_uhf_four_face_broadcast_array_bbc, UHF_FOUR_FACE_BROADCAST_ARRAY_BBC, "handbook-uhf-four-face-broadcast-array-bbc")
+                        }
+                        HandbookAntenna.VHF_UHF_EIGHT_DIPOLE_PANEL -> {
+                            HandbookSourceLink(R.string.handbook_vhf_uhf_eight_dipole_panel_belco, VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO, "handbook-vhf-uhf-eight-dipole-panel-belco")
+                            HandbookSourceLink(R.string.handbook_vhf_uhf_eight_dipole_panel_belco_page, VHF_UHF_EIGHT_DIPOLE_PANEL_BELCO_PAGE, "handbook-vhf-uhf-eight-dipole-panel-belco_page")
+                            HandbookSourceLink(R.string.handbook_vhf_uhf_eight_dipole_panel_marconi, VHF_UHF_EIGHT_DIPOLE_PANEL_MARCONI, "handbook-vhf-uhf-eight-dipole-panel-marconi")
+                            HandbookSourceLink(R.string.handbook_vhf_uhf_eight_dipole_panel_itu, VHF_UHF_EIGHT_DIPOLE_PANEL_ITU, "handbook-vhf-uhf-eight-dipole-panel-itu")
+                        }
+                        HandbookAntenna.VHF_FOUR_DIPOLE_PANEL -> {
+                            HandbookSourceLink(R.string.handbook_vhf_four_dipole_panel_marconi, VHF_FOUR_DIPOLE_PANEL_MARCONI, "handbook-vhf-four-dipole-panel-marconi")
+                            HandbookSourceLink(R.string.handbook_vhf_four_dipole_panel_belco, VHF_FOUR_DIPOLE_PANEL_BELCO, "handbook-vhf-four-dipole-panel-belco")
+                            HandbookSourceLink(R.string.handbook_vhf_four_dipole_panel_itu, VHF_FOUR_DIPOLE_PANEL_ITU, "handbook-vhf-four-dipole-panel-itu")
+                        }
+                        HandbookAntenna.HF_CURTAIN_HRS -> {
+                            HandbookSourceLink(R.string.handbook_hf_curtain_hrs_itu, HF_CURTAIN_HRS_ITU, "handbook-hf-curtain-hrs-itu")
+                            HandbookSourceLink(R.string.handbook_hf_curtain_hrs_apc, HF_CURTAIN_HRS_APC, "handbook-hf-curtain-hrs-apc")
+                            HandbookSourceLink(R.string.handbook_hf_curtain_hrs_moosbrunn, HF_CURTAIN_HRS_MOOSBRUNN, "handbook-hf-curtain-hrs-moosbrunn")
+                            HandbookSourceLink(R.string.handbook_hf_curtain_hrs_bbc, HF_CURTAIN_HRS_BBC, "handbook-hf-curtain-hrs-bbc")
+                        }
+                        HandbookAntenna.HF_QUADRANT -> {
+                            HandbookSourceLink(R.string.handbook_hf_quadrant_wells, HF_QUADRANT_WELLS, "handbook-hf-quadrant-wells")
+                            HandbookSourceLink(R.string.handbook_hf_quadrant_moosbrunn, HF_QUADRANT_MOOSBRUNN, "handbook-hf-quadrant-moosbrunn")
+                            HandbookSourceLink(R.string.handbook_hf_quadrant_beaumont, HF_QUADRANT_BEAUMONT, "handbook-hf-quadrant-beaumont")
+                            HandbookSourceLink(R.string.handbook_hf_quadrant_hq, HF_QUADRANT_HQ, "handbook-hf-quadrant-hq")
+                        }
+                        HandbookAntenna.HF_WIRE_PYRAMID -> {
+                            HandbookSourceLink(R.string.handbook_hf_wire_pyramid_veszpremi, HF_WIRE_PYRAMID_VESZPREMI, "handbook-hf-wire-pyramid-veszpremi")
+                            HandbookSourceLink(R.string.handbook_hf_wire_pyramid_thieme, HF_WIRE_PYRAMID_THIEME, "handbook-hf-wire-pyramid-thieme")
+                        }
+                        HandbookAntenna.HF_CLOSED_BROADBAND_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_closed_broadband_dipole_guertler_collyer, HF_CLOSED_BROADBAND_DIPOLE_GUERTLER_COLLYER, "handbook-hf-closed-broadband-dipole-guertler_collyer")
+                            HandbookSourceLink(R.string.handbook_hf_closed_broadband_dipole_rsgb, HF_CLOSED_BROADBAND_DIPOLE_RSGB, "handbook-hf-closed-broadband-dipole-rsgb")
+                        }
+                        HandbookAntenna.LANDSTORFER_TRIBROKEN_DIPOLE -> {
+                            Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_publication))
+                            HandbookSourceLink(R.string.handbook_landstorfer_tribroken_dipole_wireless_world, LANDSTORFER_TRIBROKEN_DIPOLE_WIRELESS_WORLD, "handbook-landstorfer-tribroken-dipole-wireless_world")
+                            HandbookSourceLink(R.string.handbook_landstorfer_tribroken_dipole_tum, LANDSTORFER_TRIBROKEN_DIPOLE_TUM, "handbook-landstorfer-tribroken-dipole-tum")
+                        }
+                        HandbookAntenna.BENSCH_EXTENDED_DIPOLES -> {
+                            Text(stringResource(R.string.handbook_bensch_extended_dipoles_publication))
+                            HandbookSourceLink(R.string.handbook_bensch_extended_dipoles_steer, BENSCH_EXTENDED_DIPOLES_STEER, "handbook-bensch-extended-dipoles-steer")
+                        }
+                        HandbookAntenna.DJ5XA_23CM_YAGI -> {
+                            HandbookSourceLink(R.string.handbook_dj5xa_23cm_yagi_article, DJ5XA_23CM_YAGI_ARTICLE, "handbook-dj5xa-23cm-yagi-article")
+                            HandbookSourceLink(R.string.handbook_dj5xa_23cm_yagi_drawing, DJ5XA_23CM_YAGI_DRAWING, "handbook-dj5xa-23cm-yagi-drawing")
+                        }
+                        HandbookAntenna.DK2LR_23CM_ARRAY -> {
+                            HandbookSourceLink(R.string.handbook_dk2lr_23cm_array_article, DK2LR_23CM_ARRAY_ARTICLE, "handbook-dk2lr-23cm-array-article")
+                            HandbookSourceLink(R.string.handbook_dk2lr_23cm_array_drawing, DK2LR_23CM_ARRAY_DRAWING, "handbook-dk2lr-23cm-array-drawing")
+                        }
+                        HandbookAntenna.DL3WR_23CM_LOOP_YAGI -> {
+                            HandbookSourceLink(R.string.handbook_dl3wr_23cm_loop_yagi_article, DL3WR_23CM_LOOP_YAGI_ARTICLE, "handbook-dl3wr-23cm-loop-yagi-article")
+                            HandbookSourceLink(R.string.handbook_dl3wr_23cm_loop_yagi_drawing, DL3WR_23CM_LOOP_YAGI_DRAWING, "handbook-dl3wr-23cm-loop-yagi-drawing")
+                        }
+                        HandbookAntenna.DJ1SL_23CM_HELIX -> {
+                            HandbookSourceLink(R.string.handbook_dj1sl_23cm_helix_article, DJ1SL_23CM_HELIX_ARTICLE, "handbook-dj1sl-23cm-helix-article")
+                            HandbookSourceLink(R.string.handbook_dj1sl_23cm_helix_drawing, DJ1SL_23CM_HELIX_DRAWING, "handbook-dj1sl-23cm-helix-drawing")
+                        }
+                        HandbookAntenna.SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN -> {
+                            HandbookSourceLink(R.string.handbook_scientific_atlanta_standard_gain_horn_catalog, SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_CATALOG, "handbook-scientific-atlanta-standard-gain-horn-catalog")
+                            HandbookSourceLink(R.string.handbook_scientific_atlanta_standard_gain_horn_jpl, SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_JPL, "handbook-scientific-atlanta-standard-gain-horn-jpl")
+                            HandbookSourceLink(R.string.handbook_scientific_atlanta_standard_gain_horn_dtu, SCIENTIFIC_ATLANTA_STANDARD_GAIN_HORN_DTU, "handbook-scientific-atlanta-standard-gain-horn-dtu")
+                        }
+                        HandbookAntenna.W3DZZ_TRIBAND_BEAM -> {
+                            HandbookSourceLink(R.string.handbook_w3dzz_triband_beam_qst, W3DZZ_TRIBAND_BEAM_QST, "handbook-w3dzz-triband-beam-qst")
+                            HandbookSourceLink(R.string.handbook_w3dzz_triband_beam_funktechnik, W3DZZ_TRIBAND_BEAM_FUNKTECHNIK, "handbook-w3dzz-triband-beam-funktechnik")
+                        }
+                        HandbookAntenna.DL1FK_TRIBAND_BEAM ->
+                            HandbookSourceLink(R.string.handbook_dl1fk_triband_beam_qst, DL1FK_TRIBAND_BEAM_QST, "handbook-dl1fk-triband-beam-qst")
+                        HandbookAntenna.VK2AOU_TRIBAND_BEAM -> {
+                            HandbookSourceLink(R.string.handbook_vk2aou_triband_beam_author, VK2AOU_TRIBAND_BEAM_AUTHOR, "handbook-vk2aou-triband-beam-author")
+                            HandbookSourceLink(R.string.handbook_vk2aou_triband_beam_radiouniverse, VK2AOU_TRIBAND_BEAM_RADIOUNIVERSE, "handbook-vk2aou-triband-beam-radiouniverse")
+                        }
+                        HandbookAntenna.G4ZU_TRIBAND_BEAM ->
+                            HandbookSourceLink(R.string.handbook_g4zu_triband_beam_qst, G4ZU_TRIBAND_BEAM_QST, "handbook-g4zu-triband-beam-qst")
+                        HandbookAntenna.G3YDX_MINI_QUAD -> {
+                            HandbookSourceLink(R.string.handbook_g3ydx_mini_quad_r3rt, G3YDX_MINI_QUAD_R3RT, "handbook-g3ydx-mini-quad-r3rt")
+                            HandbookSourceLink(R.string.handbook_g3ydx_mini_quad_cebik, G3YDX_MINI_QUAD_CEBIK, "handbook-g3ydx-mini-quad-cebik")
+                        }
+                        HandbookAntenna.TEN_METER_FIBERGLASS_BEAM ->
+                            HandbookSourceLink(R.string.handbook_ten_meter_fiberglass_beam_cebik, TEN_METER_FIBERGLASS_BEAM_CEBIK, "handbook-ten-meter-fiberglass-beam-cebik")
+                        HandbookAntenna.W8YIN_HELICAL_MINI_BEAM -> {
+                            HandbookSourceLink(R.string.handbook_w8yin_helical_mini_beam_pzk, W8YIN_HELICAL_MINI_BEAM_PZK, "handbook-w8yin-helical-mini-beam-pzk")
+                            HandbookSourceLink(R.string.handbook_w8yin_helical_mini_beam_magazine, W8YIN_HELICAL_MINI_BEAM_MAGAZINE, "handbook-w8yin-helical-mini-beam-magazine")
+                            HandbookSourceLink(R.string.handbook_w8yin_helical_mini_beam_dresden, W8YIN_HELICAL_MINI_BEAM_DRESDEN, "handbook-w8yin-helical-mini-beam-dresden")
+                        }
+                        HandbookAntenna.VK2AOU_LOADED_MINI_BEAM -> {
+                            HandbookSourceLink(R.string.handbook_vk2aou_loaded_mini_beam_article, VK2AOU_LOADED_MINI_BEAM_ARTICLE, "handbook-vk2aou-loaded-mini-beam-article")
+                            HandbookSourceLink(R.string.handbook_vk2aou_loaded_mini_beam_triband, VK2AOU_LOADED_MINI_BEAM_TRIBAND, "handbook-vk2aou-loaded-mini-beam-triband")
+                        }
+                        HandbookAntenna.G3LDO_DOUBLE_D -> {
+                            HandbookSourceLink(R.string.handbook_g3ldo_double_d_qst, G3LDO_DOUBLE_D_QST, "handbook-g3ldo-double-d-qst")
+                            HandbookSourceLink(R.string.handbook_g3ldo_double_d_ham_radio, G3LDO_DOUBLE_D_HAM_RADIO, "handbook-g3ldo-double-d-ham-radio")
+                            HandbookSourceLink(R.string.handbook_g3ldo_double_d_cq_sk, G3LDO_DOUBLE_D_CQ_SK, "handbook-g3ldo-double-d-cq-sk")
+                        }
+                        HandbookAntenna.W9PNE_X_BEAM -> {
+                            HandbookSourceLink(R.string.handbook_w9pne_x_beam_qsl, W9PNE_X_BEAM_QSL, "handbook-w9pne-x-beam-qsl")
+                            HandbookSourceLink(R.string.handbook_w9pne_x_beam_magazine, W9PNE_X_BEAM_MAGAZINE, "handbook-w9pne-x-beam-magazine")
+                            HandbookSourceLink(R.string.handbook_w9pne_x_beam_cebik, W9PNE_X_BEAM_CEBIK, "handbook-w9pne-x-beam-cebik")
+                        }
+                        HandbookAntenna.TERMINATED_LONG_WIRE ->
+                            HandbookSourceLink(R.string.handbook_terminated_long_wire_cebik, TERMINATED_LONG_WIRE_CEBIK, "handbook-terminated-long-wire-cebik")
+                        HandbookAntenna.K4EF_SIX_BAND_WIRE ->
+                            HandbookSourceLink(R.string.handbook_k4ef_six_band_wire_ham_radio, K4EF_SIX_BAND_WIRE_HAM_RADIO, "handbook-k4ef-six-band-wire-ham-radio")
+                        HandbookAntenna.DL7AB_MULTIBAND_WIRE -> {
+                            HandbookSourceLink(R.string.handbook_dl7ab_multiband_wire_arrl, DL7AB_MULTIBAND_WIRE_ARRL, "handbook-dl7ab-multiband-wire-arrl")
+                            HandbookSourceLink(R.string.handbook_dl7ab_multiband_wire_dk7zb, DL7AB_MULTIBAND_WIRE_DK7ZB, "handbook-dl7ab-multiband-wire-dk7zb")
+                        }
+                        HandbookAntenna.HORIZONTAL_VEE_BEAM -> {
+                            Text(stringResource(R.string.handbook_obtuse_vee_pages))
+                            HandbookSourceLink(R.string.handbook_obtuse_vee_arrl, OBTUSE_VEE_ARRL, "handbook-obtuse-vee-arrl")
+                            HandbookSourceLink(R.string.handbook_obtuse_vee_amateur_radio, OBTUSE_VEE_AMATEUR_RADIO, "handbook-obtuse-vee-amateur-radio")
+                            Text(stringResource(R.string.handbook_compound_vee_pages))
+                            HandbookSourceLink(R.string.handbook_compound_vee_philco, COMPOUND_VEE_PHILCO, "handbook-compound-vee-philco")
+                            HandbookSourceLink(R.string.handbook_compound_vee_dk8jb, COMPOUND_VEE_DK8JB, "handbook-compound-vee-dk8jb")
+                            Text(stringResource(R.string.handbook_horizontal_vee_star_pages))
+                            HandbookSourceLink(R.string.handbook_horizontal_vee_star_lz2gl, HORIZONTAL_VEE_STAR_LZ2GL, "handbook-horizontal-vee-star-lz2gl")
+                            HandbookSourceLink(R.string.handbook_horizontal_vee_beam_cebik, HORIZONTAL_VEE_BEAM_CEBIK, "handbook-horizontal-vee-beam-cebik")
+                            HandbookSourceLink(R.string.handbook_horizontal_vee_beam_musick_point, HORIZONTAL_VEE_BEAM_MUSICK_POINT, "handbook-horizontal-vee-beam-musick-point")
+                            HandbookSourceLink(R.string.handbook_horizontal_vee_beam_arrl, HORIZONTAL_VEE_BEAM_ARRL, "handbook-horizontal-vee-beam-arrl")
+                        }
+                        HandbookAntenna.HF_MOR_GAIN_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_mor_gain_dipole_patent, HF_MOR_GAIN_DIPOLE_PATENT, "handbook-hf-mor-gain-dipole-patent")
+                            HandbookSourceLink(R.string.handbook_hf_mor_gain_dipole_ea6xd, HF_MOR_GAIN_DIPOLE_EA6XD, "handbook-hf-mor-gain-dipole-ea6xd")
+                            HandbookSourceLink(R.string.handbook_hf_mor_gain_dipole_ea4dcu, HF_MOR_GAIN_DIPOLE_EA4DCU, "handbook-hf-mor-gain-dipole-ea4dcu")
+                        }
+                        HandbookAntenna.HF_OVC26_NESTED_DIPOLE -> HandbookSourceLink(
+                            R.string.handbook_hf_ovc26_nested_dipole_arrl, HF_OVC26_NESTED_DIPOLE_ARRL, "handbook-hf-ovc26-nested-dipole-arrl"
+                        )
+                        HandbookAntenna.HF_HB9KL_NESTED_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_hb9kl_nested_dipole_old_man, HF_HB9KL_NESTED_DIPOLE_OLD_MAN, "handbook-hf-hb9kl-nested-dipole-old-man")
+                            HandbookSourceLink(R.string.handbook_hf_hb9kl_nested_dipole_drawing, HF_HB9KL_NESTED_DIPOLE_DRAWING, "handbook-hf-hb9kl-nested-dipole-drawing")
+                            HandbookSourceLink(R.string.handbook_hf_hb9kl_nested_dipole_sones, HF_HB9KL_NESTED_DIPOLE_SONES, "handbook-hf-hb9kl-nested-dipole-sones")
+                        }
+                        HandbookAntenna.HF_MATCHED_FOUR_BAND_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_matched_four_band_dipole_butler, HF_MATCHED_THREE_BAND_DIPOLE_BUTLER, "handbook-hf-matched-four-band-dipole-butler")
+                        }
+                        HandbookAntenna.HF_MATCHED_THREE_BAND_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_matched_three_band_dipole_butler, HF_MATCHED_THREE_BAND_DIPOLE_BUTLER, "handbook-hf-matched-three-band-dipole-butler")
+                        }
+                        HandbookAntenna.HF_FAN_DIPOLE -> {
+                            HandbookSourceLink(R.string.handbook_hf_fan_dipole_dk7zb, HF_FAN_DIPOLE_DK7ZB, "handbook-hf-fan-dipole-dk7zb")
+                            HandbookSourceLink(R.string.handbook_hf_fan_dipole_jota, HF_FAN_DIPOLE_JOTA, "handbook-hf-fan-dipole-jota")
+                            HandbookSourceLink(R.string.handbook_hf_fan_dipole_parallel_squance, HF_FAN_DIPOLE_SQUANCE, "handbook-fan-dipole-squance")
+                            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_farrar))
+                            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_claudet_paper))
+                        }
+                        HandbookAntenna.TWO_TOWER_MEDIUM_WAVE_ARRAY -> {
+                            HandbookSourceLink(R.string.handbook_two_tower_medium_wave_array_wilmotte, TWO_TOWER_MEDIUM_WAVE_ARRAY_WILMOTTE, "handbook-two-tower-medium-wave-array-wilmotte")
+                            HandbookSourceLink(R.string.handbook_two_tower_medium_wave_array_history, TWO_TOWER_MEDIUM_WAVE_ARRAY_HISTORY, "handbook-two-tower-medium-wave-array-history")
+                            HandbookSourceLink(R.string.handbook_two_tower_medium_wave_array_eri, TWO_TOWER_MEDIUM_WAVE_ARRAY_ERI, "handbook-two-tower-medium-wave-array-eri")
+                            HandbookSourceLink(R.string.handbook_two_tower_medium_wave_array_photo, TWO_TOWER_MEDIUM_WAVE_ARRAY_PHOTO, "handbook-two-tower-medium-wave-array-photo")
+                        }
+                        HandbookAntenna.FRANKLIN_BROADCAST_MAST -> {
+                            HandbookSourceLink(R.string.handbook_franklin_broadcast_mast_bbc, FRANKLIN_BROADCAST_MAST_BBC, "handbook-franklin-broadcast-mast-bbc")
+                            HandbookSourceLink(R.string.handbook_franklin_broadcast_mast_broadcasting, FRANKLIN_BROADCAST_MAST_BROADCASTING, "handbook-franklin-broadcast-mast-broadcasting")
+                            HandbookSourceLink(R.string.handbook_franklin_broadcast_mast_archive, FRANKLIN_BROADCAST_MAST_ARCHIVE, "handbook-franklin-broadcast-mast-archive")
+                            HandbookSourceLink(R.string.handbook_franklin_broadcast_mast_visit, FRANKLIN_BROADCAST_MAST_VISIT, "handbook-franklin-broadcast-mast-visit")
+                            HandbookSourceLink(R.string.handbook_franklin_broadcast_mast_station, FRANKLIN_BROADCAST_MAST_STATION, "handbook-franklin-broadcast-mast-station")
+                        }
+                        HandbookAntenna.BROADCAST_MAST_RADIATOR -> {
+                            HandbookSourceLink(R.string.handbook_broadcast_mast_radiator_register, BROADCAST_MAST_RADIATOR_REGISTER, "handbook-broadcast-mast-register")
+                            HandbookSourceLink(R.string.handbook_broadcast_mast_radiator_wsm, BROADCAST_MAST_RADIATOR_WSM, "handbook-broadcast-mast-wsm")
+                            HandbookSourceLink(R.string.handbook_broadcast_mast_radiator_photo, BROADCAST_MAST_RADIATOR_PHOTO, "handbook-broadcast-mast-photo")
+                        }
+                        HandbookAntenna.FLAT_SATELLITE_PANEL -> {
+                            HandbookSourceLink(R.string.handbook_flat_satellite_panel_kathrein, FLAT_SATELLITE_PANEL_KATHREIN, "handbook-flat-satellite-panel-kathrein")
+                            HandbookSourceLink(R.string.handbook_flat_satellite_panel_subarray, FLAT_SATELLITE_PANEL_SUBARRAY, "handbook-flat-satellite-panel-subarray")
+                            HandbookSourceLink(R.string.handbook_flat_satellite_panel_patent, FLAT_SATELLITE_PANEL_PATENT, "handbook-flat-satellite-panel-patent")
+                        }
+                        HandbookAntenna.OFFSET_GREGORIAN_GREEN_BANK -> {
+                            HandbookSourceLink(R.string.handbook_offset_gregorian_green_bank_guide, GREEN_BANK_GUIDE, "handbook-green-bank-guide")
+                            HandbookSourceLink(R.string.handbook_offset_gregorian_green_bank_specification, GREEN_BANK_SPECIFICATION, "handbook-green-bank-specification")
+                            HandbookSourceLink(R.string.handbook_offset_gregorian_green_bank_receivers, GREEN_BANK_RECEIVERS, "handbook-green-bank-receivers")
+                            HandbookSourceLink(R.string.handbook_offset_gregorian_green_bank_photo, GREEN_BANK_PHOTO, "handbook-green-bank-photo")
+                        }
+                        HandbookAntenna.OFFSET_CASSEGRAIN_VLBA -> {
+                            HandbookSourceLink(R.string.handbook_offset_cassegrain_vlba_report, OFFSET_CASSEGRAIN_VLBA_REPORT, "handbook-vlba-report")
+                            HandbookSourceLink(R.string.handbook_offset_cassegrain_vlba_photos, OFFSET_CASSEGRAIN_VLBA_PHOTOS, "handbook-vlba-photos")
+                            HandbookSourceLink(R.string.handbook_offset_cassegrain_vlba_feeds, OFFSET_CASSEGRAIN_VLBA_FEEDS, "handbook-vlba-feeds")
+                            HandbookSourceLink(R.string.handbook_offset_cassegrain_vlba_signal_path, OFFSET_CASSEGRAIN_VLBA_SIGNAL_PATH, "handbook-vlba-signal-path")
+                        }
+                        HandbookAntenna.CASSEGRAIN_SATELLITE_DISH -> {
+                            HandbookSourceLink(R.string.handbook_cassegrain_satellite_dish_nasa, CASSEGRAIN_NASA, "handbook-cassegrain-nasa")
+                            HandbookSourceLink(R.string.handbook_cassegrain_satellite_dish_nrao, CASSEGRAIN_NRAO, "handbook-cassegrain-nrao")
+                            HandbookSourceLink(R.string.handbook_cassegrain_satellite_dish_esa, CASSEGRAIN_ESA, "handbook-cassegrain-esa")
+                        }
+                        HandbookAntenna.OFFSET_SATELLITE_DISH -> {
+                            HandbookSourceLink(R.string.handbook_offset_satellite_dish_eumetsat, SATELLITE_DISH_EUMETSAT, "handbook-offset-dish-eumetsat")
+                            HandbookSourceLink(R.string.handbook_offset_satellite_dish_kathrein, OFFSET_DISH_KATHREIN, "handbook-offset-dish-kathrein")
+                        }
+                        HandbookAntenna.PRIME_FOCUS_SATELLITE_DISH -> {
+                            HandbookSourceLink(R.string.handbook_prime_focus_satellite_dish_eumetsat, SATELLITE_DISH_EUMETSAT, "handbook-satellite-dish-eumetsat")
+                            HandbookSourceLink(R.string.handbook_prime_focus_satellite_dish_jonsa, PRIME_FOCUS_JONSA, "handbook-prime-focus-jonsa")
+                            Text(stringResource(R.string.handbook_csa_dish_book))
+                        }
+                        HandbookAntenna.TV_UHF_TWENTY_FOUR_ELEMENT -> Unit
+                        HandbookAntenna.G4NNA_MINIATURE_DIRECTION_FINDER -> HandbookSourceLink(R.string.handbook_g4nna_miniature_direction_finder_article, G4NNA_DIRECTION_FINDER_RADCOM, "handbook-g4nna-radcom")
+                        HandbookAntenna.DJ0TR_HB9CV_DIRECTION_FINDER -> HandbookSourceLink(R.string.handbook_dj0tr_hb9cv_direction_finder_article, DIRECTION_FINDING_EQUIPMENT_IARU, "handbook-dj0tr-hb9cv-iaru")
+                        HandbookAntenna.FERRITE_DIRECTION_FINDER_80M -> HandbookSourceLink(R.string.handbook_80m_ferrite_direction_finder_article, FERRITE_DIRECTION_FINDER_DARC, "handbook-ferrite-direction-finder-darc")
+                        HandbookAntenna.DIRECTION_FINDING_LOOP_80M -> HandbookSourceLink(R.string.handbook_80m_direction_finding_loop_article, DIRECTION_FINDING_IARU, "handbook-direction-finding-iaru")
+                        HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_80M -> Unit
+                        HandbookAntenna.MOBILE_DISTRIBUTED_HELIX_15M -> Unit
+                        HandbookAntenna.VHF_MULTI_ELEMENT_QUAD -> Unit
+                        HandbookAntenna.W1HBQ_CURTAIN_QUAD -> HandbookSourceLink(R.string.handbook_w1hbq_curtain_quad_article, "https://www.worldradiohistory.com/Archive-DX/QST/80s/QST-1984-12.pdf#page=191", "handbook-w1hbq-curtain-quad-article")
+                        HandbookAntenna.DL6DW_QUADRUPLE_QUAD -> HandbookSourceLink(R.string.handbook_dl6dw_quadruple_quad_article, "https://www.worldradiohistory.com/Archive-DX/VHF-Communications/VHF-COMM.1971.2.pdf#page=20", "handbook-dl6dw-quadruple-quad-article")
+                        HandbookAntenna.DL7KM_HYBRID_435 -> {
+                            HandbookSourceLink(R.string.handbook_dl7km_hybrid_435_drawing, "https://www.qsl.net/dl1yov/quad.pdf#page=1", "handbook-dl7km-435-drawing")
+                            HandbookSourceLink(R.string.handbook_dl7km_hybrid_435_comparison, "https://www.waklam.de/amateurfunk/amateurfunk/70cm-doppelquad-antennen.php", "handbook-dl7km-435-comparison")
+                        }
+                        HandbookAntenna.DL7KM_HYBRID_FOUR -> HandbookSourceLink(R.string.handbook_dl7km_hybrid_four_article, "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/70s/Funktechnik-1974-09.pdf#page=28", "handbook-dl7km-hybrid-four-article")
+                        HandbookAntenna.DL7KM_HYBRID_PAIR -> HandbookSourceLink(R.string.handbook_dl7km_hybrid_pair_article, "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/70s/Funktechnik-1974-09.pdf#page=28", "handbook-dl7km-hybrid-pair-article")
+                        HandbookAntenna.DL7KM_HYBRID_DOUBLE_QUAD -> {
+                            HandbookSourceLink(R.string.handbook_dl7km_hybrid_double_quad_article, "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/70s/Funktechnik-1974-09.pdf#page=26", "handbook-dl7km-hybrid-article")
+                            HandbookSourceLink(R.string.handbook_dl7km_hybrid_double_quad_drawing, "https://www.qsl.net/dl1yov/quad.pdf#page=1", "handbook-dl7km-hybrid-drawing")
+                        }
+                        HandbookAntenna.DOUBLE_DIAMOND_RADIATOR -> HandbookSourceLink(R.string.handbook_double_diamond_radiator_ulm, "https://mwt-www.e-technik.uni-ulm.de/public/papers/2014/2014_GEMIC_WLAN_magn-Refl.pdf#page=1", "handbook-double-diamond-radiator-ulm")
+                        HandbookAntenna.FOUR_DOUBLE_QUAD_ARRAY -> HandbookSourceLink(R.string.handbook_four_double_quad_array_arrl, "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/The%20Radio%20Amateurs%20VHF%20Manual%201972.CV01.pdf#page=194", "handbook-four-double-quad-array-arrl")
+                        HandbookAntenna.STACKED_DOUBLE_QUAD -> HandbookSourceLink(R.string.handbook_stacked_double_quad_arrl, "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/The%20Radio%20Amateurs%20VHF%20Manual%201972.CV01.pdf#page=194", "handbook-stacked-double-quad-arrl")
+                        HandbookAntenna.STACKED_V_UHF -> HandbookSourceLink(R.string.handbook_stacked_v_uhf_an_sof, "https://antennasimulator.com/index.php/knowledge-base/directional-v-antenna/", "handbook-stacked-v-uhf-an-sof")
+                        HandbookAntenna.HELIKON -> HandbookSourceLink(R.string.handbook_helikon_racal_catalogue, "https://www.radiomanual.info/schemi/Surplus_Handbooks/Racal_antennas_catalogue_1986.pdf#page=28", "handbook-helikon-racal-catalogue")
+                        HandbookAntenna.SHORT_NORMAL_HELIX -> HandbookSourceLink(
+                            R.string.handbook_short_normal_helix_article, SHORT_NORMAL_HELIX_TONG, "handbook-short-normal-helix-tong",
+                        )
+                        HandbookAntenna.TRIANGULAR_V_LPA -> HandbookSourceLink(
+                            R.string.handbook_triangular_v_lpa_article, TRIANGULAR_V_LPA_PATENT, "handbook-triangular-v-lpa-patent",
+                        )
+                        HandbookAntenna.V_MEANDER_LPA -> {
+                            HandbookSourceLink(R.string.handbook_v_meander_lpa_article, V_MEANDER_LPA_PATENT, "handbook-v-meander-lpa-patent")
+                            HandbookSourceLink(R.string.handbook_v_meander_broadcast_riyadh, V_MEANDER_LPA_BROADCAST_RIYADH, "handbook-v-meander-broadcast-riyadh")
+                            HandbookSourceLink(R.string.handbook_v_meander_broadcast_knappich, V_MEANDER_LPA_BROADCAST_KNAPPICH, "handbook-v-meander-broadcast-knappich")
+                            HandbookSourceLink(R.string.handbook_v_meander_broadcast_moosbrunn, V_MEANDER_LPA_BROADCAST_MOOSBRUNN, "handbook-v-meander-broadcast-moosbrunn")
+                        }
+                        HandbookAntenna.TRANSVERSE_CROSS_YAGI -> HandbookSourceLink(
+                            R.string.handbook_transverse_cross_yagi_article, TRANSVERSE_CROSS_YAGI_ARRL, "handbook-transverse-yagi-arrl",
+                        )
+                        HandbookAntenna.STAGGERED_CROSS_YAGI -> {
+                            HandbookSourceLink(R.string.handbook_staggered_cross_yagi_article, G3JVQ_TWISTER_ARTICLE, "handbook-staggered-yagi-article")
+                            HandbookSourceLink(R.string.handbook_staggered_cross_yagi_archive_photo, MOONBOUNCER_ARCHIVE_PHOTO, "handbook-staggered-yagi-archive-photo")
+                        }
+                        HandbookAntenna.G3JVQ_TWISTER -> HandbookSourceLink(
+                            R.string.handbook_g3jvq_twister_publication, G3JVQ_TWISTER_ARTICLE, "handbook-g3jvq-twister-publication",
+                        )
                         HandbookAntenna.DL6MH_REFLECTOR_ARRAY -> HandbookSourceLink(R.string.handbook_dl6mh_reflector_array_publication, DL6MH_FUNKSCHAU, "handbook-dl6mh-funkschau")
                         HandbookAntenna.YAGI_OK1DE -> HandbookSourceLink(R.string.handbook_yagi_ok1de_publication, OK1DE_ORIGINAL, "handbook-ok1de-original")
                         HandbookAntenna.QH_BEAM -> HandbookSourceLink(R.string.handbook_qh_beam_article, QH_BEAM_QST, "handbook-qh-beam-qst")
@@ -2226,6 +5746,7 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                         HandbookAntenna.YAGI -> {
                             HandbookSourceLink(R.string.handbook_yagi_original, YAGI_UDA_PAPER, "handbook-yagi-original")
                             HandbookSourceLink(R.string.handbook_yagi_r3udk, LIZAALERT_YAGI_URL, "handbook-yagi-r3udk")
+                            HandbookSourceLink(R.string.handbook_yagi_2m_cebik, YAGI_2M_CEBIK, "handbook-yagi-2m-cebik")
                         }
                         HandbookAntenna.INVERTED_V -> {
                             HandbookSourceLink(R.string.handbook_inverted_cebik_slope, INVERTED_CEBIK_SLOPE, "handbook-inverted-slope")
@@ -2276,6 +5797,8 @@ internal fun HandbookCardScreen(antenna: HandbookAntenna, onOpenCalculator: (() 
                             HandbookSourceLink(R.string.handbook_t2fd_cebik, T2FD_CEBIK, "handbook-t2fd-cebik")
                         }
                         HandbookAntenna.RHOMBIC -> {
+                            Text(stringResource(R.string.handbook_open_rhombic_pages))
+                            HandbookSourceLink(R.string.handbook_open_rhombic_arrl, OPEN_RHOMBIC_ARRL, "handbook-open-rhombic-arrl")
                             HandbookSourceLink(R.string.handbook_rhombic_bell, RHOMBIC_BELL, "handbook-rhombic-bell")
                             HandbookSourceLink(R.string.handbook_rhombic_cebik, RHOMBIC_CEBIK, "handbook-rhombic-cebik")
                         }
@@ -2683,7 +6206,7 @@ private fun Hb9cvHandbookDetails() {
 }
 
 @Composable
-private fun YagiHandbookDetails() {
+private fun YagiHandbookDetails(exampleAnchor: BringIntoViewRequester) {
     HandbookSection(R.string.handbook_layout) {
         val conductor = MaterialTheme.colorScheme.primary
         val boom = MaterialTheme.colorScheme.outline
@@ -2716,6 +6239,22 @@ private fun YagiHandbookDetails() {
         Text(stringResource(R.string.handbook_yagi_dimensions))
         Text(stringResource(R.string.handbook_yagi_folded_example))
         Text(stringResource(R.string.handbook_yagi_r3udk_example))
+    }
+    HandbookSection(
+        R.string.handbook_yagi_2m_title,
+        Modifier.bringIntoViewRequester(exampleAnchor).testTag("handbook-yagi-2m-example"),
+    ) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_yagi_2m_illustration,
+            R.string.handbook_yagi_2m_art_description,
+            R.string.handbook_yagi_2m_title,
+        )
+        Text(stringResource(R.string.handbook_yagi_2m_detail_1))
+        HandbookVectorDiagram(R.drawable.handbook_yagi_2m_layout)
+        Text(stringResource(R.string.handbook_yagi_2m_geometry))
+        Text(stringResource(R.string.handbook_yagi_2m_detail_2))
+        Text(stringResource(R.string.handbook_yagi_2m_detail_3))
+        Text(stringResource(R.string.handbook_yagi_2m_detail_4))
     }
     HandbookSection(R.string.handbook_pattern) {
         ForwardAzimuthPattern()
@@ -5074,6 +8613,4721 @@ private fun TwelveElementUhfArrayHandbookDetails() {
 }
 
 @Composable
+private fun Hb9cvFourBayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hb9cv_four_bay_layout)
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hb9cv_four_bay_connections)
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_connections))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_dimensions))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hb9cv_four_bay_step_one))
+        Text("2. " + stringResource(R.string.handbook_hb9cv_four_bay_step_two))
+        Text("3. " + stringResource(R.string.handbook_hb9cv_four_bay_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_limits))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_practical))
+    }
+}
+@Composable
+private fun Hb9cvFourBayVerticalHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hb9cv_four_bay_vertical_layout)
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hb9cv_four_bay_vertical_connections)
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_connections))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_dimensions))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hb9cv_four_bay_vertical_step_one))
+        Text("2. " + stringResource(R.string.handbook_hb9cv_four_bay_vertical_step_two))
+        Text("3. " + stringResource(R.string.handbook_hb9cv_four_bay_vertical_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_limits))
+        Text(stringResource(R.string.handbook_hb9cv_four_bay_vertical_practical))
+    }
+}
+@Composable
+private fun Dl2rsxTwoBayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_two_bay_layout)
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_two_bay_connections)
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_connections))
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_dimensions))
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2rsx_two_bay_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2rsx_two_bay_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2rsx_two_bay_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_limits))
+        Text(stringResource(R.string.handbook_dl2rsx_two_bay_practical))
+    }
+}
+@Composable
+private fun Dl2rsxSideBySideHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_side_by_side_layout)
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_side_by_side_connections)
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_connections))
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_dimensions))
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2rsx_side_by_side_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2rsx_side_by_side_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2rsx_side_by_side_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_limits))
+        Text(stringResource(R.string.handbook_dl2rsx_side_by_side_practical))
+    }
+}
+@Composable
+private fun Dl2rsxFourBayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_four_bay_layout)
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_four_bay_connections)
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_connections))
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_dimensions))
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2rsx_four_bay_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2rsx_four_bay_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2rsx_four_bay_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_limits))
+        Text(stringResource(R.string.handbook_dl2rsx_four_bay_practical))
+    }
+}
+@Composable
+private fun Dl2rsxMatrixHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_matrix_layout)
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_matrix_connections)
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_connections))
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_dimensions))
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2rsx_matrix_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2rsx_matrix_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2rsx_matrix_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_limits))
+        Text(stringResource(R.string.handbook_dl2rsx_matrix_practical))
+    }
+}
+@Composable
+private fun Dl2rsxSixHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_six_layout)
+        Text(stringResource(R.string.handbook_dl2rsx_six_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl2rsx_six_connections)
+        Text(stringResource(R.string.handbook_dl2rsx_six_connections))
+        Text(stringResource(R.string.handbook_dl2rsx_six_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2rsx_six_dimensions))
+        Text(stringResource(R.string.handbook_dl2rsx_six_spacing))
+        Text(stringResource(R.string.handbook_dl2rsx_six_length_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2rsx_six_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2rsx_six_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2rsx_six_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2rsx_six_limits))
+        Text(stringResource(R.string.handbook_dl2rsx_six_practical))
+    }
+}
+@Composable
+private fun Oh2ew6x6HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_oh2ew_6x6_layout)
+        Text(stringResource(R.string.handbook_oh2ew_6x6_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_oh2ew_6x6_connections)
+        Text(stringResource(R.string.handbook_oh2ew_6x6_connections))
+        Text(stringResource(R.string.handbook_oh2ew_6x6_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_oh2ew_6x6_dimensions))
+        Text(stringResource(R.string.handbook_oh2ew_6x6_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_oh2ew_6x6_step_one))
+        Text("2. " + stringResource(R.string.handbook_oh2ew_6x6_step_two))
+        Text("3. " + stringResource(R.string.handbook_oh2ew_6x6_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_oh2ew_6x6_limits))
+        Text(stringResource(R.string.handbook_oh2ew_6x6_practical))
+    }
+}
+
+@Composable
+private fun ShortYagi4x4HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_short_yagi_4x4_layout)
+        Text(stringResource(R.string.handbook_short_yagi_4x4_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_short_yagi_4x4_connections)
+        Text(stringResource(R.string.handbook_short_yagi_4x4_connections))
+        Text(stringResource(R.string.handbook_short_yagi_4x4_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_short_yagi_4x4_dimensions))
+        Text(stringResource(R.string.handbook_short_yagi_4x4_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_short_yagi_4x4_step_one))
+        Text("2. " + stringResource(R.string.handbook_short_yagi_4x4_step_two))
+        Text("3. " + stringResource(R.string.handbook_short_yagi_4x4_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_short_yagi_4x4_limits))
+        Text(stringResource(R.string.handbook_short_yagi_4x4_practical))
+    }
+}
+
+@Composable
+private fun Dl7km2mHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_2m_layout)
+        Text(stringResource(R.string.handbook_dl7km_2m_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_2m_connections)
+        Text(stringResource(R.string.handbook_dl7km_2m_connections))
+        Text(stringResource(R.string.handbook_dl7km_2m_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_2m_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_2m_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_2m_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_2m_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_2m_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_2m_limits))
+        Text(stringResource(R.string.handbook_dl7km_2m_practical))
+    }
+}
+
+@Composable
+private fun Dl7km70cmHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_70cm_layout)
+        Text(stringResource(R.string.handbook_dl7km_70cm_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_70cm_connections)
+        Text(stringResource(R.string.handbook_dl7km_70cm_connections))
+        Text(stringResource(R.string.handbook_dl7km_70cm_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_70cm_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_70cm_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_70cm_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_70cm_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_70cm_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_70cm_limits))
+        Text(stringResource(R.string.handbook_dl7km_70cm_practical))
+    }
+}
+
+@Composable
+private fun CoaxialJPoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_coaxial_j_pole_layout)
+        Text(stringResource(R.string.handbook_coaxial_j_pole_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_coaxial_j_pole_connections)
+        Text(stringResource(R.string.handbook_coaxial_j_pole_connections))
+        Text(stringResource(R.string.handbook_coaxial_j_pole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_coaxial_j_pole_dimensions))
+        Text(stringResource(R.string.handbook_coaxial_j_pole_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_coaxial_j_pole_step_one))
+        Text("2. " + stringResource(R.string.handbook_coaxial_j_pole_step_two))
+        Text("3. " + stringResource(R.string.handbook_coaxial_j_pole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_coaxial_j_pole_limits))
+        Text(stringResource(R.string.handbook_coaxial_j_pole_practical))
+    }
+}
+
+@Composable
+private fun Wb0qhCollinearHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_wb0qh_collinear_layout)
+        Text(stringResource(R.string.handbook_wb0qh_collinear_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_wb0qh_collinear_connections)
+        Text(stringResource(R.string.handbook_wb0qh_collinear_connections))
+        Text(stringResource(R.string.handbook_wb0qh_collinear_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_wb0qh_collinear_dimensions))
+        Text(stringResource(R.string.handbook_wb0qh_collinear_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_wb0qh_collinear_step_one))
+        Text("2. " + stringResource(R.string.handbook_wb0qh_collinear_step_two))
+        Text("3. " + stringResource(R.string.handbook_wb0qh_collinear_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_wb0qh_collinear_limits))
+        Text(stringResource(R.string.handbook_wb0qh_collinear_practical))
+    }
+}
+
+@Composable
+private fun RingoRangerHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_ringo_ranger_layout)
+        Text(stringResource(R.string.handbook_ringo_ranger_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_ringo_ranger_connections)
+        Text(stringResource(R.string.handbook_ringo_ranger_connections))
+        Text(stringResource(R.string.handbook_ringo_ranger_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_ringo_ranger_dimensions))
+        Text(stringResource(R.string.handbook_ringo_ranger_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_ringo_ranger_step_one))
+        Text("2. " + stringResource(R.string.handbook_ringo_ranger_step_two))
+        Text("3. " + stringResource(R.string.handbook_ringo_ranger_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_ringo_ranger_limits))
+        Text(stringResource(R.string.handbook_ringo_ranger_practical))
+    }
+}
+
+@Composable
+private fun IsoPoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_isopole_layout)
+        Text(stringResource(R.string.handbook_isopole_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_isopole_connections)
+        Text(stringResource(R.string.handbook_isopole_connections))
+        Text(stringResource(R.string.handbook_isopole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_isopole_dimensions))
+        Text(stringResource(R.string.handbook_isopole_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_isopole_step_one))
+        Text("2. " + stringResource(R.string.handbook_isopole_step_two))
+        Text("3. " + stringResource(R.string.handbook_isopole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_isopole_limits))
+        Text(stringResource(R.string.handbook_isopole_practical))
+    }
+}
+
+@Composable
+private fun Halo145HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_halo_145_layout)
+        Text(stringResource(R.string.handbook_halo_145_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_halo_145_connections)
+        Text(stringResource(R.string.handbook_halo_145_connections))
+        Text(stringResource(R.string.handbook_halo_145_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_halo_145_dimensions))
+        Text(stringResource(R.string.handbook_halo_145_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_halo_145_step_one))
+        Text("2. " + stringResource(R.string.handbook_halo_145_step_two))
+        Text("3. " + stringResource(R.string.handbook_halo_145_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_halo_145_limits))
+        Text(stringResource(R.string.handbook_halo_145_practical))
+    }
+}
+
+@Composable
+private fun AngularFoldedDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_angular_folded_dipole_layout)
+        Text(stringResource(R.string.handbook_angular_folded_dipole_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_angular_folded_dipole_connections)
+        Text(stringResource(R.string.handbook_angular_folded_dipole_connections))
+        Text(stringResource(R.string.handbook_angular_folded_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_angular_folded_dipole_dimensions))
+        Text(stringResource(R.string.handbook_angular_folded_dipole_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_angular_folded_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_angular_folded_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_angular_folded_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_angular_folded_dipole_limits))
+        Text(stringResource(R.string.handbook_angular_folded_dipole_practical))
+    }
+}
+
+@Composable
+private fun G3jvqTwisterHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_g3jvq_twister_layout)
+        Text(stringResource(R.string.handbook_g3jvq_twister_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_g3jvq_twister_connections)
+        Text(stringResource(R.string.handbook_g3jvq_twister_connections))
+        Text(stringResource(R.string.handbook_g3jvq_twister_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_g3jvq_twister_dimensions))
+        Text(stringResource(R.string.handbook_g3jvq_twister_spacing))
+        Text(stringResource(R.string.handbook_g3jvq_twister_line_lengths))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_g3jvq_twister_step_one))
+        Text("2. " + stringResource(R.string.handbook_g3jvq_twister_step_two))
+        Text("3. " + stringResource(R.string.handbook_g3jvq_twister_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_g3jvq_twister_limits))
+        Text(stringResource(R.string.handbook_g3jvq_twister_practical))
+    }
+}
+
+@Composable
+private fun SevenElementCrossYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_seven_element_cross_yagi_layout)
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_seven_element_cross_yagi_connections)
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_connections))
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_dimensions))
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_spacing))
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_materials))
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_line_lengths))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_seven_element_cross_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_seven_element_cross_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_seven_element_cross_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_limits))
+        Text(stringResource(R.string.handbook_seven_element_cross_yagi_practical))
+    }
+}
+
+@Composable
+private fun StaggeredCrossYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_staggered_cross_yagi_layout)
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_staggered_cross_yagi_connections)
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_connections))
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_dimensions))
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_staggered_cross_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_staggered_cross_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_staggered_cross_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_limits))
+        Text(stringResource(R.string.handbook_staggered_cross_yagi_practical))
+    }
+}
+
+@Composable
+private fun TransverseCrossYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_transverse_cross_yagi_layout)
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_transverse_cross_yagi_connections)
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_connections))
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_dimensions))
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_transverse_cross_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_transverse_cross_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_transverse_cross_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_limits))
+        Text(stringResource(R.string.handbook_transverse_cross_yagi_practical))
+    }
+}
+
+@Composable
+private fun VMeanderLpaHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_v_meander_lpa_layout)
+        Text(stringResource(R.string.handbook_v_meander_lpa_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_v_meander_lpa_connections)
+        Text(stringResource(R.string.handbook_v_meander_lpa_connections))
+        Text(stringResource(R.string.handbook_v_meander_lpa_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_v_meander_lpa_dimensions))
+        Text(stringResource(R.string.handbook_v_meander_lpa_spacing))
+        Text(stringResource(R.string.handbook_v_meander_lpa_angles))
+        Text(stringResource(R.string.handbook_v_meander_lpa_materials))
+    }
+    HandbookSection(R.string.handbook_v_meander_broadcast_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_v_meander_broadcast_illustration,
+            R.string.handbook_v_meander_broadcast_alt,
+            R.string.handbook_v_meander_broadcast_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_v_meander_broadcast_layout)
+        Text(stringResource(R.string.handbook_v_meander_broadcast_legend))
+        HandbookVectorDiagram(R.drawable.handbook_v_meander_broadcast_panel)
+        Text(stringResource(R.string.handbook_v_meander_broadcast_panel_caption))
+        Text(stringResource(R.string.handbook_v_meander_broadcast_construction))
+        Text(stringResource(R.string.handbook_v_meander_broadcast_specifications))
+        Text(stringResource(R.string.handbook_v_meander_broadcast_feed))
+        Text(stringResource(R.string.handbook_v_meander_broadcast_rotation))
+        Text(stringResource(R.string.handbook_v_meander_broadcast_limits))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_v_meander_lpa_step_one))
+        Text("2. " + stringResource(R.string.handbook_v_meander_lpa_step_two))
+        Text("3. " + stringResource(R.string.handbook_v_meander_lpa_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_v_meander_lpa_limits))
+        Text(stringResource(R.string.handbook_v_meander_lpa_practical))
+    }
+}
+
+@Composable
+private fun TriangularVLpaHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_triangular_v_lpa_layout)
+        Text(stringResource(R.string.handbook_triangular_v_lpa_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_triangular_v_lpa_connections)
+        Text(stringResource(R.string.handbook_triangular_v_lpa_connections))
+        Text(stringResource(R.string.handbook_triangular_v_lpa_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_triangular_v_lpa_dimensions))
+        Text(stringResource(R.string.handbook_triangular_v_lpa_spacing))
+        Text(stringResource(R.string.handbook_triangular_v_lpa_angles))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_triangular_v_lpa_step_one))
+        Text("2. " + stringResource(R.string.handbook_triangular_v_lpa_step_two))
+        Text("3. " + stringResource(R.string.handbook_triangular_v_lpa_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_triangular_v_lpa_limits))
+        Text(stringResource(R.string.handbook_triangular_v_lpa_practical))
+    }
+}
+
+@Composable
+private fun ShortNormalHelixHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_short_normal_helix_layout)
+        Text(stringResource(R.string.handbook_short_normal_helix_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_short_normal_helix_connections)
+        Text(stringResource(R.string.handbook_short_normal_helix_connections))
+        Text(stringResource(R.string.handbook_short_normal_helix_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_short_normal_helix_dimensions))
+        Text(stringResource(R.string.handbook_short_normal_helix_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_short_normal_helix_step_one))
+        Text("2. " + stringResource(R.string.handbook_short_normal_helix_step_two))
+        Text("3. " + stringResource(R.string.handbook_short_normal_helix_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_short_normal_helix_limits))
+        Text(stringResource(R.string.handbook_short_normal_helix_practical))
+    }
+}
+
+@Composable
+private fun DoubleNormalHelixHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_double_normal_helix_layout)
+        Text(stringResource(R.string.handbook_double_normal_helix_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_double_normal_helix_connections)
+        Text(stringResource(R.string.handbook_double_normal_helix_connections))
+        Text(stringResource(R.string.handbook_double_normal_helix_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_double_normal_helix_dimensions))
+        Text(stringResource(R.string.handbook_double_normal_helix_spacing))
+        Text(stringResource(R.string.handbook_double_normal_helix_source_discrepancy))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_double_normal_helix_step_one))
+        Text("2. " + stringResource(R.string.handbook_double_normal_helix_step_two))
+        Text("3. " + stringResource(R.string.handbook_double_normal_helix_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_double_normal_helix_limits))
+        Text(stringResource(R.string.handbook_double_normal_helix_practical))
+    }
+}
+
+@Composable
+private fun HelikonHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_helikon_layout)
+        Text(stringResource(R.string.handbook_helikon_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_helikon_connections)
+        Text(stringResource(R.string.handbook_helikon_connections))
+        Text(stringResource(R.string.handbook_helikon_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_helikon_dimensions))
+        Text(stringResource(R.string.handbook_helikon_spacing))
+        Text(stringResource(R.string.handbook_helikon_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_helikon_step_one))
+        Text("2. " + stringResource(R.string.handbook_helikon_step_two))
+        Text("3. " + stringResource(R.string.handbook_helikon_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_helikon_limits))
+        Text(stringResource(R.string.handbook_helikon_practical))
+    }
+}
+
+@Composable
+private fun StackedVUhfHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_stacked_v_uhf_layout)
+        Text(stringResource(R.string.handbook_stacked_v_uhf_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_stacked_v_uhf_connections)
+        Text(stringResource(R.string.handbook_stacked_v_uhf_connections))
+        Text(stringResource(R.string.handbook_stacked_v_uhf_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_stacked_v_uhf_dimensions))
+        Text(stringResource(R.string.handbook_stacked_v_uhf_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_stacked_v_uhf_step_one))
+        Text("2. " + stringResource(R.string.handbook_stacked_v_uhf_step_two))
+        Text("3. " + stringResource(R.string.handbook_stacked_v_uhf_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_stacked_v_uhf_limits))
+        Text(stringResource(R.string.handbook_stacked_v_uhf_practical))
+    }
+}
+
+@Composable
+private fun UhfRhombicHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_uhf_rhombic_layout)
+        Text(stringResource(R.string.handbook_uhf_rhombic_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_uhf_rhombic_connections)
+        Text(stringResource(R.string.handbook_uhf_rhombic_connections))
+        Text(stringResource(R.string.handbook_uhf_rhombic_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_uhf_rhombic_dimensions))
+        Text(stringResource(R.string.handbook_uhf_rhombic_spacing))
+    }
+    HandbookSection(R.string.handbook_uhf_rhombic_tv_pair_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_uhf_rhombic_tv_pair_illustration,
+            R.string.handbook_uhf_rhombic_tv_pair_artwork_description,
+            R.string.handbook_uhf_rhombic_tv_pair_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_uhf_rhombic_tv_pair_layout)
+        Text(stringResource(R.string.handbook_uhf_rhombic_tv_pair_diagram_caption))
+        Text(stringResource(R.string.handbook_uhf_rhombic_tv_pair_spacing))
+        Text(stringResource(R.string.handbook_uhf_rhombic_tv_pair_feed))
+        Text(stringResource(R.string.handbook_uhf_rhombic_tv_pair_loads))
+        Text(stringResource(R.string.handbook_uhf_rhombic_tv_pair_gain))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_uhf_rhombic_step_one))
+        Text("2. " + stringResource(R.string.handbook_uhf_rhombic_step_two))
+        Text("3. " + stringResource(R.string.handbook_uhf_rhombic_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_uhf_rhombic_limits))
+        Text(stringResource(R.string.handbook_uhf_rhombic_practical))
+    }
+}
+
+@Composable
+private fun StackedDoubleQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_stacked_double_quad_layout)
+        Text(stringResource(R.string.handbook_stacked_double_quad_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_stacked_double_quad_connections)
+        Text(stringResource(R.string.handbook_stacked_double_quad_connections))
+        Text(stringResource(R.string.handbook_stacked_double_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_stacked_double_quad_dimensions))
+        Text(stringResource(R.string.handbook_stacked_double_quad_spacing))
+        Text(stringResource(R.string.handbook_stacked_double_quad_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_stacked_double_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_stacked_double_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_stacked_double_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_stacked_double_quad_limits))
+        Text(stringResource(R.string.handbook_stacked_double_quad_practical))
+    }
+}
+
+@Composable
+private fun FourDoubleQuadArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_four_double_quad_array_layout)
+        Text(stringResource(R.string.handbook_four_double_quad_array_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_four_double_quad_array_connections)
+        Text(stringResource(R.string.handbook_four_double_quad_array_connections))
+        Text(stringResource(R.string.handbook_four_double_quad_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_four_double_quad_array_dimensions))
+        Text(stringResource(R.string.handbook_four_double_quad_array_spacing))
+        Text(stringResource(R.string.handbook_four_double_quad_array_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_four_double_quad_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_four_double_quad_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_four_double_quad_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_four_double_quad_array_limits))
+        Text(stringResource(R.string.handbook_four_double_quad_array_practical))
+    }
+}
+
+@Composable
+private fun DoubleDiamondRadiatorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_double_diamond_radiator_layout)
+        Text(stringResource(R.string.handbook_double_diamond_radiator_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_double_diamond_radiator_connections)
+        Text(stringResource(R.string.handbook_double_diamond_radiator_connections))
+        Text(stringResource(R.string.handbook_double_diamond_radiator_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_double_diamond_radiator_dimensions))
+        Text(stringResource(R.string.handbook_double_diamond_radiator_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_double_diamond_radiator_step_one))
+        Text("2. " + stringResource(R.string.handbook_double_diamond_radiator_step_two))
+        Text("3. " + stringResource(R.string.handbook_double_diamond_radiator_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_double_diamond_radiator_limits))
+        Text(stringResource(R.string.handbook_double_diamond_radiator_practical))
+    }
+}
+
+@Composable
+private fun Dl7kmHybridDoubleQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_double_quad_layout)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_double_quad_connections)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_connections))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_hybrid_double_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_hybrid_double_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_hybrid_double_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_limits))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_double_quad_practical))
+    }
+}
+
+@Composable
+private fun Dl7kmHybridPairHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_pair_layout)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_pair_connections)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_connections))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_hybrid_pair_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_hybrid_pair_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_hybrid_pair_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_limits))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_pair_practical))
+    }
+}
+
+@Composable
+private fun Dl7kmHybridFourHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_four_layout)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_four_connections)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_connections))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_hybrid_four_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_hybrid_four_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_hybrid_four_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_limits))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_four_practical))
+    }
+}
+
+@Composable
+private fun Dl7kmHybrid435HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_435_layout)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7km_hybrid_435_connections)
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_connections))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_dimensions))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7km_hybrid_435_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7km_hybrid_435_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7km_hybrid_435_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_limits))
+        Text(stringResource(R.string.handbook_dl7km_hybrid_435_practical))
+    }
+}
+
+@Composable
+private fun Dl6dwQuadrupleQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl6dw_quadruple_quad_layout)
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl6dw_quadruple_quad_connections)
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_connections))
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_dimensions))
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl6dw_quadruple_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl6dw_quadruple_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl6dw_quadruple_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_limits))
+        Text(stringResource(R.string.handbook_dl6dw_quadruple_quad_practical))
+    }
+}
+
+@Composable
+private fun VhfMultiElementQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vhf_multi_element_quad_layout)
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_vhf_multi_element_quad_connections)
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_connections))
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_dimensions))
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vhf_multi_element_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_vhf_multi_element_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_vhf_multi_element_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_limits))
+        Text(stringResource(R.string.handbook_vhf_multi_element_quad_practical))
+    }
+}
+
+@Composable
+private fun MobileDistributedHelix15mHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_mobile_distributed_helix_15m_layout)
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_mobile_distributed_helix_15m_connections)
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_connections))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_dimensions))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_mobile_distributed_helix_15m_step_one))
+        Text("2. " + stringResource(R.string.handbook_mobile_distributed_helix_15m_step_two))
+        Text("3. " + stringResource(R.string.handbook_mobile_distributed_helix_15m_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_limits))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_15m_practical))
+    }
+}
+
+@Composable
+private fun MobileDistributedHelix80mHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_mobile_distributed_helix_80m_layout)
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_mobile_distributed_helix_80m_connections)
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_connections))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_dimensions))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_mobile_distributed_helix_80m_step_one))
+        Text("2. " + stringResource(R.string.handbook_mobile_distributed_helix_80m_step_two))
+        Text("3. " + stringResource(R.string.handbook_mobile_distributed_helix_80m_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_limits))
+        Text(stringResource(R.string.handbook_mobile_distributed_helix_80m_practical))
+    }
+}
+
+@Composable
+private fun MobileEndFedHalfWave145HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_mobile_end_fed_half_wave_145_layout)
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_mobile_end_fed_half_wave_145_connections)
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_connections))
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_dimensions))
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_mobile_end_fed_half_wave_145_step_one))
+        Text("2. " + stringResource(R.string.handbook_mobile_end_fed_half_wave_145_step_two))
+        Text("3. " + stringResource(R.string.handbook_mobile_end_fed_half_wave_145_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_limits))
+        Text(stringResource(R.string.handbook_mobile_end_fed_half_wave_145_practical))
+    }
+}
+
+@Composable
+private fun DirectionFindingLoop80mHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_80m_direction_finding_loop_layout)
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_80m_direction_finding_loop_connections)
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_connections))
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_dimensions))
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_80m_direction_finding_loop_step_one))
+        Text("2. " + stringResource(R.string.handbook_80m_direction_finding_loop_step_two))
+        Text("3. " + stringResource(R.string.handbook_80m_direction_finding_loop_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_limits))
+        Text(stringResource(R.string.handbook_80m_direction_finding_loop_practical))
+    }
+}
+
+@Composable
+private fun FerriteDirectionFinder80mHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_80m_ferrite_direction_finder_layout)
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_80m_ferrite_direction_finder_connections)
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_connections))
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_dimensions))
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_80m_ferrite_direction_finder_step_one))
+        Text("2. " + stringResource(R.string.handbook_80m_ferrite_direction_finder_step_two))
+        Text("3. " + stringResource(R.string.handbook_80m_ferrite_direction_finder_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_limits))
+        Text(stringResource(R.string.handbook_80m_ferrite_direction_finder_practical))
+    }
+}
+
+@Composable
+private fun Dj0trHb9cvDirectionFinderHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dj0tr_hb9cv_direction_finder_layout)
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dj0tr_hb9cv_direction_finder_connections)
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_connections))
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_dimensions))
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_step_one))
+        Text("2. " + stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_step_two))
+        Text("3. " + stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_limits))
+        Text(stringResource(R.string.handbook_dj0tr_hb9cv_direction_finder_practical))
+    }
+}
+
+@Composable
+private fun G4nnaMiniatureDirectionFinderHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_g4nna_miniature_direction_finder_layout)
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_g4nna_miniature_direction_finder_connections)
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_connections))
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_dimensions))
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_g4nna_miniature_direction_finder_step_one))
+        Text("2. " + stringResource(R.string.handbook_g4nna_miniature_direction_finder_step_two))
+        Text("3. " + stringResource(R.string.handbook_g4nna_miniature_direction_finder_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_limits))
+        Text(stringResource(R.string.handbook_g4nna_miniature_direction_finder_practical))
+    }
+}
+
+@Composable
+private fun PrimeFocusSatelliteDishHandbookDetails(csaAnchor: BringIntoViewRequester) {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_prime_focus_satellite_dish_layout)
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_geometry))
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_formula))
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_prime_focus_satellite_dish_step_one))
+        Text("2. " + stringResource(R.string.handbook_prime_focus_satellite_dish_step_two))
+        Text("3. " + stringResource(R.string.handbook_prime_focus_satellite_dish_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_limits))
+        Text(stringResource(R.string.handbook_prime_focus_satellite_dish_practical))
+    }
+    HandbookSection(R.string.handbook_csa_dish_title, Modifier.bringIntoViewRequester(csaAnchor)) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_csa_dish_illustration,
+            R.string.handbook_csa_dish_alt,
+            R.string.handbook_csa_dish_title,
+        )
+        Text(stringResource(R.string.handbook_csa_dish_intro))
+        Text(stringResource(R.string.handbook_csa_dish_caption))
+        Text(stringResource(R.string.handbook_csa_dish_bands))
+    }
+}
+
+@Composable
+private fun OffsetSatelliteDishHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_offset_satellite_dish_layout)
+        Text(stringResource(R.string.handbook_offset_satellite_dish_geometry))
+        Text(stringResource(R.string.handbook_offset_satellite_dish_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_offset_satellite_dish_formula))
+        Text(stringResource(R.string.handbook_offset_satellite_dish_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_offset_satellite_dish_step_one))
+        Text("2. " + stringResource(R.string.handbook_offset_satellite_dish_step_two))
+        Text("3. " + stringResource(R.string.handbook_offset_satellite_dish_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_offset_satellite_dish_limits))
+        Text(stringResource(R.string.handbook_offset_satellite_dish_practical))
+    }
+}
+
+@Composable
+private fun CassegrainSatelliteDishHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_cassegrain_satellite_dish_layout)
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_geometry))
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_formula))
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_cassegrain_satellite_dish_step_one))
+        Text("2. " + stringResource(R.string.handbook_cassegrain_satellite_dish_step_two))
+        Text("3. " + stringResource(R.string.handbook_cassegrain_satellite_dish_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_limits))
+        Text(stringResource(R.string.handbook_cassegrain_satellite_dish_practical))
+    }
+}
+
+@Composable
+private fun OffsetCassegrainVlbaHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_offset_cassegrain_vlba_layout)
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_geometry))
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_formula))
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_offset_cassegrain_vlba_step_one))
+        Text("2. " + stringResource(R.string.handbook_offset_cassegrain_vlba_step_two))
+        Text("3. " + stringResource(R.string.handbook_offset_cassegrain_vlba_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_limits))
+        Text(stringResource(R.string.handbook_offset_cassegrain_vlba_practical))
+    }
+}
+
+@Composable
+private fun OffsetGregorianGreenBankHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_offset_gregorian_green_bank_layout)
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_geometry))
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_formula))
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_offset_gregorian_green_bank_step_one))
+        Text("2. " + stringResource(R.string.handbook_offset_gregorian_green_bank_step_two))
+        Text("3. " + stringResource(R.string.handbook_offset_gregorian_green_bank_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_limits))
+        Text(stringResource(R.string.handbook_offset_gregorian_green_bank_practical))
+    }
+}
+
+@Composable
+private fun FlatSatellitePanelHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_flat_satellite_panel_layout)
+        Text(stringResource(R.string.handbook_flat_satellite_panel_geometry))
+        Text(stringResource(R.string.handbook_flat_satellite_panel_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_flat_satellite_panel_formula))
+        Text(stringResource(R.string.handbook_flat_satellite_panel_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_flat_satellite_panel_step_one))
+        Text("2. " + stringResource(R.string.handbook_flat_satellite_panel_step_two))
+        Text("3. " + stringResource(R.string.handbook_flat_satellite_panel_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_flat_satellite_panel_limits))
+        Text(stringResource(R.string.handbook_flat_satellite_panel_practical))
+    }
+}
+
+@Composable
+private fun BroadcastMastRadiatorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_broadcast_mast_radiator_layout)
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_geometry))
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_formula))
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_broadcast_mast_radiator_step_one))
+        Text("2. " + stringResource(R.string.handbook_broadcast_mast_radiator_step_two))
+        Text("3. " + stringResource(R.string.handbook_broadcast_mast_radiator_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_limits))
+        Text(stringResource(R.string.handbook_broadcast_mast_radiator_practical))
+    }
+}
+
+@Composable
+private fun FranklinBroadcastMastHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_franklin_broadcast_mast_layout)
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_geometry))
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_formula))
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_franklin_broadcast_mast_step_one))
+        Text("2. " + stringResource(R.string.handbook_franklin_broadcast_mast_step_two))
+        Text("3. " + stringResource(R.string.handbook_franklin_broadcast_mast_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_limits))
+        Text(stringResource(R.string.handbook_franklin_broadcast_mast_practical))
+    }
+}
+
+@Composable
+private fun HfWireSixShooterHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_six_shooter_layout)
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_geometry))
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_formula))
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_six_shooter_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_six_shooter_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_six_shooter_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_limits))
+        Text(stringResource(R.string.handbook_hf_wire_six_shooter_practical))
+    }
+}
+
+@Composable
+private fun HfWireStackedBentDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_stacked_bent_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_stacked_bent_dipole_plan_layout)
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_plan_geometry))
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_formula))
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_wire_stacked_bent_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfWireBidirectionalBisquareHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_bidirectional_bisquare_layout)
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_geometry))
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_formula))
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_limits))
+        Text(stringResource(R.string.handbook_hf_wire_bidirectional_bisquare_practical))
+    }
+}
+
+@Composable
+private fun HfWireLazyHHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_lazy_h_layout)
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_lazy_h_center_feed_layout)
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_center_feed_geometry))
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_formula))
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_lazy_h_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_lazy_h_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_lazy_h_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_limits))
+        Text(stringResource(R.string.handbook_hf_wire_lazy_h_practical))
+    }
+}
+
+@Composable
+private fun HfWireFranklinHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_franklin_layout)
+        Text(stringResource(R.string.handbook_hf_wire_franklin_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_franklin_five_element_layout)
+        Text(stringResource(R.string.handbook_hf_wire_franklin_five_element_geometry))
+        Text(stringResource(R.string.handbook_hf_wire_franklin_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_franklin_formula))
+        Text(stringResource(R.string.handbook_hf_wire_franklin_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_franklin_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_franklin_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_franklin_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_franklin_limits))
+        Text(stringResource(R.string.handbook_hf_wire_franklin_practical))
+    }
+}
+
+@Composable
+private fun HfTwoElementWireCollinearHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_two_element_wire_collinear_layout)
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_geometry))
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_formula))
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_two_element_wire_collinear_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_two_element_wire_collinear_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_two_element_wire_collinear_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_limits))
+        Text(stringResource(R.string.handbook_hf_two_element_wire_collinear_practical))
+    }
+}
+
+@Composable
+private fun HfFullWaveDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_full_wave_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_formula))
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_full_wave_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_full_wave_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_full_wave_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_full_wave_dipole_practical))
+    }
+}
+
+@Composable
+private fun VhfM2HoLoopStackHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vhf_m2_ho_loop_stack_layout)
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_geometry))
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_formula))
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vhf_m2_ho_loop_stack_step_one))
+        Text("2. " + stringResource(R.string.handbook_vhf_m2_ho_loop_stack_step_two))
+        Text("3. " + stringResource(R.string.handbook_vhf_m2_ho_loop_stack_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_limits))
+        Text(stringResource(R.string.handbook_vhf_m2_ho_loop_stack_practical))
+    }
+}
+
+@Composable
+private fun SatcomAmateurElk2m440l5HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_amateur_elk_2m440l5_layout)
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_geometry))
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_formula))
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_limits))
+        Text(stringResource(R.string.handbook_satcom_amateur_elk_2m440l5_practical))
+    }
+}
+
+@Composable
+private fun SatcomAmateurArrowIi146437HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_amateur_arrow_ii_146437_layout)
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_geometry))
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_formula))
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_limits))
+        Text(stringResource(R.string.handbook_satcom_amateur_arrow_ii_146437_practical))
+    }
+}
+
+@Composable
+private fun SatcomAmateurAa2txLindenblad70cmHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_amateur_aa2tx_lindenblad_70cm_layout)
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_geometry))
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_formula))
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_limits))
+        Text(stringResource(R.string.handbook_satcom_amateur_aa2tx_lindenblad_70cm_practical))
+    }
+}
+
+@Composable
+private fun SatcomAmateurM2Eb432HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_amateur_m2_eb432_layout)
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_geometry))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_formula))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_amateur_m2_eb432_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_amateur_m2_eb432_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_amateur_m2_eb432_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_limits))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_eb432_practical))
+    }
+}
+
+@Composable
+private fun SatcomAmateurM2436cp16HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_amateur_m2_436cp16_layout)
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_geometry))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_formula))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_amateur_m2_436cp16_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_amateur_m2_436cp16_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_amateur_m2_436cp16_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_limits))
+        Text(stringResource(R.string.handbook_satcom_amateur_m2_436cp16_practical))
+    }
+}
+
+@Composable
+private fun SatcomLbandCheltonAmh082HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_lband_chelton_amh082_layout)
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_geometry))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_formula))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_lband_chelton_amh082_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_lband_chelton_amh082_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_lband_chelton_amh082_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_limits))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_amh082_practical))
+    }
+}
+
+@Composable
+private fun SatcomLbandCheltonFpa1258HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_lband_chelton_fpa1258_layout)
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_geometry))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_formula))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_limits))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1258_practical))
+    }
+}
+
+@Composable
+private fun SatcomLbandCheltonFpa1265HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_lband_chelton_fpa1265_layout)
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_geometry))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_formula))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_limits))
+        Text(stringResource(R.string.handbook_satcom_lband_chelton_fpa1265_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamLpa1405HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_lpa1405_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1405_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamHoa1404HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_hoa1404_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1404_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamHoa1977HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_hoa1977_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1977_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamFpa2019HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_fpa2019_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa2019_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamHoa1486HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_hoa1486_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1486_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamHoa1577HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_hoa1577_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1577_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamFpa1563HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_fpa1563_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_fpa1563_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamLpa1459HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_lpa1459_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_lpa1459_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamHoa1548HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_hoa1548_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_hoa1548_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamEa1535HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_ea1535_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1535_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaCobhamEa1426HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_cobham_ea1426_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_cobham_ea1426_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaMarinestarMnb01HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_marinestar_mnb01_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_marinestar_mnb01_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaSpacecomIp221HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_spacecom_ip221_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_spacecom_ip221_practical))
+    }
+}
+
+@Composable
+private fun SatcomThurayaScan62100HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_thuraya_scan_62100_layout)
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_geometry))
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_formula))
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_thuraya_scan_62100_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_thuraya_scan_62100_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_thuraya_scan_62100_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_limits))
+        Text(stringResource(R.string.handbook_satcom_thuraya_scan_62100_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst703HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst703_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst703_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst703_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst703_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst703_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst714bHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst714b_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst714b_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst714b_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst714b_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst714b_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst205HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst205_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst205_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst205_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst205_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst205_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst202HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst202_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst202_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst202_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst202_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst202_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst702HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst702_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst702_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst702_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst702_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst702_practical))
+    }
+}
+
+@Composable
+private fun SatcomInmarsatBeamIsd720HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_inmarsat_beam_isd720_layout)
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_geometry))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_formula))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_limits))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd720_practical))
+    }
+}
+
+@Composable
+private fun SatcomInmarsatBeamIsd710HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_inmarsat_beam_isd710_layout)
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_geometry))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_formula))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_limits))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd710_practical))
+    }
+}
+
+@Composable
+private fun SatcomInmarsatBeamIsd700HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_inmarsat_beam_isd700_layout)
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_geometry))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_formula))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_limits))
+        Text(stringResource(R.string.handbook_satcom_inmarsat_beam_isd700_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumBeamRst740HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_beam_rst740_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_beam_rst740_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_beam_rst740_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_beam_rst740_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_beam_rst740_practical))
+    }
+}
+
+@Composable
+private fun SatcomIridiumAeroantennaAt162173HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_iridium_aeroantenna_at162173_layout)
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_geometry))
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_formula))
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_limits))
+        Text(stringResource(R.string.handbook_satcom_iridium_aeroantenna_at162173_practical))
+    }
+}
+
+@Composable
+private fun SatcomGpsAeroantennaAt1621262HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_satcom_gps_aeroantenna_at1621262_layout)
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_geometry))
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_formula))
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_step_one))
+        Text("2. " + stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_step_two))
+        Text("3. " + stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_limits))
+        Text(stringResource(R.string.handbook_satcom_gps_aeroantenna_at1621262_practical))
+    }
+}
+
+@Composable
+private fun AircraftIridiumAeroantennaAt162123HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_iridium_aeroantenna_at162123_layout)
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_geometry))
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_formula))
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_limits))
+        Text(stringResource(R.string.handbook_aircraft_iridium_aeroantenna_at162123_practical))
+    }
+}
+
+@Composable
+private fun AircraftInmarsatAeroantennaAt159513HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_inmarsat_aeroantenna_at159513_layout)
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_geometry))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_formula))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_limits))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_aeroantenna_at159513_practical))
+    }
+}
+
+@Composable
+private fun AircraftSatcomSensorS658282101HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_satcom_sensor_s658282101_layout)
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_geometry))
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_formula))
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_limits))
+        Text(stringResource(R.string.handbook_aircraft_satcom_sensor_s658282101_practical))
+    }
+}
+
+@Composable
+private fun AircraftInmarsatHoneywellAmt1800HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_inmarsat_honeywell_amt1800_layout)
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_geometry))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_formula))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_limits))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt1800_practical))
+    }
+}
+
+@Composable
+private fun AircraftInmarsatHoneywellAmt700HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_inmarsat_honeywell_amt700_layout)
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_geometry))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_formula))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_limits))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt700_practical))
+    }
+}
+
+@Composable
+private fun AircraftInmarsatHoneywellAmt3800HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_inmarsat_honeywell_amt3800_layout)
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_geometry))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_formula))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_limits))
+        Text(stringResource(R.string.handbook_aircraft_inmarsat_honeywell_amt3800_practical))
+    }
+}
+
+@Composable
+private fun AircraftAdsbRamiAv74HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_adsb_rami_av74_layout)
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_geometry))
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_formula))
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_adsb_rami_av74_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_adsb_rami_av74_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_adsb_rami_av74_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_limits))
+        Text(stringResource(R.string.handbook_aircraft_adsb_rami_av74_practical))
+    }
+}
+
+@Composable
+private fun AircraftStormscopeNy163HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_stormscope_ny163_layout)
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_geometry))
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_formula))
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_stormscope_ny163_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_stormscope_ny163_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_stormscope_ny163_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_limits))
+        Text(stringResource(R.string.handbook_aircraft_stormscope_ny163_practical))
+    }
+}
+
+@Composable
+private fun AircraftGpsGarminGa35HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_gps_garmin_ga35_layout)
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_geometry))
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_formula))
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_gps_garmin_ga35_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_gps_garmin_ga35_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_gps_garmin_ga35_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_limits))
+        Text(stringResource(R.string.handbook_aircraft_gps_garmin_ga35_practical))
+    }
+}
+
+@Composable
+private fun AircraftIridiumComantCi490HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_iridium_comant_ci490_layout)
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_geometry))
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_formula))
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_iridium_comant_ci490_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_iridium_comant_ci490_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_iridium_comant_ci490_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_limits))
+        Text(stringResource(R.string.handbook_aircraft_iridium_comant_ci490_practical))
+    }
+}
+
+@Composable
+private fun AircraftEltArtex110773HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_elt_artex_110773_layout)
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_geometry))
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_formula))
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_elt_artex_110773_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_elt_artex_110773_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_elt_artex_110773_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_limits))
+        Text(stringResource(R.string.handbook_aircraft_elt_artex_110773_practical))
+    }
+}
+
+@Composable
+private fun AircraftTcasAnt67aHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_tcas_ant67a_layout)
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_geometry))
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_formula))
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_tcas_ant67a_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_tcas_ant67a_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_tcas_ant67a_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_limits))
+        Text(stringResource(R.string.handbook_aircraft_tcas_ant67a_practical))
+    }
+}
+
+@Composable
+private fun AircraftWeatherRadarGwx75HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_weather_radar_gwx75_layout)
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_geometry))
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_formula))
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_weather_radar_gwx75_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_weather_radar_gwx75_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_weather_radar_gwx75_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_limits))
+        Text(stringResource(R.string.handbook_aircraft_weather_radar_gwx75_practical))
+    }
+}
+
+@Composable
+private fun AircraftRadioAltimeterAntennasHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_radio_altimeter_antennas_layout)
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_geometry))
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_formula))
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_limits))
+        Text(stringResource(R.string.handbook_aircraft_radio_altimeter_antennas_practical))
+    }
+}
+
+@Composable
+private fun AircraftHfFinA330HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_hf_fin_a330_layout)
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_geometry))
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_formula))
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_hf_fin_a330_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_hf_fin_a330_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_hf_fin_a330_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_limits))
+        Text(stringResource(R.string.handbook_aircraft_hf_fin_a330_practical))
+    }
+}
+
+@Composable
+private fun AircraftHfTailconeDc9HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_hf_tailcone_dc9_layout)
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_geometry))
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_formula))
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_limits))
+        Text(stringResource(R.string.handbook_aircraft_hf_tailcone_dc9_practical))
+    }
+}
+
+@Composable
+private fun AircraftHfProbe747HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_hf_probe_747_layout)
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_geometry))
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_formula))
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_hf_probe_747_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_hf_probe_747_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_hf_probe_747_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_limits))
+        Text(stringResource(R.string.handbook_aircraft_hf_probe_747_practical))
+    }
+}
+
+@Composable
+private fun AircraftLoranATrailingWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_loran_a_trailing_wire_layout)
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_geometry))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_formula))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_limits))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_trailing_wire_practical))
+    }
+}
+
+@Composable
+private fun AircraftOmegaWingLoopsHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_omega_wing_loops_layout)
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_geometry))
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_formula))
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_omega_wing_loops_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_omega_wing_loops_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_omega_wing_loops_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_limits))
+        Text(stringResource(R.string.handbook_aircraft_omega_wing_loops_practical))
+    }
+}
+
+@Composable
+private fun AircraftLoranATailCapHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_loran_a_tail_cap_layout)
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_geometry))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_formula))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_loran_a_tail_cap_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_loran_a_tail_cap_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_loran_a_tail_cap_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_limits))
+        Text(stringResource(R.string.handbook_aircraft_loran_a_tail_cap_practical))
+    }
+}
+
+@Composable
+private fun AircraftOmegaVlfWhipHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_omega_vlf_whip_layout)
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_geometry))
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_formula))
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_omega_vlf_whip_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_omega_vlf_whip_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_omega_vlf_whip_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_limits))
+        Text(stringResource(R.string.handbook_aircraft_omega_vlf_whip_practical))
+    }
+}
+
+@Composable
+private fun AircraftVhfComSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_vhf_com_slot_layout)
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_geometry))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_formula))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_vhf_com_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_vhf_com_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_vhf_com_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_limits))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_slot_practical))
+    }
+}
+
+@Composable
+private fun AircraftAdfCrossedLoopHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_adf_crossed_loop_layout)
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_geometry))
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_formula))
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_adf_crossed_loop_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_adf_crossed_loop_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_adf_crossed_loop_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_limits))
+        Text(stringResource(R.string.handbook_aircraft_adf_crossed_loop_practical))
+    }
+}
+
+@Composable
+private fun AircraftHfWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_hf_wire_layout)
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_geometry))
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_formula))
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_hf_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_hf_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_hf_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_limits))
+        Text(stringResource(R.string.handbook_aircraft_hf_wire_practical))
+    }
+}
+
+@Composable
+private fun AircraftCombinedComVorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_combined_com_vor_layout)
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_geometry))
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_formula))
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_combined_com_vor_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_combined_com_vor_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_combined_com_vor_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_limits))
+        Text(stringResource(R.string.handbook_aircraft_combined_com_vor_practical))
+    }
+}
+
+@Composable
+private fun AircraftSsrAnnularSlotHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_ssr_annular_slot_layout)
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_geometry))
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_formula))
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_ssr_annular_slot_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_ssr_annular_slot_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_ssr_annular_slot_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_limits))
+        Text(stringResource(R.string.handbook_aircraft_ssr_annular_slot_practical))
+    }
+}
+
+@Composable
+private fun AircraftSsrTransponderRodHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_ssr_transponder_rod_layout)
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_geometry))
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_formula))
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_ssr_transponder_rod_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_ssr_transponder_rod_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_ssr_transponder_rod_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_limits))
+        Text(stringResource(R.string.handbook_aircraft_ssr_transponder_rod_practical))
+    }
+}
+
+@Composable
+private fun AircraftDmeBladeHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_dme_blade_layout)
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_geometry))
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_formula))
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_dme_blade_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_dme_blade_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_dme_blade_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_limits))
+        Text(stringResource(R.string.handbook_aircraft_dme_blade_practical))
+    }
+}
+
+@Composable
+private fun AircraftIlsGlideSlopeHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_ils_glide_slope_layout)
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_geometry))
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_formula))
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_ils_glide_slope_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_ils_glide_slope_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_ils_glide_slope_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_limits))
+        Text(stringResource(R.string.handbook_aircraft_ils_glide_slope_practical))
+    }
+}
+
+@Composable
+private fun AircraftIlsMarkerHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_ils_marker_layout)
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_geometry))
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_formula))
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_ils_marker_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_ils_marker_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_ils_marker_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_limits))
+        Text(stringResource(R.string.handbook_aircraft_ils_marker_practical))
+    }
+}
+
+@Composable
+private fun AircraftVorLocHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_vor_loc_layout)
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_geometry))
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_formula))
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_vor_loc_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_vor_loc_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_vor_loc_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_limits))
+        Text(stringResource(R.string.handbook_aircraft_vor_loc_practical))
+    }
+}
+
+@Composable
+private fun AircraftVhfComBladeHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_aircraft_vhf_com_blade_layout)
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_geometry))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_formula))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_aircraft_vhf_com_blade_step_one))
+        Text("2. " + stringResource(R.string.handbook_aircraft_vhf_com_blade_step_two))
+        Text("3. " + stringResource(R.string.handbook_aircraft_vhf_com_blade_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_limits))
+        Text(stringResource(R.string.handbook_aircraft_vhf_com_blade_practical))
+    }
+}
+
+@Composable
+private fun GpsL1QuadrifilarHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_gps_l1_quadrifilar_layout)
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_geometry))
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_formula))
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_gps_l1_quadrifilar_step_one))
+        Text("2. " + stringResource(R.string.handbook_gps_l1_quadrifilar_step_two))
+        Text("3. " + stringResource(R.string.handbook_gps_l1_quadrifilar_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_limits))
+        Text(stringResource(R.string.handbook_gps_l1_quadrifilar_practical))
+    }
+}
+
+@Composable
+private fun DopplerDfArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_doppler_df_array_layout)
+        Text(stringResource(R.string.handbook_doppler_df_array_geometry))
+        Text(stringResource(R.string.handbook_doppler_df_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_doppler_df_array_formula))
+        Text(stringResource(R.string.handbook_doppler_df_array_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_doppler_df_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_doppler_df_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_doppler_df_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_doppler_df_array_limits))
+        Text(stringResource(R.string.handbook_doppler_df_array_practical))
+    }
+}
+
+@Composable
+private fun AdcockHDirectionFinderHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_adcock_h_direction_finder_layout)
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_geometry))
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_formula))
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_adcock_h_direction_finder_step_one))
+        Text("2. " + stringResource(R.string.handbook_adcock_h_direction_finder_step_two))
+        Text("3. " + stringResource(R.string.handbook_adcock_h_direction_finder_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_limits))
+        Text(stringResource(R.string.handbook_adcock_h_direction_finder_practical))
+    }
+}
+
+@Composable
+private fun MarineCrossedLoopDfHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_marine_crossed_loop_df_layout)
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_geometry))
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_formula))
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_marine_crossed_loop_df_step_one))
+        Text("2. " + stringResource(R.string.handbook_marine_crossed_loop_df_step_two))
+        Text("3. " + stringResource(R.string.handbook_marine_crossed_loop_df_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_limits))
+        Text(stringResource(R.string.handbook_marine_crossed_loop_df_practical))
+    }
+}
+
+@Composable
+private fun MarineHfWhipHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_marine_hf_whip_layout)
+        Text(stringResource(R.string.handbook_marine_hf_whip_geometry))
+        Text(stringResource(R.string.handbook_marine_hf_whip_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_marine_hf_whip_formula))
+        Text(stringResource(R.string.handbook_marine_hf_whip_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_marine_hf_whip_step_one))
+        Text("2. " + stringResource(R.string.handbook_marine_hf_whip_step_two))
+        Text("3. " + stringResource(R.string.handbook_marine_hf_whip_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_marine_hf_whip_limits))
+        Text(stringResource(R.string.handbook_marine_hf_whip_practical))
+    }
+}
+
+@Composable
+private fun MobileUhfCollinearHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_mobile_uhf_collinear_layout)
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_geometry))
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_formula))
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_mobile_uhf_collinear_step_one))
+        Text("2. " + stringResource(R.string.handbook_mobile_uhf_collinear_step_two))
+        Text("3. " + stringResource(R.string.handbook_mobile_uhf_collinear_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_limits))
+        Text(stringResource(R.string.handbook_mobile_uhf_collinear_practical))
+    }
+}
+
+@Composable
+private fun PassiveMicrowaveReflectorHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_passive_microwave_reflector_layout)
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_geometry))
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_formula))
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_passive_microwave_reflector_step_one))
+        Text("2. " + stringResource(R.string.handbook_passive_microwave_reflector_step_two))
+        Text("3. " + stringResource(R.string.handbook_passive_microwave_reflector_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_limits))
+        Text(stringResource(R.string.handbook_passive_microwave_reflector_practical))
+    }
+}
+
+@Composable
+private fun HornReflectorRelayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_horn_reflector_relay_layout)
+        Text(stringResource(R.string.handbook_horn_reflector_relay_geometry))
+        Text(stringResource(R.string.handbook_horn_reflector_relay_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_horn_reflector_relay_formula))
+        Text(stringResource(R.string.handbook_horn_reflector_relay_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_horn_reflector_relay_step_one))
+        Text("2. " + stringResource(R.string.handbook_horn_reflector_relay_step_two))
+        Text("3. " + stringResource(R.string.handbook_horn_reflector_relay_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_horn_reflector_relay_limits))
+        Text(stringResource(R.string.handbook_horn_reflector_relay_practical))
+    }
+}
+
+@Composable
+private fun UhfFourFaceBroadcastArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_uhf_four_face_broadcast_array_layout)
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_geometry))
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_formula))
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_uhf_four_face_broadcast_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_uhf_four_face_broadcast_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_uhf_four_face_broadcast_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_limits))
+        Text(stringResource(R.string.handbook_uhf_four_face_broadcast_array_practical))
+    }
+}
+
+@Composable
+private fun VhfUhfEightDipolePanelHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vhf_uhf_eight_dipole_panel_layout)
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_geometry))
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_formula))
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_step_one))
+        Text("2. " + stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_step_two))
+        Text("3. " + stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_limits))
+        Text(stringResource(R.string.handbook_vhf_uhf_eight_dipole_panel_practical))
+    }
+}
+
+@Composable
+private fun VhfFourDipolePanelHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vhf_four_dipole_panel_layout)
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_geometry))
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_formula))
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vhf_four_dipole_panel_step_one))
+        Text("2. " + stringResource(R.string.handbook_vhf_four_dipole_panel_step_two))
+        Text("3. " + stringResource(R.string.handbook_vhf_four_dipole_panel_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_limits))
+        Text(stringResource(R.string.handbook_vhf_four_dipole_panel_practical))
+    }
+}
+
+@Composable
+private fun HfCurtainHrsHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_curtain_hrs_layout)
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_geometry))
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_formula))
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_curtain_hrs_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_curtain_hrs_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_curtain_hrs_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_limits))
+        Text(stringResource(R.string.handbook_hf_curtain_hrs_practical))
+    }
+}
+
+@Composable
+private fun HfQuadrantHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_quadrant_layout)
+        Text(stringResource(R.string.handbook_hf_quadrant_geometry))
+        Text(stringResource(R.string.handbook_hf_quadrant_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_quadrant_formula))
+        Text(stringResource(R.string.handbook_hf_quadrant_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_quadrant_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_quadrant_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_quadrant_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_quadrant_limits))
+        Text(stringResource(R.string.handbook_hf_quadrant_practical))
+    }
+}
+
+@Composable
+private fun HfWirePyramidHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_pyramid_layout, tint = false)
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_pyramid_side, tint = false)
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_side))
+        HandbookVectorDiagram(R.drawable.handbook_hf_wire_pyramid_head, tint = false)
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_head))
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_example))
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_wire_pyramid_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_wire_pyramid_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_wire_pyramid_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_limits))
+        Text(stringResource(R.string.handbook_hf_wire_pyramid_practical))
+    }
+}
+@Composable
+private fun HfClosedBroadbandDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_closed_broadband_dipole_layout, tint = false)
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_hf_closed_broadband_dipole_load, tint = false)
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_load))
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_example))
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_closed_broadband_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_closed_broadband_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_closed_broadband_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_closed_broadband_dipole_practical))
+    }
+}
+
+@Composable
+private fun LandstorferTribrokenDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_landstorfer_tribroken_dipole_layout, tint = false)
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_geometry))
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_example))
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_landstorfer_tribroken_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_landstorfer_tribroken_dipole_step_two))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_limits))
+        Text(stringResource(R.string.handbook_landstorfer_tribroken_dipole_practical))
+    }
+}
+
+@Composable
+private fun BenschExtendedDipolesHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_bensch_extended_dipoles_layout, tint = false)
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_geometry))
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_example))
+    }
+    HandbookSection(R.string.handbook_bensch_extended_dipoles_loop_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_bensch_extended_dipoles_loop_illustration,
+            R.string.handbook_bensch_extended_dipoles_loop_illustration_description,
+            R.string.handbook_bensch_extended_dipoles_loop_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_bensch_extended_dipoles_loop, tint = false)
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_loop_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_bensch_extended_dipoles_matching, tint = false)
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_loop_matching))
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_loop_dimensions))
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_loop_detail))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_bensch_extended_dipoles_step_one))
+        Text("2. " + stringResource(R.string.handbook_bensch_extended_dipoles_step_two))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_limits))
+        Text(stringResource(R.string.handbook_bensch_extended_dipoles_practical))
+    }
+}
+
+@Composable
+private fun Dj5xa23cmYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dj5xa_23cm_yagi_layout, tint = false)
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dj5xa_23cm_yagi_feed_layout, tint = false)
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_feed_geometry))
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_dimensions_one))
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dj5xa_23cm_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_dj5xa_23cm_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_dj5xa_23cm_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_limits))
+        Text(stringResource(R.string.handbook_dj5xa_23cm_yagi_practical))
+    }
+}
+@Composable
+private fun Dk2lr23cmArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dk2lr_23cm_array_layout, tint = false, aspectRatio = 320f / 242f)
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dk2lr_23cm_array_feed_layout, tint = false)
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_feed_geometry))
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_dimensions_one))
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dk2lr_23cm_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_dk2lr_23cm_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_dk2lr_23cm_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_limits))
+        Text(stringResource(R.string.handbook_dk2lr_23cm_array_practical))
+    }
+}
+@Composable
+private fun Dl3wr23cmLoopYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl3wr_23cm_loop_yagi_layout, tint = false, aspectRatio = 320f / 125f)
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl3wr_23cm_loop_yagi_feed_layout, tint = false)
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_feed_geometry))
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_dimensions_one))
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_limits))
+        Text(stringResource(R.string.handbook_dl3wr_23cm_loop_yagi_practical))
+    }
+}
+@Composable
+private fun Dj1sl23cmHelixHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dj1sl_23cm_helix_layout, tint = false, aspectRatio = 320f / 125f)
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dj1sl_23cm_helix_feed_layout, tint = false)
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_feed_geometry))
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_dimensions_one))
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dj1sl_23cm_helix_step_one))
+        Text("2. " + stringResource(R.string.handbook_dj1sl_23cm_helix_step_two))
+        Text("3. " + stringResource(R.string.handbook_dj1sl_23cm_helix_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_limits))
+        Text(stringResource(R.string.handbook_dj1sl_23cm_helix_practical))
+    }
+}
+
+@Composable
+private fun ScientificAtlantaStandardGainHornHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_scientific_atlanta_standard_gain_horn_layout, tint = false)
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_geometry))
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_dimensions_one))
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_scientific_atlanta_standard_gain_horn_measurement) {
+        Text("1. " + stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_step_one))
+        Text("2. " + stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_step_two))
+        Text("3. " + stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_limits))
+        Text(stringResource(R.string.handbook_scientific_atlanta_standard_gain_horn_practical))
+    }
+}
+
+@Composable
+private fun W3dzzTribandBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_w3dzz_triband_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_geometry))
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_w3dzz_triband_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_w3dzz_triband_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_w3dzz_triband_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_limits))
+        Text(stringResource(R.string.handbook_w3dzz_triband_beam_practical))
+    }
+}
+
+@Composable
+private fun Dl1fkTribandBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl1fk_triband_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_geometry))
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl1fk_triband_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl1fk_triband_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl1fk_triband_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_limits))
+        Text(stringResource(R.string.handbook_dl1fk_triband_beam_practical))
+    }
+}
+
+@Composable
+private fun Vk2aouTribandBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vk2aou_triband_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_geometry))
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vk2aou_triband_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_vk2aou_triband_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_vk2aou_triband_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_limits))
+        Text(stringResource(R.string.handbook_vk2aou_triband_beam_practical))
+    }
+}
+
+@Composable
+private fun G4zuTribandBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_g4zu_triband_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_geometry))
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_g4zu_triband_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_g4zu_triband_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_g4zu_triband_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_limits))
+        Text(stringResource(R.string.handbook_g4zu_triband_beam_practical))
+    }
+}
+
+@Composable
+private fun G3ydxMiniQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_g3ydx_mini_quad_layout, tint = false)
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_geometry))
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_dimensions_one))
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_g3ydx_mini_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_g3ydx_mini_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_g3ydx_mini_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_limits))
+        Text(stringResource(R.string.handbook_g3ydx_mini_quad_practical))
+    }
+}
+
+@Composable
+private fun TenMeterFiberglassBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_ten_meter_fiberglass_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_geometry))
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_ten_meter_fiberglass_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_ten_meter_fiberglass_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_ten_meter_fiberglass_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_limits))
+        Text(stringResource(R.string.handbook_ten_meter_fiberglass_beam_practical))
+    }
+}
+
+@Composable
+private fun W8yinHelicalMiniBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_w8yin_helical_mini_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_geometry))
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_w8yin_helical_mini_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_w8yin_helical_mini_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_w8yin_helical_mini_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_limits))
+        Text(stringResource(R.string.handbook_w8yin_helical_mini_beam_practical))
+    }
+}
+
+@Composable
+private fun Vk2aouLoadedMiniBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_vk2aou_loaded_mini_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_geometry))
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_vk2aou_loaded_mini_beam_table_title) {
+        val rows = listOf(
+            R.array.handbook_vk2aou_loaded_mini_beam_table_header,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_arm,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_turns,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_coil_length,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_coil_diameter,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_resonance,
+            R.array.handbook_vk2aou_loaded_mini_beam_table_ground,
+        )
+        rows.forEach { row ->
+            val cells = stringArrayResource(row)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(cells[0], modifier = Modifier.weight(1.7f))
+                for (value in cells.drop(1)) {
+                    Text(value, modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_vk2aou_loaded_mini_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_vk2aou_loaded_mini_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_vk2aou_loaded_mini_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_limits))
+        Text(stringResource(R.string.handbook_vk2aou_loaded_mini_beam_practical))
+    }
+}
+
+@Composable
+private fun G3ldoDoubleDHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_g3ldo_double_d_layout, tint = false)
+        Text(stringResource(R.string.handbook_g3ldo_double_d_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_g3ldo_double_d_side, tint = false)
+        Text(stringResource(R.string.handbook_g3ldo_double_d_side))
+        Text(stringResource(R.string.handbook_g3ldo_double_d_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_g3ldo_double_d_dimensions_one))
+        Text(stringResource(R.string.handbook_g3ldo_double_d_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_g3ldo_double_d_table_title) {
+        val rows = listOf(
+            R.array.handbook_g3ldo_double_d_table_header,
+            R.array.handbook_g3ldo_double_d_table_row_0,
+            R.array.handbook_g3ldo_double_d_table_row_1,
+            R.array.handbook_g3ldo_double_d_table_row_2,
+            R.array.handbook_g3ldo_double_d_table_row_3,
+            R.array.handbook_g3ldo_double_d_table_row_4,
+            R.array.handbook_g3ldo_double_d_table_row_5,
+            R.array.handbook_g3ldo_double_d_table_row_6,
+            R.array.handbook_g3ldo_double_d_table_row_7,
+            R.array.handbook_g3ldo_double_d_table_row_8,
+            R.array.handbook_g3ldo_double_d_table_row_9,
+        )
+        rows.forEach { row ->
+            val cells = stringArrayResource(row)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(cells[0], modifier = Modifier.weight(2.2f))
+                for (value in cells.drop(1)) {
+                    Text(value, modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_g3ldo_double_d_step_one))
+        Text("2. " + stringResource(R.string.handbook_g3ldo_double_d_step_two))
+        Text("3. " + stringResource(R.string.handbook_g3ldo_double_d_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_g3ldo_double_d_limits))
+        Text(stringResource(R.string.handbook_g3ldo_double_d_practical))
+    }
+}
+
+@Composable
+private fun W9pneXBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_w9pne_x_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_w9pne_x_beam_geometry))
+        Text(stringResource(R.string.handbook_w9pne_x_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_w9pne_x_beam_dimensions_one))
+        Text(stringResource(R.string.handbook_w9pne_x_beam_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_w9pne_x_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_w9pne_x_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_w9pne_x_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_w9pne_x_beam_limits))
+        Text(stringResource(R.string.handbook_w9pne_x_beam_practical))
+    }
+}
+
+@Composable
+private fun TerminatedLongWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_terminated_long_wire_layout, tint = false)
+        Text(stringResource(R.string.handbook_terminated_long_wire_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_terminated_long_wire_counterpoise, tint = false)
+        Text(stringResource(R.string.handbook_terminated_long_wire_counterpoise))
+        Text(stringResource(R.string.handbook_terminated_long_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_terminated_long_wire_dimensions_one))
+        Text(stringResource(R.string.handbook_terminated_long_wire_dimensions_two))
+        Text(stringResource(R.string.handbook_terminated_long_wire_dimensions_three))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_terminated_long_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_terminated_long_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_terminated_long_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_terminated_long_wire_limits))
+        Text(stringResource(R.string.handbook_terminated_long_wire_practical))
+    }
+}
+
+@Composable
+private fun K4efSixBandWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_k4ef_six_band_wire_layout, tint = false)
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_geometry))
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_dimensions_one))
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_dimensions_two))
+    }
+    HandbookSection(R.string.handbook_k4ef_six_band_wire_measurements) {
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_measurement_key))
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_bands_low), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_measurements_low))
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_bands_high), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_measurements_high))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_k4ef_six_band_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_k4ef_six_band_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_k4ef_six_band_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_limits))
+        Text(stringResource(R.string.handbook_k4ef_six_band_wire_practical))
+    }
+}
+
+@Composable
+private fun Dl7abMultibandWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl7ab_multiband_wire_layout, tint = false)
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_dl7ab_multiband_wire_coil, tint = false)
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_coil))
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_example))
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl7ab_multiband_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl7ab_multiband_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl7ab_multiband_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_limits))
+        Text(stringResource(R.string.handbook_dl7ab_multiband_wire_practical))
+    }
+}
+
+@Composable
+private fun HorizontalVeeBeamHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_horizontal_vee_beam_layout, tint = false)
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_horizontal_vee_beam_termination, tint = false)
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_termination))
+        HandbookVectorDiagram(R.drawable.handbook_horizontal_vee_beam_side, tint = false)
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_side))
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_example))
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_horizontal_vee_beam_step_one))
+        Text("2. " + stringResource(R.string.handbook_horizontal_vee_beam_step_two))
+        Text("3. " + stringResource(R.string.handbook_horizontal_vee_beam_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_limits))
+        Text(stringResource(R.string.handbook_horizontal_vee_beam_practical))
+    }
+    HorizontalVeeStarHandbookDetails()
+    CompoundVeeHandbookDetails()
+    ObtuseVeeHandbookDetails()
+}
+
+@Composable
+private fun ObtuseVeeHandbookDetails() {
+    HandbookSection(R.string.handbook_obtuse_vee_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_obtuse_vee_illustration,
+            R.string.handbook_obtuse_vee_description,
+            R.string.handbook_obtuse_vee_title,
+        )
+        Text(stringResource(R.string.handbook_obtuse_vee_intro))
+        HandbookVectorDiagram(R.drawable.handbook_obtuse_vee_layout, tint = false)
+        Text(stringResource(R.string.handbook_obtuse_vee_layout))
+        HandbookVectorDiagram(R.drawable.handbook_obtuse_vee_comparison, tint = false)
+        Text(stringResource(R.string.handbook_obtuse_vee_comparison))
+        Text(stringResource(R.string.handbook_obtuse_vee_dimensions))
+        Text(stringResource(R.string.handbook_obtuse_vee_orientation))
+        Text(stringResource(R.string.handbook_obtuse_vee_feed))
+    }
+}
+
+@Composable
+private fun CompoundVeeHandbookDetails() {
+    HandbookSection(R.string.handbook_compound_vee_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_compound_vee_illustration,
+            R.string.handbook_compound_vee_description,
+            R.string.handbook_compound_vee_title,
+        )
+        Text(stringResource(R.string.handbook_compound_vee_intro))
+        HandbookVectorDiagram(R.drawable.handbook_compound_vee_stack, tint = false)
+        Text(stringResource(R.string.handbook_compound_vee_stack))
+        HandbookVectorDiagram(R.drawable.handbook_compound_vee_feed, tint = false)
+        Text(stringResource(R.string.handbook_compound_vee_feed))
+        HandbookVectorDiagram(R.drawable.handbook_compound_vee_w, tint = false)
+        Text(stringResource(R.string.handbook_compound_vee_w))
+        HandbookVectorDiagram(R.drawable.handbook_compound_vee_longitudinal, tint = false)
+        Text(stringResource(R.string.handbook_compound_vee_longitudinal))
+        Text(stringResource(R.string.handbook_compound_vee_spacing))
+        Text(stringResource(R.string.handbook_compound_vee_gain))
+        Text(stringResource(R.string.handbook_compound_vee_example))
+        Text(stringResource(R.string.handbook_compound_vee_phase))
+    }
+}
+
+@Composable
+private fun HorizontalVeeStarHandbookDetails() {
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val pairs = (0 until 5).map { index -> listOf(index + 1, (index + 1) % 5 + 1) }
+    val connected = pairs[selected]
+    val open = (1..5).filterNot(connected::contains)
+    val state = stringResource(
+        R.string.handbook_horizontal_vee_star_state,
+        connected.first(),
+        connected.last(),
+        open.joinToString(", "),
+    )
+    HandbookSection(R.string.handbook_horizontal_vee_star_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_horizontal_vee_star_illustration,
+            R.string.handbook_horizontal_vee_star_illustration_description,
+            R.string.handbook_horizontal_vee_star_title,
+        )
+        HorizontalVeeStarDiagram(connected, state)
+        Text(stringResource(R.string.handbook_horizontal_vee_star_geometry))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pairs.forEachIndexed { index, pair ->
+                FilterChip(
+                    selected = selected == index,
+                    onClick = { selected = index },
+                    label = { Text(pair.joinToString("–")) },
+                )
+            }
+        }
+        Text(state)
+        HandbookVectorDiagram(R.drawable.handbook_horizontal_vee_star_feeder, tint = false)
+        Text(stringResource(R.string.handbook_horizontal_vee_star_feeder))
+        HandbookVectorDiagram(R.drawable.handbook_horizontal_vee_star_four, tint = false)
+        Text(stringResource(R.string.handbook_horizontal_vee_star_four))
+        Text(stringResource(R.string.handbook_horizontal_vee_star_installation))
+        Text(stringResource(R.string.handbook_horizontal_vee_star_bearings))
+        Text(stringResource(R.string.handbook_horizontal_vee_star_unused))
+        Text(stringResource(R.string.handbook_horizontal_vee_star_bands))
+        Text(stringResource(R.string.handbook_horizontal_vee_star_example))
+    }
+}
+
+@Composable
+private fun HorizontalVeeStarDiagram(connected: List<Int>, description: String) {
+    val colors = MaterialTheme.colorScheme
+    val measurer = rememberTextMeasurer()
+    Canvas(
+        Modifier.fillMaxWidth().aspectRatio(224f / 264f)
+            .semantics { contentDescription = description },
+    ) {
+        val scale = size.width / 224f
+        val center = Offset(112f * scale, 109f * scale)
+        val interval = 2 * PI / 5
+        val bearing = interval * (connected.first() - 0.5)
+        fun direction(angle: Double) = Offset(sin(angle).toFloat(), -cos(angle).toFloat())
+        fun drawNumber(number: Int, anchor: Offset, color: androidx.compose.ui.graphics.Color) {
+            val label = measurer.measure(number.toString(), TextStyle(color = color, fontSize = 12.sp))
+            drawText(label, topLeft = anchor - Offset(label.size.width / 2f, label.size.height / 2f))
+        }
+        val axis = direction(bearing)
+        drawLine(colors.tertiary, center + axis * (86f * scale), center - axis * (86f * scale), 1.6f * scale)
+        for (end in listOf(axis, axis * -1f)) {
+            val tip = center + end * (88f * scale)
+            val normal = Offset(-end.y, end.x)
+            val edge = tip - end * (7f * scale)
+            drawLine(colors.tertiary, tip, edge + normal * (4f * scale), 1.6f * scale)
+            drawLine(colors.tertiary, tip, edge - normal * (4f * scale), 1.6f * scale)
+        }
+        for (number in 1..5) {
+            val active = number in connected
+            val color = if (active) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.63f)
+            val ray = direction(interval * (number - 1))
+            val inner = center + ray * (9f * scale)
+            val outer = center + ray * (72f * scale)
+            drawLine(color, inner, outer, (if (active) 2.4f else 1.5f) * scale)
+            drawCircle(color, 2.6f * scale, inner, style = Stroke(1.3f * scale))
+            drawCircle(color, 3f * scale, outer, style = Stroke(1.3f * scale))
+            drawNumber(number, center + ray * (96f * scale), color)
+            val socket = Offset((34f + 39f * (number - 1)) * scale, 233f * scale)
+            drawNumber(number, socket - Offset(0f, 15f * scale), color)
+            drawCircle(color, 4f * scale, socket, style = Stroke(1.5f * scale))
+            if (active) drawLine(color, socket + Offset(0f, 5f * scale), socket + Offset(0f, 23f * scale), 2f * scale)
+        }
+    }
+}
+
+
+
+
+@Composable
+private fun HfMorGainDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_mor_gain_dipole_layout, tint = false)
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_example))
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_mor_gain_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_mor_gain_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_mor_gain_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_mor_gain_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfOvc26NestedDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_ovc26_nested_dipole_layout, tint = false)
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_example))
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_ovc26_nested_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_ovc26_nested_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_ovc26_nested_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_ovc26_nested_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfHb9klNestedDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_hb9kl_nested_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_example))
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_measurements))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_hb9kl_nested_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_hb9kl_nested_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_hb9kl_nested_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_hb9kl_nested_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfMatchedFourBandDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_matched_four_band_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_example))
+    }
+    HandbookSection(R.string.handbook_hf_matched_four_band_dipole_matching) {
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_mode_80))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_mode_40))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_mode_20))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_mode_10))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_mode_15))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_matched_four_band_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_matched_four_band_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_matched_four_band_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_matched_four_band_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfMatchedThreeBandDipoleHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_matched_three_band_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_example))
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_line))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_matched_three_band_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_matched_three_band_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_matched_three_band_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_matched_three_band_dipole_practical))
+    }
+}
+
+@Composable
+private fun HfFanDipoleHandbookDetails(exampleAnchor: BringIntoViewRequester) {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_hf_fan_dipole_layout)
+        Text(stringResource(R.string.handbook_hf_fan_dipole_geometry))
+        Text(stringResource(R.string.handbook_hf_fan_dipole_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_hf_fan_dipole_formula))
+        Text(stringResource(R.string.handbook_hf_fan_dipole_example))
+    }
+    HandbookSection(
+        R.string.handbook_hf_fan_dipole_parallel_title,
+        Modifier.bringIntoViewRequester(exampleAnchor).testTag("handbook-fan-dipole-parallel-blocks"),
+    ) {
+        HandbookSection(R.string.handbook_hf_fan_dipole_parallel_g3esp_title) {
+            HandbookSectionArtwork(
+                R.drawable.handbook_hf_fan_dipole_parallel_g3esp_illustration,
+                R.string.handbook_hf_fan_dipole_parallel_g3esp_alt,
+                R.string.handbook_hf_fan_dipole_parallel_g3esp_title,
+            )
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_g3esp_art_caption), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HandbookVectorDiagram(R.drawable.handbook_hf_fan_dipole_parallel_g3esp_layout)
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_g3esp_legend))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_g3esp_1))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_g3esp_2))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_g3esp_3))
+        }
+        HandbookSection(R.string.handbook_hf_fan_dipole_parallel_gi4jtf_title) {
+            HandbookVectorDiagram(R.drawable.handbook_hf_fan_dipole_parallel_gi4jtf_layout)
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_gi4jtf_legend))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_gi4jtf_1))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_gi4jtf_2))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_gi4jtf_3))
+        }
+        HandbookSection(R.string.handbook_hf_fan_dipole_parallel_claudet_title) {
+            HandbookVectorDiagram(R.drawable.handbook_hf_fan_dipole_parallel_claudet_layout)
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_claudet_legend))
+            Text(stringResource(R.string.handbook_hf_fan_dipole_parallel_claudet_1))
+        }
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_hf_fan_dipole_step_one))
+        Text("2. " + stringResource(R.string.handbook_hf_fan_dipole_step_two))
+        Text("3. " + stringResource(R.string.handbook_hf_fan_dipole_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_hf_fan_dipole_limits))
+        Text(stringResource(R.string.handbook_hf_fan_dipole_practical))
+    }
+}
+
+@Composable
+private fun TwoTowerMediumWaveArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_two_tower_medium_wave_array_layout)
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_geometry))
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_formula))
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_two_tower_medium_wave_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_two_tower_medium_wave_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_two_tower_medium_wave_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_limits))
+        Text(stringResource(R.string.handbook_two_tower_medium_wave_array_practical))
+    }
+}
+
+@Composable
+private fun GregorianSatelliteDishHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_gregorian_satellite_dish_layout)
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_geometry))
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_formula))
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_example))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_gregorian_satellite_dish_step_one))
+        Text("2. " + stringResource(R.string.handbook_gregorian_satellite_dish_step_two))
+        Text("3. " + stringResource(R.string.handbook_gregorian_satellite_dish_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_limits))
+        Text(stringResource(R.string.handbook_gregorian_satellite_dish_practical))
+    }
+}
+
+@Composable
+private fun TvUhfTwentyFourElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_uhf_twenty_four_element_layout)
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_geometry))
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_spacing))
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_uhf_twenty_four_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_uhf_twenty_four_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_uhf_twenty_four_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_limits))
+        Text(stringResource(R.string.handbook_tv_uhf_twenty_four_element_practical))
+    }
+}
+
+@Composable
+private fun TvUhfSixteenElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_uhf_sixteen_element_layout)
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_geometry))
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_spacing))
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_uhf_sixteen_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_uhf_sixteen_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_uhf_sixteen_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_limits))
+        Text(stringResource(R.string.handbook_tv_uhf_sixteen_element_practical))
+    }
+}
+
+@Composable
+private fun TvUhfEightElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_uhf_eight_element_layout)
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_geometry))
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_spacing))
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_materials))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_uhf_eight_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_uhf_eight_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_uhf_eight_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_limits))
+        Text(stringResource(R.string.handbook_tv_uhf_eight_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfTwoByTwoYagiArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_2x2_yagi_array_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_2x2_yagi_array_practical))
+    }
+}
+
+@Composable
+private fun TvVhfFourTierYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_four_tier_yagi_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_four_tier_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_four_tier_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_four_tier_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_four_tier_yagi_practical))
+    }
+}
+
+@Composable
+private fun TvVhfTwoTierYagiHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_two_tier_yagi_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_two_tier_yagi_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_two_tier_yagi_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_two_tier_yagi_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_two_tier_yagi_practical))
+    }
+}
+
+@Composable
+private fun TvVhfTwelveElementArrayHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_twelve_element_array_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_twelve_element_array_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_twelve_element_array_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_twelve_element_array_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_twelve_element_array_practical))
+    }
+}
+
+@Composable
+private fun TvVhfTwentyElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_twenty_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_twenty_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_twenty_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_twenty_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_twenty_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfThirteenElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_thirteen_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_thirteen_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_thirteen_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_thirteen_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_thirteen_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfNineElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_nine_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_nine_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_nine_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_nine_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_nine_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfEightElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_eight_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_eight_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_eight_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_eight_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_eight_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfSixElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_six_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_spacing))
+    }
+    HandbookSection(R.string.handbook_tv_vhf_six_element_fm_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_tv_vhf_six_element_fm_illustration,
+            R.string.handbook_tv_vhf_six_element_fm_artwork_description,
+            R.string.handbook_tv_vhf_six_element_fm_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_six_element_fm_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_fm_diagram_caption))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_fm_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_fm_spacing))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_fm_feed))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_fm_reception))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_six_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_six_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_six_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_six_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfFourElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_four_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_spacing))
+    }
+    HandbookSection(R.string.handbook_tv_vhf_four_element_fm_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_tv_vhf_four_element_fm_illustration,
+            R.string.handbook_tv_vhf_four_element_fm_artwork_description,
+            R.string.handbook_tv_vhf_four_element_fm_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_four_element_fm_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_fm_diagram_caption))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_fm_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_fm_spacing))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_fm_feed))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_fm_reception))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_four_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_four_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_four_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_four_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfThreeElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_three_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_spacing))
+    }
+    HandbookSection(R.string.handbook_tv_vhf_three_element_fm_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_tv_vhf_three_element_fm_illustration,
+            R.string.handbook_tv_vhf_three_element_fm_artwork_description,
+            R.string.handbook_tv_vhf_three_element_fm_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_three_element_fm_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_fm_diagram_caption))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_fm_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_fm_feed))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_fm_reception))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_three_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_three_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_three_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_three_element_practical))
+    }
+}
+
+@Composable
+private fun TvVhfTwoElementHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_two_element_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_geometry))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_spacing))
+    }
+    HandbookSection(R.string.handbook_tv_vhf_two_element_fm_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_tv_vhf_two_element_fm_illustration,
+            R.string.handbook_tv_vhf_two_element_fm_artwork_description,
+            R.string.handbook_tv_vhf_two_element_fm_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_tv_vhf_two_element_fm_layout)
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_fm_diagram_caption))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_fm_dimensions))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_fm_feed))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_fm_reception))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_tv_vhf_two_element_step_one))
+        Text("2. " + stringResource(R.string.handbook_tv_vhf_two_element_step_two))
+        Text("3. " + stringResource(R.string.handbook_tv_vhf_two_element_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_limits))
+        Text(stringResource(R.string.handbook_tv_vhf_two_element_practical))
+    }
+}
+
+@Composable
+private fun CarBroadcastTelescopicWhipHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_car_broadcast_telescopic_whip_layout)
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_geometry))
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_dimensions))
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_car_broadcast_telescopic_whip_step_one))
+        Text("2. " + stringResource(R.string.handbook_car_broadcast_telescopic_whip_step_two))
+        Text("3. " + stringResource(R.string.handbook_car_broadcast_telescopic_whip_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_limits))
+        Text(stringResource(R.string.handbook_car_broadcast_telescopic_whip_practical))
+    }
+}
+
+@Composable
+private fun Dl2anmWidebandReceiveHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_dl2anm_wideband_receive_layout)
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_geometry))
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_dimensions))
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_dl2anm_wideband_receive_step_one))
+        Text("2. " + stringResource(R.string.handbook_dl2anm_wideband_receive_step_two))
+        Text("3. " + stringResource(R.string.handbook_dl2anm_wideband_receive_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_limits))
+        Text(stringResource(R.string.handbook_dl2anm_wideband_receive_practical))
+    }
+}
+
+@Composable
+private fun BroadcastPassiveWhipHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_broadcast_passive_whip_layout)
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_geometry))
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_dimensions))
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_broadcast_passive_whip_step_one))
+        Text("2. " + stringResource(R.string.handbook_broadcast_passive_whip_step_two))
+        Text("3. " + stringResource(R.string.handbook_broadcast_passive_whip_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_limits))
+        Text(stringResource(R.string.handbook_broadcast_passive_whip_practical))
+    }
+}
+
+@Composable
+private fun BroadcastLongWireTransformerHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_broadcast_long_wire_transformer_layout)
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_geometry))
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_dimensions))
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_broadcast_long_wire_transformer_step_one))
+        Text("2. " + stringResource(R.string.handbook_broadcast_long_wire_transformer_step_two))
+        Text("3. " + stringResource(R.string.handbook_broadcast_long_wire_transformer_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_limits))
+        Text(stringResource(R.string.handbook_broadcast_long_wire_transformer_practical))
+    }
+}
+
+@Composable
+private fun BroadcastTReceiveWireHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_broadcast_t_receive_wire_layout)
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_geometry))
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_dimensions))
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_broadcast_t_receive_wire_step_one))
+        Text("2. " + stringResource(R.string.handbook_broadcast_t_receive_wire_step_two))
+        Text("3. " + stringResource(R.string.handbook_broadcast_t_receive_wire_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_limits))
+        Text(stringResource(R.string.handbook_broadcast_t_receive_wire_practical))
+    }
+}
+
+@Composable
+private fun CbMiniPhasedBeam27HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_cb_mini_phased_beam_27_layout)
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_cb_mini_phased_beam_27_connections)
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_connections))
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_dimensions))
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_cb_mini_phased_beam_27_step_one))
+        Text("2. " + stringResource(R.string.handbook_cb_mini_phased_beam_27_step_two))
+        Text("3. " + stringResource(R.string.handbook_cb_mini_phased_beam_27_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_limits))
+        Text(stringResource(R.string.handbook_cb_mini_phased_beam_27_practical))
+    }
+}
+
+@Composable
+private fun HandheldCbWhip27HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_handheld_cb_whip_27_layout)
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_geometry))
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_dimensions))
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_handheld_cb_whip_27_step_one))
+        Text("2. " + stringResource(R.string.handbook_handheld_cb_whip_27_step_two))
+        Text("3. " + stringResource(R.string.handbook_handheld_cb_whip_27_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_limits))
+        Text(stringResource(R.string.handbook_handheld_cb_whip_27_practical))
+    }
+}
+
+@Composable
+private fun MobileCbLoadedWhip27HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_mobile_cb_loaded_whip_27_layout)
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_geometry))
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_dimensions))
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_mobile_cb_loaded_whip_27_step_one))
+        Text("2. " + stringResource(R.string.handbook_mobile_cb_loaded_whip_27_step_two))
+        Text("3. " + stringResource(R.string.handbook_mobile_cb_loaded_whip_27_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_limits))
+        Text(stringResource(R.string.handbook_mobile_cb_loaded_whip_27_practical))
+    }
+}
+
+@Composable
+private fun CbBaseFiveEighths27HandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_cb_base_five_eighths_27_layout)
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_geometry))
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_dimensions))
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_cb_base_five_eighths_27_step_one))
+        Text("2. " + stringResource(R.string.handbook_cb_base_five_eighths_27_step_two))
+        Text("3. " + stringResource(R.string.handbook_cb_base_five_eighths_27_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_limits))
+        Text(stringResource(R.string.handbook_cb_base_five_eighths_27_practical))
+    }
+}
+
+@Composable
+private fun W1hbqCurtainQuadHandbookDetails() {
+    HandbookSection(R.string.handbook_layout) {
+        HandbookVectorDiagram(R.drawable.handbook_w1hbq_curtain_quad_layout)
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_geometry))
+        HandbookVectorDiagram(R.drawable.handbook_w1hbq_curtain_quad_connections)
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_connections))
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_feed))
+    }
+    HandbookSection(R.string.handbook_dimensions) {
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_dimensions))
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_spacing))
+    }
+    HandbookSection(R.string.handbook_assembly) {
+        Text("1. " + stringResource(R.string.handbook_w1hbq_curtain_quad_step_one))
+        Text("2. " + stringResource(R.string.handbook_w1hbq_curtain_quad_step_two))
+        Text("3. " + stringResource(R.string.handbook_w1hbq_curtain_quad_step_three))
+    }
+    HandbookSection(R.string.handbook_limits) {
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_limits))
+        Text(stringResource(R.string.handbook_w1hbq_curtain_quad_practical))
+    }
+}
+
+@Composable
 private fun Dl6mhReflectorArrayHandbookDetails() {
     HandbookSection(R.string.handbook_layout) {
         HandbookVectorDiagram(R.drawable.handbook_dl6mh_reflector_array_layout)
@@ -5606,6 +13860,19 @@ private fun CornerReflectorHandbookDetails() {
         Text(stringResource(R.string.handbook_corner_reflector_example))
         Text(stringResource(R.string.handbook_corner_reflector_results))
     }
+    HandbookSection(R.string.handbook_corner_reflector_tv_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_corner_reflector_tv_illustration,
+            R.string.handbook_corner_reflector_tv_artwork_description,
+            R.string.handbook_corner_reflector_tv_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_corner_reflector_tv_layout)
+        Text(stringResource(R.string.handbook_corner_reflector_tv_diagram_caption))
+        Text(stringResource(R.string.handbook_corner_reflector_tv_reflector))
+        Text(stringResource(R.string.handbook_corner_reflector_tv_dipole))
+        Text(stringResource(R.string.handbook_corner_reflector_tv_results))
+        Text(stringResource(R.string.handbook_corner_reflector_tv_alternate))
+    }
     HandbookSection(R.string.handbook_assembly) {
         Text("1. " + stringResource(R.string.handbook_corner_reflector_step_one))
         Text("2. " + stringResource(R.string.handbook_corner_reflector_step_two))
@@ -5631,6 +13898,19 @@ private fun StackedReflectorHandbookDetails() {
         Text(stringResource(R.string.handbook_stacked_reflector_example))
         Text(stringResource(R.string.handbook_stacked_reflector_results))
     }
+    HandbookSection(R.string.handbook_stacked_reflector_tv_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_stacked_reflector_tv_illustration,
+            R.string.handbook_stacked_reflector_tv_artwork_description,
+            R.string.handbook_stacked_reflector_tv_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_stacked_reflector_tv_layout)
+        Text(stringResource(R.string.handbook_stacked_reflector_tv_diagram_caption))
+        Text(stringResource(R.string.handbook_stacked_reflector_tv_dimensions))
+        Text(stringResource(R.string.handbook_stacked_reflector_tv_feed))
+        Text(stringResource(R.string.handbook_stacked_reflector_tv_results))
+        Text(stringResource(R.string.handbook_stacked_reflector_tv_matching))
+    }
     HandbookSection(R.string.handbook_assembly) {
         Text("1. " + stringResource(R.string.handbook_stacked_reflector_step_one))
         Text("2. " + stringResource(R.string.handbook_stacked_reflector_step_two))
@@ -5639,6 +13919,32 @@ private fun StackedReflectorHandbookDetails() {
     HandbookSection(R.string.handbook_limits) {
         Text(stringResource(R.string.handbook_stacked_reflector_limits))
         Text(stringResource(R.string.handbook_stacked_reflector_practical))
+    }
+}
+
+@Composable
+private fun HandbookSectionArtwork(artwork: Int, description: Int, title: Int) {
+    var showArtwork by rememberSaveable { mutableStateOf(false) }
+    val artworkDescription = stringResource(description)
+    Image(
+        painter = painterResource(artwork),
+        contentDescription = artworkDescription,
+        contentScale = ContentScale.Fit,
+        modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
+            .clip(MaterialTheme.shapes.large)
+            .clickable(
+                onClickLabel = stringResource(R.string.handbook_open_artwork),
+                role = Role.Button,
+                onClick = { showArtwork = true },
+            ),
+    )
+    if (showArtwork) {
+        FullscreenImage(
+            ImageBitmap.imageResource(artwork),
+            artworkDescription,
+            { showArtwork = false },
+            stringResource(title),
+        )
     }
 }
 
@@ -5680,6 +13986,19 @@ private fun AngledPlanarHandbookDetails() {
         Text(stringResource(R.string.handbook_angled_planar_dimensions))
         Text(stringResource(R.string.handbook_angled_planar_example))
         Text(stringResource(R.string.handbook_angled_planar_results))
+    }
+    HandbookSection(R.string.handbook_angled_planar_tv_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_angled_planar_tv_illustration,
+            R.string.handbook_angled_planar_tv_artwork_description,
+            R.string.handbook_angled_planar_tv_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_angled_planar_tv_layout)
+        Text(stringResource(R.string.handbook_angled_planar_tv_diagram_caption))
+        Text(stringResource(R.string.handbook_angled_planar_tv_panels))
+        Text(stringResource(R.string.handbook_angled_planar_tv_angles))
+        Text(stringResource(R.string.handbook_angled_planar_tv_results))
+        Text(stringResource(R.string.handbook_angled_planar_tv_feed))
     }
     HandbookSection(R.string.handbook_assembly) {
         Text("1. " + stringResource(R.string.handbook_angled_planar_step_one))
@@ -6140,6 +14459,26 @@ private fun RhombicHandbookDetails() {
         Text(stringResource(R.string.handbook_rhombic_limits))
         Text(stringResource(R.string.handbook_rhombic_practical))
     }
+    OpenRhombicHandbookDetails()
+}
+
+@Composable
+private fun OpenRhombicHandbookDetails() {
+    HandbookSection(R.string.handbook_open_rhombic_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_open_rhombic_illustration,
+            R.string.handbook_open_rhombic_description,
+            R.string.handbook_open_rhombic_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_open_rhombic_layout, tint = false)
+        Text(stringResource(R.string.handbook_open_rhombic_layout))
+        HandbookVectorDiagram(R.drawable.handbook_open_rhombic_comparison, tint = false)
+        Text(stringResource(R.string.handbook_open_rhombic_comparison))
+        Text(stringResource(R.string.handbook_open_rhombic_feed))
+        Text(stringResource(R.string.handbook_open_rhombic_dimensions))
+        Text(stringResource(R.string.handbook_open_rhombic_impedance))
+        Text(stringResource(R.string.handbook_open_rhombic_pattern))
+    }
 }
 
 @Composable
@@ -6210,6 +14549,20 @@ private fun LpdaHandbookDetails() {
         Text(stringResource(R.string.handbook_lpda_example))
         Text(stringResource(R.string.handbook_lpda_active_region))
     }
+    HandbookSection(R.string.handbook_lpda_tv_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_lpda_tv_illustration,
+            R.string.handbook_lpda_tv_artwork_description,
+            R.string.handbook_lpda_tv_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_lpda_tv_layout, tint = false)
+        Text(stringResource(R.string.handbook_lpda_tv_diagram_caption))
+        Text(stringResource(R.string.handbook_lpda_tv_booms))
+        Text(stringResource(R.string.handbook_lpda_tv_positions))
+        Text(stringResource(R.string.handbook_lpda_tv_lengths))
+        Text(stringResource(R.string.handbook_lpda_tv_feed))
+        Text(stringResource(R.string.handbook_lpda_tv_results))
+    }
     HandbookSection(R.string.handbook_pattern) {
         HandbookVectorDiagram(R.drawable.handbook_lpda_pattern)
         Text(stringResource(R.string.handbook_lpda_pattern))
@@ -6226,12 +14579,16 @@ private fun LpdaHandbookDetails() {
 }
 
 @Composable
-private fun HandbookVectorDiagram(drawable: Int) {
+private fun HandbookVectorDiagram(
+    drawable: Int,
+    tint: Boolean = true,
+    aspectRatio: Float = 320f / 110f,
+) {
     Image(
         painterResource(drawable),
         contentDescription = null,
-        modifier = Modifier.fillMaxWidth().aspectRatio(320f / 110f),
-        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+        modifier = Modifier.fillMaxWidth().aspectRatio(aspectRatio),
+        colorFilter = if (tint) ColorFilter.tint(MaterialTheme.colorScheme.primary) else null,
     )
 }
 
@@ -6364,6 +14721,19 @@ private fun FoldedHandbookDetails() {
     HandbookSection(R.string.handbook_pattern) {
         HandbookBidirectionalPattern()
         Text(stringResource(R.string.handbook_folded_pattern))
+    }
+    HandbookSection(R.string.handbook_folded_fm_title) {
+        HandbookSectionArtwork(
+            R.drawable.handbook_folded_fm_illustration,
+            R.string.handbook_folded_fm_artwork_description,
+            R.string.handbook_folded_fm_title,
+        )
+        HandbookVectorDiagram(R.drawable.handbook_folded_fm_layout)
+        Text(stringResource(R.string.handbook_folded_fm_diagram_caption))
+        Text(stringResource(R.string.handbook_folded_fm_use))
+        Text(stringResource(R.string.handbook_folded_fm_dimensions))
+        Text(stringResource(R.string.handbook_folded_fm_feed))
+        Text(stringResource(R.string.handbook_folded_fm_reception))
     }
     HandbookSection(R.string.handbook_assembly) {
         Text("1. " + stringResource(R.string.handbook_folded_step_one))
@@ -6679,8 +15049,8 @@ private fun VerticalAzimuthPattern() {
 }
 
 @Composable
-private fun HandbookSection(title: Int, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun HandbookSection(title: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         content()
     }

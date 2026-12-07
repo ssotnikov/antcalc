@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_loran_a_trailing_wire_title">Airborne LORAN‑A trailing-wire antenna</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_search">LORAN-A Loran A aircraft trailing wire antenna reel RL-42 fairlead 1850 1950 MF</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_summary">A weighted wire paid out from an onboard reel</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_illustration_description">Partial fuselage cutaway showing the reel, the wire passing through the skin fairlead, and the weight outside.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_intro">The receiving element is a flexible wire paid out from a reel through an airframe fairlead. An end weight helped draw the wire aft and downward in the slipstream. The receiver took the signal between the wire and the airframe.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_scenarios">Early airborne LORAN‑A receivers served long-range navigation. The receiver measured the difference in arrival times of pulses from a pair of ground stations, allowing the navigator to determine a line of position.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_frequencies">Historical LORAN‑A channels occupied the 1.75–1.95 MHz range. Example frequencies for this antenna are 1.85 and 1.95 MHz.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_advantages">A reel let the aircraft carry and deploy a wire tens of metres long. On some aircraft a switch shared the trailing antenna between the navigation receiver and communications equipment.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_drawbacks">The wire had to be retracted before landing. Its inclination and the airframe affected reception of vertically polarised signals. Early installations shielded the feed from the reel to reduce onboard interference.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_pages">Volume 2, § 35.3.3, p. 342, LORAN‑A subsection, for frequencies and the separate rod design</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_wikipedia">Wikipedia, “LORAN”, system principle and history</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_mit">J. A. Pierce, A. A. McKenzie and R. H. Woodward, Loran: Long Range Navigation, § 10‑6, airborne receiving antennas</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_receiver_manual">AN 16‑30APN4‑3, Fig. 4‑3, trailing wire and airborne receiver</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_reel_manual">RL‑41 and RL‑42 reel manual, Fig. 7, installation drawing</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_installation_photo">B‑24D radio service manual, Fig. 49, photograph of the reel in a communications installation</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_caption">Illustrative cutaway of the reel assembly. The wire is shown partially deployed.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_geometry">The receiver input and reel are shown inside the aircraft, at left. The wire passes from the reel through the skin fairlead to a weight on its outer end.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_feed">A shielded lead connected the reel to the receiver input. On aircraft with a shared antenna, a switch selected the equipment. The deployed length and the position relative to the airframe affected input characteristics.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_formula">At 1.85 MHz the free-space wavelength is about 162 m and a quarter wavelength is about 40.5 m.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_example">An early reference on the system gives about 36.6 m of deployed wire and also reports reception with considerably shorter lengths.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_one">Locate the receiver, reel and skin fairlead in the assembly drawing.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_two">Distinguish the shielded inner feed from the deployed wire outside.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_three">Compare deployed length and reception frequency for the documented installation.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_limits">The length in the early reference applies to its example. Sensitivity and reception pattern depended on the aircraft, wire attitude and receiver input.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_practical">Fixed receiving elements were also used with the same system, including the mesh inside the dielectric DC‑6B fin cap.</string>
+</resources>

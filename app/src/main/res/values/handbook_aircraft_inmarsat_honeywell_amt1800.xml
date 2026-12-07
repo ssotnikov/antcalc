@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_title">Honeywell AMT‑1800 airborne Inmarsat phased-array antenna</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_search">honeywell amt 1800 amt1800 inmarsat alphasat aspire 200 arinc 781 satcom iga swiftbroadband phased array airborne satellite</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_summary">Compact L-band antenna with intermediate gain</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_illustration_description">The low, light-colored AMT‑1800 radome with two transverse strips is mounted along the top of the fuselage.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_intro">The AMT‑1800 is a compact intermediate-gain phased array for airborne Inmarsat communications. The array and beam-steering electronics are under a low-profile radome. Adjusting signal phase across the elements keeps the beam pointed at the selected satellite as the aircraft moves.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_scenarios">Two-way voice and data over Inmarsat SwiftBroadband Class 7 with compatible avionics such as Aspire 200. The extended L-band supports Alphasat operation.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_frequencies">The antenna data sheet lists 1518–1559 MHz for reception and 1626.5–1675 MHz for transmission. Operating channels depend on the satellite, terminal and service.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_advantages">A radome about 5 cm high suits longitudinal installation on top of the fuselage. The manufacturer specifies array performance at low look angles.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_drawbacks">The tail and other airframe structures may block the beam. Beam steering requires power, aircraft position and attitude data, and an RF link to the avionics.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_pages">Volume 2, § 35.3.3, p. 341, overview of airborne antenna radiation patterns for satellite communications.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_wikipedia">Wikipedia, “Phased array”: electronic steering principle</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_drawing">Honeywell, Aspire 200, Figure 3‑6: AMT‑1800 housing and connectors</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_brochure">Honeywell, Aspire 200: specifications and SATCOM system architecture</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_datasheet">Honeywell, AMT‑1800 data sheet: operating bands and connections</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_honeywell_photo">Honeywell, Aspire 200, p. 5: AMT‑1800 product photograph</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_caption">Illustrative top mounting of the AMT‑1800. The connectors are beneath the housing.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_geometry">The top view shows the housing outline and two transverse lightning-diverter strips. The side view below shows the connections schematically passing beneath the mounting surface. Arrows mark two possible electronic steering directions.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_feed">The RF cable connects to a TNC jack. A separate multipin connector carries power and digital control. In Aspire 200, the separate IPLD RF unit links the antenna to the HDU‑200 data unit.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_formula">The Aspire 200 installation manual gives a housing of about 465 × 193 × 50 mm. The mounting adapter depends on the airframe.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_example">Free-space wavelength is about 195 mm at the center of the specified receive band and 182 mm at the center of the transmit band.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_step_one">Compare the longitudinal radome orientation with the fuselage centerline.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_step_two">Identify the separate RF and power/control connections.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_step_three">Identify where the tail and other projecting structures could block the satellite.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_limits">The installed pattern depends on the steering angle, radome, mounting adapter and airframe blockage. Installation dimensions and available channels depend on the specific avionics and aircraft documentation.</string>
+    <string name="handbook_aircraft_inmarsat_honeywell_amt1800_practical">During a bank, the direction to the geostationary satellite changes relative to the aircraft. Attitude data let the controller correct beam pointing while the housing remains fixed.</string>
+</resources>

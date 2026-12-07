@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_adcock_h_direction_finder_title">H-Adcock direction-finding antenna</string>
+    <string name="handbook_adcock_h_direction_finder_search">Adcock H-Adcock direction finding marine mast balanced vertical dipole differential pair</string>
+    <string name="handbook_adcock_h_direction_finder_summary">Four vertical dipoles in two differential pairs</string>
+    <string name="handbook_adcock_h_direction_finder_illustration_description">Four vertical dipoles at the ends of two perpendicular arms on a vessel mast.</string>
+    <string name="handbook_adcock_h_direction_finder_intro">Four identical vertical dipoles surround a common support. Signals from opposite dipoles are subtracted. The second differential pair is oriented 90° from the first. The direction finder derives the arrival bearing from the two outputs.</string>
+    <string name="handbook_adcock_h_direction_finder_scenarios">Shipboard and shore-based bearing measurements on vertically polarized beacons and other transmitters. A shipboard array commonly has one axis fore-and-aft and the other athwartships.</string>
+    <string name="handbook_adcock_h_direction_finder_frequencies">VHF and UHF, depending on design. The book gives 225–400 MHz as an H-Adcock example. RDF Products specifies 108–520 MHz for its DFA-1333B1 receiving antenna assembly.</string>
+    <string name="handbook_adcock_h_direction_finder_advantages">Vertical elements and balanced feed lines reduce response to the horizontal field component. The two pairs provide independent channels for bearing estimation.</string>
+    <string name="handbook_adcock_h_direction_finder_drawbacks">Amplitude or phase imbalance shifts the indicated bearing. Nearby metal structures change the response. Excessive element separation complicates the directional pattern.</string>
+    <string name="handbook_adcock_h_direction_finder_pages">Volume 2, § 35.2, p. 338, antenna with opposite-phase dipoles</string>
+    <string name="handbook_adcock_h_direction_finder_wikipedia">Wikipedia, “Adcock antenna”, differential pairs and history</string>
+    <string name="handbook_adcock_h_direction_finder_patent">Patent US4636796A, Fig. 6, shipboard frame with four dipoles</string>
+    <string name="handbook_adcock_h_direction_finder_an006">RDF Products AN-006, Fig. 6, photograph of a mast-mounted H-Adcock</string>
+    <string name="handbook_adcock_h_direction_finder_rdf">RDF Products DFA-1333B1, photographs and specifications</string>
+    <string name="handbook_adcock_h_direction_finder_caption">A mast-mounted design is shown. Each of the four dipoles has an upper and a lower arm separated at its mounting point.</string>
+    <string name="handbook_adcock_h_direction_finder_geometry">Left: top view. Four points define two orthogonal pairs, each combining opposite elements. Right: mast assembly with a feed gap between the arms of each dipole. Geometry is schematic.</string>
+    <string name="handbook_adcock_h_direction_finder_feed">Each dipole feeds the combining unit, which produces one difference signal per axis. The classic arrangement uses a separate sense signal to distinguish opposite bearings. Some systems derive it from a sum of the element signals.</string>
+    <string name="handbook_adcock_h_direction_finder_formula">Free-space wavelength at 400 MHz is about 0.75 m. One quarter wavelength is about 0.187 m. This is a reference for the separation between opposite elements of one pair.</string>
+    <string name="handbook_adcock_h_direction_finder_example">Dipole length and pair separation depend on the band and receiver design. Marine patent US4636796A prefers pair separation no greater than a quarter wavelength. Other designs follow their own documentation.</string>
+    <string name="handbook_adcock_h_direction_finder_step_one">Align the frame fore-and-aft and athwartships. Check mount symmetry and equal height for all four dipoles.</string>
+    <string name="handbook_adcock_h_direction_finder_step_two">Check polarity and balance of the two difference channels. Verify their reference orientation on the vessel.</string>
+    <string name="handbook_adcock_h_direction_finder_step_three">Check bearings against known transmitters and determine installation corrections.</string>
+    <string name="handbook_adcock_h_direction_finder_limits">The drawing shows the H-Adcock dipole version. Bearing accuracy depends on the receiver, array symmetry and installation effects.</string>
+    <string name="handbook_adcock_h_direction_finder_practical">An H-Adcock can be mounted on a separate mast. The U-Adcock version uses vertical monopoles and has ground-plane requirements determined by its design.</string>
+</resources>

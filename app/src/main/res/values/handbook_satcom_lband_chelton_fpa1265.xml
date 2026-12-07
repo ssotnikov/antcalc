@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_lband_chelton_fpa1265_title">Chelton FPA14‑1265 directional satellite panel</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_search">chelton cobham fpa14 1265 fpa14-1590l/1265 satellite panel lhcp tripod</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_summary">Square L-band panel with one rear port</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_illustration_description">Rear view of the square Chelton FPA14‑1265 panel on an adjustable bracket and tripod, with one cable connected below the bracket.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_intro">The Chelton FPA14‑1590L/1265 is a thin directional L-band satellite panel with left-hand circular polarization. The rear has four mounting studs and one N female port below the bracket attachment.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_scenarios">Use with compatible satellite communications equipment at a field or fixed site. The manufacturer shows two installations using the adjustable bracket: on a tripod or a wall mount.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_frequencies">The band is 1525–1660.5 MHz with left-hand circular polarization. Check operating frequencies, polarization and the terminal’s requirements before connecting.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_advantages">Rated peak gain is 14 dBic and front-to-back ratio exceeds 30 dB. The thin square housing weighs about 1 kg, and the adjustable bracket lets the installer lock azimuth and elevation.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_drawbacks">A beamwidth of about 27° in both planes calls for aiming and a stable mount. The satellite must remain in line of sight. Account for wind load on the panel at an exposed site.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_wikipedia">Wikipedia, “Directional antenna”: directional radiation overview</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_product">Chelton GA 1265: specifications, patterns and mounting drawing</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_install">Chelton: fixed ground satellite antennas</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_beam_datasheet">Chelton catalogue, p. 42: panel photograph and specifications</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_caption">Field installation on the 066A tripod with the 056A bracket. The mounting hardware and single communications lead are visible from the rear.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_geometry">The rear view at left shows the rectangular pattern of four studs and a single port lower on the centerline. The side view shows the tilt on the adjustable bracket. The arrow marks the beam axis.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_feed">The panel has one rear N female port. The drawing also shows the 8 m EA5798 cable with N and SMB plugs. Choose the lead to match the equipment connectors and permitted loss at the operating frequencies.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_formula">The panel is 380 × 380 mm, 10.2 mm thick and about 1 kg. Four M6 × 13 studs lie on a 65 × 133 mm pattern.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_example">VSWR is 1.5:1, power rating is 10 W and rated beamwidth is about 27° × 27°.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_one">Set the bracket on a stable tripod or wall mount with a clear view toward the satellite.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_two">Connect the feeder to the N port and restrain the cable at the support, allowing enough slack for tilt adjustment.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_step_three">Set azimuth and elevation, peak the signal using the terminal and lock the pivots.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_limits">The 056A bracket is shown with the 066A tripod and 058A wall mount. Verify supplied hardware, mounting method and allowable wind load against the documentation for the chosen support.</string>
+    <string name="handbook_satcom_lband_chelton_fpa1265_practical">Recheck signal level after tightening. Restrain the cable so it does not pull on the lower port when adjusting elevation.</string>
+</resources>

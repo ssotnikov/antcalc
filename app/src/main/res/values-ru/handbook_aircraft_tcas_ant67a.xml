@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_tcas_ant67a_title">Направленная антенна TCAS II Honeywell ANT‑67A</string>
+    <string name="handbook_aircraft_tcas_ant67a_search">tcas ткас acas акас honeywell ant 67a ант 67а 1030 1090 антенна предупреждения столкновений фазированная решетка</string>
+    <string name="handbook_aircraft_tcas_ant67a_summary">Четыре излучателя под низкопрофильным обтекателем</string>
+    <string name="handbook_aircraft_tcas_ant67a_illustration_description">Низкопрофильная антенна ANT‑67A расположена на верхней стороне передней части фюзеляжа.</string>
+    <string name="handbook_aircraft_tcas_ant67a_intro">ANT‑67A — пассивная решетка системы предупреждения столкновений TCAS II. Под низким каплевидным обтекателем по периметру расположены четыре монополя с емкостной нагрузкой на концах. Процессор меняет фазу сигнала в каждом канале и направляет луч без поворота корпуса. На приеме он определяет направление прихода ответа по фазовым соотношениям между каналами.</string>
+    <string name="handbook_aircraft_tcas_ant67a_scenarios">Обнаружение самолетов с ответчиками, оценка их направления и сопровождение воздушного движения вокруг борта. Процессор TCAS II использует данные наблюдения, чтобы предупредить экипаж о сближении и при необходимости выдать рекомендацию по вертикальному маневру.</string>
+    <string name="handbook_aircraft_tcas_ant67a_frequencies">Антенна передает запросы TCAS на 1030 МГц и принимает ответы бортовых ответчиков на 1090 МГц. Поляризация ANT‑67A вертикальная.</string>
+    <string name="handbook_aircraft_tcas_ant67a_advantages">Выбор направления выполняется электронно. Запросы можно направлять по отдельным азимутальным секторам, что помогает уменьшать наложение ответов.</string>
+    <string name="handbook_aircraft_tcas_ant67a_drawbacks">Различия фазовых задержек в коаксиальных линиях влияют на диаграмму и точность оценки направления. Обшивка и соседние антенны также влияют на характеристики установленной системы.</string>
+    <string name="handbook_aircraft_tcas_ant67a_pages">Том 2, § 35.3.1, с. 340, подраздел «Опознавание», для контекста SSR и пары частот 1030 и 1090 МГц</string>
+    <string name="handbook_aircraft_tcas_ant67a_wikipedia">Википедия, «Traffic collision avoidance system», назначение и устройство TCAS</string>
+    <string name="handbook_aircraft_tcas_ant67a_honeywell_install">Honeywell, CAS 67A TCAS II System Installation Manual, табл. 9–10 и описание решетки</string>
+    <string name="handbook_aircraft_tcas_ant67a_honeywell_guide">Honeywell, TCAS II Pilot’s Guide, изображение корпуса ANT‑67A</string>
+    <string name="handbook_aircraft_tcas_ant67a_faa_guide">FAA, Introduction to TCAS II Version 7.1, схема системы и работа верхней и нижней антенн</string>
+    <string name="handbook_aircraft_tcas_ant67a_collins_stc">Collins Aerospace, STC ST03269AT, пример верхнего размещения и обозначения элементов системы</string>
+    <string name="handbook_aircraft_tcas_ant67a_caption">Условный вид верхней установки ANT‑67A. Четыре излучателя скрыты под обтекателем, линии к процессору проходят внутри фюзеляжа.</string>
+    <string name="handbook_aircraft_tcas_ant67a_geometry">Верхний вид условно показывает четыре излучателя под обтекателем. Стрелка указывает продольную ось самолета. Ниже показаны четыре отдельные линии к процессору TCAS. Размеры и взаимное положение излучателей приведены условно.</string>
+    <string name="handbook_aircraft_tcas_ant67a_feed">К процессору идут четыре отдельные коаксиальные линии. Те же линии служат для передачи и приема. Относительные фазы на передаче формируют диаграмму, а на приеме несут информацию о направлении прихода сигнала.</string>
+    <string name="handbook_aircraft_tcas_ant67a_formula">Длина волны в свободном пространстве около 291 мм на 1030 МГц и 275 мм на 1090 МГц. Электрические размеры излучателей зависят и от емкостной нагрузки.</string>
+    <string name="handbook_aircraft_tcas_ant67a_example">Процессор формирует четыре положения луча с шагом 90° по азимуту. Шаг задает разницу между соседними направлениями, а ширина каждого луча зависит от диаграммы решетки.</string>
+    <string name="handbook_aircraft_tcas_ant67a_step_one">На схеме отличите верхнюю направленную антенну TCAS от нижней антенны системы.</string>
+    <string name="handbook_aircraft_tcas_ant67a_step_two">Проследите, как четыре канала соединяют излучатели с процессором.</string>
+    <string name="handbook_aircraft_tcas_ant67a_step_three">Сопоставьте частоту запроса с передающим трактом TCAS, а частоту ответа — с приемным.</string>
+    <string name="handbook_aircraft_tcas_ant67a_limits">Внешний вид относится к ANT‑67A. У TCAS II нижняя антенна может быть направленной или ненаправленной в зависимости от конфигурации самолета.</string>
+    <string name="handbook_aircraft_tcas_ant67a_practical">В раздельной установке TCAS II и ответчик Mode S имеют собственные антенные тракты. В интегрированных системах они могут использовать общие антенны.</string>
+</resources>

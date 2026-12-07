@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst703_title">Панельная патч-антенна Iridium и GPS Beam RST703</string>
+    <string name="handbook_satcom_iridium_beam_rst703_search">beam rst703 rst 703 иридиум iridium gps патч панельная врезная iriditrak</string>
+    <string name="handbook_satcom_iridium_beam_rst703_summary">Компактная антенна с четырьмя винтами и разъемами под панелью</string>
+    <string name="handbook_satcom_iridium_beam_rst703_illustration_description">Белый прямоугольный обтекатель Beam RST703 на крышке шкафа телеметрии, видны четыре винта крепления.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_intro">Beam RST703 объединяет пассивную патч-антенну для двусторонней связи Iridium и активную приемную антенну GPS L1. Низкий прямоугольный корпус с закругленными углами притягивается четырьмя винтами к монтажной панели. Два разъема находятся снизу и при сквозном монтаже защищены панелью.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_scenarios">Мониторинг транспорта и оборудования через совместимый трекер Iridium с приемом GPS. В монтажной документации показаны наземный транспорт, судно и железнодорожное оборудование. Антенне нужен открытый обзор неба, а монтажнику — доступ к обратной стороне панели.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_frequencies">В паспорте Beam указаны 1621 ± 5 МГц для Iridium и 1575 ± 5 МГц для GPS. Номинальная частота GPS L1 — 1575,42 МГц. Для обоих трактов заявлена правая круговая поляризация.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_advantages">Корпус высотой около 20 мм удобно размещать на крышке или верхней панели. Внешних петель фидера при сквозном монтаже нет, а отдельные разъемы позволяют независимо подключить связь и навигацию.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_drawbacks">Постоянный монтаж требует подготовленной панели, отверстий под винты и места для соединений изнутри. Фидеры подбирают отдельно, а длинная пассивная линия Iridium увеличивает потери.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_wikipedia">Википедия, «Patch antenna»: принцип патч-антенны</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_product">Beam Communications, RST703: характеристики и сведения о модели</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_install">Beam Communications, RST701/703: монтаж, виды корпуса и разъемы</string>
+    <string name="handbook_satcom_iridium_beam_rst703_beam_datasheet">Beam Communications, руководство IridiTRAK, с. 2: фотография RST703</string>
+    <string name="handbook_satcom_iridium_beam_rst703_caption">Пример установки на крышке шкафа телеметрии. Оба разъема и кабели находятся под монтажной панелью.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_geometry">Слева вид сверху с четырьмя отверстиями для винтов. Справа разрез по панели с двумя нижними разъемами и кабелями. Крупный разъем TNC относится к Iridium, SMA — к GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_feed">Iridium подключается через гнездо TNC, GPS — через гнездо SMA. Оба тракта рассчитаны на 50 Ом. Паспорт указывает для усилителя GPS напряжение 3 В, ток 35 мА и усиление 26 дБ. Тракт Iridium пассивный.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_formula">Габариты 87,38 × 55,63 × 19,56 мм, масса около 127 г. Схема Beam показывает четыре крепежные точки. Их расположение переносите с монтажного шаблона или корпуса.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_example">Свободная длина волны около 185 мм на 1621 МГц и 190 мм на GPS L1.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_one">Выберите верхнюю панель с обзором неба и достаточным местом под разъемы и изгибы кабелей.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_two">Подготовьте сквозной проход под разъемы и четыре точки крепления. Посадите корпус на панель и закрепите винтами.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_step_three">Подключите фидеры снизу, закрепите их с разгрузкой от натяжения и проверьте отдельно связь Iridium и прием GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_limits">Beam сняла RST703 с производства. При подборе кабелей учитывайте их потери на рабочих частотах и допустимое питание GPS со стороны терминала.</string>
+    <string name="handbook_satcom_iridium_beam_rst703_practical">Перед сверлением проверьте глубину обоих разъемов вместе с ответными штекерами. Сохраните доступ к соединениям для обслуживания и герметизацию панели после монтажа.</string>
+</resources>

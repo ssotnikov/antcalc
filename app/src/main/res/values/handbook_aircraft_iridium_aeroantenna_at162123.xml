@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_title">AeroAntenna AT1621‑23 dual airborne Iridium antenna</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_search">aeroantenna at 1621 23 at162123 iridium dual patch airborne collins irt 2110 2120 satcom rhcp</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_summary">Two Iridium patch radiators in one low-profile housing</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_illustration_description">The low white AT1621‑23 housing with four recessed mounting points atop the fuselage.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_intro">The AT1621‑23 is an airborne Iridium antenna with two patch radiators under one low-profile radome. Each path has its own coaxial connector. Both paths operate in the same satellite band with right-hand circular polarization.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_scenarios">Two-way voice and data over Iridium in a compatible avionics configuration. For example, the AT1621‑23 is listed in a Collins IRT 2110/2120 installation package.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_frequencies">The antenna covers 1616–1626.5 MHz. Transmit frequencies for a particular terminal depend on its approved configuration.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_advantages">The common radome houses two RF paths in a single external assembly. Right-hand circular polarization matches the Iridium link.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_drawbacks">Both RF paths share the sky visibility of one installation point. The tail and other airframe structures may block part of the sky. The installation requires two coaxial lines.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_pages">Volume 2, § 35.3.3, p. 341, overview of airborne antenna radiation patterns for satellite communications.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_wikipedia">Wikipedia, “Patch antenna”: planar radiator construction</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_fcc">FCC, airborne terminal authorization: AT1621‑23 Dual Patch</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_asg">Avionics Support Group, Collins IRT 2110/2120 package: installation example</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_gps_world">GPS World, Antenna Survey 2017: AT1621‑23 dimensions and specifications</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_sea">Southeast Aerospace, AT1621‑23: band, polarization and connectors</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_photo">BAS Part Sales, AT1621‑23: housing photographs</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_caption">Illustrative top mounting of the AT1621‑23. Both coaxial connections are beneath the housing.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_geometry">The top view shows the shared housing and four mounting points. Two rectangles represent the radiators schematically. Separate coaxial connections are shown below. Internal placement is schematic.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_feed">The two TNC jacks connect over separate 50-ohm coaxial lines. The listed VSWR is up to 1.8. The avionics installation documentation defines how each path is used.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_formula">Reference housing dimensions are about 199 × 101 × 22 mm. Mass is about 0.50 kg.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_example">The free-space wavelength near band center is about 185 mm. The housing dimensions include both radiators, the radome and the mounting points.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_one">Identify the shared housing and four mounting points in the product photograph.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_two">Trace the two lines from the antenna jacks to the avionics ports.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_three">When assessing installation, consider sky visibility and the loss of each coaxial line.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_limits">The installed pattern depends on placement. Whether the paths can operate in parallel and their required isolation depend on the compatible avionics.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_practical">The two connectors serve two paths in the same band, so separate lines can lead to one external assembly. Allowable loss is assessed separately for each line.</string>
+</resources>

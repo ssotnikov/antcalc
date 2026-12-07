@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_title">AA2TX parasitic Lindenblad antenna for 70 cm</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_search">lindenblad aa2tx paralindy 70 cm 436 mhz amateur satellite circular polarization</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_summary">One driven dipole and four tilted passive rods</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_illustration_description">AA2TX antenna on a vertical support with the tubular dipole in the middle and four tilted rods on short holders.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_intro">Anthony Monteiro’s AA2TX design feeds one vertical tubular dipole. Four insulating holders position aluminium rods around it. Each rod is tangential to the circle, tilted 30° from horizontal, and excited by coupling to the dipole. The driven and parasitic fields combine to produce circular polarization in the intended directions.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_scenarios">Portable or fixed 70 cm amateur low Earth orbit satellite operation. The antenna favours low elevation angles and covers all azimuths without a rotator.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_frequencies">The design targets the satellite segment of the 70 cm band. The published radiation pattern was modelled at 436 MHz. Select the receive or transmit frequency for the intended satellite.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_advantages">One feeder and one feed point simplify construction compared with the traditional Lindenblad. The lower dipole sleeve and its coax suppress outside shield current. AA2TX measured a good match in the satellite segment.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_drawbacks">Response weakens near zenith. Polarization and matching depend on rod tilt and length, polarizer placement and the coax inside the sleeve. Height and ground conditions affect the elevation pattern.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_pages">Volume 2, § 35.2, pp. 337–339: satellite antenna background. See the AA2TX paper for the design and dimensions.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_wikipedia">Wikipedia, “Circular polarization”</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_product">AA2TX, AMSAT Symposium 2007: paper and installation photograph</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_install">AA2TX: polarizer and completed antenna, figures 8 and 9</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_beam_datasheet">AA2TX: 436 MHz pattern and VSWR measurement conditions</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_caption">Portable installation of the 2007 AA2TX design. One vertical dipole is fed with coax and four tilted elements form the passive polarizer.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_geometry">Left: top projection of four tangential rods, with dots marking their holders. Projected crossings are not electrical connections. Right: side view showing the tilt and vertical dipole. When facing the hub from each holder, its left rod tip is higher for the AA2TX right-hand circular configuration.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_feed">The coax centre conductor connects to the upper tube and its braid to the lower tube. The coax runs inside the lower section. The original uses RG‑188A/U, whose size and dielectric affect the resonator’s electrical length.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_formula">The AA2TX cut list gives about 125 mm for the upper tube and 149 mm for the lower tube, each with a 19 mm outside diameter. The gap between tubes is about 6.4 mm.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_example">The four parasitic rods are about 295 mm long by 3.2 mm in diameter. Their midpoints sit at a radius of about 103 mm and the tilt is 30°.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_one">Assemble the tubular dipole with its insulating insert. Connect the centre conductor and braid to their respective tubes and protect the connections from moisture.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_two">Fit four holders 90° apart on the insulating hub. Check the rod tilt, their common radius and the clearances. Secure the polarizer at the height specified by AA2TX.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_step_three">Connect and secure the feeder along the support, then check VSWR at the working frequency in the final installation.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_limits">The parameters apply to the improved 2007 sleeve-dipole version. Changing the coax inside the lower arm can degrade matching and alter the pattern.</string>
+    <string name="handbook_satcom_amateur_aa2tx_lindenblad_70cm_practical">Low VSWR confirms matching. Check circular polarization and response at different elevation angles separately, for example against an antenna of known polarization.</string>
+</resources>

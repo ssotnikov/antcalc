@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_inmarsat_beam_isd710_title">Активная морская антенна Inmarsat и GPS Beam ISD710</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_search">beam isd710 isd 710 инмарсат inmarsat gsps isatdock oceana gps морская судовая активная мачтовая аэроантенна at1595-82</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_summary">Круговая по азимуту антенна Inmarsat GSPS с трактом GPS L1</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_illustration_description">Вертикальный белый обтекатель Beam ISD710 на черном основании и трубчатой судовой стойке.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_intro">Beam ISD710 — активная антенна для приема и передачи Inmarsat GSPS с отдельным приемным трактом GPS L1. Корпус устанавливают вертикально. Антенна рассчитана на круговой обзор по азимуту, поэтому смена курса судна сама по себе не требует перенаведения кронштейна.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_scenarios">Спутниковая связь на судне с совместимой док-станцией Beam IsatDock или терминалом Oceana. Производитель также предусматривает стационарное наземное и подвижное применение с подходящим креплением.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_frequencies">Основные полосы Inmarsat: прием 1525–1559 МГц, передача 1626,5–1660,5 МГц. В карточке производителя указаны расширения 1518–1525 МГц на приеме и 1668–1675 МГц на передаче. Центр тракта GPS L1 — 1575,42 МГц. Доступные полосы зависят от исполнения комплекта и терминала.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_advantages">Круговой обзор по азимуту удобен на подвижной платформе. Кронштейн закрывает разъемы, а полая стойка защищает оба кабеля. Тракт GPS выведен отдельным портом.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_drawbacks">Надстройки, мачты и рельеф могут затенять нужный сектор. Для активной антенны требуются совместимый терминал и сертифицированный Beam комплект активных антенных кабелей.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения судовых антенн и приема GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_wikipedia">Википедия, «Omnidirectional antenna»: круговая диаграмма по азимуту</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_beam_product">Beam Communications, ISD710: фотографии, полосы и характеристики</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_beam_install">Beam Communications, инструкция ISD710, с. 2: стойка, втулка и два кабеля</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_beam_datasheet">Beam Communications, руководство IsatDock2 MARINE, с. 17: подключение ISAT и GPS</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_caption">Пример установки на судовой стойке. Кабели ISAT и GPS проходят внутри трубы, соединения закрыты основанием.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_geometry">Схема показывает вертикальный корпус, крепежную втулку и трубчатую стойку. Две тонкие линии обозначают отдельные кабели ISAT и GPS, проложенные внутри трубы к разъемам на нижней стороне антенны.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_feed">На основании корпуса два гнезда SMA: ISAT для связи Inmarsat и GPS для навигационного приема. Номинальное сопротивление трактов — 50 Ом. Руководство приводит для исполнения AT1595‑82 усилители приема и передачи Inmarsat и активный тракт GPS. Схему подачи питания и кабельный комплект сверяют по руководству терминала.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_formula">По карточке Beam корпус имеет высоту около 207 мм, диаметр около 142 мм и массу около 0,87 кг. Рекомендованный диаметр стойки на странице изделия — 25,4 мм, диаметр кронштейна указан отдельно.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_example">Свободная длина волны в центрах основных полос Inmarsat составляет около 194 мм на приеме и 182 мм на передаче. На GPS L1 она около 190 мм.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_step_one">Выберите место с обзором неба и установите стойку вертикально.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_step_two">Проложите оба кабеля через стойку и подключите их по маркировке ISAT и GPS.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_step_three">Закрепите втулку на стойке и антенну на втулке, затем проверьте связь и прием GPS на терминале.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_limits">Круговой обзор по азимуту зависит от затенения судовыми конструкциями и условий приема. В руководстве отдельно указаны требования к выбору материалов опоры и защите соединений от влаги и коррозии.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd710_practical">Два кабеля внешне могут быть похожи. Подпишите оба конца каждой линии до прокладки, чтобы сохранить соответствие портам при подключении терминала.</string>
+</resources>

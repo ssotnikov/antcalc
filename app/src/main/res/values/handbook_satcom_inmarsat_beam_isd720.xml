@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_inmarsat_beam_isd720_title">Beam ISD720 active vehicle antenna for Inmarsat and GPS</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_search">beam isd720 isd 720 inmarsat gsps isatdock oceana gps vehicle transport bolt mount aeroantenna at1595-83</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_summary">Low-profile bolt-mount antenna for Inmarsat GSPS and GPS L1</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_illustration_description">White dome with a black finned base on a vehicle roof.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_intro">The Beam ISD720 is a compact active antenna for Inmarsat GSPS transmission and reception with a separate GPS L1 receive path. A white dome covers the radiating element and sits above a black finned base. In a through-roof installation, the threaded sleeve secures the antenna and carries both cables into the vehicle.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_scenarios">Vehicle communications with a compatible Beam IsatDock or Oceana terminal. Fixed installation is also possible on a suitable surface with a clear view of the sky.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_frequencies">The main Inmarsat bands are 1525–1559 MHz for reception and 1626.5–1660.5 MHz for transmission. GPS L1 is centered at 1575.42 MHz. The datasheet lists extensions of 1518–1525 MHz for receive and 1668–1675 MHz for transmit. Availability depends on equipment and service.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_advantages">Omnidirectional azimuth coverage lets the vehicle change direction without manual aiming. The low housing takes little space above the roof, the through-hole protects the cables, and GPS has its own port.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_drawbacks">The illustrated installation requires a roof opening and access to the underside. Nearby structures and equipment can obstruct the sky. A Beam-certified active antenna cable kit is required.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_pages">Volume 2, § 35.2, pp. 337–339: general background on satellite antenna placement and GPS reception.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_wikipedia">Wikipedia, “Inmarsat”: satellite service overview</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_product">Beam Communications, ISD720: photographs and specifications</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_install">Beam Communications, ISD720 installation guide, p. 2: through-roof mounting and cables</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_beam_datasheet">Beam Communications, ISD720 datasheet: bands, connectors and dimensions</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_caption">Example of a roof installation. Both cables pass through the mount into the vehicle.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_geometry">The sectional sketch shows the housing, mounting sleeve and fastener below the roof. Two lines inside the sleeve represent the Inmarsat and GPS coaxial cables.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_feed">Two SMA jacks beneath the housing serve Inmarsat (ISAT) and navigation reception (GPS). Nominal RF impedance is 50 ohms. The manufacturer lists Inmarsat receive and transmit amplifiers and a separate GPS amplifier for the AT1595‑83 configuration.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_formula">The housing measures 146 × 146 × 75 mm and weighs about 0.87 kg. The instructions specify a 42 mm hole for the through-roof mount.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_example">Free-space wavelength is about 194 mm at the center of the main Inmarsat receive band, 182 mm at the transmit center and 190 mm at GPS L1.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_one">Choose a position with a clear sky view, check access below the roof and prepare the opening as specified in the installation guide.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_two">Route both cables through the mount, fit the O-ring and connect the cables to the ISAT and GPS jacks.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_step_three">Seat the antenna on the roof, secure it from below with the washer and nut, seal the cable entry as directed, then check communications and GPS reception at the terminal.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_limits">The manufacturer specifies operation from −25 to +55 °C. Its installation guide gives a minimum separation of 55 cm between an operating transmit antenna and people for the cited FCC exposure requirements.</string>
+    <string name="handbook_satcom_inmarsat_beam_isd720_practical">Label both cable runs before routing. Check the seal from inside the vehicle and restrain the cables to protect the jackets and connectors from vibration and the edge of the opening.</string>
+</resources>

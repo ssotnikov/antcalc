@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_handheld_cb_whip_27_title">Shortened whip for a handheld CB radio</string>
+    <string name="handbook_handheld_cb_whip_27_summary">Telescopic whip or flexible antenna with distributed inductance</string>
+    <string name="handbook_handheld_cb_whip_27_search">CB 27 MHz 11 m handheld walkie talkie telescopic whip rubber duck distributed loading coil</string>
+    <string name="handbook_handheld_cb_whip_27_illustration_description">Two handheld radios, one with an extended metal whip and one with a short flexible antenna.</string>
+    <string name="handbook_handheld_cb_whip_27_intro">A vertical antenna for a handheld CB radio. A whip much shorter than a quarter wavelength is capacitively reactive. A loading coil compensates for that reactance at the chosen frequency. A telescopic whip uses sliding sections, while a flexible version can distribute the inductance along a helical winding.</string>
+    <string name="handbook_handheld_cb_whip_27_scenarios">Portable communications on foot and in open areas. A flexible antenna is convenient while moving, and the telescopic whip can be extended when stopped.</string>
+    <string name="handbook_handheld_cb_whip_27_frequencies">Around 27 MHz in the 11 m CB band. Check tuning on the channels you use.</string>
+    <string name="handbook_handheld_cb_whip_27_advantages">Both versions mount directly on the radio. A telescopic whip collapses for carrying, while a flexible whip stays out of the way when moving.</string>
+    <string name="handbook_handheld_cb_whip_27_drawbacks">Heavy shortening reduces radiation resistance, so losses in the coil and RF return path have more effect on efficiency. The usable bandwidth may be narrow, and a hand or nearby metal can shift tuning.</string>
+    <string name="handbook_handheld_cb_whip_27_pages">Volume 2, § 28.5.1, p. 198</string>
+    <string name="handbook_handheld_cb_whip_27_article">Midland. 75-785 CB Radio Owner’s Manual, antenna connection and specifications.</string>
+    <string name="handbook_handheld_cb_whip_27_wikipedia">Wikipedia, “Citizens band radio,” section on CB antennas.</string>
+    <string name="handbook_handheld_cb_whip_27_geometry">A is the extendable metal whip. A loading coil may be at the base or inside the radio, as in the telescopic example. B is a flexible whip with inductance distributed along the winding inside its protective sleeve.</string>
+    <string name="handbook_handheld_cb_whip_27_feed">The whip attaches to the antenna jack or the built-in feed. Check connector and impedance compatibility with the radio. For example, the Midland 75-785 specifies a 50 Ω BNC connection. The chassis and surroundings affect the RF return path.</string>
+    <string name="handbook_handheld_cb_whip_27_dimensions">At 27 MHz the free-space wavelength is about 11.1 m and a quarter wavelength is about 2.78 m. A 1.25 m extended whip is about 0.11 wavelength.</string>
+    <string name="handbook_handheld_cb_whip_27_spacing">In the 1.25 m example, radiation resistance is estimated at less than 5 Ω for the geometry described. The impedance at the connector after matching can be different.</string>
+    <string name="handbook_handheld_cb_whip_27_limits">Low SWR shows that the antenna is matched to the radio. Separate measurements are needed to estimate how much power is radiated.</string>
+    <string name="handbook_handheld_cb_whip_27_practical">Hold the radio the same way when repeating measurements. An added test cable changes the RF return path and can affect the result.</string>
+    <string name="handbook_handheld_cb_whip_27_step_one">Attach the antenna to a compatible connector. Extend the telescopic whip to its operating position.</string>
+    <string name="handbook_handheld_cb_whip_27_step_two">If the design provides an adjustment, trim the whip length or coil for minimum reflection near the intended channel. Check tuning with the radio in its operating position.</string>
+    <string name="handbook_handheld_cb_whip_27_step_three">Check performance on adjacent channels. To compare two antennas, use the same distant station, radio position, and transmitter power.</string>
+</resources>

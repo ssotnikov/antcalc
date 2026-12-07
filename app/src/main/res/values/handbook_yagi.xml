@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="handbook_yagi_summary">Driven element, reflector and one or more directors</string>
-    <string name="handbook_yagi_search">yagi uda yagi-uda beam wave channel волновой канал</string>
+    <string name="handbook_yagi_search">yagi uda yagi-uda beam wave channel волновой канал two-element yagi 2 m two element yagi 2m</string>
     <string name="handbook_yagi_illustration_description">Portable three-element Yagi on the steppe at dawn.</string>
     <string name="handbook_yagi_intro">A directional antenna with one driven element and parallel parasitic elements. The reflector sits behind the driven element and the directors are in front. Coupling between the elements forms a main lobe along the boom toward the directors.</string>
     <string name="handbook_yagi_scenarios">Uses include directional HF, VHF and UHF links, radio direction finding, terrestrial TV reception and amateur satellite operation. Handheld builds favor low weight and easy pointing. Fixed stations benefit from height and the ability to rotate the antenna.</string>
@@ -23,4 +23,13 @@
     <string name="handbook_yagi_practical">Compare gain, front-to-back ratio and beamwidth at the same frequency, polarization, height and pattern plane. In the app, select the profile for the actual build and check how its model treats the boom and mounting.</string>
     <string name="handbook_yagi_original">Hidetsugu Yagi, Shintaro Uda. Projector of the Sharpest Beam of Electric Waves, 1926</string>
     <string name="handbook_yagi_r3udk">R3UDK. Building the Yagi–Uda antenna, LizaAlert Wiki</string>
+    <string name="handbook_yagi_2m_title">Two-element Yagi for 2 m</string>
+    <string name="handbook_yagi_2m_art_description">Two-element antenna with a straight reflector, folded driven element and a feeder at the driven element gap.</string>
+    <string name="handbook_yagi_2m_geometry">Top: straight passive reflector. Bottom: folded driven element. The boom meets the center of the unbroken rail. The feeder connects across the gap in the opposite rail.</string>
+    <string name="handbook_yagi_2m_pages">Volume 2, § 23.1.1, p. 42, fig. 23.1 — two-element version for 2 m</string>
+    <string name="handbook_yagi_2m_cebik">L. B. Cebik, W4RNL: folded dipole construction and feed impedance</string>
+    <string name="handbook_yagi_2m_detail_1">A compact horizontally polarized antenna for 2 m. The reflector sits behind the folded driven element. The main beam points along the boom from the reflector toward the driven element and continues in that direction.</string>
+    <string name="handbook_yagi_2m_detail_2">Reference dimensions. Reflector 1040 mm, folded element span 931 mm, element spacing along the boom 641 mm. The drawing shows 50 mm between the folded rails and a 10 mm feed gap. Element diameter 5–10 mm, metal boom diameter 10–20 mm.</string>
+    <string name="handbook_yagi_2m_detail_3">Both elements are mounted at their geometric centers on a metal boom. The folded element has a nominal balanced input of about 240 ohms. A 240-ohm balanced ribbon feed can be used. The described coaxial feed uses a half-wave matching loop; convert its electrical length to physical length using the cable velocity factor.</string>
+    <string name="handbook_yagi_2m_detail_4">Reference figures for this geometry are about 3.5 dBd gain, about 7 dB rear suppression, and beamwidths of about 75° horizontally and 140° vertically. After mounting, check impedance and VSWR in the intended part of the band.</string>
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_stacked_double_quad_title">Двухэтажный двойной квадрат на 2 м</string>
+    <string name="handbook_stacked_double_quad_summary">Два яруса с активными рамками и рефлекторами</string>
+    <string name="handbook_stacked_double_quad_search">двойной квадрат двухэтажный многоэтажный квадраты 2 м 144 145 рамочная 27.9</string>
+    <string name="handbook_stacked_double_quad_illustration_description">Две пары квадратных рамок на мачте. Двухпроводная линия соединяет активные рамки, а фидер отходит от ее середины.</string>
+    <string name="handbook_stacked_double_quad_intro">На каждом ярусе установлены две вертикальные квадратные рамки. Передняя питается, задняя работает как пассивный рефлектор. Две активные рамки соединены симметричной линией с подключением фидера в ее середине.</string>
+    <string name="handbook_stacked_double_quad_scenarios">Направленная связь и прием на 2 м, когда нужно сузить диаграмму по углу возвышения. У рамок с питанием на горизонтальной стороне поляризация горизонтальная.</string>
+    <string name="handbook_stacked_double_quad_frequencies">Любительский диапазон 2 м. Резонанс примера приведен для 144,5 МГц.</string>
+    <string name="handbook_stacked_double_quad_advantages">Вертикальное объединение двух ярусов сужает диаграмму в вертикальной плоскости. Приведенное усиление составляет 7,5 дБ относительно полуволнового диполя.</string>
+    <string name="handbook_stacked_double_quad_drawbacks">Четыре рамки увеличивают высоту и нагрузку на опору. Для синфазной работы нужны симметричные участки линии и одинаковая ориентация ярусов.</string>
+    <string name="handbook_stacked_double_quad_pages">Том 2, § 27.3.2, с. 169, рис. 27.9</string>
+    <string name="handbook_stacked_double_quad_arrl">ARRL. The Radio Amateur’s VHF Manual. Рис. 9-35, механическое исполнение двухэлементного квадрата на 144 МГц.</string>
+    <string name="handbook_stacked_double_quad_wikipedia">Википедия, «Quad antenna». Конструкция активной рамки и рефлектора.</string>
+    <string name="handbook_stacked_double_quad_geometry">A — активная рамка, R — замкнутый рефлектор. Между их плоскостями на каждом ярусе 230 мм. Разрыв питания верхней рамки находится снизу, нижней — сверху.</string>
+    <string name="handbook_stacked_double_quad_connections">Увеличенный узел питания. Двухпроводная линия 180 Ом проходит между разрывами рамок. Ее общая длина 990 мм, от середины до каждой рамки — 495 мм. X–X — симметричный вход 240 Ом.</string>
+    <string name="handbook_stacked_double_quad_feed">Симметричную линию 240 Ом подключают к X–X напрямую. Для коаксиального кабеля 75 Ом в описанном варианте применяют полуволновую симметрирующую петлю с учетом коэффициента скорости кабеля.</string>
+    <string name="handbook_stacked_double_quad_dimensions">Сторона активной рамки 527 мм, сторона рефлектора 578 мм. Для линии между рамками отношение расстояния между осями проводников к диаметру составляет около 2,5.</string>
+    <string name="handbook_stacked_double_quad_spacing">990 мм — длина линии между точками питания. Для показанного зеркального расположения рамок расстояние по высоте между их центрами составляет около 1,52 м.</string>
+    <string name="handbook_stacked_double_quad_materials">Для описанного образца приведен КСВ ниже 1,2 в двухметровом диапазоне. В сравнении с одним ярусом добавка усиления составляет около 2,5 дБ за счет сужения диаграммы по вертикали.</string>
+    <string name="handbook_stacked_double_quad_limits">Параметры относятся к описанному примеру возле 144,5 МГц. Металлические элементы опоры и асимметрия линии могут изменить согласование и диаграмму.</string>
+    <string name="handbook_stacked_double_quad_practical">Подведите фидер к середине линии и разгрузите его на опоре. Проверьте, что рефлекторы замкнуты, а клеммы каждого активного элемента разделены.</string>
+    <string name="handbook_stacked_double_quad_step_one">Изготовьте две активные рамки и два замкнутых рефлектора. Закрепите их параллельно с разносом 230 мм на каждом ярусе.</string>
+    <string name="handbook_stacked_double_quad_step_two">Поверните активные рамки разрывами друг к другу. Подключите оба проводника линии между соответствующими клеммами, сохранив равные участки от X–X.</string>
+    <string name="handbook_stacked_double_quad_step_three">Ориентируйте антенну в сторону активных рамок. Проверьте согласование и уровень сигнала на рабочей частоте после монтажа.</string>
+</resources>

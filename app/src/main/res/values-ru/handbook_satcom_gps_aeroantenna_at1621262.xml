@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_title">Комбинированная патч-антенна Iridium и GPS AeroAntenna AT1621‑262</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_search">aeroantenna at 1621 262 at1621262 iridium gps иридиум джипиэс гпс патч антенна навигация телеметрия</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_summary">Пассивный тракт Iridium и активный прием GPS L1</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_illustration_description">Нижняя сторона AT1621‑262: металлическое основание, два гнезда SMA внутри уплотнителя и четыре крепежных отверстия.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_intro">AT1621‑262 объединяет в одном корпусе патч-антенны Iridium и GPS L1 с правой круговой поляризацией. Тракт Iridium работает на прием и передачу. Приемный тракт GPS содержит малошумящий усилитель. Для двух трактов предусмотрены отдельные разъемы.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_scenarios">Спутниковая передача телеметрии и прием координат на подвижном наземном оборудовании, например на машине полевой службы или измерительной станции. Антенна подключается к совместимому модему Iridium и приемнику GPS L1.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_frequencies">Полосы по чертежу производителя: Iridium 1621 ± 5 МГц, GPS 1575 ± 5 МГц. Номинальная частота сигнала GPS L1 составляет 1575,42 МГц.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_advantages">Один корпус занимает одну монтажную площадку. Раздельные порты позволяют независимо подключить модем спутниковой связи и навигационный приемник. Усилитель GPS расположен рядом с излучателем.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_drawbacks">К каждому прибору идет своя коаксиальная линия. Для GPS нужно питание усилителя по кабелю. Затенение в месте монтажа влияет на оба тракта.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_pages">Том 2, § 35.2, с. 339: общий контекст мобильного приема GPS L1.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_wikipedia">Википедия, «Bias tee»: подача питания и ВЧ-сигнала по одному кабелю</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_aeroantenna_drawing">AeroAntenna, чертеж AT1621‑262, ред. A: габариты, разъемы и параметры трактов</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_apollo_photo">Apollo Satellite, AT1621‑262: фотографии корпуса и основания</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_hypertech">Hyper-Tech, комбинированные антенны Iridium и GPS: применение AT1621‑262</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_caption">Стандартное исполнение на стенде перед монтажом. Коаксиальные линии подключаются снизу.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_geometry">Вид снизу. Внутри общего овального уплотнителя находятся гнезда GPS и Iridium. Четыре монтажных отверстия расположены за пределами уплотнителя. Назначение разъемов указано на основании изделия.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_feed">Стандартное исполнение имеет два гнезда SMA, возможен вариант с TNC. Тракт Iridium пассивный. Для усилителя GPS указаны 3 В постоянного тока, ток около 35 мА и усиление 26 дБ. Питание подается по линии GPS от совместимого приемника или цепи ввода постоянного тока.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_formula">По чертежу габариты основания около 87 × 56 мм, масса антенны около 128 г.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_example">Длина волны в свободном пространстве около 185 мм на 1621 МГц и 190 мм на 1575,42 МГц. Это справочные значения для двух трактов.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_one">Сверьте маркировку GPS и Iridium на основании перед подключением.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_two">Проверьте совместимость питания активного входа GPS и подключите тракт Iridium к модему.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_three">Выберите позицию с открытым обзором неба и проложите обе линии с учетом места установки.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_limits">Реальная диаграмма зависит от опорной поверхности, места установки и окружающих предметов. Размеры, типы разъемов и питание сверяют по полному обозначению исполнения.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_practical">Усиление 26 дБ относится к малошумящему усилителю GPS. Оно помогает компенсировать потери кабеля после усилителя. Для пассивного Iridium затухание отдельной линии учитывается в бюджете спутниковой связи.</string>
+</resources>

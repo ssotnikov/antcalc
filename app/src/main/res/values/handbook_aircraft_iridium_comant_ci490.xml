@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_iridium_comant_ci490_title">Comant CI 490‑490 airborne Iridium antenna</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_search">iridium comant flightcell ci 490 490 ci490 anp 00045 L-band satcom satellite aircraft 1616 1626</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_summary">Low-profile circular housing for L-band satellite communications</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_illustration_description">The circular white Comant CI 490‑490 antenna is mounted on the upper fuselage with four screws.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_intro">The Comant CI 490‑490, Flightcell part number ANP_00045, is an airborne Iridium satellite antenna. Its round radome covers a flat microstrip patch. The antenna uses right-hand circular polarization and provides broad upper-hemisphere coverage as low Earth orbit satellites move across the sky.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_scenarios">Two-way satellite communication aboard an aircraft. With a compatible terminal, the antenna can carry position reports, telemetry, messages or voice calls. Available services depend on the terminal and subscription.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_frequencies">The specified transmit and receive band is 1616.0–1626.5 MHz. Nominal impedance is 50 ohms. The specified band VSWR is 1.5:1 maximum.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_advantages">A broad pattern supports satellites at different elevation angles without mechanical steering. The low-profile housing takes up little space above the skin.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_drawbacks">In a bank, the fuselage or wing can obscure part of the sky. Coaxial loss affects both transmit and receive link budgets. Installed performance depends on antenna placement.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_pages">Volume 2, § 35.3.3, p. 341, subsection on factors affecting the radiation pattern: upward coverage for airborne satellite antennas.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_wikipedia">Wikipedia, “Iridium satellite constellation”, orbits and network architecture</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_flightcell_drawing">Flightcell, drawing DRW_ANP_010: housing, connector and RF specifications</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_flightcell_manual">Flightcell, Iridium Modem installation manual, Section 4: antenna selection and location</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_comant_datasheet">Comant, CI 490‑490 data sheet with a product photograph</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_caption">Illustrative upper-fuselage installation. The connector and coaxial line are below the aircraft skin.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_geometry">Left: top view with four mounting points. Right: side view showing the housing, mounting surface, center connector and lead to the terminal. The fastening pattern follows the Flightcell drawing.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_feed">One coaxial line carries both transmit and receive signals. The TNC female connector is centered on the underside and passes below the skin. Flightcell calls for an upper location with a clear view of the sky and a near-horizontal orientation.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_formula">The housing is up to 90.2 mm in diameter and 22.9 mm high above the mounting plane. The connector extends about 18.3 mm below the housing.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_example">Free-space wavelength near band center is about 185 mm. The specified zenith gain of +3 dBic was measured on a circular ground plane about 1.22 m in diameter.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_one">Identify the four fastener locations in the top view and the connector below the mounting surface in the side view.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_two">Trace the common transmit and receive coaxial line between antenna and terminal.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_step_three">Relate the housing orientation to the field of view above the aircraft.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_limits">Dimensions, VSWR and gain apply to the CI 490‑490. Other Iridium models can have different housings and measurement conditions. The specified band of this model is for Iridium communications.</string>
+    <string name="handbook_aircraft_iridium_comant_ci490_practical">Circular polarization reduces sensitivity to relative rotation about the link axis. Satellite links also depend on elevation angle and airframe blockage.</string>
+</resources>

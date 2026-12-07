@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_g3ldo_double_d_title">G3LDO Double-D wire beam</string>
+    <string name="handbook_g3ldo_double_d_search">G3LDO Double-D Double Delta DD beam Питер Додд Peter Dodd</string>
+    <string name="handbook_g3ldo_double_d_summary">Wire driven element and reflector with raised ends</string>
+    <string name="handbook_g3ldo_double_d_intro">A two-element HF antenna by Peter Dodd, G3LDO. The driven element and parasitic reflector are separate wires along opposite sides of the frame. Four bent ends rise towards the masthead and are secured through insulators and synthetic guys.</string>
+    <string name="handbook_g3ldo_double_d_scenarios">Directional HF operation from a fixed station with a rotator. This wire build suits a lightweight installation with four insulating spreaders and one central support.</string>
+    <string name="handbook_g3ldo_double_d_frequencies">Single-band versions for 20, 15, and 10 m. The examples are at 14.20, 21.25, and 28.50 MHz. Each example uses a separate set of elements.</string>
+    <string name="handbook_g3ldo_double_d_advantages">Wire elements and insulating spreaders keep weight down. Raised ends help preserve separation between elements. Synthetic guys support the spreaders.</string>
+    <string name="handbook_g3ldo_double_d_drawbacks">Guy attachment height, element spacing and frame symmetry matter. Sag and changes in wire type affect tuning. Multiple bands require additional matched elements.</string>
+    <string name="handbook_g3ldo_double_d_illustration_description">Two wire elements on four spreaders. Bent ends rise towards the masthead through insulators. The feed is at the midpoint of the near wire.</string>
+    <string name="handbook_g3ldo_double_d_geometry">Plan view. X–X is the break at the middle of the driven wire on the left. The continuous reflector is on the right. A is the straight section of each wire, D is the spacing between parallel sections, and C is one spreader length. Bₛ and Bᵣ are one bent end on the driven element and reflector respectively. The arrow shows the main direction.</string>
+    <string name="handbook_g3ldo_double_d_side">Oblique side view. E is the height of the guy attachment above the spreader plane. Dashed lines are synthetic guys from the insulators to the masthead. The coax runs from X–X down the mast.</string>
+    <string name="handbook_g3ldo_double_d_feed">The feed connects at the middle of the driven wire. The reported input resistance is about 50 Ω. Direct 50 Ω coax feed is possible, and a gamma match can be used to adjust the match.</string>
+    <string name="handbook_g3ldo_double_d_dimensions_one">The wire dimensions in the table are for bare copper. The full driven length is Lₛ = A + 2Bₛ and reflector length Lᵣ = A + 2Bᵣ. The C spreader lengths include mounting allowance.</string>
+    <string name="handbook_g3ldo_double_d_dimensions_two">For bare copper, estimate the starting total lengths as Lₛ ≈ 156.5/f and Lᵣ ≈ 169.4/f, with f in MHz and lengths in meters. The documented PVC-insulated wire uses a 0.96 multiplier on wire length. Check tuning by measurement after installation.</string>
+    <string name="handbook_g3ldo_double_d_table_title">Dimensions by band</string>
+    <string name="handbook_g3ldo_double_d_limits">The dimensions and frequencies apply to the documented geometry. In Dodd’s 21 MHz QST experiment, the best result used a reflector about as long as the driven element. The table here uses a longer reflector. Nearby roofs, metal guys, and other antennas can also shift tuning and change the pattern.</string>
+    <string name="handbook_g3ldo_double_d_practical">Keep the parallel spans straight and the four bent ends symmetrical. Record the mounting height when comparing measurements and secure the elements in place after tuning.</string>
+    <string name="handbook_g3ldo_double_d_pages">Volume 1, § 16.7.2, pp. 283–284, fig. 16.17, table 16.3 and equations 16.1–16.4</string>
+    <string name="handbook_g3ldo_double_d_step_one">Choose one size set. Make the cross from four insulating spreaders and leave the mast projecting E above them.</string>
+    <string name="handbook_g3ldo_double_d_step_two">Tension the driven wire and continuous reflector wire along opposite sides of the frame. Bend all four ends inward and up. Connect each end to the masthead with a synthetic guy and its own insulator.</string>
+    <string name="handbook_g3ldo_double_d_step_three">Check the reflector tuning separately, then assemble the antenna and sweep SWR from the feed side. Adjust the driven wire and matching if necessary.</string>
+    <string name="handbook_g3ldo_double_d_wikipedia">Wikipedia, Yagi–Uda antenna. How a parasitic reflector works</string>
+    <string name="handbook_g3ldo_double_d_qst">Peter Dodd, G3LDO. Wire Beam Antennas and the Evolution of the Double-D, QST, October 1984</string>
+    <string name="handbook_g3ldo_double_d_ham_radio">Ham Radio, January 1981. G3LDO wire beam, fig. 7 and table 1</string>
+    <string name="handbook_g3ldo_double_d_cq_sk">CQ.sk. Drawings of the Double-D wire beam and related versions</string>
+    <string-array name="handbook_g3ldo_double_d_table_header">
+        <item>Parameter</item>
+        <item>20 m</item>
+        <item>15 m</item>
+        <item>10 m</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_0">
+        <item>Driven resonance, MHz</item>
+        <item>14.20</item>
+        <item>21.25</item>
+        <item>28.50</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_1">
+        <item>Lₛ, m</item>
+        <item>11.02</item>
+        <item>7.36</item>
+        <item>5.50</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_2">
+        <item>Lᵣ, m</item>
+        <item>11.94</item>
+        <item>7.98</item>
+        <item>5.94</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_3">
+        <item>A, m</item>
+        <item>6.22</item>
+        <item>3.90</item>
+        <item>2.90</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_4">
+        <item>Bₛ, m</item>
+        <item>2.40</item>
+        <item>1.73</item>
+        <item>1.30</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_5">
+        <item>Bᵣ, m</item>
+        <item>2.86</item>
+        <item>2.04</item>
+        <item>1.52</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_6">
+        <item>C, m</item>
+        <item>4.55</item>
+        <item>2.85</item>
+        <item>2.15</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_7">
+        <item>D, m</item>
+        <item>6.68</item>
+        <item>4.20</item>
+        <item>3.10</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_8">
+        <item>E, m</item>
+        <item>0.84</item>
+        <item>0.56</item>
+        <item>0.58</item>
+    </string-array>
+    <string-array name="handbook_g3ldo_double_d_table_row_9">
+        <item>Reflector tuning target, MHz</item>
+        <item>13.56</item>
+        <item>20.25</item>
+        <item>27.20</item>
+    </string-array>
+</resources>

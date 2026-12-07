@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2rsx_matrix_title">2 × 2 array of four DL2RSX Yagis for 2 m</string>
+    <string name="handbook_dl2rsx_matrix_summary">Two rows of two Yagis with one quarter-wave matching section</string>
+    <string name="handbook_dl2rsx_matrix_search">DL2RSX Y23RD 2x2 four Yagi array two rows two bays 145 MHz 2 m 24 elements</string>
+    <string name="handbook_dl2rsx_matrix_illustration_description">Four Yagis are fastened to two crossarms. Their booms are parallel and the common feeder runs down the central mast.</string>
+    <string name="handbook_dl2rsx_matrix_intro">Four identical six-element DL2RSX Yagis form a rectangular array, with two antennas per bay. All booms point in the same direction and the elements are horizontal. In-phase feeding narrows both the azimuth and elevation beams.</string>
+    <string name="handbook_dl2rsx_matrix_scenarios">Fixed directional 2 m operation requiring a narrow beam in both planes. The array uses two wide crossarms on a mast and needs accurate aiming.</string>
+    <string name="handbook_dl2rsx_matrix_frequencies">The 2 m amateur band. The single-Yagi geometry was designed for approximately 143.5–145.5 MHz. Sweep SWR on the completed stack to determine its usable bandwidth.</string>
+    <string name="handbook_dl2rsx_matrix_advantages">The reported gain is at least 16 dBd. Beamwidth is about 20° in azimuth and 22° in elevation.</string>
+    <string name="handbook_dl2rsx_matrix_drawbacks">The two wide nonmetallic crossarms must hold their geometry under load. The narrow pattern is sensitive to aiming and to phase differences between antennas.</string>
+    <string name="handbook_dl2rsx_matrix_pages">Volume 2, § 24.2.4, pp. 93–94, fig. 24.29. Single-antenna geometry: § 23.3.3, pp. 59–60, fig. 23.19.</string>
+    <string name="handbook_dl2rsx_matrix_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_dl2rsx_matrix_geometry">Front view, facing the main beam. One folded dipole represents each Yagi. The horizontal antenna spacing is 2.50 m on each bay, and the bays are 2.00 m apart.</string>
+    <string name="handbook_dl2rsx_matrix_connections">Four equal lines from antennas A–D meet at one junction. Two identical λ/4 coax sections then connect in parallel at both ends. Their combined output connects to the feeder.</string>
+    <string name="handbook_dl2rsx_matrix_feed">Four 75 Ω inputs in parallel give 18.75 Ω. A 75 Ω feeder requires a transformer impedance of 37.5 Ω. Use two identical 75 Ω coax sections, each electrically λ/4 long, in parallel. At both ends join centers to centers and shields to shields.</string>
+    <string name="handbook_dl2rsx_matrix_dimensions">Horizontal center spacing is 2.50 m and vertical spacing is 2.00 m. Each Yagi boom is about 2.63 m long. Mount the side-by-side antennas on nonmetallic crossarms.</string>
+    <string name="handbook_dl2rsx_matrix_spacing">At 145 MHz and velocity factor 0.66 each λ/4 section is about 341 mm. For a 50 Ω feeder the calculated transformer impedance is about 30.6 Ω. The book\'s practical approximation uses two identical 60 Ω coax sections in parallel.</string>
+    <string name="handbook_dl2rsx_matrix_step_one">Tune the four Yagis individually and assemble two equal crossarms. Mount all antennas horizontally, facing the same way, at the stated spacings.</string>
+    <string name="handbook_dl2rsx_matrix_step_two">Route four electrically equal lines to the center junction. Match the folded-dipole polarity. Build the matching section for the selected feeder.</string>
+    <string name="handbook_dl2rsx_matrix_step_three">Measure SWR and use a distant signal to check the beamwidth. Check junction weatherproofing and secure the feedlines to the crossarms and mast.</string>
+    <string name="handbook_dl2rsx_matrix_limits">The figures apply to the stated spacing and in-phase feed. Recalculate the transformer for different impedances. SWR checks the match, while beamwidth is measured separately.</string>
+    <string name="handbook_dl2rsx_matrix_practical">Label branches A–D and both transformer sections. Check the electrical lengths within each group before sealing.</string>
+</resources>

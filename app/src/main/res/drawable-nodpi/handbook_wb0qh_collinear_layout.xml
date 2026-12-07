@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.48" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M210 8v94m13-94v94m-13-86h13l-13 18h13l-13 18h13l-13 18h13l-13 18h13M150 97h60m-54-80h54m-54-3v6m54-6v6" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M150 8v35h39v5h-39v50h13V83" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="0.48" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M156 94v13M125 8h6m-3 0v35m-3 0h6m-6 5h6m-3 0v35m-3 0h6" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96 22m1 2l2-2v7M102 22m0 0h4v3h-4v4h4M108 22m4 0h-4v3h4v4h-4M114 22m0 0h4v7h-4z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96 63m1 2l2-2v7M102 63m0 0h4v3h-4v4h4M108 63m4 0h-4v3h4v4h-4M114 63m0 0h4v7h-4z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.05" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M173 7m0 0v4h4m0-4v7M179 7m1 2l2-2v7M185 7m4 0h-4v3h4v4h-4" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M148.3 93a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeAlpha="1" android:strokeWidth="1.3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M161.3 93a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0" />
+</vector>

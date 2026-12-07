@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_title">Cobham FPA7‑2019 vehicle antenna for Thuraya, GPS and GSM</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_search">thuraya cobham chelton fpa7 2019 fpa7-1.6rl-gsm/2019 vehicle satellite gps gsm</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_summary">Directional Thuraya path with separate GPS and GSM connections</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_illustration_description">White circular Cobham FPA7‑2019 housing with a broad upright projection, mounted on a vehicle roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_intro">The Cobham FPA7‑1.6RL‑GSM/2019 combines a directional Thuraya communications antenna, a GPS receive antenna and a terrestrial GSM antenna. Each path has its own underside connection. A broad upright projection above the round base distinguishes the housing.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_scenarios">Connect compatible vehicle equipment for satellite communications, positioning and terrestrial GSM service. Cobham describes this model for mobile use at high satellite elevation.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_frequencies">The catalogue lists 1.52–1.66 GHz and left-hand circular polarization for Thuraya, right-hand circular for GPS and vertical polarization for GSM. Its table gives no GSM operating bands for this model.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_advantages">All three paths share one housing. In a roof installation, the three separate lines can be routed below the mounting surface. Cobham lists 7 dBi gain and 70° beamwidth in both planes for Thuraya.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_drawbacks">At low satellite elevation, panel directivity limits reception. Installation needs clearance under the three ports. Terrestrial service depends on equipment bands and regional GSM availability.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_wikipedia">Wikipedia, “Directional antenna”: directional radiation overview</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_product">Cobham Thuraya catalogue, p. 2: front and underside product photographs and intended use</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_install">Cobham Thuraya catalogue, p. 3: dimensions, three ports and RF specifications</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_datasheet">Chelton: Thuraya antenna overview and directional antenna applications</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_caption">Horizontal mounting on a vehicle roof. All three ports are on the underside and concealed below the mounting surface.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_geometry">The diagram shows the outer profile and three lines beneath the mounting surface. The lines at right represent the separate SAT, GPS and GSM paths. Their positions are schematic. Use the markings on the unit to identify the ports.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_feed">The catalogue specifies three N female ports. Connect SAT, GPS and GSM to the respective equipment inputs. Consult the terminal manual for the GPS input power settings.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_formula">Housing diameter is about 133 mm and overall height about 75 mm.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_example">The catalogue gives 77° azimuth and 74° elevation beamwidth for GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_one">Choose a flat roof area with a clear sky view and check access to the three underside ports.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_two">Install the housing and route the leads under the roof. Connect them according to their markings and seal the entry.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_three">Verify Thuraya connectivity, a GPS fix and GSM operation on an available network.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_limits">Cobham describes high-elevation use and lists the dimensions, port count and general specifications. Use the documentation for the actual unit when preparing a mount or checking GSM bands.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_practical">Label the leads at the terminal end before installation. Check each path separately to distinguish satellite visibility issues from terrestrial network availability.</string>
+</resources>

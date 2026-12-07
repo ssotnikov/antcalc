@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_title">AeroAntenna AT1621‑262 combined Iridium and GPS patch antenna</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_search">aeroantenna at 1621 262 at1621262 iridium gps dual patch l1 navigation asset tracking telemetry rhcp</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_summary">Passive Iridium path and active GPS L1 reception</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_illustration_description">Underside of the AT1621‑262 showing its metal base, two SMA jacks inside a seal and four mounting holes.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_intro">The AT1621‑262 combines right-hand circularly polarized Iridium and GPS L1 patch antennas in one housing. The Iridium path supports transmit and receive. The GPS receive path has a low-noise amplifier. Each path has its own connector.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_scenarios">Satellite telemetry and position reception on mobile ground equipment such as survey vehicles or monitoring stations. The antenna connects to a compatible Iridium modem and GPS L1 receiver.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_frequencies">The manufacturer’s drawing lists 1621 ± 5 MHz for Iridium and 1575 ± 5 MHz for GPS. The nominal GPS L1 signal frequency is 1575.42 MHz.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_advantages">A single housing uses one mounting location. Separate ports let the modem and navigation receiver connect independently. The GPS amplifier is close to the radiator.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_drawbacks">Each device needs its own coaxial line. The GPS amplifier requires power over coax. Obstructions at the mounting point affect both paths.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_pages">Volume 2, § 35.2, p. 339: background on mobile GPS L1 reception.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_wikipedia">Wikipedia, “Bias tee”: carrying DC power and RF over one cable</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_aeroantenna_drawing">AeroAntenna, AT1621‑262 drawing, rev. A: dimensions, connectors and RF paths</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_apollo_photo">Apollo Satellite, AT1621‑262: housing and underside photographs</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_hypertech">Hyper-Tech, combined Iridium and GPS antennas: AT1621‑262 applications</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_caption">Standard configuration on a bench before installation. The coaxial lines connect from below.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_geometry">Underside view. The GPS and Iridium jacks sit inside the common oval seal. Four mounting holes are outside the seal. The antenna base identifies the ports.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_feed">The standard configuration has two SMA jacks, with TNC available as an option. The Iridium path is passive. The GPS amplifier is specified for 3 V DC at about 35 mA and 26 dB gain. It takes power over the GPS line from compatible equipment or a bias tee.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_formula">The drawing gives base dimensions of about 87 × 56 mm and antenna mass of about 128 g.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_example">Free-space wavelength is about 185 mm at 1621 MHz and 190 mm at 1575.42 MHz. These are reference values for the two paths.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_one">Check the GPS and Iridium markings on the base before connecting either line.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_two">Check GPS bias compatibility and connect the Iridium path to the modem.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_step_three">Choose a position with an open view of the sky and route both lines for the installation.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_limits">The installed pattern depends on the supporting surface, placement and nearby objects. Verify dimensions, connector types and power against the full variant identifier.</string>
+    <string name="handbook_satcom_gps_aeroantenna_at1621262_practical">The 26 dB figure is GPS low-noise amplifier gain. It helps offset cable loss after the amplifier. For passive Iridium, loss in the separate line counts against satellite link margin.</string>
+</resources>

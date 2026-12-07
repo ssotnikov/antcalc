@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_prime_focus_satellite_dish_title">Prime-focus satellite dish</string>
+    <string name="handbook_prime_focus_satellite_dish_search">satellite television parabola prime focus dish reflector feed horn LNB microwave Ku C CSA grid interchangeable feed</string>
+    <string name="handbook_prime_focus_satellite_dish_summary">Circular parabolic reflector with an on-axis feed</string>
+    <string name="handbook_prime_focus_satellite_dish_illustration_description">A circular reflector and three struts holding the feed in front of its center.</string>
+    <string name="handbook_prime_focus_satellite_dish_intro">The parabolic reflector concentrates the satellite signal at a focus in front of its center. The feed horn sits on the reflector axis and faces its concave surface. A low-noise block converter (LNB) sends the downconverted signal to the receiver.</string>
+    <string name="handbook_prime_focus_satellite_dish_pages">Volume 2, §§ 29.5.1, 29.5.3, pp. 227–229, 230–232, fig. 29.29</string>
+    <string name="handbook_prime_focus_satellite_dish_wikipedia">Wikipedia, “Parabolic antenna”, focal point and feed types.</string>
+    <string name="handbook_prime_focus_satellite_dish_geometry">In cross-section, the parallel rays travel from right to left. The reflector sends them toward F on the axis. The feed phase center sits at this point.</string>
+    <string name="handbook_prime_focus_satellite_dish_eumetsat">EUMETSAT / EUMeTrain, prime-focus and offset antenna comparison, slide 14.</string>
+    <string name="handbook_prime_focus_satellite_dish_jonsa">JONSA, prime-focus reflector specifications and P1201 example.</string>
+    <string name="handbook_prime_focus_satellite_dish_scenarios">Fixed reception of satellite television and radio. Aim the dish at the desired orbital position. Choose the dish diameter for the satellite footprint and reception conditions.</string>
+    <string name="handbook_prime_focus_satellite_dish_frequencies">One application is Ku-band satellite reception around 11–13 GHz. A suitable reflector size can also be used in C band with a feed and converter for that band.</string>
+    <string name="handbook_prime_focus_satellite_dish_advantages">A large aperture gives high gain and a narrow beam. Axial symmetry makes the focus easy to locate from the diameter and depth of a circular reflector.</string>
+    <string name="handbook_prime_focus_satellite_dish_drawbacks">The feed and its supports partly block the aperture. A larger diameter calls for a stiffer mount and more accurate pointing.</string>
+    <string name="handbook_prime_focus_satellite_dish_feed">Aim the feed horn toward the reflector. Connect 75-ohm coax to the LNB output and secure it to the support. For linear polarization, rotate the feed to match the local polarization angle.</string>
+    <string name="handbook_prime_focus_satellite_dish_limits">The focus calculation assumes a circular prime-focus reflector with a parabolic profile. Actual gain depends on surface accuracy, blockage and feed illumination.</string>
+    <string name="handbook_prime_focus_satellite_dish_practical">The phase center may be inside the feed horn. Use the specified mounting position and check reception quality across the channels in use.</string>
+    <string name="handbook_prime_focus_satellite_dish_formula">For a circular prime-focus reflector, focal length f = D² / (16h), where D is diameter and h is depth from the rim plane to the vertex. Measure f from the vertex along the axis.</string>
+    <string name="handbook_prime_focus_satellite_dish_example">Example. A diameter of 1,200 mm and a depth of about 197 mm give a focal length of about 456 mm. At 12.5 GHz and 75% aperture efficiency, estimated gain is about 42.7 dBi.</string>
+    <string name="handbook_prime_focus_satellite_dish_step_one">Choose a site with a clear view toward the satellite and set the mount plumb.</string>
+    <string name="handbook_prime_focus_satellite_dish_step_two">Set the feed on the reflector axis at the focal distance. Use the manufacturer\'s mounting dimensions when available.</string>
+    <string name="handbook_prime_focus_satellite_dish_step_three">Set azimuth and elevation, then refine dish pointing and feed rotation using reception quality.</string>
+</resources>

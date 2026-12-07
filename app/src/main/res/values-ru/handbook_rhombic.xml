@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="handbook_rhombic_title">Ромбическая антенна с нагрузкой</string>
-    <string name="handbook_rhombic_search">ромб ромбическая антенна бегущей волны замкнутый ромб брюс</string>
-    <string name="handbook_rhombic_summary">Проволочный ромб с направлением от питания к нагрузке</string>
+    <string name="handbook_rhombic_title">Ромбическая антенна</string>
+    <string name="handbook_rhombic_search">ромб ромбическая антенна бегущей волны замкнутый ромб брюс открытый разомкнутый</string>
+    <string name="handbook_rhombic_summary">Открытый вариант и вариант с нагрузкой</string>
     <string name="handbook_rhombic_illustration_description">Проволочный ромб в поле. Фидер и корпус нагрузки на противоположных концах.</string>
     <string name="handbook_rhombic_intro">Две проволочные ветви идут от одной вершины ромба к другой, каждая через свою боковую опору. Фидер подключен у одной вершины, резистор у противоположной. Нагрузка уменьшает отражение волны от дальних концов. Преимущественное направление излучения идет вдоль ромба к нагрузке.</string>
     <string name="handbook_rhombic_scenarios">Подходит для стационарной дальней КВ связи и мониторинга в выбранном азимуте, если есть место для четырех опор. Для направленного УКВ приема применяют уменьшенные варианты.</string>

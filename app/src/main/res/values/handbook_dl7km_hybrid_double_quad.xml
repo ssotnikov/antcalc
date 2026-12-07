@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_hybrid_double_quad_title">DL7KM hybrid double quad for 2 metres</string>
+    <string name="handbook_dl7km_hybrid_double_quad_summary">Two driven loops and three rod reflectors</string>
+    <string name="handbook_dl7km_hybrid_double_quad_search">DL7KM Roggensack hybrid double quad 3 rod reflectors 2m 144 145 146 27.12</string>
+    <string name="handbook_dl7km_hybrid_double_quad_illustration_description">Two copper diamond loops at the front. Three horizontal reflectors sit in a separate plane behind the loops.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_intro">Dietrich Roggensack, DL7KM, placed three parallel rods behind a double-loop radiator. The two driven loops are stacked in one plane and share a feedpoint. The rod reflectors reduce rear radiation. The main beam points from the rods through the loops.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_scenarios">Directional communication and reception on 2 metres. Horizontal reflector rods correspond to horizontal polarization.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_frequencies">The construction is designed near 145 MHz for the 144–146 MHz amateur band.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_advantages">Three rods form a compact reflector assembly. The reported gain is about 8 dBd, with more than 20 dB of rear suppression.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_drawbacks">Feedpoint impedance is sensitive to the separation between the loops and rods, particularly the middle reflector. Use a rigid support with insulating mounts for the driven loops.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_pages">Volume 2, § 27.3.4, pp. 171–172, figs. 27.11b and 27.12</string>
+    <string name="handbook_dl7km_hybrid_double_quad_article">Dietrich Roggensack, DL7KM. Hybrid-Doppelquad-Antenne für VHF/UHF. Funk-Technik, no. 9, 1974. Drawing and impedance data.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_drawing">DL1YOV. Hybrid double-quad assembly drawing. Dimensions and mounting for 2 metres and 70 cm.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_wikipedia">Wikipedia, “Quad antenna.” Driven-loop and parasitic-reflector principles.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_geometry">Front view. Each rod is 1050 mm long. The middle rod is level with X–X, with the other two 510 mm above and below. Dashed lines show the rods behind the driven loops.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_connections">Side view. The plane of the three reflectors R is 275 mm behind the driven loops. The middle reflector is directly behind feedpoint X. The arrow shows the main beam direction.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_feed">X–X is a balanced feedpoint. Rothammel gives about 50 Ω for this layout, while the designer reports 60 Ω at 145 MHz. With coax, check SWR and current on the outer shield. Add a balun if needed.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_dimensions">The dimensioned drawing gives a side length S of 510 mm. The author\'s prototype used 520 mm sides and 4.16 m of 16 mm² copper wire for all eight sides. Check the match with the chosen dimensions after installation.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_spacing">The three reflectors are 10 mm rods or tubes. The reported beamwidth was approximately 67° horizontally and 54° vertically. SWR was at most 1.18 with a direct 50 Ω coax feed in those measurements.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_limits">The figures apply to the three-rod design. If loop dimensions, plane spacing or feed arrangements change, check SWR and the pattern on the actual antenna.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_practical">For vertical polarization, rotate the entire antenna by 90° about the beam axis. The loops and reflectors rotate together.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_one">Build two diamond loops in one plane. Bring equal arms to the two feed terminals. Insulate the driven element from the metal support.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_two">Mount three identical rods in the rear plane. Align the middle rod with the feedpoint height and verify the 275 mm setback and 510 mm pitch.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_three">Route the feedline along the support, measure the match across the band, and compare reception from the loop side and reflector side.</string>
+</resources>

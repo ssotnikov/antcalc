@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_terminated_long_wire_title">Terminated long-wire antenna</string>
+    <string name="handbook_terminated_long_wire_search">апериодическая длиннопроводная нагруженный длинный провод long-wire travelling wave ground return</string>
+    <string name="handbook_terminated_long_wire_summary">End-fed wire with a far-end termination</string>
+    <string name="handbook_terminated_long_wire_caption">The illustration shows the grounded termination. The span is shortened in the illustration to show both downleads.</string>
+    <string name="handbook_terminated_long_wire_intro">A long horizontal wire is fed at one end. The other end connects through a terminating resistor to ground or a counterpoise. The resistor absorbs some power and reduces the reflected wave, favoring radiation towards the terminated end.</string>
+    <string name="handbook_terminated_long_wire_scenarios">Suited to directional HF communication and reception at a site with a long clear span. Choose the wire axis for the desired direction and check it against the pattern or a reference signal.</string>
+    <string name="handbook_terminated_long_wire_frequencies">HF. Usable spectrum depends on the span in wavelengths, suspension height, and ground properties. Directional installations use a span several wavelengths long at the frequencies of interest.</string>
+    <string name="handbook_terminated_long_wire_advantages">The feeder enters at the near end. A suitable termination reduces reflection from the far end and can improve the front-to-back ratio.</string>
+    <string name="handbook_terminated_long_wire_drawbacks">A long straight span is required. The termination dissipates some transmitter power. Soil affects losses and the radiation pattern, and additional lobes appear at higher frequencies.</string>
+    <string name="handbook_terminated_long_wire_illustration_description">Long wire on two supports. The left lead drops to the feed, the right to the termination by its ground electrode.</string>
+    <string name="handbook_terminated_long_wire_geometry">Ground-return version. X is the feed at left. At right, Rₗ sits between the antenna downlead and its ground electrode. The dashed line marks return through the soil. The arrow shows the favored direction, and individual lobes may depart from the wire axis.</string>
+    <string name="handbook_terminated_long_wire_counterpoise">Quarter-wave counterpoise version. The terminating resistor is in series between the end of the main wire and a separate λ/4 leg. The far end of the counterpoise is open. Its length is chosen for the operating band.</string>
+    <string name="handbook_terminated_long_wire_feed">Choose matching to a 50 Ω feed system from the measured input impedance. On poorly conducting soil, a counterpoise of comparable length beneath the span can provide an RF return. A single λ/4 counterpoise is frequency-dependent. Separate switched legs allow operation on several bands.</string>
+    <string name="handbook_terminated_long_wire_dimensions_one">The idealized example compares open-ended and terminated wires 3λ long. This is the geometry used to compare their patterns.</string>
+    <string name="handbook_terminated_long_wire_dimensions_two">A first estimate of the characteristic impedance of a single wire over ground is Z ≈ 138 log₁₀(4h/d) Ω, with height h and wire diameter d in the same units. For h = 2 m and d = 2 mm, the estimate is about 497 Ω.</string>
+    <string name="handbook_terminated_long_wire_dimensions_three">Use the estimate to select an initial low-inductance termination and refine it from measurements. Rate the resistor for the actual dissipation and transmit duty cycle.</string>
+    <string name="handbook_terminated_long_wire_limits">Low SWR indicates a matched feed system. Some accepted power can still be lost in the resistor and soil. Assess gain and radiation pattern separately, accounting for height, length and soil quality.</string>
+    <string name="handbook_terminated_long_wire_practical">Some reflection and sidelobes can remain even with a suitable resistor. Compare response from the two ends of the wire or model the pattern for your installation at the intended frequency.</string>
+    <string name="handbook_terminated_long_wire_pages">Volume 1, § 12.1, pp. 217–218, figs. 12.1–12.2, equation 12.1</string>
+    <string name="handbook_terminated_long_wire_wikipedia">Wikipedia, Beverage antenna. The related low-mounted receiving antenna</string>
+    <string name="handbook_terminated_long_wire_cebik">L. B. Cebik, W4RNL. Terminated end-fed long-wire models, configurations and patterns</string>
+    <string name="handbook_terminated_long_wire_step_one">Lay out the span and direction, maintain the suspension height, and fit insulators at the wire ends.</string>
+    <string name="handbook_terminated_long_wire_step_two">Connect the near downlead to the feed. At the far end, connect the wire through the resistor to the chosen return path.</string>
+    <string name="handbook_terminated_long_wire_step_three">Measure input impedance over frequency. When transmitting, check termination heating at the intended power and duty cycle.</string>
+</resources>

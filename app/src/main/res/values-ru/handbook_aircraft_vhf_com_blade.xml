@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vhf_com_blade_title">Бортовая лопастная УКВ-антенна связи</string>
+    <string name="handbook_aircraft_vhf_com_blade_search">самолетная авиационная укв связь vhf com лопасть киль фюзеляж comant ci 119</string>
+    <string name="handbook_aircraft_vhf_com_blade_summary">Вертикально поляризованный излучатель в обтекаемом корпусе</string>
+    <string name="handbook_aircraft_vhf_com_blade_illustration_description">Светлая лопастная антенна с плотно прилегающим основанием под фюзеляжем гражданского самолета.</string>
+    <string name="handbook_aircraft_vhf_com_blade_intro">Излучатель вертикальной поляризации помещен в обтекаемый диэлектрический корпус. В типовом исполнении монополь работает относительно проводящей части фюзеляжа или отдельной опорной поверхности, предусмотренной конструкцией самолета.</string>
+    <string name="handbook_aircraft_vhf_com_blade_scenarios">Голосовая связь гражданских самолетов с диспетчерскими и аэродромными службами, а также прием полетной информации. Для этой задачи применяется бортовая антенна VHF COM.</string>
+    <string name="handbook_aircraft_vhf_com_blade_frequencies">Около 118–137 МГц. Для Comant CI 119 производитель указывает паспортную полосу 118–137 МГц. Этот диапазон относится к гражданской УКВ-связи.</string>
+    <string name="handbook_aircraft_vhf_com_blade_advantages">Обтекатель защищает излучатель и дает компактный внешний профиль. Вертикальная поляризация и близкая к круговой азимутальная диаграмма подходят для связи с разных направлений.</string>
+    <string name="handbook_aircraft_vhf_com_blade_drawbacks">Крыло, фюзеляж и соседние антенны могут затенять направления и менять диаграмму. У композитного фюзеляжа опорная проводящая поверхность зависит от конструкции борта.</string>
+    <string name="handbook_aircraft_vhf_com_blade_pages">Том 2, § 35.3.3, с. 341–342, рис. 35.6а</string>
+    <string name="handbook_aircraft_vhf_com_blade_wikipedia">Википедия, «Monopole antenna», роль проводящей опорной поверхности</string>
+    <string name="handbook_aircraft_vhf_com_blade_comant">Comant CI 119, фотография и паспорт антенны</string>
+    <string name="handbook_aircraft_vhf_com_blade_faa_handbook">FAA Instrument Flying Handbook, гражданская УКВ-связь</string>
+    <string name="handbook_aircraft_vhf_com_blade_faa_ac">FAA AC 43.13-2C, глава 4, размещение и монтаж самолетных антенн</string>
+    <string name="handbook_aircraft_vhf_com_blade_caption">Показано нижнее размещение лопастной УКВ-антенны. Коаксиальный разъем находится внутри фюзеляжа.</string>
+    <string name="handbook_aircraft_vhf_com_blade_geometry">Условный продольный разрез. Сверху — обшивка и коаксиал внутри фюзеляжа, снизу — лопасть и ее фланец. Тонкая линия внутри лопасти условно показывает излучатель.</string>
+    <string name="handbook_aircraft_vhf_com_blade_feed">К основанию подходит коаксиал 50 Ом. У CI 119 смещенный разъем BNC. Электрический контакт с опорной поверхностью и размещение определяются одобренной документацией установки.</string>
+    <string name="handbook_aircraft_vhf_com_blade_formula">На 125 МГц четверть длины волны в свободном пространстве около 0,60 м. Паспортная высота корпуса CI 119 не более 0,328 м. Электрическую длину и согласование промышленной антенны задает ее внутренняя конструкция.</string>
+    <string name="handbook_aircraft_vhf_com_blade_example">Для CI 119 указаны импеданс 50 Ом, вертикальная поляризация и максимальный КСВ 2,9 в рабочей полосе. Это паспортные данные модели.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_one">Проверяют назначение антенны, совместимость с радиостанцией и применимость к конкретному борту.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_two">По одобренным данным сверяют место установки, опорную поверхность, крепление и допустимую трассу фидера.</string>
+    <string name="handbook_aircraft_vhf_com_blade_step_three">После установки проверяют работу радиосвязи по процедуре изготовителя самолета или оборудования.</string>
+    <string name="handbook_aircraft_vhf_com_blade_limits">Схема объясняет принцип и расположение узлов. Для работ с воздушным судном применяют одобренные данные на конкретный борт.</string>
+    <string name="handbook_aircraft_vhf_com_blade_practical">Похожие снаружи лопасти могут относиться к связи, навигации или ответчику. Назначение определяют по маркировке и бортовой документации.</string>
+</resources>

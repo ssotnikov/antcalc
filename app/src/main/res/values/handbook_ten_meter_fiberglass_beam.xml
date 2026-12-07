@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_ten_meter_fiberglass_beam_title">Shortened 10 m beam on fishing rods</string>
+    <string name="handbook_ten_meter_fiberglass_beam_search">10 м 29 МГц на удилищах стеклопластиковые удилища спиральные элементы fishing rod Yagi fiberglass beam</string>
+    <string name="handbook_ten_meter_fiberglass_beam_summary">Copper windings on fiberglass, with driven element and reflector</string>
+    <string name="handbook_ten_meter_fiberglass_beam_intro">A two-element directional antenna for 10 m. The driven and reflector arms are copper wires wound directly on fiberglass rod blanks. The feeder connects at the center of the driven element. The two reflector arms are joined at the center.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_scenarios">For a rotatable HF antenna where low weight and a span of about 4 m matter. Both elements share one boom and cover one band.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_frequencies">The 10 m amateur band. The driven element of the documented example resonated near 29 MHz. Measure the usable SWR bandwidth after installation.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_advantages">Light supports and a small turning span. The insulating rods support the windings directly. Turn spacing can be adjusted to trim resonance.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_drawbacks">Thin wire adds loss, and shortening narrows the usable bandwidth. Rod material, winding pitch, and nearby objects affect repeatability.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_illustration_description">Two horizontal elements on four fiberglass rod blanks, with copper turns and a coaxial feed at the center of the near element.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_geometry">Plan view. X is the driven element and R the reflector. Gray lines show the insulating rods and boom. The copper winding runs along the rods. X has two separate feed terminals, while the wires on R share a center jumper. The arrow shows the direction from reflector to driven element. Turns in the drawing are schematic.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_feed">The documented feed resistance is about 60 Ω at 2.50 m element spacing. Coax connects to the separate driven arms. With a 50 Ω feed, check the match with an analyzer after installation.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_dimensions_one">Four insulating support rods, each 2 m long. The driven and reflector centerlines are 2.50 m apart.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_dimensions_two">Use 2 mm copper wire. Cut 2.20 m per driven arm and 2.50 m per reflector arm, measured before winding. The description gives no fixed turn count.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_limits">The dimensions and 29 MHz result apply to the documented installation. Changing rod material or diameter changes the helices’ electrical length. Use insulating rods and refine tuning by measurement.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_practical">Trim the driven resonance first. On the assembled antenna, adjust reflector pitch for forward response or rear rejection, then measure SWR again.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_pages">Volume 1, § 17.3, pp. 290–291, fig. 17.7</string>
+    <string name="handbook_ten_meter_fiberglass_beam_step_one">Mount four fiberglass fishing-rod blanks, two per element. The original spars are fiberglass-reinforced polyester.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_step_two">Wind the measured wire evenly on each arm. Join the reflector wires at the center. Keep the two driven terminals separate and secure the connected feed line along the support.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_step_three">Check resonance and SWR. To lower resonance, bring turns closer near the middle of the element. To raise it, spread them apart. After tuning, check directivity against a reference signal.</string>
+    <string name="handbook_ten_meter_fiberglass_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Role of the parasitic reflector</string>
+    <string name="handbook_ten_meter_fiberglass_beam_cebik">L. B. Cebik, W4RNL. Small Loaded Yagis. How shortening affects loss and bandwidth</string>
+</resources>

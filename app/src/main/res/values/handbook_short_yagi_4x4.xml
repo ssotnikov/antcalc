@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_short_yagi_4x4_title">Short two-bay 4 × 4 antenna for 2 m</string>
+    <string name="handbook_short_yagi_4x4_summary">Two directors per bay and one shared radiator with a Y feed</string>
+    <string name="handbook_short_yagi_4x4_search">4x4 short stacked Yagi 2 m 145 MHz shared rectangle driven loop two directors Y feed</string>
+    <string name="handbook_short_yagi_4x4_illustration_description">Two short booms, each carrying two directors and one reflector. The shared rectangular radiator spans both bays.</string>
+    <string name="handbook_short_yagi_4x4_intro">Two short booms are stacked vertically. Each carries one reflector and two directors. The fourth element on each bay is the corresponding horizontal side of the shared rectangular radiator. One Y line feeds the upper and lower sides.</string>
+    <string name="handbook_short_yagi_4x4_scenarios">Directional 2 m operation with horizontal polarization where a short boom and moderate beamwidth are useful.</string>
+    <string name="handbook_short_yagi_4x4_frequencies">The 2 m amateur band. Check SWR across the intended frequencies after assembly and connection of the balancing device.</string>
+    <string name="handbook_short_yagi_4x4_advantages">The described design is reported at 9 dBd gain and 16 dB front-to-back, with beamwidths of about 60° in azimuth and 55° in elevation.</string>
+    <string name="handbook_short_yagi_4x4_drawbacks">The shared radiator height fixes the bay spacing. The short booms still require a rigid support. Y-line asymmetry and cable routing near the radiator can alter the match.</string>
+    <string name="handbook_short_yagi_4x4_pages">Volume 2, § 24.2.5, pp. 97–98, fig. 24.35</string>
+    <string name="handbook_short_yagi_4x4_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_short_yagi_4x4_geometry">Both booms use the same element order. In the forward direction, the shared radiator follows the R reflectors, then directors D₁ and D₂.</string>
+    <string name="handbook_short_yagi_4x4_connections">The 380 × 1144 mm rectangle is shown facing the main beam. The two Y arms connect the middle of the vertical sides to separate feed terminals. Dimensions are in millimeters.</string>
+    <string name="handbook_short_yagi_4x4_feed">The balanced input is close to 75 Ω. Use a balancing device with a standard 75 Ω coax feeder. For a different feeder impedance, verify the match against measured impedance.</string>
+    <string name="handbook_short_yagi_4x4_dimensions">The booms are approximately 1230 mm long and 1144 mm apart. The reflector, D₁ and D₂ measure 1022, 921 and 914 mm. Consecutive reflector, radiator and director centers are spaced 406 mm apart.</string>
+    <string name="handbook_short_yagi_4x4_spacing">The driven rectangle is 380 × 1144 mm. The short-array drawing marks each Y arm at 290 mm. Element diameter is 6–8 mm, and metal boom tube diameter is 15–30 mm.</string>
+    <string name="handbook_short_yagi_4x4_limits">The dimensions and performance apply to the short 4 × 4 version. Check the match and pattern separately after changing conductor diameter, Y-line length or support position.</string>
+    <string name="handbook_short_yagi_4x4_practical">Check spacing and element order on both bays before final tightening. Keep the hardware from directly shorting the feed terminals. Secure the coax along the support.</string>
+    <string name="handbook_short_yagi_4x4_step_one">Mark four centers at 406 mm intervals on each boom. Install the three passive elements and leave the position after the reflector for the shared radiator.</string>
+    <string name="handbook_short_yagi_4x4_step_two">Fasten the booms parallel, 1144 mm apart. Mount the shared radiator across them. Connect each Y arm to the middle of its corresponding vertical side.</string>
+    <string name="handbook_short_yagi_4x4_step_three">Connect the feeder through a balancing device. Check the match and main beam direction after final cable routing.</string>
+</resources>

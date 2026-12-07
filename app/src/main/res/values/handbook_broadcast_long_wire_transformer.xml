@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_broadcast_long_wire_transformer_title">Long-wire receiving antenna with a transformer</string>
+    <string name="handbook_broadcast_long_wire_transformer_summary">10–30 m suspended wire, end-mounted transformer and coaxial downlead</string>
+    <string name="handbook_broadcast_long_wire_transformer_search">broadcast long wire random wire aerial LW MW SW LF MF HF screen coax downlead impedance transformer</string>
+    <string name="handbook_broadcast_long_wire_transformer_illustration_description">A wire spans two supports. A transformer near the left support feeds a coaxial cable to the building entry.</string>
+    <string name="handbook_broadcast_long_wire_transformer_intro">An outdoor broadcast receiving antenna. A single wire is suspended between two supports on insulators. A broadband transformer at one end couples the wire to the coaxial downlead leading to the receiver.</string>
+    <string name="handbook_broadcast_long_wire_transformer_scenarios">Receiving longwave, medium-wave and shortwave broadcasts on a receiver or SDR with an external antenna input. A shielded downlead is particularly useful near household sources of interference.</string>
+    <string name="handbook_broadcast_long_wire_transformer_frequencies">Longwave, medium wave and shortwave. Choose the wire length to suit the site and the transformer to suit the frequencies and receiver input. The wire is electrically short at lower frequencies; at HF its input impedance and pattern vary with frequency.</string>
+    <string name="handbook_broadcast_long_wire_transformer_advantages">The wire length can fit the available supports. A coaxial downlead reduces direct pickup by the cable near the building. A single antenna can serve several broadcast bands.</string>
+    <string name="handbook_broadcast_long_wire_transformer_drawbacks">The installation needs space and an outdoor matching unit. Strong signals may overload the receiver. Reception depends on the site, the RF return and the transformer bandwidth.</string>
+    <string name="handbook_broadcast_long_wire_transformer_pages">Volume 2, § 29.2.1, pp. 206–207, fig. 29.3\nVolume 1, § 6.8, figs. 6.28–6.29 — broadband transformer</string>
+    <string name="handbook_broadcast_long_wire_transformer_wikipedia">Wikipedia, “Random wire antenna” — choosing a receiving wire length</string>
+    <string name="handbook_broadcast_long_wire_transformer_geometry">A is the wire between the insulators, B the transformer at the wire end, C the coaxial downlead, and D the receiver-side ground shown in the schematic. The feed line begins at the transformer.</string>
+    <string name="handbook_broadcast_long_wire_transformer_feed">Connect the 50–75 Ω coax via a transformer. Connecting the high-impedance wire directly to a low-impedance line can markedly reduce signal level. A receiver with only a high-impedance antenna input may need a second transformer at the receiver end.</string>
+    <string name="handbook_broadcast_long_wire_transformer_dimensions">A 10–30 m wire span is a starting point. The example uses insulated copper or bronze wire 1.5–2.5 mm in diameter.</string>
+    <string name="handbook_broadcast_long_wire_transformer_spacing">Mount the wire as high as the supports safely allow and secure it through insulators. Keep it away from overhead power lines, including anywhere it could fall.</string>
+    <string name="handbook_broadcast_long_wire_transformer_limits">Transformer bandwidth depends on its design. A unit covering LF and MF may need to be exchanged for shortwave reception. Shielding reduces pickup along the downlead, while noise picked up by the wire itself remains in the signal.</string>
+    <string name="handbook_broadcast_long_wire_transformer_practical">Compare intelligibility and signal-to-noise ratio on a weak station. If a strong station appears on several frequencies, try an input attenuator or preselector.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_one">Suspend the wire between supports through end insulators. Pick the end with the most convenient route to the receiver.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_two">Install a weatherproof transformer at the wire end. Connect the coax and secure it so its connector carries no strain.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_three">Route the cable to the building entry and connect the receiver. Provide shield bonding and lightning protection in accordance with installation requirements.</string>
+</resources>

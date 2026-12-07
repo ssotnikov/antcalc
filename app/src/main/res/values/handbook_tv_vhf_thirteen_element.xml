@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_thirteen_element_title">13-element multichannel VHF television antenna</string>
+    <string name="handbook_tv_vhf_thirteen_element_summary">Three reflectors, a folded dipole and nine directors</string>
+    <string name="handbook_tv_vhf_thirteen_element_search">VHF TV television rooftop aerial 13 element thirteen multichannel long Yagi folded dipole three reflectors nine directors Band III</string>
+    <string name="handbook_tv_vhf_thirteen_element_illustration_description">An antenna on a city apartment building has a folded dipole and nine directors on one boom. Three reflector rods are stacked vertically.</string>
+    <string name="handbook_tv_vhf_thirteen_element_intro">A long directional antenna for receiving several adjacent VHF television channels. A horizontal boom carries a folded dipole and nine directors. Behind the dipole, three identical horizontal reflectors are stacked vertically.</string>
+    <string name="handbook_tv_vhf_thirteen_element_scenarios">Receiving several channels from one direction while reducing signals from behind. Transmitters in different directions may require re-aiming.</string>
+    <string name="handbook_tv_vhf_thirteen_element_frequencies">The E5–E9 example covers 174–209 MHz. The E6–E10, E7–E11 and E8–E12 groups each use their own dimensions.</string>
+    <string name="handbook_tv_vhf_thirteen_element_advantages">Indicative gain is 11.5 dBd and front-to-back ratio is 23 dB. Main-lobe beamwidth is about 40° horizontally and 44° vertically.</string>
+    <string name="handbook_tv_vhf_thirteen_element_drawbacks">The three-metre boom and vertical reflector carrier need rigid mounts. Dimensions depend on the chosen group of channels.</string>
+    <string name="handbook_tv_vhf_thirteen_element_pages">Volume 2, § 29.3.8, pp. 215–218, fig. 29.16, table 29.8</string>
+    <string name="handbook_tv_vhf_thirteen_element_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the reflector and director</string>
+    <string name="handbook_tv_vhf_thirteen_element_geometry">A is the bank of three reflectors in one vertical plane, B the folded dipole, C the nine directors and D the balanced feed terminals. The arrow shows the direction to the transmitter.</string>
+    <string name="handbook_tv_vhf_thirteen_element_feed">The balanced input impedance is about 240 ohms. Use a matching balun suitable for the operating channel with a 75-ohm feed line. Secure the downlead to the mast and weatherproof the connection.</string>
+    <string name="handbook_tv_vhf_thirteen_element_dimensions">E5–E9 example. Folded-dipole span is 735 mm. Each reflector is 883 mm long and the vertical spacing is 220 mm. Directors D1–D9 are 628, 638, 622, 617, 595, 575, 553, 532 and 532 mm long.</string>
+    <string name="handbook_tv_vhf_thirteen_element_spacing">Boom spacings starting at the middle reflector are 404, 98, 327 and 285 mm, followed by six 311 mm intervals. The middle reflector and D9 are 2980 mm apart. Element tubing is 11 mm in diameter (±30%) and the metal boom is 20–30 mm in diameter.</string>
+    <string name="handbook_tv_vhf_thirteen_element_limits">Removing additional reflectors and the outer directors can shorten the design as far as a six-element version. This changes gain and rear rejection. The electrical figures quoted apply to the complete 13-element configuration.</string>
+    <string name="handbook_tv_vhf_thirteen_element_practical">If reception is poor, verify which end of the boom faces the transmitter and compare signal quality while turning it slightly. Rooftop reflections can shift the best azimuth.</string>
+    <string name="handbook_tv_vhf_thirteen_element_step_one">Select the channel group. Mark the boom from the middle reflector to D9. Label the directors: D2 is slightly longer than D1, while D8 and D9 are equal.</string>
+    <string name="handbook_tv_vhf_thirteen_element_step_two">Mount three identical reflectors on the rear vertical rail. Fit the remaining elements across the boom. Mount the folded dipole at the centre of its uninterrupted conductor and insulate the feed terminals from the boom.</string>
+    <string name="handbook_tv_vhf_thirteen_element_step_three">Connect the feed line, secure the downlead to the mast and aim the directors at the transmitter. Check reception on all intended channels.</string>
+</resources>

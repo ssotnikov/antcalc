@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w3dzz_triband_beam_title">W3DZZ three-band directional beam</string>
+    <string name="handbook_w3dzz_triband_beam_search">W3DZZ Бьюкенен Buchanan trap Yagi FT-100 DL1AU траповый волновой канал 20 м 15 м 10 м</string>
+    <string name="handbook_w3dzz_triband_beam_summary">Trap Yagi. Three elements on 20 and 15 m, five on 10 m</string>
+    <string name="handbook_w3dzz_triband_beam_intro">Chester Buchanan’s rotatable trap Yagi for 20, 15 and 10 m uses two traps per arm on each of its three long elements. On 10 m their inner sections work with two separate short rods. The middle sections join in on 15 m and the outer sections also contribute on 20 m. The W3DZZ wire dipole uses the same trap principle in a different radiator.</string>
+    <string name="handbook_w3dzz_triband_beam_scenarios">For fixed directional HF communication from one rotatable mast. The outer elements are 7.14 m apart along the boom and the largest span is about 8.5 m.</string>
+    <string name="handbook_w3dzz_triband_beam_frequencies">On 20 and 15 m, around 14 and 21 MHz, the three long elements operate. On 10 m, around 28 MHz, the short parasitic elements also contribute. Check trap resonances and operating frequencies separately.</string>
+    <string name="handbook_w3dzz_triband_beam_advantages">One feed and one rotatable array serve three bands. On 10 m the intermediate parasitic elements reduce the spacing between elements in use along the boom.</string>
+    <string name="handbook_w3dzz_triband_beam_drawbacks">Twelve traps need accurate tuning and weather protection. Matching and directivity require separate checks on each band. Size and wind loading dictate mast and rotator requirements.</string>
+    <string name="handbook_w3dzz_triband_beam_illustration_description">Five parallel elements on one boom. Three long elements have traps and two short elements sit between them. The coax runs from the driven element to the mast.</string>
+    <string name="handbook_w3dzz_triband_beam_caption">The metric version has a gamma match on the driven element. The two short tubes without traps are the additional 10 m reflector and director.</string>
+    <string name="handbook_w3dzz_triband_beam_geometry">Plan view, from rear to forward: long reflector R1, short reflector R2, driven element, short director D2 and long director D1. Copper markers indicate the traps. The inner traps correspond to 10 m and the outer traps to 15 m. The gamma match is shown schematically on one driven arm.</string>
+    <string name="handbook_w3dzz_triband_beam_feed">The illustrated version uses a gamma match and coax. Start by adjusting the gamma match on 15 m, then check SWR on 10 and 20 m. In Buchanan’s original drawing, a symmetrical T-match connects to 75 Ω twin-lead.</string>
+    <string name="handbook_w3dzz_triband_beam_dimensions_one">In the metric version, element spans from rear to forward are 8.48, 5.26, 8.08, 4.70 and 7.32 m. Boom spacings in the same order are 1.52, 1.52, 2.05 and 2.05 m.</string>
+    <string name="handbook_w3dzz_triband_beam_dimensions_two">On the driven element, the inner traps are 5.06 m apart. The traps on each arm are 0.51 m apart, with 1.00 m from the outer trap to the tip. The metric example gives 25–29 pF for the trap capacitors. Tune L1–C to 28 MHz and L2–C to 20.2 MHz.</string>
+    <string name="handbook_w3dzz_triband_beam_limits">The dimensions and tuning frequencies apply to the metric construction. The original build uses different section sizes and a different feed arrangement. Recheck the other two bands when making adjustments.</string>
+    <string name="handbook_w3dzz_triband_beam_practical">A parallel trap has high impedance at resonance and isolates the next section. Below resonance it adds inductance. Each trap therefore affects both its element’s tuning and adjacent bands.</string>
+    <string name="handbook_w3dzz_triband_beam_pages">Volume 1, § 18.4, pp. 307–309, figs. 18.23–18.25</string>
+    <string name="handbook_w3dzz_triband_beam_step_one">Mark five positions on the boom. Assemble the three long elements with separate traps on each arm and the two short parasitic elements. Keep trap placement symmetrical.</string>
+    <string name="handbook_w3dzz_triband_beam_step_two">Check trap resonances before installation. Leave the telescoping sections adjustable. Install the gamma match and secure the coax along the support, allowing slack at the rotator.</string>
+    <string name="handbook_w3dzz_triband_beam_step_three">Adjust the match on 15 m and measure SWR on the other bands. At operating height, also check the main-lobe direction and rear rejection.</string>
+    <string name="handbook_w3dzz_triband_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Driven and parasitic element roles</string>
+    <string name="handbook_w3dzz_triband_beam_qst">Chester Buchanan, W3DZZ. The Multimatch Antenna System, QST, March 1955. The author’s beam drawing</string>
+    <string name="handbook_w3dzz_triband_beam_funktechnik">H. Hoschke, DL1AU. FT-100, Funk-Technik, 1957. Metric build and construction drawings</string>
+</resources>

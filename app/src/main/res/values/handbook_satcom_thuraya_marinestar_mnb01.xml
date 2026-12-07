@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_title">Thuraya MarineStar MNB‑01 shipboard antenna</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_search">thuraya marinestar marine star mnb01 mnb-01 mnb 01 adu marine shipboard gps</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_summary">Active above-deck unit with separate SAT and GPS cables</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_illustration_description">White Thuraya MarineStar radome on a shipboard side bracket with two cables connected underneath.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_intro">The Thuraya MarineStar MNB‑01 is the active above-deck antenna of a maritime satellite terminal. The white radome houses a Thuraya communications path and a GPS receive path. The unit provides omnidirectional azimuth coverage. The supplied arrangement bolts the base to an L-bracket secured to a vessel pole by two U-bolts.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_scenarios">Voice calls, messaging and position reporting on fishing, leisure and other vessels equipped with a MarineStar terminal. Mount the antenna above deck with an open view of the sky, clear of the vessel funnel and other radio equipment.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_frequencies">Thuraya bands are 1525–1559 MHz for reception and 1626.5–1660.5 MHz for transmission. The communications path uses left-hand circular polarization. The typical rated EIRP is 7 dBW. GPS navigation uses a separate cable.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_advantages">Omnidirectional azimuth coverage allows the vessel to change heading without manual aiming. The pole mount raises the radome above deck obstructions, and separate cables make it easier to check each path.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_drawbacks">Superstructure can block the required sector. Installation requires two cable runs, weatherproofing of the underside connections and grounding as directed by the installation guide.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_pages">Volume 2, § 35.2, pp. 337–339: background on shipboard antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth coverage overview</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_beam_product">Thuraya MarineStar: product photograph and manufacturer documents</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_beam_install">Thuraya MNB‑01 v2.0 manual: base, pole and dimensions</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_beam_datasheet">Thuraya MNB‑01 v2.0 manual: U-bolts and SAT/GPS cabling</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_caption">Shipboard pole installation. Two U-bolts secure the bracket, and the SAT and GPS cables leave the underside and are restrained along the pole.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_geometry">The side view shows the radome, plate on the pole, and two underside connectors. The cables run straight for a short distance before curving toward the pole. The manufacturer’s drawing also identifies the base grounding point.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_feed">The base has two female connectors: N for SAT and SMA for GPS. The documented kit uses two separate 25 m cables. The above-deck unit is powered from the base terminal. Weatherproof the connections as directed and then secure the runs to the pole.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_formula">The base is 185 mm across and the unit is 170 mm high. Rated antenna unit weight is about 1.3 kg. Recommended pole diameter is 38–45 mm.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_example">Free-space wavelength near the Thuraya band centers is about 194 mm for receive and 182 mm for transmit. The guide calls for at least 100 mm of straight cable below the connectors and at least a 50 mm bend radius.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_step_one">Choose a sturdy upright pole with a clear sky view. Fix the antenna base to the plate and tighten both U-bolts as shown in the guide.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_step_two">Connect SAT and GPS to their marked ports, ground the base, weatherproof the joints and provide cable strain relief at the pole.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_step_three">Connect the base terminal and verify Thuraya registration and a GPS position fix separately.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_limits">The above-deck unit is rated IP67. The version 2.0 guide specifies a minimum separation of 0.4 m from people during transmission. Also follow the manufacturer’s radar separation guidance when choosing a location.</string>
+    <string name="handbook_satcom_thuraya_marinestar_mnb01_practical">Label both cable runs at the terminal and leave the weatherproofed connectors accessible for inspection. After installation, check the link on different headings if a superstructure is nearby.</string>
+</resources>

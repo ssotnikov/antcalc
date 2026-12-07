@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_cb_loaded_whip_27_title">Shortened mobile CB whip</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_summary">Vertical whip with a base loading coil</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_search">CB 27 MHz 11 m mobile car whip roof monopole base loaded coil counterpoise</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_illustration_description">One long metal whip with an enclosed loading coil fitted to the vehicle’s metal roof.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_intro">A vertical whip for 27 MHz is shorter than a quarter wavelength. A coil at the base compensates for its capacitive reactance, and the vehicle body provides the RF counterpoise. In the illustrated installation, the base is fixed to the roof and the feed line runs below the trim.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_scenarios">Vehicle-to-vehicle and vehicle-to-base communications. Mounting the whip upright matches the polarization of most mobile CB antennas.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_frequencies">Around 27 MHz in the 11 m CB band. The example uses 27.12 MHz. Final tuning on the vehicle should cover the channels you use.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_advantages">A shorter whip helps when clearance is limited. Mounting near the centre of a metal roof typically gives more symmetrical azimuth coverage.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_drawbacks">A more heavily shortened whip usually has lower radiation resistance. Coil and connection losses then consume a larger share of the power. Tuning depends on the mounting point, and the usable bandwidth can narrow.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_pages">Volume 2, § 28.5.2, pp. 198–200, table 28.3; fig. 28.3</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_article">Sirio Antenne. TURBO Blue Line, technical data for base-loaded mobile antennas.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_wikipedia">Wikipedia, “Citizens band radio,” section on CB antennas.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_geometry">A is the adjustable whip. B is the loading coil in a protective housing. C is the metal roof. The feed-line centre conductor goes to the coil, and the shield bonds to the vehicle body through the permanent mount. A matching network can be fitted between the feed line and antenna if needed.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_feed">Use 50 Ω coax. A permanent through-roof mount requires a reliable electrical bond to the body metal. At resonance, a shortened whip’s input resistance can differ substantially from 50 Ω, so check the match of the complete assembly.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_dimensions">At 27.12 MHz a free-space quarter wavelength is about 2.76 m. For a whip 7 mm in diameter and 1.327 m long, the example gives about 9.2 Ω radiation resistance and a base coil of about 1.9 µH.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_spacing">At a coil Q of 100, its series loss resistance in this example is about 3.2 Ω. As a commercial example, Sirio’s Turbo 2000 Blue Line is approximately 1.45 m tall and designed for a 50 Ω feed system.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_limits">The dimensions are a starting point. The vehicle body, mounting point, and nearby metal change the impedance. Low SWR alone does not determine efficiency.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_practical">Repeat the measurement on the vehicle after moving the mount, changing whip length, or repairing the body bond.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_step_one">Install the antenna at the intended location, provide a good RF bond to the vehicle body, and route the feed line in its operating position.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_step_two">Measure SWR around the intended channels. If the SWR minimum is below the target frequency, shorten the adjustable section slightly. If it is above, lengthen it. Repeat the measurement after each adjustment.</string>
+    <string name="handbook_mobile_cb_loaded_whip_27_step_three">Check SWR at both ends of the channels used. If the minimum is on the correct frequency but SWR remains high, check the connections and matching network.</string>
+</resources>

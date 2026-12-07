@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_tv_vhf_six_element_title">Six-element multichannel VHF television antenna</string>
+    <string name="handbook_tv_vhf_six_element_summary">Folded dipole, reflector and four directors for a group of VHF channels</string>
+    <string name="handbook_tv_vhf_six_element_search">VHF TV television rooftop aerial six element multichannel Yagi folded dipole reflector four directors Band III E5 E9 FM</string>
+    <string name="handbook_tv_vhf_six_element_illustration_description">One boom carries the long reflector, folded dipole with its feed line and four straight directors.</string>
+    <string name="handbook_tv_vhf_six_element_intro">A directional antenna for receiving several neighbouring VHF television channels. One boom carries a folded dipole, a reflector and four directors. Aim the director end of the boom at the transmitter.</string>
+    <string name="handbook_tv_vhf_six_element_scenarios">Receiving a group of VHF channels transmitted from roughly the same direction and with the same polarization. Use the dimensions for the intended channel group.</string>
+    <string name="handbook_tv_vhf_six_element_frequencies">One version is designed for E5–E9 (174–209 MHz). Neighbouring groups use different dimensions. A separate FM broadcast version has its own geometry.</string>
+    <string name="handbook_tv_vhf_six_element_advantages">A single antenna can receive several neighbouring channels. The original design gives indicative figures of 8 dBd gain and a 15 dB front-to-back ratio. Beamwidth is about 55° horizontally and 73° vertically.</string>
+    <string name="handbook_tv_vhf_six_element_drawbacks">Six elements and five different spacings require careful layout. The longer boom places greater demands on its stiffness and on the mast mount.</string>
+    <string name="handbook_tv_vhf_six_element_pages">Volume 2, § 29.3.5, pp. 213–215, fig. 29.13, table 29.5\nVolume 2, § 29.4, pp. 227–228, table 29.12. Layout from fig. 29.13, p. 214.</string>
+    <string name="handbook_tv_vhf_six_element_wikipedia">Wikipedia, “Yagi–Uda antenna” — roles of the reflector and director</string>
+    <string name="handbook_tv_vhf_six_element_geometry">A is the straight reflector, B the folded dipole, C the four directors from nearest to farthest, and D the balanced feed terminals. The arrow shows the direction to the transmitter.</string>
+    <string name="handbook_tv_vhf_six_element_feed">The reference balanced impedance is 240 Ω. Actual impedance depends on dimensions and coupling between elements. For a 75 Ω coaxial downlead select a suitable broadband balun/transformer and check the match.</string>
+    <string name="handbook_tv_vhf_six_element_dimensions">E5–E9 example. Folded-dipole span is 762 mm and reflector length 915 mm. Director lengths from the dipole forward are 650, 657, 647 and 636 mm. The second director is 7 mm longer than the first.</string>
+    <string name="handbook_tv_vhf_six_element_spacing">Successive spacings from the reflector along the boom are 418, 102, 338, 295 and 322 mm. The outer elements are 1475 mm apart. Element tubing is 11 mm in diameter with a ±30% allowance. Size the metal boom for stiffness.</string>
+    <string name="handbook_tv_vhf_six_element_limits">The E5–E9 dimensions apply to one channel group. Use the corresponding dimensions for another group or for FM. The quoted gain and front-to-back ratio are indicative of the original design.</string>
+    <string name="handbook_tv_vhf_six_element_practical">If reception is poor, verify which end of the boom faces the transmitter and compare signal quality while turning it slightly. Rooftop reflections can shift the best azimuth.</string>
+    <string name="handbook_tv_vhf_six_element_step_one">Select the dimensions for the intended channel group. Mark the element centres using all five successive spacings.</string>
+    <string name="handbook_tv_vhf_six_element_step_two">Mount the reflector and four directors at their centres. Secure the folded dipole at the centre of its uninterrupted conductor. Insulate both terminals on the opposite conductor from the boom.</string>
+    <string name="handbook_tv_vhf_six_element_step_three">Connect the feed line, secure the downlead to the mast, and aim the directors at the transmitter. Check reception at both ends of the selected channel group.</string>
+    <string name="handbook_tv_vhf_six_element_fm_title">Six-element FM broadcast version, 87.5–108 MHz</string>
+    <string name="handbook_tv_vhf_six_element_fm_artwork_description">A straight reflector, a fed folded dipole and four straight directors share one boom.</string>
+    <string name="handbook_tv_vhf_six_element_fm_diagram_caption">Top view. From left to right: reflector, folded dipole and four directors. The upper line marks the five successive center-to-center spacings. The arrow points toward the directors.</string>
+    <string name="handbook_tv_vhf_six_element_fm_dimensions">The folded dipole spans 1,580 mm and the reflector is 1,900 mm long. Starting at the dipole, the directors measure 1,350, 1,365, 1,345 and 1,320 mm. The second director is 15 mm longer than the first.</string>
+    <string name="handbook_tv_vhf_six_element_fm_spacing">Measure 870 mm from the reflector to the dipole axis and 212 mm from the dipole to the first director. The successive director spacings are 705, 615 and 670 mm. The outer element axes are 3,072 mm apart. Leave boom allowance for the mounting hardware.</string>
+    <string name="handbook_tv_vhf_six_element_fm_feed">Connect the feeder across the center gap of the folded dipole at two terminals insulated from the boom. The nominal balanced input is 240 ohms. Use a broadband matching balun with a 75-ohm feeder and verify the match on the assembled antenna.</string>
+    <string name="handbook_tv_vhf_six_element_fm_reception">This version is for directional reception in the 87.5–108 MHz band. Match the transmitter polarization and aim the director end at it. Support the long boom rigidly to preserve the element spacing and alignment in wind.</string>
+</resources>

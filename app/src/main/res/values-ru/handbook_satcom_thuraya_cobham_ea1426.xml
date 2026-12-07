@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_title">Стационарная панельная антенна Thuraya IP Cobham EA 1426</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_search">cobham ea1426 ea 1426 fpa17-1.6l/1426 thuraya ip турайя стационарная панель mk8</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_summary">Квадратная направленная панель с отдельным активным трактом GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_illustration_description">Задний вид квадратной панели Cobham EA 1426 на мачтовом кронштейне, справа от центральной пластины подключены два кабеля.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_intro">Cobham EA 1426, обозначение FPA17‑1.6L/1426, — стационарная направленная антенна для терминала Thuraya IP. Квадратную панель наводят лицевой стороной на спутник и фиксируют в этом положении. В корпусе есть отдельная активная GPS-антенна, а на задней стороне расположены крепежная пластина и два разъема.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_scenarios">Стационарный доступ к Thuraya IP из здания или полевого пункта. Панель размещают снаружи, на стене или на мачте с открытым обзором спутника, а терминал оставляют в помещении.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_frequencies">Паспортная полоса панели — 1525–1660,5 МГц. Для связи Thuraya используются прием 1525–1559 МГц и передача 1626,5–1660,5 МГц с левой круговой поляризацией. Для навигации предусмотрен отдельный выход GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_advantages">Направленная панель дает усиление без громоздкого отражателя. В паспорте комплекта с 10-метровым кабелем приведены 15,0 дБи на приеме и 15,1 дБи на передаче. Доступны разные кронштейны для мачты и стены.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_drawbacks">Ширина главного лепестка около 22° по обеим плоскостям, поэтому поворот кронштейна может ухудшить связь. Крепление должно удерживать квадратную панель при ветре, а спутник должен оставаться видимым из точки установки.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_wikipedia">Википедия, «Panel antenna»: обзор панельных антенн</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_product">Cobham, паспорт FPA17‑1.6L/1426: диаграммы и усиление с кабелем 10 м</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_install">European Antennas, чертеж 1426‑4: кронштейн, габариты и разъемы</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_beam_datasheet">Cobham, каталог антенн Thuraya, с. 2: фотография стационарного монтажа EA 1426</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_caption">Пример установки на мачте с кронштейном MK8/B. Панель повернута к спутнику, кабели SAT и GPS отведены от задней стороны к стойке.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_geometry">Слева вид сзади: центральная монтажная пластина и раздельные порты SAT и GPS сбоку от нее. Справа показан профиль с кронштейном и направлением лицевой стороны к спутнику.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_feed">На панели разъем N для SAT и TNC для GPS. Встроенный усилитель GPS работает в отдельном приемном тракте. В каталоге для стационарного комплекта указана 10-метровая линия. При замене кабеля сверяйте разъемы, потери и совместимость с терминалом.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_formula">Панель 500 × 500 мм, толщина корпуса около 12,2 мм без крепежа и разъемов. Центральная пластина 200 × 200 мм. Паспортная масса около 1,7 кг.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_example">Свободная длина волны в центрах полос Thuraya около 194 мм на приеме и 182 мм на передаче.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_one">Выберите наружное место с открытым обзором спутника. Закрепите MK8/B на мачте или используйте MK8/A для стены.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_two">Подключите SAT и GPS по маркировке. Закрепите кабели со слабиной у подвижного узла, чтобы они не поворачивали панель.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_step_three">Выставьте азимут и угол места по данным терминала. Уточните наведение по уровню сигнала, затяните крепеж и повторно проверьте связь.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_limits">Панель рассчитана на стационарное размещение и ручное наведение. Условия приема и допустимая длина кабеля зависят от места установки, совместимого терминала и параметров линии.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1426_practical">После затяжки кронштейна снова проверьте уровень сигнала. Оставьте возле разъемов достаточно места, чтобы подсоединить или снять кабели без резкого изгиба.</string>
+</resources>

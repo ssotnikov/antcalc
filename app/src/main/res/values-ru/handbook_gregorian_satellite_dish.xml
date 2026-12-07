@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_gregorian_satellite_dish_title">Антенна Грегори</string>
+    <string name="handbook_gregorian_satellite_dish_summary">Вогнутое вторичное зеркало за первичным фокусом</string>
+    <string name="handbook_gregorian_satellite_dish_search">грегори грегорианская парабола эллипсоид двухзеркальная рупор эффельсберг радиотелескоп</string>
+    <string name="handbook_gregorian_satellite_dish_illustration_description">Большое параболическое зеркало на поворотной опоре. Четыре фермы удерживают малое зеркало перед центральным рупором.</string>
+    <string name="handbook_gregorian_satellite_dish_intro">Двухзеркальная направленная антенна. Главное параболическое зеркало собирает сигнал в первичном фокусе. Лучи проходят через него и расходятся к вогнутому малому зеркалу. Оно снова собирает их и направляет к рупору у вершины большого зеркала. Оба зеркала и рупор в классической схеме расположены на одной оси.</string>
+    <string name="handbook_gregorian_satellite_dish_pages">Том 2, § 29.5.3, с. 232–233, антенны центрального возбуждения</string>
+    <string name="handbook_gregorian_satellite_dish_wikipedia">Википедия, «Gregorian telescope», происхождение и принцип двухзеркальной схемы.</string>
+    <string name="handbook_gregorian_satellite_dish_geometry">Вид сбоку в режиме приема. Сигнал идет справа к большому зеркалу. После отражения лучи пересекаются в первичном фокусе F₁, доходят до малого зеркала и возвращаются к рупору в F₂. Осевая линия показана пунктиром.</string>
+    <string name="handbook_gregorian_satellite_dish_nasa">NASA, схема Грегори с эллипсоидным зеркалом в антенне с изменяемой шириной луча, рис. 2.</string>
+    <string name="handbook_gregorian_satellite_dish_photos">Институт радиоастрономии имени Макса Планка, фотографии зеркал и опор Эффельсберга.</string>
+    <string name="handbook_gregorian_satellite_dish_mirrors">Эффельсберг, техническое описание главного и вторичного зеркал.</string>
+    <string name="handbook_gregorian_satellite_dish_receivers">Эффельсберг, частоты приемников первичного и вторичного фокусов.</string>
+    <string name="handbook_gregorian_satellite_dish_scenarios">Радиотелескопы, спутниковые станции и другие направленные СВЧ-системы. Антенна удобна для установок, где приемники и волноводы нужно разместить у большого зеркала. В Эффельсберге используют приемники и в первичном, и во вторичном фокусе.</string>
+    <string name="handbook_gregorian_satellite_dish_frequencies">У схемы нет собственной фиксированной полосы. Она зависит от облучателя, приемного тракта и точности поверхностей. Например, во вторичном фокусе Эффельсберга есть приемники на 10,3–10,6 и 18–26 ГГц.</string>
+    <string name="handbook_gregorian_satellite_dish_advantages">Рупор и аппаратура доступны у основания большого зеркала. Две поверхности позволяют управлять освещением раскрыва и формой диаграммы направленности.</string>
+    <string name="handbook_gregorian_satellite_dish_drawbacks">Вторичное зеркало вынесено за первичный фокус, поэтому для него нужна жесткая опора с большим выносом. В осевой схеме зеркало и его фермы затеняют часть раскрыва.</string>
+    <string name="handbook_gregorian_satellite_dish_feed">Рупор у вершины главного зеркала направлен на вогнутую рабочую поверхность малого зеркала. Волновод или приемный тракт подключают с тыльной стороны главного зеркала.</string>
+    <string name="handbook_gregorian_satellite_dish_limits">Схема показывает классическую осевую конструкцию. Профиль, диаметр и вынос малого зеркала рассчитывают вместе с большим зеркалом и облучателем. Пропорции Эффельсберга относятся к этому телескопу.</string>
+    <string name="handbook_gregorian_satellite_dish_practical">На иллюстрации малое зеркало удерживают четыре фермы. Рупор закреплен отдельно у центра большого зеркала.</string>
+    <string name="handbook_gregorian_satellite_dish_formula">Малое зеркало в классической схеме — часть эллипсоида. Один его фокус совпадает с первичным фокусом параболы F₁. Во втором фокусе F₂ находится фазовый центр рупора. Рабочую часть эллипсоида располагают дальше от главного зеркала, чем F₁.</string>
+    <string name="handbook_gregorian_satellite_dish_example">Пример масштаба — радиотелескоп Эффельсберг. Диаметры зеркал 100 и 6,5 м. Четыре балки поддерживают узел малого зеркала примерно в 30 м над большим зеркалом.</string>
+    <string name="handbook_gregorian_satellite_dish_step_one">Определяют положение первичного фокуса главного зеркала.</string>
+    <string name="handbook_gregorian_satellite_dish_step_two">Устанавливают малое зеркало за первичным фокусом и совмещают оси обоих зеркал. Фазовый центр рупора выставляют по проектному положению второго фокуса.</string>
+    <string name="handbook_gregorian_satellite_dish_step_three">После юстировки проверяют диаграмму направленности и максимум сигнала от контрольного источника.</string>
+</resources>

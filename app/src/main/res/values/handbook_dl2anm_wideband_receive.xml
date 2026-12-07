@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2anm_wideband_receive_title">DL2ANM broadband receiving double dipole</string>
+    <string name="handbook_dl2anm_wideband_receive_summary">Horizontal dipole, crossed long arms and a balanced downlead</string>
+    <string name="handbook_dl2anm_wideband_receive_search">DL2ANM broadband double dipole cross wire shortwave broadcast receive delta match 240 ohm flat twin lead</string>
+    <string name="handbook_dl2anm_wideband_receive_illustration_description">Two long wires cross above the horizontal arms. A balanced downlead branches out at the two separated connection points.</string>
+    <string name="handbook_dl2anm_wideband_receive_intro">A receiving wire antenna with two dipoles of different lengths. One lies horizontally, while the longer arms of the other run diagonally and cross without contact. A flat balanced line reaches the spaced connection points through a delta section.</string>
+    <string name="handbook_dl2anm_wideband_receive_scenarios">General shortwave listening on a receiver with an external antenna input. Overlapping dipole resonances help cover a range of frequencies without switching antennas.</string>
+    <string name="handbook_dl2anm_wideband_receive_frequencies">The published example is described for reception from 2 to 26 MHz. The delta section is also described for longwave and medium wave. Results in these bands depend on the installation, feed line and receiver input.</string>
+    <string name="handbook_dl2anm_wideband_receive_advantages">A single feed serves both dipoles. The angle between the long arms can suit the available supports. The original installation is described as having a near-omnidirectional horizontal pattern.</string>
+    <string name="handbook_dl2anm_wideband_receive_drawbacks">The installation needs space for four outer wire ends. The long arms must remain electrically separate where they cross. Pattern and input impedance depend on frequency, mounting height and nearby objects.</string>
+    <string name="handbook_dl2anm_wideband_receive_pages">Volume 2, § 29.2.1, p. 208, fig. 29.4\nVolume 1, § 6.1 — delta matching section</string>
+    <string name="handbook_dl2anm_wideband_receive_wikipedia">Wikipedia, “Shortwave broadband antenna” — dipoles of different lengths</string>
+    <string name="handbook_dl2anm_wideband_receive_geometry">A marks the long sloping arms. Each goes to the opposite connection point; they do not touch where they cross. B is the horizontal dipole with a centre gap, C the flared delta leads and D the flat balanced feeder. Dots mark electrical connections.</string>
+    <string name="handbook_dl2anm_wideband_receive_feed">The original design uses 240 Ω flat twin lead with no specified feed length. At the antenna the two conductors fan out to the connection points. For a receiver with an unbalanced 50 Ω input, choose an interface appropriate for the receiver and frequency range.</string>
+    <string name="handbook_dl2anm_wideband_receive_dimensions">Each sloping arm is 15.5 m from the connection point to the outer end. Along the horizontal dipole each connection point is 7.5 m from its outer end and 2.5 m from the inner end. The centre gap is 0.2 m, giving a total horizontal span of 20.2 m.</string>
+    <string name="handbook_dl2anm_wideband_receive_spacing">Each delta lead is 4 m long from its connection point to the beginning of the flat feed line. Choose the angle between the long arms to suit the site.</string>
+    <string name="handbook_dl2anm_wideband_receive_limits">The 2–26 MHz reception range describes the published installation. It specifies neither an SWR bandwidth nor uniform gain or transmitting suitability.</string>
+    <string name="handbook_dl2anm_wideband_receive_practical">Compare the signal-to-noise ratio on weak stations across several parts of HF. If the receiver shows overload, try an input attenuator.</string>
+    <string name="handbook_dl2anm_wideband_receive_step_one">Lay out the horizontal arms, both connection points and the centre gap. Suspend the outer ends through insulators away from overhead power lines.</string>
+    <string name="handbook_dl2anm_wideband_receive_step_two">Run a long arm from each junction to the far support on the opposite side. Keep the two wires apart where they cross, allowing for movement in wind.</string>
+    <string name="handbook_dl2anm_wideband_receive_step_three">Connect one delta lead to each junction. Secure the downlead to relieve strain at the contacts and connect the receiver’s external input.</string>
+</resources>

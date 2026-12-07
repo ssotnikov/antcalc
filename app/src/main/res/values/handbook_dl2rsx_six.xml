@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2rsx_six_title">2 × 3 array of six DL2RSX Yagis for 2 m</string>
+    <string name="handbook_dl2rsx_six_summary">Three bays of two Yagis with separate column phasing</string>
+    <string name="handbook_dl2rsx_six_search">DL2RSX Y23RD 2x3 six Yagi array three bays 145 MHz 2 m 36 elements</string>
+    <string name="handbook_dl2rsx_six_illustration_description">Six parallel Yagis mounted in pairs on three bays. The feedlines join on the mast.</string>
+    <string name="handbook_dl2rsx_six_intro">Six identical six-element DL2RSX Yagis form three bays of two antennas. All booms are parallel and the radiating elements are horizontal. The three left antennas form one branch and the three right antennas form the other. Different electrical cable lengths compensate for the mirrored dipole connections.</string>
+    <string name="handbook_dl2rsx_six_scenarios">Fixed directional 2 m operation requiring a narrow beam in both planes. The design calls for a tall mount, a rigid frame and accurate aiming.</string>
+    <string name="handbook_dl2rsx_six_frequencies">The 2 m amateur band. The single-Yagi geometry was designed for approximately 143.5–145.5 MHz. Sweep SWR on the completed stack to determine its usable bandwidth.</string>
+    <string name="handbook_dl2rsx_six_advantages">The reported gain is at least 17.5 dBd. Beamwidth is about 19° in azimuth and 15° in elevation.</string>
+    <string name="handbook_dl2rsx_six_drawbacks">Six antennas and long feedlines increase the load on the support. Swapping the terminals of one dipole or cable lengths disrupts phasing. SWR alone may not reveal the pattern change.</string>
+    <string name="handbook_dl2rsx_six_pages">Volume 2, § 24.2.4, pp. 93–96, figs. 24.30–24.32. Single-antenna geometry: § 23.3.3, pp. 59–60, fig. 23.19.</string>
+    <string name="handbook_dl2rsx_six_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_dl2rsx_six_geometry">Front view, facing the main beam. Each folded dipole represents one Yagi. A and B make up the top bay, C and D the middle bay, and E and F the bottom bay.</string>
+    <string name="handbook_dl2rsx_six_connections">Three lines in each column join in parallel at a side junction. A quarter-wave transformer follows each junction. The two outputs meet at the main feeder. A–F mark antenna inputs. The example below gives the branch lengths.</string>
+    <string name="handbook_dl2rsx_six_feed">Three 75 Ω inputs in parallel give 25 Ω in each column. The ideal transformer impedance for a 75 Ω feeder is √(25 × 150) ≈ 61.2 Ω. The described build uses 60 Ω coax. The two transformed inputs of about 150 Ω join in parallel at the main feeder. A 50 Ω feeder requires two 50 Ω transformers.</string>
+    <string name="handbook_dl2rsx_six_dimensions">Horizontal spacing is 2.70 m and adjacent bay spacing is 2.25 m. The outer bays are 4.50 m apart. Each single-antenna boom is about 2.63 m long.</string>
+    <string name="handbook_dl2rsx_six_spacing">The 75 Ω branch center conductors connect to the outside dipole terminals, and the shields to the opposite terminals. With l as the minimum physical length and V as the velocity factor, the left middle and lower branches are l and the upper is l + 2λV. On the right they are l + 0.5λV and l + 2.5λV respectively.</string>
+    <string name="handbook_dl2rsx_six_length_example">At 145 MHz and V = 0.66 the 0.5λV increment is about 0.68 m and 2λV is about 2.73 m. Each quarter-wave transformer is about 341 mm at the same V. Calculate the transformer length separately if its cable uses a different velocity factor.</string>
+    <string name="handbook_dl2rsx_six_step_one">Check each Yagi\'s impedance. Mount all six on a rigid frame facing the same way, with horizontal elements.</string>
+    <string name="handbook_dl2rsx_six_step_two">Connect centers and shields as shown and label the left and right columns. Check the electrical lengths including the λ/2 and 2λ increments. Combine the two columns at the main feeder through the quarter-wave transformers.</string>
+    <string name="handbook_dl2rsx_six_step_three">Measure SWR, then check beam direction and width with a distant signal. Secure the cables and weatherproof the junctions.</string>
+    <string name="handbook_dl2rsx_six_limits">The extra electrical half-wave on the right is needed for this mirrored terminal arrangement. Phasing and branch lengths depend on the wiring, frequency and cable. Reported performance is for the tested configuration.</string>
+    <string name="handbook_dl2rsx_six_practical">Label both ends of each section and check phasing at the operating frequency before mounting. The wiring drawing shows the centers. Connect the shields to the opposite terminals.</string>
+</resources>

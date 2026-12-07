@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst205_title">Магнитная автомобильная антенна Iridium и GNSS Beam RST205</string>
+    <string name="handbook_satcom_iridium_beam_rst205_search">beam rst205 rst 205 иридиум iridium гнсс gnss gps galileo qzss магнитная автомобильная</string>
+    <string name="handbook_satcom_iridium_beam_rst205_summary">Низкопрофильный корпус с магнитным креплением и двумя несъемными фидерами</string>
+    <string name="handbook_satcom_iridium_beam_rst205_illustration_description">Черная антенна Beam RST205 на стальной крыше автомобиля, два кабеля подходят к верхнему уплотнителю двери.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_intro">Beam RST205 объединяет под круглым низким обтекателем пассивную антенну двусторонней связи Iridium и активную приемную антенну GNSS. Магнит в основании удерживает корпус на стальной поверхности. Два коаксиальных кабеля уже присоединены к корпусу и выходят сбоку.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_scenarios">Связь Iridium и определение координат на внедорожнике, грузовике или спецтехнике. Магнитное основание удобно для временного монтажа и переноса антенны между машинами с подходящей стальной площадкой.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_frequencies">Полоса Iridium — 1616–1626,5 МГц, навигационный тракт — 1575,42 ± 5 МГц. Производитель указывает поддержку GPS, Galileo и QZSS. Для обоих трактов заявлена правая круговая поляризация.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_advantages">Крепление без сверления, два штатных кабеля и корпус высотой 30 мм. Производитель указывает, что стальная поверхность служит для удержания магнита, а электрическая работа антенны не требует внешней плоскости заземления.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_drawbacks">Магнит требует ровной ферромагнитной поверхности. Внешние участки кабелей нужно защитить от перетирания и защемления, а для GNSS требуется совместимое питание по коаксиалу.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_wikipedia">Википедия, «Iridium satellite constellation»: обзор сети и частот</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_product">Beam Communications, RST205: фотографии и характеристики</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_install">Beam Communications, инструкция RST205, с. 2: установка и ввод кабелей</string>
+    <string name="handbook_satcom_iridium_beam_rst205_beam_datasheet">Beam Communications, паспорт RST205: фото, полосы и разъемы</string>
+    <string name="handbook_satcom_iridium_beam_rst205_caption">Пример установки на стальной крыше. Два кабеля выходят из бокового ввода и проходят в салон через уплотнитель двери.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_geometry">На схеме в профиль показаны корпус на крыше, боковой ввод и две линии до верхнего уплотнителя двери. В салоне кабели идут к соответствующим входам Iridium и GNSS.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_feed">Оба тракта имеют сопротивление 50 Ом. По паспорту штатные пятиметровые кабели — DACAR 302 для Iridium и DACAR 100 для GNSS. На концах кабелей штекеры SMA, для подключения Iridium к гнезду TNC предусмотрен переходник. Паспорт GNSS указывает питание 1,5–3,6 В и усиление 28 дБ при 2,7 В.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_formula">Диаметр корпуса 135,5 мм, высота 30 мм. Масса изделия по паспорту около 0,61 кг.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_example">Свободная длина волны около 185 мм в середине полосы Iridium и 190 мм на частоте 1575,42 МГц.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_one">Выберите ровный чистый участок стальной крыши с обзором неба вдали от багажника и соседних антенн. Установите корпус до упора в поверхность.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_two">По инструкции Beam заведите кабели через мягкий дверной уплотнитель. Убедитесь, что после закрытия двери оболочка не зажата и кабели не трутся о край панели.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_step_three">Подключите раздельные линии к соответствующим входам и проверьте регистрацию Iridium и прием GNSS. Для снятия поднимайте корпус за основание.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_limits">У модели заявлены IP67, IP69K и IK09. Пределы относятся к изделию и не заменяют защиту кабельного прохода и разъемов. Выбирайте длину и потери дополнительных кабелей по руководству терминала.</string>
+    <string name="handbook_satcom_iridium_beam_rst205_practical">Перед установкой уберите песок с магнитного основания и крыши. При снятии поднимайте антенну вертикально, чтобы основание не царапало краску. Подпишите оба кабеля со стороны терминала.</string>
+</resources>

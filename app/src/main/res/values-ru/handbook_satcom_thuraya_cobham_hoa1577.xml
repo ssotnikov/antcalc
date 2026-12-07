@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_title">Автомобильная антенна Thuraya с пассивным GPS Cobham HOA2‑1577</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_search">thuraya cobham chelton hoa2 1577 hoa2-159l-gps/1577 турайя автомобильная пассивный gps магнит</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_summary">Круговая диаграмма по азимуту и пассивный тракт GPS</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_illustration_description">Белый цилиндр Cobham HOA2‑1577 на магнитном основании на крыше автомобиля. Два кабеля подключены сбоку у основания.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_intro">Cobham HOA2‑159L‑GPS/1577 объединяет антенну связи Thuraya и пассивную приемную антенну GPS. Две линии подключаются сбоку у основания. Активного усилителя GPS в корпусе нет, поэтому пассивному элементу не требуется питание по коаксиалу.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_scenarios">Подключение совместимой док-станции спутникового телефона или модуля Thuraya SM2500 на автомобиле либо неподвижном посту. Cobham рекомендует серию HOA прежде всего для районов, где спутник виден под малым углом места.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_frequencies">Каталог указывает для связи 1,52–1,66 ГГц и левую круговую поляризацию. Для приема GPS приведены 1,56–1,59 ГГц и правая круговая поляризация.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_advantages">Охват 360° по азимуту позволяет сохранять ориентацию корпуса при смене курса автомобиля. GPS и связь подключаются раздельно, а для временного размещения предусмотрено магнитное основание.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_drawbacks">В каталоге для тракта связи приведено усиление 2 дБи. При низком положении спутника обзор могут закрывать кузов, груз или рельеф. Потери длинного кабеля особенно важны для пассивного GPS-тракта.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_wikipedia">Википедия, «Omnidirectional antenna»: азимутальная и угломестная диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_product">Cobham, каталог Thuraya, с. 3: фото корпуса, разъемы и параметры модели</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_install">Cobham, каталог Thuraya, с. 2: пассивный GPS и вариант магнитного крепления</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_beam_datasheet">Chelton, каталог, с. 56: фото и характеристики обоих трактов</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_caption">Пример установки на дополнительном магнитном основании. Оба кабеля подключены сбоку и проложены вдоль крыши.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_geometry">На виде сбоку показаны два разъема в нижней части цилиндра и магнитное основание. Круговая стрелка обозначает охват по азимуту. Каталог указывает угломестную ширину диаграммы тракта связи около 150°.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_feed">У основания два гнезда TNC. Подключайте линии связи и GPS по маркировке антенных портов и инструкции терминала. Для пассивного GPS-тракта проверьте, что приемник поддерживает такую антенну, включая режим питания своего входа.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_formula">Каталожные размеры корпуса — 127 мм по высоте и 78 мм по диаметру.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_example">Для обеих линий применяются гнезда TNC. В каталоге Chelton приведено усиление 2 дБи для каждого тракта.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_one">Установите антенну вертикально на участке крыши с открытым обзором. Для магнитного основания следуйте инструкции крепежа и убедитесь, что поверхность подходит.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_two">Подключите обе линии, закрепите кабели и проложите их к оборудованию без пережатия.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_step_three">На открытой площадке проверьте регистрацию в сети Thuraya и получение координат GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_limits">Допустимую скорость движения с магнитным креплением и пригодность крыши определяет документация комплекта. Для длинной линии проверьте затухание кабеля и требования приемника GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1577_practical">Если GPS долго ищет координаты, проверьте обзор неба, целостность линии и совместимость входа с пассивной антенной. Перед заменой кабеля сравните его потери на 1,575 ГГц.</string>
+</resources>

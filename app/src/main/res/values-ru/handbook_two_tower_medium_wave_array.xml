@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_two_tower_medium_wave_array_title">Двухмачтовая направленная антенна СВ</string>
+    <string name="handbook_two_tower_medium_wave_array_summary">Две мачты с раздельным питанием и заданным сдвигом фаз</string>
+    <string name="handbook_two_tower_medium_wave_array_search">двухмачтовая св средневолновая ам am кардиоида направленное вещание wdae wfla wsun радиомаяк фазирование</string>
+    <string name="handbook_two_tower_medium_wave_array_illustration_description">Две решетчатые вещательные мачты по разные стороны дороги у залива Тампа. У каждой мачты свое основание и помещение согласующего узла.</string>
+    <string name="handbook_two_tower_medium_wave_array_intro">Две вертикальные мачты работают как одна направленная антенна. От общего передатчика сигнал поступает к каждой по своей линии. Направление максимума и провала задают расстояние между мачтами, отношение токов и разность фаз токов.</string>
+    <string name="handbook_two_tower_medium_wave_array_pages">Том 2, § 34.1.1, с. 326, направленное излучение средневолновых станций</string>
+    <string name="handbook_two_tower_medium_wave_array_wikipedia">Википедия, «Directional antenna», понятие направленной антенны.</string>
+    <string name="handbook_two_tower_medium_wave_array_geometry">Слева передатчик и блок фазирования φ питают мачты по отдельным линиям. Справа нормированная диаграмма амплитуды поля в горизонтальной плоскости для двух одинаковых излучателей с равными токами, расстоянием d = λ/4 и сдвигом фаз 90°. Провал направлен влево, максимум вправо. Выбор опережающей мачты задает ориентацию рисунка.</string>
+    <string name="handbook_two_tower_medium_wave_array_wilmotte">Raymond M. Wilmotte, Directional Broadcasting, 1934. Описание и фотография установки WFLA.</string>
+    <string name="handbook_two_tower_medium_wave_array_history">Radio Guide, Radio History by the Bay, параметры установки 1932 года.</string>
+    <string name="handbook_two_tower_medium_wave_array_eri">Electronics Research, Inc., фото и параметры мачт WDAE 2005 года.</string>
+    <string name="handbook_two_tower_medium_wave_array_photo">Scott Fybush, фотографии пары мачт WDAE у залива Тампа.</string>
+    <string name="handbook_two_tower_medium_wave_array_scenarios">Средневолновое вещание, когда нужно усилить сигнал в районе обслуживания и ослабить его в направлении другой станции на той же частоте. Например, направленное излучение WFLA–WSUN уменьшало ночные помехи станции WTMJ в Милуоки.</string>
+    <string name="handbook_two_tower_medium_wave_array_frequencies">Вещательный диапазон СВ. Историческая система WFLA–WSUN во Флориде работала на 620 кГц. На той же частоте работает WDAE, современная двухмачтовая установка которого послужила примером для иллюстрации.</string>
+    <string name="handbook_two_tower_medium_wave_array_advantages">Позволяет сформировать провал в нужном азимуте и усилить сигнал в противоположном направлении. Фазосдвигающий узел дает возможность настраивать диаграмму для конкретной площадки.</string>
+    <string name="handbook_two_tower_medium_wave_array_drawbacks">Нужны место под две мачты, отдельное согласование и контроль токов каждой мачты. Взаимная связь меняет входные сопротивления, а ошибка фазировки или амплитуды заполняет глубокий провал.</string>
+    <string name="handbook_two_tower_medium_wave_array_feed">Одна ветвь фазосдвигающего устройства и свое согласующее звено на каждую мачту. Фаза и амплитуда настраиваются по ВЧ-токам в точках питания. В схеме показаны сигнальные цепи. Система заземления каждой мачты сверяется по проекту установки.</string>
+    <string name="handbook_two_tower_medium_wave_array_limits">Справа показана идеализированная диаграмма поля пары, без данных конкретной станции. Глубина реального провала зависит от частоты, взаимной связи, грунта и стабильности токов.</string>
+    <string name="handbook_two_tower_medium_wave_array_practical">На иллюстрации каждая из двух мачт имеет отдельное основание. Направленность создается их совместным питанием.</string>
+    <string name="handbook_two_tower_medium_wave_array_formula">На 620 кГц длина волны в свободном пространстве около 484 м, четверть волны около 121 м. В установке WFLA–WSUN 1932 года мачты стояли примерно на таком расстоянии. Исторические мачты имели высоту около 61 м.</string>
+    <string name="handbook_two_tower_medium_wave_array_example">Мачты WDAE, построенные ERI в 2005 году, имеют высоту около 110 м и изолированные основания. Размеры на иллюстрации переданы условно.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_one">Задают направление провала и рассчитывают размещение, отношение токов и сдвиг фаз.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_two">Подключают обе ветви, измеряют входные импедансы с учетом взаимной связи и выставляют токи.</string>
+    <string name="handbook_two_tower_medium_wave_array_step_three">Проверяют диаграмму по полевым измерениям в важных азимутах.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst202_title">Мачтовая антенна Iridium и GNSS Beam RST202</string>
+    <string name="handbook_satcom_iridium_beam_rst202_search">beam rst202 rst 202 иридиум iridium гнсс gnss gps galileo qzss морская мачтовая</string>
+    <string name="handbook_satcom_iridium_beam_rst202_summary">Пассивная связь Iridium и активный прием GPS, Galileo и QZSS</string>
+    <string name="handbook_satcom_iridium_beam_rst202_illustration_description">Белый обтекатель Beam RST202 на боковом кронштейне у вертикальной судовой стойки.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_intro">Beam RST202 объединяет пассивный тракт двусторонней связи Iridium и активный приемный тракт спутниковой навигации. Под цилиндрическим обтекателем с закругленной верхушкой расположен конический переходник. Он наворачивается на короткий полый штуцер кронштейна, через который проходят два кабеля.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_scenarios">Связь и определение координат на рабочем или прогулочном судне с совместимым оборудованием. Кронштейн допускает крепление к горизонтальной или вертикальной трубе. В обоих случаях антенну ставят вертикально.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_frequencies">Полоса Iridium — 1616–1626,5 МГц. Навигационный тракт работает в районе 1575 МГц. Производитель указывает поддержку GPS, Galileo и QZSS. Частота 1575,42 МГц соответствует сигналам GPS L1, Galileo E1 и QZSS L1. Для обоих трактов заявлена правая круговая поляризация.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_advantages">Одна точка монтажа для двух трактов. Разные типы разъемов помогают различить линии, а комплектный кронштейн позволяет крепить корпус к подходящей трубе без отдельной площадки под него.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_drawbacks">Пассивный канал Iridium чувствителен к потерям фидера. Навигационный усилитель требует питания от совместимого приемника, а оба тракта зависят от обзора неба. Основные кабели до терминала подбирают отдельно.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения судовых антенн и приема GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_wikipedia">Википедия, «Satellite navigation»: обзор GPS, Galileo и QZSS</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_product">Beam Communications, RST202: фотографии и характеристики</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_install">Beam Communications, инструкция RST202, с. 2: кронштейн, уплотнение и кабели</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_datasheet">Scan Antenna, сертификат испытаний IP68 C65000, ред. A</string>
+    <string name="handbook_satcom_iridium_beam_rst202_caption">Пример установки на вертикальной судовой стойке с боковым кронштейном. Обтекатель направлен вверх, оба кабеля выходят снизу.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_geometry">На схеме показан вид сбоку. Переходник опирается на короткий штуцер кронштейна, пластина притянута к вертикальной трубе U-образными скобами. Две линии внутри штуцера показывают кабели Iridium и GNSS.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_feed">На корпусе гнездо TNC для Iridium и гнездо SMA для GNSS. Входное сопротивление обоих трактов — 50 Ом. Для усилителя GNSS указаны усиление 25 дБ, питание 3–5,5 В постоянного тока и ток 20 мА. Антенный порт Iridium пассивный.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_formula">Диаметр корпуса 95 мм, высота 150 мм, с монтажным основанием 191 мм. Масса с кронштейном около 0,91 кг.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_example">Свободная длина волны около 185 мм в середине полосы Iridium и 190 мм на частоте 1575,42 МГц.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_one">Уложите резиновый уплотнитель в паз основания. Пропустите короткие кабели через основание и подключите их к гнездам по маркировке.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_two">Перед стыковкой основания оставьте на кабеле GNSS петлю около 30 мм по схеме Beam. Закрепите основание четырьмя винтами, затем пропустите кабели через полый штуцер и навинтите на него антенну.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_three">Закрепите кронштейн скобами, подключите основные фидеры и разгрузите короткие кабели от натяжения. Проверьте связь и прием навигации.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_limits">Beam рекомендует ограничить суммарные потери линии Iridium величиной менее 3 дБ с учетом разъемов. Сертификат IP68 относится к испытанному исполнению RST202, указанному в документе. Наружные кабельные соединения герметизируют отдельно.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_practical">Оставьте вокруг обтекателя свободный обзор неба. Сопоставьте разъемы и условия питания GNSS с терминалом перед установкой. После монтажа отдельно проверьте регистрацию Iridium и получение координат.</string>
+</resources>

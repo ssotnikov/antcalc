@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_mor_gain_dipole_title">Mor-Gain dual-band dipole</string>
+    <string name="handbook_hf_mor_gain_dipole_search">mor gain mor-gain morgain w4ggs ea6xd 80 40 folded bent arm dipole</string>
+    <string name="handbook_hf_mor_gain_dipole_summary">Folded wires and tuning links for 80 and 40 m</string>
+    <string name="handbook_hf_mor_gain_dipole_illustration_description">Two mirrored halves with three wires on spreaders and a feeder leaving the center.</string>
+    <string name="handbook_hf_mor_gain_dipole_caption">Wire spacing is enlarged for readability. See the schematic below for the tuning link locations.</string>
+    <string name="handbook_hf_mor_gain_dipole_intro">Dean Morgan’s W4GGS dipole folds the wire twice on each side to form three parallel runs. In the EA6XD version, two pairs of links tune the antenna for 80 and 40 m.</string>
+    <string name="handbook_hf_mor_gain_dipole_scenarios">A wire HF antenna for a span of about 20 m. It can be hung horizontally or with a raised center while keeping the three runs on each side in a vertical plane.</string>
+    <string name="handbook_hf_mor_gain_dipole_frequencies">The primary bands are 80 and 40 m, around 3.5 and 7 MHz. Use measurements and the links to locate a VSWR minimum in each band.</string>
+    <string name="handbook_hf_mor_gain_dipole_advantages">About 20 m of span while covering 80 m. The wire sections and links provide two-band matching without discrete coils or capacitors in the arms.</string>
+    <string name="handbook_hf_mor_gain_dipole_drawbacks">The antenna needs spreaders and protection against twisting. Link positions depend on the wire, height and surroundings. Recheck the other band after adjustments.</string>
+    <string name="handbook_hf_mor_gain_dipole_pages">Volume 1, § 10.3.1, p. 189, figs. 10.28–10.29</string>
+    <string name="handbook_hf_mor_gain_dipole_geometry">Each half has three runs. The outer fold joins the top and bottom runs. The inner fold joins the top and middle. The outer 80 m link connects the top and bottom runs and clears the middle wire. The inner 40 m link connects the top and middle. Dots mark electrical joints.</string>
+    <string name="handbook_hf_mor_gain_dipole_feed">The EA6XD version uses 50-ohm coax and a 1:1 balun at the center. The feeder drives the two mirrored halves through the balun. The guys and spreaders carry the mechanical loads.</string>
+    <string name="handbook_hf_mor_gain_dipole_example">The EA6XD build has a 10 m long section on each side. Adjacent runs are about 42.5 mm apart. Suggested spreader spacing is about 0.5 m.</string>
+    <string name="handbook_hf_mor_gain_dipole_measurements">EA6XD’s initial link dimensions are 0.74 m for the 40 m link at the center side and 1.4 m for the 80 m link at the outer end. Adjust the locations at operating height.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_one">Build two mirrored halves. Fit spreaders and separate the outer anchor points to keep the arms from twisting.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_two">Fit temporary links and measure VSWR at operating height. Start on 40 m, moving both links by the same amount. Then tune 80 m and recheck both bands.</string>
+    <string name="handbook_hf_mor_gain_dipole_step_three">Secure and weatherproof the connections once tuned. Check the clearance between the outer link and the middle wire.</string>
+    <string name="handbook_hf_mor_gain_dipole_limits">On 80 m the inner section formed by closely spaced wires electrically lengthens the shortened radiator. On 40 m it acts as a distributed parallel resonator. VSWR and bandwidth depend on the build and site.</string>
+    <string name="handbook_hf_mor_gain_dipole_practical">Maintain the spacing along the full length. Compare resonance measurements at the same height and with the same feeder routing.</string>
+    <string name="handbook_hf_mor_gain_dipole_wikipedia">Wikipedia, “Stub (electronics),” properties of transmission-line stubs</string>
+    <string name="handbook_hf_mor_gain_dipole_patent">Dean O. Morgan, W4GGS, patent US3229298A. Bent-arm dipole geometry</string>
+    <string name="handbook_hf_mor_gain_dipole_ea6xd">EA6XD, Radioaficionados. Construction drawing, dimensions, and 80 and 40 m tuning</string>
+    <string name="handbook_hf_mor_gain_dipole_ea4dcu">EA4DCU. Installation, end supports, spreaders and balun photos</string>
+</resources>

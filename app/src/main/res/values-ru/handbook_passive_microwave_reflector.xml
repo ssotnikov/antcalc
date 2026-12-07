@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_passive_microwave_reflector_title">Пассивный радиорелейный отражатель</string>
+    <string name="handbook_passive_microwave_reflector_search">пассивный ретранслятор радио зеркало отражающее полотно микрофлект свч</string>
+    <string name="handbook_passive_microwave_reflector_summary">Плоское металлическое полотно поворачивает луч между двумя станциями</string>
+    <string name="handbook_passive_microwave_reflector_illustration_description">Широкое плоское металлическое полотно на стальной опоре на горном хребте.</string>
+    <string name="handbook_passive_microwave_reflector_intro">Металлическое полотно отражает часть энергии, падающей с одной стороны, в сторону второй станции. Угол падения и угол отражения отсчитывают от нормали к полотну. Обе станции должны видеть отражатель, даже если прямую трассу между ними закрывает рельеф.</string>
+    <string name="handbook_passive_microwave_reflector_scenarios">Обход горного хребта или другого препятствия на стационарной радиорелейной трассе. Полотно подходит для промежуточной точки, где трудно обеспечить электропитание.</string>
+    <string name="handbook_passive_microwave_reflector_frequencies">Наземные радиорелейные линии СВЧ. Например, линия с отражателем на горе Джуно работала в районе 2 ГГц. Рабочие частоты определяются станциями, а размеры полотна выбирают с учетом длины волны.</string>
+    <string name="handbook_passive_microwave_reflector_advantages">Промежуточный узел работает без электропитания и активных передающих устройств. При неизменной геометрии тот же отражатель обслуживает оба направления связи.</string>
+    <string name="handbook_passive_microwave_reflector_drawbacks">На каждом из двух участков есть потери распространения. Часть луча проходит мимо полотна или рассеивается. Крупный отражатель создает ветровую нагрузку, а подвижки опоры могут увести отраженный луч.</string>
+    <string name="handbook_passive_microwave_reflector_pages">Том 2, § 34.2.2, с. 333–334, рис. 34.9</string>
+    <string name="handbook_passive_microwave_reflector_wikipedia">Википедия, «Passive repeater», принцип пассивного отражения</string>
+    <string name="handbook_passive_microwave_reflector_ntia">NTIA TM-13-489, § 3.7, фотография и схема радиорелейной линии</string>
+    <string name="handbook_passive_microwave_reflector_microflect">Microflect, Passive Repeater Engineering, варианты монтажа и расчета</string>
+    <string name="handbook_passive_microwave_reflector_ktoo">KTOO, фотография и история отражателя на горе Джуно</string>
+    <string name="handbook_passive_microwave_reflector_caption">Показано одиночное плоское полотно на горном хребте. Его ориентация определяется направлениями на обе станции.</string>
+    <string name="handbook_passive_microwave_reflector_geometry">Разрез в плоскости лучей. Точки слева обозначают станции, линия справа — полотно. Нижний луч падает на него, верхний идет ко второй станции. Тонкая линия — нормаль, углы с двух сторон от нее одинаковы.</string>
+    <string name="handbook_passive_microwave_reflector_feed">Отражатель возбуждается падающей волной от удаленной станции. Фидер и питание подключаются к антеннам на концах трассы. Ориентацию панели рассчитывают в трех измерениях по направлениям на обе станции.</string>
+    <string name="handbook_passive_microwave_reflector_formula">При угле падения θ к нормали геометрическая проекция площади равна A × cos θ. Например, у полотна 8 × 5 м при θ = 30° она составляет около 34,6 м². Это проекция, по которой можно оценить перехват луча с учетом распределения поля.</string>
+    <string name="handbook_passive_microwave_reflector_example">На 2 ГГц длина волны около 0,15 м. Для линии проверяют запас уровня сигнала и ширину отраженного луча, а при выборе места — прямую видимость и просвет зоны Френеля на обоих участках.</string>
+    <string name="handbook_passive_microwave_reflector_step_one">По рельефу выбирают площадку с видимостью на обе станции.</string>
+    <string name="handbook_passive_microwave_reflector_step_two">Рассчитывают ориентацию, площадь и запас линии. Учитывают ветровые нагрузки и точность установки полотна.</string>
+    <string name="handbook_passive_microwave_reflector_step_three">После установки проверяют уровень на обоих концах и устойчивость связи при отклонениях от расчетных условий.</string>
+    <string name="handbook_passive_microwave_reflector_limits">Ширина луча зависит от размеров проекции полотна и частоты. Формула площади описывает геометрию, а запас связи дополнительно зависит от длин участков, диаграмм станций и условий распространения.</string>
+    <string name="handbook_passive_microwave_reflector_practical">Применялись прямоугольные и ромбовидные полотна. В руководствах по радиорелейным линиям также встречаются трассы с несколькими последовательно установленными отражателями.</string>
+</resources>

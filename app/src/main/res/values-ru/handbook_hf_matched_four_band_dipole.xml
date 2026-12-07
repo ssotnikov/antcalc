@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_matched_four_band_dipole_title">Согласованный четырехдиапазонный вибратор</string>
+    <string name="handbook_hf_matched_four_band_dipole_search">четырехдиапазонный согласованный вибратор диполь отвод разомкнутый шлейф 300 ом 80 40 20 10</string>
+    <string name="handbook_hf_matched_four_band_dipole_summary">Диполь на 80, 40, 20 и 10 м с постоянным отводом на шлейфе</string>
+    <string name="handbook_hf_matched_four_band_dipole_illustration_description">Два горизонтальных плеча, длинный разомкнутый плоский шлейф от центра и отдельный фидер, уходящий в сторону от отвода в верхней трети шлейфа.</string>
+    <string name="handbook_hf_matched_four_band_dipole_caption">Наклонная лента уходит к станции. Вертикальная лента продолжается ниже отвода и заканчивается разомкнутыми проводниками. Для сборки используйте размеры на схеме и под ней.</string>
+    <string name="handbook_hf_matched_four_band_dipole_intro">Горизонтальный диполь с одним постоянным подключением для 80, 40, 20 и 10 м. От центра диполя вниз идет разомкнутый двухпроводный шлейф. Симметричный фидер подключают примерно на трети длины шлейфа, считая от диполя.</string>
+    <string name="handbook_hf_matched_four_band_dipole_scenarios">Стационарная КВ-антенна для участка, где можно натянуть около 41 м провода и свободно разместить шлейф длиной более 16 м. Фидер можно оставить подключенным при смене диапазона.</string>
+    <string name="handbook_hf_matched_four_band_dipole_frequencies">Основные диапазоны — 80, 40, 20 и 10 м (около 3,5, 7, 14 и 28 МГц). Для опубликованного образца приведены также измерения на 15 м.</string>
+    <string name="handbook_hf_matched_four_band_dipole_advantages">Одна пара плеч и один отвод обслуживают четыре основных диапазона. Коаксиальное питание возможно через симметрирующий трансформатор у отвода.</string>
+    <string name="handbook_hf_matched_four_band_dipole_drawbacks">Нужны большой пролет и свободное место под ним. КСВ зависит от частоты, а на верхних диапазонах появляются дополнительные лепестки и провалы.</string>
+    <string name="handbook_hf_matched_four_band_dipole_pages">Том 1, § 10.2.4, с. 178–179, рис. 10.19</string>
+    <string name="handbook_hf_matched_four_band_dipole_wikipedia">Википедия, «Stub (electronics)», свойства разомкнутого шлейфа</string>
+    <string name="handbook_hf_matched_four_band_dipole_butler">Ллойд Батлер, VK5BR, «Merits of Open Wire Lines», подключение фидера к отводу согласующего шлейфа</string>
+    <string name="handbook_hf_matched_four_band_dipole_geometry">S — полная длина шлейфа. Две жилы фидера (наклонные линии) подключены к своим проводникам шлейфа на расстоянии S/3 от центра диполя. Ниже отвода шлейф остается разомкнутым на конце.</string>
+    <string name="handbook_hf_matched_four_band_dipole_feed">В базовом варианте шлейф и отходящий фидер выполнены из плоской двухпроводной линии на 300 Ом. Для фидера на 50 Ом предусмотрено подключение через симметрирующий трансформатор с отношением сопротивлений 300:50 Ом, или 6:1, у отвода.</string>
+    <string name="handbook_hf_matched_four_band_dipole_example">Общий размах 40,84 м (два плеча по 20,42 м). Длина шлейфа S — 16,36 м. Отвод расположен в 5,45 м от центра диполя вдоль шлейфа. При смене типа линии длину уточняют по ее коэффициенту скорости.</string>
+    <string name="handbook_hf_matched_four_band_dipole_matching">Согласование по диапазонам</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_one">Подвесьте два плеча симметрично. Подсоедините каждое плечо к своей жиле шлейфа у центрального изолятора.</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_two">Оставьте нижние концы шлейфа электрически раздельными. Отмерьте 5,45 м от центра по шлейфу и подключите обе жилы фидера к соответствующим точкам.</string>
+    <string name="handbook_hf_matched_four_band_dipole_step_three">Измерьте КСВ в нужных участках каждого диапазона после установки. Если корректируете отвод, перемещайте оба контакта одинаково и перепроверяйте все диапазоны.</string>
+    <string name="handbook_hf_matched_four_band_dipole_limits">Значения КСВ относятся к одному исполнению. Изменение высоты, расположения металлических предметов и параметров ленты может повлиять на согласование и диаграмму направленности.</string>
+    <string name="handbook_hf_matched_four_band_dipole_practical">Прокладывайте вертикальную и наклонную линии с разносом от металла. Фидер отводите в сторону, чтобы он не шел параллельно шлейфу сразу после точки подключения.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_80">80 м. Шлейф электрически близок к четверти волны. В примере КСВ около 1,8 на 3,5 МГц и возрастает примерно до 4 у верхнего края диапазона.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_40">40 м. Шлейф близок к половине волны. В примере КСВ не превышал 1,5.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_20">20 м. Шлейф близок к целой волне. В примере КСВ ниже 2 на 14,0–14,2 МГц.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_10">10 м. Шлейф близок к двум волнам. В примере КСВ около 1,2 на 29,5 МГц и около 3 в начале диапазона.</string>
+    <string name="handbook_hf_matched_four_band_dipole_mode_15">Дополнительный режим на 15 м. Для того же образца указан КСВ ниже 2,5. Проверяйте этот диапазон отдельно после установки.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_double_diamond_radiator_title">Double square-loop radiator</string>
+    <string name="handbook_double_diamond_radiator_summary">Two diamond-shaped loops with a common balanced feed</string>
+    <string name="handbook_double_diamond_radiator_search">biquad double quad double square loop diamond 300 ohm 2m 10m Rothammel 27.11</string>
+    <string name="handbook_double_diamond_radiator_illustration_description">Two copper diamond loops stacked on a wooden support. The feed conductors connect to separate terminals at the centre.</string>
+    <string name="handbook_double_diamond_radiator_intro">Two identical square loops are mounted point-up in the same vertical plane. The loops are connected in parallel at a shared terminal pair. In this position the polarization is horizontal, with broadside maxima in both directions.</string>
+    <string name="handbook_double_diamond_radiator_scenarios">Communication and reception along two opposite bearings. The arrangement is useful when a narrower elevation pattern is desired than with one loop.</string>
+    <string name="handbook_double_diamond_radiator_frequencies">The side length can be sized for the 2-metre band. A 10-metre version uses 2.58 m sides and approximately 21 m of wire.</string>
+    <string name="handbook_double_diamond_radiator_advantages">Both loops lie in one plane and share a feed junction. The reported gain of the described version is about 4 dBd.</string>
+    <string name="handbook_double_diamond_radiator_drawbacks">The radiator has two opposing maxima. A standard coaxial feed requires a balanced interface suited to the antenna impedance.</string>
+    <string name="handbook_double_diamond_radiator_pages">Volume 2, § 27.3.4, pp. 170–172, fig. 27.11a, equation 27.8</string>
+    <string name="handbook_double_diamond_radiator_ulm">Martin Geiger, Wolfgang Menzel. Bi-Quad and Four-Quad WLAN Antennas with Magnetic Reflector. For comparison, measured patterns of a reflectorless biquad at 2.45 GHz.</string>
+    <string name="handbook_double_diamond_radiator_wikipedia">Wikipedia, “Loop antenna.” Full-wave loops and radiation patterns.</string>
+    <string name="handbook_double_diamond_radiator_geometry">Front view. All eight arms have the same side length S. Overall height is about 0.7 λ and width about 0.35 λ. X–X are separate electrical terminals.</string>
+    <string name="handbook_double_diamond_radiator_connections">Feed junction. Each terminal connects one upper-loop arm, one lower-loop arm and one feed conductor. Each loop has a continuous wire path between X and X.</string>
+    <string name="handbook_double_diamond_radiator_feed">X–X is balanced at about 300 Ω. Connect 300 Ω balanced line directly, or use a 4:1 balanced interface for 75 Ω coax. For a 50 Ω feed, measure the actual impedance and choose the matching ratio accordingly.</string>
+    <string name="handbook_double_diamond_radiator_dimensions">At 145 MHz, the S ≈ 0.247 λ ratio gives a starting side length of about 511 mm. Eight sides require about 4.09 m of wire before feed-gap and fastening allowances.</string>
+    <string name="handbook_double_diamond_radiator_spacing">A second published formula gives S = 75,400 / f, with f in MHz and the result in millimetres. At 145 MHz this gives about 520 mm. Use either value as a starting point and adjust it using measurements after installation.</string>
+    <string name="handbook_double_diamond_radiator_limits">The support, feedline routing and nearby conductors can make the lobes unequal. Check the antenna in its final location.</string>
+    <string name="handbook_double_diamond_radiator_practical">Rotate the whole radiator by 90° in its plane to change polarization. Keep the feed gap and relative loop positions unchanged.</string>
+    <string name="handbook_double_diamond_radiator_step_one">Bend two identical wire squares, each open at one corner.</string>
+    <string name="handbook_double_diamond_radiator_step_two">Mount the loops in one plane with their open corners facing. Join the two left arms at one terminal and the two right arms at the other.</string>
+    <string name="handbook_double_diamond_radiator_step_three">Connect the feedline, check the match and compare reception broadside and edge-on to the loops.</string>
+</resources>

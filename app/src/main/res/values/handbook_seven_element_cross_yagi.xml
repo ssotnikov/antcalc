@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_seven_element_cross_yagi_title">Seven-element crossed Yagi with double folded dipoles</string>
+    <string name="handbook_seven_element_cross_yagi_summary">Two 2 m arrays with double folded dipoles and a common feeder</string>
+    <string name="handbook_seven_element_cross_yagi_search">seven element cross yagi 7 element twin cross-yagi circular polarization 2 m VHF 145 MHz double folded</string>
+    <string name="handbook_seven_element_cross_yagi_illustration_description">Mast-mounted crossed Yagi with a reflector pair behind the double folded dipoles and five director pairs in front.</string>
+    <string name="handbook_seven_element_cross_yagi_intro">Two seven-element Yagis share a boom, with their planes at right angles. Each plane has a reflector, a double folded dipole and five directors. Each driven element consists of three parallel strips joined at the ends. Two feed branches driven 90° apart produce circular polarization along the boom.</string>
+    <string name="handbook_seven_element_cross_yagi_scenarios">Directional communication on 2 m, including satellites and signals whose polarization orientation varies.</string>
+    <string name="handbook_seven_element_cross_yagi_frequencies">The 2 m amateur band. The phasing example below uses 145 MHz. Check the match and phasing at the intended operating frequency.</string>
+    <string name="handbook_seven_element_cross_yagi_advantages">Five director pairs form a directional beam. With this feed design, the double folded dipoles allow a common feeder to connect at the phasing junction without a separate input transformer.</string>
+    <string name="handbook_seven_element_cross_yagi_drawbacks">The accuracy of both element planes and the electrical line lengths affects circular polarization. For a linearly polarized signal, an ideal circular antenna has about 3 dB of polarization loss compared with a linear antenna aligned to the signal.</string>
+    <string name="handbook_seven_element_cross_yagi_pages">Volume 2, § 26.5.2, pp. 150–152, figs. 26.31 and 26.33–26.34\nVolume 1, § 3.4, p. 66, fig. 3.24</string>
+    <string name="handbook_seven_element_cross_yagi_wikipedia">Wikipedia, “Yagi–Uda antenna”</string>
+    <string name="handbook_seven_element_cross_yagi_geometry">Each station has two perpendicular elements. From rear to front are the R reflectors, the A/B double folded dipoles and directors D1–D5. The main beam points toward D5.</string>
+    <string name="handbook_seven_element_cross_yagi_connections">Feed block diagram. A and B are half-wave baluns. C is the phasing section and E is the feeder. Choosing branch A or B for E selects the polarization sense.</string>
+    <string name="handbook_seven_element_cross_yagi_feed">The described design uses an estimated 540 Ω input impedance per double folded dipole. Half-wave coaxial baluns give roughly 130 Ω on the unbalanced side. The two branches are combined through an electrical quarter wavelength of coax C. The reported common input is about 68 Ω, so a 70–75 Ω feeder is used. Check the match separately for a 50 Ω feeder.</string>
+    <string name="handbook_seven_element_cross_yagi_dimensions">Element spans in each plane. R — 1190 mm, driven element — 1004 mm, D1 — 865 mm, D2 — 858 mm, D3–D5 — 893 mm each.</string>
+    <string name="handbook_seven_element_cross_yagi_spacing">Boom spacings from R toward D5 are 370, 128, 308, 312, 312 and 312 mm. The first and last stations are 1742 mm apart.</string>
+    <string name="handbook_seven_element_cross_yagi_materials">Elements use 20 mm wide light-alloy strip. The double folded dipole is 100 mm wide. The hollow square boom measures 22 × 22 mm.</string>
+    <string name="handbook_seven_element_cross_yagi_line_lengths">At 145 MHz and a cable velocity factor of 0.66, C is about 341 mm and each balun A and B is about 682 mm. Confirm electrical lengths with the prepared cable ends included.</string>
+    <string name="handbook_seven_element_cross_yagi_limits">The reported gain for this design is about 8.5 dBd. Recheck performance if the frequency, boom, elements or mounting hardware change.</string>
+    <string name="handbook_seven_element_cross_yagi_practical">Rotate both planes 45° relative to the mast for an X mounting. After installation, measure the antenna with the mast and intended feeder in place.</string>
+    <string name="handbook_seven_element_cross_yagi_step_one">Mark the seven boom stations and make matching element pairs. Keep the specified director length for each station.</string>
+    <string name="handbook_seven_element_cross_yagi_step_two">Build the two double folded dipoles, mount them at right angles and connect the baluns. Secure the cables near the boom to keep load off the terminals.</string>
+    <string name="handbook_seven_element_cross_yagi_step_three">Check both branches, assemble the phasing network and measure the combined input. For satellite operation, check phase difference and polarization sense separately. Weatherproof the connections after tuning.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_cassegrain_vlba_title">Offset-feed Cassegrain (VLBA)</string>
+    <string name="handbook_offset_cassegrain_vlba_summary">Rotating secondary reflector and a ring of feeds</string>
+    <string name="handbook_offset_cassegrain_vlba_search">offset cassegrain offset feed parabolic radio telescope VLBA NRAO rotating subreflector feed ring</string>
+    <string name="handbook_offset_cassegrain_vlba_illustration_description">Inside the circular main reflector are a central housing with a ring of feeds and the suspended secondary reflector.</string>
+    <string name="handbook_offset_cassegrain_vlba_intro">A dual-reflector antenna with feed horns offset from the main reflector axis. The VLBA telescopes place the horns on a ring in a central housing. The asymmetric secondary rotates about the antenna axis and directs the signal into the selected horn.</string>
+    <string name="handbook_offset_cassegrain_vlba_pages">Volume 2, § 29.5.3, p. 233, offset-fed antennas</string>
+    <string name="handbook_offset_cassegrain_vlba_wikipedia">Wikipedia, “Cassegrain antenna”, the dual-reflector principle.</string>
+    <string name="handbook_offset_cassegrain_vlba_geometry">Simplified section for one secondary position. Rays arrive from the right, reflect from the primary and meet the secondary before F₁. It returns them to the selected horn F₂ below the axis. The dashed lines show the axis and the extensions toward nominal prime focus.</string>
+    <string name="handbook_offset_cassegrain_vlba_report">NRAO, VLBA Technical Report 15A, § 2.1, feed assembly and geometry.</string>
+    <string name="handbook_offset_cassegrain_vlba_photos">NRAO, photographs of the VLBA secondary and feed housing.</string>
+    <string name="handbook_offset_cassegrain_vlba_feeds">NRAO, feed-aperture photographs and frequency table.</string>
+    <string name="handbook_offset_cassegrain_vlba_signal_path">NRAO, VLBA signal path and main reflector parameters.</string>
+    <string name="handbook_offset_cassegrain_vlba_scenarios">Multiband receiving stations and radio interferometry. Rotating the VLBA secondary selects among feed horns and receivers already installed in the antenna.</string>
+    <string name="handbook_offset_cassegrain_vlba_frequencies">NRAO describes the Cassegrain feed horns as serving bands above 1 GHz. Example nominal frequencies are 4.8, 8.4, 23 and 43 GHz. Separate prime-focus feeds serve 327 and 610 MHz.</string>
+    <string name="handbook_offset_cassegrain_vlba_advantages">Multiple feeds and receivers share a housing. The observing band can be changed by rotating the secondary to redirect the signal.</string>
+    <string name="handbook_offset_cassegrain_vlba_drawbacks">Shaped surfaces and accurate angular and axial positioning of the secondary are required. The secondary and its supports partly block the VLBA primary aperture.</string>
+    <string name="handbook_offset_cassegrain_vlba_feed">The feed horns face the secondary. Their receiver front ends sit directly at the horn outputs in the central housing. Cables carry the signal onward to the equipment room.</string>
+    <string name="handbook_offset_cassegrain_vlba_limits">This card shows the VLBA arrangement with a circular primary and offset horns. Fully offset-aperture designs also use the primary asymmetrically. Secondary shape and blockage depend on the specific geometry.</string>
+    <string name="handbook_offset_cassegrain_vlba_practical">The illustration shows the individual feed apertures in the central housing and the separate secondary mount. The aperture layout is schematic.</string>
+    <string name="handbook_offset_cassegrain_vlba_formula">The VLBA main reflector is 25 m across. The NRAO technical report gives a feed-ring radius of 0.85 m. Rotating the secondary makes the focal point move around the ring.</string>
+    <string name="handbook_offset_cassegrain_vlba_example">The primary focal-length-to-diameter ratio is f/D = 0.354. These values apply to the VLBA design. Secondary size and shape depend on the main reflector profile and the required offset.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_one">Place the feed horns at the specified distance from the axis in the central assembly.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_two">Match the secondary shape and tilt to the required focus position. Its rotation mechanism must align that focus with each selected horn.</string>
+    <string name="handbook_offset_cassegrain_vlba_step_three">Verify focus, pointing and sensitivity separately at each setting.</string>
+</resources>

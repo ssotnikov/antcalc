@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_ils_marker_title">Airborne ILS marker beacon antenna</string>
+    <string name="handbook_aircraft_ils_marker_search">aircraft ILS marker beacon 75 MHz OM MM IM CI 118 Comant under fuselage</string>
+    <string name="handbook_aircraft_ils_marker_summary">A low-profile 75 MHz receiving antenna</string>
+    <string name="handbook_aircraft_ils_marker_illustration_description">A long shallow marker antenna fairing aligned with the lower aircraft skin.</string>
+    <string name="handbook_aircraft_ils_marker_intro">The antenna receives a ground marker beacon as the aircraft passes through its radiation coverage. A shallow fairing encloses the radiator. Mounting below the fuselage favors reception from the ground.</string>
+    <string name="handbook_aircraft_ils_marker_scenarios">Identification of passage over a checkpoint on an approach equipped with a marker beacon. The onboard receiver provides the light and audio indication.</string>
+    <string name="handbook_aircraft_ils_marker_frequencies">75 MHz. Outer, middle and inner markers differ in modulation. One onboard antenna receives these markers in the same band.</string>
+    <string name="handbook_aircraft_ils_marker_advantages">The shallow fairing has little protrusion. Its downward orientation favors the beacon below the aircraft.</string>
+    <string name="handbook_aircraft_ils_marker_drawbacks">An indication is tied to the coverage area of the individual marker. Airframe geometry and nearby equipment can change the receiving pattern.</string>
+    <string name="handbook_aircraft_ils_marker_pages">Volume 2, § 35.3.3, pp. 341–342, Fig. 35.6(c) and ILS marker antenna</string>
+    <string name="handbook_aircraft_ils_marker_wikipedia">Wikipedia, “Marker beacon”, marker types and identification</string>
+    <string name="handbook_aircraft_ils_marker_catalog">Comant CI 118-1 marker antenna catalog</string>
+    <string name="handbook_aircraft_ils_marker_drawing">Comant CI 118-1, installation drawing and dimensions</string>
+    <string name="handbook_aircraft_ils_marker_faa">FAA Aeronautical Information Manual, ILS marker beacons</string>
+    <string name="handbook_aircraft_ils_marker_caption">An external low-profile installation beneath the fuselage. The connector and cable are inside the aircraft.</string>
+    <string name="handbook_aircraft_ils_marker_geometry">Schematic longitudinal section. The airframe skin and coax are at the top, and the long shallow fairing is below. Arrows mark the arrival direction from the ground beacon.</string>
+    <string name="handbook_aircraft_ils_marker_feed">Coax connects the antenna to the marker receiver input. Comant specifies 50 Ω and a BNC connector for the CI 118-1. Mounting and bonding follow the approved aircraft data.</string>
+    <string name="handbook_aircraft_ils_marker_formula">Free-space wavelength at 75 MHz is about 4.00 m and a quarter wavelength is about 1.00 m. The CI 118-1 drawing shows housing dimensions of no more than about 318 mm long by 61 mm high. These are enclosure dimensions.</string>
+    <string name="handbook_aircraft_ils_marker_example">The book describes horizontal polarization. The CI 118-1 catalog lists polarization parallel to the mounting plane and primarily downward reception. A note on the installation drawing describes polarization differently. The drawing is used here for form and dimensions.</string>
+    <string name="handbook_aircraft_ils_marker_step_one">Verify that the aircraft equipment includes a marker receiver and compatible antenna.</string>
+    <string name="handbook_aircraft_ils_marker_step_two">Use approved documents to check the location, feed line and mount bonding.</string>
+    <string name="handbook_aircraft_ils_marker_step_three">After installation, check reception and annunciation using the applicable equipment procedure.</string>
+    <string name="handbook_aircraft_ils_marker_limits">A marker identifies passage over a known point in the approach area. Continuous distance readout is supplied by other systems.</string>
+    <string name="handbook_aircraft_ils_marker_practical">Some aerodromes use other means of identifying approach fixes. Marker availability depends on the published procedure.</string>
+</resources>

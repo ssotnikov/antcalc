@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_w1hbq_curtain_quad_title">W1HBQ seven-element curtain quad</string>
+    <string name="handbook_w1hbq_curtain_quad_summary">A planar three-loop array with a mesh reflector</string>
+    <string name="handbook_w1hbq_curtain_quad_search">W1HBQ Anderson curtain quad seven-element 435 MHz 70 cm</string>
+    <string name="handbook_w1hbq_curtain_quad_illustration_description">Copper loops on laced cord, fed at the centre, with a metal screen behind.</string>
+    <string name="handbook_w1hbq_curtain_quad_intro">Ross Anderson, W1HBQ, arranged two side loops against an elongated centre loop. Seven horizontal sections of the copper array work together. The feed connects across the gap in the middle bar. A metal screen behind the array acts as a reflector.</string>
+    <string name="handbook_w1hbq_curtain_quad_scenarios">Fixed directional communication on 70 cm with horizontal polarization. The main beam is normal to the array plane and points away from the screen through the loops.</string>
+    <string name="handbook_w1hbq_curtain_quad_frequencies">430–440 MHz. The example dimensions are for 435 MHz.</string>
+    <string name="handbook_w1hbq_curtain_quad_advantages">One central feedpoint drives all seven radiating sections. The planar array and mesh reflector form a directional pattern.</string>
+    <string name="handbook_w1hbq_curtain_quad_drawbacks">The roughly 1.7 × 2.1 m frame needs rigid support. The high-impedance balanced input requires a matching line section.</string>
+    <string name="handbook_w1hbq_curtain_quad_pages">Volume 2, § 27.4, pp. 175–176, figs. 27.16c and 27.17.</string>
+    <string name="handbook_w1hbq_curtain_quad_article">J. R. Anderson, W1HBQ. Meet the Curtain-Quad Antenna. QST, November 1984, pp. 48–49. Annual index entry.</string>
+    <string name="handbook_w1hbq_curtain_quad_wikipedia">Wikipedia, “Curtain array.” General principle of a planar array with a reflector.</string>
+    <string name="handbook_w1hbq_curtain_quad_geometry">Solid lines show the copper wire. The centre loop is four grid cells high. Each side loop occupies the middle two cells and connects to the centre loop at its top and bottom. Fine lines show the support cords.</string>
+    <string name="handbook_w1hbq_curtain_quad_connections">The balanced X–X terminals connect through a 540 Ω quarter-wave section to a 240 Ω line. The final block shows a 4:1 impedance transformation from 240 Ω to a nominal 60 Ω coaxial feeder.</string>
+    <string name="handbook_w1hbq_curtain_quad_feed">The input impedance is about 1200 Ω. The matching section is electrically one quarter wavelength long, about 172 mm in free space at 435 MHz. Multiply 172 mm by the actual line\'s velocity factor to get its physical length.</string>
+    <string name="handbook_w1hbq_curtain_quad_dimensions">The outer frame measures 1673 × 2054 mm. The array grid pitch is 381 mm in both directions and the outer margin is 265 mm. The 1.6 mm copper wire is supported by synthetic cord lacing.</string>
+    <string name="handbook_w1hbq_curtain_quad_spacing">The metal screen is 178 mm behind the driven plane. The front frame is made of insulating material.</string>
+    <string name="handbook_w1hbq_curtain_quad_limits">The reported sample SWR is 1.3 across 430–440 MHz. The main beam is 40° wide in the E plane and 30° in the H plane. The 13.2 dBd gain is estimated from the beamwidths.</string>
+    <string name="handbook_w1hbq_curtain_quad_practical">The Russian edition gives both 0.06 λ and about 4 mm as the maximum screen opening. At 435 MHz, 0.06 λ is about 41 mm. The discrepancy leaves the maximum opening to be checked against the original publication.</string>
+    <string name="handbook_w1hbq_curtain_quad_step_one">Assemble the rectangular frame and tension the support cords. Secure the centre and side loops to the grid, leaving a gap at the centre of the middle bar.</string>
+    <string name="handbook_w1hbq_curtain_quad_step_two">Fit the rear screen parallel to the driven plane. Connect the matching section at X–X and secure the feedline to the support.</string>
+    <string name="handbook_w1hbq_curtain_quad_step_three">Measure SWR across the operating band in the final mounting position. Preserve the array symmetry and reflector spacing during adjustment.</string>
+</resources>

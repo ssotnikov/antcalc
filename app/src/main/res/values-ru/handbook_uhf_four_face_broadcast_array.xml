@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_uhf_four_face_broadcast_array_title">Четырехгранная передающая решетка ДМВ</string>
+    <string name="handbook_uhf_four_face_broadcast_array_search">телевещание мачта круговая диаграмма marconi b8241 b 8241 азимут</string>
+    <string name="handbook_uhf_four_face_broadcast_array_summary">По четыре направленные панели на каждом этаже квадратной опоры</string>
+    <string name="handbook_uhf_four_face_broadcast_array_illustration_description">Два яруса панелей на квадратной мачте у приливного залива.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_intro">На каждом этаже квадратной опоры установлены четыре направленные панели. Они обращены наружу в четыре азимута. Если подобрать диаграммы отдельных панелей, геометрию опоры и питание, их поля складываются в почти круговую диаграмму в горизонтальной плоскости.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_scenarios">Наземное телевещание с одной башни в разные стороны. Несколько этажей с заданным распределением амплитуд и фаз позволяют формировать вертикальный луч и учитывать участки рядом с башней.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_frequencies">ДМВ, телевизионные диапазоны IV и V. Для Marconi B 8241 разные исполнения покрывали участки 470–580, 580–720 или 695–860 МГц.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_advantages">Четыре грани дают охват вокруг мачты. Этажи можно проектировать под заданный угол наклона луча и допустимые провалы вертикальной диаграммы.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_drawbacks">Поля соседних граней могут взаимно ослабляться. Равномерность зависит от ширины опоры, частоты, диаграммы панели и фазы питания. Панели, обтекатель и кабельная сеть увеличивают нагрузку на опору.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_pages">Том 2, § 34.1.3, с. 329, монтаж направленных полей по периметру опоры</string>
+    <string name="handbook_uhf_four_face_broadcast_array_wikipedia">Википедия, «Phased array», влияние фаз питания на диаграмму</string>
+    <string name="handbook_uhf_four_face_broadcast_array_kathrein">Kathrein Broadcast, монтажная фотография и схема четырех панелей на квадратной опоре</string>
+    <string name="handbook_uhf_four_face_broadcast_array_marconi">Marconi, паспорт B 8241, фотографии панелей и характеристики решетки</string>
+    <string name="handbook_uhf_four_face_broadcast_array_bbc">Marconi News, июнь 1968 г., заказ BBC на восьмиэтажные решетки</string>
+    <string name="handbook_uhf_four_face_broadcast_array_caption">Показаны два этажа и две соседние грани опоры. Панели на противоположных гранях скрыты. Общий обтекатель снят, чтобы была видна компоновка.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_geometry">Слева вид одного этажа сверху. Четыре панели расположены по граням, стрелки показывают их направления. Справа развертка двух этажей по двум видимым граням. Внутренний фидер и ответвления показаны условно.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_feed">Мощность подводят к панелям распределительной сетью. Амплитуды и относительные фазы на гранях задают азимутальную диаграмму. Разнос этажей и их питание влияют на вертикальную диаграмму. Проверяют всю сборку с опорой и обтекателем.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_formula">Для Marconi B 8241 заявлено отклонение горизонтальной диаграммы от круговой в пределах ±2,5 дБ. В стандартной комплектации панели закрыты стеклопластиковыми кожухами, вся сборка находится под общим цилиндрическим обтекателем.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_example">Пример компоновки из заказа BBC: восемь этажей по четыре панели, всего 32 панели. На 600 МГц длина волны в свободном пространстве около 0,50 м. Ширину опоры и разнос этажей берут из проекта конкретной решетки.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_one">Задают требуемую полосу и допустимую неравномерность по азимуту.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_two">Выбирают число этажей, расстояния между панелями и питание каждой ветви. Проверяют диаграмму с учетом опоры.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_step_three">Проверяют согласование, распределение мощности и диаграммы на нескольких частотах рабочей полосы.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_limits">Число панелей само по себе не задает усиление и равномерность покрытия. Оценивать их следует по диаграммам всей решетки.</string>
+    <string name="handbook_uhf_four_face_broadcast_array_practical">На треугольной опоре возможна компоновка с тремя гранями. На широкой опоре в книге также рассмотрено размещение большего числа панелей по периметру с поворотом их главных лучей. Для каждого варианта требуется свой расчет.</string>
+</resources>

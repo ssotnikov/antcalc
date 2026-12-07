@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_horizontal_vee_beam_title">Long-wire horizontal V-beam</string>
+    <string name="handbook_horizontal_vee_beam_search">vee beam horizontal v long wire open ended terminated travelling traveling wave 47 63 15 m</string>
+    <string name="handbook_horizontal_vee_beam_summary">Two horizontal long-wire arms meeting at the feedpoint</string>
+    <string name="handbook_horizontal_vee_beam_caption">Open-ended installation. Insulators support the far ends, and the arms are suspended at about the same height.</string>
+    <string name="handbook_horizontal_vee_beam_intro">Two equal long wires are suspended horizontally at an angle to each other. Each connects to one conductor of a balanced feeder at the apex. With open ends, the strongest directions lie along the bisector on either side of the apex. Far-end terminations reduce reflections and favour the direction towards the opening.</string>
+    <string name="handbook_horizontal_vee_beam_scenarios">A fixed directional HF antenna for long-distance work where there is room for three supports. Open ends suit two opposing directions. Terminations are useful when one direction is the priority.</string>
+    <string name="handbook_horizontal_vee_beam_frequencies">The primary band in the 63.05 m-per-arm example is 15 m. The same wire assembly is also described on 20 and 10 m. Its electrical length and radiation pattern change with band.</string>
+    <string name="handbook_horizontal_vee_beam_advantages">The radiator needs two wires and three supports. Choosing the angle lets the strongest arm lobes combine along the V axis. A tuned balanced feeder supports multiband use.</string>
+    <string name="handbook_horizontal_vee_beam_drawbacks">A large clear site is required. Frequency, height and ground govern the bearing and elevation of the peak. The terminated version dissipates some power in the resistors.</string>
+    <string name="handbook_horizontal_vee_beam_geometry">Plan view. X–X identifies the two apex terminals and L the equal arm lengths. The far ends are electrically open. Arrows mark illustrative directions along the axis at the design frequency.</string>
+    <string name="handbook_horizontal_vee_beam_feed">At the apex, connect each arm to its own conductor of a two-wire line. For multiband use, match the line impedance at the selected frequency. Approximately 600 Ω is reported for some very long examples. Measure the actual impedance at the feedpoint or a known plane along the line.</string>
+    <string name="handbook_horizontal_vee_beam_limits">The open 15 m example has a theoretical estimate of about 6.5 dBd. Actual levels and angles depend on height, ground and surroundings. This estimate does not apply to the terminated layout.</string>
+    <string name="handbook_horizontal_vee_beam_practical">Keep both arms symmetrical and route the open line clear of metal. Provide strain relief and weatherproof the terminating assemblies. At the open ends use insulators rated for high RF voltage.</string>
+    <string name="handbook_horizontal_vee_beam_illustration_description">Two long wires diverge from the apex towards distant supports, with open-wire feed running down by the near mast.</string>
+    <string name="handbook_horizontal_vee_beam_pages">Volume 1, § 11.4, pp. 208–210, figs. 11.12–11.13</string>
+    <string name="handbook_horizontal_vee_beam_example">The 15 m example uses two 63.05 m arms and a 47° apex angle. Each arm is about 4.5 λ. Horizontal spacing between the far ends is about 50.3 m before adding supports and ties.</string>
+    <string name="handbook_horizontal_vee_beam_measurements">Electrically longer arms generally call for a smaller design apex angle. For the terminated layout, check dimensions and resistance against the ground and the RF return arrangement.</string>
+    <string name="handbook_horizontal_vee_beam_step_one">Lay out the apex, bisector and far ends. Cut equal arms and mount them on insulators at similar heights.</string>
+    <string name="handbook_horizontal_vee_beam_step_two">Bring the open-wire line to separate apex terminals. Keep the far ends insulated for the open layout. For the traveling-wave version install separate loads and provide an RF return.</string>
+    <string name="handbook_horizontal_vee_beam_step_three">Check impedance and matching across working frequencies. Check resistor heating in the terminated version. Verify bearings with a site model or comparative measurements.</string>
+    <string name="handbook_horizontal_vee_beam_wikipedia">Wikipedia, “Antenna types,” horizontal V antennas</string>
+    <string name="handbook_horizontal_vee_beam_termination">One traveling-wave V-beam arrangement. Each far end connects through its own non-inductive resistor to an RF return. The arrow shows the favoured direction towards the opening. Select resistance and power ratings for the installation.</string>
+    <string name="handbook_horizontal_vee_beam_side">Side view along one arm. h is the wire height above local ground. Suspend the other arm at a similar height. The 15 m example gives no universal value for h. Select height for the desired elevation angle. One separate model with 7 λ arms uses a height of 1 λ over average ground.</string>
+    <string name="handbook_horizontal_vee_beam_cebik">L. B. Cebik, W4RNL. The Terminated Vee-Beam and Rhombic</string>
+    <string name="handbook_horizontal_vee_beam_musick_point">Musick Point Radio Group, ZL1ZLD. Installation and termination photo</string>
+    <string name="handbook_horizontal_vee_beam_arrl">ARRL, The Radio Amateur’s Handbook, 1943. Horizontal V antenna</string>
+</resources>

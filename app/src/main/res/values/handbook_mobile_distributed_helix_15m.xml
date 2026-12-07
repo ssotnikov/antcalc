@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_mobile_distributed_helix_15m_title">15 m mobile helical whip</string>
+    <string name="handbook_mobile_distributed_helix_15m_summary">Shortened HF radiator with variable-pitch winding</string>
+    <string name="handbook_mobile_distributed_helix_15m_search">15 m 21 MHz mobile HF helically wound fiberglass whip distributed loading</string>
+    <string name="handbook_mobile_distributed_helix_15m_illustration_description">A thin vertical radiator with a helical winding mounted on a metal vehicle roof.</string>
+    <string name="handbook_mobile_distributed_helix_15m_intro">A shortened mobile HF antenna made of copper wire wound on a tapered fiberglass rod. The winding itself is the radiator. Turns are widely spaced at the base, tighten toward the tip, and touch on the upper section.</string>
+    <string name="handbook_mobile_distributed_helix_15m_scenarios">Mobile receiving and transmitting on 15 metres. Mount the antenna vertically on a metal part of the vehicle body, with clearance around the radiator.</string>
+    <string name="handbook_mobile_distributed_helix_15m_frequencies">The 15-metre amateur band, around 21 MHz. The example is a single-band design.</string>
+    <string name="handbook_mobile_distributed_helix_15m_advantages">The radiator is 1.35 m long. Distributed winding avoids a heavy lumped coil on the whip.</string>
+    <string name="handbook_mobile_distributed_helix_15m_drawbacks">Winding geometry, installation, and the RF return through the vehicle body affect resonance and loss. Tune the antenna in its final mounting position.</string>
+    <string name="handbook_mobile_distributed_helix_15m_pages">Volume 2, § 28.2, pp. 188–189, figs. 28.8–28.9.</string>
+    <string name="handbook_mobile_distributed_helix_15m_wikipedia">Wikipedia, “Helical antenna.” Mobile HF helicals.</string>
+    <string name="handbook_mobile_distributed_helix_15m_geometry">The base is at left and the tip at right. Numbers above the sections give section lengths in millimetres. Numbers below give winding pitch. The final 0.8 indicates close winding with 0.8 mm wire. The marks are schematic.</string>
+    <string name="handbook_mobile_distributed_helix_15m_connections">Example of mounting on a metal roof. The coax centre conductor goes to the bottom of the winding through a matching network if required. The shield connects to the body. The cable runs below the roof.</string>
+    <string name="handbook_mobile_distributed_helix_15m_feed">Measure input impedance after installation. If the resistance at resonance differs from the feedline impedance, choose the matching arrangement from the measurements.</string>
+    <string name="handbook_mobile_distributed_helix_15m_dimensions">The 1350 mm fiberglass rod tapers from 10 mm to 4 mm. The bottom 10 mm is left bare for mounting. The published prototype starts with 12.45 m of 0.8 mm copper wire, allowing for tuning.</string>
+    <string name="handbook_mobile_distributed_helix_15m_spacing">From base to tip: 130 mm at 25 mm pitch, 190 mm at 12 mm pitch, 280 mm at 6 mm pitch, 360 mm at 3 mm pitch, and 380 mm of close winding.</string>
+    <string name="handbook_mobile_distributed_helix_15m_limits">The published example reports a bandwidth of about 500 kHz without specifying an SWR threshold. Measure the bandwidth of the actual installation using a stated threshold.</string>
+    <string name="handbook_mobile_distributed_helix_15m_practical">Wire length and installed radiator height describe different things. Wire length alone cannot reliably predict resonance without the pitch, diameter profile, and vehicle body.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_one">Mark the rod and wind one continuous wire from the base, reducing the pitch at each section. Leave wire at the tip for tuning.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_two">Mount the antenna on the vehicle. Measure resonance and, where needed, trim the wire at the tip in small steps, repeating the measurement after each change.</string>
+    <string name="handbook_mobile_distributed_helix_15m_step_three">Secure the winding after tuning. With the final installation in place, measure SWR in the intended part of the band and refine the match if needed.</string>
+</resources>

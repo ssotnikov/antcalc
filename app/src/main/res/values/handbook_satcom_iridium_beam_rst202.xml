@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst202_title">Beam RST202 mast antenna for Iridium and GNSS</string>
+    <string name="handbook_satcom_iridium_beam_rst202_search">beam rst202 rst 202 iridium gnss gps galileo qzss marine mast pole rail</string>
+    <string name="handbook_satcom_iridium_beam_rst202_summary">Passive Iridium communications and active GPS, Galileo and QZSS reception</string>
+    <string name="handbook_satcom_iridium_beam_rst202_illustration_description">White Beam RST202 radome on a side bracket on a vertical vessel pole.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_intro">The Beam RST202 combines a passive two-way Iridium path with an active satellite navigation receive path. A tapered adapter beneath the rounded cylindrical radome screws onto the bracket’s short hollow stem, which carries two cables.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_scenarios">Communications and positioning on a workboat or leisure craft with compatible equipment. The bracket fits a horizontal or vertical tube while keeping the antenna upright in both arrangements.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_frequencies">Iridium covers 1616–1626.5 MHz. The navigation path operates near 1575 MHz and Beam lists GPS, Galileo and QZSS support. The GPS L1, Galileo E1 and QZSS L1 signals use 1575.42 MHz. Both paths use right-hand circular polarization.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_advantages">One mounting point serves both paths. Different connector types help identify the lines, and the supplied bracket fits a suitable tube without a separate mounting platform.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_drawbacks">The passive Iridium path is sensitive to feeder loss. The navigation amplifier needs bias from compatible equipment, and both paths need a clear sky view. Main cable runs to the terminal are selected separately.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_pages">Volume 2, § 35.2, pp. 337–339: background on shipboard antennas and GPS reception.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_wikipedia">Wikipedia, “Satellite navigation”: GPS, Galileo and QZSS overview</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_product">Beam Communications, RST202: photographs and specifications</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_install">Beam Communications, RST202 guide, p. 2: bracket, seal and cables</string>
+    <string name="handbook_satcom_iridium_beam_rst202_beam_datasheet">Scan Antenna, IP68 test certificate C65000, Rev. A</string>
+    <string name="handbook_satcom_iridium_beam_rst202_caption">Example of installation on a vertical vessel pole with a side bracket. The radome faces upward and both cables exit below the mount.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_geometry">The side view shows the adapter seated on the short bracket stem, with the plate secured to the vertical pole by U-bolts. Two lines inside the stem represent the Iridium and GNSS cables.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_feed">The housing has a TNC jack for Iridium and an SMA jack for GNSS. Both paths are nominally 50 ohms. The GNSS amplifier is rated at 25 dB gain, 3–5.5 V DC and 20 mA. The Iridium antenna port is passive.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_formula">The body measures 95 mm in diameter and 150 mm in height, or 191 mm with its mounting base. It weighs about 0.91 kg with the bracket.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_example">Free-space wavelength is about 185 mm at the center of the Iridium band and 190 mm at 1575.42 MHz.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_one">Seat the rubber seal in the base groove. Thread the short leads through the base and connect them to their marked ports.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_two">Before seating the base, form an approximately 30 mm loop in the GNSS lead as shown by Beam. Fasten the base with four bolts, route the leads through the hollow stem and screw the antenna onto it.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_step_three">Secure the bracket with its U-bolts, connect the main feeders and provide strain relief. Check communications and navigation reception.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_limits">Beam recommends keeping total Iridium line loss below 3 dB including connectors. The IP68 certificate applies to the tested RST202 configuration identified in the document. Seal external cable joints separately.</string>
+    <string name="handbook_satcom_iridium_beam_rst202_practical">Keep the sky around the radome clear. Check connector and GNSS bias compatibility with the terminal before installation. Verify Iridium registration and a position fix separately after mounting.</string>
+</resources>

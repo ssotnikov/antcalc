@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_satellite_dish_title">Офсетная спутниковая антенна</string>
+    <string name="handbook_offset_satellite_dish_search">спутниковая тарелка парабола внеосевой фокус ку Ku СВЧ офсет LNB облучатель угол места</string>
+    <string name="handbook_offset_satellite_dish_summary">Овальное зеркало и облучатель на нижнем кронштейне</string>
+    <string name="handbook_offset_satellite_dish_illustration_description">Овальное зеркало на настенной опоре. Нижний кронштейн удерживает конвертер, облучатель обращен к зеркалу.</string>
+    <string name="handbook_offset_satellite_dish_intro">Зеркало представляет собой боковой участок параболоида. Облучатель находится у его фокуса, перед нижней частью зеркала. Ось приема направлена выше, чем перпендикуляр к плоскости кромки, поэтому даже почти вертикальное зеркало может принимать спутник над горизонтом.</string>
+    <string name="handbook_offset_satellite_dish_pages">Том 2, § 29.5.3, с. 230–233, рис. 29.30</string>
+    <string name="handbook_offset_satellite_dish_wikipedia">Википедия, «Offset dish antenna», устройство офсетного зеркала.</string>
+    <string name="handbook_offset_satellite_dish_geometry">Вид сбоку. Стрелки идут вдоль оси приема. Отраженные лучи сходятся в фокусе F. Пунктир показывает плоскость кромки в разрезе и перпендикуляр к ней, чтобы был виден офсетный угол.</string>
+    <string name="handbook_offset_satellite_dish_eumetsat">EUMETSAT / EUMeTrain, фотография и сравнение типов, слайд 14.</string>
+    <string name="handbook_offset_satellite_dish_kathrein">Kathrein CAS 80, пример серийной офсетной антенны.</string>
+    <string name="handbook_offset_satellite_dish_scenarios">Прием спутникового телевидения и радиовещания с одной орбитальной позиции. Для монтажа на стене или под карнизом проверяют обзор в направлении спутника.</string>
+    <string name="handbook_offset_satellite_dish_frequencies">Бытовые офсетные зеркала для спутникового телевидения обычно работают с конвертерами Ku-диапазона. Например, для Kathrein CAS 80 указана полоса 10,7–12,75 ГГц.</string>
+    <string name="handbook_offset_satellite_dish_advantages">Облучатель и нижний кронштейн вынесены из основной проекции зеркала. Это уменьшает затенение апертуры.</string>
+    <string name="handbook_offset_satellite_dish_drawbacks">По одному наклону зеркала сложно определить направление приема без офсетного угла модели. Для устойчивого приема важны точное наведение и жесткость кронштейна.</string>
+    <string name="handbook_offset_satellite_dish_feed">Облучатель закрепляют на конце штатной нижней штанги и направляют на зеркало. Кабель 75 Ом подключают к выходу LNB, фиксируют вдоль штанги и защищают наружный разъем от влаги.</string>
+    <string name="handbook_offset_satellite_dish_limits">Фокус офсетного зеркала определяют по геометрии исходного параболоида или по установочным размерам производителя. Для разных моделей положение облучателя и офсетный угол различаются.</string>
+    <string name="handbook_offset_satellite_dish_practical">При монтаже под карнизом проверьте зазор по реальному направлению луча: линия от отражателя к спутнику идет выше видимого поворота зеркала.</string>
+    <string name="handbook_offset_satellite_dish_formula">Офсетный угол — разность между углом места луча и углом подъема перпендикуляра к плоскости кромки. Например, при офсетном угле 25° и угле места 30° этот перпендикуляр поднят над горизонтом на 5°. Для наведения используйте данные своей модели.</string>
+    <string name="handbook_offset_satellite_dish_example">Описанный пример Kathrein имеет номинальный диаметр 75 см. Для выбора размера зеркала учитывают уровень сигнала в месте приема и запас на дождь.</string>
+    <string name="handbook_offset_satellite_dish_step_one">Закрепите опору вертикально и проверьте, что направление на спутник свободно от препятствий.</string>
+    <string name="handbook_offset_satellite_dish_step_two">Соберите штатный кронштейн и установите LNB. Для линейной поляризации выставьте начальный угол его поворота.</string>
+    <string name="handbook_offset_satellite_dish_step_three">Выставьте азимут и угол места по шкале крепления. Уточните наведение и поворот LNB по показанию качества приема.</string>
+</resources>

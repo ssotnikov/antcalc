@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_doppler_df_array_title">Doppler direction-finding array</string>
+    <string name="handbook_doppler_df_array_search">pseudo Doppler synthetic Doppler radio direction finder eight switched elements circular array</string>
+    <string name="handbook_doppler_df_array_summary">Eight vertical antennas on a circle with electronic scanning</string>
+    <string name="handbook_doppler_df_array_illustration_description">Eight vertical whips in a circle with a central switch unit.</string>
+    <string name="handbook_doppler_df_array_intro">Fixed elements sit around a circle. The electronics either route them to the receiver in sequence or smoothly vary the contribution from adjacent elements. This emulates a single antenna moving in a circle. The phase of the resulting periodic component relative to the scan reference provides the bearing.</string>
+    <string name="handbook_doppler_df_array_scenarios">Receive-only bearing measurements on vertically polarized VHF and UHF beacons and amateur transmitters. Suitable for a fixed or transportable receiving installation with a known array orientation.</string>
+    <string name="handbook_doppler_df_array_frequencies">VHF and UHF. The book gives 225–400 MHz as a marine example. The published eight-whip prototype targets 144–146 MHz. The eight-element DDF7091 and DDF7092 are specified for 115–250 and 250–500 MHz, respectively.</string>
+    <string name="handbook_doppler_df_array_advantages">There is no mechanical rotation. One receiver chain can process signals from the complete array. Eight evenly spaced positions give a 45° scan step.</string>
+    <string name="handbook_doppler_df_array_drawbacks">Reflections and variations in element response or line delay distort the measured phase. Element count alone does not determine bearing accuracy.</string>
+    <string name="handbook_doppler_df_array_pages">Volume 2, § 35.2, p. 338, Doppler antenna</string>
+    <string name="handbook_doppler_df_array_wikipedia">Wikipedia, “Doppler radio direction finding”, circular scanning principle</string>
+    <string name="handbook_doppler_df_array_avitec">Arif Basuki et al., AVITEC, Figs. 3–4, prototype layout and photograph</string>
+    <string name="handbook_doppler_df_array_models">Doppler Systems, production eight-element arrays and frequency ranges</string>
+    <string name="handbook_doppler_df_array_summing">Doppler Systems, smooth-summing operating principle</string>
+    <string name="handbook_doppler_df_array_caption">A test configuration is shown. Each of the eight whips has its own line to the central unit.</string>
+    <string name="handbook_doppler_df_array_geometry">Left: top view. The eight dots are the element positions and the lines run to the switching unit. The arrow shows the scan direction. Right: an illustrative periodic receiver component whose phase is used to estimate azimuth.</string>
+    <string name="handbook_doppler_df_array_feed">Matched branches connect the elements to a switch unit and its common output goes to the receiver. The processor needs a scan-synchronous reference and the known angular position of the first element.</string>
+    <string name="handbook_doppler_df_array_formula">In the published 144–146 MHz design, eight 51 cm whips lie on a circle with a radius of about 30.5 cm. The straight-line spacing of adjacent elements is about 23.3 cm for this radius.</string>
+    <string name="handbook_doppler_df_array_example">The straight-line spacing for N evenly spaced elements is 2r × sin(π/N), where r is the radius. Radius and element design depend on the band, receiver and processing method.</string>
+    <string name="handbook_doppler_df_array_step_one">Place identical vertical elements around a circle and set the array zero direction.</string>
+    <string name="handbook_doppler_df_array_step_two">Verify element sequence, feed lines and synchronization with the receiver.</string>
+    <string name="handbook_doppler_df_array_step_three">Calibrate against a source at a known bearing and repeat the check from another direction.</string>
+    <string name="handbook_doppler_df_array_limits">The 45° angle is the element spacing. Bearing comes from phase, so its resolution and absolute error depend on processing and reception conditions.</string>
+    <string name="handbook_doppler_df_array_practical">Eight whips are one implementation. Fixed-site models can also use broadband biconical dipoles. Calibrate the array, switching unit and algorithm as a system.</string>
+</resources>

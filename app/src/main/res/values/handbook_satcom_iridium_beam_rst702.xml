@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst702_title">Beam RST702 marine antenna for Iridium and GPS</string>
+    <string name="handbook_satcom_iridium_beam_rst702_search">beam rst702 rst 702 iridium gps marine vessel pole mount</string>
+    <string name="handbook_satcom_iridium_beam_rst702_summary">Passive Iridium and active GPS L1 under one radome</string>
+    <string name="handbook_satcom_iridium_beam_rst702_illustration_description">White Beam RST702 radome on a dark tube secured to a vessel railing.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_intro">The Beam RST702 combines a passive antenna for two-way Iridium communications with an active GPS L1 receive antenna. The white radome and tapered adapter mount upright on a supplied hollow tube that carries two separate cables.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_scenarios">Iridium communications and GPS reception on a leisure or work vessel using a compatible terminal. The supplied tube can mount alongside a rail or on a separate support with a clear sky view.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_frequencies">Beam specifies 1621 ± 5 MHz for Iridium and 1575 ± 5 MHz for GPS. The nominal GPS L1 signal frequency is 1575.42 MHz. Both paths use right-hand circular polarization.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_advantages">The shared housing saves space on the vessel. Separate cables let each path connect independently, and the tube covers the connectors and routes the cables downward.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_drawbacks">The passive Iridium path is sensitive to long feeder losses. The GPS amplifier requires power. Superstructure blocking the sky can degrade communications and positioning.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_pages">Volume 2, § 35.2, pp. 337–339: background on shipboard antennas and GPS reception.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_wikipedia">Wikipedia, “Iridium satellite constellation”: Iridium network overview</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_product">Beam Communications, RST702: photographs and specifications</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_install">Beam Communications, RST700/702 installation guide</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_datasheet">Beam Communications, RST702: routing diagram for both cables</string>
+    <string name="handbook_satcom_iridium_beam_rst702_caption">Rail installation on a vessel. Both feeders run inside the tube, exit at the bottom and are secured to the support.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_geometry">The sketch shows the radome, tapered adapter and hollow support. The two lines inside the support represent the Iridium and GPS cables. Secure the cables near the lower exit so they do not load the connectors.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_feed">The housing has two SMA jacks and both paths are nominally 50 ohms. The datasheet lists 26 dB gain, 3 V bias and 35 mA for GPS. The Iridium port is passive. Check GPS bias and the feeder loss budget against the terminal manual.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_formula">The housing is 76.2 mm in diameter, about 80.5 mm high and weighs about 127 g. The supplied pole is 305 mm long.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_example">Free-space wavelength is about 185 mm at 1621 MHz and 190 mm at GPS L1.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_one">Choose an unobstructed location with a clear view of the sky and separation from vessel radar.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_two">Route both cables through the tube and adapter, then connect them to the marked Iridium and GPS ports.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_three">Fasten the adapter to the housing with four screws, mount the tube upright and secure both cables near the lower exit for strain relief.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_limits">Beam discontinued this model. Its installation guide gives a target of less than 3 dB total loss in the passive Iridium feed between antenna and terminal, including connectors.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_practical">Label both ends of each feeder before routing. Check GPS reception and Iridium registration separately with a clear sky view.</string>
+</resources>

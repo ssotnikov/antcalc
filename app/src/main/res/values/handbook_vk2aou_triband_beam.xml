@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_vk2aou_triband_beam_title">VK2AOU three-band directional beam</string>
+    <string name="handbook_vk2aou_triband_beam_search">VK2AOU Рукерт Ruckert triband beam LC 20 м 15 м 10 м волновой канал</string>
+    <string name="handbook_vk2aou_triband_beam_summary">Three linear elements with LC networks and two feed inputs</string>
+    <string name="handbook_vk2aou_triband_beam_intro">Hans Ruckert’s rotatable Yagi uses two parallel LC networks wired in series across the center gap of each element. Together with the element they produce three resonances. The director, driven element and reflector shape the pattern on each band. Ruckert’s three-band quad uses wire loops. This beam uses three straight elements.</string>
+    <string name="handbook_vk2aou_triband_beam_scenarios">Fixed directional operation on 20, 15 and 10 m with one rotatable mast. The installation needs clearance for a span of up to 7.3 m and a boom over 4 m long.</string>
+    <string name="handbook_vk2aou_triband_beam_frequencies">The 20, 15 and 10 m amateur bands. The documented driven-element targets are 14.15, 21.20 and 28.50 MHz. Tune the reflector below and the director above these frequencies.</string>
+    <string name="handbook_vk2aou_triband_beam_advantages">The same elements serve all three bands. Changing the feed input switches between 10 m and the 15/20 m pair. Adjustable networks let the builder trim the parasitic resonances.</string>
+    <string name="handbook_vk2aou_triband_beam_drawbacks">Six networks interact during adjustment. The design calls for two feeders and weather protection for the capacitors. Ground proximity has a particularly strong effect on 20 m resonance.</string>
+    <string name="handbook_vk2aou_triband_beam_illustration_description">Three parallel tubular elements with center enclosures. Two cables exit the driven element enclosure.</string>
+    <string name="handbook_vk2aou_triband_beam_caption">The enclosures protect the resonant networks. Both feeders connect to separate coupling coils in the middle element.</string>
+    <string name="handbook_vk2aou_triband_beam_geometry">Plan view. Each pair of arms is joined by two series-connected parallel LC networks. Only the driven element has two coupling coils. They are shown in color without an electrical connection to the main networks. The physical axes of the two main coils are perpendicular.</string>
+    <string name="handbook_vk2aou_triband_beam_feed">LK1 couples to L3 for 10 m, with two turns as a starting point. LK2 couples to L4 for 15 and 20 m, with three turns as a starting point. Both references apply to roughly 60–75 Ω coax. Adjust coupling by measurement for other impedances.</string>
+    <string name="handbook_vk2aou_triband_beam_dimensions_one">Arm lengths are 3.15 m for the director, 3.40 m for the driven element and 3.61 m for the reflector. Each center gap is 75 mm. Director-to-driven spacing is 1.52 m and driven-to-reflector spacing is 2.74 m. The documented assembly used 21 mm tubing.</string>
+    <string name="handbook_vk2aou_triband_beam_dimensions_two">Main coil diameter is 40 mm. Director L1/L2 use 4/7 turns over 45/70 mm, with C1/C2 around 65/100 pF. Driven element L3/L4 use 5/7 turns over 50/45 mm, with C3/C4 around 62/85 pF. Reflector L5/L6 use 6/8 turns over 47/60 mm, with C5/C6 around 60/70 pF.</string>
+    <string name="handbook_vk2aou_triband_beam_limits">Coil turns and capacitances are starting values for this geometry. Both six and seven turns are reported for L2. This example starts at seven. Use the measured resonances of the assembled director as the final criterion.</string>
+    <string name="handbook_vk2aou_triband_beam_practical">Low SWR alone does not establish directivity. Incorrect parasitic tuning can weaken or shift the main lobe. Compare forward and rear readings at the operating height.</string>
+    <string name="handbook_vk2aou_triband_beam_pages">Volume 1, § 18.2, pp. 301–304, figs. 18.15–18.17</string>
+    <string name="handbook_vk2aou_triband_beam_step_one">Assemble the three split elements and insulate the two halves at their mounts. Join them through their respective networks. Route both feeds to the driven element and provide strain relief at the enclosure.</string>
+    <string name="handbook_vk2aou_triband_beam_step_two">Measure the element resonances individually. Reflector targets are 13.45, 20.14 and 27.07 MHz. Director targets are 14.72, 22.05 and 29.65 MHz. These targets apply at installation height.</string>
+    <string name="handbook_vk2aou_triband_beam_step_three">Trim 20 and 15 m first, alternating small capacitor changes. Then refine 10 m tuning. Check matching and forward and rear response on each band.</string>
+    <string name="handbook_vk2aou_triband_beam_wikipedia">Wikipedia, Yagi–Uda antenna. Driven and parasitic element roles</string>
+    <string name="handbook_vk2aou_triband_beam_author">Hans Ruckert, VK2AOU. The Triband Beam at VK2AOU. Author’s description and alignment</string>
+    <string name="handbook_vk2aou_triband_beam_radiouniverse">RadioUniverse. VK2AOU three-band Yagi. Earlier schematic and tuning example</string>
+</resources>

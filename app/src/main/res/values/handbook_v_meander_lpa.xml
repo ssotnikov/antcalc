@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_v_meander_lpa_title">V-shaped log-periodic meander antenna</string>
+    <string name="handbook_v_meander_lpa_summary">Two separate VHF meander planes fed at the V apex</string>
+    <string name="handbook_v_meander_lpa_search">V shaped log periodic meander zig zag trapezoidal VHF 48 230 MHz wideband HF shortwave rotatable broadcast Rohde Schwarz Riyadh AK 226/4471/300</string>
+    <string name="handbook_v_meander_lpa_illustration_description">Two mast-mounted meander planes diverge from a narrow apex. Adjacent crossbars are linked at alternating ends.</string>
+    <string name="handbook_v_meander_lpa_intro">Each plane uses transverse rods that shrink in length and spacing toward the feedpoint. Alternating end links join adjacent rods into a meander. The two identical planes are mirrored, set 45° apart, and fed at the narrow apex.</string>
+    <string name="handbook_v_meander_lpa_scenarios">Directional reception on multiple VHF frequencies with one antenna. Horizontal rods give horizontal polarization. For transmission, check the match and power rating of the matching device.</string>
+    <string name="handbook_v_meander_lpa_frequencies">The documented geometry covers 48–230 MHz. The bottom of that range requires the longest rods and sufficient installation clearance.</string>
+    <string name="handbook_v_meander_lpa_advantages">One antenna covers a wide band. The balanced feed at the apex can be connected to a two-wire line of similar characteristic impedance.</string>
+    <string name="handbook_v_meander_lpa_drawbacks">The broad rear and two inclined planes require rigid spacers and clearance. Incorrect meander connections and metal between the planes affect the match and radiation pattern.</string>
+    <string name="handbook_v_meander_lpa_pages">Volume 2, § 26.6, pp. 158–160, figs. 26.45–26.47, table 26.4</string>
+    <string name="handbook_v_meander_lpa_wikipedia">Wikipedia, “Log-periodic antenna”</string>
+    <string name="handbook_v_meander_lpa_geometry">One plane. The beam points toward the narrow end. Links connect only adjacent rods and alternate sides. Each rod is electrically bonded to its conductive boom.</string>
+    <string name="handbook_v_meander_lpa_article">Patent RU2253926C1, description of the earlier meander-plane design.</string>
+    <string name="handbook_v_meander_lpa_connections">Side view. The planes open by 45° and insulating spacers keep them apart. The balanced feeder terminals connect to separate planes at the apex.</string>
+    <string name="handbook_v_meander_lpa_feed">The described version has a balanced input of about 120–130 Ω and can be fed with 120 Ω balanced line. For coax, use a broadband balun and matching arrangement suited to the line impedance.</string>
+    <string name="handbook_v_meander_lpa_dimensions">Element lengths for one plane in order are 3000, 2120, 1500, 1060, 750, 530, 375, 265 and 265 mm. The last dimension is for the slanted section near the feedpoint.</string>
+    <string name="handbook_v_meander_lpa_spacing">Transverse element positions measured from the apex along the plane axis are 2600, 1840, 1300, 920, 650, 460, 325 and 230 mm.</string>
+    <string name="handbook_v_meander_lpa_angles">The plane has a 60° flare and the angle between planes is 45°. The scale factor τ is 0.707 and spacing factor σ is 0.1216.</string>
+    <string name="handbook_v_meander_lpa_materials">The described rods use 8–10 mm aluminium tubes or rods, and the links use 1.5–3 mm wire. A 30 × 30 mm wooden boom requires a conductive strip to bond the rods.</string>
+    <string name="handbook_v_meander_lpa_limits">The band and input impedance apply to the stated geometry. Recheck performance after changing dimensions, angles or the feed arrangement.</string>
+    <string name="handbook_v_meander_lpa_practical">Before mounting, check continuity from rods to boom within each plane and isolation between the two planes with the feeder disconnected.</string>
+    <string name="handbook_v_meander_lpa_step_one">Lay out two identical planes. Bond the rods to the conductive boom and join their ends in the specified order.</string>
+    <string name="handbook_v_meander_lpa_step_two">Mirror one plane and install both 45° apart. Fit insulating spacers and prepare separate terminals at the apex.</string>
+    <string name="handbook_v_meander_lpa_step_three">Connect and strain-relieve the feeder near the terminals, then check the match across the operating band after installation.</string>
+</resources>

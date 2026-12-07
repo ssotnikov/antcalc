@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_marine_crossed_loop_df_title">Bellini–Tosi marine direction finder</string>
+    <string name="handbook_marine_crossed_loop_df_search">Bellini Tosi crossed loops marine direction finder radio compass radiogoniometer Marconi sense antenna</string>
+    <string name="handbook_marine_crossed_loop_df_summary">Two fixed crossed loops and a radiogoniometer</string>
+    <string name="handbook_marine_crossed_loop_df_illustration_description">Two vertical circular direction-finding loops on a shared mast above the ship superstructure.</string>
+    <string name="handbook_marine_crossed_loop_df_intro">Two fixed vertical loops are oriented fore-and-aft and athwartships. Their signals feed the two stationary coils of a radiogoniometer. Rotating a third, search coil finds the bearing from a signal null while the mast-mounted loops remain fixed.</string>
+    <string name="handbook_marine_crossed_loop_df_scenarios">Historical marine radionavigation and direction finding on long and medium waves. The instrument gives a bearing relative to the bow. Chart use requires the vessel heading and installation corrections.</string>
+    <string name="handbook_marine_crossed_loop_df_frequencies">LF and MF. One design with loops approximately 1 m in diameter is described with a 190–550 kHz range and 95 Ω input impedance. Other direction finders can use different bands and input parameters.</string>
+    <string name="handbook_marine_crossed_loop_df_advantages">The loops can be mounted in a suitable position outside the wheelhouse. The operator rotates only the compact search coil at the receiver.</string>
+    <string name="handbook_marine_crossed_loop_df_drawbacks">A null gives a line of bearing with a 180° ambiguity. The superstructure and rigging can introduce error. Accurate bearings require calibration and a stable signal.</string>
+    <string name="handbook_marine_crossed_loop_df_pages">Volume 2, § 35.2, p. 338, crossed loops</string>
+    <string name="handbook_marine_crossed_loop_df_wikipedia">Wikipedia, “Bellini–Tosi direction finder”, development of the design</string>
+    <string name="handbook_marine_crossed_loop_df_marconi">Marconi Type 2469 B, photographs of a naval crossed-loop antenna</string>
+    <string name="handbook_marine_crossed_loop_df_iala">IALA marine navigation dictionary, direction-finder definition</string>
+    <string name="handbook_marine_crossed_loop_df_navigation">Marine Electronic Navigation, Figs. 4.15–4.18, shipboard layout and goniometer</string>
+    <string name="handbook_marine_crossed_loop_df_japan">Cultural Heritage Online, Japan, shipboard circular loop antenna photograph</string>
+    <string name="handbook_marine_crossed_loop_df_caption">The shipboard loop assembly is shown. The loop planes are 90° apart. Both feed lines run along the mast to the equipment.</string>
+    <string name="handbook_marine_crossed_loop_df_geometry">Left: top-view projection of the two loops. They cross geometrically and have separate terminals. Right: operating principle of the goniometer, with two perpendicular stationary coils and a rotating search coil inside them.</string>
+    <string name="handbook_marine_crossed_loop_df_feed">Each loop goes to its corresponding goniometer coil. A separate omnidirectional sense antenna can resolve the ambiguity when its signal is combined at the required level and phase, yielding one distinct null.</string>
+    <string name="handbook_marine_crossed_loop_df_formula">At 300 kHz the wavelength is about 1 km. A 1 m loop diameter is about 0.001 λ, so turns, loss and matching to the input circuit matter.</string>
+    <string name="handbook_marine_crossed_loop_df_example">Bearing example. A transmitter 30° to starboard of the bow with a true ship heading of 70° gives a true bearing of 100° after any required instrument correction.</string>
+    <string name="handbook_marine_crossed_loop_df_step_one">Align one loop with the hull centerline and the other athwartships. Keep their terminals separate and connect both channels as specified.</string>
+    <string name="handbook_marine_crossed_loop_df_step_two">Calibrate against transmitters on known bearings and record installation corrections.</string>
+    <string name="handbook_marine_crossed_loop_df_step_three">Find the null with the search coil. If a sense antenna is fitted, use it to identify which of the two bearings points to the transmitter.</string>
+    <string name="handbook_marine_crossed_loop_df_limits">Loop placement and channel phase balance affect accuracy. The diagram illustrates the classic operating principle.</string>
+    <string name="handbook_marine_crossed_loop_df_practical">Later systems process the two loop signals electronically. Bearings still need to be referenced to the vessel and corrected for installation effects.</string>
+</resources>

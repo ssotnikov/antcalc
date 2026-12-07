@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="110dp"
+    android:viewportWidth="320" android:viewportHeight="110">
+    <path android:fillColor="#F4F7F7" android:pathData="M0 0H320V110H0Z"/>
+    <path android:strokeColor="#82959c" android:strokeWidth="1.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M66 21v76m5-76v76"/>
+    <path android:strokeColor="#82959c" android:strokeWidth="1.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M215 44h36"/>
+    <path android:strokeColor="#135963" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M28 25h81M19 48h44m11 0h44M22 89h93"/>
+    <path android:strokeColor="#135963" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M162 32h17m21 0h31m8 0h29m21 0h17M155 90h157"/>
+    <path android:strokeColor="#ad7343" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M162 32c-5-7-10-4-10 0s5 5 10 0m17 0q1-8 3.5 0t3.5 0t3.5 0t3.5 0t3.5 0t3.5 0m68 0q1-8 3.5 0t3.5 0t3.5 0t3.5 0t3.5 0t3.5 0m17 0c5-7 10-4 10 0s-5 5-10 0"/>
+    <path android:strokeColor="#ad7343" android:strokeWidth="1.55" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M178 85l55-11 55 11m-81 5v12h24m0-4v8m5-8v8m0-4h23V90"/>
+    <path android:strokeColor="#82959c" android:strokeWidth="1.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M178 85v5m110-5v5m-55-16v16"/>
+    <path android:strokeColor="#388594" android:strokeWidth="1.35" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M63 48v25m11-25v25m-11-17h11m-11 8h11"/>
+    <path android:strokeColor="#388594" android:strokeWidth="1.35" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M231 32v25m8-25v25m-8-17h8m-8 8h8"/>
+</vector>

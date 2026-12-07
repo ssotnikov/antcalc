@@ -7,6 +7,9 @@
     <string name="handbook_bookmarks_empty_hint">Откройте карточку антенны и нажмите «Добавить в закладки».</string>
     <string name="handbook_bookmark_add">Добавить в закладки</string>
     <string name="handbook_bookmark_remove">Удалить из закладок</string>
+    <string name="handbook_send_feedback">Отправить отзыв</string>
+    <string name="handbook_feedback_subject">Отзыв: %1$s</string>
+    <string name="handbook_feedback_no_email_app">Нет почтового приложения, чтобы открыть черновик письма.</string>
     <string name="handbook_bookmark_added">Добавлено в закладки</string>
     <string name="handbook_bookmark_removed">Удалено из закладок</string>
     <string name="handbook_bookmark_restored">Закладка восстановлена</string>
@@ -34,6 +37,8 @@
     <string name="handbook_hf">КВ</string>
     <string name="handbook_vhf">УКВ (VHF)</string>
     <string name="handbook_uhf">ДМВ (UHF)</string>
+    <string name="handbook_vlf">СДВ (VLF)</string>
+    <string name="handbook_shf">СВЧ (SHF)</string>
     <string name="handbook_all_uses">Любое назначение</string>
     <string name="handbook_receive">Прием</string>
     <string name="handbook_transmit">Передача</string>

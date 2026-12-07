@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_cb_base_five_eighths_27_title">27 MHz 5/8-wave base antenna</string>
+    <string name="handbook_cb_base_five_eighths_27_summary">Vertical whip with radials and a base matching network</string>
+    <string name="handbook_cb_base_five_eighths_27_search">CB 27 MHz 11 m fixed base station ground plane 5/8 five eighths vertical radials Hirschmann 275/8 Sirio 827</string>
+    <string name="handbook_cb_base_five_eighths_27_illustration_description">A tall vertical whip on a mast with short radials around the feed assembly.</string>
+    <string name="handbook_cb_base_five_eighths_27_intro">A vertical radiator about five-eighths of a wavelength long. The base holds a matching network and radials that provide the other side of the feed. Polarization is vertical. A symmetrical installation gives a nearly omnidirectional pattern in the horizontal plane.</string>
+    <string name="handbook_cb_base_five_eighths_27_scenarios">A fixed CB station for contacts with vehicles and other base stations. Useful when coverage in all directions is needed and the site can accommodate a tall whip.</string>
+    <string name="handbook_cb_base_five_eighths_27_frequencies">Around 27 MHz in the 11 m CB band. The dimensions are compared at 27.12 MHz.</string>
+    <string name="handbook_cb_base_five_eighths_27_advantages">At a suitable mounting height and site, the longer whip can concentrate more radiation at low elevation angles.</string>
+    <string name="handbook_cb_base_five_eighths_27_drawbacks">A whip nearly 7 m tall imposes significant wind loading. The actual pattern depends on mounting height, ground, mast and nearby metal.</string>
+    <string name="handbook_cb_base_five_eighths_27_pages">Volume 2, § 28.5.3, pp. 199–200</string>
+    <string name="handbook_cb_base_five_eighths_27_article">Sirio Antenne. SIRIO 827, specifications and installation manual</string>
+    <string name="handbook_cb_base_five_eighths_27_wikipedia">Wikipedia, “Monopole antenna,” the monopole principle and ground plane</string>
+    <string name="handbook_cb_base_five_eighths_27_geometry">Side view at left. A is the vertical whip, B the base matching assembly, and C the radials. At right, the plan view shows the eight evenly spaced radials of the Sirio 827 example. They meet at one hub and have no electrical connection at the outer edge.</string>
+    <string name="handbook_cb_base_five_eighths_27_feed">Connect 50 Ω coax to the matching assembly at the base. The Sirio 827 uses a DC-grounded transformer and an SO-239 connector. Follow the equipment manual for mast grounding.</string>
+    <string name="handbook_cb_base_five_eighths_27_dimensions">At 27.12 MHz, five-eighths of a free-space wavelength is about 6.91 m. The Hirschmann 27 5/8 whip is 6.76 m long and is reported as about 3 dB above a quarter-wave ground plane.</string>
+    <string name="handbook_cb_base_five_eighths_27_spacing">The Sirio 827 is specified at around 6.70 m tall, with eight 1.40 m radials. The manufacturer lists 1.5 dBd (3.65 dBi) of gain for this model.</string>
+    <string name="handbook_cb_base_five_eighths_27_limits">Published figures depend on the antenna model and measurement conditions. SWR alone cannot establish the radiation angle or gain relative to another antenna.</string>
+    <string name="handbook_cb_base_five_eighths_27_practical">Repeat the measurement after raising the antenna. The roof and surroundings can change the frequency of minimum SWR.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_one">Assemble the whip sections and fix all the radials around the hub. Set the initial adjustable-tip extension using the instructions for your model.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_two">Fix the antenna to a suitable mast away from power lines. Secure the feed line to the mast and weatherproof the outdoor connection.</string>
+    <string name="handbook_cb_base_five_eighths_27_step_three">Check SWR at the installed site. Adjust the top section for the primary channel and check readings at the edges of the channels used.</string>
+</resources>

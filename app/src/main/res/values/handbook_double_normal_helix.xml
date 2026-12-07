@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_double_normal_helix_title">Center-fed double helical whip</string>
+    <string name="handbook_double_normal_helix_summary">Coaxial radiator and counterpoise springs, feedline inside the lower spring</string>
+    <string name="handbook_double_normal_helix_search">double helical two springs center-fed whip portable 2 m 70 cm VHF UHF Korte Körte DF7UL</string>
+    <string name="handbook_double_normal_helix_illustration_description">Two coaxial springs with the sleeve removed. One is supported by a plastic tube, the other surrounds the coax running to the connector.</string>
+    <string name="handbook_double_normal_helix_intro">Two short helices share one axis. At the central feedpoint, the upper helix connects to the coax center conductor and the lower helix to the shield. The lower helix surrounds the feedline and serves as a counterpoise. A common sleeve protects both helices.</string>
+    <string name="handbook_double_normal_helix_scenarios">Compact local communications from a handheld or fixed radio. In a vertical installation, the main radiation is broadside to the axis.</string>
+    <string name="handbook_double_normal_helix_frequencies">Separate versions are described for 2 m and 70 cm. Each version has its own helix and feedline dimensions.</string>
+    <string name="handbook_double_normal_helix_advantages">The built-in counterpoise reduces dependence on the radio body and nearby objects. Routing the feedline inside the lower section keeps the assembly compact.</string>
+    <string name="handbook_double_normal_helix_drawbacks">The two separate center connections require careful assembly and insulation. Spring extension, the sleeve and nearby objects affect tuning.</string>
+    <string name="handbook_double_normal_helix_pages">Volume 2, § 26.8, p. 162, figs. 26.50–26.51\nThe chapter bibliography cites H. Körte (DF7UL), “Baubeschreibung einer Wendelantenne,” CQ-DL, no. 3, 1981, p. 125.</string>
+    <string name="handbook_double_normal_helix_wikipedia">Wikipedia, “Helical antenna”</string>
+    <string name="handbook_double_normal_helix_geometry">The sleeve is shown removed. A is the radiator on a plastic tube and B is the counterpoise around the feedline. The connector is on the right. The two helices connect to different conductors at the center.</string>
+    <string name="handbook_double_normal_helix_connections">Electrical diagram. A connects to the center conductor (1), B to the shield (2). A direct short between them with the radio disconnected indicates an assembly fault.</string>
+    <string name="handbook_double_normal_helix_feed">Coax runs from the connector to the middle of the antenna. The lower helix is bonded to the shield only at the feedpoint. Insulation separates them along the remaining length.</string>
+    <string name="handbook_double_normal_helix_dimensions">For 70 cm, the description specifies a 150 mm piece of RG-213 and two 30-turn springs made from 1 mm steel wire. Coil diameter is 10 mm and the plastic support tube under the radiator is 9 mm.</string>
+    <string name="handbook_double_normal_helix_spacing">For 2 m, the text specifies a 500 mm piece of RG-213 and springs of 8.5 and 9.5 turns. It gives extended lengths of 350 and 550 mm, while the drawing prints 110 and 130 mm next to the lower coil. Those dimensions need confirmation from the original publication or a test build.</string>
+    <string name="handbook_double_normal_helix_source_discrepancy">In the 70 cm version, the text gives 110 mm when describing extension, while the drawing shows 55 and 35 mm by the coils. Use the drawing to verify the electrical connections and confirm the final lengths on a test build.</string>
+    <string name="handbook_double_normal_helix_limits">The published drawings establish the topology. Because of the dimensional discrepancy, the spring lengths are insufficient for a verified cut list.</string>
+    <string name="handbook_double_normal_helix_practical">Include the sleeve when making the final adjustment. Measure SWR and compare signal level against a known antenna under the same conditions.</string>
+    <string name="handbook_double_normal_helix_step_one">Prepare the feedline and insulating tube. Fit the lower spring over the coax and the upper spring over the tube, leaving a gap between them.</string>
+    <string name="handbook_double_normal_helix_step_two">Connect each spring to its own conductor. Check continuity for each connection and verify that the center conductor is isolated from the shield.</string>
+    <string name="handbook_double_normal_helix_step_three">Check resonance at the operating frequency. Secure the tube and sleeve, fit an end cap and repeat the measurement in the operating position.</string>
+</resources>

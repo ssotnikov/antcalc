@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_omega_wing_loops_title">Airborne OMEGA magnetic antenna</string>
+    <string name="handbook_aircraft_omega_wing_loops_search">omega vlf h field airborne crossed loops wing aerofoil 10.2 11.33 13.6</string>
+    <string name="handbook_aircraft_omega_wing_loops_summary">Two receiving loops beneath a dielectric wing panel</string>
+    <string name="handbook_aircraft_omega_wing_loops_illustration_description">Partial wing cutaway with two mutually perpendicular loops beneath a removed panel.</string>
+    <string name="handbook_aircraft_omega_wing_loops_intro">Two receiving loops sense the magnetic component of the signal. In the illustrated design both loops stand vertically beneath a glass-fibre wing panel, one spanwise and one chordwise. Their relative response changes with heading, giving the receiver two sensitivity axes.</string>
+    <string name="handbook_aircraft_omega_wing_loops_scenarios">Historical long-range navigation, including ocean crossings. The airborne receiver compared the phases of signals from OMEGA ground stations to determine lines of position.</string>
+    <string name="handbook_aircraft_omega_wing_loops_frequencies">Very low frequency (VLF). Common network navigation frequencies included 10.2, 11⅓ and 13.6 kHz. The application discusses operation of the wing antenna around 10–14 kHz.</string>
+    <string name="handbook_aircraft_omega_wing_loops_advantages">Magnetic-field reception reduced susceptibility to impulse noise from precipitation static. The flush panel preserved the external wing profile.</string>
+    <string name="handbook_aircraft_omega_wing_loops_drawbacks">Currents in the skin and onboard equipment can create magnetic interference. Continuous metal skin attenuates the alternating magnetic field inside the wing. Panel material, position and area therefore matter in this design.</string>
+    <string name="handbook_aircraft_omega_wing_loops_pages">Volume 2, § 35.3.3, p. 342, OMEGA subsection, for system background and the active rod</string>
+    <string name="handbook_aircraft_omega_wing_loops_wikipedia">Wikipedia, “Omega (navigation system)”, system principle and history</string>
+    <string name="handbook_aircraft_omega_wing_loops_catalog">Patent application GB2024522A, Aerofoil-Mounted Antenna, Figs. 1 and 2, wing antenna design</string>
+    <string name="handbook_aircraft_omega_wing_loops_drawing">ITU-R TF.768-3, annex, common and station-specific OMEGA frequencies</string>
+    <string name="handbook_aircraft_omega_wing_loops_faa">Smithsonian Institution, Omega system archive and operating history</string>
+    <string name="handbook_aircraft_omega_wing_loops_patent">US4332032A, comparison of airborne electric- and magnetic-field reception</string>
+    <string name="handbook_aircraft_omega_wing_loops_caption">Illustrative wing cutaway based on Figs. 1 and 2 of GB2024522A. The glass-fibre panel normally covers the loops flush with the skin.</string>
+    <string name="handbook_aircraft_omega_wing_loops_geometry">Left, plan view: the edge-on loops form a cross in projection. Right, cross-section: one loop is shown face-on and the other edge-on, both suspended below the panel. Their crossing on the drawing is a projection of two separate elements.</string>
+    <string name="handbook_aircraft_omega_wing_loops_feed">Each loop contributes a signal along its own sensitivity axis. The receiver determines how the channels are combined or selected. Figs. 1 and 2 depict loop placement, with routing and input characteristics unspecified in these views.</string>
+    <string name="handbook_aircraft_omega_wing_loops_formula">The free-space wavelength is about 29.4 km at 10.2 kHz and 22.0 km at 13.6 kHz. The loops are electrically small.</string>
+    <string name="handbook_aircraft_omega_wing_loops_example">The drawing shows the panel extending beyond the loops in both directions. Figs. 1 and 2 give no linear loop dimensions.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_one">Identify the wing span and chord on the plan view and relate them to the loop planes.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_two">Use the cross-section to trace the mounting support and glass-fibre panel relative to the skin.</string>
+    <string name="handbook_aircraft_omega_wing_loops_step_three">Consider how the direction of arrival changes the magnetic field projected onto the normal of each loop.</string>
+    <string name="handbook_aircraft_omega_wing_loops_limits">The illustration shows the tested wing-mounted embodiment from the application. OMEGA navigation transmissions ended in September 1997.</string>
+    <string name="handbook_aircraft_omega_wing_loops_practical">Other airborne OMEGA installations used external loop assemblies and active electric-field antennas. Local interference and the effect of the aircraft skin matter when comparing magnetic designs.</string>
+</resources>

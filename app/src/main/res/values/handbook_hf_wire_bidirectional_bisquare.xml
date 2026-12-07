@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_wire_bidirectional_bisquare_title">Bidirectional wire bisquare</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_search">bi-square bisquare open diamond wire broadside array 10 m</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_summary">Two full-wave wires form a diamond with an open top</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_illustration_description">One vertical wire diamond on a mast. Its top tips are insulated from each other, a two-wire feeder connects below, and guy ropes hold the side corners.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_intro">The vertical diamond has four sides about half a wavelength long. Its left and right halves are separate bent full-wave conductors. The top tips are open and the bottom ends connect to separate feed terminals. At the design frequency, horizontal current components add and produce two broadside directions.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_scenarios">Fixed horizontally polarized HF communication in two opposing directions. The diamond can be suspended from one tall mast with two side guys.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_frequencies">The 10 m band is the most practical. Scale the geometry for other HF frequencies, allowing for increased height and width. A vertically polarized mode is described at half the design frequency and requires separate matching checks.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_advantages">One mast replaces two tall supports. The bottom feedpoint is more accessible than the top suspension.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_drawbacks">High feedpoint impedance and RF voltage require matching and sound insulation. Ground and insufficient bottom clearance alter the pattern. The main lobes point in both directions.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_pages">Volume 1, § 13.4.5, pp. 236–237, figs. 13.17 and 13.18</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_wikipedia">Wikipedia, “Loop antenna”: full-wave Quad for comparison</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_practical_article">Practical Antennas: open diamond, current distribution and matching</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_caption">Two separate conductors bend at right angles at the side corners. The top tips are insulated and the bottom terminals connect to the feeder.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_geometry">The left and right halves connect only through the source at the bottom. Each side corner is continuous. Arrows show relative current directions at the design frequency. Their horizontal components point the same way at the illustrated instant.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_feed">Connect a balanced tuned line to the bottom terminals and match it at the station. A single-band alternative is a quarter-wave balanced transformer chosen for the measured impedance.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_formula">The mounting example gives about 292.5 / f(MHz) m for the two sides of one half combined. At 29 MHz this is about 10.09 m per half or 5.04 m per side. The diamond diagonal is about 7.1 m.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_example">For this example, a mast about 10 m tall leaves roughly 2.9 m below the feedpoint, more than a quarter wavelength. Allow for insulators, guy positions and trimming when setting the installed span.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_one">Prepare two equal wires, bend each at its midpoint and secure the side corners through insulators.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_two">Raise the top tips while preserving the insulated gap. Connect the feeder to the bottom terminals and route it away from the radiating wires.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_step_three">Check impedance in the installed position. Trim both halves equally and recheck matching after tensioning the guys.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_limits">The shape resembles a Quad. A full-wave Quad has a perimeter of about λ, while this diamond is about 2λ around and open at the top. A separate design adds a parasitic diamond for unidirectional operation.</string>
+    <string name="handbook_hf_wire_bidirectional_bisquare_practical">Maintain clearance from the mast and check feeder balance. Check matching at the second frequency separately: changes in polarization and pattern can matter more than VSWR alone.</string>
+</resources>

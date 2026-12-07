@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_title">Cobham HOA2‑1977 antenna for Thuraya, GPS and GSM</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_search">thuraya cobham chelton hoa2 1977 hoa2-1.6l-gps-gsm/1977 satellite gps gsm hemi omni</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_summary">Three RF paths and omnidirectional Thuraya coverage in azimuth</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_illustration_description">White Cobham HOA2‑1977 cylinder with a metal flange on the roof of a communications van.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_intro">The Cobham HOA2‑1.6L‑GPS‑GSM/1977 combines a Thuraya satellite communications antenna, a GPS receive antenna and a terrestrial GSM antenna. The housing is a cylindrical radome with a rounded crown and a circular flange. The catalogue lists three separate TNC female ports.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_scenarios">Connect compatible equipment on a communications vehicle or at a field site where satellite service, positioning and terrestrial mobile service are needed. Cobham groups the model with its HOA antennas for applications that include low satellite elevation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_frequencies">The Thuraya path covers 1525–1660.5 MHz with left-hand circular polarization. The catalogue gives 880–2175 MHz for GSM and lists GPS as a separate receive path. Check modem and antenna documentation against the local network bands.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_advantages">One housing serves all three paths. Rated Thuraya coverage is 360° in azimuth, so the antenna does not need to be rotated as the vehicle changes heading.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_drawbacks">At low satellite elevation, nearby equipment, structures or terrain can block the view. Installation requires routing and labeling three separate leads.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_wikipedia">Wikipedia, “Omnidirectional antenna”: azimuth and elevation patterns</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_product">Cobham Thuraya catalogue, p. 3: housing photograph, specifications and three TNC ports</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_install">Cobham Thuraya catalogue, p. 2: satellite antennas with GPS and GSM</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_beam_datasheet">Chelton: Thuraya satellite antennas and the HOA family</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_caption">Example of a roof installation on a communications van. The radome and flange follow Cobham’s photograph.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_geometry">The left view shows the housing and flange. The right view represents the three connections schematically. Check their physical positions and assignments against the markings on the actual antenna.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_feed">The manufacturer lists three TNC female ports. Connect SAT, GPS and GSM to the corresponding equipment inputs. Verify GPS input type and any power-over-coax setting against the documentation for the actual unit and receiver.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_formula">Housing height is 107 mm and base diameter is 110 mm.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_example">The Thuraya path is rated at 2–4 dBi, with beamwidth approximately 360° in azimuth and 163° in elevation.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_one">Choose a rigid mounting surface with a clear sky view and check the installation drawing for the actual variant.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_two">Secure the housing, connect the three labeled lines, and provide strain relief and entry seals as directed.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_step_three">Check Thuraya service, GPS acquisition and available GSM service individually.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_limits">The catalogue provides the external appearance, dimensions, port count and general RF data. For installation, check the mounting hardware, physical port positions and GPS power against the documentation for the actual unit.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1977_practical">Label the cables at the equipment end before routing. For long runs, estimate each feeder’s loss at its own operating frequency.</string>
+</resources>

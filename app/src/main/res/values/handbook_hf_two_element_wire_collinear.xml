@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_two_element_wire_collinear_title">Two-element wire collinear array</string>
+    <string name="handbook_hf_two_element_wire_collinear_search">two-element collinear dipole array wire broadside in-phase</string>
+    <string name="handbook_hf_two_element_wire_collinear_summary">Two collinear half-wave dipoles with separate feeders</string>
+    <string name="handbook_hf_two_element_wire_collinear_illustration_description">Two horizontal wire dipoles share one axis. A separate two-wire line descends from the center of each dipole.</string>
+    <string name="handbook_hf_two_element_wire_collinear_intro">Two half-wave dipoles lie along one straight line. Each is center-fed through its own balanced line. In-phase currents reinforce radiation broadside to the shared axis in both directions. Reversing the conductors of one feeder at the coupling unit puts the currents in opposition and produces four oblique lobes in the plane of the array.</string>
+    <string name="handbook_hf_two_element_wire_collinear_scenarios">Fixed HF communication in two opposite directions. A phase switch lets the operator compare reception or move the pattern maxima without rotating the array.</string>
+    <string name="handbook_hf_two_element_wire_collinear_frequencies">Practical on the upper amateur HF bands, where two dipoles and the gap fit the available span. Choose dimensions and phasing for one target band.</string>
+    <string name="handbook_hf_two_element_wire_collinear_advantages">A horizontal wire array needs no heavy rotating boom. A switch at the coupling unit selects two patterns, and wider spacing can increase in-phase gain.</string>
+    <string name="handbook_hf_two_element_wire_collinear_drawbacks">The array needs a long clear span. Unequal feeder electrical lengths, unequal loading or nearby metal can unbalance element currents and change the pattern. Broadside operation has two opposing maxima.</string>
+    <string name="handbook_hf_two_element_wire_collinear_pages">Volume 1, § 13.4.1, p. 231, figures 13.8 and 13.9.</string>
+    <string name="handbook_hf_two_element_wire_collinear_wikipedia">Wikipedia, “Collinear antenna array”: collinear array principles</string>
+    <string name="handbook_hf_two_element_wire_collinear_arrl">ARRL Antenna Book: a shared-feed collinear array and the effect of spacing</string>
+    <string name="handbook_hf_two_element_wire_collinear_caption">Each dipole is fed at its center. The insulator between the inner ends carries the tension of the span.</string>
+    <string name="handbook_hf_two_element_wire_collinear_geometry">Four wire sections form two dipoles. An insulated spacing S separates the inner tips. Two balanced lines run from the dipole centers to the common coupling unit shown schematically below.</string>
+    <string name="handbook_hf_two_element_wire_collinear_feed">Use identical lines of equal electrical length for in-phase operation. Check current phase with both dipoles wired to the intended polarity. To change modes, swap one line pair at the coupling unit. Verify the match to 50 ohms at the common input in each mode.</string>
+    <string name="handbook_hf_two_element_wire_collinear_formula">Each dipole is about λ/2 long before shortening. Measure S along the axis between the nearest dipole tips. At 28.5 MHz, λ is about 10.52 m and S = 0.2λ is about 2.10 m. This is a geometry example; trim the arms on site.</string>
+    <string name="handbook_hf_two_element_wire_collinear_example">The close-spaced design is shown at 1.7 dBd in-phase and 0.5 dBd out of phase. The in-phase spaced pair is given as 2.5 dBd at S = 0.2λ, 3 dBd at S = 0.3λ, and 3.3 dBd at S = 0.5λ. These figures apply to the reference designs.</string>
+    <string name="handbook_hf_two_element_wire_collinear_step_one">Build two identical dipoles. Suspend them on the same axis and set spacing S with an insulating link.</string>
+    <string name="handbook_hf_two_element_wire_collinear_step_two">Route two equal balanced lines from the feedpoints to the coupling unit. Keep them clear of the radiators and metal supports.</string>
+    <string name="handbook_hf_two_element_wire_collinear_step_three">At low power, check currents and VSWR in both switch positions. Compare reception at broadside and oblique bearings with the same receiver settings.</string>
+    <string name="handbook_hf_two_element_wire_collinear_limits">The installed pattern depends on height, ground, mutual coupling and mounting symmetry. Recheck matching and current balance after changing the spacing.</string>
+    <string name="handbook_hf_two_element_wire_collinear_practical">Label the feeder terminals before connecting them. VSWR alone does not establish current phase, so compare the two modes by field strength or receiving direction.</string>
+</resources>

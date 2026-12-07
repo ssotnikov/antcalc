@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_title">Портативная панельная антенна Thuraya IP Cobham EA 1535</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_search">cobham ea1535 ea 1535 fpa15-1.6l-gps/1535 chelton thuraya ip турайя портативная панель</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_summary">Направленная панель на складной опоре с креплением терминала сзади</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_illustration_description">Задняя сторона панели Cobham EA 1535 на складной раме. Видны установленный терминал Thuraya IP и два коротких кабеля.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_intro">Cobham EA 1535, обозначение FPA15‑1.6L‑GPS/1535, — переносная направленная панель для Thuraya IP. Регулируемые боковые опоры удерживают обтекатель под выбранным углом. Совместимый модем крепится на задней стороне панели, рядом с выходами двух коротких кабелей. В панель встроена отдельная активная GPS-антенна.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_scenarios">Временное спутниковое подключение на стоянке, полевой площадке или выездном посту. Панель устанавливают на ровную поверхность, затем вручную наводят на спутник по показаниям терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_frequencies">Паспортная полоса панели — 1,52–1,66 ГГц. Для связи Thuraya применяются прием 1525–1559 МГц и передача 1626,5–1660,5 МГц. Для тракта связи указана левая круговая поляризация. GPS подключается отдельным кабелем.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_advantages">Панель, поворотная рама и терминал образуют компактный переносной узел. Короткие штатные кабели упрощают развертывание. Номинальное усиление панели по паспорту превышает 15 дБик.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_drawbacks">Для связи нужна прямая видимость спутника и ручное наведение. Паспортная ширина луча около 22° по азимуту и 32° по углу места. При движении опоры приходится проверять уровень сигнала и корректировать положение.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_wikipedia">Википедия, «Panel antenna»: обзор панельных антенн</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_product">Chelton, FPA15‑1.6L‑GPS/1535: диаграммы и паспортные характеристики</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_install">Cobham, GA 1535: опора, чертеж задней стороны и подключение терминала</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_datasheet">Cobham, каталог Thuraya, с. 2: фотография переносной установки EA 1535</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_caption">Полевое размещение на штатной раме. Совместимый терминал установлен сзади панели и подключен двумя короткими кабелями SAT и GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_geometry">Слева вид сзади: прямоугольная панель, терминал в нижней части и два коротких кабеля. Справа вид сбоку показывает наклон панели на регулируемой опоре и направление лицевой стороны к спутнику.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_feed">Паспорт указывает два кабеля длиной по 200 мм. Штекер SMB предназначен для спутникового входа, SMA — для GPS. Терминал, показанный на заводской фотографии, устанавливается отдельно. Совместимость входов проверяют по его руководству.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_formula">Панель 427 × 317 мм, толщина корпуса около 11,55 мм. Паспортная масса около 1,8 кг.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_example">Свободная длина волны в центрах полос Thuraya около 194 мм на приеме и 182 мм на передаче.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_one">Разложите штатную раму на ровной устойчивой поверхности с обзором в направлении спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_two">Установите совместимый терминал на задней стороне панели и подключите штатные линии SAT и GPS к соответствующим входам.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_three">Выставьте азимут и угол места по данным терминала. Уточните наведение по индикатору сигнала и зафиксируйте боковые опоры.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_limits">Штатная опора рассчитана на переносное развертывание на устойчивой поверхности. Допустимая ветровая нагрузка в паспорте не указана. При выборе места учитывайте условия работы терминала и требования его руководства.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_practical">После фиксации опор проверьте уровень сигнала еще раз. Уложите короткие кабели так, чтобы наклон панели не нагружал разъемы.</string>
+</resources>

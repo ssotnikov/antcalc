@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_loran_a_trailing_wire_title">Бортовая выпускная антенна LORAN‑A</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_search">лоран а loran-a выпускная буксируемая проволочная антенна катушка лебедка rl-42 1850 1950 средние волны</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_summary">Провод с концевым грузом, выпускаемый с бортовой катушки</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_illustration_description">Частичный разрез фюзеляжа показывает катушку, провод через направляющую в обшивке и концевой груз снаружи.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_intro">Приемный элемент — гибкий провод, который выпускали с катушки через направляющую в обшивке. Концевой груз помогал вытянуть провод назад и вниз по потоку воздуха. В приемный тракт поступал сигнал между проводом и корпусом самолета.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_scenarios">Ранние бортовые приемники LORAN‑A применяли для дальней навигации. Приемник измерял разность времени прихода импульсов пары наземных станций, а штурман использовал эту разность для определения линии положения.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_frequencies">Исторические каналы LORAN‑A находились в области 1,75–1,95 МГц. Для примеров с этой антенной можно использовать 1,85 и 1,95 МГц.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_advantages">Катушка позволяла разместить на борту провод длиной в десятки метров и выпускать его в полете. На некоторых самолетах выпускную антенну переключали между навигационным приемником и аппаратурой связи.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_drawbacks">Антенну требовалось убирать перед посадкой. Наклон провода и обшивка влияли на прием вертикально поляризованного сигнала. В ранних установках линию от катушки экранировали, чтобы ослабить бортовые помехи.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_pages">Том 2, § 35.3.3, с. 342, подраздел «LORAN‑A», для сведений о частотах и отдельном стержневом исполнении</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_wikipedia">Википедия, «LORAN», принцип и история системы</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_mit">J. A. Pierce, A. A. McKenzie и R. H. Woodward, Loran: Long Range Navigation, § 10‑6, бортовые приемные антенны</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_receiver_manual">Руководство AN 16‑30APN4‑3, рис. 4‑3, выпускной провод и бортовой приемник</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_reel_manual">Руководство катушек RL‑41 и RL‑42, рис. 7, монтажная схема</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_installation_photo">Руководство по радиооборудованию B‑24D, рис. 49, фотография катушки в установке радиосвязи</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_caption">Условный разрез узла с катушкой. Провод показан частично выпущенным.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_geometry">Слева приемный тракт и катушка внутри самолета. Провод идет от катушки через направляющую в обшивке, а на наружном конце закреплен груз.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_feed">Экранированный подвод соединял катушку со входом приемника. На самолетах с общей антенной переключатель соединял ее с нужной аппаратурой. Длина выпущенного провода и положение относительно корпуса влияли на входные параметры.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_formula">На 1,85 МГц длина волны в свободном пространстве около 162 м, четверть волны — около 40,5 м.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_example">В раннем справочнике по системе приводится примерно 36,6 м выпускаемого провода. Там же отмечена возможность приема с существенно более коротким проводом.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_one">На схеме узла найдите приемник, катушку и направляющую в обшивке.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_two">Отделите по схеме экранированный подвод внутри от выпускаемой части провода снаружи.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_step_three">Сопоставьте в описании установки длину выпущенного участка и частоту приема.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_limits">Длина из раннего справочника относится к описанному примеру. Чувствительность и диаграмма приема зависели от самолета, положения провода и входа приемника.</string>
+    <string name="handbook_aircraft_loran_a_trailing_wire_practical">Для той же системы применяли и неподвижные приемные элементы, например сетку в диэлектрической законцовке киля DC‑6B.</string>
+</resources>

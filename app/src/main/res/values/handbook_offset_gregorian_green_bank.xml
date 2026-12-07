@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_gregorian_green_bank_title">Offset Gregorian antenna (Green Bank)</string>
+    <string name="handbook_offset_gregorian_green_bank_summary">Clear aperture with a side-mounted feed assembly</string>
+    <string name="handbook_offset_gregorian_green_bank_search">offset gregorian dish radio telescope secondary feed arm unblocked aperture Green Bank GBT</string>
+    <string name="handbook_offset_gregorian_green_bank_illustration_description">The large dish points at the sky. A side truss carries the secondary and receiver cabin outside the aperture.</string>
+    <string name="handbook_offset_gregorian_green_bank_intro">A dual-reflector antenna with an unblocked aperture. The primary uses an off-axis section of a paraboloid. Reflected rays cross at prime focus and reach the concave secondary, which redirects the signal to the feed on the side support.</string>
+    <string name="handbook_offset_gregorian_green_bank_pages">Volume 2, § 29.5.3, p. 233, offset-fed antennas</string>
+    <string name="handbook_offset_gregorian_green_bank_wikipedia">Wikipedia, “Green Bank Telescope”, telescope design and photographs.</string>
+    <string name="handbook_offset_gregorian_green_bank_geometry">Schematic cross-section. The signal arrives from the right and reflects from the working section of the primary. Rays cross at F₁, reach the concave secondary, and return to the horn at F₂. In this section both foci and the secondary are outside the incoming beam. Dashed lines show the axis and an indicative continuation of the parent paraboloid.</string>
+    <string name="handbook_offset_gregorian_green_bank_guide">Green Bank Observatory, Observing Guide, fig. 2.1, reflector geometry and ray paths.</string>
+    <string name="handbook_offset_gregorian_green_bank_specification">Green Bank Observatory, GBT photographs and specifications.</string>
+    <string name="handbook_offset_gregorian_green_bank_receivers">Green Bank Observatory, receiver table and operating bands.</string>
+    <string name="handbook_offset_gregorian_green_bank_photo">Z22, photograph of the GBT assembly during Gregorian focus operation, Wikimedia Commons.</string>
+    <string name="handbook_offset_gregorian_green_bank_scenarios">Radio astronomy, where reducing scattering from structures in front of the dish is important. The Green Bank Telescope (GBT) carries both the secondary and the receiver cabin on a side arm. Some bands use a separate prime-focus configuration.</string>
+    <string name="handbook_offset_gregorian_green_bank_frequencies">The geometry has no fixed frequency band. Green Bank Gregorian-focus receivers include an L-band receiver at 1.15–1.73 GHz and a multi-beam K-band receiver at 18–27.5 GHz.</string>
+    <string name="handbook_offset_gregorian_green_bank_advantages">The secondary, feed and their supports do not obstruct the incoming beam. This reduces scattering, sidelobe pickup and spectral standing waves in observations.</string>
+    <string name="handbook_offset_gregorian_green_bank_drawbacks">The asymmetric layout requires a rigid side truss. Secondary and feed alignment must be maintained as elevation, temperature and wind load change.</string>
+    <string name="handbook_offset_gregorian_green_bank_feed">In Gregorian operation the horn in the receiver cabin faces the secondary. On the GBT, a rotating turret positions the selected receiver and the prime-focus boom is retracted.</string>
+    <string name="handbook_offset_gregorian_green_bank_limits">Numerical values apply to the Green Bank Telescope. The schematic shows reflection paths and the relative placement of the components. The illustration is based on the GBT design.</string>
+    <string name="handbook_offset_gregorian_green_bank_practical">In the illustration the side truss joins the edge of the main support structure. The secondary is above the receiver cabin on the same truss.</string>
+    <string name="handbook_offset_gregorian_green_bank_formula">The GBT primary uses a 100 × 110 m section of a virtual 208 m paraboloid. The secondary reflector is 8 m in diameter.</string>
+    <string name="handbook_offset_gregorian_green_bank_example">The GBT effective aperture is 100 m across. The observatory gives an approximate Gregorian half-power beamwidth of 12.6′/f with f in GHz. At 20 GHz this is about 38 arcseconds.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_one">Establish the working section of the primary and the bounds of the incoming beam.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_two">Place the secondary beyond prime focus. Align the feed with the secondary focus and keep the support clear of the aperture.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_three">Check ray paths, reflector alignment and the radiation pattern at operating elevations.</string>
+</resources>

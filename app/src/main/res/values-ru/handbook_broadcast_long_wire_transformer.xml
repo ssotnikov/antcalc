@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_broadcast_long_wire_transformer_title">Длиннопроводная приемная антенна с трансформатором</string>
+    <string name="handbook_broadcast_long_wire_transformer_summary">Подвесной провод 10–30 м, трансформатор у края подвеса и коаксиальный спуск</string>
+    <string name="handbook_broadcast_long_wire_transformer_search">радиовещание длиннопроводная провод длинные средние короткие волны ДВ СВ КВ коаксиальный спуск</string>
+    <string name="handbook_broadcast_long_wire_transformer_illustration_description">Провод между двумя опорами. У левой опоры установлен трансформатор, от которого коаксиальный кабель идет к вводу в дом.</string>
+    <string name="handbook_broadcast_long_wire_transformer_intro">Наружная антенна для приема радиовещания. Один провод подвешен на изоляторах между двумя опорами. С одного конца он подключен к широкополосному трансформатору, который соединяет провод с коаксиальным спуском к приемнику.</string>
+    <string name="handbook_broadcast_long_wire_transformer_scenarios">Прием ДВ-, СВ- и КВ-вещания на приемник или SDR с внешним антенным входом. Экранированный спуск особенно полезен, если участок кабеля проходит рядом с бытовыми источниками помех.</string>
+    <string name="handbook_broadcast_long_wire_transformer_frequencies">ДВ, СВ и КВ. Длину выбирают по месту подвеса, а трансформатор — по интересующим частотам и входу приемника. На низких частотах провод электрически короткий; на КВ его входное сопротивление и диаграмма меняются с частотой.</string>
+    <string name="handbook_broadcast_long_wire_transformer_advantages">Длина провода допускает подгонку под доступные опоры. Коаксиальный спуск уменьшает прямой прием помех кабелем у здания. Одна антенна пригодна для нескольких вещательных диапазонов.</string>
+    <string name="handbook_broadcast_long_wire_transformer_drawbacks">Понадобятся место для подвеса и наружный узел согласования. Сильные сигналы могут перегружать приемник. Результат зависит от места установки, качества ВЧ-возврата и полосы трансформатора.</string>
+    <string name="handbook_broadcast_long_wire_transformer_pages">Том 2, § 29.2.1, с. 206–207, рис. 29.3\nТом 1, § 6.8, рис. 6.28–6.29 — широкополосный трансформатор</string>
+    <string name="handbook_broadcast_long_wire_transformer_wikipedia">Википедия, «Random wire antenna» — выбор длины приемного провода</string>
+    <string name="handbook_broadcast_long_wire_transformer_geometry">A — провод между изоляторами, B — трансформатор у конца провода, C — коаксиальный спуск, D — заземление на стороне приемника, показанное в схеме. Фидер начинается у трансформатора.</string>
+    <string name="handbook_broadcast_long_wire_transformer_feed">Коаксиальный кабель 50–75 Ом подключают через трансформатор. Прямое подключение высокоомного провода к низкоомному спуску способно заметно ослабить сигнал. Если у приемника только высокоомный вход, для согласования со спуском может понадобиться второй трансформатор у приемника.</string>
+    <string name="handbook_broadcast_long_wire_transformer_dimensions">Ориентир для подвеса — 10–30 м провода. В примере применяют изолированную медную или бронзовую проволоку диаметром 1,5–2,5 мм.</string>
+    <string name="handbook_broadcast_long_wire_transformer_spacing">Провод поднимите настолько высоко, насколько позволяет безопасное расположение опор, и закрепите через изоляторы. Держите его вдали от линий электропередачи, включая зону возможного падения.</string>
+    <string name="handbook_broadcast_long_wire_transformer_limits">Полоса трансформатора зависит от его конструкции. Вариант, рассчитанный на ДВ и СВ, может потребовать замены для КВ. Экранирование спуска помогает против помех вдоль кабеля, а помехи, принятые самим проводом, остаются в сигнале.</string>
+    <string name="handbook_broadcast_long_wire_transformer_practical">Сравнивайте разборчивость и отношение сигнала к шуму на слабой станции. Если сильная станция слышна сразу на нескольких частотах, проверьте прием с аттенюатором или преселектором.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_one">Подвесьте провод между опорами через концевые изоляторы. Выберите конец, от которого удобнее вести кабель к приемнику.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_two">Установите у конца провода защищенный от влаги трансформатор. Подключите коаксиальный кабель и разгрузите его разъем от натяжения.</string>
+    <string name="handbook_broadcast_long_wire_transformer_step_three">Проложите кабель до ввода и подключите приемник. Предусмотрите заземление экрана и грозозащиту наружной антенны по правилам монтажа.</string>
+</resources>

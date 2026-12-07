@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_loran_a_tail_cap_title">Бортовая антенна LORAN‑A в киле DC‑6B</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_search">лоран а loran-a dc-6b dc6b дуглас киль законцовка сетчатая антенна 1850 1950 средние волны</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_summary">Сетчатый приемный электрод под диэлектрической законцовкой киля</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_illustration_description">Частичный разрез законцовки киля показывает проводящую сетку внутри светлого обтекателя над металлической обшивкой.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_intro">Приемный элемент — проводящая сетка в диэлектрической законцовке вертикального оперения Douglas DC‑6B. Сетка электрически отделена от металлической обшивки. На вход приемника подается сигнал, снятый относительно корпуса самолета. Вариант разработан для приема импульсов системы дальней навигации LORAN‑A.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_scenarios">Историческая навигация на протяженных маршрутах, в том числе над океаном. Бортовой приемник измерял разность времени прихода импульсов от наземных станций, чтобы определить линию положения.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_frequencies">Исторические каналы LORAN‑A находились в области 1,75–1,95 МГц. Типичные примеры — 1,85 и 1,95 МГц. Частоту приема определял выбранный канал.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_advantages">Законцовка сохраняла внешний контур киля. Размещение элемента у его вершины использовало усиление местного электрического поля у края металлической обшивки.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_drawbacks">Диаграмма зависит от формы всего самолета. У описанного DC‑6B отклик на горизонтальную поляризацию оказался сильнее, хотя полезные сигналы для этой задачи были преимущественно вертикально поляризованы. Это повышало вклад атмосферных помех.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_pages">Том 2, § 35.3.3, с. 342, подраздел «LORAN‑A», для сведений о системе и стержневом варианте</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_wikipedia">Википедия, «LORAN», принцип и история системы</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_catalog">J. V. N. Granger и J. T. Bolljahn, Aircraft Antennas, рис. 3, антенна DC‑6B и измерения</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_drawing">J. V. N. Granger, Designing Flush Antennas, расположение антенн DC‑6B</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_faa">Джон Проктор, архивная фотография Douglas DC‑6B</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_caption">Условный разрез законцовки. В штатном виде сетку закрывает диэлектрическая оболочка, повторяющая контур киля.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_geometry">Верхний контур — диэлектрическая оболочка, штрихованный участок внутри — сетчатый электрод. Ниже показаны зазор до металлической обшивки и входной фильтр у основания. Линия от фильтра идет к приемнику внутри самолета.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_feed">В описанной конструкции у основания антенны установлен преселектор — входной частотный фильтр приемного тракта. Его параметры и емкость сетки относительно корпуса вместе влияют на сигнал, поступающий на вход приемника.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_formula">На 1,85 МГц длина волны в свободном пространстве около 162 м. Диэлектрическая законцовка описанного образца занимала примерно 58 см по высоте.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_example">Для конкретного преселектора на опубликованном графике максимум относительной чувствительности находится возле зазора 25 см. Значение относится к исследованной установке.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_one">В схеме установки находят сетчатый электрод и зазор до проводящей обшивки.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_two">Прослеживают подключение электрода к преселектору и дальше к бортовому приемнику.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_step_three">При сравнении вариантов сопоставляют чувствительность вместе с условиями измерения и входным трактом.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_limits">Это историческая приемная установка DC‑6B. Ее размеры и измеренная чувствительность относятся к конкретному килю и входной цепи.</string>
+    <string name="handbook_aircraft_loran_a_tail_cap_practical">Существовал также бортовой вариант с горизонтальным стержнем. Сетчатый элемент в законцовке — отдельное исполнение той же системы навигации.</string>
+</resources>

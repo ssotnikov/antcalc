@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_hybrid_435_title">DL7KM hybrid double quad for 435 MHz</string>
+    <string name="handbook_dl7km_hybrid_435_summary">Compact 70 cm version with three rod reflectors</string>
+    <string name="handbook_dl7km_hybrid_435_search">DL7KM 435 432 MHz 70 cm compact hybrid double quad three reflectors 27.14</string>
+    <string name="handbook_dl7km_hybrid_435_illustration_description">Two copper diamond loops on a portable support, with three horizontal reflectors behind them and coax connected to the common feedpoint.</string>
+    <string name="handbook_dl7km_hybrid_435_intro">Two identical diamond loops share one feed terminal pair. Three horizontal reflectors sit behind the loops in a separate plane. The main beam points from the reflectors through the loops.</string>
+    <string name="handbook_dl7km_hybrid_435_scenarios">Portable or fixed directional operation on 70 cm. With horizontal reflector rods, the antenna is horizontally polarized.</string>
+    <string name="handbook_dl7km_hybrid_435_frequencies">The published dimensions are for 435 MHz, in the 70 cm amateur band.</string>
+    <string name="handbook_dl7km_hybrid_435_advantages">Each loop side measures 170 mm. The reported front-to-back ratio is about 20 dB, with beamwidths of about 67° in azimuth and 54° in elevation.</string>
+    <string name="handbook_dl7km_hybrid_435_drawbacks">Performance depends on the accuracy of the feed gap and reflector spacing. Fittings and feedline routing have a greater effect at 435 MHz.</string>
+    <string name="handbook_dl7km_hybrid_435_pages">Volume 2, § 27.3.4, pp. 173–174, fig. 27.14</string>
+    <string name="handbook_dl7km_hybrid_435_drawing">DL1YOV. Hybrid double-quad assembly drawing. Dimensions for the 70 cm antenna.</string>
+    <string name="handbook_dl7km_hybrid_435_comparison">70cm Doppelquad- und Doppelacht-Antennen. Model comparison and build experience for 70 cm loop antennas.</string>
+    <string name="handbook_dl7km_hybrid_435_wikipedia">Wikipedia, “Quad antenna.” Driven-loop construction and choice of polarization.</string>
+    <string name="handbook_dl7km_hybrid_435_geometry">Front view. Loop side S is 170 mm. Each reflector is 350 mm long. The middle rod is level with feedpoint X–X, and the other two are 170 mm above and below it.</string>
+    <string name="handbook_dl7km_hybrid_435_connections">Side view. Reflectors R sit 92 mm behind the loop plane. The arrow shows the main beam direction. The loop conductors connect to X–X and are insulated from the metal support.</string>
+    <string name="handbook_dl7km_hybrid_435_feed">The balanced input is about 60 Ω. With 50 Ω coax, check SWR and the effect of feedline routing. If appreciable current flows on the outer shield, use a balancing device suitable for 435 MHz.</string>
+    <string name="handbook_dl7km_hybrid_435_dimensions">The driven loops use 4 mm copper or aluminium wire. The reflectors use rods or tubes 4–8 mm in diameter. Eight 170 mm sides require 1.36 m of conductor before allowing for the feed gap and fastening.</string>
+    <string name="handbook_dl7km_hybrid_435_spacing">The reported gain for this geometry exceeds 8 dB. The published specification does not state the reference radiator for this figure.</string>
+    <string name="handbook_dl7km_hybrid_435_limits">The data apply to the three-reflector version at 435 MHz. The long 70 cm DL7KM beam has its own geometry and measurement conditions.</string>
+    <string name="handbook_dl7km_hybrid_435_practical">After tuning, secure the feedline to the support so movement cannot strain the terminals or change the match. Weatherproof the feedpoint for permanent installation.</string>
+    <string name="handbook_dl7km_hybrid_435_step_one">Bend two identical loops and join the corresponding arms at two separate terminals. Mount the loops on insulators.</string>
+    <string name="handbook_dl7km_hybrid_435_step_two">Mount three reflectors at a 170 mm pitch. Align the middle rod with the feedpoint height and keep a 92 mm spacing between the planes.</string>
+    <string name="handbook_dl7km_hybrid_435_step_three">Connect the feedline, check SWR at the desired frequency, and compare reception from the loop side and reflector side.</string>
+</resources>

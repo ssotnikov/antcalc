@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_offset_gregorian_green_bank_title">Офсетная антенна Грегори (Грин-Бэнк)</string>
+    <string name="handbook_offset_gregorian_green_bank_summary">Свободный раскрыв и боковая опора облучателя</string>
+    <string name="handbook_offset_gregorian_green_bank_search">офсетная грегори грегорианская парабола эллипсоид свободный раскрыв грин-бэнк GBT</string>
+    <string name="handbook_offset_gregorian_green_bank_illustration_description">Большое зеркало смотрит в небо. Боковая ферма несет малое зеркало и кабину приемников за пределами раскрыва.</string>
+    <string name="handbook_offset_gregorian_green_bank_intro">Двухзеркальная антенна со свободным раскрывом. Главное зеркало представляет собой боковой участок параболоида. Отраженные лучи проходят через первичный фокус и попадают на вогнутое малое зеркало. Оно направляет сигнал к облучателю на боковой опоре.</string>
+    <string name="handbook_offset_gregorian_green_bank_pages">Том 2, § 29.5.3, с. 233, антенны со смещенным возбуждением</string>
+    <string name="handbook_offset_gregorian_green_bank_wikipedia">Википедия, «Green Bank Telescope», устройство и фотографии телескопа.</string>
+    <string name="handbook_offset_gregorian_green_bank_geometry">Принципиальный разрез. Сигнал идет справа и отражается от рабочего участка большого зеркала. Лучи пересекаются в F₁, доходят до вогнутого малого зеркала и возвращаются к рупору в F₂. Оба фокуса и малое зеркало вынесены за границу входящего пучка в этом сечении. Пунктир показывает ось и условное продолжение исходного параболоида.</string>
+    <string name="handbook_offset_gregorian_green_bank_guide">Обсерватория Грин-Бэнк, руководство наблюдателя, рис. 2.1, геометрия зеркала и ход лучей.</string>
+    <string name="handbook_offset_gregorian_green_bank_specification">Обсерватория Грин-Бэнк, фотографии и технические характеристики GBT.</string>
+    <string name="handbook_offset_gregorian_green_bank_receivers">Обсерватория Грин-Бэнк, таблица приемников и их рабочих полос.</string>
+    <string name="handbook_offset_gregorian_green_bank_photo">Z22, фотография узла GBT в режиме Грегори, Wikimedia Commons.</string>
+    <string name="handbook_offset_gregorian_green_bank_scenarios">Радиоастрономия, где важно уменьшить рассеяние на деталях перед зеркалом. На телескопе Грин-Бэнк (GBT) боковая ферма несет и вторичное зеркало, и приемную кабину. Для некоторых диапазонов предусмотрен отдельный режим с приемником в первичном фокусе.</string>
+    <string name="handbook_offset_gregorian_green_bank_frequencies">У схемы нет собственной фиксированной полосы. В Грин-Бэнке во вторичном фокусе работают, например, приемник L-диапазона на 1,15–1,73 ГГц и многолучевой приемник K-диапазона на 18–27,5 ГГц.</string>
+    <string name="handbook_offset_gregorian_green_bank_advantages">Малое зеркало, облучатель и их крепления не перекрывают входящий пучок. Это уменьшает рассеяние, вклад боковых лепестков и стоячих волн в спектре при наблюдениях.</string>
+    <string name="handbook_offset_gregorian_green_bank_drawbacks">Асимметричная конструкция требует жесткой боковой фермы. Положение малого зеркала и облучателя нужно выдерживать при изменении угла наклона, температуры и ветровой нагрузки.</string>
+    <string name="handbook_offset_gregorian_green_bank_feed">В режиме Грегори рупор в приемной кабине направлен к малому зеркалу. На GBT револьверный узел выводит выбранный приемник к нужной позиции, а штанга приемника первичного фокуса убрана.</string>
+    <string name="handbook_offset_gregorian_green_bank_limits">Численные данные относятся к Грин-Бэнку. Схема передает принцип отражений и взаимное положение узлов. Иллюстрация выполнена по мотивам конструкции GBT.</string>
+    <string name="handbook_offset_gregorian_green_bank_practical">На иллюстрации боковая ферма соединена с краем несущей конструкции. Малое зеркало расположено выше приемной кабины, на той же ферме.</string>
+    <string name="handbook_offset_gregorian_green_bank_formula">У GBT рабочий участок главного зеркала имеет размеры 100 × 110 м и вырезан из расчетного параболоида диаметром 208 м. Диаметр малого зеркала — 8 м.</string>
+    <string name="handbook_offset_gregorian_green_bank_example">Эффективный диаметр раскрыва GBT — 100 м. Для режима Грегори обсерватория приводит ширину луча по уровню половинной мощности около 12,6′/f, где f выражена в гигагерцах. Пример для 20 ГГц — около 38 угловых секунд.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_one">Определяют положение рабочего участка большого зеркала и границы входящего пучка.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_two">Размещают малое зеркало за первичным фокусом. Облучатель совмещают со вторичным фокусом, а опору выносят из раскрыва.</string>
+    <string name="handbook_offset_gregorian_green_bank_step_three">Проверяют ход лучей, положение зеркал и диаграмму направленности при рабочих углах наклона.</string>
+</resources>

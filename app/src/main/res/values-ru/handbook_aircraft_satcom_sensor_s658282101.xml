@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_title">Бортовая лопастная антенна Inmarsat и Iridium Sensor Systems S65‑8282‑101</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_search">sensor systems s65 8282 101 s658282101 инмарсат иридиум inmarsat iridium sb200 swiftbroadband satcom rhcp лопасть спутниковая связь</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_summary">Антенна малого усиления для двух спутниковых сетей</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_illustration_description">Светлая обтекаемая лопасть на продолговатом овальном основании сверху фюзеляжа.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_intro">S65‑8282‑101 — бортовая антенна малого усиления для связи через Inmarsat и Iridium. Излучатель скрыт в обтекаемой лопасти. Антенна работает с правой круговой поляризацией и охватывает широкую область неба без механического наведения.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_scenarios">Одноканальная связь Inmarsat SwiftBroadband SB200 Class 15, поддерживаемые сервисы Inmarsat Aero и голос или данные через совместимый терминал Iridium. Производитель также предусматривает применение в качестве резервной антенны в совместимой установке ARINC 741.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_frequencies">Полосы по паспорту антенны: Inmarsat 1530–1559 МГц и 1625,5–1660,5 МГц, Iridium 1616–1626,5 МГц. Рабочие частоты определяет подключенный терминал.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_advantages">Производитель заявляет обзор более 90% неба. Лопасть весит около 610 г. Один широкополосный излучатель охватывает полосы обеих сетей.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_drawbacks">Малое усиление ограничивает запас линии связи. Обзор меняется при затенении фюзеляжем или килем. Для работы в каждой сети требуется совместимый комплект оборудования.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_pages">Том 2, § 35.3.3, с. 341, обзор диаграмм направленности бортовых антенн для спутниковой связи.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_wikipedia">Википедия, «Circular polarization»: правая и левая круговая поляризация</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_sensor_datasheet">Sensor Systems, паспорт S65‑8282‑101: фотография, чертеж и характеристики</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_sensor_product">Sensor Systems, карточка S65‑8282‑101: назначение и совместимые службы</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_inmarsat_approval">Inmarsat, список одобренных комплектов SwiftBroadband, с. 34</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_caption">Пример верхнего монтажа. Радиочастотный разъем находится под основанием.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_geometry">Слева вид сбоку: лопасть, основание и условный вывод радиочастотного разъема. Справа вид с торца: лопасть уже основания. Штрихи над корпусом обозначают широкий обзор неба.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_feed">Один коаксиальный тракт 50 Ом подключают к гнезду TNC снизу. Паспортный КСВ до 1,5 для полос Inmarsat и до 1,3 для Iridium. Тракт прокладывается внутри воздушного судна.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_formula">По паспорту габариты изделия около 279 × 108 × 116 мм. На монтажном чертеже отдельно показаны шесть крепежных отверстий и положение разъема.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_example">На частоте 1620 МГц длина волны в свободном пространстве около 185 мм. Габариты корпуса включают основание и обтекатель.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_one">Сопоставьте лопасть, нижнее основание и разъем на чертеже.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_two">Сверьте полосы антенны с подключаемым терминалом и выбранной услугой.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_step_three">Оцените обзор неба с выбранной позиции, учитывая киль и соседние антенны.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_limits">Реальная диаграмма зависит от места установки и корпуса воздушного судна. Покрытие по паспорту относится к измерениям производителя. Совместимость с сетью определяется одобрением всего комплекта оборудования.</string>
+    <string name="handbook_aircraft_satcom_sensor_s658282101_practical">Круговая поляризация характеризует вращение электрического поля волны. Ее направление сверяют с требованиями спутникового тракта. Широкая диаграмма помогает при изменении направления на спутник относительно борта.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_csa_dish_title">CSA grid parabolic antenna</string>
+    <string name="handbook_csa_dish_alt">Concave grid in a frame with the feed assembly in front</string>
+    <string name="handbook_csa_dish_intro">A parabolic antenna for directional radio links. A replaceable feed sits in front of the concave grid reflector. Changing between Bands II and III requires swapping the feed while retaining the reflector.</string>
+    <string name="handbook_csa_dish_caption">The illustration follows the archive photo for the reflector outline, rod direction and the position of the assembly in front of the grid. The mounting details and the shape of each feed are only partly visible.</string>
+    <string name="handbook_csa_dish_bands">The CSA is listed for Bands II and III. The source gives neither their frequency limits nor the gain of this model.</string>
+    <string name="handbook_csa_dish_book">CSA. Volume 2, § 34.2.1, pp. 330–331, figs. 34.6–34.7.</string>
+</resources>

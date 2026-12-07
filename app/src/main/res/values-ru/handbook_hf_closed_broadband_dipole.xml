@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_closed_broadband_dipole_title">Замкнутый широкополосный КВ-вибратор</string>
+    <string name="handbook_hf_closed_broadband_dipole_search">гертлер кольер австралийский диполь бегущая волна guertler collyer</string>
+    <string name="handbook_hf_closed_broadband_dipole_summary">Четыре замкнутые секции и две симметричные нагрузки</string>
+    <string name="handbook_hf_closed_broadband_dipole_caption">Горизонтальный подвес между двумя опорами. На схеме ниже показаны электрические соединения и два нагрузочных узла.</string>
+    <string name="handbook_hf_closed_broadband_dipole_intro">Горизонтальная антенна Гертлера и Кольера. Две внутренние и две наружные секции образуют четыре замкнутых прямоугольника. В каждом плече между соседними секциями включен нагрузочный узел из резистора и параллельной ему катушки. Питание симметричное, между внутренними секциями.</string>
+    <string name="handbook_hf_closed_broadband_dipole_scenarios">Широкополосный КВ-прием и экспериментальная передача с частой сменой частоты. Подходит для стационарного подвеса, если между двумя опорами есть место для пролета длиной более 40 м.</string>
+    <string name="handbook_hf_closed_broadband_dipole_frequencies">Авторы сообщили КСВ ниже 2:1 от 3 до 15 МГц и не выше 2,6:1 от 2,3 до как минимум 30 МГц. Для интервала 3,5–30 МГц отдельно приведен диапазон КСВ 1,3–2,6. Эти результаты относятся к опубликованному образцу.</string>
+    <string name="handbook_hf_closed_broadband_dipole_advantages">Один подвес перекрывает широкий участок КВ. Центральный симметричный ввод рассчитан на линию 300 Ом. При согласовании можно подключить коаксиальный фидер.</string>
+    <string name="handbook_hf_closed_broadband_dipole_drawbacks">Нужны длинный пролет и распорки для четырех секций. Часть подведенной мощности рассеивается в резисторах. На прием и передачу влияют высота подвеса, грунт и окружение.</string>
+    <string name="handbook_hf_closed_broadband_dipole_geometry">Вид сбоку. По обе стороны от центрального ввода расположены длинная внутренняя и короткая наружная секции. Каждая замкнута по концам. Точки в боковых промежутках обозначают нагрузочные узлы. Центральные провода сходятся к двум отдельным клеммам.</string>
+    <string name="handbook_hf_closed_broadband_dipole_load">Один нагрузочный узел. Катушка 16 мкГн и резистор 330 Ом соединены параллельно между соседними секциями. Второй узел повторяет этот на другом плече.</string>
+    <string name="handbook_hf_closed_broadband_dipole_feed">Номинал симметричного ввода — 300 Ом. Для фидера 50 Ом подходит широкополосный симметрирующий трансформатор с преобразованием импеданса 6:1. Установите его у точки питания, оставьте разгрузку натяжения для коаксиала и измерьте КСВ со стороны фидера.</string>
+    <string name="handbook_hf_closed_broadband_dipole_limits">КСВ характеризует согласование на входе. Для оценки КПД дополнительно нужны измерения излучения или потерь. Подтвержденного предела мощности резисторов для повторения конструкции нет.</string>
+    <string name="handbook_hf_closed_broadband_dipole_practical">Если используется медный провод, изолирующие распорки с отдельными перемычками позволяют избежать контакта меди с алюминием под дождем. Подбирайте нагрузочные резисторы с малой паразитной индуктивностью и обеспечивайте отвод тепла.</string>
+    <string name="handbook_hf_closed_broadband_dipole_illustration_description">Четыре горизонтальные проволочные секции на двух опорах. Фидер опускается от центра.</string>
+    <string name="handbook_hf_closed_broadband_dipole_pages">Том 1, § 10.6.3, с. 197–198, рис. 10.43а–б</string>
+    <string name="handbook_hf_closed_broadband_dipole_example">Общий размах 40,6 м. По схеме две внутренние секции по 12,2 м, две наружные по 6,4 м. Длина центрального сходящегося участка 2,5 м, каждого бокового промежутка 0,45 м.</string>
+    <string name="handbook_hf_closed_broadband_dipole_measurements">Верхний и нижний провода каждой секции разнесены примерно на 1,8 м. В исходной сборке применили восемь распорок из труб диаметром 25 мм. При изолирующих распорках концы каждой секции соединяют отдельными проводниками.</string>
+    <string name="handbook_hf_closed_broadband_dipole_step_one">Соберите четыре прямоугольные секции, проверьте замыкание каждого прямоугольника с обоих торцов и сохраните зеркальную геометрию плеч.</string>
+    <string name="handbook_hf_closed_broadband_dipole_step_two">Поставьте по одному узлу 330 Ом ∥ 16 мкГн в каждый боковой промежуток. Соединения защитите от влаги и разгрузите от натяжения.</string>
+    <string name="handbook_hf_closed_broadband_dipole_step_three">Разведите сходящиеся провода на две клеммы ввода. После монтажа снимите кривую КСВ с установленным фидером. Для передачи проверяйте нагрев нагрузок по мере повышения мощности.</string>
+    <string name="handbook_hf_closed_broadband_dipole_wikipedia">Википедия, «Traveling-wave antenna», принцип бегущей волны</string>
+    <string name="handbook_hf_closed_broadband_dipole_guertler_collyer">Р. Дж. Ф. Гертлер и Г. Э. Кольер, Amateur Radio, 1974. Схема, КСВ и диаграмма Смита</string>
+    <string name="handbook_hf_closed_broadband_dipole_rsgb">Radio Communication, июнь 1974. Описание австралийского широкополосного диполя</string>
+</resources>

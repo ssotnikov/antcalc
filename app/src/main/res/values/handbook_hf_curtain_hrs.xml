@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_curtain_hrs_title">HRS 4/4/0.5 shortwave curtain array</string>
+    <string name="handbook_hf_curtain_hrs_search">hrs hrrs curtain array shortwave hf broadcast phased dipole array reflector</string>
+    <string name="handbook_hf_curtain_hrs_summary">Four rows of four horizontal dipoles in front of a wire reflector</string>
+    <string name="handbook_hf_curtain_hrs_illustration_description">The dipole curtain and its separate wire reflector hang between lattice towers. The feed reaches a ground-level cabinet.</string>
+    <string name="handbook_hf_curtain_hrs_intro">A transmitting antenna for shortwave broadcasting. One vertical curtain holds 16 horizontal dipoles. A separate wire reflector hangs behind them. Controlled feed phases form a directional beam and can steer it in azimuth.</string>
+    <string name="handbook_hf_curtain_hrs_scenarios">Broadcasting to a specified region over medium- and long-distance HF paths. A broadcast site may use several curtains pointed toward different bearings.</string>
+    <string name="handbook_hf_curtain_hrs_frequencies">Operating bands depend on the design. A related fixed-azimuth HR 4/4/0.5 design is offered for the 6, 7, 9 and 11 MHz broadcast bands or for 11, 13, 15, 17 and 21 MHz.</string>
+    <string name="handbook_hf_curtain_hrs_advantages">A wide curtain narrows the azimuth beam. Multiple tiers narrow the elevation beam. The reflector reduces rear radiation, and phasing can steer the azimuth within design limits.</string>
+    <string name="handbook_hf_curtain_hrs_drawbacks">The antenna needs tall supports, substantial land and a feed distribution network. Beam direction and width, sidelobe levels and matching depend on frequency, ground and phasing.</string>
+    <string name="handbook_hf_curtain_hrs_pages">Volume 2, § 34.1.2, pp. 326–329, Figs. 34.4–34.5</string>
+    <string name="handbook_hf_curtain_hrs_wikipedia">Wikipedia, “Curtain array”, construction and designations</string>
+    <string name="handbook_hf_curtain_hrs_itu">ITU-R BS.1698, Figs. 12 and 14, layout and detailed drawing of B12</string>
+    <string name="handbook_hf_curtain_hrs_apc">Antenna Products Corporation, HR 4/4/0.5 specifications</string>
+    <string name="handbook_hf_curtain_hrs_moosbrunn">Moosbrunn, photograph of a double curtain with 4 × 4 arrays</string>
+    <string name="handbook_hf_curtain_hrs_bbc">BBC, Woofferton station history and operation of HRRS feeds</string>
+    <string name="handbook_hf_curtain_hrs_caption">The illustration shows the suspended curtains and feedline routing. The diagram below shows the four rows of four dipoles.</string>
+    <string name="handbook_hf_curtain_hrs_geometry">Front view at left. Each narrow loop is one folded dipole, arranged 4 × 4. Side view at right. The dashed line behind four dipole tiers is the reflector, and the arrow marks the main radiation direction. Feed distribution is omitted from the diagram.</string>
+    <string name="handbook_hf_curtain_hrs_feed">The dipoles are fed in phase for the unslewed beam. Relative phases between adjacent columns are changed to slew the beam in azimuth. H denotes horizontal dipoles, R a reflector, and S beam slewing. The HRRS variant can also reverse the beam direction.</string>
+    <string name="handbook_hf_curtain_hrs_formula">The numbers 4/4/0.5 denote four dipoles per row, four tiers and a lowest-row height of 0.5λ above ground at the design frequency.</string>
+    <string name="handbook_hf_curtain_hrs_example">For example, at 10 MHz λ ≈ 29.98 m. With a vertical pitch of 0.5λ the four row centers are about 15, 30, 45 and 60 m above ground. Support height also depends on the rigging.</string>
+    <string name="handbook_hf_curtain_hrs_step_one">Choose a design frequency, target azimuth sector and elevation angle. Use these to select curtain geometry and height.</string>
+    <string name="handbook_hf_curtain_hrs_step_two">Model the dipoles, reflector position and feed phases. Compare the main beam and sidelobes at the band edges.</string>
+    <string name="handbook_hf_curtain_hrs_step_three">After installation verify matching, branch electrical lengths and phasing in each mode. Engineer the towers and rigging separately.</string>
+    <string name="handbook_hf_curtain_hrs_limits">The designation describes geometry and phasing capability. Gain, bandwidth and radiation angles require data for the specific installation or model.</string>
+    <string name="handbook_hf_curtain_hrs_practical">The ITU drawing of the B12 installation places the lowest row at 1λ. The numerical example on this card uses a lowest-row height of 0.5λ.</string>
+</resources>

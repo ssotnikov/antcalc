@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_vhf_com_slot_title">Бортовая щелевая антенна УКВ-связи</string>
+    <string name="handbook_aircraft_vhf_com_slot_search">щелевая самолетная авиационная укв связь обшивка acasias glare fml ppr</string>
+    <string name="handbook_aircraft_vhf_com_slot_summary">Горизонтальная щель в обшивке и плоский резонатор за панелью</string>
+    <string name="handbook_aircraft_vhf_com_slot_illustration_description">На стенде лежит панель обшивки с одной длинной щелью. Тонкая линия питания пересекает щель, коаксиальный кабель подключен у края панели.</string>
+    <string name="handbook_aircraft_vhf_com_slot_intro">Излучающий элемент — вытянутая щель в проводящих слоях панели фюзеляжа. Горизонтальная щель на борту дает преимущественно вертикальную поляризацию, принятую для авиационной УКВ-связи. В опытной панели ACASIAS за щелью установили резонатор с параллельными пластинами. Он позволяет уменьшить глубину антенного узла и ограничить излучение внутрь фюзеляжа.</string>
+    <string name="handbook_aircraft_vhf_com_slot_scenarios">Экспериментальная встройка передающей и приемной антенны УКВ-связи в бортовую панель. Излучатель располагается заподлицо с внешней поверхностью.</string>
+    <string name="handbook_aircraft_vhf_com_slot_frequencies">Целевая авиационная полоса проекта — 117,975–137 МГц. По критерию S₁₁ ≤ −6 дБ опубликованные интервалы двух образцов составили 120–136,2 МГц и 120,9–148,5 МГц. Второй результат получен с согласующей цепью.</string>
+    <string name="handbook_aircraft_vhf_com_slot_advantages">Антенна расположена заподлицо с обшивкой. Плоский резонатор оставляет больше места за обшивкой, чем обычная полость глубиной порядка четверти волны.</string>
+    <string name="handbook_aircraft_vhf_com_slot_drawbacks">Щель изменяет механические свойства панели, поэтому участок локально усиливают. Уменьшение толщины резонатора усложняет согласование в широкой полосе. Диаграмма зависит от места антенны на фюзеляже.</string>
+    <string name="handbook_aircraft_vhf_com_slot_pages">Том 2, § 35.3.3, с. 341–342, подраздел «Щелевые антенны»</string>
+    <string name="handbook_aircraft_vhf_com_slot_wikipedia">Википедия, «Slot antenna», принцип щелевого излучателя</string>
+    <string name="handbook_aircraft_vhf_com_slot_catalog">J. Lansink Rotgerink и др., схема, фото и измерения панели ACASIAS, рис. 1, 3 и 4</string>
+    <string name="handbook_aircraft_vhf_com_slot_drawing">ACASIAS, требования к встроенной антенне УКВ-связи</string>
+    <string name="handbook_aircraft_vhf_com_slot_faa">Y. Konter и др., ориентация щели и ее размещение на фюзеляже, рис. 4</string>
+    <string name="handbook_aircraft_vhf_com_slot_caption">Условное изображение панели на испытательном стенде. Видны щель и тонкая печатная линия питания. Плоский резонатор находится с обратной стороны панели.</string>
+    <string name="handbook_aircraft_vhf_com_slot_geometry">Слева вид снаружи. Длинная щель пересекается тонкой печатной линией питания в точке, смещенной от центра. Справа условный разрез поперек щели. За панелью расположен резонатор со сложенным каналом.</string>
+    <string name="handbook_aircraft_vhf_com_slot_feed">В опытном образце гибкая микрополосковая плата пересекает щель. Ее положение и согласующая цепь влияют на отражение сигнала в рабочей полосе. Коаксиальный кабель на иллюстрации относится к стендовой подводке.</string>
+    <string name="handbook_aircraft_vhf_com_slot_formula">На 125 МГц половина длины волны в воздухе около 1,20 м, четверть — около 0,60 м. Диэлектрик и резонатор меняют рабочие размеры встроенной конструкции.</string>
+    <string name="handbook_aircraft_vhf_com_slot_example">Толщина двух испытанных резонаторов составила около 168 и 35 мм.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_one">Сверяют ориентацию щели и требования к поляризации.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_two">Оценивают панель, резонатор, питание и усиление участка вместе.</string>
+    <string name="handbook_aircraft_vhf_com_slot_step_three">Сопоставляют измеренное согласование и диаграмму с целевой полосой.</string>
+    <string name="handbook_aircraft_vhf_com_slot_limits">Пример относится к исследовательским образцам панели. Опубликованные интервалы согласования относятся к стендовым измерениям этих образцов.</string>
+    <string name="handbook_aircraft_vhf_com_slot_practical">Встроенная щелевая антенна может быть почти незаметна снаружи. Для наглядности на рисунке щель и плоская линия питания оставлены видимыми.</string>
+</resources>

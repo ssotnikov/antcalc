@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_halo_145_title">145 MHz Halo ring radiator</string>
+    <string name="handbook_halo_145_summary">Horizontal open-ring dipole with gamma matching</string>
+    <string name="handbook_halo_145_search">145 MHz 2 m VHF Halo gamma match half-wave interrupted loop ring radiator</string>
+    <string name="handbook_halo_145_illustration_description">A horizontal open ring on three insulating spokes with a short gamma rod.</string>
+    <string name="handbook_halo_145_intro">A half-wave dipole is bent into a horizontal ring. One side has an air gap. The gamma match is across from the gap on the continuous side of the conductor.</string>
+    <string name="handbook_halo_145_scenarios">Horizontal 2 m communication over multiple bearings. The fixed version supports the ring on insulating spokes.</string>
+    <string name="handbook_halo_145_frequencies">The example is designed for 145 MHz. Check resonance and SWR over the intended range after mounting.</string>
+    <string name="handbook_halo_145_advantages">The compact ring has shallower azimuth nulls than a straight dipole. Gamma matching leaves the feed side of the radiator physically continuous.</string>
+    <string name="handbook_halo_145_drawbacks">Signal strength varies by bearing. Moisture, mounting hardware and metal near the gap affect resonance and match.</string>
+    <string name="handbook_halo_145_pages">Volume 2, § 25.2.1, pp. 116–118, figs. 25.16–25.18</string>
+    <string name="handbook_halo_145_wikipedia">Wikipedia, “Halo antenna,” ring dipole construction</string>
+    <string name="handbook_halo_145_geometry">Top view. Three spokes run from the insulating hub to the ring. The end gap is clear. The gamma rod sits inside the ring opposite the gap.</string>
+    <string name="handbook_halo_145_connections">The crossbar version shows the ring and gamma-match dimensions. The two feed dots are separate center conductor and shield connections. Dimensions are in millimeters.</string>
+    <string name="handbook_halo_145_feed">Bond the shield to the ring midpoint opposite the gap and the center conductor to the gamma rod. The remote end of the rod connects to the ring. Adjust the match for the chosen 50 or 75 Ω feeder using measured SWR.</string>
+    <string name="handbook_halo_145_dimensions">Ring diameter is 310 mm, with a full circumference of about 975 mm. Use 6–8 mm tube and an end gap of at least 30 mm.</string>
+    <string name="handbook_halo_145_spacing">The matching sketch marks 110 mm and 50 mm sections. These are starting geometry for the illustrated 145 MHz example.</string>
+    <string name="handbook_halo_145_limits">Dimensions apply to the round 145 MHz version. SWR does not determine the uniformity of azimuth coverage.</string>
+    <string name="handbook_halo_145_practical">Keep the bridge accessible for tuning, and keep metal and runoff clear of the end gap.</string>
+    <string name="handbook_halo_145_step_one">Bend the tube around a circular form and leave a gap between the ends.</string>
+    <string name="handbook_halo_145_step_two">Mount the ring horizontally. Fit the gamma rod and attach the center conductor and shield to separate contacts. Secure the feeder.</string>
+    <string name="handbook_halo_145_step_three">Check SWR across the operating segment. Move the gamma bridge in small steps and recheck after final mounting.</string>
+</resources>

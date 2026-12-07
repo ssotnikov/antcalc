@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_adf_crossed_loop_title">Бортовая рамочная антенна ADF</string>
+    <string name="handbook_aircraft_adf_crossed_loop_search">адф ндб рамочная пеленгационная феррит две обмотки sense ka 44b kr 87</string>
+    <string name="handbook_aircraft_adf_crossed_loop_summary">Две скрещенные обмотки и вспомогательный элемент для пеленга на маяк NDB</string>
+    <string name="handbook_aircraft_adf_crossed_loop_illustration_description">Низкий светлый овальный обтекатель антенны ADF прилегает к нижней обшивке легкого вертолета.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_intro">Антенна автоматического радиокомпаса ADF принимает сигнал наземного ненаправленного радиомаяка NDB. Две неподвижные ферритовые обмотки с взаимно перпендикулярными осями дают пеленгатору две составляющие сигнала. Вспомогательный ненаправленный элемент дает опорный сигнал. Сравнение с ним позволяет выбрать верное направление из двух противоположных.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_scenarios">Определение направления на радиомаяк NDB. Индикатор ADF показывает пеленг, а звуковой сигнал приемника позволяет опознать маяк по передаваемому коду.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_frequencies">Длинные и средние волны. В комплекте Bendix/King с приемником KR 87 перестройка предусмотрена от 200 до 1799 кГц. Это диапазон приемника, а частоту конкретного радиомаяка берут из авиационных данных.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_advantages">Неподвижные скрещенные обмотки дают две пеленгационные составляющие в компактном корпусе. Объединение рамочной и вспомогательной антенн сокращает число отдельных наружных узлов.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_drawbacks">Близкие проводящие детали и помехи бортового оборудования могут исказить пеленг. Ошибка также зависит от условий распространения, особенно ночью, когда добавляются сигналы после отражения от ионосферы.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_pages">Том 2, § 35.3.3, с. 342, подраздел «ADF/NDB»</string>
+    <string name="handbook_aircraft_adf_crossed_loop_wikipedia">Википедия, «Non-directional beacon», принципы NDB и ADF</string>
+    <string name="handbook_aircraft_adf_crossed_loop_catalog">FAA Airframe Handbook, рамочная и вспомогательная антенны ADF</string>
+    <string name="handbook_aircraft_adf_crossed_loop_drawing">Bendix, патент GB1511126A, скрещенные обмотки и вспомогательный электрод</string>
+    <string name="handbook_aircraft_adf_crossed_loop_faa">Bendix/King KR 87, руководство по установке, разделы 1.2 и 1.4.5</string>
+    <string name="handbook_aircraft_adf_crossed_loop_specification">BendixKing KA-44B, характеристики низкопрофильного корпуса</string>
+    <string name="handbook_aircraft_adf_crossed_loop_caption">Низкопрофильное наружное исполнение под фюзеляжем. Обмотки и вспомогательный элемент находятся под обтекателем.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_geometry">Условная схема под обтекателем. На ферритовом основании слева показаны две обмотки с осями под 90°. Справа — вспомогательный электрод и блок обработки сигналов. Из корпуса выходит линия к приемнику.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_feed">В KA 44B рамочная и вспомогательная антенны, предусилители и модуляторы находятся в одном корпусе. Сигнал передается в KR 87 по триаксиальному кабелю. Назначение разъема и подключение зависят от исполнения.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_formula">На 350 кГц длина волны в свободном пространстве около 857 м. Ферритовые обмотки значительно меньше длины волны.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_example">Для KA 44B опубликована высота корпуса около 53 мм. Размеры обмоток, согласование и разводку устанавливают по документации конкретного исполнения.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_one">Сверяют совместимость антенного блока, кабеля и приемника ADF.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_two">Ориентацию относительно продольной оси и место установки определяют по документации борта и оборудования.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_step_three">После установки проверяют направление и погрешность пеленга по одобренной процедуре.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_limits">Это приемная пеленгационная антенна. Работа всей системы зависит от маяка, бортового приемника, ориентации антенны и ее установки.</string>
+    <string name="handbook_aircraft_adf_crossed_loop_practical">В режиме ANT некоторых приемников работает вспомогательный канал, а рамочный отключен. Это подходит для прослушивания сигнала, тогда как пеленг формируется в режиме ADF.</string>
+</resources>

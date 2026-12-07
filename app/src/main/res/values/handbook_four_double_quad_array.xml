@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_four_double_quad_array_title">Four-bay double-quad array for 2 metres</string>
+    <string name="handbook_four_double_quad_array_summary">Four two-element bays and a common coaxial feed</string>
+    <string name="handbook_four_double_quad_array_search">4 bay four stacked cubical quad 2m 144 145 MHz coax phasing Rothammel 27.10</string>
+    <string name="handbook_four_double_quad_array_illustration_description">Four pairs of vertical square loops in a two-by-two array. The feedline runs from the centre of the array down the mast.</string>
+    <string name="handbook_four_double_quad_array_intro">Four identical double quads form a two-by-two array. Each bay has a driven front loop and a rear reflector. Coaxial lines combine the bays in pairs and connect them to a common feedpoint.</string>
+    <string name="handbook_four_double_quad_array_scenarios">Fixed directional communication and reception on 2 metres. Feeding the horizontal edges of the loops gives horizontal polarization.</string>
+    <string name="handbook_four_double_quad_array_frequencies">The published example is designed for 144.5 MHz. Its reported bandwidth is about 3 MHz and SWR is at most 1.5 across the 2-metre band.</string>
+    <string name="handbook_four_double_quad_array_advantages">The published array has about 11 dBd of gain and 18 dB of rear-radiation suppression.</string>
+    <string name="handbook_four_double_quad_array_drawbacks">Eight loops require a rigid frame. Cable lengths affect matching, and a phasing error changes the radiation pattern.</string>
+    <string name="handbook_four_double_quad_array_pages">Volume 2, § 27.3.3, pp. 169–170, fig. 27.10</string>
+    <string name="handbook_four_double_quad_array_arrl">ARRL. The Radio Amateur’s VHF Manual. Fig. 9-35, loop construction of a 144 MHz bay.</string>
+    <string name="handbook_four_double_quad_array_wikipedia">Wikipedia, “Quad antenna.” Driven loop and passive reflector.</string>
+    <string name="handbook_four_double_quad_array_geometry">Overall arrangement. Bays 1 and 2 form the left column, and bays 3 and 4 the right. Each driven loop has a closed passive reflector behind it. Dashed lines indicate hidden elements and the feed route.</string>
+    <string name="handbook_four_double_quad_array_connections">Simplified coaxial harness. The two vertical cables and the horizontal cable between the matching sections are 75 Ω. The two outer inserts and the branch from the centre tap to X are 50 Ω transformers. Two branches connect in parallel at each Z and at the centre tap.</string>
+    <string name="handbook_four_double_quad_array_feed">Each bay has a nominal 75 Ω input and its own Pawsey balun. The 75 Ω feedline connects at X. Connect the centre conductors to the same terminal orientation on all four loops to preserve in-phase feed.</string>
+    <string name="handbook_four_double_quad_array_dimensions">Driven-loop sides are 527 mm and reflector sides are 578 mm. The separation within each bay is 230 mm.</string>
+    <string name="handbook_four_double_quad_array_spacing">The example uses three 1300 mm lengths of 75 Ω coax and three 345 mm lengths of 50 Ω coax. The 345 mm value is given for a velocity factor of about 0.66. Recalculate the quarter-wave sections when using a different cable.</string>
+    <string name="handbook_four_double_quad_array_materials">Two 75 Ω sections in parallel give 37.5 Ω. The published circuit uses readily available 50 Ω quarter-wave sections. An ideal quarter-wave match from 37.5 Ω to 75 Ω calls for about 53 Ω.</string>
+    <string name="handbook_four_double_quad_array_limits">Gain, SWR and rear suppression refer to the published example. Cable length, velocity factor, mutual coupling and nearby support metal can change the results.</string>
+    <string name="handbook_four_double_quad_array_practical">Mark the corresponding terminal orientation on all driven loops before assembling the harness. This makes it easier to verify the centre-conductor connections.</string>
+    <string name="handbook_four_double_quad_array_step_one">Build four identical loop pairs on a common frame. Place the reflectors behind the driven loops with equal spacing.</string>
+    <string name="handbook_four_double_quad_array_step_two">Combine the bays with equal-length branches, verify phasing and weatherproof the coaxial joints.</string>
+    <string name="handbook_four_double_quad_array_step_three">Check each bay and both columns before connecting the main feedline. After assembly, measure array SWR and verify the main beam direction.</string>
+</resources>

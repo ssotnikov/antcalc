@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_gps_l1_quadrifilar_title">GPS L1 quadrifilar helix antenna</string>
+    <string name="handbook_gps_l1_quadrifilar_search">GPS L1 GNSS quadrifilar four-arm helix antenna 1575.42 MHz QFH QHA RHCP</string>
+    <string name="handbook_gps_l1_quadrifilar_summary">Four helical conductors for circularly polarized reception</string>
+    <string name="handbook_gps_l1_quadrifilar_illustration_description">A compact cylindrical antenna with copper helical traces on a dielectric sleeve.</string>
+    <string name="handbook_gps_l1_quadrifilar_intro">Four conductors wind in the same direction around a common axis. Their signals are combined with controlled phases to receive the right-hand circular polarization of GPS. The layout is designed for satellites across a broad sector above the horizon.</string>
+    <string name="handbook_gps_l1_quadrifilar_scenarios">GPS reception aboard vessels, in portable receivers or in instruments needing sky coverage as their orientation changes. Install the antenna with a clear view of the sky.</string>
+    <string name="handbook_gps_l1_quadrifilar_frequencies">GPS L1 is 1575.42 MHz with right-hand circular polarization. Multiband GNSS antennas may also receive other signals. Check the datasheet for the supported bands.</string>
+    <string name="handbook_gps_l1_quadrifilar_advantages">Circular polarization matches the GPS signal. A well-designed helix provides broad upper-hemisphere coverage. A printed design fits compact devices.</string>
+    <string name="handbook_gps_l1_quadrifilar_drawbacks">Dimensions and dielectric material affect tuning. Metal and the enclosure can change matching and polarization. An active version needs power for its amplifier.</string>
+    <string name="handbook_gps_l1_quadrifilar_pages">Volume 2, § 35.2, p. 339, VHF/UHF navigation</string>
+    <string name="handbook_gps_l1_quadrifilar_wikipedia">Wikipedia, “Helical antenna”, multifilar helices</string>
+    <string name="handbook_gps_l1_quadrifilar_radix">Radix-2 Technologies, photographs and measurements of a radiosonde GPS helix</string>
+    <string name="handbook_gps_l1_quadrifilar_quectel">Quectel GNSS Antenna Application Guide, § 2.3.2, packaging and patterns</string>
+    <string name="handbook_gps_l1_quadrifilar_esa">ESA Navipedia, GPS L1 frequency and polarization</string>
+    <string name="handbook_gps_l1_quadrifilar_jotron">Jotron, marine Procom GPS 4 datasheet appendix</string>
+    <string name="handbook_gps_l1_quadrifilar_kent">Example of a printed quadrifilar antenna for GNSS receivers</string>
+    <string name="handbook_gps_l1_quadrifilar_caption">A printed design is shown with its protective cover removed. Some traces lie on the far side of the cylinder.</string>
+    <string name="handbook_gps_l1_quadrifilar_geometry">Left: an unwrapped cylinder with four conductors. Traces reaching the right edge continue from the left edge. Right: top view, with the four positions 90° apart. Trace lengths and dimensions are schematic.</string>
+    <string name="handbook_gps_l1_quadrifilar_feed">One implementation uses a network with successive phase offsets of 0°, 90°, 180° and 270°. Phase order and winding sense determine polarization. In an active module, the low-noise amplifier sits near the antenna and is powered as specified by the manufacturer.</string>
+    <string name="handbook_gps_l1_quadrifilar_formula">Free-space wavelength at 1575.42 MHz is about 190.3 mm, and a quarter wavelength is about 47.6 mm. These are scale references. Trace dimensions depend on curvature, dielectric, conductor coupling and the phasing network.</string>
+    <string name="handbook_gps_l1_quadrifilar_example">The marine Procom GPS 4 is documented as an active receiving module with a quadrifilar element and enclosed radome. Check supply voltage and receiver input compatibility before connecting.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_one">Choose a GPS L1 model with the required interface. Orient its working hemisphere toward the sky.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_two">Allow for nearby metal and the enclosure when mounting. Weatherproof external connections according to instructions.</string>
+    <string name="handbook_gps_l1_quadrifilar_step_three">Check received C/N₀ for satellites at different positions after installation. Use separate pattern and axial-ratio measurements to verify polarization.</string>
+    <string name="handbook_gps_l1_quadrifilar_limits">The illustration and unwrapped view explain the construction. Verify matching, axial ratio and sky coverage with the finished enclosure.</string>
+    <string name="handbook_gps_l1_quadrifilar_practical">Include the cover in antenna verification. On a compact receiver, the cover, cable or nearby board can shift the resonance.</string>
+</resources>

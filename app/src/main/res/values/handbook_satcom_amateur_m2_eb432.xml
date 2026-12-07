@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_m2_eb432_title">M2 EB‑432 Eggbeater satellite antenna</string>
+    <string name="handbook_satcom_amateur_m2_eb432_search">m2 eb-432 eb432 eggbeater rk70cm 70 cm crossed loops circular polarization leo satellites</string>
+    <string name="handbook_satcom_amateur_m2_eb432_summary">Two crossed loops for 70 cm satellite operation</string>
+    <string name="handbook_satcom_amateur_m2_eb432_illustration_description">Two upright M2 EB‑432 loops on a magnetic mount on a metal vehicle roof. Coax connects to the side and runs along the roof.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_intro">Two wire loops stand upright in perpendicular planes. Their ends enter a common feed assembly and an insulating support holds the loops at the top. The feed excites the loops 90° out of phase. M2 specifies right-hand circular polarization upward and predominantly horizontal polarization near the horizon.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_scenarios">70 cm low Earth orbit satellite operation from a fixed or mobile station. All-around azimuth coverage allows operation without a rotator. M2 recommends a higher installation without a reflector for horizontally polarized terrestrial operation.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_frequencies">The catalogue lists 400–470 MHz. The specification separately quotes a 1.5:1 VSWR over 420–450 MHz. Select the operating frequency for the intended satellite channel.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_advantages">Compact construction with one feeder. A metal roof or the RK‑70CM kit strengthens the upper lobe in a satellite installation. M2 reports an improvement of up to 6 dB for its typical arrangement compared with mounting without a reflecting surface.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_drawbacks">More radiation upward comes at the cost of lower signal levels near the horizon. The pattern depends on reflector spacing and nearby metal. A tracked directional antenna provides more gain for weak signals.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_pages">Volume 2, § 35.2, pp. 337–339: satellite antenna background. The factory EB‑432 design is documented by M2.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_wikipedia">Wikipedia, “Circular polarization”: circular polarization and phase quadrature</string>
+    <string name="handbook_satcom_amateur_m2_eb432_beam_product">M2 Antenna Systems, EB‑432/RK70CM: specifications and photograph</string>
+    <string name="handbook_satcom_amateur_m2_eb432_beam_install">M2 Antenna Systems: factory drawing and mounting options</string>
+    <string name="handbook_satcom_amateur_m2_eb432_beam_datasheet">M2 Antenna Systems: parts and dimensions</string>
+    <string name="handbook_satcom_amateur_m2_eb432_caption">Mobile satellite installation. The metal vehicle roof provides the reflecting surface.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_geometry">Left: vehicle installation with two crossed loops, feed block, connected feeder and roof. Right: top view of the fixed RK‑70CM reflector with eight radials extending from the hub in one plane.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_feed">Connect the 50-ohm coaxial feeder to the side-mounted N female jack. The factory matching and phasing network is in the housing. Secure the feeder at the support or vehicle body to keep strain off the connector.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_formula">The parts list specifies about 740 mm of wire per loop and 229 mm for each of the eight RK‑70CM radials.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_example">For satellite installations, the manufacturer gives about 89 mm between the loops and the reflecting surface, approximately one eighth of a wavelength.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_step_one">Form two circular loops and insert them through the crossed holes in the insulating support. Keep the two wires electrically separate at the crossing.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_step_two">Fit the four loop ends in the feed-block terminals as shown by M2. For satellite operation, fit the radial kit or mount the antenna on a metal roof as instructed.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_step_three">Connect and secure the feeder, then check VSWR in the operating band after final installation.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_limits">The radials and vehicle roof are two alternatives for the reflecting surface. M2 polarization and gain figures apply to the stated installation geometry.</string>
+    <string name="handbook_satcom_amateur_m2_eb432_practical">Compare satellite reception at different elevation angles after installation. If near-horizon performance matters, also try a setup without a nearby reflecting surface.</string>
+</resources>

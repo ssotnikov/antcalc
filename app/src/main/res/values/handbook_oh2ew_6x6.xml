@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_oh2ew_6x6_title">Two-bay OH2EW 6 × 6 antenna for 2 m</string>
+    <string name="handbook_oh2ew_6x6_summary">Two booms and one shared rectangular radiator with a Y feed</string>
+    <string name="handbook_oh2ew_6x6_search">OH2EW 6x6 2 m 145 MHz stacked Yagi shared rectangular driven loop Y feed</string>
+    <string name="handbook_oh2ew_6x6_illustration_description">Two parallel booms on a common mast with one narrow upright rectangular radiator and a Y-shaped feed.</string>
+    <string name="handbook_oh2ew_6x6_intro">Two parallel booms are stacked vertically. Each bay carries one reflector and four directors. A shared rectangular radiator with a Y-shaped feed excites both bays. Its upper and lower horizontal sides are in phase and provide horizontal polarization.</string>
+    <string name="handbook_oh2ew_6x6_scenarios">Directional 2 m operation with horizontal polarization. It suits fixed installations needing a two-bay radiator with one feedpoint.</string>
+    <string name="handbook_oh2ew_6x6_frequencies">The 2 m amateur band. After assembly, measure SWR and impedance across the operating range with booms and feeder in place.</string>
+    <string name="handbook_oh2ew_6x6_advantages">The described antenna is reported at 12 dBd gain and 20 dB front-to-back, with beamwidths of about 50° in azimuth and 35° in elevation.</string>
+    <string name="handbook_oh2ew_6x6_drawbacks">The rectangle and Y feed require good symmetry. Bay spacing is tied to the radiator height. Changing it alters both the feed geometry and the coupling between bays.</string>
+    <string name="handbook_oh2ew_6x6_pages">Volume 2, § 24.2.5, pp. 96–97, figs. 24.33–24.34.</string>
+    <string name="handbook_oh2ew_6x6_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_oh2ew_6x6_geometry">Both booms carry the same passive elements. The shared rectangular radiator stands across the booms between the R reflectors and the first directors. D₄ is the last director.</string>
+    <string name="handbook_oh2ew_6x6_connections">The 380 × 1144 mm rectangle is shown facing the main beam. Two feed branches connect to the middle of the vertical sides and converge toward two separate terminals. Dimensions are in millimeters.</string>
+    <string name="handbook_oh2ew_6x6_feed">The rectangle has a perimeter of 3048 mm. The Y line supplies the missing electrical length for both the upper and lower paths. The input is balanced at about 70 Ω. Use a balancing device with a standard coax feeder and verify the match across the operating band.</string>
+    <string name="handbook_oh2ew_6x6_dimensions">The 2100 mm booms are spaced 1144 mm apart. The reflector and directors D₁–D₄ measure 1015, 972, 900, 888 and 870 mm. Passive elements are spaced 512 mm apart. The radiator sits between the reflector and D₁.</string>
+    <string name="handbook_oh2ew_6x6_spacing">The driven rectangle is 380 × 1144 mm. Each Y arm measures about 285 mm along the conductor: two 20 mm end sections and one 245 mm diagonal section. The described build uses 8 mm rod for the driven element and feed line, and 5 mm rod for passive elements.</string>
+    <string name="handbook_oh2ew_6x6_step_one">Mark both booms with the same template and fit the reflectors and directors. Mount the booms parallel, 1144 mm apart.</string>
+    <string name="handbook_oh2ew_6x6_step_two">Form the driven rectangle and two equal Y branches. Join each branch to the middle of its own vertical side and keep the two free ends separate as feed terminals.</string>
+    <string name="handbook_oh2ew_6x6_step_three">Connect the feeder through a balancing device. Sweep SWR across the operating band and check beam direction and rear rejection separately.</string>
+    <string name="handbook_oh2ew_6x6_limits">The dimensions and performance apply to the shared-radiator OH2EW design. Changes to conductor diameter, Y-line position or mounting require impedance and pattern checks.</string>
+    <string name="handbook_oh2ew_6x6_practical">Before mounting, check that the hardware does not short the terminals and that both feed branches are mechanically symmetric. Route and secure the cable to the mast, then check how the installed route affects SWR.</string>
+</resources>

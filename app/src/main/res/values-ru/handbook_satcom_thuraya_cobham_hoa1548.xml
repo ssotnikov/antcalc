@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_title">Автомобильная антенна Thuraya и GPS Cobham HOA2‑1548</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_search">thuraya cobham chelton hoa2 1548 hoa2-159l-gps/1548 турайя автомобильная gps</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_summary">Два коаксиальных тракта и круговой обзор по азимуту</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_illustration_description">Белый цилиндр Cobham HOA2‑1548 на кронштейне у крыши внедорожника. Два кабеля подключены сбоку у основания.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_intro">Cobham HOA2‑159L‑GPS/1548 — внешняя антенна для совместимых терминалов Thuraya. Под общим цилиндрическим обтекателем находятся тракт связи и отдельная активная GPS-антенна. Два разъема расположены рядом на боковой поверхности основания.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_scenarios">Подключение совместимой док-станции спутникового телефона или модуля Thuraya SM2500 на автомобиле либо неподвижном посту. Cobham относит серию HOA к антеннам для малых углов места, когда спутник расположен низко над горизонтом.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_frequencies">Полоса тракта связи по паспорту — 1525–1660,5 МГц. Поляризация левая круговая. Отдельный приемный тракт GPS работает в области 1,575 ГГц.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_advantages">Паспортная диаграмма охватывает 360° по азимуту, поэтому антенну не нужно поворачивать вслед за изменением курса. Активный тракт GPS встроен в тот же корпус.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_drawbacks">Номинальное усиление тракта связи — 2–4 дБик. Уровень меняется с углом места. Багаж, элементы кузова и соседние антенны могут заслонять спутник, особенно низко над горизонтом.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_wikipedia">Википедия, «Omnidirectional antenna»: азимутальная и угломестная диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_product">Cobham, GA 1548: габаритный чертеж, разъемы и диаграммы</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_install">Cobham, каталог Thuraya, с. 3: фото корпуса на кронштейне и область применения</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_beam_datasheet">Chelton, каталог, с. 12: пример установки на автомобиле</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_caption">Пример жесткого крепления на кронштейне. Кабели SAT и GPS подходят сбоку и закреплены на опоре.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_geometry">На виде сбоку показаны цилиндрический корпус, два боковых разъема и кронштейн. Круговая стрелка обозначает охват по азимуту. Паспортная ширина диаграммы по углу места — около 160°.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_feed">У основания два гнезда TNC. Тракт SAT подключают к входу связи, тракт GPS — к отдельному входу, который обеспечивает 5 В постоянного тока по коаксиалу. В паспорте указано усиление активного GPS-тракта 30 дБик.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_formula">Высота 127 мм, диаметр основания 83 мм, масса около 400 г. Крепление снизу M8, межосевое расстояние боковых разъемов 22 мм.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_example">КСВ тракта связи по паспорту — 2:1, допустимая мощность — 20 Вт.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_one">Выберите место с обзором неба и закрепите антенну вертикально на жестком кронштейне.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_two">Подключите обе линии по маркировке, предусмотрите плавный изгиб и разгрузку кабелей рядом с основанием.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_step_three">Проверьте регистрацию в сети Thuraya и получение координат GPS на совместимом терминале.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_limits">Производитель предлагает отдельное магнитное основание. При установке на движущийся автомобиль учитывайте ограничения выбранного крепежа. Совместимость с терминалом и его питанием GPS проверяйте по документации.</string>
+    <string name="handbook_satcom_thuraya_cobham_hoa1548_practical">После установки проверьте работу при разных направлениях автомобиля. Если проблема появляется в одном направлении, осмотрите, что перекрывает обзор антенны в эту сторону.</string>
+</resources>

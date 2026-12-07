@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hf_matched_three_band_dipole_title">Согласованный трехдиапазонный вибратор</string>
+    <string name="handbook_hf_matched_three_band_dipole_search">трехдиапазонный согласованный вибратор диполь открытая линия шлейф 40 20 10</string>
+    <string name="handbook_hf_matched_three_band_dipole_summary">Два плеча и три пары контактов для 40, 20 и 10 м</string>
+    <string name="handbook_hf_matched_three_band_dipole_illustration_description">Два горизонтальных проволочных плеча, разомкнутая двухпроводная линия по центру и один коаксиальный фидер у среднего отвода.</string>
+    <string name="handbook_hf_matched_three_band_dipole_caption">Показано подключение на 10 м. Для сборки используйте приведенные размеры. Для 40 и 20 м тот же коаксиальный кабель переставляют на другую пару контактов.</string>
+    <string name="handbook_hf_matched_three_band_dipole_intro">Горизонтальный проволочный диполь с разомкнутой двухпроводной линией. Для смены диапазона коаксиальный фидер подключают к одной из трех пар контактов. На 20 и 10 м участок линии до отвода работает как четвертьволновый трансформатор.</string>
+    <string name="handbook_hf_matched_three_band_dipole_scenarios">Подходит для временной или стационарной установки, где центр антенны можно опустить и вручную переставить фидер. Подвесите плечи симметрично и предусмотрите доступ к трем точкам подключения.</string>
+    <string name="handbook_hf_matched_three_band_dipole_frequencies">40 м (около 7 МГц), 20 м (около 14 МГц) и 10 м (около 28 МГц). Точку минимума КСВ проверяют на выбранной рабочей частоте.</string>
+    <string name="handbook_hf_matched_three_band_dipole_advantages">Одна пара плеч обслуживает три диапазона. На двух верхних диапазонах согласование выполняет отрезок двухпроводной линии.</string>
+    <string name="handbook_hf_matched_three_band_dipole_drawbacks">При смене диапазона нужен доступ к отводам. На 20 и 10 м диаграмма отличается от диаграммы полуволнового диполя. При прямом подключении коаксиала возможен синфазный ток по наружной стороне оплетки.</string>
+    <string name="handbook_hf_matched_three_band_dipole_pages">Том 1, § 10.2.3, с. 178, рис. 10.18</string>
+    <string name="handbook_hf_matched_three_band_dipole_wikipedia">Википедия, «Quarter-wave impedance transformer», принцип четвертьволнового согласования</string>
+    <string name="handbook_hf_matched_three_band_dipole_butler">Ллойд Батлер, VK5BR, «Merits of Open Wire Lines», устройство открытой линии и изолирующие распорки</string>
+    <string name="handbook_hf_matched_three_band_dipole_geometry">A–A — 40 м, B–B — 10 м, C–C — 20 м. Диагональю показан фидер на 10 м. Два нижних конца линии остаются раздельными.</string>
+    <string name="handbook_hf_matched_three_band_dipole_feed">Подключите центральную жилу к одному контакту выбранной пары, оплетку — к другому. На 40 м фидер подключают прямо к плечам в A–A. На 10 м отвод B–B находится примерно в середине линии. На 20 м C–C расположен у ее открытого конца.</string>
+    <string name="handbook_hf_matched_three_band_dipole_example">Плечи по 10,10 м, общий размах 20,20 м. Полная длина двухпроводной линии 5,20 м. Исходная точка B–B находится примерно в 2,50 м от A–A.</string>
+    <string name="handbook_hf_matched_three_band_dipole_line">Линия рассчитана на 500–600 Ом. Для примера используют провод диаметром 1,5 мм и выдерживают примерно 70 мм между проводниками. Для 40 м в A–A и для 20 м в C–C приведен ориентир около 60 Ом.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_one">Подвесьте два плеча. Подсоедините каждое плечо к своему проводнику линии и удерживайте разнос изолирующими распорками.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_two">Начните с 10 м. Меняйте положение двух контактов B–B вместе, пока не найдете минимум КСВ на выбранной частоте.</string>
+    <string name="handbook_hf_matched_three_band_dipole_step_three">Повторите измерение на 20 м у нижнего конца линии, отметьте C–C и проверьте 40 м при подключении к A–A.</string>
+    <string name="handbook_hf_matched_three_band_dipole_limits">На 40 м общий размах составляет примерно полволны, на 20 м — одну волну, на 10 м — две волны. На 10 м идеализированная диаграмма имеет провал поперек провода. Высота подвеса и окружение меняют реальные направления и глубину провалов.</string>
+    <string name="handbook_hf_matched_three_band_dipole_practical">Проверяйте КСВ после окончательного подвеса. Если показания заметно меняются при изменении прокладки коаксиала, проверьте наличие синфазного тока. Токовый дроссель у перехода на коаксиал можно оценить повторным измерением.</string>
+</resources>

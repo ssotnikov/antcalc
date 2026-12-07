@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst714b_title">Автомобильная штыревая антенна Iridium Beam RST714B</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_search">beam rst714b rst 714b иридиум iridium штыревая автомобильная пружина</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_summary">Пассивная антенна Iridium со стеклопластиковым обтекателем и пружинным основанием</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_illustration_description">Черная антенна Beam RST714B с пружиной на стальном кронштейне поперечины багажника на крыше внедорожника.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_intro">Beam RST714B — пассивная антенна для двусторонней связи Iridium. Излучатель закрыт вытянутым стеклопластиковым обтекателем. Пружина из нержавеющей стали у основания позволяет узлу отклоняться при механической нагрузке. Корпус устанавливают вертикально через отверстие в кронштейне.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_scenarios">Связь Iridium на внедорожнике, пикапе или грузовике. Beam допускает монтаж на багажнике крыши, передней защитной дуге или отдельной опоре. Крепление на свободной поперечине поднимает антенну над кузовом и увеличивает общий габарит автомобиля по высоте.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_frequencies">Рабочая полоса Iridium — 1616–1626,5 МГц. Производитель указывает правую круговую поляризацию и КСВ менее 2:1. У RST714B один тракт Iridium.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_advantages">Вытянутый корпус поднимает верхнюю часть над точкой крепления. Пружинное основание дает механический ход, а один штатный кабель упрощает подключение.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_drawbacks">Высокий корпус требует свободного места над креплением и рядом с ним. Кузов и оборудование могут закрывать часть неба. При удлинении пассивного фидера возрастают потери.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_wikipedia">Википедия, «Iridium satellite constellation»: обзор сети Iridium</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_product">Beam Communications, RST714B: фото и характеристики</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_install">Beam Communications, инструкция RST714B, с. 2: площадка, гайка и кабель</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_beam_datasheet">Beam Communications, паспорт RST714B: габариты, полоса и фидер</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_caption">Установка на поперечине багажника. Фидер выходит из-под стального кронштейна и уходит к опоре багажника.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_geometry">На схеме показаны вытянутый обтекатель, пружина, крепежная площадка и гайка под ней. Коаксиальный кабель выходит вниз сквозь полое основание.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_feed">Пассивный тракт рассчитан на 50 Ом. Beam указывает штатный кабель LMR240UF длиной 5 м и подключение к входу TNC терминала. В тексте паспорта описан также комплект со штекером SMA и переходником на TNC, поэтому перед установкой проверьте фактический разъем.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_formula">Длина антенны 800 мм. В монтажной инструкции для площадки указаны отверстие 12–13 мм и толщина металла 2–3 мм.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_example">Свободная длина волны в середине полосы Iridium — около 185 мм. Размер 800 мм относится к антенне в сборе с обтекателем и основанием.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_one">Выберите жесткую площадку со свободным обзором неба и проверьте зазор вокруг штыря.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_two">Пропустите кабель в отверстие, поставьте антенну вертикально и затяните стопорную гайку под площадкой.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_step_three">Проложите и закрепите кабель до терминала, защитив его от острых кромок и перегибов. Проверьте регистрацию в сети Iridium.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_limits">Для корпуса заявлен класс защиты IP65. Пружина позволяет антенне кратковременно отклоняться. При установке на крыше измерьте полную высоту автомобиля с антенной по ее верхушке.</string>
+    <string name="handbook_satcom_iridium_beam_rst714b_practical">После затяжки проверьте, что при отклонении пружины кабель не тянется у выхода и не касается подвижных частей. При добавлении переходника учтите его вклад в потери фидера.</string>
+</resources>

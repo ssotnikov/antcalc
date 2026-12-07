@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl2rsx_side_by_side_title">Side-by-side DL2RSX Yagi pair for 2 m</string>
+    <string name="handbook_dl2rsx_side_by_side_summary">Two six-element Yagis on a nonmetallic crossarm</string>
+    <string name="handbook_dl2rsx_side_by_side_search">DL2RSX Y23RD side by side collinear pair Yagi Uda horizontal polarization 145 MHz 2 m</string>
+    <string name="handbook_dl2rsx_side_by_side_illustration_description">Two six-element Yagis at the same height. Equal-length branches run from the folded dipoles to the central mast.</string>
+    <string name="handbook_dl2rsx_side_by_side_intro">Two identical six-element DL2RSX Yagis are mounted side by side at the same height. Each has one reflector, a folded dipole and four directors. The horizontal elements are parallel to the crossarm and both booms point in the same direction. In-phase feeding narrows the azimuth beam.</string>
+    <string name="handbook_dl2rsx_side_by_side_scenarios">Directional 2 m contacts with horizontal polarization where a narrow azimuth beam is useful and there is room for a wide crossarm.</string>
+    <string name="handbook_dl2rsx_side_by_side_frequencies">The 2 m amateur band. The single-Yagi geometry was designed for approximately 143.5–145.5 MHz. Sweep SWR on the completed stack to determine its usable bandwidth.</string>
+    <string name="handbook_dl2rsx_side_by_side_advantages">The tested pair is reported at about 13 dBd gain, with beamwidths of about 20° in azimuth and 45° in elevation.</string>
+    <string name="handbook_dl2rsx_side_by_side_drawbacks">The narrow beam requires accurate aiming. The wide nonmetallic crossarm must hold both antennas level without significant sag or twisting in wind. A metal tube in this position can alter the pattern.</string>
+    <string name="handbook_dl2rsx_side_by_side_pages">Volume 2, § 24.2.4, pp. 92–93, figs. 24.26–24.27. Single-antenna geometry: § 23.3.3, pp. 59–60, fig. 23.19.</string>
+    <string name="handbook_dl2rsx_side_by_side_wikipedia">Wikipedia, “Yagi–Uda antenna,” single-antenna construction</string>
+    <string name="handbook_dl2rsx_side_by_side_geometry">Top view. The booms are parallel, and the arrow points along the main beam. The nonmetallic crossarm joins the antennas near their middle. The doubled marks identify the folded dipoles.</string>
+    <string name="handbook_dl2rsx_side_by_side_connections">The folded dipoles connect by electrically equal branches l₁ and l₂ to the center junction. The 75 Ω main feeder leaves this point through a quarter-wave section.</string>
+    <string name="handbook_dl2rsx_side_by_side_feed">The two 75 Ω inputs in parallel give 37.5 Ω at the junction. The ideal transformer impedance for a 75 Ω feeder is √(37.5 × 75) ≈ 53 Ω. The described build uses standard 50 Ω coax for the λ/4 section, allowing for its velocity factor.</string>
+    <string name="handbook_dl2rsx_side_by_side_dimensions">Horizontal center spacing is 2.50 m. The identical booms are about 2.63 m long. Use a rigid plastic, fiberglass or wooden crossarm.</string>
+    <string name="handbook_dl2rsx_side_by_side_spacing">At 145 MHz and velocity factor 0.66 the matching section is about 341 mm physically. This is a calculation example. Use the specified or measured velocity factor of the actual cable.</string>
+    <string name="handbook_dl2rsx_side_by_side_step_one">Assemble and check two identical Yagis. Mount them at the crossarm ends, 2.50 m apart. Align the booms and level the elements.</string>
+    <string name="handbook_dl2rsx_side_by_side_step_two">Connect equal branches to the center junction, keeping the folded-dipole polarity consistent. Attach the transformer and feeder and secure the cable to limit movement.</string>
+    <string name="handbook_dl2rsx_side_by_side_step_three">Measure SWR on the completed pair. Rotate the support around the mast axis and use a distant signal to check azimuth beamwidth.</string>
+    <string name="handbook_dl2rsx_side_by_side_limits">The listed performance applies to the tested spacing and feed. If spacing, cable properties or mounting changes, verify the combined pattern separately from SWR.</string>
+    <string name="handbook_dl2rsx_side_by_side_practical">Mark symmetric mounting points and check crossarm deflection before final assembly. Compare the electrical length of both branches before sealing the center junction.</string>
+</resources>

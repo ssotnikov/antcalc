@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_m2_436cp16_title">M2 436CP16 crossed Yagi for amateur satellites</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_search">m2 436cp16 70 cm 70cm crossed yagi turnstile circular polarization satellites leo</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_summary">Two sets of eight elements on a common boom</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_illustration_description">Technical view of the M2 436CP16 crossed Yagi with two staggered element sets and a rear mount.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_intro">The M2 436CP16 is a crossed Yagi for 70 cm amateur satellite communications. Two sets of eight elements occupy orthogonal planes on a common boom. Each has one reflector, one driven folded dipole and six directors. The vertical set is shifted forward by about a quarter wavelength. The supplied phasing network produces circular polarization.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_scenarios">A ground station for 70 cm low Earth orbit satellites. An azimuth/elevation rotator helps follow the pass. For cross-band satellites, use a separate antenna for the other band.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_frequencies">The manufacturer’s specification table gives 432–438 MHz. The manual shows a specific vertical driven-block orientation for right-hand circular polarization. Check the required polarization sense against the intended satellite link.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_advantages">Rated gain is 13.3 dBic and beamwidth about 42°. Circular polarization reduces sensitivity to relative rotation when the polarization senses match.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_drawbacks">The antenna needs to follow the moving satellite. Element order and phasing-line routing affect polarization and matching. Conductive material near the element tips can distort the pattern.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_pages">Volume 2, § 26.5.2, pp. 149–154: crossed Yagis, phasing and longitudinal offset.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_wikipedia">Wikipedia, “Yagi–Uda antenna”: reflector, driven element and directors</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_beam_product">M2 Antenna Systems, 436CP16: specifications and overall view</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_beam_install">M2 Antenna Systems, 436CP16 dimension sheet: element positions and dimensions</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_beam_datasheet">M2 Antenna Systems, 436CP16 assembly manual: polarization and phasing harness</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_caption">Technical view based on M2 dimensions. The common boom carries two staggered element sets and the rear mount has a feeder loop.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_geometry">The sketch unfolds both planes into two views with a common boom scale. The upper set is horizontal, the lower set vertical. The second element from the mounting end in each set is driven. Arrows mark the main beam direction. The manual gives exact positions and wiring.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_feed">The junction block has one 50-ohm N female input. Factory baluns and coaxial phase lines connect the driven element blocks. Leave a relaxed main feeder loop at the rear and secure it on the support with the manufacturer’s clearance.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_formula">The specification table gives a boom about 1.67 m long and 25.4 mm in diameter, a longest element about 349 mm, and weight about 1.8 kg. Use the manufacturer’s dimension sheet for assembly positions.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_example">Rated maximum VSWR is 1.5:1 and typical front-to-back ratio is 15 dB.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_step_one">Join the two boom sections and sort the elements for both planes using the manufacturer’s table. Keep the sequence and driven-block orientation.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_step_two">Connect the supplied lines and mount the boom at the rear. Leave enough feeder slack for rotation.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_step_three">Check VSWR in the intended part of the band and verify clearance throughout the rotator travel.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_limits">The manufacturer recommends keeping element tips at least 305 mm from conductive parts and the feeder. Follow the relevant mounting and cable routing diagram for the chosen configuration.</string>
+    <string name="handbook_satcom_amateur_m2_436cp16_practical">After installation, check that the cable loop stays clear of the elements and does not pull on the input during tracking. Measure VSWR with the feeder in its final position.</string>
+</resources>

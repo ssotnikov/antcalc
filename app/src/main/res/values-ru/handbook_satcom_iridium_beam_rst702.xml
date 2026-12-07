@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_iridium_beam_rst702_title">Морская антенна Iridium и GPS Beam RST702</string>
+    <string name="handbook_satcom_iridium_beam_rst702_search">beam rst702 rst 702 иридиум iridium gps гпс морская судовая мачтовая</string>
+    <string name="handbook_satcom_iridium_beam_rst702_summary">Пассивный канал Iridium и активный GPS L1 под одним обтекателем</string>
+    <string name="handbook_satcom_iridium_beam_rst702_illustration_description">Белый обтекатель Beam RST702 на темной трубке, закрепленной на леере судна.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_intro">Beam RST702 объединяет в одном корпусе пассивную антенну для двусторонней связи Iridium и активную приемную антенну GPS L1. Белый обтекатель и конический переходник устанавливают вертикально на штатной полой трубе. Через нее проходят два отдельных кабеля.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_scenarios">Связь Iridium и прием GPS на катере или рабочем судне с совместимым терминалом. Штатная труба подходит для монтажа рядом с леером или на отдельной опоре с обзором неба.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_frequencies">В паспорте Beam указаны 1621 ± 5 МГц для Iridium и 1575 ± 5 МГц для GPS. Номинальная частота сигнала GPS L1 — 1575,42 МГц. Для обоих трактов заявлена правая круговая поляризация.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_advantages">Общий корпус экономит место на судне. Раздельные кабели позволяют подключать тракты независимо, а труба укрывает разъемы и выводит кабели вниз.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_drawbacks">Пассивный тракт Iridium чувствителен к потерям длинного фидера. Каналу GPS требуется питание усилителя. При закрытом обзоре неба надстройками качество связи и навигационного приема может ухудшиться.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_pages">Том 2, § 35.2, с. 337–339: общий контекст размещения судовых антенн и приема GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_wikipedia">Википедия, «Iridium satellite constellation»: обзор сети Iridium</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_product">Beam Communications, RST702: фотографии и паспортные данные</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_install">Beam Communications, монтажное руководство RST700/702</string>
+    <string name="handbook_satcom_iridium_beam_rst702_beam_datasheet">Beam Communications, RST702: схема прокладки двух кабелей</string>
+    <string name="handbook_satcom_iridium_beam_rst702_caption">Монтаж на судовом леере. Два фидера проходят внутри трубы, выходят снизу и закреплены на опоре.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_geometry">На схеме показаны обтекатель, сужающийся переходник и полая стойка. Две линии внутри стойки обозначают кабели Iridium и GPS. В месте выхода снизу кабели закрепляют на опоре, чтобы они не тянули разъемы.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_feed">На корпусе два гнезда SMA, номинальное сопротивление трактов 50 Ом. Для GPS паспорт приводит усиление 26 дБ, питание 3 В и ток 35 мА. Порт Iridium пассивный. Подключение питания GPS и допустимые потери фидеров сверяют с руководством терминала.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_formula">Диаметр корпуса 76,2 мм, высота около 80,5 мм, масса около 127 г. Длина штатной трубы 305 мм.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_example">Свободная длина волны около 185 мм на 1621 МГц и 190 мм на GPS L1.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_one">Выберите место с открытым обзором неба, вдали от препятствий и судового радара.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_two">Пропустите оба кабеля через трубу и переходник, затем подключите их по маркировке Iridium и GPS.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_step_three">Закрепите переходник на корпусе четырьмя винтами, установите трубу вертикально и разгрузите кабели у нижнего выхода.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_limits">Beam сняла модель с производства. В инструкции для пассивной линии Iridium указан ориентир менее 3 дБ суммарных потерь между антенной и терминалом, включая разъемы.</string>
+    <string name="handbook_satcom_iridium_beam_rst702_practical">Подпишите каждый фидер с обеих сторон перед прокладкой. Проверьте отдельно прием GPS и регистрацию терминала Iridium при открытом обзоре неба.</string>
+</resources>

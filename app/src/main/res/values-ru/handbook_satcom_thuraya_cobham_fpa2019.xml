@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_title">Автомобильная антенна Thuraya, GPS и GSM Cobham FPA7‑2019</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_search">thuraya cobham chelton fpa7 2019 fpa7-1.6rl-gsm/2019 турайя автомобильная спутниковая gps gsm</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_summary">Направленный тракт Thuraya и отдельные подключения GPS и GSM</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_illustration_description">Белый круглый корпус Cobham FPA7‑2019 с широкой выступающей частью установлен на крыше автомобиля.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_intro">Cobham FPA7‑1.6RL‑GSM/2019 объединяет направленную антенну связи Thuraya, приемную антенну GPS и антенну наземной связи GSM. Для каждого тракта предусмотрено отдельное подключение снизу. Узнаваемая деталь корпуса — широкая вертикальная часть над круглым основанием.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_scenarios">Подключение совместимого оборудования на автомобиле для спутниковой связи, определения координат и работы в наземной сети GSM. Cobham описывает модель для мобильного применения при высоком угле места спутника.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_frequencies">Каталог указывает для Thuraya полосу 1,52–1,66 ГГц и левую круговую поляризацию. Для GPS указана правая круговая, для GSM — вертикальная поляризация. Рабочие полосы GSM для этой модели в таблице не указаны.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_advantages">Три тракта размещены в одном корпусе. При установке на крыше три отдельные линии можно провести под монтажной поверхностью. Для связи Thuraya в каталоге приведены усиление 7 дБи и ширина луча 70° в обеих плоскостях.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_drawbacks">При низком положении спутника направленность панели ограничивает прием. Для монтажа требуется место под тремя разъемами. Работу в наземной сети определяют поддерживаемые полосы оборудования и доступность GSM в регионе.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_pages">Том 2, § 35.2, с. 337–339: общий контекст спутниковых антенн и приема GPS.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_wikipedia">Википедия, «Directional antenna»: принцип направленного излучения</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_product">Cobham, каталог Thuraya, с. 2: фотографии корпуса с двух сторон и назначение</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_install">Cobham, каталог Thuraya, с. 3: размеры, три порта и параметры трактов</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_beam_datasheet">Chelton: обзор антенн Thuraya и области применения направленных моделей</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_caption">Горизонтальный монтаж на крыше автомобиля. Три подключения находятся снизу корпуса и скрыты под монтажной поверхностью.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_geometry">Схема показывает внешний силуэт и три линии под монтажной поверхностью. Линии справа условно обозначают раздельные тракты SAT, GPS и GSM. Их расположение на схеме условное. При подключении ориентируйтесь по маркировке корпуса.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_feed">В каталоге указаны три гнезда N(F). Подключайте SAT, GPS и GSM к соответствующим входам совместимого оборудования. Сверьте правила подачи питания на вход GPS по руководству терминала.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_formula">Диаметр корпуса около 133 мм, общая высота около 75 мм.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_example">Для GPS в каталоге указана ширина диаграммы 77° по азимуту и 74° по углу места.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_one">Выберите ровный участок крыши с открытым обзором неба и проверьте доступ к трем нижним портам.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_two">Установите корпус и проложите линии под крышей. Подключите их по маркировке и обеспечьте герметичность ввода.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_step_three">Проверьте связь Thuraya, получение координат GPS и работу GSM в доступной сети.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_limits">Материалы Cobham описывают применение при высоком положении спутника и дают габариты, число разъемов и общие характеристики. Для подготовки крепежа и проверки диапазонов GSM используйте документацию конкретного экземпляра.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa2019_practical">Промаркируйте кабели у терминала до установки. При проверке поочередно оцените каждый тракт, чтобы отличить проблему обзора спутника от отсутствия наземной сети.</string>
+</resources>

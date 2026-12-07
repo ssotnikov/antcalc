@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_dl7km_hybrid_double_quad_title">Гибридный двойной квадрат DL7KM на 2 м</string>
+    <string name="handbook_dl7km_hybrid_double_quad_summary">Две активные рамки и три стержневых рефлектора</string>
+    <string name="handbook_dl7km_hybrid_double_quad_search">DL7KM гибридный двойной квадрат три стержня три рефлектора 144 145 146 МГц 2 м 27.12</string>
+    <string name="handbook_dl7km_hybrid_double_quad_illustration_description">Две медные ромбовидные рамки спереди. Три горизонтальных рефлектора стоят в отдельной плоскости позади рамок.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_intro">Дитрих Роггензак, DL7KM, поставил за двойным рамочным излучателем три параллельных стержня. Две активные рамки стоят друг над другом в одной плоскости и питаются в общем узле. Рефлекторы ослабляют излучение назад. Главный лепесток направлен от стержней через рамки.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_scenarios">Направленная связь и прием на 2 м. При горизонтальном расположении стержней поляризация горизонтальная.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_frequencies">Конструкция рассчитана примерно на 145 МГц для любительского диапазона 144–146 МГц.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_advantages">Три стержня образуют компактный рефлектор. Для описанного варианта приведены усиление около 8 дБд и подавление обратного излучения более 20 дБ.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_drawbacks">Входной импеданс чувствителен к расстоянию между рамками и стержнями, прежде всего до среднего рефлектора. Нужна жесткая опора с изолирующими креплениями активных рамок.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_pages">Том 2, § 27.3.4, с. 171–172, рис. 27.11б и 27.12</string>
+    <string name="handbook_dl7km_hybrid_double_quad_article">Дитрих Роггензак, DL7KM. Hybrid-Doppelquad-Antenne für VHF/UHF. Funk-Technik, № 9, 1974. Чертеж и данные по импедансу.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_drawing">DL1YOV. Aufbauschema einer Hybrid-Doppelquad nach DL7KM. Размеры и крепление для 2 м и 70 см.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_wikipedia">Википедия, «Quad antenna». Принцип активной рамки и пассивного рефлектора.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_geometry">Вид спереди. Каждый стержень имеет длину 1050 мм. Средний расположен на высоте входа X–X, два остальных — на 510 мм выше и ниже. Пунктиром показаны стержни, расположенные позади рамок.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_connections">Вид сбоку. Плоскость трех рефлекторов R отстоит от плоскости активных рамок на 275 мм. Средний рефлектор находится за входом X. Стрелка указывает направление главного лепестка.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_feed">Вход X–X симметричный. Для этой компоновки приведены около 50 Ом у Ротхаммеля и 60 Ом при 145 МГц в публикации автора. При подключении коаксиального фидера проверьте КСВ и ток по наружной стороне оплетки. При необходимости установите симметрирующий узел.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_dimensions">На размерной схеме сторона рамки S составляет 510 мм. У изготовленного автором образца сторона 520 мм, на восемь сторон ушло 4,16 м медного провода сечением 16 мм². Проверьте согласование с выбранными размерами после установки.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_spacing">Для трех рефлекторов предусмотрены прутки или трубки диаметром 10 мм. В описанных измерениях ширина диаграммы составила примерно 67° по горизонтали и 54° по вертикали. КСВ с прямым питанием кабелем 50 Ом не превышал 1,18.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_limits">Параметры относятся к трехстержневой конструкции. При изменении размера рамок, разноса плоскостей или способа питания проверяйте КСВ и диаграмму для своего экземпляра.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_practical">Для вертикальной поляризации поверните всю антенну вокруг направления главного лепестка на 90°. Рамки и рефлекторы поворачиваются вместе.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_one">Соберите две ромбовидные рамки в одной плоскости. Подведите равные плечи к двум клеммам общего узла. Изолируйте активный элемент от металлической опоры.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_two">Установите три одинаковых стержня в задней плоскости. Совместите средний по высоте с точкой питания, проверьте отступ 275 мм и шаг 510 мм.</string>
+    <string name="handbook_dl7km_hybrid_double_quad_step_three">Проложите фидер вдоль опоры, измерьте согласование в рабочем диапазоне и сравните прием со стороны рамок и со стороны рефлекторов.</string>
+</resources>

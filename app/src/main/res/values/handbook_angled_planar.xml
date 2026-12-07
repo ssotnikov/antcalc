@@ -10,7 +10,7 @@
     <string name="handbook_angled_planar_frequencies">Published examples cover around 60 MHz, FM broadcasting near 90 MHz and the 2 m band. UHF suitability depends on the design. The DL6MH version with 3 m sides proved unsuitable on 70 cm.</string>
     <string name="handbook_angled_planar_advantages">Broad mesh panels can serve reception across several parts of VHF. Their relative angle gives another way to shape the pattern. Mesh makes large arms lighter.</string>
     <string name="handbook_angled_planar_drawbacks">Two large panels require rigid supports and guying. Gain and coverage width vary with frequency. Good reception on 2 m still requires separate verification on 70 cm.</string>
-    <string name="handbook_angled_planar_pages">Vol. 2, § 26.1.3, pp. 132–133, Figs. 26.6–26.7.</string>
+    <string name="handbook_angled_planar_pages">Vol. 2, § 26.1.3, pp. 132–133, Figs. 26.6–26.7.\nVol. 2, § 29.3.12, p. 226.</string>
     <string name="handbook_angled_planar_wikipedia">Wikipedia, “Schmetterlingsantenne”, flat and angled arrangements</string>
     <string name="handbook_angled_planar_geometry">View into the opening. The triangles are mirrored. Their inner tips approach separate feed terminals and their outer edges are vertical. The mesh is represented schematically.</string>
     <string name="handbook_angled_planar_connections">Top view. The panels are 60° apart in the DL1FQ version. The arrow marks the opening bisector for aiming. Check the actual pattern maximum at the operating frequency.</string>
@@ -24,4 +24,11 @@
     <string name="handbook_angled_planar_limits">Directivity varies with frequency. At around 60 MHz the published example was nearly omnidirectional in azimuth. Gain data at other frequencies apply to the tested setup and should be verified on a replica.</string>
     <string name="handbook_angled_planar_practical">Both panels connect to the feed and act as arms of one dipole. A corner-reflector antenna instead places a separate driven element in front of passive angled panels.</string>
     <string name="handbook_angled_planar_artwork_caption">Measure the angle between the panels in a top view. It differs from each triangle’s apex angle, although both are 60° in this example.</string>
+    <string name="handbook_angled_planar_tv_title">UHF TV version with 800 mm panels</string>
+    <string name="handbook_angled_planar_tv_artwork_description">Two solid triangular panels on an insulating support. Their tips meet at the feed area and their outer vertical edges stand apart.</string>
+    <string name="handbook_angled_planar_tv_diagram_caption">Left shows the two panels laid flat. Dots at the tips are the two feed terminals. Right shows the top view. The arrow marks the receive direction along the angle bisector.</string>
+    <string name="handbook_angled_planar_tv_panels">Cut the two arms from sheet aluminum as equilateral triangles with 800 mm sides. Each triangle measures about 693 mm from the feed tip to its outer edge.</string>
+    <string name="handbook_angled_planar_tv_angles">Each triangular tip has a 60° angle. In plan, the two panels also open by 60°, toward the transmitter. Leave an insulated gap between the feed tips. Mount the panels so the support preserves the opening and keeps the terminals electrically separate.</string>
+    <string name="handbook_angled_planar_tv_results">The example is designed for UHF television reception. The published gain estimate is about 10 dB on channel 21 and up to 15 dB on channel 60. The reference radiator for these figures is unspecified. Check local transmitter frequencies and polarization.</string>
+    <string name="handbook_angled_planar_tv_feed">The feed is balanced across the panel tips. To connect 75-ohm coax, choose a matching balun based on the input impedance of the assembled antenna across the operating band.</string>
 </resources>

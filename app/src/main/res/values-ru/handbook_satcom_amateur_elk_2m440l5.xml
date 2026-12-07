@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_amateur_elk_2m440l5_title">Двухдиапазонная логопериодическая антенна Elk 2M/440L5</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_search">elk 2m/440l5 2m440l5 2m-440l5 логопериодическая лпда lpda 2 м 70 см спутники пеленгация</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_summary">Пять пар элементов и один фидер на 2 м и 70 см</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_illustration_description">Антенна Elk 2M/440L5 с пятью поперечными парами элементов, двумя черными траверсами, светлой рукояткой и фидером у коротких элементов.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_intro">Пять пар алюминиевых полувибраторов установлены на двух параллельных проводящих траверсах. Длина элементов увеличивается от переднего конца к заднему. Траверсы образуют двухпроводную линию, к которой соседние пары подключены с чередованием сторон. Антенна направлена в сторону коротких элементов и имеет линейную поляризацию.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_scenarios">Переносная связь через любительские спутники, а также направленная наземная связь и радиопеленгация. При спутниковой работе поворот антенны вокруг траверс помогает подобрать поляризацию по уровню сигнала.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_frequencies">Рабочие любительские диапазоны — 2 м и 70 см. Частоты приема и передачи выбирают по каналу конкретного спутника.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_advantages">Общий вход упрощает подключение к двухдиапазонной радиостанции с одним антенным разъемом. Съемные полувибраторы с цветными метками упрощают сборку и перевозку.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_drawbacks">Антенну нужно наводить на спутник. Прокладка коаксиала и близкие металлические детали влияют на КСВ и диаграмму. У радиостанций с раздельными портами двух диапазонов может понадобиться внешний диплексер.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_pages">Том 2, § 26.6, с. 155–156, рис. 26.40–26.41: логопериодические дипольные антенны. Конкретное исполнение Elk — по материалам производителя.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_wikipedia">Википедия, «Log-periodic antenna»: линия питания и направление излучения</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_product">Elk Antennas: модель, разъемы и направление наведения</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_install">Elk Antennas: порядок цветных меток</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_beam_datasheet">Elk Antennas: способы прокладки коаксиального кабеля</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_photo">Hams in Space: фотография переносной антенны</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_caption">Переносное исполнение Black Beauty. Передний конец с разъемом находится справа, со стороны самой короткой пары.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_geometry">На виде сверху показаны две проводящие траверсы и пять пар элементов. Стрелка указывает направление главного луча. От переднего торца с разъемом порядок меток такой: короткая пара без цветной метки, белая, желтая, зеленая и красная.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_feed">Один коаксиальный фидер 50 Ом подключают к переднему разъему. Производитель предлагает гнездо SO‑239 или N. Для прокладки вдоль траверс можно использовать угловой переходник и стяжки. КСВ проверяют после укладки фидера.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_formula">Длина блока траверс около 610 мм. Съемные элементы устанавливаются попарно по маркировке изготовителя.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_example">Переносная диэлектрическая рукоятка смещена относительно траверс. Для стационарной установки сохраняют зазор между элементами и металлической опорой.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_one">Разложите полувибраторы по парам и установите их по меткам, начиная со стороны разъема. Проверьте затяжку резьбовых соединений.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_two">Подключите фидер к переднему разъему и закрепите его с запасом на поворот антенны. Держите кабель в стороне от концов элементов.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_step_three">Измерьте КСВ на рабочих частотах обоих диапазонов. При наведении направляйте на спутник торец с разъемом.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_limits">Расположение полувибраторов и трасса кабеля влияют на результат. При повторной сборке сохраняйте заводские наконечники и маркированный порядок деталей.</string>
+    <string name="handbook_satcom_amateur_elk_2m440l5_practical">Если сигнал проседает во время пролета, сначала уточните наведение, затем поверните антенну вокруг ее продольной оси и сравните уровень приема.</string>
+</resources>

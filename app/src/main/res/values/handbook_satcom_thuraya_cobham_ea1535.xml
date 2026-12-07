@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_title">Cobham EA 1535 portable panel antenna for Thuraya IP</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_search">cobham ea1535 ea 1535 fpa15-1.6l-gps/1535 chelton thuraya ip portable panel</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_summary">Directional panel on a folding stand with a rear terminal mount</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_illustration_description">Rear of the Cobham EA 1535 panel on a folding stand, with the Thuraya IP terminal and two short cables visible.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_intro">The Cobham EA 1535, designated FPA15‑1.6L‑GPS/1535, is a portable directional panel for Thuraya IP. Adjustable side supports hold its radome at the selected tilt. A compatible modem mounts to the rear near the two short cable exits. The panel includes a separate active GPS antenna.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_scenarios">Temporary satellite connectivity from a stationary field site or temporary post. Set the panel on a level surface, then aim it manually using the terminal’s pointing feedback.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_frequencies">The panel is specified over 1.52–1.66 GHz. Thuraya uses 1525–1559 MHz for reception and 1626.5–1660.5 MHz for transmission. The communications path uses left-hand circular polarization. GPS uses a separate cable.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_advantages">The panel, tilting stand and terminal form a compact portable assembly. The supplied short leads simplify setup. The datasheet gives nominal panel gain above 15 dBic.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_drawbacks">The link needs a clear line of sight to the satellite and manual aiming. Rated beamwidth is about 22° in azimuth and 32° in elevation. If the support moves, recheck signal level and adjust the pointing.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_wikipedia">Wikipedia, “Panel antenna”: panel antenna overview</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_product">Chelton FPA15‑1.6L‑GPS/1535: radiation patterns and specifications</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_install">Cobham GA 1535: stand, rear drawing and terminal connections</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_beam_datasheet">Cobham Thuraya catalog, p. 2: photograph of the portable EA 1535 setup</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_caption">Field deployment on the supplied stand. A compatible terminal is mounted on the reverse and connected by two short SAT and GPS leads.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_geometry">The rear view on the left shows the rectangular panel, the terminal mounted low and two short leads. The side view shows the tilt on its adjustable stand and the direction in which the front faces the satellite.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_feed">The datasheet lists two 200 mm leads. The SMB plug serves the satellite input and SMA serves GPS. The terminal shown in the manufacturer’s photograph is fitted separately. Check its manual for input compatibility.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_formula">The panel is 427 × 317 mm and approximately 11.55 mm thick. Rated weight is about 1.8 kg.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_example">Free-space wavelength near the Thuraya band centers is about 194 mm for receive and 182 mm for transmit.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_one">Set the supplied stand on a level, stable surface with an unobstructed view toward the satellite.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_two">Fit a compatible terminal on the rear of the panel and plug the supplied SAT and GPS leads into their corresponding inputs.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_step_three">Set azimuth and elevation using the terminal’s pointing data. Peak the signal and lock the side supports.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_limits">The supplied stand is intended for portable deployment on a stable surface. The datasheet does not specify a wind load rating. Follow the terminal manual when selecting a location and setting operating conditions.</string>
+    <string name="handbook_satcom_thuraya_cobham_ea1535_practical">Check signal level again after locking the supports. Route the short leads so the panel tilt does not load the connectors.</string>
+</resources>

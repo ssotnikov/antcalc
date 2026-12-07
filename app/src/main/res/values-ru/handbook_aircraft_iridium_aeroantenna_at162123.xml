@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_title">Сдвоенная бортовая антенна Iridium AeroAntenna AT1621‑23</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_search">aeroantenna at 1621 23 at162123 аэроантенна иридиум iridium dual patch сдвоенная бортовая патч антенна collins irt 2110 2120 satcom</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_summary">Два патч-излучателя Iridium в одном низком корпусе</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_illustration_description">Низкий светлый корпус AT1621‑23 с четырьмя утопленными креплениями сверху фюзеляжа.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_intro">AT1621‑23 — бортовая антенна Iridium с двумя патч-излучателями под общим низким обтекателем. У каждого тракта свой коаксиальный разъем. Оба тракта работают в одной спутниковой полосе с правой круговой поляризацией.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_scenarios">Двусторонняя передача речи и данных через Iridium в составе совместимого авиационного комплекта. AT1621‑23, например, указана в составе установки Collins IRT 2110/2120.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_frequencies">Рабочая полоса антенны 1616–1626,5 МГц. Частоты передачи конкретного терминала определяются его одобренной конфигурацией.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_advantages">Общий обтекатель вмещает два тракта и образует один наружный монтажный узел. Правая круговая поляризация соответствует спутниковому тракту Iridium.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_drawbacks">Оба тракта зависят от обзора неба в одной точке установки. Киль и другие выступающие части воздушного судна могут затенять часть неба. Для подключения нужны две коаксиальные линии.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_pages">Том 2, § 35.3.3, с. 341, обзор диаграмм направленности бортовых антенн для спутниковой связи.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_wikipedia">Википедия, «Patch antenna»: устройство плоского излучателя</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_fcc">FCC, разрешение на работу авиационных терминалов: AT1621‑23 Dual Patch</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_asg">Avionics Support Group, комплект Collins IRT 2110/2120: пример применения</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_gps_world">GPS World, Antenna Survey 2017: габариты и параметры AT1621‑23</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_sea">Southeast Aerospace, AT1621‑23: диапазон, поляризация и разъемы</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_photo">BAS Part Sales, AT1621‑23: фотографии корпуса</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_caption">Пример верхнего монтажа AT1621‑23. Два коаксиальных соединения находятся под корпусом.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_geometry">На виде сверху показаны общий корпус и четыре крепления. Два прямоугольника условно обозначают излучатели. Снизу показаны раздельные коаксиальные выводы. Положение внутренних элементов обозначено условно.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_feed">Два гнезда TNC подключают отдельными коаксиальными линиями 50 Ом. Указанный КСВ — до 1,8. Назначение каждого тракта определяет документация бортового комплекта.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_formula">Справочные габариты корпуса около 199 × 101 × 22 мм. Масса около 0,50 кг.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_example">В центре рабочей полосы длина волны в свободном пространстве около 185 мм. Размер корпуса включает два излучателя, обтекатель и места крепления.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_one">Сопоставьте общий корпус и четыре места крепления с фотографией изделия.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_two">Проследите две линии от разъемов антенны к портам бортового оборудования.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_step_three">При оценке монтажа учитывайте обзор неба и затухание каждого коаксиального тракта.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_limits">Реальная диаграмма зависит от места установки. Возможность параллельной работы трактов и требования к их развязке определяет совместимое бортовое оборудование.</string>
+    <string name="handbook_aircraft_iridium_aeroantenna_at162123_practical">Два разъема соответствуют двум трактам в одной полосе. Это позволяет подводить отдельные линии к одному наружному узлу. Допустимые потери оценивают для каждой линии отдельно.</string>
+</resources>

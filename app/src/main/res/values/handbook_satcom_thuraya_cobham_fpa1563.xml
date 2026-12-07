@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_title">Cobham FPA8‑1563 low-profile vehicle antenna for Thuraya</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_search">thuraya cobham chelton fpa8 1563 fpa8-1.6rl/1563 low profile roof vehicle gps</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_summary">Horizontal roof-mounted panel with two underside ports</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_illustration_description">Low circular white Cobham FPA8‑1563 antenna mounted horizontally on an SUV roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_intro">The Cobham FPA8‑1.6RL/1563 is a circular directional panel for vehicular Thuraya communications. When mounted flat on a roof, its front faces upward. Two ports underneath provide right- and left-hand circular polarization.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_scenarios">Use with a compatible vehicle dock or module where the satellite is high above the horizon. For mobile ground installations, Cobham gives a satellite elevation guideline above 45°.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_frequencies">The band is 1525–1660.5 MHz. The datasheet identifies separate RHC and LHC ports for right- and left-hand circular polarization. The Thuraya brochure describes use with passive GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_advantages">The 21.7 mm housing rises only slightly above the roof. The underside ports allow both cables to run inside the vehicle. Nominal rated gain is 7.25 dBic.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_drawbacks">With the panel flat, the beam points upward. Signal falls at low elevation angles, and tall roof cargo can block the view. Allow clearance below the mounting surface for both ports.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_pages">Volume 2, § 35.2, pp. 337–339: background on satellite antennas and GPS reception.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_wikipedia">Wikipedia, “Directional antenna”: directional radiation overview</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_product">European Antennas GA 1563‑1: specifications, dimensions and ports</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_install">Cobham Thuraya catalogue, p. 2: roof installation and application guidance</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_beam_datasheet">Cobham Thuraya catalogue, p. 3: summary specifications and elevation guidance</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_caption">Horizontal roof installation. Both ports are underneath the antenna, so the cables are concealed below the roof.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_geometry">The underside view at left shows four mounting holes on a circle and two ports on a diagonal. The side view shows the shallow housing and the leads passing below the mounting surface.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_feed">Drawing GA 1563‑1 shows two underside N female ports marked RHC and LHC. Connect the leads according to the compatible dock’s input assignments. The brochure summary differs from the drawing on connector gender, so check the actual unit before ordering leads.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_formula">Diameter 132.6 mm, housing height excluding the protruding ports 21.7 mm, and weight about 190 g. Four 4.5 mm holes lie on a 110 mm pitch circle.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_example">Rated beamwidth is about 67° × 65°, VSWR is below 1.5:1 and power rating is 10 W.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_one">Choose a flat roof area with a clear sky view. Use the drawing to verify clearance beneath the roof for ports and cables.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_two">Mount the panel horizontally, route the leads under the mounting surface and seal the entry.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_step_three">Check connectivity and GPS according to the compatible dock manual.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_limits">The 45° guideline applies to the manufacturer’s mobile ground installation scenario. Consider actual satellite elevation and roof obstructions when choosing a location.</string>
+    <string name="handbook_satcom_thuraya_cobham_fpa1563_practical">Test after installation at an open site. If service degrades after adding a rack or cargo, check the clear sky view above the panel.</string>
+</resources>
