@@ -18,7 +18,7 @@
     <string name="handbook_prime_focus_satellite_dish_limits">The focus calculation assumes a circular prime-focus reflector with a parabolic profile. Actual gain depends on surface accuracy, blockage and feed illumination.</string>
     <string name="handbook_prime_focus_satellite_dish_practical">The phase center may be inside the feed horn. Use the specified mounting position and check reception quality across the channels in use.</string>
     <string name="handbook_prime_focus_satellite_dish_formula">For a circular prime-focus reflector, focal length f = D² / (16h), where D is diameter and h is depth from the rim plane to the vertex. Measure f from the vertex along the axis.</string>
-    <string name="handbook_prime_focus_satellite_dish_example">Example. A diameter of 1,200 mm and a depth of about 197 mm give a focal length of about 456 mm. At 12.5 GHz and 75% aperture efficiency, estimated gain is about 42.7 dBi.</string>
+    <string name="handbook_prime_focus_satellite_dish_example" formatted="false">Example. A diameter of 1,200 mm and a depth of about 197 mm give a focal length of about 456 mm. At 12.5 GHz and 75% aperture efficiency, estimated gain is about 42.7 dBi.</string>
     <string name="handbook_prime_focus_satellite_dish_step_one">Choose a site with a clear view toward the satellite and set the mount plumb.</string>
     <string name="handbook_prime_focus_satellite_dish_step_two">Set the feed on the reflector axis at the focal distance. Use the manufacturer\'s mounting dimensions when available.</string>
     <string name="handbook_prime_focus_satellite_dish_step_three">Set azimuth and elevation, then refine dish pointing and feed rotation using reception quality.</string>

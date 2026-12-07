@@ -3,7 +3,7 @@
     <string name="handbook_g3ydx_mini_quad_title">G3YDX capacity-loaded mini-quad</string>
     <string name="handbook_g3ydx_mini_quad_search">G3YDX mini-quad мини-квадрат емкостная нагрузка укороченная рамка 20 м capacity hat Стоун</string>
     <string name="handbook_g3ydx_mini_quad_summary">20 m square loop with capacitive side loads</string>
-    <string name="handbook_g3ydx_mini_quad_intro">Stone’s square loop for 20 m has two symmetrical capacitive loads inside the loop. Each connects through a short link to the middle of a vertical side. This reduces the outer perimeter by about 40% compared with a full-size square.</string>
+    <string name="handbook_g3ydx_mini_quad_intro" formatted="false">Stone’s square loop for 20 m has two symmetrical capacitive loads inside the loop. Each connects through a short link to the middle of a vertical side. This reduces the outer perimeter by about 40% compared with a full-size square.</string>
     <string name="handbook_g3ydx_mini_quad_scenarios">For 20 m installations with limited space for a mast-mounted loop. Use it alone or as the driven element of a two-element beam with a separate reflector.</string>
     <string name="handbook_g3ydx_mini_quad_frequencies">The 20 m amateur band, around 14 MHz. Trim the diagonal tails to refine the standalone loop’s resonance and check it after installation.</string>
     <string name="handbook_g3ydx_mini_quad_advantages">A compact square frame with one central support. The tuning tails are accessible on the spreaders. The main side loading uses wire without coils.</string>

@@ -17,7 +17,7 @@
     <string name="handbook_mobile_hf_whip_pages">Том 2, §§ 28.2.1–28.2.2, с. 181–188, рис. 28.1.</string>
     <string name="handbook_mobile_hf_whip_wikipedia">Википедия, «Whip antenna», раздел Electrically short whips.</string>
     <string name="handbook_mobile_hf_whip_arrl">ARRL. A $20 HF Mobile Antenna — пример автомобильной конструкции и настройки.</string>
-    <string name="handbook_mobile_hf_whip_dimensions">Пример. На 7,1 МГц четверть волны в свободном пространстве составляет 10,56 м. Штырь длиной 2,4 м составляет около 23% этой величины.</string>
+    <string name="handbook_mobile_hf_whip_dimensions" formatted="false">Пример. На 7,1 МГц четверть волны в свободном пространстве составляет 10,56 м. Штырь длиной 2,4 м составляет около 23% этой величины.</string>
     <string name="handbook_mobile_hf_whip_example">Положение катушки, диаметр штыря и кузов меняют требуемую индуктивность. Укажите положение катушки и общую высоту от крепления до верхушки, если сравниваете два исполнения.</string>
     <string name="handbook_mobile_hf_whip_results">При катушке у основания и измеренной там емкостной реактивности X начальная оценка компенсации — L ≈ |X| / (2πf), где X задана в омах, а f в герцах. Для катушки выше основания настройте ее по измерению всей сборки.</string>
     <string name="handbook_mobile_hf_whip_step_one">На стоянке установите кронштейн, изолированное основание и штырь. Разгрузите разъем от натяжения кабеля и проверьте соединение оплетки с кузовом.</string>

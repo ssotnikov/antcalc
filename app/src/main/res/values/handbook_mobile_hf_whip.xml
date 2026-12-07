@@ -17,7 +17,7 @@
     <string name="handbook_mobile_hf_whip_pages">Volume 2, §§ 28.2.1–28.2.2, pp. 181–188, fig. 28.1.</string>
     <string name="handbook_mobile_hf_whip_wikipedia">Wikipedia, “Whip antenna,” Electrically short whips section.</string>
     <string name="handbook_mobile_hf_whip_arrl">ARRL. A $20 HF Mobile Antenna — example mobile build and tuning.</string>
-    <string name="handbook_mobile_hf_whip_dimensions">Example. At 7.1 MHz a free-space quarter wavelength is 10.56 m. A 2.4 m whip is about 23% of that length.</string>
+    <string name="handbook_mobile_hf_whip_dimensions" formatted="false">Example. At 7.1 MHz a free-space quarter wavelength is 10.56 m. A 2.4 m whip is about 23% of that length.</string>
     <string name="handbook_mobile_hf_whip_example">Coil placement, whip diameter and the vehicle body change the required inductance. Record the coil position and the mount-to-tip height when comparing builds.</string>
     <string name="handbook_mobile_hf_whip_results">For a base coil and capacitive reactance X measured there, a starting compensation estimate is L ≈ |X| / (2πf), with X in ohms and f in hertz. For a coil higher up, tune it by measuring the complete installation.</string>
     <string name="handbook_mobile_hf_whip_step_one">With the vehicle parked, install the bracket, insulated mount and whip. Relieve cable strain at the connector and check the shield bond to the body.</string>

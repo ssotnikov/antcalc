@@ -20,5 +20,5 @@
     <string name="handbook_tv_uhf_eight_element_step_one">Select the version for the desired channels. Mark the folded dipole and four directors using intervals A1–A5.</string>
     <string name="handbook_tv_uhf_eight_element_step_two">Assemble the folded dipole and insulate its terminals from the boom. Stack the three reflectors vertically and place the mast mount behind them.</string>
     <string name="handbook_tv_uhf_eight_element_step_three">Connect the feed line, check matching in the selected band and aim for best reception.</string>
-    <string name="handbook_tv_uhf_eight_element_materials">Both versions use 9 mm element tubing and a 20 mm boom, each with a ±20% allowance. The diagram gives 50 mm between the folded-dipole conductors and a 5–20 mm feed gap.</string>
+    <string name="handbook_tv_uhf_eight_element_materials" formatted="false">Both versions use 9 mm element tubing and a 20 mm boom, each with a ±20% allowance. The diagram gives 50 mm between the folded-dipole conductors and a 5–20 mm feed gap.</string>
 </resources>

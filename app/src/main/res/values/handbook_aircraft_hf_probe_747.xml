@@ -19,7 +19,7 @@
     <string name="handbook_aircraft_hf_probe_747_geometry">Simplified plan view. The probe leaves the outer wing corner and points aft. The arrow shows the aft direction. The rectangle inside the wingtip is the coupler, and the dot at the base is the probe feed.</string>
     <string name="handbook_aircraft_hf_probe_747_feed">A coaxial line runs from the transceiver to a coupler in the wingtip. A short connection links the coupler to the probe base. When the frequency changes, the coupler adjusts the antenna system input to match the line.</string>
     <string name="handbook_aircraft_hf_probe_747_formula">A length of about 1.52 m was reported for an early version. Its width tapers from about 18 cm at the base to 2.5 cm at the tip.</string>
-    <string name="handbook_aircraft_hf_probe_747_example">At 10 MHz the free-space wavelength is about 30 m. A 1.52 m probe is about 5% of a wavelength. This ratio describes the geometry alone.</string>
+    <string name="handbook_aircraft_hf_probe_747_example" formatted="false">At 10 MHz the free-space wavelength is about 30 m. A 1.52 m probe is about 5% of a wavelength. This ratio describes the geometry alone.</string>
     <string name="handbook_aircraft_hf_probe_747_step_one">Use the wing view to identify the outer tip and the probe orientation relative to the aircraft’s longitudinal axis.</string>
     <string name="handbook_aircraft_hf_probe_747_step_two">Trace the connection from the transceiver through the coupler to the probe base.</string>
     <string name="handbook_aircraft_hf_probe_747_step_three">When comparing installations, check the aircraft series, antenna location and antenna assembly.</string>
