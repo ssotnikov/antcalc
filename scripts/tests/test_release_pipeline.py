@@ -90,6 +90,8 @@ class ReleasePipelineTest(unittest.TestCase):
                   f'    A: android:name(0x01010003)="{release.CHANNEL_METADATA}"\n'
                   '    A: android:value(0x01010024)="github-direct"\n')
         permissions = "".join(f"uses-permission: name='{name}'\n" for name in release.DIRECT_PERMISSIONS)
+        self.inspect(protected + marker, permissions, channel=release.DIRECT_CHANNEL)
+        permissions += "uses-permission: name='android.permission.ACCESS_NETWORK_STATE'\n"
         actual = self.inspect(protected + marker, permissions, channel=release.DIRECT_CHANNEL)
         self.assertEqual(release.DIRECT_CHANNEL, actual["channel"])
         self.assertEqual(26, actual["minSdk"])

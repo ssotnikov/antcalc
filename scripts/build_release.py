@@ -84,7 +84,7 @@ def verify_channel(xml, permissions, channel):
         raise ValueError("Unsupported distribution channel")
     allowed = {PACKAGE + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"}
     if channel == DIRECT_CHANNEL:
-        allowed |= DIRECT_PERMISSIONS
+        allowed |= DIRECT_PERMISSIONS | {"android.permission.ACCESS_NETWORK_STATE"}
         if not DIRECT_PERMISSIONS.issubset(permissions):
             raise ValueError("Missing direct update permissions")
     if set(permissions) - allowed:
