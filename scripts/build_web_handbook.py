@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the pilot of the public, static antenna handbook."""
+"""Build the bilingual web antenna handbook."""
 
 import argparse
 import hashlib
+import io
 import json
-import math
 import math
 import re
 import shutil
@@ -15,6 +15,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
+
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -306,7 +308,7 @@ def render_svg(name, *, theme_tint=True):
     return f'<svg viewBox="0 0 {width:g} {height:g}" aria-hidden="true">{paths}</svg>'
 
 
-def page(language, prefix, path, title, body, *, canonical_page=True):
+def page(language, prefix, path, title, body, *, canonical_page=True, public=False):
     other = "en" if language == "ru" else "ru"
     other_path = f"/en{path.rstrip('/')}/" if other == "en" else path.removeprefix("/en")
     if other_path == "/handbook/":
@@ -324,14 +326,15 @@ def page(language, prefix, path, title, body, *, canonical_page=True):
         languages.append(f'<a href="{prefix}{target}" hreflang="{code}" lang="{code}" '
                          f'aria-label="{name}"{selected} data-catalog-link>{code.upper()}</a>')
     theme_label = copy["theme"]
+    robots = "" if public and canonical_page else '<meta name="robots" content="noindex">\n'
+    visit = ' data-count-handbook-visit' if public and canonical_page else ""
     return f"""<!doctype html>
-<html lang="{language}" translate="no" class="notranslate">
+<html lang="{language}" translate="no" class="notranslate" data-handbook-build="{ASSET_VERSIONS["handbook.js"]}-{ASSET_VERSIONS["handbook.css"]}"{visit}>
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{escape(title)}</title>
+{robots}<title>{escape(title)}</title>
 <link rel="icon" href="{prefix}{FAVICON}?v={ASSET_VERSIONS[FAVICON]}" sizes="16x16 32x32 48x48" type="image/x-icon">
 <script src="{prefix}handbook-assets/handbook-theme.js?v={ASSET_VERSIONS["handbook-theme.js"]}"></script>
 {metadata}<link rel="stylesheet" href="{prefix}handbook-assets/handbook.css?v={ASSET_VERSIONS["handbook.css"]}">
@@ -340,7 +343,7 @@ def page(language, prefix, path, title, body, *, canonical_page=True):
 <body>
 <header><div class="wrap bar"><a class="brand" href="{APP_HOME[language]}"><img src="{prefix}handbook-assets/app-icon.png" alt="" width="34" height="34"><span>{copy["brand"]}</span></a>
 <div class="header-controls"><nav class="language-switch" aria-label="{copy["language"]}">{"".join(languages)}</nav>
-<button id="theme" type="button" aria-label="{theme_label}" title="{theme_label}" hidden>◐</button></div></div></header>
+<button id="theme" type="button" aria-label="{theme_label}" title="{theme_label}" inert>◐</button></div></div></header>
 <main class="wrap">{body}</main>
 <footer class="handbook-footer"><div class="wrap footer-inner">
 <span>© 2026 {copy["author"]}</span><nav aria-label="{copy["contacts"]}">
@@ -491,7 +494,7 @@ def bookmark_button(card, label, compact=False):
     if not compact:
         text = f'{ICONS["bookmark_outline"]}{ICONS["bookmark_filled"]}<span data-action-label>{text}</span>'
     return (f'<button type="button"{icon_class} data-bookmark="{card.group or card.id}" data-add="{label["bookmark"]}" '
-            f'data-remove="{label["saved"]}"{marker} hidden>{text}</button>')
+            f'data-remove="{label["saved"]}"{marker} inert>{text}</button>')
 
 
 def catalog_filter(name, strings):
@@ -505,10 +508,10 @@ def catalog_filter(name, strings):
             f'<button type="button" data-clear="{name}" aria-label="{reset}" title="{reset}" hidden>×</button></div></div>')
 
 
-def catalog_page(language, strings, base, prefix, summaries, cards):
+def catalog_page(language, strings, base, prefix, summaries, cards, thumbnails, *, public=False):
     copy = COPY[language]
     families = {}
-    for card in cards:
+    for index, card in enumerate(cards):
         title = escape(strings[card.group_title or card.title])
         description = escape(strings[card.summary] if card.summary else summaries[card.id][language])
         search_terms = [card.title, card.search, card.group_title, card.variant_search]
@@ -517,9 +520,11 @@ def catalog_page(language, strings, base, prefix, summaries, cards):
         group_attribute = f' data-variant-group="{card.group}"' if card.group else ""
         if card.group and card.group != card.id:
             group_attribute += " hidden"
+        image, width, height = thumbnails[card.id]
+        loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"' if index >= 3 else 'loading="eager"'
         tile = f"""<div class="entry" data-entry="{card.id}"{group_attribute} data-search="{search}" data-family="{membership}" data-band="{' '.join(card.bands)}" data-use="{' '.join(card.uses)}">
 <a class="tile" href="{card.id}/" data-catalog-link>
-<img src="{prefix}handbook-assets/{card.id}.webp" alt="" loading="lazy" decoding="async">
+<img src="{prefix}handbook-assets/{image}" width="{width}" height="{height}" alt="" {loading} decoding="async">
 <div><h3>{title}</h3><p>{description}</p></div><span aria-hidden="true">→</span></a>
 {bookmark_button(card, copy, compact=True)}</div>"""
         families.setdefault(card.family, []).append(tile)
@@ -535,13 +540,14 @@ def catalog_page(language, strings, base, prefix, summaries, cards):
     empty_bookmarks = escape(strings["handbook_bookmarks_empty_hint"])
     nav = "".join(f'<li><a href="#{family}">{escape(strings[family])}</a></li>' for family in families)
     filters = "".join(catalog_filter(name, strings) for name in FILTER_OPTIONS)
+    count = sum(card.group is None or card.group == card.id for card in cards)
     body = f"""<div id="catalog" class="catalog-layout" data-found="{copy["found"]}">
 <aside class="catalog-sidebar"><nav aria-label="{escape(strings["handbook_family"])}">
 <strong>{escape(strings["handbook_family"])}</strong><ul>{nav}</ul></nav></aside>
 <div class="catalog-main">
 <h1 id="catalog-title" data-catalog-label="{title}" data-bookmarks-label="{bookmarks}">{title}</h1>
 <p class="catalog-credit">{ICONS["book"]}<span>{escape(copy["credit"])}</span></p>
-<form id="catalog-controls" role="search" hidden>
+<form id="catalog-controls" role="search" inert>
 <button id="open-bookmarks" class="action-icon" type="button" data-label="{bookmarks}" data-back="{copy["back"]}">{ICONS["back_to_catalog"]}{ICONS["bookmark_stack"]}<span data-action-label>{bookmarks}</span></button>
 <label for="catalog-query">{search}</label>
 <div class="catalog-search">{ICONS["search"]}<input type="search" id="catalog-query" name="q" maxlength="64" placeholder="{copy["placeholder"]}">
@@ -549,13 +555,13 @@ def catalog_page(language, strings, base, prefix, summaries, cards):
 <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="catalog-filters"><span data-filter-label="{copy["filters"]}">{copy["filters"]}</span>{ICONS["chevron"]}</button>
 <div class="filters" id="catalog-filters">{filters}</div>
 </form>
-<p id="catalog-count" class="catalog-count" role="status" hidden></p>
+<p id="catalog-count" class="catalog-count" role="status">{copy["found"]} {count}</p>
 <div id="catalog-empty" hidden><p data-no-results="{empty}" data-no-bookmarks="{empty_bookmarks}">{empty}</p>
 <button id="reset-catalog" type="button">{copy["reset"]}</button></div>
 {"".join(groups)}
 </div></div>"""
     url = "/handbook" if language == "ru" else f"/{base}"
-    return page(language, prefix, url, title, body)
+    return page(language, prefix, url, title, body, public=public)
 
 
 def scheme_figure(svg, label):
@@ -659,7 +665,7 @@ def image_viewer_toolbar(language):
 </div>"""
 
 
-def render_card(language, strings, card, base, sections, vectors, cards, tables):
+def render_card(language, strings, card, base, sections, vectors, cards, tables, *, public=False):
     keys = ("illustration_description", "intro", "scenarios", "frequencies", "advantages", "drawbacks", "pages")
     text = {key: strings[f"{card.strings}_{key}"] for key in keys}
     copy = COPY[language]
@@ -756,7 +762,9 @@ def render_card(language, strings, card, base, sections, vectors, cards, tables)
 <dialog id="image-viewer" aria-label="{alt}">{image_viewer_toolbar(language)}
 <div class="zoom" tabindex="0"></div></dialog>
 </article>"""
-    return f"{card_path}index.html", page(language, card_prefix, f"/{card_path}", f'{strings[card.title]} · {copy["catalog"]}', detail)
+    return f"{card_path}index.html", page(
+        language, card_prefix, f"/{card_path}", f'{strings[card.title]} · {copy["catalog"]}', detail, public=public
+    )
 
 
 def not_found_page(language, catalog):
@@ -770,7 +778,31 @@ def not_found_page(language, catalog):
     return page(language, "/", catalog + "not-found/", title, body, canonical_page=False)
 
 
-def build(output):
+def build_thumbnails(artworks):
+    images = {}
+    sizes = {}
+    for antenna, artwork in artworks.items():
+        with Image.open(artwork) as image:
+            image.thumbnail((360, 240), Image.Resampling.LANCZOS)
+            encoded = io.BytesIO()
+            image.save(encoded, format="WEBP", quality=78)
+            data = encoded.getvalue()
+            version = hashlib.sha256(data).hexdigest()[:16]
+            name = f"thumb-{antenna}.{version}.webp"
+            images[name] = data
+            sizes[antenna] = (name, image.width, image.height)
+    return images, sizes
+
+
+def sitemap(pages):
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in sorted(pages):
+        ET.SubElement(ET.SubElement(root, "url"), "loc").text = SITE + path
+    ET.indent(root)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
+
+
+def build(output, *, public=False):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Use a new or empty output directory")
     cards = read_cards()
@@ -782,6 +814,8 @@ def build(output):
     ):
         raise ValueError("Expected a localized catalog summary for every card")
     sections = {card.id: read_sections(card.sections) for card in cards}
+    artworks = {card.id: RES / "drawable-nodpi" / card.artwork for card in cards}
+    thumbnails, thumbnail_sizes = build_thumbnails(artworks)
     vector_resources = {(kind, key) for body in sections.values() for kind, key in walk_blocks(body)
                         if kind in {"drawable", "color_drawable"}}
     vectors = {(kind, key): render_svg(key, theme_tint=kind == "drawable") for kind, key in vector_resources}
@@ -790,16 +824,22 @@ def build(output):
         strings = read_strings(language)
         tables = localized_tables(language)
         base = "handbook/" if language == "ru" else "en/handbook/"
-        files[f"{base}index.html"] = catalog_page(language, strings, base, "../" * base.count("/"), summaries, cards)
+        files[f"{base}index.html"] = catalog_page(
+            language, strings, base, "../" * base.count("/"), summaries, cards, thumbnail_sizes, public=public
+        )
         files[f"{base}404.html"] = not_found_page(language, f"/{base}")
         for card in cards:
-            name, content = render_card(language, strings, card, base, sections[card.id], vectors, cards, tables)
+            name, content = render_card(
+                language, strings, card, base, sections[card.id], vectors, cards, tables, public=public
+            )
             files[name] = content
+    if public:
+        pages = ["/" + name.removesuffix("index.html") for name in files if name.endswith("/index.html")]
+        files["sitemap.xml"] = sitemap(["/", "/ru/", "/privacy/", *pages])
     digest = hashlib.sha256()
     for filename, content in sorted(files.items()):
         digest.update(filename.encode())
         digest.update(content.encode())
-    artworks = {card.id: RES / "drawable-nodpi" / card.artwork for card in cards}
     section_artworks = {f"section-{key[0]}": RES / "drawable-nodpi" / f"{key[0]}.webp"
                         for body in sections.values() for kind, key in walk_blocks(body)
                         if kind == "section_artwork"}
@@ -819,6 +859,8 @@ def build(output):
         destination.write_text(content, encoding="utf-8", newline="\n")
     for filename in ASSETS:
         shutil.copyfile(WEB / filename, output / "handbook-assets" / filename)
+    for filename, image in thumbnails.items():
+        (output / "handbook-assets" / filename).write_bytes(image)
     shutil.copyfile(WEB / FAVICON, output / FAVICON)
     for antenna, artwork in (artworks | section_artworks).items():
         shutil.copyfile(artwork, output / "handbook-assets" / f"{antenna}.webp")
@@ -827,8 +869,9 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--public", action="store_true", help="Allow indexing and include the production sitemap")
     args = parser.parse_args()
     try:
-        build(args.output)
+        build(args.output, public=args.public)
     except (OSError, KeyError, ValueError, ET.ParseError) as error:
         parser.exit(1, f"{error}\n")

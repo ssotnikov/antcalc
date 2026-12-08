@@ -14,7 +14,6 @@ function writeStorage(key, value) {
     }
 }
 
-const themeButton = document.querySelector("#theme");
 const root = document.documentElement;
 const footer = document.querySelector(".handbook-footer");
 if (footer && typeof ResizeObserver === "function") {
@@ -24,356 +23,360 @@ if (footer && typeof ResizeObserver === "function") {
     reserveFooterSpace();
     new ResizeObserver(reserveFooterSpace).observe(footer, {box: "border-box"});
 }
-themeButton.hidden = false;
-themeButton.addEventListener("click", () => {
-    const active = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    root.dataset.theme = active === "dark" ? "light" : "dark";
-    writeStorage("antcalc-handbook-theme", root.dataset.theme);
-});
-
-const bookmarkKey = "antcalc-handbook-bookmarks";
-for (const selector of document.querySelectorAll("[data-vee-star]")) {
-    const buttons = [...selector.querySelectorAll("[data-vee-pair]")];
-    const diagrams = selector.querySelectorAll("[data-vee-diagram]");
-    const statuses = selector.querySelectorAll("[data-vee-status]");
-    buttons.forEach((button, index) => {
-        button.addEventListener("click", () => {
-            buttons.forEach((choice, current) => {
-                const active = current === index;
-                choice.setAttribute("aria-pressed", String(active));
-                diagrams[current].hidden = !active;
-                statuses[current].hidden = !active;
-            });
-        });
-    });
-    selector.querySelector("[data-vee-controls]").hidden = false;
-}
-const bookmarkButtons = [...document.querySelectorAll("[data-bookmark]")];
-function loadBookmarks(fallback = []) {
-    const stored = readStorage(bookmarkKey, fallback);
-    return new Set(Array.isArray(stored) ? stored : []);
-}
-let bookmarks = loadBookmarks();
-
-function updateBookmarkButtons() {
-    for (const bookmark of bookmarkButtons) {
-        const selected = bookmarks.has(bookmark.dataset.bookmark);
-        const label = selected ? bookmark.dataset.remove : bookmark.dataset.add;
-        bookmark.setAttribute("aria-pressed", String(selected));
-        if (bookmark.hasAttribute("data-compact-bookmark")) {
-            bookmark.textContent = selected ? "★" : "☆";
-            const title = bookmark.closest("[data-entry]").querySelector("h3").textContent;
-            bookmark.setAttribute("aria-label", `${label} · ${title}`);
-            bookmark.title = label;
-        } else {
-            bookmark.querySelector('[data-action-label]').textContent = label;
-        }
-    }
-}
-for (const bookmark of bookmarkButtons) {
-    bookmark.hidden = false;
-    bookmark.addEventListener("click", () => {
-        const id = bookmark.dataset.bookmark;
-        if (bookmarks.has(id)) bookmarks.delete(id);
-        else bookmarks.add(id);
-        writeStorage(bookmarkKey, [...bookmarks]);
-        updateBookmarkButtons();
-        renderCatalog?.();
-        if (bookmark.closest("[data-entry][hidden]")) document.querySelector("#open-bookmarks").focus();
-    });
-}
-updateBookmarkButtons();
-
 const stateKeys = ["q", "family", "band", "use", "bookmarks"];
-const savedScrollPrefix = "antcalc-handbook-scroll:";
-const stateLinks = [...document.querySelectorAll("[data-catalog-link]")].map(link => {
-    const target = new URL(link.href);
-    if (location.protocol === "file:" && target.pathname.endsWith("/")) target.pathname += "index.html";
-    return {link, target};
-});
-
 function readCatalogParams() {
     const params = new URL(location.href).searchParams;
     return new URLSearchParams(stateKeys.filter(key => params.has(key)).map(key => [key, params.get(key)]));
 }
 
-function updateLinks(params) {
-    for (const {link, target} of stateLinks) {
-        const url = new URL(target);
-        url.search = params;
-        link.href = url.href;
-    }
-}
-
-function saveListPosition() {
-    try {
-        sessionStorage.setItem(savedScrollPrefix + location.pathname + location.search, String(scrollY));
-    } catch {
-        // Native browser history still retains the scroll position when available.
-    }
-}
-
-function restoreListPosition() {
-    try {
-        const key = savedScrollPrefix + location.pathname + location.search;
-        const position = sessionStorage.getItem(key);
-        if (position === null) return;
-        sessionStorage.removeItem(key);
-        requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, Number(position))));
-    } catch {
-        // Storage is optional for using the catalog.
-    }
-}
-
-function normalizeSearch(text) {
-    return text.normalize("NFKC").toLowerCase().replaceAll("ё", "е").trim();
-}
-
-const catalog = document.querySelector("#catalog");
-let renderCatalog;
-if (catalog) {
-    const controls = catalog.querySelector("#catalog-controls");
-    const query = controls.elements.namedItem("q");
-    const clearQuery = controls.querySelector("#clear-catalog-query");
-    const filters = ["family", "band", "use"].map(key => controls.elements.namedItem(key));
-    const dropdowns = enhanceCatalogFilters(filters);
-    const filterToggle = controls.querySelector(".filter-toggle");
-    const filterLabel = filterToggle.querySelector("[data-filter-label]");
-    filterToggle.addEventListener("click", () => {
-        const expanded = filterToggle.getAttribute("aria-expanded") === "true";
-        filterToggle.setAttribute("aria-expanded", String(!expanded));
-        if (expanded) for (const dropdown of dropdowns.values()) dropdown.close();
+function initializeHandbookPage(signal) {
+    const themeButton = document.querySelector("#theme");
+    themeButton.inert = false;
+    themeButton.addEventListener("click", () => {
+        const active = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        root.dataset.theme = active === "dark" ? "light" : "dark";
+        writeStorage("antcalc-handbook-theme", root.dataset.theme);
     });
-    const groups = [...catalog.querySelectorAll("[data-catalog-group]")].map(section => ({
-        section,
-        count: section.querySelector("[data-family-count]"),
-        navigation: catalog.querySelector(`.catalog-sidebar a[href="#${section.id}"]`),
-        entries: [...section.querySelectorAll("[data-entry]")].map(node => ({
-            node, search: normalizeSearch(node.dataset.search),
-        })),
-    }));
-    for (const { navigation } of groups) {
-        navigation.addEventListener("click", event => {
-            if (navigation.getAttribute("aria-disabled") === "true") event.preventDefault();
+
+    const bookmarkKey = "antcalc-handbook-bookmarks";
+    for (const selector of document.querySelectorAll("[data-vee-star]")) {
+        const buttons = [...selector.querySelectorAll("[data-vee-pair]")];
+        const diagrams = selector.querySelectorAll("[data-vee-diagram]");
+        const statuses = selector.querySelectorAll("[data-vee-status]");
+        buttons.forEach((button, index) => {
+            button.addEventListener("click", () => {
+                buttons.forEach((choice, current) => {
+                    const active = current === index;
+                    choice.setAttribute("aria-pressed", String(active));
+                    diagrams[current].hidden = !active;
+                    statuses[current].hidden = !active;
+                });
+            });
+        });
+        selector.querySelector("[data-vee-controls]").hidden = false;
+    }
+    const bookmarkButtons = [...document.querySelectorAll("[data-bookmark]")];
+    function loadBookmarks(fallback = []) {
+        const stored = readStorage(bookmarkKey, fallback);
+        return new Set(Array.isArray(stored) ? stored : []);
+    }
+    let bookmarks = loadBookmarks();
+
+    function updateBookmarkButtons() {
+        for (const bookmark of bookmarkButtons) {
+            const selected = bookmarks.has(bookmark.dataset.bookmark);
+            const label = selected ? bookmark.dataset.remove : bookmark.dataset.add;
+            bookmark.setAttribute("aria-pressed", String(selected));
+            if (bookmark.hasAttribute("data-compact-bookmark")) {
+                bookmark.textContent = selected ? "★" : "☆";
+                const title = bookmark.closest("[data-entry]").querySelector("h3").textContent;
+                bookmark.setAttribute("aria-label", `${label} · ${title}`);
+                bookmark.title = label;
+            } else {
+                bookmark.querySelector('[data-action-label]').textContent = label;
+            }
+        }
+    }
+    for (const bookmark of bookmarkButtons) {
+        bookmark.inert = false;
+        bookmark.addEventListener("click", () => {
+            const id = bookmark.dataset.bookmark;
+            if (bookmarks.has(id)) bookmarks.delete(id);
+            else bookmarks.add(id);
+            writeStorage(bookmarkKey, [...bookmarks]);
+            updateBookmarkButtons();
+            renderCatalog?.();
+            if (bookmark.closest("[data-entry][hidden]")) document.querySelector("#open-bookmarks").focus();
         });
     }
-    const heading = catalog.querySelector("#catalog-title");
-    const savedButton = catalog.querySelector("#open-bookmarks");
-    const count = catalog.querySelector("#catalog-count");
-    const empty = catalog.querySelector("#catalog-empty");
-    let onlyBookmarks = false;
+    updateBookmarkButtons();
 
-    function currentParams() {
-        const params = new URLSearchParams();
-        if (query.value.trim()) params.set("q", query.value.trim());
-        for (const filter of filters) if (filter.value) params.set(filter.name, filter.value);
-        if (onlyBookmarks) params.set("bookmarks", "1");
-        return params;
+    const savedScrollPrefix = "antcalc-handbook-scroll:";
+    const stateLinks = [...document.querySelectorAll("[data-catalog-link]")].map(link => {
+        const target = new URL(link.href);
+        if (location.protocol === "file:" && target.pathname.endsWith("/")) target.pathname += "index.html";
+        return {link, target};
+    });
+
+    function updateLinks(params) {
+        for (const {link, target} of stateLinks) {
+            const url = new URL(target);
+            url.search = params;
+            link.href = url.href;
+        }
     }
 
-    renderCatalog = function () {
-        clearQuery.hidden = query.value === "";
-        const terms = normalizeSearch(query.value).split(/\s+/).filter(Boolean);
-        const preferred = new Map();
-        const matchesEntry = entry => {
-            const data = entry.node.dataset;
-            return (!onlyBookmarks || bookmarks.has(data.variantGroup || data.entry))
-                && terms.every(term => entry.search.includes(term))
-                && filters.every(filter => !filter.value || data[filter.name].split(" ").includes(filter.value));
-        };
-        for (const {entries} of groups) {
-            for (const entry of entries) {
-                const {variantGroup, entry: id} = entry.node.dataset;
-                if (variantGroup && matchesEntry(entry) && (id === variantGroup || !preferred.has(variantGroup))) {
-                    preferred.set(variantGroup, entry);
+    function saveListPosition() {
+        try {
+            sessionStorage.setItem(savedScrollPrefix + location.pathname + location.search, String(scrollY));
+        } catch {
+            // Native browser history still retains the scroll position when available.
+        }
+    }
+
+    function restoreListPosition() {
+        try {
+            const key = savedScrollPrefix + location.pathname + location.search;
+            const position = sessionStorage.getItem(key);
+            if (position === null) return;
+            sessionStorage.removeItem(key);
+            requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, Number(position))));
+        } catch {
+            // Storage is optional for using the catalog.
+        }
+    }
+
+    function normalizeSearch(text) {
+        return text.normalize("NFKC").toLowerCase().replaceAll("ё", "е").trim();
+    }
+
+    const catalog = document.querySelector("#catalog");
+    let renderCatalog;
+    let restoreFilters;
+    if (catalog) {
+        const controls = catalog.querySelector("#catalog-controls");
+        const query = controls.elements.namedItem("q");
+        const clearQuery = controls.querySelector("#clear-catalog-query");
+        const filters = ["family", "band", "use"].map(key => controls.elements.namedItem(key));
+        const dropdowns = enhanceCatalogFilters(filters, signal);
+        const filterToggle = controls.querySelector(".filter-toggle");
+        const filterLabel = filterToggle.querySelector("[data-filter-label]");
+        filterToggle.addEventListener("click", () => {
+            const expanded = filterToggle.getAttribute("aria-expanded") === "true";
+            filterToggle.setAttribute("aria-expanded", String(!expanded));
+            if (expanded) for (const dropdown of dropdowns.values()) dropdown.close();
+        });
+        const groups = [...catalog.querySelectorAll("[data-catalog-group]")].map(section => ({
+            section,
+            count: section.querySelector("[data-family-count]"),
+            navigation: catalog.querySelector(`.catalog-sidebar a[href="#${section.id}"]`),
+            entries: [...section.querySelectorAll("[data-entry]")].map(node => ({
+                node, search: normalizeSearch(node.dataset.search),
+            })),
+        }));
+        for (const { navigation } of groups) {
+            navigation.addEventListener("click", event => {
+                if (navigation.getAttribute("aria-disabled") === "true") event.preventDefault();
+            });
+        }
+        const heading = catalog.querySelector("#catalog-title");
+        const savedButton = catalog.querySelector("#open-bookmarks");
+        const count = catalog.querySelector("#catalog-count");
+        const empty = catalog.querySelector("#catalog-empty");
+        let onlyBookmarks = false;
+
+        function currentParams() {
+            const params = new URLSearchParams();
+            if (query.value.trim()) params.set("q", query.value.trim());
+            for (const filter of filters) if (filter.value) params.set(filter.name, filter.value);
+            if (onlyBookmarks) params.set("bookmarks", "1");
+            return params;
+        }
+
+        renderCatalog = function () {
+            clearQuery.hidden = query.value === "";
+            const terms = normalizeSearch(query.value).split(/\s+/).filter(Boolean);
+            const preferred = new Map();
+            const matchesEntry = entry => {
+                const data = entry.node.dataset;
+                return (!onlyBookmarks || bookmarks.has(data.variantGroup || data.entry))
+                    && terms.every(term => entry.search.includes(term))
+                    && filters.every(filter => !filter.value || data[filter.name].split(" ").includes(filter.value));
+            };
+            for (const {entries} of groups) {
+                for (const entry of entries) {
+                    const {variantGroup, entry: id} = entry.node.dataset;
+                    if (variantGroup && matchesEntry(entry) && (id === variantGroup || !preferred.has(variantGroup))) {
+                        preferred.set(variantGroup, entry);
+                    }
                 }
             }
-        }
-        let visible = 0;
-        for (const group of groups) {
-            let familyCount = 0;
-            for (const entry of group.entries) {
-                const {variantGroup} = entry.node.dataset;
-                const matches = variantGroup ? preferred.get(variantGroup) === entry : matchesEntry(entry);
-                entry.node.hidden = !matches;
-                if (matches) familyCount++;
+            let visible = 0;
+            for (const group of groups) {
+                let familyCount = 0;
+                for (const entry of group.entries) {
+                    const {variantGroup} = entry.node.dataset;
+                    const matches = variantGroup ? preferred.get(variantGroup) === entry : matchesEntry(entry);
+                    entry.node.hidden = !matches;
+                    if (matches) familyCount++;
+                }
+                group.count.textContent = String(familyCount);
+                group.section.hidden = familyCount === 0;
+                group.navigation.setAttribute("aria-disabled", String(familyCount === 0));
+                group.navigation.tabIndex = familyCount === 0 ? -1 : 0;
+                visible += familyCount;
             }
-            group.count.textContent = String(familyCount);
-            group.section.hidden = familyCount === 0;
-            group.navigation.setAttribute("aria-disabled", String(familyCount === 0));
-            group.navigation.tabIndex = familyCount === 0 ? -1 : 0;
-            visible += familyCount;
-        }
-        heading.textContent = onlyBookmarks ? heading.dataset.bookmarksLabel : heading.dataset.catalogLabel;
-        catalog.querySelector(".catalog-credit").hidden = onlyBookmarks;
-        const activeFilters = filters.filter(filter => filter.value).length;
-        filterLabel.textContent = activeFilters ? `${filterLabel.dataset.filterLabel} (${activeFilters})` : filterLabel.dataset.filterLabel;
-        savedButton.querySelector('[data-action-label]').textContent = onlyBookmarks ? savedButton.dataset.back : `${savedButton.dataset.label} (${bookmarks.size})`;
-        savedButton.setAttribute("aria-pressed", String(onlyBookmarks));
-        count.textContent = `${catalog.dataset.found} ${visible}`;
-        empty.hidden = visible > 0;
-        const message = empty.querySelector("p");
-        message.textContent = onlyBookmarks && bookmarks.size === 0 ? message.dataset.noBookmarks : message.dataset.noResults;
-        empty.querySelector("button").hidden = !query.value && filters.every(filter => !filter.value);
-        for (const filter of filters) {
-            controls.querySelector(`[data-clear="${filter.name}"]`).hidden = !filter.value;
-            dropdowns.get(filter).update();
-        }
-        updateLinks(currentParams());
-    };
+            heading.textContent = onlyBookmarks ? heading.dataset.bookmarksLabel : heading.dataset.catalogLabel;
+            catalog.querySelector(".catalog-credit").hidden = onlyBookmarks;
+            const activeFilters = filters.filter(filter => filter.value).length;
+            filterLabel.textContent = activeFilters ? `${filterLabel.dataset.filterLabel} (${activeFilters})` : filterLabel.dataset.filterLabel;
+            savedButton.querySelector('[data-action-label]').textContent = onlyBookmarks ? savedButton.dataset.back : `${savedButton.dataset.label} (${bookmarks.size})`;
+            savedButton.setAttribute("aria-pressed", String(onlyBookmarks));
+            count.textContent = `${catalog.dataset.found} ${visible}`;
+            empty.hidden = visible > 0;
+            const message = empty.querySelector("p");
+            message.textContent = onlyBookmarks && bookmarks.size === 0 ? message.dataset.noBookmarks : message.dataset.noResults;
+            empty.querySelector("button").hidden = !query.value && filters.every(filter => !filter.value);
+            for (const filter of filters) {
+                controls.querySelector(`[data-clear="${filter.name}"]`).hidden = !filter.value;
+                dropdowns.get(filter).update();
+            }
+            updateLinks(currentParams());
+        };
 
-    function restoreFilters() {
-        const params = readCatalogParams();
-        query.value = (params.get("q") || "").slice(0, query.maxLength);
-        for (const filter of filters) {
-            filter.value = params.get(filter.name) || "";
-            if (filter.selectedIndex < 0) filter.selectedIndex = 0;
-        }
-        onlyBookmarks = params.get("bookmarks") === "1";
-        renderCatalog();
-    }
+        restoreFilters = function () {
+            const params = readCatalogParams();
+            query.value = (params.get("q") || "").slice(0, query.maxLength);
+            for (const filter of filters) {
+                filter.value = params.get(filter.name) || "";
+                if (filter.selectedIndex < 0) filter.selectedIndex = 0;
+            }
+            onlyBookmarks = params.get("bookmarks") === "1";
+            renderCatalog();
+        };
 
-    function applyFilters() {
-        const url = new URL(location.href);
-        url.search = currentParams();
-        try {
-            history.replaceState(history.state, "", url);
-        } catch {
-            // Controls still work when local-file navigation restricts history.
+        function applyFilters() {
+            const url = new URL(location.href);
+            url.search = currentParams();
+            try {
+                history.replaceState(history.state, "", url);
+            } catch {
+                // Controls still work when local-file navigation restricts history.
+            }
+            renderCatalog();
         }
-        renderCatalog();
-    }
 
-    controls.addEventListener("submit", event => event.preventDefault());
-    query.addEventListener("input", applyFilters);
-    clearQuery.addEventListener("pointerdown", event => {
-        if (document.activeElement === query) event.preventDefault();
-    });
-    clearQuery.addEventListener("click", () => {
-        query.value = "";
-        query.focus({preventScroll: true});
-        applyFilters();
-    });
-    for (const filter of filters) {
-        filter.addEventListener("change", applyFilters);
-        controls.querySelector(`[data-clear="${filter.name}"]`).addEventListener("click", () => {
-            filter.value = "";
+        controls.addEventListener("submit", event => event.preventDefault());
+        query.addEventListener("input", applyFilters);
+        clearQuery.addEventListener("pointerdown", event => {
+            if (document.activeElement === query) event.preventDefault();
+        });
+        clearQuery.addEventListener("click", () => {
+            query.value = "";
+            query.focus({preventScroll: true});
             applyFilters();
-            const dropdown = dropdowns.get(filter);
-            dropdown.close();
-            dropdown.trigger.focus();
         });
-    }
-    savedButton.addEventListener("click", () => {
-        onlyBookmarks = !onlyBookmarks;
-        applyFilters();
-    });
-    empty.querySelector("button").addEventListener("click", () => {
-        query.value = "";
-        for (const filter of filters) filter.value = "";
-        applyFilters();
-        query.focus();
-    });
-    addEventListener("popstate", restoreFilters);
-    for (const {link} of stateLinks) link.addEventListener("click", saveListPosition);
-    controls.hidden = false;
-    count.hidden = false;
-    restoreFilters();
-} else {
-    updateLinks(readCatalogParams());
-}
-
-function refreshBookmarks() {
-    bookmarks = loadBookmarks([...bookmarks]);
-    updateBookmarkButtons();
-    renderCatalog?.();
-}
-addEventListener("pageshow", event => {
-    refreshBookmarks();
-    if (catalog && !event.persisted) restoreListPosition();
-});
-addEventListener("storage", event => {
-    if (event.key === bookmarkKey || event.key === null) refreshBookmarks();
-});
-
-const viewer = document.querySelector("#image-viewer");
-if (viewer && typeof viewer.showModal === "function") {
-    const viewport = viewer.querySelector(".zoom");
-    const zoomOut = viewer.querySelector('[data-zoom="-0.5"]');
-    const zoomIn = viewer.querySelector('[data-zoom="0.5"]');
-    const minZoom = 1;
-    const maxZoom = 3;
-    let subject;
-    let zoom = minZoom;
-    let drag = null;
-
-    function setZoom(value) {
-        zoom = Math.min(maxZoom, Math.max(minZoom, value));
-        subject.style.width = `${zoom * 100}%`;
-        viewport.toggleAttribute("data-pannable", zoom > minZoom);
-        const focused = document.activeElement;
-        if ((focused === zoomOut && zoom === minZoom) || (focused === zoomIn && zoom === maxZoom)) {
-            viewport.focus({preventScroll: true});
+        for (const filter of filters) {
+            filter.addEventListener("change", applyFilters);
+            controls.querySelector(`[data-clear="${filter.name}"]`).addEventListener("click", () => {
+                filter.value = "";
+                applyFilters();
+                const dropdown = dropdowns.get(filter);
+                dropdown.close();
+                dropdown.trigger.focus();
+            });
         }
-        zoomOut.disabled = zoom === minZoom;
-        zoomIn.disabled = zoom === maxZoom;
+        savedButton.addEventListener("click", () => {
+            onlyBookmarks = !onlyBookmarks;
+            applyFilters();
+        });
+        empty.querySelector("button").addEventListener("click", () => {
+            query.value = "";
+            for (const filter of filters) filter.value = "";
+            applyFilters();
+            query.focus();
+        });
+        for (const {link} of stateLinks) {
+            if (!link.closest(".language-switch")) link.addEventListener("click", saveListPosition);
+        }
+        controls.inert = false;
+        restoreFilters();
+    } else {
+        updateLinks(readCatalogParams());
     }
 
-    function openViewer(content, label, isScheme) {
-        subject = content;
-        viewport.replaceChildren(subject);
-        setZoom(minZoom);
-        viewer.classList.toggle("diagram-viewer", isScheme);
-        viewer.setAttribute("aria-label", label);
-        viewer.showModal();
-        viewport.scrollTo(0, 0);
+    function refreshBookmarks() {
+        bookmarks = loadBookmarks([...bookmarks]);
+        updateBookmarkButtons();
+        renderCatalog?.();
     }
+    addEventListener("pageshow", event => {
+        refreshBookmarks();
+        if (catalog && !event.persisted) restoreListPosition();
+    }, {signal});
+    addEventListener("storage", event => {
+        if (event.key === bookmarkKey || event.key === null) refreshBookmarks();
+    }, {signal});
 
-    for (const link of document.querySelectorAll("[data-view-image]")) {
-        link.addEventListener("click", event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const viewer = document.querySelector("#image-viewer");
+    if (viewer && typeof viewer.showModal === "function") {
+        const viewport = viewer.querySelector(".zoom");
+        const zoomOut = viewer.querySelector('[data-zoom="-0.5"]');
+        const zoomIn = viewer.querySelector('[data-zoom="0.5"]');
+        const minZoom = 1;
+        const maxZoom = 3;
+        let subject;
+        let zoom = minZoom;
+        let drag = null;
+
+        function setZoom(value) {
+            zoom = Math.min(maxZoom, Math.max(minZoom, value));
+            subject.style.width = `${zoom * 100}%`;
+            viewport.toggleAttribute("data-pannable", zoom > minZoom);
+            const focused = document.activeElement;
+            if ((focused === zoomOut && zoom === minZoom) || (focused === zoomIn && zoom === maxZoom)) {
+                viewport.focus({preventScroll: true});
+            }
+            zoomOut.disabled = zoom === minZoom;
+            zoomIn.disabled = zoom === maxZoom;
+        }
+
+        function openViewer(content, label, isScheme) {
+            subject = content;
+            viewport.replaceChildren(subject);
+            setZoom(minZoom);
+            viewer.classList.toggle("diagram-viewer", isScheme);
+            viewer.setAttribute("aria-label", label);
+            viewer.showModal();
+            viewport.scrollTo(0, 0);
+        }
+
+        for (const link of document.querySelectorAll("[data-view-image]")) {
+            link.addEventListener("click", event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                const image = link.querySelector("img").cloneNode(true);
+                openViewer(image, image.alt, false);
+            });
+        }
+        for (const button of document.querySelectorAll("[data-view-scheme]")) {
+            button.addEventListener("click", () => {
+                const diagram = button.querySelector("svg").cloneNode(true);
+                openViewer(diagram, button.getAttribute("aria-label"), true);
+            });
+        }
+        for (const control of [zoomOut, zoomIn]) {
+            control.addEventListener("click", () => setZoom(zoom + Number(control.dataset.zoom)));
+        }
+
+        const arrowSteps = {ArrowLeft: [-48, 0], ArrowRight: [48, 0], ArrowUp: [0, -48], ArrowDown: [0, 48]};
+        viewer.addEventListener("keydown", event => {
+            const step = arrowSteps[event.key];
+            if (!Array.isArray(step) || zoom === minZoom || event.altKey || event.ctrlKey || event.metaKey) return;
             event.preventDefault();
-            const image = link.querySelector("img").cloneNode(true);
-            openViewer(image, image.alt, false);
+            viewport.scrollBy(...step);
+        });
+
+        viewport.addEventListener("pointerdown", event => {
+            if (event.pointerType !== "mouse" || event.button !== 0 || zoom === minZoom || !subject.contains(event.target)) return;
+            event.preventDefault();
+            viewport.setPointerCapture(event.pointerId);
+            drag = {x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
+            viewport.toggleAttribute("data-dragging", true);
+        });
+        viewport.addEventListener("pointermove", event => {
+            if (!drag || !viewport.hasPointerCapture(event.pointerId)) return;
+            viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
+        });
+        viewport.addEventListener("lostpointercapture", () => {
+            drag = null;
+            viewport.removeAttribute("data-dragging");
         });
     }
-    for (const button of document.querySelectorAll("[data-view-scheme]")) {
-        button.addEventListener("click", () => {
-            const diagram = button.querySelector("svg").cloneNode(true);
-            openViewer(diagram, button.getAttribute("aria-label"), true);
-        });
-    }
-    for (const control of [zoomOut, zoomIn]) {
-        control.addEventListener("click", () => setZoom(zoom + Number(control.dataset.zoom)));
-    }
-
-    const arrowSteps = {ArrowLeft: [-48, 0], ArrowRight: [48, 0], ArrowUp: [0, -48], ArrowDown: [0, 48]};
-    viewer.addEventListener("keydown", event => {
-        const step = arrowSteps[event.key];
-        if (!Array.isArray(step) || zoom === minZoom || event.altKey || event.ctrlKey || event.metaKey) return;
-        event.preventDefault();
-        viewport.scrollBy(...step);
-    });
-
-    viewport.addEventListener("pointerdown", event => {
-        if (event.pointerType !== "mouse" || event.button !== 0 || zoom === minZoom || !subject.contains(event.target)) return;
-        event.preventDefault();
-        viewport.setPointerCapture(event.pointerId);
-        drag = {x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
-        viewport.toggleAttribute("data-dragging", true);
-    });
-    viewport.addEventListener("pointermove", event => {
-        if (!drag || !viewport.hasPointerCapture(event.pointerId)) return;
-        viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
-    });
-    viewport.addEventListener("lostpointercapture", () => {
-        drag = null;
-        viewport.removeAttribute("data-dragging");
-    });
+    return restoreFilters;
 }
 
-
-function enhanceCatalogFilters(selects) {
+function enhanceCatalogFilters(selects, signal) {
     const pickers = new Map();
     let openPicker = null;
 
@@ -589,16 +592,179 @@ function enhanceCatalogFilters(selects) {
         wrapper.append(field, menu);
         control.insertBefore(wrapper, select);
         select.hidden = true;
-        new ResizeObserver(updateTooltip).observe(value);
+        if (typeof ResizeObserver === "function") {
+            const observer = new ResizeObserver(updateTooltip);
+            observer.observe(value);
+            signal.addEventListener("abort", () => observer.disconnect(), {once: true});
+        }
         trigger.addEventListener("pointerenter", updateTooltip);
         update();
     }
 
     document.addEventListener("pointerdown", event => {
         if (openPicker && !openPicker.wrapper.contains(event.target)) openPicker.close();
-    });
-    addEventListener("resize", () => openPicker?.place());
-    addEventListener("scroll", () => openPicker?.place(), { passive: true });
-    addEventListener("pagehide", () => openPicker?.close());
+    }, {signal});
+    addEventListener("resize", () => openPicker?.place(), {signal});
+    addEventListener("scroll", () => openPicker?.place(), {passive: true, signal});
+    addEventListener("pagehide", () => openPicker?.close(), {signal});
     return pickers;
+}
+
+const pageRegion = document.querySelector("main");
+const pageHeader = document.querySelector("body > header");
+const localePages = new Map([[location.pathname, root.outerHTML]]);
+let renderedPath = location.pathname;
+let pageEvents = new AbortController();
+let restoreCatalogFilters = initializeHandbookPage(pageEvents.signal);
+let pendingLocale;
+
+function visibleCatalogEntries() {
+    const top = pageHeader.getBoundingClientRect().bottom;
+    const bottom = footer.getBoundingClientRect().top;
+    return [...pageRegion.querySelectorAll(".entry:not([hidden])")].filter(entry => {
+        const rect = entry.getBoundingClientRect();
+        return rect.bottom > top && rect.top < bottom;
+    });
+}
+
+function localeScrollPosition() {
+    if (scrollY === 0) return {scroll: 0};
+    const visible = visibleCatalogEntries()[0] ??
+        [...pageRegion.querySelectorAll("article h2[id]")].findLast(
+            heading => heading.getBoundingClientRect().top <= pageHeader.getBoundingClientRect().bottom
+        );
+    return {
+        entry: visible?.dataset.entry,
+        section: visible?.id,
+        offset: visible ? visible.getBoundingClientRect().top : 0,
+        scroll: scrollY,
+    };
+}
+
+function restoreLocaleScroll(position) {
+    const target = position.entry
+        ? pageRegion.querySelector(`[data-entry="${CSS.escape(position.entry)}"]:not([hidden])`)
+        : position.section && document.getElementById(position.section);
+    scrollTo(0, target ? scrollY + target.getBoundingClientRect().top - position.offset : position.scroll);
+}
+
+async function prepareLocaleImages(next, url) {
+    const visible = new Set(visibleCatalogEntries().map(entry => entry.dataset.entry));
+    const images = next.querySelectorAll(".entry img");
+    const upcoming = images.length
+        ? [...images].filter((img, index) => index < 3 || visible.has(img.closest("[data-entry]").dataset.entry))
+        : [...next.querySelectorAll("article figure img")].slice(0, 1);
+    const decoded = upcoming.map(img => {
+        const preload = new Image();
+        preload.src = new URL(img.getAttribute("src"), url).href;
+        return preload.decode().catch(() => {});
+    });
+    let timer;
+    try {
+        await Promise.race([Promise.all(decoded), new Promise(resolve => { timer = setTimeout(resolve, 240); })]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function switchHandbookLanguage(url, language, fromHistory = false, historyPosition = null) {
+    pendingLocale?.abort();
+    const request = new AbortController();
+    pendingLocale = request;
+    pageHeader.querySelector(".language-switch").setAttribute("aria-busy", "true");
+    try {
+        let markup = localePages.get(url.pathname);
+        if (!markup) {
+            const response = await fetch(url, {signal: request.signal, redirect: "error"});
+            if (!response.ok) throw new Error("Handbook language page is unavailable");
+            markup = await response.text();
+        }
+        const next = new DOMParser().parseFromString(markup, "text/html");
+        const nextHeader = next.querySelector("body > header");
+        const nextMain = next.querySelector("main");
+        const nextFooter = next.querySelector(".handbook-footer");
+        if (next.documentElement.lang !== language || next.documentElement.dataset.handbookBuild !== root.dataset.handbookBuild
+            || !nextHeader || !nextMain || !nextFooter) throw new Error("Handbook language page changed");
+        localePages.set(url.pathname, markup);
+        await prepareLocaleImages(nextMain, url);
+        if (request.signal.aborted) return;
+
+        const position = historyPosition ?? localeScrollPosition();
+        if (!fromHistory) {
+            url.search = readCatalogParams();
+            history.scrollRestoration = "manual";
+            history.replaceState({...history.state, handbookScroll: position}, "");
+            history.pushState({handbookScroll: position}, "", url);
+        }
+        renderedPath = url.pathname;
+        pageEvents.abort();
+        pageEvents = new AbortController();
+        root.lang = language;
+        document.title = next.title;
+        for (const relation of ["canonical", "alternate"]) {
+            const link = document.querySelector(`head link[rel="${relation}"]`);
+            const nextLink = next.querySelector(`head link[rel="${relation}"]`);
+            if (link && nextLink) {
+                link.href = nextLink.getAttribute("href");
+                if (relation === "alternate") link.hreflang = nextLink.hreflang;
+            }
+        }
+        pageHeader.replaceChildren(...nextHeader.childNodes);
+        pageRegion.replaceChildren(...nextMain.childNodes);
+        footer.replaceChildren(...nextFooter.childNodes);
+        restoreCatalogFilters = initializeHandbookPage(pageEvents.signal);
+        restoreLocaleScroll(position);
+        pageHeader.querySelector('[aria-current="page"]').focus({preventScroll: true});
+    } catch (error) {
+        if (request.signal.aborted) return;
+        if (fromHistory || location.pathname === url.pathname) location.reload();
+        else location.assign(url);
+    } finally {
+        if (pendingLocale === request) {
+            pendingLocale = null;
+            pageHeader.querySelector(".language-switch")?.removeAttribute("aria-busy");
+        }
+    }
+}
+
+pageHeader.addEventListener("click", event => {
+    const link = event.target.closest(".language-switch a");
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+        || !["http:", "https:"].includes(location.protocol)) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin) return;
+    event.preventDefault();
+    if (link.lang === root.lang) {
+        pendingLocale?.abort();
+        return;
+    }
+    url.hash = location.hash;
+    void switchHandbookLanguage(url, link.lang);
+});
+
+addEventListener("popstate", event => {
+    if (location.pathname === renderedPath) {
+        pendingLocale?.abort();
+        restoreCatalogFilters?.();
+        if (event.state?.handbookScroll) restoreLocaleScroll(event.state.handbookScroll);
+        return;
+    }
+    const url = new URL(location.href);
+    const language = url.pathname.startsWith("/en/handbook/") ? "en" : "ru";
+    void switchHandbookLanguage(url, language, true, event.state?.handbookScroll);
+});
+
+if (root.hasAttribute("data-count-handbook-visit") && location.protocol === "https:") {
+    const recordVisit = () => {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", recordVisit);
+        void fetch("/__visits/handbook", {
+            method: "POST",
+            credentials: "omit",
+            referrerPolicy: "origin",
+            keepalive: true
+        }).catch(() => {});
+    };
+    document.addEventListener("visibilitychange", recordVisit);
+    recordVisit();
 }

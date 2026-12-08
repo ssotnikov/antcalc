@@ -1,13 +1,13 @@
 # Конфиденциальность / Privacy
 
 Антенный калькулятор / Antenna Calculator — Sergey Sotnikov.
-16 November 2026.
+8 December 2026.
 
 ## Русский
 
 ### Данные на устройстве
 
-Приложение выполняет расчёты на устройстве и хранит введённые значения, настройки, проекты, журналы, импортированные измерения, фотографии и комментарии в своём приватном хранилище. Версия Google Play не передаёт эти данные разработчику. У приложения нет учётных записей, рекламы, аналитики, отслеживания и серверной части. Версия Google Play не запрашивает разрешения на доступ в интернет, к камере, микрофону, контактам или местоположению.
+Приложение выполняет расчёты на устройстве и хранит введённые значения, настройки, проекты, журналы, импортированные измерения, фотографии и комментарии в своём приватном хранилище. Версия Google Play не передаёт эти данные разработчику. У приложения нет учетных записей и рекламы. Версия Google Play не запрашивает разрешения на доступ в интернет, к камере, микрофону, контактам или местоположению.
 
 ### Файлы, буфер обмена и ссылки
 
@@ -19,17 +19,17 @@
 
 ### Сайт и поддержка
 
-Сайт Antenna Calculator показывает статические страницы и изображения без cookies и аналитики. Инфраструктура хостинга обрабатывает данные соединения, включая IP-адреса, для доставки страниц и работы сервиса. Когда вы пишете в поддержку, ваш адрес и сведения из письма используются для ответа и диагностики. Чтобы задать вопрос или попросить удалить переписку, напишите на ssotnikov@gmail.com.
+Сайт Antenna Calculator показывает статические страницы и изображения без cookies. При открытии страницы веб-справочника сайт отправляет пустой запрос для суточного счетчика посещений. Счетчик хранит только общие суммы по московским суткам, без IP-адресов, идентификаторов и истории просмотра карточек. Инфраструктура хостинга обрабатывает данные соединения, включая IP-адреса, для доставки страниц и работы сервиса. Когда вы пишете в поддержку, ваш адрес и сведения из письма используются для ответа и диагностики. Чтобы задать вопрос или попросить удалить переписку, напишите на ssotnikov@gmail.com.
 
 ### Другие каналы поставки
 
-Версия GitHub Direct обращается к GitHub для проверки и загрузки обновлений. При этих запросах используются обычные сетевые данные, например IP-адрес. Данные проектов и расчётов остаются на устройстве.
+Версия GitHub Direct обращается к GitHub для проверки и загрузки обновлений. При этих запросах используются обычные сетевые данные, например IP-адрес. Данные проектов и расчетов остаются на устройстве. Кроме того, при выходе приложения на передний план с доступом в интернет выпуск GitHub Direct может отправить один пустой запрос за московские сутки на antcalc.ssotnikov.pro. Сервер хранит защищенные ключом отпечатки публичных IP-адресов без истории обращений и отдельно хранит суммарное число запусков по дням. Отпечатки сохраняются в течение всего периода накопительного учета. В запросе нет идентификатора установки, проекта или расчета. В других каналах поставки этот счетчик отключен.
 
 ## English
 
 ### Data on your device
 
-Antenna Calculator performs calculations on your device. It stores inputs and preferences, antenna projects and tuning journals, measurements you import, and the photos and comments you add in the app’s private storage. Sergey Sotnikov does not receive this data from the Google Play edition. The app has no accounts, advertising, analytics, tracking, or app backend. The Google Play edition does not request internet, camera, microphone, contacts, or location permissions.
+Antenna Calculator performs calculations on your device. It stores inputs and preferences, antenna projects and tuning journals, measurements you import, and the photos and comments you add in the app’s private storage. Sergey Sotnikov does not receive this data from the Google Play edition. The app has no accounts or advertising. The Google Play edition does not request internet, camera, microphone, contacts, or location permissions.
 
 ### Files, clipboard and links
 
@@ -41,11 +41,11 @@ Local data stays on the device until you delete it, clear app storage, or uninst
 
 ### The website and support
 
-This website serves static pages and images. It uses no cookies or analytics scripts. The hosting infrastructure processes connection details, including IP addresses, to deliver pages and maintain the service. If you contact support, your email address and the information you send are used to respond and troubleshoot. You can use the support address below to ask about or request deletion of your correspondence.
+This website serves static pages and images without cookies. When a handbook page becomes visible, the site sends an empty request for its daily visit count. This counter retains only totals by Moscow calendar day and stores no IP addresses, identifiers, or card browsing history. The hosting infrastructure processes connection details, including IP addresses, to deliver pages and maintain the service. If you contact support, your email address and the information you send are used to respond and troubleshoot. You can use the support address below to ask about or request deletion of your correspondence.
 
 ### Other editions
 
-The separately distributed GitHub Direct edition connects to GitHub to check for updates and download them. Those requests use standard network information, such as your IP address. Project and calculation data stay on your device.
+The separately distributed GitHub Direct edition connects to GitHub to check for updates and download them. Those requests use standard network information, such as your IP address. Project and calculation data stay on your device. When brought to the foreground with internet access, the GitHub Direct release may also send one empty request per Moscow calendar day to antcalc.ssotnikov.pro. The server stores keyed fingerprints of public IP addresses without request history and keeps separate daily launch totals. Fingerprints are retained for the duration of cumulative counting. The request contains no installation identifier, project or calculation data. This counter is disabled in other editions.
 
 ### Contact
 

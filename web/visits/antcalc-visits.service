@@ -1,0 +1,25 @@
+[Unit]
+Description=AntCalc daily statistics
+After=local-fs.target
+
+[Service]
+DynamicUser=yes
+Group=www-data
+RuntimeDirectory=antcalc-visits
+RuntimeDirectoryMode=0750
+StateDirectory=antcalc-visits
+StateDirectoryMode=0700
+UMask=0007
+LoadCredential=ip-key:/etc/antcalc-visits/ip-key
+ExecStartPre=/usr/bin/rm -f /run/antcalc-visits/http.sock
+ExecStart=/usr/bin/python3 /opt/antcalc-visits/visits.py --db /var/lib/antcalc-visits/counts.sqlite3 serve --key %d/ip-key --socket /run/antcalc-visits/http.sock
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
