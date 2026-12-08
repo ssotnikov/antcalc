@@ -1,0 +1,2 @@
+• Updated the embedded OpenNEC engine to 2.5.1.
+• Clarified wire lengths and assembly instructions in the antenna handbook.
