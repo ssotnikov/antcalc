@@ -105,7 +105,7 @@ class JournalAcceptanceTest {
         val analytic = checkNotNull(YagiScalingDraft.restore(snapshot)?.result())
         val applied = checkNotNull(snapshot.appliedNecLengths(analytic))
         assertTrue(applied != analytic.elements.map { it.length })
-        assertEquals(20500, snapshot.appliedNecVersion())
+        assertEquals(20501, snapshot.appliedNecVersion())
         compose.onNodeWithTag("back").performClick()
         compose.onNodeWithTag("back").performClick()
         click("open-journal")
@@ -124,7 +124,7 @@ class JournalAcceptanceTest {
         compose.runOnIdle {
             val clipboard = compose.activity.getSystemService(ClipboardManager::class.java)
             val report = checkNotNull(clipboard.primaryClip).getItemAt(0).text.toString()
-            assertTrue(report.contains("OpenNEC 2.5.0"))
+            assertTrue(report.contains("OpenNEC 2.5.1"))
             val director = report.lineSequence().first { it.startsWith("D1 |") }.split(" | ")
             assertEquals(applied[2] * 1000, director[2].replace(',', '.').toDouble(), .00005)
         }

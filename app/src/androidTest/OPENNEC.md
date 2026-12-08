@@ -62,7 +62,7 @@ F/B = 14,465960 дБ.
 ## Повторение
 
 Передайте `nec2dxs1K5.exe` пути входного и выходного файлов двумя строками
-стандартного ввода. Для OpenNEC 2.5.0 используйте `onec MODEL.nec MODEL.opennec.out`.
+стандартного ввода. Для OpenNEC 2.5.1 используйте `onec MODEL.nec MODEL.opennec.out`.
 Сохраните отчёты в одном каталоге с именами `dipole.4nec2.out`,
 `dipole.opennec.out`, `yagi.4nec2.out`, `yagi.opennec.out`. Запустите
 `python scripts/verify_opennec.py PATH`. Опция `--fixture` сохраняет числовой
