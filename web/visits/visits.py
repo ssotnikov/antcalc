@@ -44,16 +44,26 @@ class Statistics:
     def accept(self, channel, when, connection_ip=None):
         day = when.astimezone(MOSCOW).date().isoformat()
         digest = None
-        if channel == "android":
+        try:
             address = ipaddress.ip_address(connection_ip)
             if isinstance(address, ipaddress.IPv6Address) and address.ipv4_mapped:
                 address = address.ipv4_mapped
             if not address.is_global or address.is_multicast or getattr(address, "scope_id", None):
                 raise ValueError("Expected a public IP address")
+        except ValueError:
+            if channel == "android":
+                raise
+        else:
+            # Keep the existing hash namespace and table to preserve previously counted addresses.
             digest = hmac.digest(self.key, b"antcalc/android-ip/v1\0" + address.packed, "sha256")
         with closing(sqlite3.connect(self.path)) as db, db:
             if digest is not None:
                 db.execute("INSERT OR IGNORE INTO android_ips VALUES (?)", (digest,))
+                if channel == "handbook":
+                    db.execute("""
+                        INSERT INTO metadata VALUES ('handbook_ip_first_day', ?)
+                        ON CONFLICT (name) DO UPDATE SET value = min(value, excluded.value)
+                    """, (day,))
             db.execute("""
                 INSERT INTO daily VALUES (?, ?, 1)
                 ON CONFLICT (channel, day) DO UPDATE SET total = total + 1
@@ -64,13 +74,22 @@ def report(path):
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         unique, = db.execute("SELECT count(*) FROM android_ips").fetchone()
+        handbook_ip_start = db.execute(
+            "SELECT value FROM metadata WHERE name = 'handbook_ip_first_day'"
+        ).fetchone()
         daily = {channel: {} for channel in ROUTES.values()}
         for channel, day, total in db.execute("SELECT channel, day, total FROM daily ORDER BY day"):
             daily[channel][day] = total
+    android_first_day = next(iter(daily["android"]), None)
+    handbook_ip_first_day = handbook_ip_start[0] if handbook_ip_start else None
     return {
         "timezone": MOSCOW.key,
-        "android_unique_public_ips": unique,
-        "android_first_counted_on": next(iter(daily["android"]), None),
+        "unique_public_ips": unique,
+        "unique_ips_first_counted_on": min(
+            (day for day in (android_first_day, handbook_ip_first_day) if day is not None), default=None
+        ),
+        "handbook_ips_first_counted_on": handbook_ip_first_day,
+        "android_first_counted_on": android_first_day,
         "handbook_first_counted_on": next(iter(daily["handbook"]), None),
         "android_launches_by_day": daily["android"],
         "handbook_visits_by_day": daily["handbook"],
