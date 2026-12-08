@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="slim_jim_title">Slim Jim</string>
     <string name="handbook_slim_jim_summary">Складчатый излучатель и согласующий шлейф</string>
     <string name="handbook_slim_jim_search">слим джим слимджим slimjim</string>
     <string name="handbook_slim_jim_illustration_description">Slim Jim на фоне каньона. Сохранен разрыв в правой ветви. Две клеммы фидера видны над нижней перемычкой.</string>
