@@ -311,8 +311,6 @@ def render_svg(name, *, theme_tint=True):
 def page(language, prefix, path, title, body, *, canonical_page=True, public=False):
     other = "en" if language == "ru" else "ru"
     other_path = f"/en{path.rstrip('/')}/" if other == "en" else path.removeprefix("/en")
-    if other_path == "/handbook/":
-        other_path = "/handbook"
     metadata = (
         f'<link rel="canonical" href="{SITE}{path}">\n'
         f'<link rel="alternate" hreflang="{other}" href="{SITE}{other_path}">\n'
@@ -560,7 +558,7 @@ def catalog_page(language, strings, base, prefix, summaries, cards, thumbnails, 
 <button id="reset-catalog" type="button">{copy["reset"]}</button></div>
 {"".join(groups)}
 </div></div>"""
-    url = "/handbook" if language == "ru" else f"/{base}"
+    url = f"/{base}"
     return page(language, prefix, url, title, body, public=public)
 
 
