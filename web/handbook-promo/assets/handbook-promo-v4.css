@@ -1,0 +1,122 @@
+.handbook-promo {
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) max-content;
+  align-items: center;
+  gap: .75rem clamp(.9rem, 2.25vw, 1.9rem);
+  margin-block: 1rem .85rem;
+  padding: .85rem clamp(.85rem, 2.15vw, 1.45rem);
+  border: 1px solid #9dc2bd;
+  border-radius: 1rem .25rem 1rem .25rem;
+  background: #dceee9;
+  color: #172f37;
+}
+
+.handbook-promo h2 {
+  font-size: clamp(1.6rem, 2.65vw, 2.25rem);
+  line-height: 1.04;
+  text-wrap: wrap;
+}
+
+.handbook-promo p {
+  margin: .4rem 0 0;
+  color: #355750;
+  font-size: .94rem;
+  line-height: 1.32;
+}
+
+.handbook-promo-new {
+  display: block;
+  width: fit-content;
+  margin-block-end: .38rem;
+  padding: .23rem .5rem .23rem .73rem;
+  border-radius: 0 .25rem .25rem 0;
+  background: #b82032;
+  color: #fff;
+  clip-path: polygon(.4rem 0, 100% 0, 100% 100%, .4rem 100%, 0 50%);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.handbook-promo-visuals {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: end;
+}
+
+.handbook-promo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: .4rem;
+}
+
+.handbook-promo-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .28rem;
+  margin: 0;
+  padding: .25rem;
+  border: 1px solid #bad1ce;
+  border-radius: .45rem;
+  background: #f8fbfd;
+}
+
+.handbook-promo-card img {
+  display: block;
+  width: 100%;
+  height: clamp(2.5rem, 5vw, 4rem);
+  object-fit: cover;
+  border-radius: .25rem;
+}
+
+.handbook-promo-card:last-child img { object-position: center 36%; }
+
+.handbook-promo-card figcaption {
+  margin: 0;
+  padding: 0 .11rem .12rem;
+  color: #203d41;
+  font-size: clamp(.64rem, 1vw, .76rem);
+  font-weight: 700;
+  line-height: 1.13;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.handbook-promo-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .48rem .7rem;
+  border-radius: .3rem;
+  background: #086861;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.handbook-promo-link:hover { background: #095650; }
+.handbook-promo-link:focus, .handbook-promo-link:focus-visible { outline: none; box-shadow: none; }
+
+@media (max-width: 940px) {
+  .handbook-promo { grid-template-columns: minmax(0, 1fr) max-content; }
+  .handbook-promo-copy, .handbook-promo-visuals { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .handbook-promo { display: flex; flex-direction: column; align-items: stretch; gap: .55rem; }
+  .handbook-promo h2 { font-size: clamp(1.55rem, 5vw, 1.9rem); }
+  .handbook-promo p { margin-top: .25rem; font-size: .875rem; }
+  .handbook-promo-visuals { display: contents; }
+  .handbook-promo-card img { height: clamp(2.5rem, 12vw, 3.25rem); }
+  .handbook-promo-card figcaption { font-size: .65rem; }
+  .handbook-promo-link { align-self: start; }
+}
