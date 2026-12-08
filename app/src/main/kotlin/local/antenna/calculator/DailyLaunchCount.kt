@@ -1,7 +1,9 @@
 package local.antenna.calculator
 
+import android.Manifest
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -19,6 +21,9 @@ internal object DailyLaunchCount {
 
     fun record(context: Context) {
         try {
+            if (context.checkSelfPermission(Manifest.permission.ACCESS_NETWORK_STATE) !=
+                PackageManager.PERMISSION_GRANTED
+            ) return
             val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return
             val network = connectivity.activeNetwork ?: return
             val capabilities = connectivity.getNetworkCapabilities(network) ?: return
