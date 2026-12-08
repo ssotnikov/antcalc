@@ -1,5 +1,6 @@
 package local.antenna.calculator.ui
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -5406,6 +5407,8 @@ private fun SharedHandbookSections(
     }
 }
 
+// obtainTypedArray reads plain XML arrays here, whose indices are defined by the handbook schema.
+@SuppressLint("ResourceType")
 @Composable
 private fun SharedHandbookBlocks(blocks: List<Int>) {
     val resources = LocalResources.current
