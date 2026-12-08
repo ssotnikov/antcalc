@@ -75,6 +75,23 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         assertSelectedSection(Section.TOOLS)
     }
 
+    @Test fun windomAndZeppDisplayAssemblyStepsAndOriginalSources() {
+        start(maxWidth = 320.dp)
+        openHandbook()
+        val search = compose.onNodeWithTag("handbook-search")
+
+        search.performTextReplacement("W8GZ")
+        compose.onNodeWithTag("handbook-open-windom").performScrollTo().performClick()
+        compose.onNodeWithText("1. Выберите схему питания", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("handbook-windom-qst").performScrollTo().assertIsDisplayed()
+        back()
+
+        search.performTextReplacement("zepp")
+        compose.onNodeWithTag("handbook-open-end-fed-zepp").performScrollTo().performClick()
+        compose.onNodeWithText("1. Разметьте полотно и линию", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("handbook-end-fed-zepp-arrl").performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun groundPlaneOpensIllustrationAndCalculatorFromItsCard() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()

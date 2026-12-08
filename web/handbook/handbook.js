@@ -1,0 +1,565 @@
+function readStorage(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writeStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        // The current page remains usable when persistent storage is unavailable.
+    }
+}
+
+const themeButton = document.querySelector("#theme");
+const root = document.documentElement;
+const footer = document.querySelector(".handbook-footer");
+if (footer && typeof ResizeObserver === "function") {
+    const reserveFooterSpace = () => {
+        root.style.setProperty("--handbook-footer-height", `${footer.getBoundingClientRect().height}px`);
+    };
+    reserveFooterSpace();
+    new ResizeObserver(reserveFooterSpace).observe(footer, {box: "border-box"});
+}
+const theme = readStorage("antcalc-handbook-theme", null);
+if (["light", "dark"].includes(theme)) root.dataset.theme = theme;
+themeButton.hidden = false;
+themeButton.addEventListener("click", () => {
+    const active = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = active === "dark" ? "light" : "dark";
+    writeStorage("antcalc-handbook-theme", root.dataset.theme);
+});
+
+const bookmarkKey = "antcalc-handbook-bookmarks";
+const bookmarkButtons = [...document.querySelectorAll("[data-bookmark]")];
+function loadBookmarks(fallback = []) {
+    const stored = readStorage(bookmarkKey, fallback);
+    return new Set(Array.isArray(stored) ? stored : []);
+}
+let bookmarks = loadBookmarks();
+
+function updateBookmarkButtons() {
+    for (const bookmark of bookmarkButtons) {
+        const selected = bookmarks.has(bookmark.dataset.bookmark);
+        const label = selected ? bookmark.dataset.remove : bookmark.dataset.add;
+        bookmark.setAttribute("aria-pressed", String(selected));
+        if (bookmark.hasAttribute("data-compact-bookmark")) {
+            bookmark.textContent = selected ? "★" : "☆";
+            const title = bookmark.closest("[data-entry]").querySelector("h3").textContent;
+            bookmark.setAttribute("aria-label", `${label} · ${title}`);
+            bookmark.title = label;
+        } else {
+            bookmark.querySelector('[data-action-label]').textContent = label;
+        }
+    }
+}
+for (const bookmark of bookmarkButtons) {
+    bookmark.hidden = false;
+    bookmark.addEventListener("click", () => {
+        const id = bookmark.dataset.bookmark;
+        if (bookmarks.has(id)) bookmarks.delete(id);
+        else bookmarks.add(id);
+        writeStorage(bookmarkKey, [...bookmarks]);
+        updateBookmarkButtons();
+        renderCatalog?.();
+        if (bookmark.closest("[data-entry][hidden]")) document.querySelector("#open-bookmarks").focus();
+    });
+}
+updateBookmarkButtons();
+
+const stateKeys = ["q", "family", "band", "use", "bookmarks"];
+const savedScrollPrefix = "antcalc-handbook-scroll:";
+const stateLinks = [...document.querySelectorAll("[data-catalog-link]")].map(link => {
+    const target = new URL(link.href);
+    if (location.protocol === "file:" && target.pathname.endsWith("/")) target.pathname += "index.html";
+    return {link, target};
+});
+
+function readCatalogParams() {
+    const params = new URL(location.href).searchParams;
+    return new URLSearchParams(stateKeys.filter(key => params.has(key)).map(key => [key, params.get(key)]));
+}
+
+function updateLinks(params) {
+    for (const {link, target} of stateLinks) {
+        const url = new URL(target);
+        url.search = params;
+        link.href = url.href;
+    }
+}
+
+function saveListPosition() {
+    try {
+        sessionStorage.setItem(savedScrollPrefix + location.pathname + location.search, String(scrollY));
+    } catch {
+        // Native browser history still retains the scroll position when available.
+    }
+}
+
+function restoreListPosition() {
+    try {
+        const key = savedScrollPrefix + location.pathname + location.search;
+        const position = sessionStorage.getItem(key);
+        if (position === null) return;
+        sessionStorage.removeItem(key);
+        requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, Number(position))));
+    } catch {
+        // Storage is optional for using the catalog.
+    }
+}
+
+function normalizeSearch(text) {
+    return text.normalize("NFKC").toLowerCase().replaceAll("ё", "е").trim();
+}
+
+const catalog = document.querySelector("#catalog");
+let renderCatalog;
+if (catalog) {
+    const controls = catalog.querySelector("#catalog-controls");
+    const query = controls.elements.namedItem("q");
+    const filters = ["family", "band", "use"].map(key => controls.elements.namedItem(key));
+    const dropdowns = enhanceCatalogFilters(filters);
+    const filterToggle = controls.querySelector(".filter-toggle");
+    const filterLabel = filterToggle.querySelector("[data-filter-label]");
+    filterToggle.addEventListener("click", () => {
+        const expanded = filterToggle.getAttribute("aria-expanded") === "true";
+        filterToggle.setAttribute("aria-expanded", String(!expanded));
+        if (expanded) for (const dropdown of dropdowns.values()) dropdown.close();
+    });
+    const groups = [...catalog.querySelectorAll("[data-catalog-group]")].map(section => ({
+        section,
+        count: section.querySelector("[data-family-count]"),
+        navigation: catalog.querySelector(`.catalog-sidebar a[href="#${section.id}"]`),
+        entries: [...section.querySelectorAll("[data-entry]")].map(node => ({
+            node, search: normalizeSearch(node.dataset.search),
+        })),
+    }));
+    for (const { navigation } of groups) {
+        navigation.addEventListener("click", event => {
+            if (navigation.getAttribute("aria-disabled") === "true") event.preventDefault();
+        });
+    }
+    const heading = catalog.querySelector("#catalog-title");
+    const savedButton = catalog.querySelector("#open-bookmarks");
+    const count = catalog.querySelector("#catalog-count");
+    const empty = catalog.querySelector("#catalog-empty");
+    let onlyBookmarks = false;
+
+    function currentParams() {
+        const params = new URLSearchParams();
+        if (query.value.trim()) params.set("q", query.value.trim());
+        for (const filter of filters) if (filter.value) params.set(filter.name, filter.value);
+        if (onlyBookmarks) params.set("bookmarks", "1");
+        return params;
+    }
+
+    renderCatalog = function () {
+        const terms = normalizeSearch(query.value).split(/\s+/).filter(Boolean);
+        let visible = 0;
+        for (const group of groups) {
+            let familyCount = 0;
+            for (const entry of group.entries) {
+                const matches = (!onlyBookmarks || bookmarks.has(entry.node.dataset.entry))
+                    && terms.every(term => entry.search.includes(term))
+                    && filters.every(filter => !filter.value || entry.node.dataset[filter.name].split(" ").includes(filter.value));
+                entry.node.hidden = !matches;
+                if (matches) familyCount++;
+            }
+            group.count.textContent = String(familyCount);
+            group.section.hidden = familyCount === 0;
+            group.navigation.setAttribute("aria-disabled", String(familyCount === 0));
+            group.navigation.tabIndex = familyCount === 0 ? -1 : 0;
+            visible += familyCount;
+        }
+        heading.textContent = onlyBookmarks ? heading.dataset.bookmarksLabel : heading.dataset.catalogLabel;
+        catalog.querySelector(".catalog-credit").hidden = onlyBookmarks;
+        const activeFilters = filters.filter(filter => filter.value).length;
+        filterLabel.textContent = activeFilters ? `${filterLabel.dataset.filterLabel} (${activeFilters})` : filterLabel.dataset.filterLabel;
+        savedButton.querySelector('[data-action-label]').textContent = onlyBookmarks ? savedButton.dataset.back : `${savedButton.dataset.label} (${bookmarks.size})`;
+        savedButton.setAttribute("aria-pressed", String(onlyBookmarks));
+        count.textContent = `${catalog.dataset.found} ${visible}`;
+        empty.hidden = visible > 0;
+        const message = empty.querySelector("p");
+        message.textContent = onlyBookmarks && bookmarks.size === 0 ? message.dataset.noBookmarks : message.dataset.noResults;
+        empty.querySelector("button").hidden = !query.value && filters.every(filter => !filter.value);
+        for (const filter of filters) {
+            controls.querySelector(`[data-clear="${filter.name}"]`).hidden = !filter.value;
+            dropdowns.get(filter).update();
+        }
+        updateLinks(currentParams());
+    };
+
+    function restoreFilters() {
+        const params = readCatalogParams();
+        query.value = (params.get("q") || "").slice(0, query.maxLength);
+        for (const filter of filters) {
+            filter.value = params.get(filter.name) || "";
+            if (filter.selectedIndex < 0) filter.selectedIndex = 0;
+        }
+        onlyBookmarks = params.get("bookmarks") === "1";
+        renderCatalog();
+    }
+
+    function applyFilters() {
+        const url = new URL(location.href);
+        url.search = currentParams();
+        try {
+            history.replaceState(history.state, "", url);
+        } catch {
+            // Controls still work when local-file navigation restricts history.
+        }
+        renderCatalog();
+    }
+
+    controls.addEventListener("submit", event => event.preventDefault());
+    query.addEventListener("input", applyFilters);
+    for (const filter of filters) {
+        filter.addEventListener("change", applyFilters);
+        controls.querySelector(`[data-clear="${filter.name}"]`).addEventListener("click", () => {
+            filter.value = "";
+            applyFilters();
+            const dropdown = dropdowns.get(filter);
+            dropdown.close();
+            dropdown.trigger.focus();
+        });
+    }
+    savedButton.addEventListener("click", () => {
+        onlyBookmarks = !onlyBookmarks;
+        applyFilters();
+    });
+    empty.querySelector("button").addEventListener("click", () => {
+        query.value = "";
+        for (const filter of filters) filter.value = "";
+        applyFilters();
+        query.focus();
+    });
+    addEventListener("popstate", restoreFilters);
+    for (const {link} of stateLinks) link.addEventListener("click", saveListPosition);
+    controls.hidden = false;
+    count.hidden = false;
+    restoreFilters();
+} else {
+    updateLinks(readCatalogParams());
+}
+
+function refreshBookmarks() {
+    bookmarks = loadBookmarks([...bookmarks]);
+    updateBookmarkButtons();
+    renderCatalog?.();
+}
+addEventListener("pageshow", event => {
+    refreshBookmarks();
+    if (catalog && !event.persisted) restoreListPosition();
+});
+addEventListener("storage", event => {
+    if (event.key === bookmarkKey || event.key === null) refreshBookmarks();
+});
+
+const viewer = document.querySelector("#image-viewer");
+if (viewer && typeof viewer.showModal === "function") {
+    const image = viewer.querySelector("img");
+    const imageLabel = viewer.getAttribute("aria-label");
+    const viewport = viewer.querySelector(".zoom");
+    const zoomOut = viewer.querySelector('[data-zoom="-0.5"]');
+    const zoomIn = viewer.querySelector('[data-zoom="0.5"]');
+    const minZoom = 1;
+    const maxZoom = 3;
+    let subject = image;
+    let zoom = minZoom;
+    let drag = null;
+
+    function setZoom(value) {
+        zoom = Math.min(maxZoom, Math.max(minZoom, value));
+        subject.style.width = `${zoom * 100}%`;
+        viewport.toggleAttribute("data-pannable", zoom > minZoom);
+        const focused = document.activeElement;
+        if ((focused === zoomOut && zoom === minZoom) || (focused === zoomIn && zoom === maxZoom)) {
+            viewport.focus({preventScroll: true});
+        }
+        zoomOut.disabled = zoom === minZoom;
+        zoomIn.disabled = zoom === maxZoom;
+    }
+
+    function openViewer(content, label, isScheme) {
+        subject = content;
+        viewport.replaceChildren(subject);
+        setZoom(minZoom);
+        viewer.classList.toggle("diagram-viewer", isScheme);
+        viewer.setAttribute("aria-label", label);
+        viewer.showModal();
+        viewport.scrollTo(0, 0);
+    }
+
+    document.querySelector("[data-view-image]").addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openViewer(image, imageLabel, false);
+    });
+    for (const button of document.querySelectorAll("[data-view-scheme]")) {
+        button.addEventListener("click", () => {
+            const diagram = button.querySelector("svg").cloneNode(true);
+            openViewer(diagram, button.getAttribute("aria-label"), true);
+        });
+    }
+    for (const control of [zoomOut, zoomIn]) {
+        control.addEventListener("click", () => setZoom(zoom + Number(control.dataset.zoom)));
+    }
+
+    const arrowSteps = {ArrowLeft: [-48, 0], ArrowRight: [48, 0], ArrowUp: [0, -48], ArrowDown: [0, 48]};
+    viewer.addEventListener("keydown", event => {
+        const step = arrowSteps[event.key];
+        if (!Array.isArray(step) || zoom === minZoom || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        viewport.scrollBy(...step);
+    });
+
+    viewport.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "mouse" || event.button !== 0 || zoom === minZoom || !subject.contains(event.target)) return;
+        event.preventDefault();
+        viewport.setPointerCapture(event.pointerId);
+        drag = {x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
+        viewport.toggleAttribute("data-dragging", true);
+    });
+    viewport.addEventListener("pointermove", event => {
+        if (!drag || !viewport.hasPointerCapture(event.pointerId)) return;
+        viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
+    });
+    viewport.addEventListener("lostpointercapture", () => {
+        drag = null;
+        viewport.removeAttribute("data-dragging");
+    });
+}
+
+
+function enhanceCatalogFilters(selects) {
+    const pickers = new Map();
+    let openPicker = null;
+
+    for (const select of selects) {
+        const label = select.labels[0];
+        const control = select.parentElement;
+        const reset = control.querySelector("[data-clear]");
+        reset.classList.add("filter-reset");
+        const wrapper = document.createElement("div");
+        wrapper.className = "filter-picker";
+        const field = document.createElement("div");
+        field.className = "filter-field-line";
+
+        const trigger = document.createElement("button");
+        trigger.className = "filter-trigger";
+        trigger.id = select.id + "-trigger";
+        trigger.type = "button";
+        trigger.setAttribute("role", "combobox");
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+
+        const value = document.createElement("span");
+        value.className = "filter-value";
+        value.id = select.id + "-value";
+        label.id = select.id + "-label";
+        label.htmlFor = trigger.id;
+        trigger.setAttribute("aria-labelledby", label.id + " " + value.id);
+        const chevron = document.createElement("span");
+        chevron.className = "filter-chevron";
+        chevron.setAttribute("aria-hidden", "true");
+        trigger.append(value, chevron);
+
+        const menu = document.createElement("div");
+        menu.className = "filter-options";
+        menu.id = select.id + "-options";
+        menu.setAttribute("role", "listbox");
+        menu.setAttribute("aria-labelledby", label.id);
+        menu.hidden = true;
+        trigger.setAttribute("aria-controls", menu.id);
+
+        const options = [...select.options].map((option, index) => {
+            const item = document.createElement("div");
+            item.className = "filter-option";
+            item.id = select.id + "-option-" + index;
+            item.setAttribute("role", "option");
+            item.textContent = option.textContent;
+            item.addEventListener("pointerdown", event => {
+                if (event.pointerType === "mouse") event.preventDefault();
+            });
+            item.addEventListener("click", () => selectOption(index));
+            menu.append(item);
+            return item;
+        });
+
+        let active = 0;
+        let inputMode = "neutral";
+        let lastPointer = null;
+        let typed = "";
+        let lastTyped = 0;
+        let inlineReturnPosition = null;
+
+        function updateTooltip() {
+            if (value.scrollWidth > value.clientWidth) trigger.title = value.textContent;
+            else trigger.removeAttribute("title");
+        }
+
+        function update() {
+            const current = select.selectedIndex < 0 ? 0 : select.selectedIndex;
+            value.textContent = options[current].textContent;
+            updateTooltip();
+            options.forEach((item, index) => {
+                item.setAttribute("aria-selected", String(index === current));
+            });
+        }
+
+        function viewportEdges() {
+            return {
+                top: document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
+                bottom: document.querySelector("footer")?.getBoundingClientRect().top ?? innerHeight,
+            };
+        }
+
+        function place() {
+            if (wrapper.dataset.placement === "inline") return;
+            const box = trigger.getBoundingClientRect();
+            const { top, bottom } = viewportEdges();
+            if (box.bottom <= top || box.top >= bottom) {
+                close();
+                return;
+            }
+            const height = menu.offsetHeight;
+            if (height <= bottom - box.bottom) wrapper.dataset.placement = "below";
+            else if (height <= box.top - top) wrapper.dataset.placement = "above";
+            else {
+                wrapper.dataset.placement = "inline";
+                const list = menu.getBoundingClientRect();
+                const spare = bottom - top - list.height;
+                if (list.bottom > bottom && list.top > top) {
+                    const shift = spare >= 0 ? list.bottom - bottom : list.top - top;
+                    if (shift > 0) {
+                        inlineReturnPosition = scrollY;
+                        scrollBy(0, shift);
+                    }
+                }
+            }
+        }
+
+        function activate(index, mode = "keyboard") {
+            options[active].classList.remove("filter-option-active");
+            active = Math.max(0, Math.min(options.length - 1, index));
+            inputMode = mode;
+            const option = options[active];
+            option.classList.toggle("filter-option-active", mode !== "neutral");
+            trigger.setAttribute("aria-activedescendant", option.id);
+            if (mode === "keyboard" && wrapper.dataset.placement === "inline") {
+                const { top, bottom } = viewportEdges();
+                const box = option.getBoundingClientRect();
+                const shift = box.top < top ? box.top - top : Math.max(0, box.bottom - bottom);
+                if (shift) {
+                    inlineReturnPosition ??= scrollY;
+                    scrollBy(0, shift);
+                }
+            }
+        }
+
+        function open(initial = Math.max(select.selectedIndex, 0)) {
+            if (openPicker && openPicker !== picker) openPicker.close();
+            openPicker = picker;
+            typed = "";
+            trigger.setAttribute("aria-expanded", "true");
+            menu.hidden = false;
+            place();
+            if (!menu.hidden) activate(initial, "neutral");
+        }
+
+        function close() {
+            if (openPicker === picker) openPicker = null;
+            menu.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.removeAttribute("aria-activedescendant");
+            options[active].classList.remove("filter-option-active");
+            delete wrapper.dataset.placement;
+            if (inlineReturnPosition !== null) {
+                const position = inlineReturnPosition;
+                inlineReturnPosition = null;
+                requestAnimationFrame(() => { if (!openPicker) scrollTo(0, position); });
+            }
+        }
+
+        function selectOption(index) {
+            select.selectedIndex = index;
+            close();
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            trigger.focus({ preventScroll: true });
+        }
+
+        menu.addEventListener("pointermove", event => {
+            if (event.pointerType !== "mouse" || menu.hidden) return;
+            const previous = lastPointer;
+            lastPointer = { x: event.clientX, y: event.clientY };
+            if (previous?.x === lastPointer.x && previous.y === lastPointer.y) return;
+            const index = options.indexOf(event.target.closest(".filter-option"));
+            if (index >= 0 && (inputMode !== "pointer" || active !== index)) activate(index, "pointer");
+        });
+        menu.addEventListener("pointerleave", () => {
+            if (inputMode === "pointer" && !menu.hidden) activate(active, "neutral");
+        });
+
+        trigger.addEventListener("click", () => {
+            if (menu.hidden) open();
+            else close();
+        });
+        trigger.addEventListener("keydown", event => {
+            const key = event.key;
+            if (key === "Tab") {
+                close();
+                return;
+            }
+            if (key === "Escape" && !menu.hidden) {
+                event.preventDefault();
+                event.stopPropagation();
+                close();
+                return;
+            }
+            if (["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) {
+                event.preventDefault();
+                const current = Math.max(select.selectedIndex, 0);
+                const index = key === "Home" ? 0 : key === "End" ? options.length - 1
+                    : menu.hidden ? current : active + (key === "ArrowDown" ? 1 : -1);
+                if (menu.hidden) open(index);
+                else activate(index);
+                return;
+            }
+            if (["Enter", " "].includes(key) && !menu.hidden) {
+                event.preventDefault();
+                selectOption(active);
+                return;
+            }
+            if (key.length === 1 && key !== " " && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                event.preventDefault();
+                if (menu.hidden) open();
+                const now = performance.now();
+                typed = (now - lastTyped < 650 ? typed : "") + key.toLocaleLowerCase();
+                lastTyped = now;
+                const index = options.findIndex(item => item.textContent.trim().toLocaleLowerCase().startsWith(typed));
+                if (index >= 0 && !menu.hidden) activate(index);
+            }
+        });
+
+        const picker = { wrapper, trigger, update, close, place };
+        pickers.set(select, picker);
+        field.append(trigger, reset);
+        wrapper.append(field, menu);
+        control.insertBefore(wrapper, select);
+        select.hidden = true;
+        new ResizeObserver(updateTooltip).observe(value);
+        trigger.addEventListener("pointerenter", updateTooltip);
+        update();
+    }
+
+    document.addEventListener("pointerdown", event => {
+        if (openPicker && !openPicker.wrapper.contains(event.target)) openPicker.close();
+    });
+    addEventListener("resize", () => openPicker?.place());
+    addEventListener("scroll", () => openPicker?.place(), { passive: true });
+    addEventListener("pagehide", () => openPicker?.close());
+    return pickers;
+}

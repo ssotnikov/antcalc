@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="handbook_ground_plane_sections">
+        <item>@array/handbook_ground_plane_layout_section</item>
+        <item>@array/handbook_ground_plane_dimensions_section</item>
+        <item>@array/handbook_ground_plane_pattern_section</item>
+        <item>@array/handbook_ground_plane_assembly_section</item>
+        <item>@array/handbook_ground_plane_limits_section</item>
+    </array>
+    <array name="handbook_ground_plane_layout_section">
+        <item>@string/handbook_layout</item>
+        <item>@drawable/handbook_ground_plane_shared_geometry</item>
+        <item>@string/handbook_gp_geometry</item>
+        <item>@string/handbook_gp_feed</item>
+    </array>
+    <array name="handbook_ground_plane_dimensions_section">
+        <item>@string/handbook_dimensions</item>
+        <item>@string/handbook_gp_dimensions</item>
+        <item>@string/handbook_gp_example</item>
+    </array>
+    <array name="handbook_ground_plane_pattern_section">
+        <item>@string/handbook_pattern</item>
+        <item>@drawable/handbook_ground_plane_shared_azimuth</item>
+        <item>@string/handbook_gp_pattern</item>
+    </array>
+    <array name="handbook_ground_plane_assembly_section">
+        <item>@string/handbook_assembly</item>
+        <item>@string/handbook_gp_step_one</item>
+        <item>@string/handbook_gp_step_two</item>
+        <item>@string/handbook_gp_step_three</item>
+    </array>
+    <array name="handbook_ground_plane_limits_section">
+        <item>@string/handbook_limits</item>
+        <item>@string/handbook_gp_limits</item>
+        <item>@string/handbook_gp_practical</item>
+    </array>
+    <item type="id" name="handbook_trap_diagram_geometry" />
+    <item type="id" name="handbook_trap_diagram_circuit" />
+    <item type="id" name="handbook_diagram_bidirectional_pattern" />
+    <array name="handbook_trap_sections">
+        <item>@array/handbook_trap_layout_section</item>
+        <item>@array/handbook_trap_dimensions_section</item>
+        <item>@array/handbook_trap_pattern_section</item>
+        <item>@array/handbook_trap_assembly_section</item>
+        <item>@array/handbook_trap_limits_section</item>
+    </array>
+    <array name="handbook_trap_layout_section">
+        <item>@string/handbook_layout</item>
+        <item>@id/handbook_trap_diagram_geometry</item>
+        <item>@string/handbook_trap_geometry</item>
+        <item>@id/handbook_trap_diagram_circuit</item>
+        <item>@string/handbook_trap_circuit</item>
+        <item>@string/handbook_trap_feed</item>
+    </array>
+    <array name="handbook_trap_dimensions_section">
+        <item>@string/handbook_dimensions</item>
+        <item>@string/handbook_trap_example</item>
+        <item>@string/handbook_trap_modes</item>
+        <item>@string/handbook_trap_variant</item>
+    </array>
+    <array name="handbook_trap_pattern_section">
+        <item>@string/handbook_pattern</item>
+        <item>@id/handbook_diagram_bidirectional_pattern</item>
+        <item>@string/handbook_trap_pattern</item>
+    </array>
+    <array name="handbook_trap_assembly_section">
+        <item>@string/handbook_assembly</item>
+        <item>@array/handbook_trap_assembly_steps</item>
+    </array>
+    <array name="handbook_trap_assembly_steps">
+        <item>@string/handbook_trap_step_one</item>
+        <item>@string/handbook_trap_step_two</item>
+        <item>@string/handbook_trap_step_three</item>
+    </array>
+    <array name="handbook_trap_limits_section">
+        <item>@string/handbook_limits</item>
+        <item>@string/handbook_trap_limits</item>
+        <item>@string/handbook_trap_practical</item>
+    </array>
+    <item type="id" name="handbook_diagram_dipole_geometry" />
+    <array name="handbook_dipole_sections">
+        <item>@array/handbook_dipole_layout_section</item>
+        <item>@array/handbook_dipole_dimensions_section</item>
+        <item>@array/handbook_dipole_pattern_section</item>
+        <item>@array/handbook_dipole_assembly_section</item>
+        <item>@array/handbook_dipole_limits_section</item>
+    </array>
+    <array name="handbook_dipole_layout_section">
+        <item>@string/handbook_layout</item>
+        <item>@id/handbook_diagram_dipole_geometry</item>
+        <item>@string/handbook_dipole_feed</item>
+    </array>
+    <array name="handbook_dipole_dimensions_section">
+        <item>@string/handbook_dimensions</item>
+        <item>@string/handbook_dipole_dimensions</item>
+        <item>@string/handbook_dipole_example</item>
+    </array>
+    <array name="handbook_dipole_pattern_section">
+        <item>@string/handbook_pattern</item>
+        <item>@id/handbook_diagram_bidirectional_pattern</item>
+        <item>@string/handbook_dipole_pattern</item>
+    </array>
+    <array name="handbook_dipole_assembly_section">
+        <item>@string/handbook_assembly</item>
+        <item>@string/handbook_dipole_step_one</item>
+        <item>@string/handbook_dipole_step_two</item>
+        <item>@string/handbook_dipole_step_three</item>
+    </array>
+    <array name="handbook_dipole_limits_section">
+        <item>@string/handbook_limits</item>
+        <item>@string/handbook_dipole_limits</item>
+        <item>@string/handbook_dipole_swr</item>
+    </array>
+    <array name="handbook_windom_sections">
+        <item>@array/handbook_windom_layout_section</item>
+        <item>@array/handbook_windom_dimensions_section</item>
+        <item>@array/handbook_windom_assembly_section</item>
+        <item>@array/handbook_windom_limits_section</item>
+    </array>
+    <array name="handbook_windom_layout_section">
+        <item>@string/handbook_layout</item>
+        <item>@drawable/handbook_windom_layout</item>
+        <item>@string/handbook_windom_geometry</item>
+        <item>@drawable/handbook_windom_connections</item>
+        <item>@string/handbook_windom_connections</item>
+        <item>@string/handbook_windom_feed</item>
+    </array>
+    <array name="handbook_windom_dimensions_section">
+        <item>@string/handbook_dimensions</item>
+        <item>@string/handbook_windom_dimensions</item>
+        <item>@string/handbook_windom_example</item>
+        <item>@string/handbook_windom_results</item>
+    </array>
+    <array name="handbook_windom_assembly_steps">
+        <item>@string/handbook_windom_step_one</item>
+        <item>@string/handbook_windom_step_two</item>
+        <item>@string/handbook_windom_step_three</item>
+    </array>
+    <array name="handbook_windom_assembly_section">
+        <item>@string/handbook_assembly</item>
+        <item>@array/handbook_windom_assembly_steps</item>
+    </array>
+    <array name="handbook_windom_limits_section">
+        <item>@string/handbook_limits</item>
+        <item>@string/handbook_windom_limits</item>
+        <item>@string/handbook_windom_practical</item>
+    </array>
+    <array name="handbook_end_fed_zepp_sections">
+        <item>@array/handbook_end_fed_zepp_layout_section</item>
+        <item>@array/handbook_end_fed_zepp_dimensions_section</item>
+        <item>@array/handbook_end_fed_zepp_assembly_section</item>
+        <item>@array/handbook_end_fed_zepp_limits_section</item>
+    </array>
+    <array name="handbook_end_fed_zepp_layout_section">
+        <item>@string/handbook_layout</item>
+        <item>@drawable/handbook_end_fed_zepp_layout</item>
+        <item>@string/handbook_end_fed_zepp_geometry</item>
+        <item>@drawable/handbook_end_fed_zepp_connections</item>
+        <item>@string/handbook_end_fed_zepp_connections</item>
+        <item>@string/handbook_end_fed_zepp_feed</item>
+    </array>
+    <array name="handbook_end_fed_zepp_dimensions_section">
+        <item>@string/handbook_dimensions</item>
+        <item>@string/handbook_end_fed_zepp_dimensions</item>
+        <item>@string/handbook_end_fed_zepp_example</item>
+        <item>@string/handbook_end_fed_zepp_results</item>
+    </array>
+    <array name="handbook_end_fed_zepp_assembly_steps">
+        <item>@string/handbook_end_fed_zepp_step_one</item>
+        <item>@string/handbook_end_fed_zepp_step_two</item>
+        <item>@string/handbook_end_fed_zepp_step_three</item>
+    </array>
+    <array name="handbook_end_fed_zepp_assembly_section">
+        <item>@string/handbook_assembly</item>
+        <item>@array/handbook_end_fed_zepp_assembly_steps</item>
+    </array>
+    <array name="handbook_end_fed_zepp_limits_section">
+        <item>@string/handbook_limits</item>
+        <item>@string/handbook_end_fed_zepp_limits</item>
+        <item>@string/handbook_end_fed_zepp_practical</item>
+    </array>
+</resources>

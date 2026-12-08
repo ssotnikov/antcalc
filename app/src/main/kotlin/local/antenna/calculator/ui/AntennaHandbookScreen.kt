@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.annotation.ArrayRes
+import androidx.core.content.res.use
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -3899,8 +3902,8 @@ internal fun HandbookCardScreen(
                 Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                         when (antenna) {
-                            HandbookAntenna.DIPOLE -> DipoleHandbookDetails()
-                            HandbookAntenna.GROUND_PLANE -> GroundPlaneHandbookDetails()
+                            HandbookAntenna.DIPOLE -> SharedHandbookSections(R.array.handbook_dipole_sections)
+                            HandbookAntenna.GROUND_PLANE -> SharedHandbookSections(R.array.handbook_ground_plane_sections)
                             HandbookAntenna.J_POLE -> JPoleHandbookDetails()
                             HandbookAntenna.SLIM_JIM -> SlimJimHandbookDetails()
                             HandbookAntenna.QUAD -> QuadHandbookDetails()
@@ -3910,7 +3913,7 @@ internal fun HandbookCardScreen(
                             HandbookAntenna.INVERTED_V -> InvertedVHandbookDetails()
                             HandbookAntenna.MOXON -> MoxonHandbookDetails()
                             HandbookAntenna.HALO -> HaloHandbookDetails()
-                            HandbookAntenna.TRAP -> TrapHandbookDetails()
+                            HandbookAntenna.TRAP -> SharedHandbookSections(R.array.handbook_trap_sections)
                             HandbookAntenna.CANTENNA -> CantennaHandbookDetails()
                             HandbookAntenna.DISCONE -> DisconeHandbookDetails()
                             HandbookAntenna.FOLDED -> FoldedHandbookDetails()
@@ -3955,8 +3958,8 @@ internal fun HandbookCardScreen(
                             HandbookAntenna.FERRITE_ROD -> FerriteRodHandbookDetails()
                             HandbookAntenna.ACTIVE_MONOPOLE -> ActiveMonopoleHandbookDetails()
                             HandbookAntenna.ACTIVE_LOOP -> ActiveLoopHandbookDetails()
-                            HandbookAntenna.WINDOM -> WindomHandbookDetails()
-                            HandbookAntenna.END_FED_ZEPP -> EndFedZeppHandbookDetails()
+                            HandbookAntenna.WINDOM -> SharedHandbookSections(R.array.handbook_windom_sections)
+                            HandbookAntenna.END_FED_ZEPP -> SharedHandbookSections(R.array.handbook_end_fed_zepp_sections)
                             HandbookAntenna.FUCHS -> FuchsHandbookDetails()
                             HandbookAntenna.EXTENDED_DOUBLE_ZEPP -> ExtendedDoubleZeppHandbookDetails()
                             HandbookAntenna.INVERTED_L_WIRE -> InvertedLWireHandbookDetails()
@@ -5380,65 +5383,39 @@ private fun HandbookFacts(antenna: HandbookAntenna) {
 }
 
 @Composable
-private fun DipoleHandbookDetails() {
-    HandbookSection(R.string.handbook_layout) {
-        AntennaDiagram(dipole = true)
-        Text(stringResource(R.string.handbook_dipole_feed))
-    }
-    HandbookSection(R.string.handbook_dimensions) {
-        Text(stringResource(R.string.handbook_dipole_dimensions))
-        Text(stringResource(R.string.handbook_dipole_example))
-    }
-    HandbookSection(R.string.handbook_pattern) {
-        HandbookBidirectionalPattern()
-        Text(stringResource(R.string.handbook_dipole_pattern))
-    }
-    HandbookSection(R.string.handbook_assembly) {
-        Text(stringResource(R.string.handbook_dipole_step_one))
-        Text(stringResource(R.string.handbook_dipole_step_two))
-        Text(stringResource(R.string.handbook_dipole_step_three))
-    }
-    HandbookSection(R.string.handbook_limits) {
-        Text(stringResource(R.string.handbook_dipole_limits))
-        Text(stringResource(R.string.handbook_dipole_swr))
-    }
-}
-
-@Composable
-private fun GroundPlaneHandbookDetails() {
-    HandbookSection(R.string.handbook_layout) {
-        val label = stringResource(R.string.handbook_gp_geometry)
-        val conductor = MaterialTheme.colorScheme.primary
-        val feedline = MaterialTheme.colorScheme.outline
-        Canvas(Modifier.fillMaxWidth().height(110.dp).semantics { contentDescription = label }) {
-            val feed = Offset(center.x, size.height * .52f)
-            drawLine(conductor, feed, Offset(feed.x, size.height * .12f), 3.dp.toPx())
-            for (delta in listOf(-.39f, -.19f, .19f, .39f)) {
-                val endY = if (kotlin.math.abs(delta) > .3f) .85f else .95f
-                drawLine(conductor, feed, Offset(feed.x + size.width * delta, size.height * endY), 2.dp.toPx())
+private fun SharedHandbookSections(@ArrayRes sectionArray: Int) {
+    val resources = LocalResources.current
+    val sections = remember(resources, sectionArray) {
+        resources.obtainTypedArray(sectionArray).use { sections ->
+            List(sections.length()) { index ->
+                resources.obtainTypedArray(sections.getResourceId(index, 0)).use { items ->
+                    List(items.length()) { items.getResourceId(it, 0) }
+                }
             }
-            drawLine(feedline, feed, Offset(feed.x, size.height * .96f), 1.dp.toPx())
-            drawCircle(conductor, 4.dp.toPx(), feed)
         }
-        Text(label)
-        Text(stringResource(R.string.handbook_gp_feed))
     }
-    HandbookSection(R.string.handbook_dimensions) {
-        Text(stringResource(R.string.handbook_gp_dimensions))
-        Text(stringResource(R.string.handbook_gp_example))
-    }
-    HandbookSection(R.string.handbook_pattern) {
-        VerticalAzimuthPattern()
-        Text(stringResource(R.string.handbook_gp_pattern))
-    }
-    HandbookSection(R.string.handbook_assembly) {
-        Text(stringResource(R.string.handbook_gp_step_one))
-        Text(stringResource(R.string.handbook_gp_step_two))
-        Text(stringResource(R.string.handbook_gp_step_three))
-    }
-    HandbookSection(R.string.handbook_limits) {
-        Text(stringResource(R.string.handbook_gp_limits))
-        Text(stringResource(R.string.handbook_gp_practical))
+    for (section in sections) {
+        HandbookSection(section.first()) {
+            for (resource in section.drop(1)) {
+                when (resources.getResourceTypeName(resource)) {
+                    "drawable" -> HandbookVectorDiagram(resource)
+                    "string" -> Text(stringResource(resource))
+                    "array" -> resources.obtainTypedArray(resource).use { steps ->
+                        repeat(steps.length()) { index ->
+                            Text("${index + 1}. " + stringResource(steps.getResourceId(index, 0)))
+                        }
+                    }
+                    "id" -> when (resource) {
+                        R.id.handbook_diagram_dipole_geometry -> AntennaDiagram(dipole = true)
+                        R.id.handbook_trap_diagram_geometry -> TrapHandbookGeometry()
+                        R.id.handbook_trap_diagram_circuit -> TrapCircuitDiagram(coaxial = false)
+                        R.id.handbook_diagram_bidirectional_pattern -> HandbookBidirectionalPattern()
+                        else -> error("Unsupported handbook diagram")
+                    }
+                    else -> error("Unsupported handbook resource type")
+                }
+            }
+        }
     }
 }
 
@@ -6061,56 +6038,6 @@ private fun ActiveLoopHandbookDetails() {
     HandbookSection(R.string.handbook_limits) {
         Text(stringResource(R.string.handbook_active_loop_limits))
         Text(stringResource(R.string.handbook_active_loop_practical))
-    }
-}
-
-@Composable
-private fun WindomHandbookDetails() {
-    HandbookSection(R.string.handbook_layout) {
-        HandbookVectorDiagram(R.drawable.handbook_windom_layout)
-        Text(stringResource(R.string.handbook_windom_geometry))
-        HandbookVectorDiagram(R.drawable.handbook_windom_connections)
-        Text(stringResource(R.string.handbook_windom_connections))
-        Text(stringResource(R.string.handbook_windom_feed))
-    }
-    HandbookSection(R.string.handbook_dimensions) {
-        Text(stringResource(R.string.handbook_windom_dimensions))
-        Text(stringResource(R.string.handbook_windom_example))
-        Text(stringResource(R.string.handbook_windom_results))
-    }
-    HandbookSection(R.string.handbook_assembly) {
-        Text("1. " + stringResource(R.string.handbook_windom_step_one))
-        Text("2. " + stringResource(R.string.handbook_windom_step_two))
-        Text("3. " + stringResource(R.string.handbook_windom_step_three))
-    }
-    HandbookSection(R.string.handbook_limits) {
-        Text(stringResource(R.string.handbook_windom_limits))
-        Text(stringResource(R.string.handbook_windom_practical))
-    }
-}
-
-@Composable
-private fun EndFedZeppHandbookDetails() {
-    HandbookSection(R.string.handbook_layout) {
-        HandbookVectorDiagram(R.drawable.handbook_end_fed_zepp_layout)
-        Text(stringResource(R.string.handbook_end_fed_zepp_geometry))
-        HandbookVectorDiagram(R.drawable.handbook_end_fed_zepp_connections)
-        Text(stringResource(R.string.handbook_end_fed_zepp_connections))
-        Text(stringResource(R.string.handbook_end_fed_zepp_feed))
-    }
-    HandbookSection(R.string.handbook_dimensions) {
-        Text(stringResource(R.string.handbook_end_fed_zepp_dimensions))
-        Text(stringResource(R.string.handbook_end_fed_zepp_example))
-        Text(stringResource(R.string.handbook_end_fed_zepp_results))
-    }
-    HandbookSection(R.string.handbook_assembly) {
-        Text("1. " + stringResource(R.string.handbook_end_fed_zepp_step_one))
-        Text("2. " + stringResource(R.string.handbook_end_fed_zepp_step_two))
-        Text("3. " + stringResource(R.string.handbook_end_fed_zepp_step_three))
-    }
-    HandbookSection(R.string.handbook_limits) {
-        Text(stringResource(R.string.handbook_end_fed_zepp_limits))
-        Text(stringResource(R.string.handbook_end_fed_zepp_practical))
     }
 }
 
@@ -14439,35 +14366,6 @@ private fun CantennaHandbookPattern() {
             drawPath(lobe, wire.copy(alpha = 0.16f))
             drawPath(lobe, wire, style = Stroke(2f))
         }
-    }
-}
-
-@Composable
-private fun TrapHandbookDetails() {
-    HandbookSection(R.string.handbook_layout) {
-        TrapHandbookGeometry()
-        Text(stringResource(R.string.handbook_trap_geometry))
-        TrapCircuitDiagram(coaxial = false)
-        Text(stringResource(R.string.handbook_trap_circuit))
-        Text(stringResource(R.string.handbook_trap_feed))
-    }
-    HandbookSection(R.string.handbook_dimensions) {
-        Text(stringResource(R.string.handbook_trap_example))
-        Text(stringResource(R.string.handbook_trap_modes))
-        Text(stringResource(R.string.handbook_trap_variant))
-    }
-    HandbookSection(R.string.handbook_pattern) {
-        HandbookBidirectionalPattern()
-        Text(stringResource(R.string.handbook_trap_pattern))
-    }
-    HandbookSection(R.string.handbook_assembly) {
-        Text("1. " + stringResource(R.string.handbook_trap_step_one))
-        Text("2. " + stringResource(R.string.handbook_trap_step_two))
-        Text("3. " + stringResource(R.string.handbook_trap_step_three))
-    }
-    HandbookSection(R.string.handbook_limits) {
-        Text(stringResource(R.string.handbook_trap_limits))
-        Text(stringResource(R.string.handbook_trap_practical))
     }
 }
 

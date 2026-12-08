@@ -1,0 +1,22 @@
+{
+  "dipole": {
+    "ru": "Два плеча длиной около четверти волны с питанием в центре.",
+    "en": "Two arms about a quarter wavelength long, fed at the center."
+  },
+  "trap": {
+    "ru": "Диполь с трапами в плечах для работы на нескольких диапазонах.",
+    "en": "A dipole with traps in its arms for multiband operation."
+  },
+  "windom": {
+    "ru": "Полуволновый провод с однопроводным питанием вне центра.",
+    "en": "A half-wave wire fed off-center by a single-wire line."
+  },
+  "end-fed-zepp": {
+    "ru": "Полуволновый провод с концевым питанием через настроенную двухпроводную линию.",
+    "en": "A half-wave wire fed at one end through a tuned two-wire line."
+  },
+  "ground-plane": {
+    "ru": "Четвертьволновый вертикальный штырь с противовесами.",
+    "en": "A quarter-wave vertical radiator with radials."
+  }
+}
