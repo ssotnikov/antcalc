@@ -15,9 +15,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.SideEffect
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import local.antenna.calculator.journal.JournalViewModel
 import local.antenna.calculator.measurements.MeasurementViewModel
 import local.antenna.calculator.state.*
@@ -63,6 +66,14 @@ class MainActivity : ComponentActivity() {
             ) {
                 CalculatorApp(state, calculator::onEvent, journal, measurements) { calculator.state.value }
             }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (BuildConfig.COUNT_ANDROID_LAUNCH && !BuildConfig.DEBUG) {
+            val context = applicationContext
+            lifecycleScope.launch(Dispatchers.IO) { DailyLaunchCount.record(context) }
         }
     }
 
