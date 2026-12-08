@@ -3,6 +3,10 @@
     "ru": "Два плеча длиной около четверти волны с питанием в центре.",
     "en": "Two arms about a quarter wavelength long, fed at the center."
   },
+  "inverted-v": {
+    "ru": "Диполь с двумя наклонными плечами и питанием на вершине.",
+    "en": "A dipole with two sloping arms, fed at the apex."
+  },
   "trap": {
     "ru": "Диполь с трапами в плечах для работы на нескольких диапазонах.",
     "en": "A dipole with traps in its arms for multiband operation."

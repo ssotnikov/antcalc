@@ -1,15 +1,16 @@
-# AntCalc web handbook pilot
+# AntCalc web handbook
 
-The pilot contains the half-wave dipole, Ground Plane, W3DZZ, Windom and
-end-fed Zepp cards in Russian and English. Their ordered sections live in the Android resource file
+The bilingual web catalog combines the original pilot with the constructions
+in `migrated-catalog.json`, in Android catalog order. The build manifest reports
+the exact card count and IDs. Ordered sections live in the Android resource file
 [`handbook_shared.xml`](../../app/src/main/res/values/handbook_shared.xml).
 The Android screen and the web generator read that same structure. Its text
 stays in the standard Android localization resources, and both platforms use
-the same artwork. Ground Plane, Windom and end-fed Zepp use shared vector
-paths. For the half-wave dipole and W3DZZ, the section arrays identify where
-to display the drawings. Android renders its existing Compose diagrams, and
-the web renderer supplies matching SVGs. Assembly steps added as a list in the
-shared resource render as numbered steps on both platforms.
+the same artwork. Section arrays can reference Android vector diagrams in theme
+colors or original colors, supplementary artwork, tables, nested examples and
+ordered instructions. A drawing ID maps to the native Compose diagram on
+Android and its matching SVG on the web. Both platforms provide the five-pair
+selector for the horizontal Vee star.
 
 From the repository root, build and serve a fresh local directory:
 
@@ -39,3 +40,7 @@ shared Android resources.
 
 See the [web handbook specification](antcalc-web-handbook-spec.md) and the
 [implementation and publication plan](antcalc-web-handbook-plan.md).
+
+For deployment with nginx, include `nginx-404.conf` in the AntCalc HTTPS
+server block. It uses the two generated `404.html` files for missing
+handbook routes and preserves the HTTP 404 status in each language.
