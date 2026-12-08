@@ -64,7 +64,8 @@ COPY = {
 FEEDBACK_EMAIL = "ssotnikov@gmail.com"
 ICONS = json.loads((WEB / "icons.json").read_text(encoding="utf-8"))
 ASSETS = ("handbook.css", "handbook.js", "handbook-theme.js", "app-icon.png")
-ASSET_VERSIONS = {name: hashlib.sha256((WEB / name).read_bytes()).hexdigest()[:12] for name in ASSETS}
+FAVICON = "favicon.ico"
+ASSET_VERSIONS = {name: hashlib.sha256((WEB / name).read_bytes()).hexdigest()[:12] for name in (*ASSETS, FAVICON)}
 
 
 @dataclass(frozen=True)
@@ -331,6 +332,7 @@ def page(language, prefix, path, title, body, *, canonical_page=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{escape(title)}</title>
+<link rel="icon" href="{prefix}{FAVICON}?v={ASSET_VERSIONS[FAVICON]}" sizes="16x16 32x32 48x48" type="image/x-icon">
 <script src="{prefix}handbook-assets/handbook-theme.js?v={ASSET_VERSIONS["handbook-theme.js"]}"></script>
 {metadata}<link rel="stylesheet" href="{prefix}handbook-assets/handbook.css?v={ASSET_VERSIONS["handbook.css"]}">
 <script src="{prefix}handbook-assets/handbook.js?v={ASSET_VERSIONS["handbook.js"]}" defer></script>
@@ -803,7 +805,7 @@ def build(output):
                         if kind == "section_artwork"}
     for artwork in (artworks | section_artworks).values():
         digest.update(artwork.read_bytes())
-    for filename in ASSETS:
+    for filename in (*ASSETS, FAVICON):
         digest.update((WEB / filename).read_bytes())
     checkout = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -817,6 +819,7 @@ def build(output):
         destination.write_text(content, encoding="utf-8", newline="\n")
     for filename in ASSETS:
         shutil.copyfile(WEB / filename, output / "handbook-assets" / filename)
+    shutil.copyfile(WEB / FAVICON, output / FAVICON)
     for antenna, artwork in (artworks | section_artworks).items():
         shutil.copyfile(artwork, output / "handbook-assets" / f"{antenna}.webp")
 
