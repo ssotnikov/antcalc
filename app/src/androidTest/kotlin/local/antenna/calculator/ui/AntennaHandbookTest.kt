@@ -1,5 +1,8 @@
 package local.antenna.calculator.ui
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
@@ -7,6 +10,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -17,6 +22,25 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class AntennaHandbookTest : CalculatorUiFixture() {
+    @Test fun catalogScrollbarSeeksAndHidesWhenResultsFit() {
+        start(maxWidth = 320.dp)
+        openHandbook()
+        val scrollbar = compose.onNodeWithTag("handbook-vertical-scrollbar")
+        scrollbar.assertIsDisplayed()
+        scrollbar.performTouchInput { swipeDown(startY = top + height * 0.02f, endY = height * 0.65f) }
+        scrollbar.assert(SemanticsMatcher("scrolled beyond halfway") {
+            it.config[SemanticsProperties.ProgressBarRangeInfo].current > 0.5f
+        })
+
+        compose.onNodeWithTag("screen-title").performClick()
+        scrollbar.assert(SemanticsMatcher("returned to the top") {
+            it.config[SemanticsProperties.ProgressBarRangeInfo].current == 0f
+        })
+        compose.onNodeWithTag("handbook-search").performTextReplacement("нет такой антенны")
+        scrollbar.assertDoesNotExist()
+        compose.onNodeWithTag("handbook-empty").assertExists()
+    }
+
     @Test fun dipoleCalculatorKeepsDraftAndReturnsToTheFilteredCatalog() {
         start(fontScale = 2f, maxWidth = 320.dp)
         edit(FieldKey.SIZING_FREQUENCY, "146,125")
@@ -222,8 +246,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
     @Test fun filteredHaloHasOneFamilyAndReturnsFromItsCalculator() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val wireHeading = compose.onNodeWithText("Диполи и проволочные")
-        val verticalHeading = compose.onNodeWithText("Вертикальные и шлейфовые")
+        val wireHeading = compose.onNodeWithText("Диполи и проволочные (", substring = true)
+        val verticalHeading = compose.onNodeWithText("Вертикальные и шлейфовые (", substring = true)
         wireHeading.assertExists()
         verticalHeading.assertExists()
 

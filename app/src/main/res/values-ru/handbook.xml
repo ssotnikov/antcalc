@@ -21,6 +21,7 @@
         <item quantity="many">%d конструкций</item>
         <item quantity="other">%d конструкции</item>
     </plurals>
+    <string name="handbook_scrollbar">Прокрутка списка антенн</string>
     <string name="handbook_search">Поиск по названию</string>
     <string name="handbook_family">Семейство</string>
     <string name="handbook_band">Диапазон</string>

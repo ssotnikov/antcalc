@@ -178,7 +178,7 @@ private fun AdditionalToolsEntryCard(onClick: () -> Unit) {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     IllustratedToolCard(
         title = R.string.additional_tools,
-        description = stringResource(R.string.bandwidth_additional_tools),
+        description = stringResource(R.string.additional_tools_description),
         tag = "open-additional-tools",
         onClick = onClick,
         colors = if (dark) {

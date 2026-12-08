@@ -1,0 +1,3 @@
+• The antenna list has a draggable vertical scrollbar for quick navigation.
+• Antenna cards display the family name in steel blue.
+• The Additional Tools card now lists all tools in the section.

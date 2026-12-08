@@ -54,7 +54,7 @@ private fun TableScrollbar(scrollState: ScrollState) {
         .draggable(dragState, Orientation.Horizontal, reverseDirection = rtl)
         .testTag("table-horizontal-scrollbar")) {
         val travel = thumbTravel(scrollState, minimumThumb)
-        val progress = scrollState.value.toFloat() / scrollState.maxValue.coerceAtLeast(1)
+        val progress = scrollState.scrollFraction
         val thumbX = travel * if (rtl) 1f - progress else progress
         val thickness = 6.dp.toPx()
         val y = (size.height - thickness) / 2
@@ -66,6 +66,5 @@ private fun TableScrollbar(scrollState: ScrollState) {
 
 private fun thumbTravel(scrollState: ScrollState, minimumThumb: Float): Float {
     val viewport = scrollState.viewportSize.toFloat()
-    val thumb = viewport * (viewport / (viewport + scrollState.maxValue))
-    return (viewport - maxOf(thumb, minimumThumb)).coerceAtLeast(0f)
+    return viewport - scrollState.scrollThumbLength(viewport, minimumThumb)
 }
