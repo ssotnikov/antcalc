@@ -139,11 +139,11 @@ def inspect_apk(apk, project, sdk, *, signed, channel=STORE_CHANNEL):
 def build(args):
     env = os.environ.copy()
     env.update(ANDROID_HOME=str(args.sdk), ANDROID_SDK_ROOT=str(args.sdk),
-               GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx1024m -Dorg.gradle.workers.max=1")
+               GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.workers.max=1")
     wrapper = args.project / ("gradlew.bat" if os.name == "nt" else "gradlew")
     direct = args.channel == DIRECT_CHANNEL
     variant = "GithubDirect" if direct else ""
-    command = [wrapper, "--no-daemon", "--no-build-cache", "--no-configuration-cache",
+    command = [wrapper, "--stacktrace", "--no-daemon", "--no-build-cache", "--no-configuration-cache",
                f"-PdistributionChannel={args.channel}", "-Pkotlin.incremental=false", ":calculator-core:test",
                f":app:test{variant}DebugUnitTest", f":app:assemble{variant}Release", f":app:lint{variant}Release",
                ":app:writeReleaseDependencyInventory", "--console", "plain"]
