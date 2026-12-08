@@ -90,13 +90,20 @@ def reproduce(project, independent, signed, output, sdk, plan, environ):
     (output / "update-manifest.json").write_text(
         json.dumps(update_manifest(project, manifest), indent=2) + "\n", encoding="utf-8")
     (output / "reproducibility.json").write_text(json.dumps(comparison, indent=2) + "\n", encoding="utf-8")
-    notes = [f"# {plan['versionName']}\n", f"Source: `{plan['source_commit']}`\n"]
-    for locale, heading in (("en-US", "English"), ("ru", "Русский")):
-        text = (project / "fastlane/metadata/android" / locale / "changelogs" / f"{plan['versionCode']}.txt").read_text(encoding="utf-8").strip()
-        if not text or len(text) > 500:
-            raise ValueError("Missing or oversized release notes")
-        notes.append(f"## {heading}\n\n{text}\n")
-    (output / "release-notes.md").write_text("\n".join(notes), encoding="utf-8")
+    public_notes = project / "docs" / "distribution" / f"github-direct-{plan['versionName']}-release-notes.md"
+    if public_notes.is_file():
+        public_text = public_notes.read_text(encoding="utf-8")
+        if not public_text.strip():
+            raise ValueError("Empty public release notes")
+        (output / "release-notes.md").write_text(public_text, encoding="utf-8")
+    else:
+        notes = [f"# {plan['versionName']}\n", f"Source: `{plan['source_commit']}`\n"]
+        for locale, heading in (("en-US", "English"), ("ru", "Русский")):
+            text = (project / "fastlane/metadata/android" / locale / "changelogs" / f"{plan['versionCode']}.txt").read_text(encoding="utf-8").strip()
+            if not text or len(text) > 500:
+                raise ValueError("Missing or oversized release notes")
+            notes.append(f"## {heading}\n\n{text}\n")
+        (output / "release-notes.md").write_text("\n".join(notes), encoding="utf-8")
     (output / "SHA256SUMS").write_text(checksums(output), encoding="utf-8")
 
 

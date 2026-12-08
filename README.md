@@ -12,26 +12,29 @@
 
 ## Русский
 
-![Антенный калькулятор — обзор экранов](assets/promo/preview/ru-phone.png)
+![Десять экранов Антенного калькулятора с чередованием темной и светлой темы](assets/promo/preview/ru-phone.png)
 
 Антенный калькулятор помогает подобрать начальные размеры антенны, подстроить её по измеренной резонансной частоте и рассчитать параметры согласования и кабеля. Работает на Android 8.0 и новее.
 
 [Скачать antcalc.apk](https://github.com/ssotnikov/antcalc/releases/latest/download/antcalc.apk) · [История версий](https://github.com/ssotnikov/antcalc/releases)
 
-[Руководство пользователя](userguide/ru.html)
+[Руководство пользователя](userguide/ru.html) · [Веб-справочник антенн](https://antcalc.ssotnikov.pro/handbook/)
 
 ### Возможности
 
 - **Размеры и подстройка.** Рассчитывайте начальную длину штыря и диполя и оценивайте изменение длины по измеренному резонансу.
 - **Калькуляторы антенн.** «Перевёрнутая V», Ground Plane, полно-волновая рамка (Quad и Delta Loop), J-антенна, Slim Jim и каталоги конструкций Яги — Уда, Моксон и HB9CV. Для Моксона доступен расчёт по частоте и диаметру, для HB9CV — по частоте 100–1500 МГц. Общий вид можно вращать пальцем и открывать на весь экран двойным касанием.
-- **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и двойного коаксиального диполя R3UDK.
+- **Справочник антенн.** 342 иллюстрированные карточки с описаниями конструкций, схемами питания, настройкой и источниками. Ищите по названию или синониму, пользуйтесь фильтрами и закладками, открывайте иллюстрации на весь экран. Из карточки можно перейти к доступному расчету.
+- **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и коаксиального диполя R3UDK «Бомж-Диполь» на 145 и 433 МГц. Для R3UDK приведены размеры, порядок сборки и области КСВ на диаграмме Смита.
 - **КСВ и диаграмма Смита.** Пересчитывайте КСВ, отражение и возвратные потери. Изучайте влияние нагрузки на мощность передатчика и перемещайте маркеры на интерактивной диаграмме.
+- **Г-образное согласование.** Подбирайте номиналы компонентов для согласования нагрузки на выбранной частоте. Введите импеданс или перенесите точку из измерения Touchstone S1P, затем посмотрите номиналы и схему каждого решения.
+- **Конвертер величин.** Пересчитывайте частоту и длину волны, метры и футы, мощность, усиление, затухание кабеля, уровни сигнала и калибр AWG. Копируйте результаты вместе с единицами.
 - **Масштабирование Яги — Уда.** Переносите геометрию на новую частоту, оценивайте длины при смене диаметра и сохраняйте расчёт в проект.
 - **Фидер.** Рассчитывайте электрическую длину, задержку и затухание кабеля по встроенному каталогу или своим данным.
 - **Измерения VNA.** Импортируйте и сравнивайте две трассы Touchstone S1P. Просматривайте КСВ, импеданс и диаграмму Смита, определяйте рабочую полосу по порогу КСВ.
 - **Проекты и журналы подстройки.** Храните расчеты, замеры, трассы и фото с комментариями. Сравнивайте записи, переносите проекты в JSON и экспортируйте фото в ZIP. [Демо-проект](examples/demo-dipole-journal-145mhz-ru.json) · [S1P до подстройки](examples/demo-dipole-145mhz-before.s1p) · [S1P после подстройки](examples/demo-dipole-145mhz-after.s1p).
 
-Расчеты, формулы и схемы доступны офлайн. В настройках можно выбрать русский или английский язык, светлую, тёмную или системную тему. В версии GitHub Direct обновления доступны из меню приложения.
+- Расчеты, формулы, схемы и справочник в приложении доступны офлайн. В настройках можно выбрать русский или английский язык, светлую, темную или системную тему. В версии GitHub Direct проверка и установка обновлений доступны из меню приложения.
 
 - **Баночная антенна (Cantenna).** Подбор диаметра круглого волновода, проверка допусков, сравнение заготовок, три опубликованные конструкции и развёртка раструба. Ведомость сохраняется в проект, а трассы S1P сравниваются по общему порогу КСВ.
 - **Halo CB.** Начальные размеры круглой и квадратной антенн на 27 МГц, схемы питания, справка по Squalo CSQ‑11 и сохранение расчёта в проект.
@@ -177,26 +180,29 @@
 
 ## English
 
-![AntCalc app screens at a glance](assets/promo/preview/en-phone.png)
+![Ten Antenna Calculator screens in alternating dark and light themes](assets/promo/preview/en-phone.png)
 
 Antenna Calculator helps you estimate antenna dimensions, adjust an antenna using its measured resonant frequency, and calculate matching and cable parameters. It runs on Android 8.0 or later.
 
 [Download antcalc.apk](https://github.com/ssotnikov/antcalc/releases/latest/download/antcalc.apk) · [Release history](https://github.com/ssotnikov/antcalc/releases)
 
-[User Guide](userguide/en.html)
+[User Guide](userguide/en.html) · [Web antenna handbook](https://antcalc.ssotnikov.pro/en/handbook/)
 
 ### Features
 
 - **Antenna sizing and tuning.** Estimate monopole and dipole lengths and work out how much to adjust an antenna using its measured resonance.
 - **Antenna calculators.** Inverted-V dipole, ground plane, full-wave loop (Quad and Delta Loop), J-pole, Slim Jim, and Yagi–Uda, Moxon and HB9CV design catalogs. Calculate Moxon dimensions by frequency and conductor diameter, and HB9CV dimensions from 100 to 1500 MHz. Drag to rotate the antenna model and double-tap to view it full-screen.
-- **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK double coaxial dipole.
+- **Antenna handbook.** Browse 342 illustrated entries with construction details, feed diagrams, tuning notes and sources. Search by name or alias, use filters and bookmarks, and open illustrations full-screen. Open a calculator directly from the entry where one is available.
+- **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK coaxial dipole for 145 and 433 MHz. The R3UDK guide includes dimensions, assembly steps and SWR regions on the Smith chart.
 - **SWR and Smith chart.** Convert between SWR, reflection and return loss. Explore how the load affects transmitter power and drag markers on the interactive chart.
+- **L-network matching.** Find inductor and capacitor values for matching a load at a chosen frequency. Enter the impedance or transfer a point from a Touchstone S1P measurement, then view the component values and circuit for each solution.
+- **Unit converter.** Convert frequency and wavelength, metres and feet, power, gain, cable attenuation, signal levels and AWG wire gauges. Copy results with their units.
 - **Yagi–Uda scaling.** Move a design to a new frequency, estimate element lengths for new tubing diameters and save the calculation to a project.
 - **Feedlines.** Calculate cable electrical length, delay and attenuation using the built-in cable catalog or your own data.
 - **VNA measurements.** Import and compare two Touchstone S1P traces. View SWR, impedance and Smith chart plots, and find the bandwidth for a given SWR threshold.
 - **Projects and tuning journals.** Keep calculations, measurements, traces and annotated photos. Compare entries, transfer projects as JSON, and export photos as ZIP. [Demo project](examples/demo-dipole-journal-145mhz-en.json) · [Before tuning (S1P)](examples/demo-dipole-145mhz-before.s1p) · [After tuning (S1P)](examples/demo-dipole-145mhz-after.s1p).
 
-Calculations, formulas and diagrams are available offline. Choose English or Russian and a light, dark or system theme in Settings. The GitHub Direct build can check for updates from the app menu.
+- Calculations, formulas, diagrams and the in-app handbook are available offline. Choose English or Russian and a light, dark or system theme in Settings. GitHub Direct can check for and install updates from the app menu.
 
 - **Cantenna.** Find a circular waveguide diameter, check tolerances, compare cans, explore three published designs and develop a conical flare. Save the dimensions to a project and compare S1P traces at a shared SWR threshold.
 - **Halo CB.** Estimate round and square 27 MHz antenna dimensions, view feed diagrams and the Squalo CSQ‑11 reference, and save calculations to a project.
