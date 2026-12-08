@@ -11,6 +11,7 @@
   --accent: #086861;
   --matte: #deefeb;
 }
+:root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #101e29;
@@ -43,6 +44,8 @@ header { border-bottom: var(--header-border) solid var(--line); background: var(
 .bar { min-height: var(--header-min-height); display: flex; justify-content: space-between; align-items: center; }
 .bar > a { color: var(--text); font-weight: 750; text-decoration: none; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.card-variants { margin-block-start: .65rem; }
+.card-variants [aria-current="page"] { color: var(--accent); background: var(--matte); }
 main { padding-block: var(--main-top-padding) 56px; }
 h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.7rem); line-height: 1.15; }
 h2 { font-size: 1.2rem; }
@@ -56,7 +59,7 @@ p, h2, h3 { margin: 0; overflow-wrap: anywhere; }
 .catalog-sidebar li + li { margin-top: .35em; }
 #catalog-controls { display: grid; gap: 6px; margin-top: 16px; }
 #open-bookmarks { justify-self: start; margin-bottom: 8px; }
-#open-bookmarks[aria-pressed="true"], [data-compact-bookmark][aria-pressed="true"] { color: var(--accent); background: var(--matte); }
+[data-compact-bookmark][aria-pressed="true"] { color: var(--accent); background: var(--matte); }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .filter { min-width: 0; }
 .filter-control { display: flex; gap: 4px; margin-top: 4px; }
@@ -82,8 +85,13 @@ article section { margin-block: 14px; padding: 16px; border: 1px solid var(--lin
 article section :is(h2, p) + :is(h2, p) { margin-top: .55em; }
 .source-links { list-style: none; padding-inline-start: 0; margin-block: .6em 0; }
 .source-links li + li { margin-block-start: .35em; }
+.handbook-table { overflow-x: auto; margin-block-start: .6rem; }
+.handbook-table table { width: 100%; border-collapse: collapse; }
+.handbook-table :is(th, td) { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: start; }
 .scheme { max-width: 480px; color: var(--accent); margin: 12px auto; }
 .scheme svg { display: block; width: 100%; height: auto; }
+.vee-star .scheme { max-width: 290px; }
+.vee-star [data-vee-pair][aria-pressed="true"] { color: var(--accent); background: var(--matte); }
 dialog { max-width: min(100% - 24px, 1000px); max-height: 94vh; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
 dialog::backdrop { background: #000a; }
 #image-viewer { width: min(1000px, calc(100% - 24px)); }
@@ -135,6 +143,9 @@ dialog::backdrop { background: #000a; }
 .language-switch a[aria-current="page"] { color: #0e2926; background: #a0e2d5; }
 .header-controls { display: flex; flex: none; align-items: center; gap: .4rem; }
 .header-controls #theme { display: grid; place-items: center; inline-size: 40px; min-block-size: 44px; padding: 0; }
+@media (max-width: 540px) {
+  .header-controls #theme { font-size: 1.75rem; line-height: 1; }
+}
 @media (max-width: 360px) {
   .bar { gap: .45rem; }
   .bar .brand { gap: .4rem; font-size: .9rem; }
@@ -205,7 +216,23 @@ body > header {
   color: var(--steel);
   pointer-events: none;
 }
-.catalog-search #catalog-query { padding-inline-start: 2.2rem; }
+.catalog-search #catalog-query {
+  min-block-size: 44px;
+  padding-inline: 2.2rem 3rem;
+}
+#catalog-query::-webkit-search-cancel-button { display: none; }
+#clear-catalog-query {
+  position: absolute;
+  inset-inline-end: 1px;
+  inset-block: 0;
+  inline-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--steel);
+  font-size: 1.4rem;
+  line-height: 1;
+}
 
 .action-icon { display: inline-flex; align-items: center; gap: .45rem; }
 .action-icon svg { flex: none; width: 20px; height: 20px; }
@@ -305,24 +332,33 @@ html { scrollbar-gutter: stable; }
 }
 
 :root {
-  --bookmark-surface: #faf4df;
-  --bookmark-surface-hover: #f7edcf;
-  --bookmark-surface-selected: #f5eac6;
+  --bookmark-bg: #e1efed;
+  --bookmark-hover: #d3e8e4;
+  --bookmark-active: #c8e3de;
+  --bookmark-border: #a8c9c4;
+  --bookmark-text: #086861;
 }
 :root[data-theme="dark"] {
-  --bookmark-surface: #322c20;
-  --bookmark-surface-hover: #3a3223;
-  --bookmark-surface-selected: #403624;
+  --bookmark-bg: #25424d;
+  --bookmark-hover: #2e505b;
+  --bookmark-active: #365b65;
+  --bookmark-border: #54717c;
+  --bookmark-text: #b7e5df;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bookmark-surface: #322c20;
-    --bookmark-surface-hover: #3a3223;
-    --bookmark-surface-selected: #403624;
+    --bookmark-bg: #25424d;
+    --bookmark-hover: #2e505b;
+    --bookmark-active: #365b65;
+    --bookmark-border: #54717c;
+    --bookmark-text: #b7e5df;
   }
 }
-#open-bookmarks, button[data-bookmark]:not([data-compact-bookmark]) { background: var(--bookmark-surface); }
-#open-bookmarks[aria-pressed="true"], button[data-bookmark]:not([data-compact-bookmark])[aria-pressed="true"] { background: var(--bookmark-surface-selected); }
+:is(#open-bookmarks, button[data-bookmark]:not([data-compact-bookmark])) {
+  background: var(--bookmark-bg);
+  border-color: var(--bookmark-border);
+  color: var(--bookmark-text);
+}
 
 @media (max-width: 540px), (pointer: coarse) and (max-width: 820px) {
   .entry { align-items: flex-start; }
@@ -336,8 +372,10 @@ html { -webkit-tap-highlight-color: transparent; }
   .entry:hover { background: var(--matte); }
   .language-switch a:not([aria-current]):hover { background: var(--matte); }
   .filter-picker .filter-reset:hover { background: transparent; color: color-mix(in srgb, var(--steel) 65%, var(--text)); }
-  #open-bookmarks:hover, button[data-bookmark]:not([data-compact-bookmark]):hover { background: var(--bookmark-surface-hover); }
+  #clear-catalog-query:hover { background: transparent; color: var(--text); }
+  :is(#open-bookmarks, button[data-bookmark]:not([data-compact-bookmark])):hover { background: var(--bookmark-hover); }
 }
+:is(#open-bookmarks, button[data-bookmark]:not([data-compact-bookmark])):active { background: var(--bookmark-active); }
 
 .entry [data-compact-bookmark] { border: 0; background: transparent; }
 .catalog-credit {

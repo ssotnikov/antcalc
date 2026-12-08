@@ -24,8 +24,6 @@ if (footer && typeof ResizeObserver === "function") {
     reserveFooterSpace();
     new ResizeObserver(reserveFooterSpace).observe(footer, {box: "border-box"});
 }
-const theme = readStorage("antcalc-handbook-theme", null);
-if (["light", "dark"].includes(theme)) root.dataset.theme = theme;
 themeButton.hidden = false;
 themeButton.addEventListener("click", () => {
     const active = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -34,6 +32,22 @@ themeButton.addEventListener("click", () => {
 });
 
 const bookmarkKey = "antcalc-handbook-bookmarks";
+for (const selector of document.querySelectorAll("[data-vee-star]")) {
+    const buttons = [...selector.querySelectorAll("[data-vee-pair]")];
+    const diagrams = selector.querySelectorAll("[data-vee-diagram]");
+    const statuses = selector.querySelectorAll("[data-vee-status]");
+    buttons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+            buttons.forEach((choice, current) => {
+                const active = current === index;
+                choice.setAttribute("aria-pressed", String(active));
+                diagrams[current].hidden = !active;
+                statuses[current].hidden = !active;
+            });
+        });
+    });
+    selector.querySelector("[data-vee-controls]").hidden = false;
+}
 const bookmarkButtons = [...document.querySelectorAll("[data-bookmark]")];
 function loadBookmarks(fallback = []) {
     const stored = readStorage(bookmarkKey, fallback);
@@ -120,6 +134,7 @@ let renderCatalog;
 if (catalog) {
     const controls = catalog.querySelector("#catalog-controls");
     const query = controls.elements.namedItem("q");
+    const clearQuery = controls.querySelector("#clear-catalog-query");
     const filters = ["family", "band", "use"].map(key => controls.elements.namedItem(key));
     const dropdowns = enhanceCatalogFilters(filters);
     const filterToggle = controls.querySelector(".filter-toggle");
@@ -157,14 +172,29 @@ if (catalog) {
     }
 
     renderCatalog = function () {
+        clearQuery.hidden = query.value === "";
         const terms = normalizeSearch(query.value).split(/\s+/).filter(Boolean);
+        const preferred = new Map();
+        const matchesEntry = entry => {
+            const data = entry.node.dataset;
+            return (!onlyBookmarks || bookmarks.has(data.variantGroup || data.entry))
+                && terms.every(term => entry.search.includes(term))
+                && filters.every(filter => !filter.value || data[filter.name].split(" ").includes(filter.value));
+        };
+        for (const {entries} of groups) {
+            for (const entry of entries) {
+                const {variantGroup, entry: id} = entry.node.dataset;
+                if (variantGroup && matchesEntry(entry) && (id === variantGroup || !preferred.has(variantGroup))) {
+                    preferred.set(variantGroup, entry);
+                }
+            }
+        }
         let visible = 0;
         for (const group of groups) {
             let familyCount = 0;
             for (const entry of group.entries) {
-                const matches = (!onlyBookmarks || bookmarks.has(entry.node.dataset.entry))
-                    && terms.every(term => entry.search.includes(term))
-                    && filters.every(filter => !filter.value || entry.node.dataset[filter.name].split(" ").includes(filter.value));
+                const {variantGroup} = entry.node.dataset;
+                const matches = variantGroup ? preferred.get(variantGroup) === entry : matchesEntry(entry);
                 entry.node.hidden = !matches;
                 if (matches) familyCount++;
             }
@@ -216,6 +246,14 @@ if (catalog) {
 
     controls.addEventListener("submit", event => event.preventDefault());
     query.addEventListener("input", applyFilters);
+    clearQuery.addEventListener("pointerdown", event => {
+        if (document.activeElement === query) event.preventDefault();
+    });
+    clearQuery.addEventListener("click", () => {
+        query.value = "";
+        query.focus({preventScroll: true});
+        applyFilters();
+    });
     for (const filter of filters) {
         filter.addEventListener("change", applyFilters);
         controls.querySelector(`[data-clear="${filter.name}"]`).addEventListener("click", () => {
@@ -260,14 +298,12 @@ addEventListener("storage", event => {
 
 const viewer = document.querySelector("#image-viewer");
 if (viewer && typeof viewer.showModal === "function") {
-    const image = viewer.querySelector("img");
-    const imageLabel = viewer.getAttribute("aria-label");
     const viewport = viewer.querySelector(".zoom");
     const zoomOut = viewer.querySelector('[data-zoom="-0.5"]');
     const zoomIn = viewer.querySelector('[data-zoom="0.5"]');
     const minZoom = 1;
     const maxZoom = 3;
-    let subject = image;
+    let subject;
     let zoom = minZoom;
     let drag = null;
 
@@ -293,11 +329,14 @@ if (viewer && typeof viewer.showModal === "function") {
         viewport.scrollTo(0, 0);
     }
 
-    document.querySelector("[data-view-image]").addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openViewer(image, imageLabel, false);
-    });
+    for (const link of document.querySelectorAll("[data-view-image]")) {
+        link.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const image = link.querySelector("img").cloneNode(true);
+            openViewer(image, image.alt, false);
+        });
+    }
     for (const button of document.querySelectorAll("[data-view-scheme]")) {
         button.addEventListener("click", () => {
             const diagram = button.querySelector("svg").cloneNode(true);
