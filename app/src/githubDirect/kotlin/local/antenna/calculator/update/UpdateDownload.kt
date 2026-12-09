@@ -35,7 +35,6 @@ internal class UpdateDownloadException(val reason: UpdateDownloadError, cause: I
     IOException(cause)
 
 private val SHA256 = Regex("[a-f0-9]{64}")
-private const val MAX_SIZE = 64L * 1024 * 1024
 
 internal fun copyVerifiedApk(
     input: InputStream,
@@ -43,7 +42,7 @@ internal fun copyVerifiedApk(
     release: UpdateRelease,
     progress: (Long) -> Unit,
 ) {
-    if (release.size !in 1..MAX_SIZE || !SHA256.matches(release.sha256)) throw InvalidUpdateApk()
+    if (release.size !in 1..MAX_APK_BYTES || !SHA256.matches(release.sha256)) throw InvalidUpdateApk()
     val digest = MessageDigest.getInstance("SHA-256")
     val buffer = ByteArray(64 * 1024)
     var bytes = 0L

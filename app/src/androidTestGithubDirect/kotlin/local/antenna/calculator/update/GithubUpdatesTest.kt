@@ -93,6 +93,22 @@ class GithubUpdatesTest {
         assertNull(UpdateRelease.parse(first.json().put("schemaVersion", 2)))
     }
 
+    @Test fun discoversThePublishedApkSizeAndRejectsAnApkAbove250MiB() {
+        val publishedSize = newest.copy(size = 132_019_675)
+        val atLimit = newest.copy(size = 250L * 1024 * 1024)
+        val aboveLimit = newest.copy(size = atLimit.size + 1)
+        for (release in listOf(publishedSize, atLimit)) {
+            val source = catalog { url, _ ->
+                if (url.endsWith("page=1")) page(listing(release)) else manifest(release)
+            }
+            assertEquals(release, source.fetch(null).release)
+            assertEquals(release, source.fetchLatest().release)
+        }
+        val listingOnly = catalog { _, _ -> page(listing(aboveLimit)) }
+        assertNull(listingOnly.fetch(null).release)
+        assertNull(UpdateRelease.parse(aboveLimit.json()))
+    }
+
     @Test fun olderManifestUsesLocalizedGithubNotesWithoutBindingThemToTheApk() {
         val body = "## Что изменилось\r\n\r\n- Зазор над навигацией\r\n\r\n## What's changed\r\n\r\n- Navigation spacing"
         val listing = listing(first).put("body", body)

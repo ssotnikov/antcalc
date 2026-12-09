@@ -31,6 +31,20 @@ class UpdateDownloadTest {
         }
     }
 
+    @Test fun apkSizeLimitIsCheckedBeforeReadingTheStream() {
+        val input = object : InputStream() {
+            override fun read(): Int = throw IOException("Stream was opened")
+        }
+        val limit = 250L * 1024 * 1024
+        val error = assertThrows(IOException::class.java) {
+            copyVerifiedApk(input, ByteArrayOutputStream(), update.copy(size = limit)) {}
+        }
+        assertEquals("Stream was opened", error.message)
+        assertThrows(InvalidUpdateApk::class.java) {
+            copyVerifiedApk(input, ByteArrayOutputStream(), update.copy(size = limit + 1)) {}
+        }
+    }
+
     @Test fun assetRedirectsStayOnGitHubOverHttps() {
         val from = URI(update.apkUrl)
         val expected = "https://release-assets.githubusercontent.com/path?token=value"
