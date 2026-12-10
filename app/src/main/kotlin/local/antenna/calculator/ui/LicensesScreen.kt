@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import local.antenna.calculator.BuildConfig
 import local.antenna.calculator.R
 import local.antenna.calculator.core.TrapDipole.Profile
 import local.antenna.calculator.nec.OpenNec
@@ -225,6 +226,7 @@ internal fun LicensesScreen() {
     ) {
         LicenseHelpText(R.string.licenses_mit)
         OpenNecLicense()
+        if (BuildConfig.RUSTORE_BUILD) RuStoreLicense()
         LicenseHelpText(R.string.licenses_intro)
         publicationCredits.forEach { PublicationCreditCard(it, showGlobe = false) }
         MoxonSource.entries.groupBy { it.author }.forEach { (author, sources) ->
@@ -269,6 +271,21 @@ internal fun LicensesScreen() {
         LicenseHelpText(R.string.trap_rights)
         TrapPublicationLinks(showGlobe = false)
         LicenseHelpText(R.string.licenses_rights)
+    }
+}
+
+@Composable
+private fun RuStoreLicense() {
+    val context = LocalContext.current
+    val license = remember(context) {
+        context.assets.open("rustore-license.txt").bufferedReader().use { it.readText() }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("RuStore In-app Updates SDK", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        WebLinkButton(onClick = { openSourceWithFeedback(context, RUSTORE_SDK_LICENSE) }, showGlobe = false) {
+            Text("RuStore SDK · MIT")
+        }
+        LicenseLinkedText(license, style = MaterialTheme.typography.bodySmall, showGlobe = false)
     }
 }
 

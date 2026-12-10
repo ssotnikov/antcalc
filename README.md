@@ -43,6 +43,7 @@
 
 ### Лицензии
 
+- **RuStore In-app Updates SDK 10.5.2, RuStore, MIT.** Используется в редакции RuStore для проверки, скачивания и установки обновлений. [Документация SDK](https://www.rustore.ru/help/sdk/updates/kotlin-java/10-5-2) · [Уведомление и лицензия](app/src/rustore/assets/rustore-license.txt)
 - **OpenNEC 2.5.1, Мори Марковиц (Maury Markowitz), MIT.** Реализация NEC-2 для электромагнитного моделирования антенн. Приложение использует встроенное ядро на экране «Масштабирование Яги — Уда» для офлайн-расчета входного импеданса, КСВ, усиления, отношения вперед/назад (F/B) и диаграммы направленности. При подборе длин элементов приложение сравнивает максимальный КСВ на частотной сетке в заданной полосе. [Репозиторий OpenNEC](https://github.com/maurymarkowitz/OpenNEC) · [Исходники версии 2.5.1](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.1) · [Уведомление и лицензия](THIRD_PARTY_NOTICES.md#opennec)
 
 [LICENSE.md](LICENSE.md) · Код приложения распространяется по лицензии MIT.
@@ -211,6 +212,7 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 
 ### Licenses
 
+- **RuStore In-app Updates SDK 10.5.2, RuStore, MIT.** The RuStore edition uses it to check, download, and install updates. [SDK documentation](https://www.rustore.ru/help/sdk/updates/kotlin-java/10-5-2) · [Notice and license](app/src/rustore/assets/rustore-license.txt)
 - **OpenNEC 2.5.1, Maury Markowitz, MIT.** A NEC-2 implementation for electromagnetic antenna simulation. The application uses the embedded engine on the Yagi–Uda scaling screen to calculate input impedance, SWR, gain, front-to-back ratio (F/B) and radiation patterns offline. When optimizing element lengths, the app compares the worst SWR across sampled frequencies in the selected band. [OpenNEC repository](https://github.com/maurymarkowitz/OpenNEC) · [Version 2.5.1 source](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.1) · [Notice and license](THIRD_PARTY_NOTICES.md#opennec)
 
 [LICENSE.md](LICENSE.md) · The app’s source code is licensed under the MIT License.

@@ -24,7 +24,7 @@ The engine source is included in the repository and builds without downloading n
 | --- | --- | --- |
 | Локальная установка / Local testing | `./build.ps1` → `artifacts/antcalc.apk` и / and `apk-metadata.json` | JVM, lint, debug signature. Android UI tests with `-ConnectedTests`. |
 | Выпуск в GitHub / GitHub release | `gh workflow run release.yml` с / with `mode=prepare`, затем / then `mode=publish` → подписанный APK и материалы выпуска / signed APK and release evidence | CI для того же SHA, подпись, версия, контрольные суммы и отчёт независимой пересборки / CI for the same SHA, signature, version, hashes and independent rebuild report. |
-| Поставка в магазины / Store delivery | RuStore — вручную через VK Console с магазинным APK. F-Droid использует исходники и подписанный магазинный APK. / Upload the store APK manually in VK Console for RuStore. F-Droid uses source and a signed store APK. | Проверить подпись и канал APK. Для F-Droid отдельно подтвердить воспроизводимость. / Verify the APK signature and channel. Confirm reproducibility for F-Droid separately. |
+| Поставка в магазины / Store delivery | RuStore — отдельный APK канала `rustore` для ручной загрузки. F-Droid использует исходники и APK канала `store`. / Upload the separate `rustore` APK manually. F-Droid uses source and the `store` APK. | Проверить подпись и канал APK. Для F-Droid отдельно подтвердить воспроизводимость. / Verify the APK signature and channel. Confirm reproducibility for F-Droid separately. |
 
 Для выпуска, опубликованного из локальной production-сборки, фиксируйте
 контрольную сумму, подпись и SHA исходников. Воспроизводимость указывайте
@@ -323,15 +323,41 @@ F-Droid maintainers control recipe acceptance, builds and catalog publication.
 
 ## Ручная публикация в RuStore / Manual RuStore publication
 
-Подготовьте отдельный магазинный APK через стандартный маршрут сборки и подписи.
-Сверьте подпись, версию и SHA-256, загрузите файл в VK Console, отправьте его на
-модерацию и опубликуйте вручную после одобрения. Для ручной поставки
-используйте магазинный APK без GitHub-обновлений.
+Подготовьте оба подписанных APK из одного чистого коммита, используя общие
+`versionName` и `versionCode` из `app/build.gradle.kts`. В режиме `prepare`
+workflow выпуска сохраняет APK RuStore и его манифест в подпапке `rustore/`
+проверенного комплекта. Для локальной подготовки используйте те же каналы
+сборки и подписи. Проверка пары обязательна перед ручной загрузкой APK RuStore.
 
-Build and sign the separate store APK using the default distribution channel.
-Verify the signature, version and SHA-256. Upload it in VK Console, submit it
-for review, and publish it manually after approval. Use the store APK without
-GitHub updates for this handoff.
+Prepare both signed APKs from a single clean commit with the shared
+`versionName` and `versionCode` in `app/build.gradle.kts`. The release workflow
+in `prepare` mode places the RuStore APK and its manifest in the verified
+bundle's `rustore/` subdirectory. Use the same build and signing channels for
+local preparation. Verify the pair before uploading the RuStore APK.
+
+```powershell
+python scripts/build_release.py build --channel rustore --output artifacts/unsigned-rustore
+.\scripts\sign_release.ps1 -Channel rustore -UnsignedApk artifacts\unsigned-rustore\antcalc.apk -OutputDirectory "android/releases/$version/rustore"
+python scripts/build_release.py verify-pair --direct-folder "android/releases/$version" --rustore-folder "android/releases/$version/rustore"
+```
+
+Для локальной пары переменная `$version` содержит общий `versionName`, а
+прямой APK и его манифест лежат в `android/releases/$version/`. В RuStore
+загружайте только `rustore/antcalc.apk` с проверенным SHA-256. Указывайте отдельно
+этапы модерации и доступности каждого канала. При повторе продолжайте доставку
+с тем же файлом и хешем.
+
+For a local pair, set `$version` to the shared `versionName` and place the
+direct APK and its manifest in `android/releases/$version/`. Upload
+`rustore/antcalc.apk` with its verified SHA-256 to RuStore. Track approval and
+availability for each channel separately. Reuse the same file and hash when resuming.
+
+Для локальной приемки пары с предварительным SemVer используйте
+`--allow-prerelease` в командах сборки и проверки и `-AllowPrerelease` в
+скрипте подписи. Публичный workflow проверяет стабильный SemVer.
+For local verification of a prerelease pair, add `--allow-prerelease` to build
+and verification commands and `-AllowPrerelease` to the signing script. The
+public workflow validates stable SemVer.
 
 ## Unsigned release
 
@@ -355,20 +381,22 @@ code shrinking and embedded VCS metadata. Version literals are in `app/build.gra
 
 ## Каналы APK / APK distribution channels
 
-По умолчанию Gradle и скрипты выпуска собирают магазинный APK. F-Droid и
-RuStore используют этот вариант. Теги `v<versionName>` относятся к F-Droid. Прямой вариант
+По умолчанию Gradle и скрипты выпуска собирают магазинный APK для F-Droid.
+Теги `v<versionName>` относятся к F-Droid. Прямой вариант
 включается через `-PdistributionChannel=github-direct`. Его теги
 `github-direct-v<versionName>` находятся вне фильтра F-Droid.
 
-The default Gradle and release-script route builds the store APK. F-Droid
-and RuStore use the store APK. F-Droid uses `v<versionName>` tags. The direct variant uses
+The default Gradle and release-script route builds the store APK for F-Droid.
+F-Droid uses `v<versionName>` tags. The direct variant uses
 `-PdistributionChannel=github-direct` and `github-direct-v<versionName>` tags.
 
-Обычный CI проверяет оба варианта и выгружает два неподписанных артефакта.
-Прямой APK находится в артефакте с префиксом `github-direct-unsigned-`.
+Только `-PdistributionChannel=rustore` подключает AppUpdate 10.5.2 и официальный
+HTTPS Maven RuStore для группы `ru.rustore.sdk`. Обычный CI проверяет все три
+варианта и сохраняет раздельные APK и реестры зависимостей.
 
-CI checks both variants and uploads separate unsigned artifacts. The
-GitHub Direct artifact has the `github-direct-unsigned-` prefix.
+Only `-PdistributionChannel=rustore` enables AppUpdate 10.5.2 and the official
+RuStore HTTPS Maven repository for the `ru.rustore.sdk` group. CI checks all
+three variants and uploads separate unsigned APKs and dependency inventories.
 
 Для разрешённой некоммерческой сборки AntCalc с двумя профилями DG7YBN
 можно указать локальный каталог материалов в `ANTCALC_DG7YBN_DIR`.

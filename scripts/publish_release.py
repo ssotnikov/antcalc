@@ -77,6 +77,10 @@ def verify_bundle(project, folder, plan, sdk, environ):
     origin = dict(repository=prepare.REPOSITORY, workflow_sha=plan["prepared_workflow_sha"],
                   run_id=plan["prepared_run_id"], run_attempt=plan["prepared_run_attempt"])
     manifest = reproduction.verify_signed(project, folder, expected, origin, sdk)
+    if (project / "app/src/rustore/AndroidManifest.xml").is_file():
+        pair = release.verify_pair(project, sdk, folder, folder / "rustore")
+        if pair[release.RUSTORE_CHANNEL].get("ci") != origin:
+            raise ValueError("RuStore APK belongs to another preparation run")
     update = json.loads((folder / "update-manifest.json").read_text(encoding="utf-8"))
     if update != reproduction.update_manifest(project, manifest):
         raise ValueError("Update metadata differs from the verified GitHub Direct APK or release notes")

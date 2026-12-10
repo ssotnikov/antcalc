@@ -237,11 +237,12 @@ class RuStoreDeliveryTest(unittest.TestCase):
         (folder / "release-manifest.json").write_text("{}")
         (folder / "listing.json").write_text(json.dumps(self.payload))
         data = dict(self.manifest, verification_ci=prepare.context(self.env), state="verified",
+                    channel=release.RUSTORE_CHANNEL,
                     signature_verification="passed", certificate_sha256=release.signing_policy(release.ROOT)["certificate_sha256"],
                     manifest_sha256=release.sha256(folder / "release-manifest.json"), listing_sha256=release.sha256(folder / "listing.json"))
         with patch.object(release, "version", return_value=("0.15.0", 17)):
             cases = ((None, None), ("certificate_sha256", "0" * 64), ("versionName", "0.16.0"),
-                     ("sha256", "0" * 64), ("channel", release.DIRECT_CHANNEL))
+                     ("sha256", "0" * 64), ("channel", release.DIRECT_CHANNEL), ("channel", release.STORE_CHANNEL))
             for key, value in cases:
                 record = dict(data) if key is None else dict(data, **{key: value})
                 (folder / "verified-input.json").write_text(json.dumps(record))

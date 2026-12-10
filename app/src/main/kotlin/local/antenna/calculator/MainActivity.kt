@@ -25,6 +25,7 @@ import local.antenna.calculator.journal.JournalViewModel
 import local.antenna.calculator.measurements.MeasurementViewModel
 import local.antenna.calculator.state.*
 import local.antenna.calculator.ui.CalculatorApp
+import local.antenna.calculator.update.LocalPrepareForUpdate
 
 class MainActivity : ComponentActivity() {
     private lateinit var calculator: CalculatorViewModel
@@ -63,6 +64,9 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(
                 LocalActivity provides this@MainActivity,
                 LocalActivityResultRegistryOwner provides this@MainActivity,
+                LocalPrepareForUpdate provides {
+                    !journal.state.value.busy && calculator.persistBeforeUpdate() && !journal.state.value.busy
+                },
             ) {
                 CalculatorApp(state, calculator::onEvent, journal, measurements) { calculator.state.value }
             }

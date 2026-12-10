@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rustore_update_ready">Обновление готово</string>
+    <string name="rustore_update_restart">После установки Антенный калькулятор перезапустится.</string>
+    <string name="rustore_update_install">Установить</string>
+    <string name="rustore_update_later">Позже</string>
+    <string name="rustore_update_failed">Обновление не удалось продолжить. Повторите попытку позже.</string>
+</resources>

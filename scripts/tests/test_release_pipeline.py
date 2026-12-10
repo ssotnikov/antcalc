@@ -69,7 +69,8 @@ class ReleasePipelineTest(unittest.TestCase):
 
     def inspect(self, xml, permissions="", channel=release.STORE_CHANNEL):
         apk = self.root / "test.apk"
-        apk.write_bytes(b"fixture only")
+        with release.zipfile.ZipFile(apk, "w") as archive:
+            archive.writestr("classes.dex", b"no store SDK")
         badging = "package: name='local.antenna.calculator' versionCode='16' versionName='0.14.0'\nsdkVersion:'26'\n" + permissions
         with patch.object(release, "sdk_tools", return_value=(Path("java"), Path("aapt"), Path("apksigner.jar"))), patch.object(release, "run", side_effect=[badging, xml]):
             return release.inspect_apk(apk, self.root, self.root, signed=False, channel=channel)

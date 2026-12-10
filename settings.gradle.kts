@@ -11,6 +11,16 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        if (providers.gradleProperty("distributionChannel").orNull == "rustore") {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        url = uri("https://nexus-external.rustore.ru/repository/maven-rustore-exposed")
+                    }
+                }
+                filter { includeGroup("ru.rustore.sdk") }
+            }
+        }
     }
 }
 

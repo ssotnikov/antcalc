@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rustore_update_ready">Update ready</string>
+    <string name="rustore_update_restart">AntCalc will restart after the update.</string>
+    <string name="rustore_update_install">Install</string>
+    <string name="rustore_update_later">Later</string>
+    <string name="rustore_update_failed">Couldn’t continue the update. Try again later.</string>
+</resources>

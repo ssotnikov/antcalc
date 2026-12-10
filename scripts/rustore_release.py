@@ -9,7 +9,6 @@ import shutil
 import sys
 
 import build_release as release
-import fdroid_status
 import prepare_release as prepare
 import rustore_api as api
 from validate_store_metadata import validate as validate_metadata
@@ -38,19 +37,25 @@ def listing(project, code):
     return dict(payload, publishType="MANUAL", partialValue=100)
 
 
-def verify_input(project, folder, version, expected_hash, environ):
+def verify_input(project, folder, version, expected_hash, environ, direct_folder, rustore_folder):
     identity = prepare.context(environ)
     if environ.get("RUSTORE_API_PRIVATE_KEY_BASE64") or environ.get("RUSTORE_KEY_ID"):
         raise ValueError("Public release verification must run before RuStore secrets are exposed")
     if not re.fullmatch(r"[a-f0-9]{64}", expected_hash):
         raise ValueError("Expected signed APK SHA-256 is required")
-    folder.mkdir(parents=True, exist_ok=False)
-    verified = fdroid_status.verify_public_release(project, version, Path(environ["ANDROID_HOME"]), folder)
-    if verified["sha256"] != expected_hash:
-        raise ValueError("Public release differs from the explicitly selected APK hash")
+    verified = release.verify_pair(project, Path(environ["ANDROID_HOME"]),
+                                   direct_folder, rustore_folder)[release.RUSTORE_CHANNEL]
+    if (verified["sha256"], verified["versionName"]) != (expected_hash, version):
+        raise ValueError("Verified RuStore APK differs from the explicitly selected version or hash")
     validate_metadata(project, verified["versionCode"])
+    folder.mkdir(parents=True, exist_ok=False)
+    for name in ("antcalc.apk", "release-manifest.json"):
+        shutil.copyfile(rustore_folder / name, folder / name)
+    if release.sha256(folder / "antcalc.apk") != expected_hash:
+        raise ValueError("RuStore APK changed while copying the verified candidate")
     write_json(folder / "listing.json", listing(project, verified["versionCode"]))
-    verified.update(verification_ci=identity, manifest_sha256=release.sha256(folder / "release-manifest.json"),
+    verified.update(state="verified", verification_ci=identity,
+                    manifest_sha256=release.sha256(folder / "release-manifest.json"),
                     listing_sha256=release.sha256(folder / "listing.json"))
     write_json(folder / "verified-input.json", verified)
 
@@ -58,7 +63,7 @@ def verify_input(project, folder, version, expected_hash, environ):
 def load_input(project, folder, version, expected_hash, environ):
     data = json.loads((folder / "verified-input.json").read_text(encoding="utf-8"))
     if (data.get("verification_ci") != prepare.context(environ) or data.get("state") != "verified"
-            or data.get("channel", release.STORE_CHANNEL) != release.STORE_CHANNEL
+            or data.get("channel") != release.RUSTORE_CHANNEL
             or data.get("package") != release.PACKAGE or data.get("versionName") != version
             or release.version(project) != (version, data.get("versionCode"))
             or data.get("certificate_sha256") != release.signing_policy(release.ROOT)["certificate_sha256"]
@@ -270,10 +275,15 @@ def main():
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--version-id", default="")
+    parser.add_argument("--direct-folder", type=Path)
+    parser.add_argument("--rustore-folder", type=Path)
     args = parser.parse_args()
     prepare.semver(args.version)
     if args.operation == "verify":
-        verify_input(args.project, args.folder, args.version, args.sha256, os.environ)
+        if args.direct_folder is None or args.rustore_folder is None:
+            parser.error("Verification requires both signed release folders")
+        verify_input(args.project, args.folder, args.version, args.sha256, os.environ,
+                     args.direct_folder, args.rustore_folder)
         args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
         restore_checkpoint(os.environ.get("RESUME_RUN_ID", ""), os.environ.get("RESUME_ATTEMPT", "1"), args.checkpoint, os.environ)
         return

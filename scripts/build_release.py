@@ -15,9 +15,16 @@ PACKAGE = "local.antenna.calculator"
 TOOLS_VERSION = "36.0.0"
 STORE_CHANNEL = "store"
 DIRECT_CHANNEL = "github-direct"
-CHANNELS = (STORE_CHANNEL, DIRECT_CHANNEL)
+RUSTORE_CHANNEL = "rustore"
+CHANNELS = (STORE_CHANNEL, DIRECT_CHANNEL, RUSTORE_CHANNEL)
+FLAVORS = {STORE_CHANNEL: "", DIRECT_CHANNEL: "githubDirect", RUSTORE_CHANNEL: "rustore"}
 CHANNEL_METADATA = PACKAGE + ".UPDATE_CHANNEL"
 DIRECT_PERMISSIONS = {"android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"}
+RUSTORE_PERMISSIONS = {
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+}
 
 
 def run(command, *, cwd=None, capture=False, env=None):
@@ -40,17 +47,28 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def version(project):
-    return parse_gradle_version((project / "app/build.gradle.kts").read_text(encoding="utf-8"))
+def version(project, *, allow_prerelease=False):
+    return parse_gradle_version((project / "app/build.gradle.kts").read_text(encoding="utf-8"),
+                                allow_prerelease=allow_prerelease)
 
 
-def parse_gradle_version(text):
+def parse_gradle_version(text, *, allow_prerelease=False):
     text = text.removeprefix("\ufeff")
-    name = re.search(r'^\s*versionName\s*=\s*"(\d+\.\d+\.\d+)"\s*$', text, re.M)
-    code = re.search(r'^\s*versionCode\s*=\s*(\d+)\s*$', text, re.M)
-    if not name or not code:
-        raise ValueError("versionName and versionCode must remain static literals")
-    return name[1], int(code[1])
+    names = re.findall(r"^\s*versionName\s*=\s*(.+)$", text, re.M)
+    codes = re.findall(r"^\s*versionCode\s*=\s*(.+)$", text, re.M)
+    if len(names) != 1 or len(codes) != 1:
+        raise ValueError("Expected one shared versionName and versionCode in Gradle")
+    match = re.fullmatch(r'"((?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2})(?:-([0-9A-Za-z.-]+))?"',
+                         names[0].strip())
+    code = codes[0].strip()
+    if not match or not re.fullmatch(r"[1-9][0-9]*", code):
+        raise ValueError("Release requires static SemVer and positive Android versionCode literals")
+    suffix = match[2]
+    if suffix and (not allow_prerelease or any(
+        not part or part.isdigit() and len(part) > 1 and part.startswith("0") for part in suffix.split(".")
+    )):
+        raise ValueError("Use a stable version for publication or enable a valid local prerelease")
+    return names[0].strip()[1:-1], int(code)
 
 
 def sdk_tools(sdk):
@@ -76,7 +94,8 @@ def signing_policy(project):
 
 
 def release_tag(version_name, channel):
-    return f"github-direct-v{version_name}" if channel == DIRECT_CHANNEL else f"v{version_name}"
+    prefix = "" if channel == STORE_CHANNEL else f"{channel}-"
+    return f"{prefix}v{version_name}"
 
 
 def verify_channel(xml, permissions, channel):
@@ -87,24 +106,35 @@ def verify_channel(xml, permissions, channel):
         allowed |= DIRECT_PERMISSIONS | {"android.permission.ACCESS_NETWORK_STATE"}
         if not DIRECT_PERMISSIONS.issubset(permissions):
             raise ValueError("Missing direct update permissions")
+    if channel == RUSTORE_CHANNEL:
+        allowed |= RUSTORE_PERMISSIONS
     if set(permissions) - allowed:
         raise ValueError("Unexpected release permission")
     marker = f'"{CHANNEL_METADATA}"'
     if channel == STORE_CHANNEL:
         if marker in xml:
-            raise ValueError("Direct update channel marker is forbidden in store APKs")
+            raise ValueError("Update channel marker is forbidden in generic store APKs")
         return
 
     metadata = re.findall(r"(?m)^ +E: meta-data[^\n]*\n((?: +A:[^\n]*\n?)*)", xml)
     channel_entries = [entry for entry in metadata if f'="{CHANNEL_METADATA}"' in entry]
     if (len(channel_entries) != 1
-            or not re.search(r'android:value(?:\([^)]*\))?="github-direct"', channel_entries[0])):
-        raise ValueError("Missing or invalid direct update channel marker")
+            or not re.search(r'android:value(?:\([^)]*\))?="' + channel + '"', channel_entries[0])):
+        raise ValueError(f"Missing or invalid {channel} update channel marker")
 
 
-def inspect_apk(apk, project, sdk, *, signed, channel=STORE_CHANNEL):
+def verify_rustore_sdk(apk, channel):
+    marker = b"Lru/rustore/sdk/appupdate/manager/RuStoreAppUpdateManager;"
+    with zipfile.ZipFile(apk) as archive:
+        present = any(marker in archive.read(name) for name in archive.namelist()
+                      if re.fullmatch(r"classes\d*\.dex", name))
+    if present != (channel == RUSTORE_CHANNEL):
+        raise ValueError(f"Unexpected RuStore AppUpdate SDK presence in {channel} APK")
+
+
+def inspect_apk(apk, project, sdk, *, signed, channel=STORE_CHANNEL, allow_prerelease=False):
     java, aapt, signer = sdk_tools(sdk)
-    name, code = version(project)
+    name, code = version(project, allow_prerelease=allow_prerelease)
     badging = run([aapt, "dump", "badging", apk], capture=True)
     package = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging)
     if not package or (package[1], int(package[2]), package[3]) != (PACKAGE, code, name):
@@ -117,9 +147,12 @@ def inspect_apk(apk, project, sdk, *, signed, channel=STORE_CHANNEL):
             raise ValueError("Required manifest protection missing: " + attribute)
     permissions = re.findall(r"^uses-permission(?:-sdk-\d+)?: name='([^']+)'", badging, re.M)
     verify_channel(xml, permissions, channel)
+    verify_rustore_sdk(apk, channel)
     report = dict(package=PACKAGE, versionName=name, versionCode=code, sha256=sha256(apk),
                   bytes=Path(apk).stat().st_size, debuggable=False, allowBackup=False,
                   usesCleartextTraffic=False, permissions=permissions)
+    if channel == RUSTORE_CHANNEL:
+        report["channel"] = RUSTORE_CHANNEL
     if channel == DIRECT_CHANNEL:
         minimum = re.search(r"^sdkVersion:'([1-9][0-9]*)'$", badging, re.M)
         if not minimum:
@@ -136,23 +169,27 @@ def inspect_apk(apk, project, sdk, *, signed, channel=STORE_CHANNEL):
     return report
 
 
-def build(args):
+def build(args, *, allow_prerelease=False):
     env = os.environ.copy()
     env.update(ANDROID_HOME=str(args.sdk), ANDROID_SDK_ROOT=str(args.sdk),
                GRADLE_OPTS="-Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.workers.max=1")
     wrapper = args.project / ("gradlew.bat" if os.name == "nt" else "gradlew")
-    direct = args.channel == DIRECT_CHANNEL
-    variant = "GithubDirect" if direct else ""
+    flavor = FLAVORS[args.channel]
+    variant = flavor[:1].upper() + flavor[1:]
     command = [wrapper, "--stacktrace", "--no-daemon", "--no-build-cache", "--no-configuration-cache",
                f"-PdistributionChannel={args.channel}", "-Pkotlin.incremental=false", ":calculator-core:test",
                f":app:test{variant}DebugUnitTest", f":app:assemble{variant}Release", f":app:lint{variant}Release",
                ":app:writeReleaseDependencyInventory", "--console", "plain"]
     run(command, cwd=args.project, env=env)
-    apk_folder = "githubDirect/release" if direct else "release"
+    apk_folder = f"{flavor}/release" if flavor else "release"
     apk = args.project / "app/build/outputs/apk" / apk_folder / "antcalc.apk"
-    report = inspect_apk(apk, args.project, args.sdk, signed=False, channel=args.channel)
+    report = inspect_apk(apk, args.project, args.sdk, signed=False, channel=args.channel,
+                         allow_prerelease=allow_prerelease)
     source = subprocess.run(["git", "rev-parse", "HEAD"], cwd=args.project, capture_output=True, text=True)
-    report["source_commit"] = source.stdout.strip() if source.returncode == 0 else None
+    clean = source.returncode == 0 and not run(
+        ["git", "status", "--porcelain"], cwd=args.project, capture=True,
+    ).strip()
+    report["source_commit"] = source.stdout.strip() if clean else None
     args.output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(apk, args.output / "antcalc.apk")
     (args.output / "unsigned-manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -179,7 +216,7 @@ def direct_update_notes(project, version_code):
     return notes
 
 
-def sign(args):
+def sign(args, *, allow_prerelease=False):
     policy = signing_policy(args.project)
     keystore = os.environ.get("ANTCALC_RELEASE_KEYSTORE")
     if not keystore or not Path(keystore).is_file() or not os.environ.get("ANTCALC_STORE_PASSWORD"):
@@ -192,7 +229,8 @@ def sign(args):
         raise ValueError("Unsigned artifact is not bound to this clean source commit")
     if origin.get("channel", STORE_CHANNEL) != args.channel:
         raise ValueError("Unsigned APK channel differs from signing request")
-    unsigned = inspect_apk(args.unsigned, args.project, args.sdk, signed=False, channel=args.channel)
+    unsigned = inspect_apk(args.unsigned, args.project, args.sdk, signed=False, channel=args.channel,
+                           allow_prerelease=allow_prerelease)
     notes = direct_update_notes(args.project, unsigned["versionCode"]) if args.channel == DIRECT_CHANNEL else None
     java, _, signer = sdk_tools(args.sdk)
     keytool = java.parent / ("keytool.exe" if os.name == "nt" else "keytool")
@@ -212,9 +250,13 @@ def sign(args):
          "--alignment-preserved", "true",
          "--v1-signing-enabled", "true", "--v2-signing-enabled", "true", "--v3-signing-enabled", "true",
          "--v4-signing-enabled", "false", "--out", output, args.unsigned])
-    report = inspect_apk(output, args.project, args.sdk, signed=True, channel=args.channel)
-    signing_model = ("developer key; GitHub direct distribution" if args.channel == DIRECT_CHANNEL
-                     else "shared developer key; F-Droid requires reproducible verification")
+    report = inspect_apk(output, args.project, args.sdk, signed=True, channel=args.channel,
+                         allow_prerelease=allow_prerelease)
+    signing_model = {
+        STORE_CHANNEL: "shared developer key; F-Droid requires reproducible verification",
+        DIRECT_CHANNEL: "developer key; GitHub direct distribution",
+        RUSTORE_CHANNEL: "developer key; RuStore distribution",
+    }[args.channel]
     report.update(source_commit=commit, intended_tag=release_tag(report["versionName"], args.channel),
                   unsigned_sha256=sha256(args.unsigned), build_tools=TOOLS_VERSION,
                   signing_model=signing_model)
@@ -226,26 +268,69 @@ def sign(args):
     print(json.dumps(report))
 
 
+def verify_signed_release(project, sdk, folder, channel, *, allow_prerelease=False):
+    manifest_path = folder / "release-manifest.json"
+    apk = folder / "antcalc.apk"
+    if any(not entry.is_file() or entry.is_symlink() for entry in (manifest_path, apk)):
+        raise ValueError(f"{channel} bundle is incomplete")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    actual = inspect_apk(apk, project, sdk, signed=True, channel=channel, allow_prerelease=allow_prerelease)
+    for field, value in actual.items():
+        if manifest.get(field) != value or type(manifest[field]) is not type(value):
+            raise ValueError(f"{channel} manifest does not match APK field {field}")
+    if not re.fullmatch(r"[a-f0-9]{40}", manifest.get("source_commit") or ""):
+        raise ValueError(f"Missing source commit in {channel} manifest")
+    if manifest.get("intended_tag") != release_tag(actual["versionName"], channel):
+        raise ValueError(f"Incorrect tag in {channel} manifest")
+    return manifest
+
+
+def verify_pair(project, sdk, direct_folder, rustore_folder, *, allow_prerelease=False):
+    direct = verify_signed_release(project, sdk, direct_folder, DIRECT_CHANNEL, allow_prerelease=allow_prerelease)
+    rustore = verify_signed_release(project, sdk, rustore_folder, RUSTORE_CHANNEL, allow_prerelease=allow_prerelease)
+    for field in ("versionName", "versionCode", "package", "certificate_sha256", "source_commit"):
+        if direct[field] != rustore[field]:
+            raise ValueError(f"APK pair differs in {field}")
+    source_commit = run(["git", "rev-parse", "HEAD"], cwd=project, capture=True).strip()
+    if direct["source_commit"] != source_commit:
+        raise ValueError("APK pair does not match this source checkout")
+    if direct["sha256"] == rustore["sha256"]:
+        raise ValueError("APK pair must contain two different APKs")
+    return {DIRECT_CHANNEL: direct, RUSTORE_CHANNEL: rustore}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "sign", "verify"):
+    for name in ("build", "sign", "verify", "verify-pair"):
         p = sub.add_parser(name)
         p.add_argument("--project", type=Path, default=ROOT)
-        p.add_argument("--channel", choices=CHANNELS, default=STORE_CHANNEL)
+        if name != "verify-pair":
+            p.add_argument("--channel", choices=CHANNELS, default=STORE_CHANNEL)
         p.add_argument("--sdk", type=Path, default=Path(os.environ.get("ANDROID_HOME", "")))
+        p.add_argument("--allow-prerelease", action="store_true", help="accept a local SemVer prerelease")
         if name == "build":
             p.add_argument("--output", type=Path, required=True)
         elif name == "sign":
             p.add_argument("--unsigned", type=Path, required=True)
             p.add_argument("--output", type=Path, required=True)
-        else:
+        elif name == "verify":
             p.add_argument("--apk", type=Path, required=True)
+        else:
+            p.add_argument("--direct-folder", type=Path, required=True)
+            p.add_argument("--rustore-folder", type=Path, required=True)
     args = parser.parse_args()
     args.project = args.project.resolve(); args.sdk = args.sdk.resolve()
-    if args.command == "build": build(args)
-    elif args.command == "sign": sign(args)
-    else: print(json.dumps(inspect_apk(args.apk, args.project, args.sdk, signed=True, channel=args.channel), indent=2))
+    if args.command == "build": build(args, allow_prerelease=args.allow_prerelease)
+    elif args.command == "sign": sign(args, allow_prerelease=args.allow_prerelease)
+    elif args.command == "verify-pair":
+        pair = verify_pair(args.project, args.sdk, args.direct_folder, args.rustore_folder,
+                           allow_prerelease=args.allow_prerelease)
+        print(json.dumps(pair, indent=2))
+    else:
+        report = inspect_apk(args.apk, args.project, args.sdk, signed=True, channel=args.channel,
+                             allow_prerelease=args.allow_prerelease)
+        print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

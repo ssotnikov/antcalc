@@ -19,6 +19,8 @@ Dependencies retain their own copyrights and licenses. This inventory includes
 resolved metadata/platform components as well as runtime implementations; it
 does not claim that every resolved component contributes a separate binary.
 
+The RuStore APK also includes the [RuStore In-app Updates SDK](https://www.rustore.ru/help/sdk/updates/kotlin-java/10-5-2). Its [copyright notice and MIT license](app/src/rustore/assets/rustore-license.txt) are bundled in that APK.
+
 ## Formula illustrations
 
 The seven bundled formula PNGs are rendered from the expressions in

@@ -8,8 +8,9 @@ plugins {
 apply(from = "cable-catalog-validation.gradle.kts")
 
 val distributionChannel = providers.gradleProperty("distributionChannel").orElse("store").get()
-require(distributionChannel in setOf("store", "github-direct")) { "Unsupported distribution channel" }
+require(distributionChannel in setOf("store", "github-direct", "rustore")) { "Unsupported distribution channel" }
 val githubDirect = distributionChannel == "github-direct"
+val ruStore = distributionChannel == "rustore"
 
 android {
     namespace = "local.antenna.calculator"
@@ -28,9 +29,10 @@ android {
         applicationId = "local.antenna.calculator"
         minSdk = 26
         targetSdk = 37
-        versionCode = 168
-        versionName = "2.15.3"
+        versionCode = 171
+        versionName = "2.16.0-beta.3"
         buildConfigField("boolean", "COUNT_ANDROID_LAUNCH", githubDirect.toString())
+        buildConfigField("boolean", "RUSTORE_BUILD", ruStore.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -55,6 +57,15 @@ android {
             }
         }
     } else {
+        sourceSets.getByName("main").kotlin.directories.add("src/storeCommon/kotlin")
+    }
+
+    if (ruStore) {
+        flavorDimensions += "distribution"
+        productFlavors {
+            create("rustore") { dimension = "distribution" }
+        }
+    } else if (!githubDirect) {
         sourceSets.getByName("main").kotlin.directories.add("src/store/kotlin")
         sourceSets.getByName("androidTest").kotlin.directories.add("src/androidTestStore/kotlin")
     }
@@ -90,7 +101,11 @@ tasks.register("writeReleaseDependencyInventory") {
     outputs.file(output)
     outputs.upToDateWhen { false }
     doLast {
-        val classpath = if (githubDirect) "githubDirectReleaseRuntimeClasspath" else "releaseRuntimeClasspath"
+        val classpath = when {
+            githubDirect -> "githubDirectReleaseRuntimeClasspath"
+            ruStore -> "rustoreReleaseRuntimeClasspath"
+            else -> "releaseRuntimeClasspath"
+        }
         val modules = configurations.getByName(classpath).incoming.resolutionResult.allComponents
             .mapNotNull { it.id as? org.gradle.api.artifacts.component.ModuleComponentIdentifier }
             .map { "${it.group}:${it.module}:${it.version}" }.sorted()
@@ -118,6 +133,7 @@ androidComponents {
 }
 
 dependencies {
+    if (ruStore) implementation("ru.rustore.sdk:appupdate:10.5.2")
     implementation(libs.androidx.core.splashscreen)
     implementation(project(":calculator-core"))
     implementation(platform(libs.androidx.compose.bom))

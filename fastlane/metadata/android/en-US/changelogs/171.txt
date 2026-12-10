@@ -1,0 +1,1 @@
+Test build for deferred RuStore updates, based on 2.15.3. RuStore offers to download the update. After it downloads, choose when to install it. The GitHub Direct and RuStore APKs share the same version and use their respective update mechanisms.

@@ -13,9 +13,12 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 
+internal const val RUSTORE_SDK_LICENSE = "https://www.rustore.ru/help/sdk"
+
 internal val licenseSourceAddresses = setOf(
     "https://opensource.org/licenses/MIT",
     "https://opensource.org/license/mit",
+    RUSTORE_SDK_LICENSE,
 )
 
 internal data class LicenseTextPart(val text: String, val address: String? = null, val bold: Boolean = false)

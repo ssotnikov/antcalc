@@ -59,7 +59,7 @@ def published_history():
         if item.get("draft"):
             continue
         tag = item.get("tag_name", "")
-        version_suffix = tag.removeprefix("github-direct-")
+        version_suffix = tag.removeprefix("github-direct-").removeprefix("rustore-")
         if not version_suffix.startswith("v"):
             raise ValueError("Unexpected release tag in history")
         semver(version_suffix[1:])
@@ -71,7 +71,7 @@ def published_history():
     return history
 
 
-def validate_history(name, code, history, certificate):
+def validate_history(name, code, history, certificate, source_commit=None):
     candidate = semver(name)
     if not history:
         raise ValueError("Release history is empty; cannot establish a safe versionCode")
@@ -86,7 +86,10 @@ def validate_history(name, code, history, certificate):
         semver(old_name)
         if channel not in release.CHANNELS or old.get("intended_tag") != release.release_tag(old_name, channel):
             raise ValueError("Invalid historical version tag")
-        if candidate <= semver(old_name) or code <= old_code:
+        paired = (channel == release.RUSTORE_CHANNEL and source_commit is not None
+                  and old.get("source_commit") == source_commit
+                  and old_name == name and old_code == code)
+        if not paired and (candidate <= semver(old_name) or code <= old_code):
             raise ValueError("Candidate version and versionCode must exceed every published release")
         if old.get("intended_tag") == BASELINE_TAG:
             baseline = old_code == 16 and old.get("sha256") == BASELINE_HASH
@@ -107,12 +110,12 @@ def preflight(project, sha, expected_version, mode, environ):
     if name != expected_version or code <= 0:
         raise ValueError("Source version differs from the requested release")
     certificate = release.signing_policy(project)["certificate_sha256"]
-    validate_history(name, code, published_history(), certificate)
+    validate_history(name, code, published_history(), certificate, sha)
     return dict(identity, source_commit=sha, versionName=name, versionCode=code,
                 package=release.PACKAGE, certificate_sha256=certificate)
 
 
-def validate_candidate(project, unsigned, plan, environ):
+def validate_candidate(project, unsigned, plan, environ, channel=release.DIRECT_CHANNEL):
     identity = context(environ)
     if any(plan.get(key) != value for key, value in identity.items()):
         raise ValueError("Candidate plan belongs to another workflow run")
@@ -127,8 +130,9 @@ def validate_candidate(project, unsigned, plan, environ):
     if plan.get("certificate_sha256") != release.signing_policy(release.ROOT)["certificate_sha256"]:
         raise ValueError("Candidate certificate differs from the trusted signing policy")
     manifest = json.loads((unsigned.parent / "unsigned-manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("channel") != release.DIRECT_CHANNEL:
-        raise ValueError("Unsigned artifact is not a GitHub Direct APK")
+    if manifest.get("channel") != channel:
+        label = "GitHub Direct" if channel == release.DIRECT_CHANNEL else "RuStore"
+        raise ValueError(f"Unsigned artifact is not a {label} APK")
     for field in ("source_commit", "versionName", "versionCode", "package"):
         if manifest.get(field) != plan.get(field):
             raise ValueError("Unsigned artifact does not match the approved plan")
@@ -137,14 +141,14 @@ def validate_candidate(project, unsigned, plan, environ):
     return manifest, identity
 
 
-def bind(project, unsigned, plan, environ):
-    manifest, identity = validate_candidate(project, unsigned, plan, environ)
+def bind(project, unsigned, plan, environ, channel=release.DIRECT_CHANNEL):
+    manifest, identity = validate_candidate(project, unsigned, plan, environ, channel)
     manifest["ci"] = identity
     (unsigned.parent / "unsigned-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
-def sign(project, unsigned, output, sdk, plan, environ):
-    manifest, identity = validate_candidate(project, unsigned, plan, environ)
+def sign(project, unsigned, output, sdk, plan, environ, channel=release.DIRECT_CHANNEL):
+    manifest, identity = validate_candidate(project, unsigned, plan, environ, channel)
     if manifest.get("ci") != identity:
         raise ValueError("Unsigned artifact belongs to another run or attempt")
     encoded, password = environ.get("ANTCALC_KEYSTORE_BASE64", ""), environ.get("ANTCALC_STORE_PASSWORD", "")
@@ -163,12 +167,12 @@ def sign(project, unsigned, output, sdk, plan, environ):
         env = {k: v for k, v in environ.items() if k not in ("ANTCALC_KEYSTORE_BASE64", "GH_TOKEN", "GITHUB_TOKEN", "RELEASE_PLAN")}
         env["ANTCALC_RELEASE_KEYSTORE"] = str(key)
         checked([sys.executable, Path(__file__).with_name("build_release.py"), "sign",
-                 "--project", project, "--sdk", sdk, "--channel", release.DIRECT_CHANNEL,
+                 "--project", project, "--sdk", sdk, "--channel", channel,
                  "--unsigned", unsigned, "--output", output], env=env)
     report_path = output / "release-manifest.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    if report.get("channel") != release.DIRECT_CHANNEL:
-        raise ValueError("Signed artifact is not a GitHub Direct APK")
+    if report.get("channel") != channel:
+        raise ValueError("Signed artifact belongs to another distribution channel")
     for field in ("source_commit", "versionName", "versionCode", "package", "certificate_sha256"):
         if report.get(field) != plan.get(field):
             raise ValueError("Signed release manifest differs from the approved plan")
@@ -185,6 +189,8 @@ def main():
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--unsigned", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--channel", choices=(release.DIRECT_CHANNEL, release.RUSTORE_CHANNEL),
+                        default=release.DIRECT_CHANNEL)
     args = parser.parse_args()
     env = os.environ.copy()
     if args.operation == "preflight":
@@ -197,9 +203,9 @@ def main():
             parser.error("Unsigned APK and signing output paths are required")
         plan = json.loads(env.get("RELEASE_PLAN", "{}"))
         if args.operation == "bind":
-            bind(args.project, args.unsigned, plan, env)
+            bind(args.project, args.unsigned, plan, env, args.channel)
         else:
-            sign(args.project, args.unsigned, args.output, Path(env["ANDROID_HOME"]), plan, env)
+            sign(args.project, args.unsigned, args.output, Path(env["ANDROID_HOME"]), plan, env, args.channel)
 
 
 if __name__ == "__main__":

@@ -132,12 +132,17 @@ class CalculatorViewModel(
         }
     }
 
-    private fun flush(retry: Boolean = false) {
+    internal suspend fun persistBeforeUpdate(): Boolean {
+        flush()?.join()
+        return storageReadable && state.value.storageIssue == null && canonical == lastWritten
+    }
+
+    private fun flush(retry: Boolean = false): Job? {
         pendingDelay?.cancel()
         pendingDelay = null
-        if (!storageReadable || state.value.loading || state.value.storageIssue != null && !(retry && state.value.storageIssue == StorageIssue.WRITE_FAILED)) return
+        if (!storageReadable || state.value.loading || state.value.storageIssue != null && !(retry && state.value.storageIssue == StorageIssue.WRITE_FAILED)) return null
         // Application scope lets an initiated background flush outlive Activity/ViewModel destruction.
-        persistenceScope.launch {
+        return persistenceScope.launch {
             writes.withLock {
                 if (!storageReadable || canonical == lastWritten ||
                     state.value.storageIssue != null && !(retry && state.value.storageIssue == StorageIssue.WRITE_FAILED)) return@withLock
