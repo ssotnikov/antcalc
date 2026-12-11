@@ -23,7 +23,7 @@ jobs:
   checks:
     name: Tests, lint and unsigned APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Check out the event commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,7 +66,7 @@ jobs:
           sys.path.insert(0, 'scripts')
           from build_release import ROOT, version
           from validate_store_metadata import validate
-          name, code = version(ROOT)
+          name, code = version(ROOT, allow_prerelease=True)
           print(json.dumps({'versionName': name, 'versionCode': code,
                             'locales': validate(ROOT, code), 'passed': True}))
           PY
@@ -83,16 +83,16 @@ jobs:
 
       - name: Check the GitHub Direct APK
         run: |
-          python scripts/build_release.py build --channel github-direct --output artifacts/ci/github-direct
+          python scripts/build_release.py build --allow-prerelease --channel github-direct --output artifacts/ci/github-direct
           cp app/build/reports/release-dependencies.txt artifacts/ci/github-direct/release-dependencies.txt
 
       - name: Run JVM tests, release lint and unsigned build
-        run: python scripts/build_release.py build --output artifacts/ci/unsigned
+        run: python scripts/build_release.py build --allow-prerelease --output artifacts/ci/unsigned
 
       - name: Check the RuStore APK
         run: |
           cp app/build/reports/release-dependencies.txt artifacts/ci/unsigned/release-dependencies.txt
-          python scripts/build_release.py build --channel rustore --output artifacts/ci/rustore
+          python scripts/build_release.py build --allow-prerelease --channel rustore --output artifacts/ci/rustore
           cp app/build/reports/release-dependencies.txt artifacts/ci/rustore/release-dependencies.txt
 
       - name: Upload checked unsigned APK

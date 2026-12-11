@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -25,16 +26,18 @@ import local.antenna.calculator.BuildConfig
 import local.antenna.calculator.R
 import local.antenna.calculator.ui.AppAlertDialog
 
+internal val LocalRuStoreUpdateController = staticCompositionLocalOf<RuStoreUpdateController?> { null }
+
 @Composable
 internal fun rememberUpdateMenuActions(
     allowOffer: Boolean, allowAutomaticOffer: Boolean, snackbar: SnackbarHostState,
 ): List<UpdateMenuAction> {
     val activity = LocalActivity.current as? ComponentActivity ?: return emptyList()
-    val model = remember(activity) {
+    val supplied = if (BuildConfig.DEBUG) LocalRuStoreUpdateController.current else null
+    val controller = supplied ?: remember(activity) {
         val factory = viewModelFactory { initializer { RuStoreUpdateModel(activity.applicationContext) } }
-        ViewModelProvider(activity, factory)[RuStoreUpdateModel::class.java]
+        ViewModelProvider(activity, factory)[RuStoreUpdateModel::class.java].controller
     }
-    val controller = model.controller
     val lifecycle by activity.lifecycle.currentStateFlow.collectAsState()
     val state by controller.state.collectAsState()
     val prepare = LocalPrepareForUpdate.current

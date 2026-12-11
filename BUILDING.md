@@ -354,10 +354,11 @@ availability for each channel separately. Reuse the same file and hash when resu
 
 Для локальной приемки пары с предварительным SemVer используйте
 `--allow-prerelease` в командах сборки и проверки и `-AllowPrerelease` в
-скрипте подписи. Публичный workflow проверяет стабильный SemVer.
+скрипте подписи. CI проверяет предварительные версии неподписанных APK.
+Публичный workflow проверяет стабильный SemVer.
 For local verification of a prerelease pair, add `--allow-prerelease` to build
-and verification commands and `-AllowPrerelease` to the signing script. The
-public workflow validates stable SemVer.
+and verification commands and `-AllowPrerelease` to the signing script.
+CI checks unsigned prereleases. The public workflow validates stable SemVer.
 
 ## Unsigned release
 
