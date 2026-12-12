@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mount_title">Потери сигнала при размещении антенны УКВ</string>
+    <string name="mount_intro">Сравните места установки автомобильной антенны по своим замерам или по каталогу Larsen.</string>
+    <string name="mount_frequency">%1$d МГц</string>
+    <string name="mount_catalog_intro">Выберите место и способ крепления автомобильной антенны.</string>
+    <string name="mount_manual_intro">Сравните места крепления по своим замерам уровня сигнала.</string>
+    <string name="mount_photo_alt">Автомобиль сверху с точками крепления антенны</string>
+    <string name="mount_photo_credit">Фото Larsen, с. 49</string>
+    <string name="mount_options">Варианты крепления</string>
+    <string name="mount_catalog_source">Larsen · 800 МГц</string>
+    <string name="mount_measurement_source">Ваши замеры · %1$d МГц</string>
+    <string name="mount_reference_level">Уровень в центре крыши, dBm</string>
+    <string name="mount_selected_level">Уровень в выбранном месте, dBm</string>
+    <string name="mount_delta_result">Разница уровня · %1$s</string>
+    <string name="mount_power_result">Мощность относительно опоры · %1$s</string>
+    <string name="mount_missing_input">Введите свои замеры. Опорный замер общий для выбранной частоты, второй вводится отдельно для каждого крепления.</string>
+    <string name="mount_reference_note">Опора — стационарное крепление в центре металлической крыши.</string>
+    <string name="mount_show_source">Источник и условия</string>
+    <string name="mount_hide_source">Свернуть сведения об источнике</string>
+    <string name="mount_catalog_limits">Каталог приводит разницу уровня на 800 МГц. Модель автомобиля, антенна и методика измерения не указаны.</string>
+    <string name="mount_measurement_limits">При замерах сохраняйте одинаковыми частоту, антенну, фидер, положение автомобиля и настройки приемника. Используйте уровень сигнала в dBm.</string>
+    <string name="mount_ground_plane">Для антенны 5/8 λ Larsen указывает минимальный диаметр проводящей поверхности 107 см на 150 МГц, 38 см на 450 МГц и 20 см на 800 МГц.</string>
+    <string name="mount_catalog_link">Larsen · Mobile Antennas · с. 48–49</string>
+    <string name="mount_credit">Фото и справочные данные из каталога Larsen. Права на фотографию принадлежат правообладателю.</string>
+    <string name="mount_level_error">Введите число от −200 до 0 dBm. Допустимы точка и запятая.</string>
+    <string name="mount_roof_center">Центр крыши</string>
+    <string name="mount_roof_corner">Угол крыши</string>
+    <string name="mount_hood_corner">Угол капота</string>
+    <string name="mount_rear_glass">Заднее стекло</string>
+    <string name="mount_glass_upper">Верх заднего стекла</string>
+    <string name="mount_glass_middle">Середина заднего стекла</string>
+    <string name="mount_glass_lower">Низ заднего стекла</string>
+    <string name="mount_trunk_center">Центр багажника</string>
+    <string name="mount_trunk">Багажник</string>
+    <string name="mount_trunk_corner">Угол багажника</string>
+    <string name="mount_permanent">Стационарное</string>
+    <string name="mount_magnetic">Магнитное</string>
+    <string name="mount_on_glass">На стекло</string>
+    <string name="mount_trunk_lip">Кронштейн на кромку</string>
+    <string name="mount_option_label">%1$s · %2$s</string>
+    <string name="mount_percent">%1$s%%</string>
+    <string name="mount_db">%1$s дБ</string>
+</resources>

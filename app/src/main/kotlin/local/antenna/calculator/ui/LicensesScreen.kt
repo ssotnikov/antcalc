@@ -260,6 +260,11 @@ internal fun LicensesScreen() {
                 sources.mapNotNull { it.terms }.distinct().forEach { LicenseHelpText(it) }
             }
         }
+        LicenseHelpText(R.string.mount_credit)
+        WebLinkButton(
+            onClick = { openSourceWithFeedback(context, local.antenna.calculator.core.placement.LarsenVehicleMounts.SOURCE_URL) },
+            showGlobe = false,
+        ) { Text(stringResource(R.string.mount_catalog_link)) }
         CantennaSourceLinks(showGlobe = false)
         Text(
             stringResource(R.string.licenses_halo_sources),

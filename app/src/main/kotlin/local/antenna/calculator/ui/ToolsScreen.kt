@@ -127,6 +127,7 @@ internal fun AdditionalToolsScreen(
     onOpenSegmentation: (() -> Unit)? = null,
     onOpenYagiScaling: (() -> Unit)? = null,
     onOpenRcChain: () -> Unit,
+    onOpenPlacement: () -> Unit,
     onOpenUnitConverter: () -> Unit,
 ) {
     val scroll = rememberPageScrollState()
@@ -151,6 +152,7 @@ internal fun AdditionalToolsScreen(
                 onOpenBandwidth)
         }
         ToolCard(R.string.rc_title, R.string.rc_intro, "open-rc-chain", onOpenRcChain)
+        ToolCard(R.string.mount_title, R.string.mount_intro, "open-mobile-antenna-placement", onOpenPlacement)
         ToolCard(R.string.unit_converter_title, R.string.unit_converter_intro, "open-unit-converter", onOpenUnitConverter)
     }
 }

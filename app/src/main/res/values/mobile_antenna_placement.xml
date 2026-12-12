@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mount_title">Signal loss by mobile antenna placement</string>
+    <string name="mount_intro">Compare vehicle antenna mounting positions using your measurements or the Larsen catalog.</string>
+    <string name="mount_frequency">%1$d MHz</string>
+    <string name="mount_catalog_intro">Choose a mounting position and method.</string>
+    <string name="mount_manual_intro">Compare mounting positions using your signal-level measurements.</string>
+    <string name="mount_photo_alt">Top view of the vehicle with antenna mounting points</string>
+    <string name="mount_photo_credit">Larsen photograph, p. 49</string>
+    <string name="mount_options">Mounting options</string>
+    <string name="mount_catalog_source">Larsen · 800 MHz</string>
+    <string name="mount_measurement_source">Your measurements · %1$d MHz</string>
+    <string name="mount_reference_level">Roof-center reference level, dBm</string>
+    <string name="mount_selected_level">Selected mounting level, dBm</string>
+    <string name="mount_delta_result">Level difference · %1$s</string>
+    <string name="mount_power_result">Power relative to reference · %1$s</string>
+    <string name="mount_missing_input">Enter your measurements. The reference level is shared at the selected frequency. Enter a separate level for each mounting option.</string>
+    <string name="mount_reference_note">Reference: permanent mount at the center of the metal roof.</string>
+    <string name="mount_show_source">Source and conditions</string>
+    <string name="mount_hide_source">Hide source details</string>
+    <string name="mount_catalog_limits">The catalog gives level differences at 800 MHz. It does not specify the vehicle, antenna or measurement method.</string>
+    <string name="mount_measurement_limits">Keep the frequency, antenna, feed line, vehicle position and receiver settings the same. Use signal levels in dBm.</string>
+    <string name="mount_ground_plane">For a 5/8-wavelength antenna, Larsen lists minimum ground-plane diameters of 107 cm at 150 MHz, 38 cm at 450 MHz, and 20 cm at 800 MHz.</string>
+    <string name="mount_catalog_link">Larsen · Mobile Antennas · pp. 48–49</string>
+    <string name="mount_credit">Photograph and reference data from the Larsen catalog. The photograph remains the property of its rights holder.</string>
+    <string name="mount_level_error">Enter a number from −200 to 0 dBm. Use a period or comma.</string>
+    <string name="mount_roof_center">Roof center</string>
+    <string name="mount_roof_corner">Roof corner</string>
+    <string name="mount_hood_corner">Hood corner</string>
+    <string name="mount_rear_glass">Rear window</string>
+    <string name="mount_glass_upper">Upper rear window</string>
+    <string name="mount_glass_middle">Middle rear window</string>
+    <string name="mount_glass_lower">Lower rear window</string>
+    <string name="mount_trunk_center">Trunk center</string>
+    <string name="mount_trunk">Trunk</string>
+    <string name="mount_trunk_corner">Trunk corner</string>
+    <string name="mount_permanent">Permanent</string>
+    <string name="mount_magnetic">Magnetic</string>
+    <string name="mount_on_glass">On glass</string>
+    <string name="mount_trunk_lip">Trunk lip bracket</string>
+    <string name="mount_option_label">%1$s · %2$s</string>
+    <string name="mount_percent">%1$s%%</string>
+    <string name="mount_db">%1$s dB</string>
+</resources>
