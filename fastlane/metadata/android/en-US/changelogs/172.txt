@@ -1,6 +1,1 @@
-Added feed-line loss calculations for a mismatched load.
-Clarified the Yagi–Uda model assumptions and OpenNEC metrics. The straight dipole now has frequency plots for R, X and SWR and a comparison of two segmentation meshes.
-Clarified calculation limits for the Moxon, dipole, J-pole and HB9CV.
-S1P measurements, the project journal and the Smith chart now show context for comparing reference impedances and measurement planes.
-Additional tools include an RC charge and discharge calculator and an 800 MHz reference comparison of vehicle antenna mounting positions. At 145 and 430 MHz, compare your own measurements.
-The RuStore edition supports deferred update installation.
+Mismatch-aware feed-line loss. Yagi–Uda OpenNEC explanations and R, X, and SWR plots for a straight dipole. Clarified Moxon, dipole, J-pole, and HB9CV calculations. S1P measurement context in the journal and Smith chart. RC charge and discharge calculator. Vehicle antenna placement comparison at 800 MHz and your own measurements at 145 and 430 MHz.
