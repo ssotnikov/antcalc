@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import local.antenna.calculator.R
+import local.antenna.calculator.core.journal.SweepFeedline
 import local.antenna.calculator.ui.PanelButton
 import local.antenna.calculator.ui.rememberPageScrollState
 import local.antenna.calculator.core.measurements.S11Point
@@ -133,6 +134,23 @@ internal fun MeasurementScreen(
             val second = entries[1].second
             if (first.sweep.referenceOhms != second.sweep.referenceOhms) add(R.string.sweep_reference_mismatch)
             if (first.plane != second.plane || first.plane == SweepPlane.UNKNOWN) add(R.string.sweep_plane_mismatch)
+            val a = first.context
+            val b = second.context
+            if (a.feedline != b.feedline || a.cable != b.cable || a.lengthMeters != b.lengthMeters ||
+                a.velocityFactor != b.velocityFactor) {
+                val fields = listOf(a.cable to b.cable, a.lengthMeters to b.lengthMeters, a.velocityFactor to b.velocityFactor)
+                val difference = (a.feedline != b.feedline &&
+                    a.feedline != SweepFeedline.UNKNOWN && b.feedline != SweepFeedline.UNKNOWN) ||
+                    fields.any { (left, right) -> left != null && right != null && left != "" && right != "" && left != right }
+                if (!difference) add(R.string.sweep_context_feedline_incomplete)
+                else if (first.plane == SweepPlane.TRANSCEIVER && second.plane == SweepPlane.TRANSCEIVER)
+                    add(R.string.sweep_context_radio_feedline_change)
+                else add(R.string.sweep_context_feedline_change)
+            }
+            if (a.installation != b.installation) {
+                add(if (a.installation.isEmpty() || b.installation.isEmpty())
+                    R.string.sweep_context_installation_incomplete else R.string.sweep_context_installation_change)
+            }
             if (selected.all { it != null } && selected[0]?.hertz != selected[1]?.hertz) add(R.string.sweep_grid_mismatch)
         }
     }
@@ -153,6 +171,17 @@ internal fun MeasurementScreen(
                         Text(stringResource(R.string.sweep_range, frequencyText(trace.sweep.points.first().hertz),
                             frequencyText(trace.sweep.points.last().hertz), trace.sweep.points.size))
                         PlanePicker(trace.plane, !state.busy) { model.setPlane(slotIndex, it) }
+                        SweepContextSummary(trace.context)
+                        var editing by rememberSaveable { mutableStateOf(false) }
+                        TextButton(onClick = { editing = true }, enabled = !state.busy) {
+                            Text(stringResource(R.string.sweep_context_title))
+                        }
+                        if (editing) {
+                            SweepContextEditor(trace, onDismiss = { editing = false }) { plane, updated ->
+                                model.setContext(slotIndex, trace, plane, updated)
+                                editing = false
+                            }
+                        }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { open(slotIndex) }, enabled = !state.busy,
                                 modifier = Modifier.testTag("open-sweep-$slotIndex")) { Text(stringResource(R.string.sweep_replace)) }
@@ -225,6 +254,14 @@ internal fun MeasurementScreen(
                         onSelect = ::selectPoint,
                     )
                 }
+                entries.forEach { (slotIndex, trace) ->
+                    val label = stringResource(traceLabel(slotIndex))
+                    val plane = stringResource(trace.plane.label())
+                    Text(label + " · Z₀ " + number(trace.sweep.referenceOhms) + " Ω · " + plane)
+                }
+                if (entries.map { it.second.sweep.referenceOhms }.distinct().size > 1) {
+                    Text(stringResource(R.string.sweep_context_smith_reference))
+                }
                 Text(stringResource(R.string.sweep_smith_legend), style = MaterialTheme.typography.bodySmall)
                 if (hasOutsidePoints) Text(stringResource(R.string.sweep_smith_outside), style = MaterialTheme.typography.bodySmall)
             } else {
@@ -271,6 +308,30 @@ internal fun MeasurementScreen(
                 ) { Text(stringResource(R.string.l_network_transfer)) }
             }
             MeasurementSummaries(entries, selected, display, ::frequencyText)
+            if (entries.size == 2) {
+                val first = entries[0].second
+                val second = entries[1].second
+                val a = selected[0]
+                val b = selected[1]
+                val reference = first.sweep.referenceOhms
+                val samePlane = first.plane == second.plane && when (first.plane) {
+                    SweepPlane.FEED_POINT -> true
+                    SweepPlane.TRANSCEIVER -> first.context.feedline == SweepFeedline.DIRECT &&
+                        second.context.feedline == SweepFeedline.DIRECT
+                    SweepPlane.UNKNOWN -> false
+                }
+                if (samePlane && second.sweep.referenceOhms == reference && a != null && b != null &&
+                    a.hertz == b.hertz && a.swr?.isFinite() == true && b.swr?.isFinite() == true) {
+                    val before = a.impedance(reference)
+                    val after = b.impedance(reference)
+                    if (before != null && after != null) {
+                        val units = resources.getString(R.string.sweep_ohms, number(after.first - before.first))
+                        val reactance = resources.getString(R.string.sweep_ohms, number(after.second - before.second))
+                        Text(stringResource(R.string.sweep_context_delta, frequencyText(a.hertz), units, reactance,
+                            number(checkNotNull(b.swr) - checkNotNull(a.swr))))
+                    }
+                }
+            }
             if (onSaveToProject != null) Button(onClick = onSaveToProject, modifier = Modifier.fillMaxWidth().testTag("sweep-save-project")) {
                 Text(stringResource(R.string.sweep_save))
             }
@@ -280,7 +341,10 @@ internal fun MeasurementScreen(
                     val heading = resources.getString(traceLabel(slotIndex)) + " · " + trace.name
                     val data = selected[i]?.let { pointText(it, trace.sweep.referenceOhms) }
                         ?: resources.getString(R.string.sweep_outside)
-                    "$heading\n$data"
+                    val plane = resources.getString(trace.plane.label())
+                    val reference = "Z₀ · " + number(trace.sweep.referenceOhms) + " Ω · " + plane
+                    val conditions = trace.context.report(resources, ::number)
+                    listOf(heading, reference, conditions, data).joinToString("\n")
                 }.joinToString("\n\n")
                 clipboard.setPrimaryClip(ClipData.newPlainText(appName, content))
                 onMessage(copied)

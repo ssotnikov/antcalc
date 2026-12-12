@@ -45,4 +45,23 @@
     <string name="feedline_provisional_label">Provisional · confirm attenuation</string>
     <string name="feedline_enter_length">Enter the cable length to calculate losses.</string>
     <string name="feedline_enter_power">Enter input power to see the result in watts.</string>
+    <string name="feed_task_mismatch">Loss with mismatch</string>
+    <string name="feed_mismatch_swr">SWR at the load</string>
+    <string name="feed_mismatch_swr_help">Measure SWR at the feedline output, at the antenna terminals. Use the cable’s characteristic impedance as the measurement reference.</string>
+    <string name="feed_mismatch_swr_error">Enter an SWR from 1 to 1,000,000.</string>
+    <string name="feed_mismatch_swr_stale">The frequency changed. Enter the SWR at the new frequency or confirm the previous value.</string>
+    <string name="feed_mismatch_confirm_swr">Confirm SWR</string>
+    <string name="feed_mismatch_catalog_frequency">The datasheet has no point for this frequency. The nearest point is %1$s. Select it or enter attenuation manually.</string>
+    <string name="feed_mismatch_power">Net power into the feedline, W</string>
+    <string name="feed_mismatch_power_help">Forward power minus reflected power at the feedline input. This field is optional.</string>
+    <string name="feed_mismatch_matched">Matched-line loss</string>
+    <string name="feed_mismatch_extra">Additional loss</string>
+    <string name="feed_mismatch_total">Total loss</string>
+    <string name="feed_mismatch_share">Power reaching the load</string>
+    <string name="feed_mismatch_load">Power at the load</string>
+    <string name="feed_mismatch_dissipated">Power dissipated in the feedline</string>
+    <string name="feed_mismatch_balance">Accepted by feedline %1$s W · delivered to load %2$s W</string>
+    <string name="feed_mismatch_legend">The bar shows the fraction of net input power that reaches the load.</string>
+    <string name="feed_mismatch_formula">b = 10⁽⁻ᴬ/¹⁰⁾\nρ = ((SWR − 1)/(SWR + 1))²\nΔA = 10 log₁₀((1 − b²ρ)/(1 − ρ))\nAtotal = A + ΔA</string>
+    <string name="feed_mismatch_model">A is the matched loss of the cable run. ΔA is the additional loss. The model covers a uniform feedline with real characteristic impedance, from the input to the load terminals. Connector, tuner and transmitter losses are outside that model.</string>
 </resources>

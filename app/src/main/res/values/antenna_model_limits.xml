@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_limits">Model limits</string>
+    <string name="model_moxon_result">Estimated dimensions for a round conductor of uniform diameter, with nominal feed impedance near 50 Ω.</string>
+    <string name="model_published_result">These dimensions belong to the selected published design. Follow its conductor and mounting details.</string>
+    <string name="model_moxon_gap">A is the width. B and D are the bent ends of the driven element and reflector. C is the gap on each side. Their sum B + C + D is the depth E. The gaps and bent ends determine coupling between the elements.</string>
+    <string name="model_moxon_check">Insulators, conductor coating, mounting height and ground can affect the built antenna. In its working position, check impedance and SWR, then verify front-to-back performance separately.</string>
+    <string name="model_jpole_result">k changes the length of the long branch, short branch and radiating section. Starting centre-to-centre spacing S and feed tap height A are estimated independently from the wavelength.</string>
+    <string name="model_jpole_setup">Measure in the working position with the feedline routed as intended. Refine the radiating length using the resonant frequency, then adjust the taps using input impedance and SWR. Measure again after each change.</string>
+    <string name="model_jpole_variant">A smaller spacing in a published design applies to that geometry. Slim Jim has its own folded section, gap and feed dimensions.</string>
+    <string name="model_dipole_factor">For the dipole, k accounts for the estimated shortening of the radiating arms. Cable velocity factor VF applies to the feedline.</string>
+    <string name="model_dipole_result">The physical dipole length is the sum of the two conducting arms. Add the feed gap to obtain the overall span.</string>
+    <string name="model_dipole_example">At 145 MHz, k = 0.95 gives about 982 mm total. As examples of reading Rothammel’s chart for isolated tubular dipoles, Ø25 mm gives about k = 0.928 and Ø10 mm about k = 0.944. Enter k manually and verify the assembled antenna in its working position.</string>
+    <string name="model_hb9cv_name">Rothammel · 2 m · fig. 23.2</string>
+    <string name="model_hb9cv_source">Rothammel, Antennas, vol. 2, §23.1.2, p. 43, fig. 23.2</string>
+    <string name="model_hb9cv_adjusted_capacitance">Capacitance reported after adjustment</string>
+    <string name="model_hb9cv_capacity_value">≈ %1$d %2$s</string>
+    <string name="model_hb9cv_open_published">Open the Rothammel 2 m design</string>
+    <string name="model_hb9cv_setup">X₁ is the centre conductor feed through the series trimmer. X₂ is the shield on the metal boom. The book gives about 12 pF for the fixed capacitor fitted after adjustment of this particular design.</string>
+</resources>

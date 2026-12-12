@@ -126,4 +126,5 @@
     <string name="yagi_nt1k_open_drawing">Открыть сборочный чертеж NT1K</string>
     <string name="yagi_nt1k_measure_result">КСВ 1,12 на 147,054 МГц</string>
     <string name="yagi_nt1k_open_measurement">Открыть график замера NT1K</string>
+    <string name="yagi_dg_mounted_lengths">Длины для монтажа уже включают поправку для крепления поверх алюминиевой траверсы 20 × 20 мм на стандартных изоляторах с винтом M3. Половинные длины в модели и полные монтажные длины приведены в разных колонках публикации DG7YBN.</string>
 </resources>

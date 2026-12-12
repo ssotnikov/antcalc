@@ -5,7 +5,7 @@
     <string name="opennec_badge_link">NEC2 Engine. Open the NEC-2 website</string>
     <string name="opennec_source">OpenNEC source code</string>
     <string name="opennec_check">Check in NEC</string>
-    <string name="opennec_conditions">OpenNEC %1$s. Free space, perfectly conducting round elements, a voltage source at the driven element center and 50 Ω reference impedance. Forward gain is along the boom toward the directors. F/B compares 0° and 180°.</string>
+    <string name="opennec_conditions">OpenNEC %1$s · Free space · Z₀ = 50 Ω</string>
     <string name="opennec_mounted">NEC requires straight-element model dimensions. Mounted dimensions support proportional scaling.</string>
     <string name="opennec_split">The feed model for a physically split driven element still needs validation. Dimension scaling is available.</string>
     <string name="opennec_unavailable">The OpenNEC engine is unavailable on this device.</string>
@@ -24,12 +24,11 @@
     <string name="opennec_at_frequency">Metrics at %1$s MHz</string>
     <string name="opennec_reference">Original geometry</string>
     <string name="opennec_adjusted">Scaled geometry</string>
-    <string name="opennec_impedance">Impedance · R %1$s Ω · X %2$s Ω</string>
-    <string name="opennec_metrics">SWR %1$s · gain %2$s dBi · F/B %3$s dB</string>
+    <string name="opennec_impedance">Feed-point impedance · R %1$s Ω · X %2$s Ω</string>
     <string name="opennec_band_result">Sampled ranges at SWR ≤ %1$s · %2$s MHz</string>
     <string name="opennec_no_band">No sampled points in the band meet the SWR threshold.</string>
     <string name="opennec_swr_plot">SWR by frequency</string>
-    <string name="opennec_azimuth_plot">Azimuth pattern in the element plane · 40 dB below the common peak</string>
+    <string name="opennec_azimuth_plot">Azimuth pattern · θ = 90° · %1$d° steps</string>
     <string name="opennec_plot_legend">Gray: original geometry. Color: after diameter correction.</string>
     <string name="opennec_optimize">Optimize element lengths for SWR</string>
     <string name="opennec_proposed">Proposed geometry</string>
@@ -75,4 +74,18 @@
     <string name="opennec_worst_grid">SWR at 50 Ω · maximum %1$s at %2$s MHz · %3$d samples, step %4$s kHz</string>
     <string name="opennec_pattern_details">Smith chart and radiation pattern</string>
     <string name="opennec_smith_grid_label">How to read the Smith chart grid</string>
+    <string name="opennec_model_title">Model assumptions</string>
+    <string name="opennec_model_geometry">Straight, round, perfectly conducting elements. The voltage source is at the center of the driven element. The impedance is reported at that feed point.</string>
+    <string name="opennec_model_mount">The boom, fasteners, insulators, feed gap, matching network, feedline, mast, ground and nearby objects can affect the built antenna. They are outside this model geometry.</string>
+    <string name="opennec_impedance_help">R is resistance and X is reactance. Positive X is inductive and negative X is capacitive. When X is near zero, SWR still depends on R.</string>
+    <string name="opennec_swr_value">SWR at 50 Ω · %1$s</string>
+    <string name="opennec_swr_help">SWR is calculated from the complex impedance at the source.</string>
+    <string name="opennec_forward_value">Forward gain · %1$s dBi</string>
+    <string name="opennec_forward_help">Gain along the director axis (0°) relative to an isotropic radiator. This value excludes mismatch to the 50 Ω line.</string>
+    <string name="opennec_axial_value">Axial F/B · %1$s dB</string>
+    <string name="opennec_axial_help">The difference in gain at 0° and 180° in the same cut. Rear lobes at other angles are visible in the pattern.</string>
+    <string name="opennec_grid_help">The threshold applies to sampled points. Values between points may differ. Assess gain and axial F/B separately.</string>
+    <string name="opennec_azimuth_help">0° is to the right, toward the directors. 180° is to the left. The outer ring shows the largest value across the plotted curves. Values 40 dB or more below that peak meet in the center.</string>
+    <string name="opennec_mesh_help">The difference between meshes shows sensitivity to segment count. Comparing with the built antenna requires measurements.</string>
+    <string name="opennec_optimization_help">Length optimization targets the worst SWR on the grid. After applying lengths, check gain and axial F/B again.</string>
 </resources>

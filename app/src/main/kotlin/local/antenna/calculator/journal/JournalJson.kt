@@ -178,15 +178,31 @@ internal object JournalJson {
 
     private fun encodeSweep(sweep: SweepComparison) = json("traces" to array(sweep.traces) { ref ->
         json("id" to ref.id, "name" to ref.name, "plane" to ref.plane, "referenceOhms" to ref.referenceOhms,
-            "points" to ref.points, "firstHz" to ref.firstHz, "lastHz" to ref.lastHz)
+            "points" to ref.points, "firstHz" to ref.firstHz, "lastHz" to ref.lastHz,
+            "context" to ref.context.takeUnless { it == SweepContext() }?.let(::encodeSweepContext))
     })
 
     private fun decodeSweep(o: JsonObject) = SweepComparison(o.list("traces", 2) { ref ->
         SweepAttachment(ref.string("id"), ref.string("name"), ref.string("plane"),
             ref.optionalDouble("referenceOhms") ?: invalid(),
             ref.long("points").also { require(it in 1..20_000) }.toInt(),
-            ref.optionalDouble("firstHz") ?: invalid(), ref.optionalDouble("lastHz") ?: invalid())
+            ref.optionalDouble("firstHz") ?: invalid(), ref.optionalDouble("lastHz") ?: invalid(),
+            ref.optionalObj("context")?.let(::decodeSweepContext) ?: SweepContext())
     })
+
+    private fun encodeSweepContext(context: SweepContext) = json(
+        "feedline" to context.feedline.name, "cable" to context.cable, "lengthMeters" to context.lengthMeters,
+        "velocityFactor" to context.velocityFactor, "installation" to context.installation, "note" to context.note,
+    )
+
+    private fun decodeSweepContext(context: JsonObject) = SweepContext(
+        feedline = SweepFeedline.valueOf(context.optionalString("feedline").orEmpty().ifEmpty { SweepFeedline.UNKNOWN.name }),
+        cable = context.optionalString("cable").orEmpty(),
+        lengthMeters = context.optionalDouble("lengthMeters"),
+        velocityFactor = context.optionalDouble("velocityFactor"),
+        installation = context.optionalString("installation").orEmpty(),
+        note = context.optionalString("note").orEmpty(),
+    )
 
     private fun encodeRecord(r: JournalRecord) = json(
         "id" to r.id.toString(), "title" to r.title, "time" to r.time.toString(), "antennaType" to r.antennaType.name,
@@ -242,7 +258,8 @@ internal object JournalJson {
     private data class JsonNumber(val raw: String)
 
     private class JsonObject(private val fields: Map<String, Any>) {
-        fun string(key: String): String = fields[key] as? String ?: invalid()
+        fun string(key: String): String = optionalString(key) ?: invalid()
+        fun optionalString(key: String): String? = fields[key]?.let { it as? String ?: invalid() }
         fun long(key: String): Long = optionalLong(key) ?: invalid()
         private fun optionalLong(key: String): Long? = fields[key]?.let { (it as? JsonNumber)?.raw?.toLongOrNull() ?: invalid() }
         fun optionalDouble(key: String): Double? = fields[key]?.let { (it as? JsonNumber)?.raw?.toDoubleOrNull()?.takeIf(Double::isFinite) ?: invalid() }

@@ -11,7 +11,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
@@ -24,7 +26,9 @@ import local.antenna.calculator.R
 import local.antenna.calculator.core.feedline.AttenuationUnit
 import local.antenna.calculator.core.feedline.FeedlineLoss
 import local.antenna.calculator.core.feedline.FeedlineLengthLimit
+import local.antenna.calculator.core.feedline.MismatchedFeedlineLoss
 import local.antenna.calculator.core.feedline.calculateFeedlineLoss
+import local.antenna.calculator.core.feedline.calculateMismatchedFeedlineLoss
 import local.antenna.calculator.core.units.FrequencyUnit
 import local.antenna.calculator.data.CableCatalog
 import local.antenna.calculator.data.CableProfile
@@ -49,26 +53,53 @@ private fun number(context: Context, value: Number, digits: Int): String =
         maximumFractionDigits = digits
     }.format(value)
 
-private fun rows(context: Context, result: FeedlineLoss, maximum: FeedlineMaximumCalculation? = null): List<Pair<Int, String>> = buildList {
-    fun addResult(label: Int, value: Double, unit: Int) {
-        val shown = if (value > 0 && value < 0.01) "< " + number(context, 0.01, 2) else number(context, value, 2)
+private fun rows(
+    context: Context,
+    result: FeedlineLoss,
+    maximum: FeedlineMaximumCalculation? = null,
+    mismatch: MismatchedFeedlineLoss? = null,
+): List<Pair<Int, String>> = buildList {
+    fun addResult(label: Int, value: Double, unit: Int, digits: Int = 2) {
+        val minimum = if (digits == 3) 0.001 else 0.01
+        val shown = if (value > 0 && value < minimum) "< " + number(context, minimum, digits) else number(context, value, digits)
         add(label to context.getString(unit, shown))
     }
-    if (maximum == null) addResult(R.string.feedline_loss, result.decibels, R.string.matching_db)
+    if (mismatch != null) {
+        addResult(R.string.feed_mismatch_matched, mismatch.matchedDecibels, R.string.matching_db, 3)
+        addResult(R.string.feed_mismatch_extra, mismatch.additionalDecibels, R.string.matching_db, 3)
+        addResult(R.string.feed_mismatch_total, result.decibels, R.string.matching_db, 3)
+    } else if (maximum == null) addResult(R.string.feedline_loss, result.decibels, R.string.matching_db)
     else {
         addResult(R.string.feed_limit_cable_loss, maximum.cableDecibels.toDouble(), R.string.matching_db)
         addResult(R.string.feed_limit_connection_result, maximum.connectionDecibels.toDouble(), R.string.matching_db)
         addResult(R.string.feed_limit_total_loss, result.decibels, R.string.matching_db)
     }
-    addResult(R.string.feedline_transmitted, result.transmittedFraction * 100, R.string.matching_percent)
-    result.outputWatts?.let { addResult(R.string.feedline_output, it, R.string.feedline_watts) }
-    result.lostWatts?.let { addResult(if (maximum == null) R.string.feedline_lost else R.string.feed_limit_line_lost, it, R.string.feedline_watts) }
+    addResult(if (mismatch == null) R.string.feedline_transmitted else R.string.feed_mismatch_share,
+        result.transmittedFraction * 100, R.string.matching_percent)
+    result.outputWatts?.let {
+        addResult(if (mismatch == null) R.string.feedline_output else R.string.feed_mismatch_load, it, R.string.feedline_watts)
+    }
+    result.lostWatts?.let {
+        val label = when {
+            mismatch != null -> R.string.feed_mismatch_dissipated
+            maximum != null -> R.string.feed_limit_line_lost
+            else -> R.string.feedline_lost
+        }
+        addResult(label, it, R.string.feedline_watts)
+    }
 }
 
-private fun FeedlineDraft.calculate(
+private fun FeedlineDraft.calculateStandard(
     profile: CableProfile?, allowProvisional: Boolean = false, passportFrequency: Long? = hertz(),
 ): FeedlineLoss? {
     if (task == FeedlineTask.MAXIMUM_LENGTH) return maximumCalculation(profile, allowProvisional, passportFrequency)?.transmission
+    if (task == FeedlineTask.MISMATCH_LOSS) return null
+    return matchedLoss(profile, allowProvisional, passportFrequency)
+}
+
+private fun FeedlineDraft.matchedLoss(
+    profile: CableProfile?, allowProvisional: Boolean = false, passportFrequency: Long? = hertz(),
+): FeedlineLoss? {
     val hertz = hertz() ?: return null
     val length = metres() ?: return null
     val inputWatts = watts()
@@ -79,6 +110,42 @@ private fun FeedlineDraft.calculate(
     } else {
         val attenuation = profile?.attenuation?.get(passportFrequency) ?: return null
         calculateFeedlineLoss(length, attenuation, profile.unit, inputWatts)
+    }
+}
+
+private fun FeedlineDraft.calculateMismatch(profile: CableProfile?): MismatchedFeedlineLoss? {
+    val hertz = hertz() ?: return null
+    val swr = swr()?.takeIf { loadSwrHertz == hertz } ?: return null
+    val matched = matchedLoss(profile) ?: return null
+    return calculateMismatchedFeedlineLoss(matched.decibels, swr, watts())
+}
+
+private fun FeedlineTask.title() = when (this) {
+    FeedlineTask.LOSS -> R.string.feed_task_loss
+    FeedlineTask.MAXIMUM_LENGTH -> R.string.feed_task_max
+    FeedlineTask.MISMATCH_LOSS -> R.string.feed_task_mismatch
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FeedlineTaskPicker(selected: FeedlineTask, enabled: Boolean, select: (FeedlineTask) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = enabled && it }) {
+        OutlinedTextField(
+            value = stringResource(selected.title()), onValueChange = {}, readOnly = true, enabled = enabled,
+            label = { Text(stringResource(R.string.feed_task)) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled)
+                .testTag("feedline-task"),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            FeedlineTask.entries.forEach { task ->
+                DropdownMenuItem(text = { Text(stringResource(task.title())) }, onClick = {
+                    expanded = false
+                    select(task)
+                }, modifier = Modifier.testTag("feedline-task-${task.name}"))
+            }
+        }
     }
 }
 
@@ -103,7 +170,11 @@ internal fun FeedlineScreen(
     } else null
     val previewFrequency = previewHertz?.let { context.frequencyWithUnit(it, draft.frequencyUnit) }
     val provisional = draft.profileId == null && hertz != null && draft.manualAttenuation() != null && draft.attenuationHertz != hertz
-    val result = draft.calculate(profile, allowProvisional = true, passportFrequency = previewHertz ?: hertz)
+    val mismatchMode = draft.task == FeedlineTask.MISMATCH_LOSS
+    val staleSwr = hertz != null && draft.swr() != null && draft.loadSwrHertz != hertz
+    val mismatch = if (mismatchMode) draft.calculateMismatch(profile) else null
+    val result = if (mismatchMode) mismatch?.transmission
+        else draft.calculateStandard(profile, allowProvisional = true, passportFrequency = previewHertz ?: hertz)
     val maximumMode = draft.task == FeedlineTask.MAXIMUM_LENGTH
     val maximum = if (maximumMode) draft.maximumCalculation(profile, true, previewHertz ?: hertz) else null
     var illustration by rememberSaveable { mutableStateOf(FeedlineIllustration.CHART) }
@@ -117,12 +188,10 @@ internal fun FeedlineScreen(
             .testTag("feedline-scroll"),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        HelpText(if (maximumMode) R.string.feed_limit_limits else R.string.feedline_limits)
+        if (!mismatchMode) HelpText(if (maximumMode) R.string.feed_limit_limits else R.string.feedline_limits)
         StorageNotice(state, onEvent)
-        ChoicePicker(stringResource(R.string.feed_task), FeedlineTask.entries, draft.task,
-            { stringResource(if (it == FeedlineTask.LOSS) R.string.feed_task_loss else R.string.feed_task_max) },
-            { task -> if (enabled) edit { it.copy(task = task) } }, "feedline-task")
-        HelpText(if (maximumMode) R.string.feed_limit_screen_intro else R.string.feedline_screen_intro)
+        FeedlineTaskPicker(draft.task, enabled) { task -> edit { it.copy(task = task) } }
+        if (!mismatchMode) HelpText(if (maximumMode) R.string.feed_limit_screen_intro else R.string.feedline_screen_intro)
         FeedlineHeading(R.string.feedline_inputs)
         ChoicePicker(stringResource(R.string.feedline_method), listOf(true, false), draft.profileId != null,
             { stringResource(if (it) R.string.feedline_datasheet else R.string.feedline_manual) },
@@ -150,7 +219,7 @@ internal fun FeedlineScreen(
             ChoicePicker(stringResource(R.string.feedline_attenuation_unit), AttenuationUnit.entries, draft.attenuationUnit,
                 { stringResource(it.label()) }, { unit -> edit { it.copy(attenuationUnit = unit) } }, "feedline-unit")
             if (provisional) {
-                HelpText(R.string.feed_provisional)
+                HelpText(if (mismatchMode) R.string.feedline_confirm_frequency else R.string.feed_provisional)
                 OutlinedButton({ edit { it.copy(attenuationHertz = it.hertz()) } }, enabled = enabled) {
                     Text(stringResource(R.string.feedline_confirm_attenuation))
                 }
@@ -161,7 +230,8 @@ internal fun FeedlineScreen(
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("feedline-datasheet-value"))
             } else if (hertz != null) {
                 if (previewHertz != null && previewFrequency != null) {
-                    SelectableText(stringResource(R.string.feedline_preview_explanation, previewFrequency),
+                    val explanation = if (mismatchMode) R.string.feed_mismatch_catalog_frequency else R.string.feedline_preview_explanation
+                    SelectableText(stringResource(explanation, previewFrequency),
                         style = MaterialTheme.typography.bodyMedium)
                     OutlinedButton({ edit { it.chooseFrequency(previewHertz) } }, enabled = enabled,
                         modifier = Modifier.testTag("feedline-use-preview-frequency")) {
@@ -200,15 +270,30 @@ internal fun FeedlineScreen(
             }
             HelpText(R.string.feed_limit_connections_help)
         } else {
-        FeedlineField(draft.length, stringResource(R.string.feedline_length), enabled, "feedline-length",
-            if (draft.length.isNotBlank() && draft.metres() == null) R.string.feedline_length_error else null) {
-            edit { value -> value.copy(length = it.boundedNumericText()) }
+            FeedlineField(draft.length, stringResource(R.string.feedline_length), enabled, "feedline-length",
+                if (draft.length.isNotBlank() && draft.metres() == null) R.string.feedline_length_error else null) {
+                edit { value -> value.copy(length = it.boundedNumericText()) }
+            }
         }
+        if (mismatchMode) {
+            FeedlineField(draft.loadSwr, stringResource(R.string.feed_mismatch_swr), enabled, "feedline-load-swr",
+                if (draft.loadSwr.isNotBlank() && draft.swr() == null) R.string.feed_mismatch_swr_error else null,
+                filterDecimal = false) { input -> edit { it.editLoadSwr(input) } }
+            HelpText(R.string.feed_mismatch_swr_help)
+            if (staleSwr) {
+                HelpText(R.string.feed_mismatch_swr_stale)
+                OutlinedButton({ edit { it.copy(loadSwrHertz = it.hertz()) } }, enabled = enabled,
+                    modifier = Modifier.testTag("feedline-confirm-load-swr")) {
+                    Text(stringResource(R.string.feed_mismatch_confirm_swr))
+                }
+            }
         }
-        FeedlineField(draft.power, stringResource(R.string.feedline_power), enabled, "feedline-power",
+        val powerLabel = if (mismatchMode) R.string.feed_mismatch_power else R.string.feedline_power
+        FeedlineField(draft.power, stringResource(powerLabel), enabled, "feedline-power",
             if (draft.power.isNotBlank() && draft.watts() == null) R.string.feedline_power_error else null) {
             edit { value -> value.copy(power = it.boundedNumericText()) }
         }
+        if (mismatchMode) HelpText(R.string.feed_mismatch_power_help)
         FeedlineHeading(R.string.feedline_result, Modifier.testTag("feedline-result-heading"))
         if (maximumMode) {
             ChoicePicker(stringResource(R.string.feed_limit_view), FeedlineIllustration.entries, illustration,
@@ -221,7 +306,7 @@ internal fun FeedlineScreen(
         }
         if (maximumMode && illustration != FeedlineIllustration.CABLE) {
             FeedlineLimitIllustration(illustration, maximum, draft.allowedDecibels(), draft.connectionDecibels(), status)
-        } else {
+        } else if (!mismatchMode) {
             fun watts(value: Double?) = value?.let {
                 val shown = if (it > 0 && it < .01) "< " + number(context, .01, 2) else number(context, it, 2)
                 resources.getString(R.string.feedline_watts, shown)
@@ -269,13 +354,32 @@ internal fun FeedlineScreen(
                                 else -> R.string.feed_limit_rounding
                             })
                         }
-                        rows(context, result, maximum).forEach { (label, value) ->
-                            Column(Modifier.semantics(mergeDescendants = true) {}) {
-                                Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
-                                Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                        val stackedMismatch = LocalDensity.current.fontScale > 1.3f ||
+                            LocalConfiguration.current.screenWidthDp < 360
+                        rows(context, result, maximum, mismatch).forEach { (label, value) ->
+                            if (mismatchMode && !stackedMismatch) {
+                                val color = if (label == R.string.feed_mismatch_total) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurface
+                                Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Text(stringResource(label), Modifier.weight(1f), color = color)
+                                    Text(value, color = color)
+                                }
+                            } else {
+                                Column(Modifier.semantics(mergeDescendants = true) {}) {
+                                    Text(stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                                    Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                        if (mismatchMode) {
+                            draft.watts()?.let { accepted ->
+                                Text(stringResource(R.string.feed_mismatch_balance,
+                                    number(context, accepted, 2), number(context, requireNotNull(result.outputWatts), 2)))
                             }
                         }
                         LinearProgressIndicator(progress = { result.transmittedFraction.toFloat() }, modifier = Modifier.fillMaxWidth())
+                        if (mismatchMode) HelpText(R.string.feed_mismatch_legend)
                     }
                 }
             }
@@ -284,8 +388,9 @@ internal fun FeedlineScreen(
             focus.clearFocus()
             val latest = currentState().draft.feedline
             val currentProfile = catalog.profile(latest.profileId)
-            val currentResult = latest.calculate(currentProfile) ?: return@Button
-            val report = report(context, latest, currentProfile, currentResult)
+            val currentMismatch = if (latest.task == FeedlineTask.MISMATCH_LOSS) latest.calculateMismatch(currentProfile) else null
+            val currentResult = (currentMismatch?.transmission ?: latest.calculateStandard(currentProfile)) ?: return@Button
+            val report = report(context, latest, currentProfile, currentResult, currentMismatch)
             (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(
                 ClipData.newPlainText(appName, report),
             )
@@ -305,9 +410,16 @@ internal fun FeedlineScreen(
                 SelectableText(stringResource(R.string.feed_limit_example),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (maximumMode) SelectableText(stringResource(R.string.feed_limit_power_formula))
-            else SelectableText("A = α × L / L₀\nT = 10⁽⁻ᴬ/¹⁰⁾\nP₂ = P₁ × T\nΔP = P₁ × (1 − T)")
-            HelpText(if (maximumMode) R.string.feed_limit_power_help else R.string.feedline_formula_help)
+            when {
+                maximumMode -> SelectableText(stringResource(R.string.feed_limit_power_formula))
+                mismatchMode -> SelectableText(stringResource(R.string.feed_mismatch_formula))
+                else -> SelectableText("A = α × L / L₀\nT = 10⁽⁻ᴬ/¹⁰⁾\nP₂ = P₁ × T\nΔP = P₁ × (1 − T)")
+            }
+            HelpText(when {
+                maximumMode -> R.string.feed_limit_power_help
+                mismatchMode -> R.string.feed_mismatch_model
+                else -> R.string.feedline_formula_help
+            })
             if (maximumMode) WebLinkButton({ openSourceWithFeedback(context, FEEDLINE_LOSS_METHOD_URL) }) {
                 Text(stringResource(R.string.feed_limit_source))
             }
@@ -324,10 +436,10 @@ private fun FeedlineHeading(resource: Int, modifier: Modifier = Modifier) {
 @Composable
 private fun FeedlineField(
     value: String, label: String, enabled: Boolean, tag: String, error: Int?,
-    megahertz: Boolean = false, onEdit: (String) -> Unit,
+    megahertz: Boolean = false, filterDecimal: Boolean = true, onEdit: (String) -> Unit,
 ) {
     val (fieldModifier, frequencyTransformation) = megahertzFieldPresentation(Modifier, megahertz)
-    AppTextField(value, { if (it.acceptsDecimalEdit()) onEdit(it) }, visualTransformation = frequencyTransformation, label = label, enabled = enabled, singleLine = true,
+    AppTextField(value, { if (!filterDecimal || it.acceptsDecimalEdit()) onEdit(it) }, visualTransformation = frequencyTransformation, label = label, enabled = enabled, singleLine = true,
         isError = error != null, supportingText = error?.let { { Text(stringResource(it)) } },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         modifier = fieldModifier.fillMaxWidth().testTag(tag))
@@ -372,7 +484,10 @@ internal fun CableProfileSource(profile: CableProfile) {
     }
 }
 
-private fun report(context: Context, draft: FeedlineDraft, profile: CableProfile?, result: FeedlineLoss): String = buildString {
+private fun report(
+    context: Context, draft: FeedlineDraft, profile: CableProfile?, result: FeedlineLoss,
+    mismatch: MismatchedFeedlineLoss?,
+): String = buildString {
     appendLine(context.getString(R.string.feedline_title))
     val frequencyUnit = context.getString(draft.frequencyUnit.labelResource())
     val frequency = context.formatFrequency(requireNotNull(draft.hertz()), draft.frequencyUnit)
@@ -386,7 +501,15 @@ private fun report(context: Context, draft: FeedlineDraft, profile: CableProfile
     } else {
         appendLine(context.getString(R.string.feedline_length) + ": " + number(context, requireNotNull(draft.metres()), LengthUnit.METERS.displayScale))
     }
-    draft.watts()?.let { appendLine(context.getString(R.string.feedline_power) + ": " + number(context, it, 32)) }
+    if (mismatch != null) {
+        appendLine(context.getString(R.string.feed_task_mismatch))
+        appendLine(context.getString(R.string.feed_mismatch_swr) + " · " + draft.loadSwr)
+        appendLine(context.getString(R.string.feed_mismatch_swr_help))
+    }
+    draft.watts()?.let {
+        val power = if (mismatch == null) R.string.feedline_power else R.string.feed_mismatch_power
+        appendLine(context.getString(power) + ": " + number(context, it, 32))
+    }
     val attenuation: BigDecimal = if (profile != null) profile.attenuation.getValue(requireNotNull(draft.hertz()))
         else requireNotNull(draft.manualAttenuation())
     val unit = profile?.unit ?: draft.enteredAttenuationUnit
@@ -400,8 +523,12 @@ private fun report(context: Context, draft: FeedlineDraft, profile: CableProfile
         appendLine(context.getString(R.string.feedline_manual))
     }
     appendLine()
-    rows(context, result, maximum).forEach { (label, value) -> appendLine(context.getString(label) + ": " + value) }
-    append(context.getString(if (maximum == null) R.string.feedline_limits else R.string.feed_limit_limits))
+    rows(context, result, maximum, mismatch).forEach { (label, value) -> appendLine(context.getString(label) + ": " + value) }
+    append(context.getString(when {
+        mismatch != null -> R.string.feed_mismatch_model
+        maximum != null -> R.string.feed_limit_limits
+        else -> R.string.feedline_limits
+    }))
 }
 
 private fun maximumLengthValue(context: Context, maximum: FeedlineMaximumCalculation?): String = when (val limit = maximum?.limit) {

@@ -111,7 +111,7 @@ class JournalAcceptanceTest {
         click("open-journal")
         val project = hasTestTag("journal-project") and hasText(title)
         compose.onNodeWithTag("journal-projects").performScrollToNode(project)
-        compose.onNode(project).performClick()
+        compose.onNode(project).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitFor("journal-history")
         val record = hasText(saved.title) and hasClickAction()
         compose.onNodeWithTag("journal-history").performScrollToNode(record)

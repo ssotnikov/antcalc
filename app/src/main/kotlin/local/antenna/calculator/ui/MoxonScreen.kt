@@ -204,6 +204,12 @@ internal fun MoxonScreen(
                 val dimension = MoxonDimension.entries[index]
                 SelectableText("${dimension.mark} · ${stringResource(dimension.label)} — ${length(mm)}")
             }
+            HelpText(if (published == null) R.string.model_moxon_result else R.string.model_published_result)
+            MoxonDisclosure(R.string.model_limits) {
+                HelpText(R.string.model_moxon_gap)
+                if (published == null) HelpText(R.string.moxon_domain)
+                HelpText(R.string.model_moxon_check)
+            }
             published?.sourceUnit?.let { original ->
                 MoxonDisclosure(R.string.moxon_original) {
                     dimensions.valuesMm.forEachIndexed { index, mm ->

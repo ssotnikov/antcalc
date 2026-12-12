@@ -12,7 +12,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import local.antenna.calculator.core.layout.YagiScaling
 import local.antenna.calculator.core.layout.YagiScaling.Element
+import kotlin.math.hypot
 import local.antenna.calculator.core.matching.MatchingMeasure
 import local.antenna.calculator.core.matching.matchingFromImpedance
 import org.json.JSONObject
@@ -56,6 +58,41 @@ class OpenNecAcceptanceTest {
                 }
             }
         }
+    }
+
+    @Test fun explainsMetricsForProportionalAndDiameterAdjustedYagi() = runBlocking {
+        val originalHz = 145_000_000L
+        val targetHz = 290_000_000L
+        val grid = listOf(144_000_000L, originalHz, 146_000_000L)
+        val scaledGrid = grid.map { it * 2 }
+        fun scaled(mode: YagiScaling.Mode, elements: List<Element>) = checkNotNull(
+            YagiScaling.calculate(mode, YagiScaling.Geometry.FREE_ELEMENTS, originalHz, targetHz, elements)
+        ).elements
+        val proportional = scaled(YagiScaling.Mode.FREQUENCY, yagi)
+        val corrected = scaled(YagiScaling.Mode.BOTH, yagi.map { it.copy(targetDiameter = .003) })
+        assertEquals(proportional.map { it.position }, corrected.map { it.position })
+        val original = checkNotNull(OpenNec.sweep(yagi, List(yagi.size) { 21 }, 1, grid))
+        val reference = checkNotNull(OpenNec.sweep(proportional, List(yagi.size) { 21 }, 1, scaledGrid))
+        val adjusted = checkNotNull(OpenNec.sweep(corrected, List(yagi.size) { 21 }, 1, scaledGrid))
+        assertEquals(scaledGrid, adjusted.map { it.frequencyHz })
+        original.zip(reference).forEach { (a, b) ->
+            assertEquals(a.resistance, b.resistance, .01)
+            assertEquals(a.reactance, b.reactance, .01)
+            assertEquals(a.forwardDbi, b.forwardDbi, .02)
+            assertEquals(a.frontToBackDb, b.frontToBackDb, .04)
+        }
+        checkNotNull(maximumNecShift(reference, adjusted, scaledGrid)).let { assertTrue(it.ohms > .01) }
+        for ((label, points) in listOf("original" to original, "scaled" to reference, "diameter" to adjusted)) {
+            for (p in points) {
+                val reflection = hypot(p.resistance - 50, p.reactance) / hypot(p.resistance + 50, p.reactance)
+                val rear = p.azimuthDbi[36]
+                assertEquals((1 + reflection) / (1 - reflection), p.swr, 1e-10)
+                assertEquals(p.azimuthDbi[0] - rear, p.frontToBackDb, 0.0)
+                Log.i("YagiModelControl", listOf(OpenNec.VERSION, label, p.frequencyHz, p.resistance,
+                    p.reactance, p.swr, p.forwardDbi, rear, p.frontToBackDb).joinToString(","))
+            }
+        }
+        Unit
     }
 
     @Test fun dk7zbMeshRefinementMatchesTheDesktopReference() = runBlocking {

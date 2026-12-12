@@ -28,15 +28,34 @@ class FeedlineDraftTest {
         FeedlinePreferences.write(preferences, draft)
         assertEquals(draft, FeedlinePreferences.read(preferences))
         assertEquals(draft, FeedlineDraftCodec.decode(FeedlineDraftCodec.encode(draft)))
-        preferences[intPreferencesKey("feedline.schema")] = 3
+        preferences[intPreferencesKey("feedline.schema")] = 4
         assertThrows(UnsupportedSchemaException::class.java) { FeedlinePreferences.read(preferences) }
     }
+    @Test fun savesMismatchAndPreservesConfirmationOnlyForTheSameFrequency() {
+        val draft = FeedlineDraft(frequency = "145", task = FeedlineTask.MISMATCH_LOSS).editLoadSwr("3,25")
+        assertEquals(3.25, draft.swr()!!, 0.0)
+        assertEquals(145_000_000L, draft.loadSwrHertz)
+        val converted = draft.changeFrequencyUnit(FrequencyUnit.KILOHERTZ)
+        assertEquals(converted.hertz(), converted.loadSwrHertz)
+        val changed = converted.chooseFrequency(146_000_000)
+        assertNotEquals(changed.hertz(), changed.loadSwrHertz)
+        assertEquals("3,25", changed.loadSwr)
+        assertNull(changed.editLoadSwr("NaN").swr())
+        val preferences = mutablePreferencesOf()
+        FeedlinePreferences.write(preferences, changed)
+        assertEquals(changed, FeedlinePreferences.read(preferences))
+        assertEquals(changed, FeedlineDraftCodec.decode(FeedlineDraftCodec.encode(changed)))
+    }
+
     @Test fun readsLegacyPreferencesWithoutInventingNewInputs() {
         val draft = FeedlineDraft(profileId = null, frequency = "145", length = "11", power = "3",
             attenuation = "10", attenuationHertz = 145_000_000, task = FeedlineTask.MAXIMUM_LENGTH,
             allowedLoss = "7.5", connectionLoss = "0.8")
         val preferences = mutablePreferencesOf()
         FeedlinePreferences.write(preferences, draft)
+        preferences[intPreferencesKey("feedline.schema")] = 2
+        assertEquals(draft, FeedlinePreferences.read(preferences))
+        assertEquals(draft, FeedlineDraftCodec.decode(FeedlineDraftCodec.encode(draft).take(12)))
         preferences[intPreferencesKey("feedline.schema")] = 1
         for (key in listOf("task", "allowedLoss", "connectionLoss")) {
             preferences.remove(androidx.datastore.preferences.core.stringPreferencesKey("feedline.$key"))

@@ -116,6 +116,12 @@ internal fun JPoleScreen(
                     modifier = Modifier.testTag(key), style = MaterialTheme.typography.bodyLarge)
                 HorizontalDivider()
             }
+            HelpText(R.string.model_jpole_result)
+            JPolePanel(R.string.model_limits) {
+                HelpText(R.string.jpole_matching)
+                HelpText(R.string.model_jpole_setup)
+                HelpText(R.string.model_jpole_variant)
+            }
         }
         JPolePanel(R.string.jpole_formulaTitle) { JPoleFormulaContent() }
         JPolePanel(R.string.jpole_copperBuildTitle) {

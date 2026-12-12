@@ -45,4 +45,23 @@
     <string name="feedline_provisional_label">Предварительно · подтвердите затухание</string>
     <string name="feedline_enter_length">Введите длину кабеля для расчета потерь.</string>
     <string name="feedline_enter_power">Введите входную мощность, чтобы увидеть результат в ваттах.</string>
+    <string name="feed_task_mismatch">Потери при рассогласовании</string>
+    <string name="feed_mismatch_swr">КСВ у нагрузки</string>
+    <string name="feed_mismatch_swr_help">Измеряйте КСВ на выходе фидера, у клемм антенны. Опорное сопротивление измерителя должно соответствовать волновому сопротивлению кабеля.</string>
+    <string name="feed_mismatch_swr_error">Введите КСВ от 1 до 1 000 000.</string>
+    <string name="feed_mismatch_swr_stale">Частота изменилась. Введите КСВ для новой частоты или подтвердите прежнее значение.</string>
+    <string name="feed_mismatch_confirm_swr">Подтвердить КСВ</string>
+    <string name="feed_mismatch_catalog_frequency">В паспорте нет точки для этой частоты. Ближайшая паспортная точка — %1$s. Выберите ее или введите затухание вручную.</string>
+    <string name="feed_mismatch_power">Мощность, принятая фидером, Вт</string>
+    <string name="feed_mismatch_power_help">Прямая мощность минус отраженная на входе фидера. Поле можно оставить пустым.</string>
+    <string name="feed_mismatch_matched">Согласованные потери</string>
+    <string name="feed_mismatch_extra">Добавочные потери</string>
+    <string name="feed_mismatch_total">Полные потери</string>
+    <string name="feed_mismatch_share">Доля мощности на нагрузке</string>
+    <string name="feed_mismatch_load">Мощность на нагрузке</string>
+    <string name="feed_mismatch_dissipated">Рассеяно в фидере</string>
+    <string name="feed_mismatch_balance">Принято фидером %1$s Вт · получено нагрузкой %2$s Вт</string>
+    <string name="feed_mismatch_legend">Шкала показывает долю принятой входной мощности, дошедшую до нагрузки.</string>
+    <string name="feed_mismatch_formula">b = 10⁽⁻ᴬ/¹⁰⁾\nρ = ((КСВ − 1)/(КСВ + 1))²\nΔA = 10 log₁₀((1 − b²ρ)/(1 − ρ))\nAполные = A + ΔA</string>
+    <string name="feed_mismatch_model">A — потери согласованного отрезка кабеля, ΔA — добавочные потери. Модель описывает однородный фидер с вещественным волновым сопротивлением между входом и клеммами нагрузки. Потери разъемов, тюнера и передатчика лежат за пределами модели.</string>
 </resources>

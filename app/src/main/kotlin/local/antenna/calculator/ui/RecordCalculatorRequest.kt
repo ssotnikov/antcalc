@@ -96,6 +96,7 @@ internal data class RecordCalculatorRequest(
             if (source in listOf(TransferSource.SIZING, TransferSource.TRIMMING) && record.antennaType !in AntennaType.straightConductors) return null
             if (source == TransferSource.CANTENNA && snapshot.model != "cantenna_calculated" && CantennaDesign.entries.none { it.model == snapshot.model }) return null
             if (source == TransferSource.HB9CV && snapshot.model != local.antenna.calculator.core.Hb9cvAerial.MODEL &&
+                snapshot.model != HB9CV_ROTHAMMEL_MODEL &&
                 snapshot.model !in (0 until 22).map { "hb9cv_$it" }) return null
             return request
         }

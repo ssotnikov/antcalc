@@ -232,6 +232,7 @@ internal fun YagiCalculatorScreen(
         if (profile != YagiProfile.NT1K) YagiProperty(R.string.frequency, profile.frequency(context))
         if (profile.usesNominalXpolFrequency) HelpText(R.string.yagi_xpol_nominal)
         YagiProperty(R.string.yagi_mount, stringResource(profile.mount))
+        if (profile == YagiProfile.YBN) HelpText(R.string.yagi_dg_mounted_lengths)
         YagiProperty(R.string.yagi_feed, stringResource(profile.feed))
         val published = profile.publishedNotes
         val isGtv = profile.hasBentDipole

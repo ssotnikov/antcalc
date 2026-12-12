@@ -3790,6 +3790,7 @@ internal fun HandbookCardScreen(
     initialAntenna: HandbookAntenna,
     onOpenCalculator: (() -> Unit)? = null,
     onOpenRelated: (() -> Unit)? = null,
+    onOpenHb9cvPublished: (() -> Unit)? = null,
 ) {
     val variants = initialAntenna.catalogVariants
     var selectedId by rememberSaveable(initialAntenna.id) { mutableStateOf(initialAntenna.id) }
@@ -5239,6 +5240,12 @@ internal fun HandbookCardScreen(
                             HandbookSourceLink(R.string.handbook_delta_cebik_feed, DELTA_CEBIK_FEED, "handbook-delta-cebik-feed")
                         }
                         HandbookAntenna.HB9CV -> {
+                            if (onOpenHb9cvPublished != null) {
+                                TextButton(onClick = onOpenHb9cvPublished) {
+                                    Text(stringResource(R.string.model_hb9cv_open_published))
+                                }
+                            }
+                            HandbookSourceLink(R.string.model_hb9cv_source, Hb9cvSource.ROTH_2M.url, "handbook-hb9cv-rothammel")
                             HandbookSourceLink(R.string.handbook_hb9cv_baumgartner, Hb9cvSource.BAUM.url, "handbook-hb9cv-baumgartner")
                             HandbookSourceLink(R.string.handbook_hb9cv_aerial, Hb9cvSource.AERIAL.url, "handbook-hb9cv-aerial")
                             HandbookSourceLink(R.string.handbook_hb9cv_cebik, Hb9cvSource.CEBIK.url, "handbook-hb9cv-cebik")

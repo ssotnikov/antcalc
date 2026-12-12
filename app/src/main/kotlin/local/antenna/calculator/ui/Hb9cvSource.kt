@@ -94,6 +94,10 @@ internal enum class Hb9cvSource(val author: Int, val title: Int, val url: String
         R.string.hb9cv_author_roth, R.string.hb9cv_work_roth,
         "https://djvu.online/file/bKBAEzad3ouHk",
     ),
+    ROTH_2M(
+        R.string.hb9cv_author_roth, R.string.model_hb9cv_source,
+        "https://djvu.online/file/pG9SqyiSgSRPN",
+    ),
     SNES(
         R.string.hb9cv_author_snes, R.string.hb9cv_work_snes,
         "https://www.rlocman.ru/shem/schematics.html?di=4994",

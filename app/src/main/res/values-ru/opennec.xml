@@ -5,7 +5,7 @@
     <string name="opennec_badge_link">NEC2 Engine. Открыть сайт NEC-2</string>
     <string name="opennec_source">Исходный код OpenNEC</string>
     <string name="opennec_check">Проверить в NEC</string>
-    <string name="opennec_conditions">OpenNEC %1$s. Свободное пространство, идеально проводящие круглые элементы, источник напряжения в центре вибратора, Z₀ = 50 Ом. Усиление показано в направлении директоров. F/B сравнивает направления 0° и 180°.</string>
+    <string name="opennec_conditions">OpenNEC %1$s · свободное пространство · Z₀ = 50 Ом</string>
     <string name="opennec_mounted">Для NEC нужны размеры прямых элементов из модели. Монтажные размеры доступны для пропорционального переноса.</string>
     <string name="opennec_split">Модель питания для вибратора с физическим зазором еще не проверена. Расчет размеров доступен.</string>
     <string name="opennec_unavailable">Ядро OpenNEC недоступно на этом устройстве.</string>
@@ -24,12 +24,11 @@
     <string name="opennec_at_frequency">Показатели на %1$s МГц</string>
     <string name="opennec_reference">Исходная геометрия</string>
     <string name="opennec_adjusted">Пересчитанная геометрия</string>
-    <string name="opennec_impedance">Импеданс · R %1$s Ом · X %2$s Ом</string>
-    <string name="opennec_metrics">КСВ %1$s · усиление %2$s dBi · F/B %3$s дБ</string>
+    <string name="opennec_impedance">Входной импеданс · R %1$s Ом · X %2$s Ом</string>
     <string name="opennec_band_result">Точки сетки при КСВ ≤ %1$s · %2$s МГц</string>
     <string name="opennec_no_band">В заданной полосе нет точек ниже или на уровне порога КСВ.</string>
     <string name="opennec_swr_plot">КСВ по частоте</string>
-    <string name="opennec_azimuth_plot">Диаграмма в плоскости элементов · 40 дБ от общего максимума</string>
+    <string name="opennec_azimuth_plot">Азимутальная диаграмма · θ = 90° · шаг %1$d°</string>
     <string name="opennec_plot_legend">Серая линия — исходная геометрия. Цветная линия — после поправки на диаметр.</string>
     <string name="opennec_optimize">Подобрать длины по КСВ</string>
     <string name="opennec_proposed">Предложенная геометрия</string>
@@ -75,4 +74,18 @@
     <string name="opennec_worst_grid">КСВ к 50 Ом · максимум %1$s при %2$s МГц · сетка из %3$d частот, шаг %4$s кГц</string>
     <string name="opennec_pattern_details">Диаграмма Смита и направленность</string>
     <string name="opennec_smith_grid_label">Как читать сетку диаграммы Смита</string>
+    <string name="opennec_model_title">Что учтено в модели</string>
+    <string name="opennec_model_geometry">Прямые круглые идеально проводящие элементы. Источник напряжения расположен в центре активного элемента. Импеданс приведен к этой точке питания.</string>
+    <string name="opennec_model_mount">На собранную антенну также влияют траверса, крепеж, изоляторы, зазор вибратора, согласующее устройство, фидер, мачта, земля и соседние конструкции. В этой модели этих деталей нет.</string>
+    <string name="opennec_impedance_help">R — активная часть, X — реактивная. Плюс у X означает индуктивную реактивность, минус — емкостную. При X около нуля КСВ зависит от R.</string>
+    <string name="opennec_swr_value">КСВ относительно 50 Ом · %1$s</string>
+    <string name="opennec_swr_help">КСВ вычисляется из комплексного импеданса у источника.</string>
+    <string name="opennec_forward_value">Усиление вперед · %1$s dBi</string>
+    <string name="opennec_forward_help">Усиление по оси директоров (0°) относительно изотропного излучателя. Отражение в линии 50 Ом здесь не учтено.</string>
+    <string name="opennec_axial_value">Осевое F/B · %1$s дБ</string>
+    <string name="opennec_axial_help">Разность усилений в направлениях 0° и 180° в одном срезе. Задние лепестки в других направлениях видны на диаграмме.</string>
+    <string name="opennec_grid_help">Порог применяется к рассчитанным точкам. Значения между ними могут отличаться. Усиление и осевое F/B оцениваются отдельно.</string>
+    <string name="opennec_azimuth_help">0° — вправо, в сторону директоров. 180° — влево. Внешнее кольцо соответствует максимуму по всем показанным кривым. Значения на 40 дБ ниже максимума и менее сходятся в центре.</string>
+    <string name="opennec_mesh_help">Разница между сетками показывает чувствительность к числу сегментов. Сопоставление с собранной антенной требует измерений.</string>
+    <string name="opennec_optimization_help">Подбор длин уменьшает максимальный КСВ на сетке. После применения длин повторно проверьте усиление и осевое F/B.</string>
 </resources>

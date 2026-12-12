@@ -5,6 +5,8 @@ import java.math.MathContext
 import kotlin.math.exp
 import kotlin.math.expm1
 import kotlin.math.ln
+import kotlin.math.ln1p
+import local.antenna.calculator.core.matching.MatchingField
 
 enum class AttenuationUnit(val referenceMetres: BigDecimal) {
     PER_100_METRES(BigDecimal("100")),
@@ -17,6 +19,33 @@ data class FeedlineLoss(
     val outputWatts: Double?,
     val lostWatts: Double?,
 )
+
+data class MismatchedFeedlineLoss(
+    val matchedDecibels: Double,
+    val additionalDecibels: Double,
+    val transmission: FeedlineLoss,
+)
+
+/** Loss from the net power accepted at the input of a uniform line to the load terminals. */
+fun calculateMismatchedFeedlineLoss(
+    matchedDecibels: Double,
+    loadSwr: Double,
+    acceptedWatts: BigDecimal? = null,
+): MismatchedFeedlineLoss {
+    require(matchedDecibels.isFinite() && matchedDecibels >= 0.0)
+    require(loadSwr.isFinite() && loadSwr in MatchingField.SWR.minimum..MatchingField.SWR.maximum)
+    val additional = if (matchedDecibels == 0.0 || loadSwr == 1.0) {
+        0.0
+    } else {
+        val sum = loadSwr + 1
+        val reflection = (loadSwr - 1) / sum
+        val loadAccepted = 4 * loadSwr / (sum * sum)
+        val roundTripLoss = -expm1(-matchedDecibels * (ln(10.0) / 5))
+        10 / ln(10.0) * ln1p(reflection * reflection * roundTripLoss / loadAccepted)
+    }
+    val transmission = transmissionAtFeedlineLoss(BigDecimal.valueOf(matchedDecibels + additional), acceptedWatts)
+    return MismatchedFeedlineLoss(matchedDecibels, additional, transmission)
+}
 
 /** One-way loss in a uniform, matched line. The result excludes connectors and mismatch. */
 fun calculateFeedlineLoss(

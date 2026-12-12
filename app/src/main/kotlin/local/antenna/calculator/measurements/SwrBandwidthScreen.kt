@@ -301,6 +301,7 @@ internal class BandwidthPresentation(
         appendLine(text(R.string.bandwidth_title))
         appendLine(trace.name)
         appendLine(traceDetails(trace))
+        appendLine(trace.context.report(resources) { format.measurement(it) })
         appendLine(text(R.string.bandwidth_threshold_report, threshold.toPlainString().replace('.', decimalSeparator)))
         appendLine()
         result.minimum?.let { appendLine(minimum(R.string.bandwidth_sweep_minimum, it)) }

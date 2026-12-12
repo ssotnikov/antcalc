@@ -1,6 +1,9 @@
 package local.antenna.calculator.measurements
 
+import java.io.DataOutputStream
 import java.io.File
+import local.antenna.calculator.core.journal.SweepContext
+import local.antenna.calculator.core.journal.SweepFeedline
 import java.io.IOException
 import local.antenna.calculator.core.measurements.Touchstone
 import org.junit.Assert.*
@@ -44,6 +47,31 @@ class MeasurementStorageTest {
         assertNotNull(storage.readAttachment(another))
         storage.addAttachments(listOf(trace("third.s1p")), setOf(another.id))
         assertNull(storage.readAttachment(ref))
+    }
+
+    @Test fun workspaceReadsSchemaOneAndPreservesIndependentContexts() {
+        val directory = temporary.newFolder()
+        val storage = MeasurementStorage(directory)
+        val first = trace()
+        val old = storage.addAttachments(listOf(first), emptySet()).single()
+        val attachment = File(directory, "attachments/" + old.id + ".bin").readBytes()
+        DataOutputStream(File(directory, "workspace.bin").outputStream()).use {
+            it.writeInt(1)
+            it.writeBoolean(true)
+            it.write(attachment, 4, attachment.size - 4)
+            it.writeBoolean(false)
+        }
+        assertEquals(listOf(first, null), storage.readWorkspace())
+
+        val direct = first.copy(context = SweepContext(feedline = SweepFeedline.DIRECT))
+        val cable = first.copy(context = SweepContext(SweepFeedline.CABLE, "RG-58", 10.0, 0.66))
+        storage.writeWorkspace(listOf(direct, cable))
+        assertEquals(listOf(direct, cable), storage.readWorkspace())
+        val refs = storage.addAttachments(listOf(direct, cable), setOf(old.id))
+        assertEquals(listOf(old.id, old.id), refs.map { it.id })
+        assertEquals(direct, storage.readAttachment(refs[0]))
+        assertEquals(cable, storage.readAttachment(refs[1]))
+        assertEquals(first, storage.readAttachment(old))
     }
 
     @Test fun attachmentBudgetRejectsOversizedWrite() {

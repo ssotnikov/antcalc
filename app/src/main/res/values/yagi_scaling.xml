@@ -38,7 +38,7 @@
     <string name="ys_diameter_delta">Diameter correction</string>
     <string name="ys_total_delta">Total change in length</string>
     <string name="ys_table_unit">Dimensions in %1$s</string>
-    <string name="ys_estimate">The diameter correction estimates the dimensions of straight round elements without boom correction. For a large diameter change, a long Yagi or frequencies above 144 MHz, verify by modelling and measurement.</string>
+    <string name="ys_estimate">Diameter correction gives starting dimensions for straight, round elements without a boom. Check gain and pattern first, then impedance and SWR. After tuning the lengths, check the pattern again.</string>
     <string name="ys_similarity">This scaling assumes the mounting geometry changes in the same proportion.</string>
     <string name="ys_save">Add to project</string>
     <string name="ys_report_frequency">Frequency %1$s → %2$s MHz</string>

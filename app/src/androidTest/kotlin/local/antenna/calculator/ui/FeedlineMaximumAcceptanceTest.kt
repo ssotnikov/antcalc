@@ -79,14 +79,14 @@ class FeedlineMaximumAcceptanceTest {
     @Test fun illustrationsAndModeSwitchKeepDraftsSeparate() {
         prepare()
         val guide = compose.onNodeWithTag("open-tool-guide")
-        val lossMode = compose.onNodeWithTag("feedline-task-LOSS")
+        val taskPicker = compose.onNodeWithTag("feedline-task")
         val maximumModel = compose.onNodeWithText("Оценка по затуханию", substring = true, useUnmergedTree = true)
         val lossModel = compose.onNodeWithText("Модель согласованной линии.", substring = true, useUnmergedTree = true)
         fun assertModelUnderGuide(model: SemanticsNodeInteraction) {
             model.performScrollTo().assertIsDisplayed()
             val modelBounds = model.getUnclippedBoundsInRoot()
             assertTrue(guide.getUnclippedBoundsInRoot().bottom <= modelBounds.top)
-            assertTrue(modelBounds.bottom < lossMode.getUnclippedBoundsInRoot().top)
+            assertTrue(modelBounds.bottom < taskPicker.getUnclippedBoundsInRoot().top)
         }
         assertModelUnderGuide(maximumModel)
         lossModel.assertDoesNotExist()
@@ -104,7 +104,7 @@ class FeedlineMaximumAcceptanceTest {
             assertTrue(choice.getUnclippedBoundsInRoot().bottom < illustration.getUnclippedBoundsInRoot().top)
             assertTrue(illustration.getUnclippedBoundsInRoot().bottom < values.getUnclippedBoundsInRoot().top)
         }
-        lossMode.performScrollTo().performClick()
+        selectTask(FeedlineTask.LOSS)
         assertModelUnderGuide(lossModel)
         maximumModel.assertDoesNotExist()
         compose.onNodeWithTag("feedline-length").performScrollTo().assertTextContains("11")
@@ -115,7 +115,7 @@ class FeedlineMaximumAcceptanceTest {
         assertTrue(power.getUnclippedBoundsInRoot().bottom < heading.getUnclippedBoundsInRoot().top)
         assertTrue(heading.getUnclippedBoundsInRoot().bottom < explanation.getUnclippedBoundsInRoot().top)
         assertTrue(explanation.getUnclippedBoundsInRoot().bottom < values.getUnclippedBoundsInRoot().top)
-        compose.onNodeWithTag("feedline-task-MAXIMUM_LENGTH").performScrollTo().performClick()
+        selectTask(FeedlineTask.MAXIMUM_LENGTH)
         compose.onNodeWithTag("feedline-allowed-loss").performScrollTo().assertTextContains("3")
         compose.onNodeWithTag("feedline-max-length").performScrollTo().assertTextContains("47,61", substring = true)
     }
@@ -134,15 +134,84 @@ class FeedlineMaximumAcceptanceTest {
                 capture("${language.name}-${theme.name}-definitions")
                 compose.onNodeWithTag("screen-title").performClick()
                 compose.waitForIdle()
-                compose.onNodeWithTag("feedline-task-MAXIMUM_LENGTH").assertIsDisplayed()
+                compose.onNodeWithTag("feedline-task").assertIsDisplayed()
                 compose.onNodeWithTag("feedline-illustration-CHART").assertIsNotDisplayed()
                 compose.onNodeWithTag("feedline-limit-illustration").performScrollTo().assertIsDisplayed()
                 capture("${language.name}-${theme.name}-maximum")
-                compose.onNodeWithTag("feedline-task-LOSS").performScrollTo().performClick()
+                selectTask(FeedlineTask.LOSS)
                 compose.onNodeWithTag("feedline-result-heading").performScrollTo()
                 capture("${language.name}-${theme.name}-loss")
             }
         }
+    }
+
+
+    @Test fun mismatchRequiresCurrentInputsAndCopiesTheCurrentBalance() {
+        prepare(draft = FeedlineDraft(profileId = null, frequency = "145", length = "100",
+            power = "100", attenuation = "0,8", attenuationHertz = 145_000_000))
+        selectTask(FeedlineTask.MISMATCH_LOSS)
+        val swr = compose.onNodeWithTag("feedline-load-swr")
+        val copy = compose.onNodeWithTag("feedline-copy")
+        val result = compose.onNodeWithTag("feedline-result")
+        copy.performScrollTo().assertIsNotEnabled()
+        swr.performScrollTo().performTextReplacement("3")
+        result.performScrollTo()
+        compose.onNodeWithText("1,225 дБ", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("75,43 Вт", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("feedline-frequency").performScrollTo().performTextReplacement("146")
+        result.assertDoesNotExist()
+        compose.onNodeWithTag("feedline-confirm-load-swr").performScrollTo().performClick()
+        result.assertDoesNotExist()
+        copy.performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithText("Подтвердить затухание").performScrollTo().performClick()
+        copy.performScrollTo().performClick()
+        compose.runOnIdle {
+            val clipboard = compose.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val copied = clipboard.primaryClip!!.getItemAt(0).coerceToText(compose.activity).toString()
+            for (expected in listOf("146", "1,225 дБ", "75,43 Вт")) assertTrue(copied.contains(expected))
+        }
+        compose.activityRule.scenario.recreate()
+        compose.waitUntil(15000) { !model.state.value.loading && compose.activity.hasWindowFocus() }
+        compose.onNodeWithText("75,43 Вт", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("feedline-power").performScrollTo().performTextClearance()
+        result.performScrollTo()
+        compose.onNodeWithText("75,43 Вт", useUnmergedTree = true).assertDoesNotExist()
+        swr.performScrollTo().performTextReplacement("0,8")
+        result.assertDoesNotExist()
+    }
+
+
+    @Test fun mismatchOnlyUsesConfirmedCatalogFrequency() {
+        prepare(draft = FeedlineDraft(frequency = "145", length = "11", power = "3",
+            task = FeedlineTask.MISMATCH_LOSS, loadSwr = "3", loadSwrHertz = 145_000_000))
+        compose.onNodeWithTag("feedline-profile").performScrollTo().performClick()
+        compose.onNodeWithText("Radiolab RG-213 C/U", useUnmergedTree = true).performClick()
+        val result = compose.onNodeWithTag("feedline-result")
+        val copy = compose.onNodeWithTag("feedline-copy")
+        result.assertDoesNotExist()
+        copy.performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("feedline-use-preview-frequency").performScrollTo().performClick()
+        compose.onNodeWithTag("feedline-frequency").performScrollTo().assertTextContains("150", substring = true)
+        result.assertDoesNotExist()
+        compose.onNodeWithTag("feedline-confirm-load-swr").performScrollTo().performClick()
+        copy.performScrollTo().assertIsEnabled()
+    }
+
+    @Test fun capturesMismatchGuideInBothLanguages() {
+        for (language in listOf(AppLanguage.RUSSIAN, AppLanguage.ENGLISH)) {
+            prepare(language, draft = FeedlineDraft(profileId = null, frequency = "145", length = "100",
+                power = "100", attenuation = "0,8", attenuationHertz = 145_000_000,
+                task = FeedlineTask.MISMATCH_LOSS, loadSwr = "3", loadSwrHertz = 145_000_000))
+            compose.onNodeWithTag("feedline-result").performScrollTo()
+            val expected = if (language == AppLanguage.RUSSIAN) "75,43 Вт" else "75.43 W"
+            compose.onNodeWithText(expected, useUnmergedTree = true).assertExists()
+            capture(language.name + "-mismatch")
+        }
+    }
+
+    private fun selectTask(task: FeedlineTask) {
+        compose.onNodeWithTag("feedline-task").performScrollTo().performClick()
+        compose.onNodeWithTag("feedline-task-${task.name}").performClick()
     }
 
     private fun capture(name: String) {

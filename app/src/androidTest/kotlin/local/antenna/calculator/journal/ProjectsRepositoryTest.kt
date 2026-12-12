@@ -51,7 +51,10 @@ class ProjectsRepositoryTest {
         val sweep = local.antenna.calculator.core.measurements.Touchstone.read(
             "# MHz S RI R 50\n145 0.25 0.125".byteInputStream(),
         )
-        val trace = local.antenna.calculator.measurements.MeasurementTrace("dipole.s1p", sweep)
+        val trace = local.antenna.calculator.measurements.MeasurementTrace(
+            "dipole.s1p", sweep, context = SweepContext(SweepFeedline.CABLE, "RG-58", 10.0, 0.66,
+                installation = "Mast", note = "Calibrated at the feedpoint"),
+        )
         repo.saveSweeps(project.id, listOf(trace))
         val restored = ProjectsRepository(directory, storage).read().single()
         val reference = restored.sweeps.single().traces.single()

@@ -16,6 +16,8 @@ import local.antenna.calculator.core.journal.*
 import local.antenna.calculator.core.trimming.AntennaType
 import local.antenna.calculator.measurements.MeasurementTrace
 import local.antenna.calculator.measurements.SweepPlane
+import local.antenna.calculator.measurements.SweepContextSummary
+import local.antenna.calculator.measurements.label
 import local.antenna.calculator.measurements.measurementTraceColor
 import local.antenna.calculator.measurements.traceLabel
 
@@ -127,6 +129,10 @@ internal fun JournalSweepComparisonScreen(
             }
         }
         Text(ref.name, style = MaterialTheme.typography.titleSmall)
+        Text(ohms(ref.referenceOhms) + " · " + stringResource(SweepPlane.valueOf(ref.plane).label()))
+        SweepContextSummary(ref.context)
+        if (record.feedline.isNotEmpty()) Text(stringResource(R.string.sweep_context_manual_feedline, record.feedline))
+        if (record.installation.isNotEmpty()) Text(stringResource(R.string.sweep_context_manual_installation, record.installation))
         when (val result = load) {
             SweepLoad.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
             SweepLoad.Missing -> Text(stringResource(R.string.sweep_error_missing), color = MaterialTheme.colorScheme.error)

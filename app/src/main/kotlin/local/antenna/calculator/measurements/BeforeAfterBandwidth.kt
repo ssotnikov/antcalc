@@ -71,6 +71,7 @@ internal fun BeforeAfterBandwidth(before: MeasurementTrace?, after: MeasurementT
         var shown by rememberSaveable(index, trace.name) { mutableIntStateOf(12) }
         Text(stringResource(headings[index]) + " · " + trace.name, style = MaterialTheme.typography.titleMedium)
         Text(presentation.traceDetails(trace))
+        SweepContextSummary(trace.context)
         report.minimum?.let { Text(presentation.minimum(R.string.bandwidth_sweep_minimum, it)) }
         if (report.bands.isEmpty()) Text(stringResource(R.string.bandwidth_no_bands))
         report.bands.take(shown).forEachIndexed { bandIndex, band ->

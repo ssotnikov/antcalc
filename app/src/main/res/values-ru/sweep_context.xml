@@ -1,0 +1,23 @@
+<resources>
+    <string name="sweep_context_title">Условия измерения</string>
+    <string name="sweep_context_direct">Прямое подключение</string>
+    <string name="sweep_context_cable">Через фидер</string>
+    <string name="sweep_context_summary">Фидер · %1$s · Установка · %2$s</string>
+    <string name="sweep_context_cable_model">Марка кабеля</string>
+    <string name="sweep_context_length">Длина фидера, м</string>
+    <string name="sweep_context_installation">Установка</string>
+    <string name="sweep_context_note">Примечание к замеру</string>
+    <string name="sweep_context_save">Сохранить условия</string>
+    <string name="sweep_context_invalid">Введите длину больше нуля до 10 000 м и VF больше нуля до 1.</string>
+    <string name="sweep_context_feedline_incomplete">Условия подключения фидера указаны не полностью.</string>
+    <string name="sweep_context_feedline_change">Условия подключения фидера различаются.</string>
+    <string name="sweep_context_radio_feedline_change">В плоскости прибора разность включает влияние фидера.</string>
+    <string name="sweep_context_installation_incomplete">Для одной трассы условия установки неизвестны.</string>
+    <string name="sweep_context_installation_change">Условия установки различаются.</string>
+    <string name="sweep_context_smith_reference">Каждая кривая нормирована к своему Z₀. Импеданс в омах указан для выбранной точки.</string>
+    <string name="sweep_context_quarter_wave">Четверть волны к генератору</string>
+    <string name="sweep_context_quarter_wave_example">На идеальной линии 50 Ом перенос от нагрузки 25 + j25 Ом на λ/4 к генератору меняет Γ с −0,2 + j0,4 на +0,2 − j0,4. Импеданс становится 50 − j50 Ом. КСВ остается около 2,618. Здесь λ — длина волны в линии, поэтому физическое расстояние зависит от VF.</string>
+    <string name="sweep_context_delta">B − A на %1$s · ΔR %2$s · ΔX %3$s · ΔКСВ %4$s</string>
+    <string name="sweep_context_manual_feedline">Фидер в ручной записи · %1$s</string>
+    <string name="sweep_context_manual_installation">Установка в ручной записи · %1$s</string>
+</resources>

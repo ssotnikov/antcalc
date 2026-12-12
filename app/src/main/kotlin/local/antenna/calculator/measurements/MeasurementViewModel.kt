@@ -10,6 +10,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import local.antenna.calculator.core.journal.SweepAttachment
+import local.antenna.calculator.core.journal.SweepContext
 import local.antenna.calculator.core.measurements.Touchstone
 import local.antenna.calculator.core.measurements.TouchstoneException
 import local.antenna.calculator.core.measurements.TouchstoneProblem
@@ -76,6 +77,13 @@ internal class MeasurementViewModel(private val storage: MeasurementStorage) : V
 
     fun setPlane(slot: Int, plane: SweepPlane) = replace(MeasurementProblem.WRITE) {
         current.value.traces.toMutableList().apply { this[slot] = this[slot]?.copy(plane = plane) }
+    }
+
+    fun setContext(slot: Int, expected: MeasurementTrace, plane: SweepPlane, context: SweepContext) {
+        if (current.value.traces.getOrNull(slot) != expected) return
+        replace(MeasurementProblem.WRITE) {
+            current.value.traces.toMutableList().apply { this[slot] = expected.copy(plane = plane, context = context) }
+        }
     }
 
     fun pickerUnavailable() {

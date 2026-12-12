@@ -14,6 +14,30 @@ class NecDiagnosticsTest {
     private fun point(i: Int, swr: Double, r: Double = 50.0, x: Double = 0.0) =
         OpenNec.Point(frequencies[i], r, x, swr, emptyList())
 
+    @Test fun groupsOnlyAdjacentSamplesThatPassTheThreshold() {
+        val grid = (0L..4L).map { 144_000_000L + it * 100_000 }
+        fun ranges(vararg swr: Double) = necSwrSampleRanges(
+            grid.zip(swr.toList()) { frequency, value -> OpenNec.Point(frequency, 50.0, 0.0, value, emptyList()) },
+            2.0,
+        )
+        assertEquals(listOf(grid[0]..grid[1], grid[3]..grid[3]), ranges(1.7, 2.0, 2.1, 1.9, 2.2))
+        assertEquals(listOf(grid.last()..grid.last()), ranges(2.1, 2.2, 2.3, 2.4, 2.0))
+        assertTrue(ranges(2.1, 2.2, 2.3, 2.4, 2.5).isEmpty())
+        assertEquals(listOf(grid.first()..grid.last()), ranges(1.2, 1.9, 2.0, 1.4, 1.1))
+        assertTrue(ranges().isEmpty())
+    }
+
+    @Test fun axialMetricsUseTheAntennaAxisEvenWithOffAxisLobes() {
+        val gains = MutableList(73) { -30.0 }
+        gains[0] = 9.0
+        gains[3] = 10.0
+        gains[32] = 2.0
+        gains[36] = -6.0
+        val p = OpenNec.Point(145_000_000L, 50.0, 0.0, 1.0, gains)
+        assertEquals(9.0, p.forwardDbi, 0.0)
+        assertEquals(15.0, p.frontToBackDb, 0.0)
+    }
+
     @Test fun worstFrequencyMovesAndAnExactTieUsesTheLowerFrequency() {
         assertEquals(frequencies[1], worstNecSwr(listOf(point(0, 1.2), point(1, 1.5))).frequencyHz)
         assertEquals(frequencies[0], worstNecSwr(listOf(point(1, 1.5), point(0, 1.5))).frequencyHz)

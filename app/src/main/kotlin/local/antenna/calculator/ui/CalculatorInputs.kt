@@ -53,6 +53,7 @@ fun CalculatorInputs(state: CalculatorUiState, onEvent: (CalculatorEvent) -> Uni
         }
         if (factor != null && factor !in ShorteningFactor.PRESETS) Text(stringResource(R.string.custom_factor), style = MaterialTheme.typography.labelLarge)
         HelpText(R.string.factor_note)
+        HelpText(R.string.model_dipole_factor)
         if (factor != null && factor.tenThousandths < 9000) HelpText(R.string.factor_low_note)
     } else {
         ChoicePicker(stringResource(R.string.antenna_type), AntennaType.straightConductors, settings.antennaType,

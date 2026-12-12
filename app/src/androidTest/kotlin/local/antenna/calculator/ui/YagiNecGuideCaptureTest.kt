@@ -39,7 +39,7 @@ class YagiNecGuideCaptureTest : CalculatorUiFixture() {
         closeSoftKeyboard()
         click("opennec-run")
         val suffix = "${language.name.lowercase()}-${theme.name.lowercase()}"
-        save("opennec-result", "nec-comparison-$suffix.png", "opennec-result")
+        save("opennec-result", "nec-comparison-$suffix.png", "opennec-axial-value")
         click("opennec-pattern-details")
         save("opennec-result", "nec-smith-$suffix.png", "opennec-smith-plot")
         click("opennec-optimize")

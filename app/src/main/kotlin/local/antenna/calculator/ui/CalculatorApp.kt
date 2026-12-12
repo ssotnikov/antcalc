@@ -66,6 +66,7 @@ private data class GuideVisit(
     val menuDepth: Int,
     val previousSection: Section?,
     val returnPage: Page = Page.USER_GUIDE,
+    val openHb9cvPublished: Boolean = false,
 ) : Serializable
 private data class ToolGuideEntry(val menuDepth: Int, val destination: GuideDestination) : Serializable
 
@@ -1372,13 +1373,20 @@ private fun LocalizedCalculatorApp(
                         }
                     }
                     Page.HANDBOOK_HB9CV -> screenStates.SaveableStateProvider("handbook-hb9cv") {
-                        HandbookCardScreen(HandbookAntenna.HB9CV, onOpenCalculator = {
+                        fun openHb9cv(published: Boolean) {
                             leaveInput()
+                            if (published) screenStates.removeState("hb9cv-published")
                             guideVisits = guideVisits + GuideVisit(
                                 Page.HB9CV, menuParents.size, null, Page.HANDBOOK_HB9CV,
+                                openHb9cvPublished = published,
                             )
                             page = Page.HB9CV
-                        })
+                        }
+                        HandbookCardScreen(
+                            HandbookAntenna.HB9CV,
+                            onOpenCalculator = { openHb9cv(false) },
+                            onOpenHb9cvPublished = { openHb9cv(true) },
+                        )
                     }
                     Page.HANDBOOK_YAGI -> screenStates.SaveableStateProvider("handbook-yagi") {
                         HandbookCardScreen(HandbookAntenna.YAGI, onOpenCalculator = {
@@ -2733,21 +2741,26 @@ private fun LocalizedCalculatorApp(
                             onCopied = { scope.launch { snackbar.showSnackbar(copiedMessage) } },
                         )
                     }
-                    Page.HB9CV -> screenStates.SaveableStateProvider(recordKey("hb9cv")) {
-                        Hb9cvScreen(
-                            onMeasurements = measurements?.let { model ->
-                                {
-                                    leaveInput()
-                                    measurementsParent = Page.HB9CV
-                                    model.showWorkspace()
-                                    page = Page.MEASUREMENTS
-                                }
-                            },
-                            onSave = if (journal == null) null else { snapshot, note ->
-                                startTransfer(PendingProjectCalculation(snapshot, note = note), AntennaType.HB9CV)
-                            },
-                            onCopied = { scope.launch { snackbar.showSnackbar(copiedMessage) } },
-                        )
+                    Page.HB9CV -> {
+                        val published = guideVisits.lastOrNull()?.openHb9cvPublished == true &&
+                            recordRestore == null
+                        screenStates.SaveableStateProvider(recordKey(if (published) "hb9cv-published" else "hb9cv")) {
+                            Hb9cvScreen(
+                                openPublishedProfile = published,
+                                onMeasurements = measurements?.let { model ->
+                                    {
+                                        leaveInput()
+                                        measurementsParent = Page.HB9CV
+                                        model.showWorkspace()
+                                        page = Page.MEASUREMENTS
+                                    }
+                                },
+                                onSave = if (journal == null) null else { snapshot, note ->
+                                    startTransfer(PendingProjectCalculation(snapshot, note = note), AntennaType.HB9CV)
+                                },
+                                onCopied = { scope.launch { snackbar.showSnackbar(copiedMessage) } },
+                            )
+                        }
                     }
                     Page.MOXON -> screenStates.SaveableStateProvider(recordKey("moxon")) {
                         MoxonScreen(

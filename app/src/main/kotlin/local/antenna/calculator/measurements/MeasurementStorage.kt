@@ -9,11 +9,18 @@ import java.nio.file.StandardCopyOption
 import java.io.IOException
 import java.security.MessageDigest
 import local.antenna.calculator.core.journal.SweepAttachment
+import local.antenna.calculator.core.journal.SweepContext
+import local.antenna.calculator.core.journal.SweepFeedline
 import local.antenna.calculator.core.measurements.S11Point
 import local.antenna.calculator.core.measurements.S11Sweep
 import local.antenna.calculator.core.measurements.Touchstone
 
-internal data class MeasurementTrace(val name: String, val sweep: S11Sweep, val plane: SweepPlane = SweepPlane.UNKNOWN)
+internal data class MeasurementTrace(
+    val name: String,
+    val sweep: S11Sweep,
+    val plane: SweepPlane = SweepPlane.UNKNOWN,
+    val context: SweepContext = SweepContext(),
+)
 internal enum class SweepPlane { UNKNOWN, FEED_POINT, TRANSCEIVER }
 
 internal class MeasurementStorage(private val directory: File) {
@@ -23,8 +30,14 @@ internal class MeasurementStorage(private val directory: File) {
     fun readWorkspace(): List<MeasurementTrace?> {
         if (Files.notExists(draft.toPath())) return listOf(null, null)
         return DataInputStream(draft.inputStream().buffered()).use { input ->
-            checkData(input.readInt() == SCHEMA)
-            List(2) { if (input.readBoolean()) input.readTrace() else null }.also {
+            val schema = input.readInt()
+            checkData(schema == ATTACHMENT_SCHEMA || schema == WORKSPACE_SCHEMA)
+            List(2) {
+                if (!input.readBoolean()) null else {
+                    val trace = input.readTrace()
+                    if (schema == WORKSPACE_SCHEMA) trace.copy(context = input.readContext()) else trace
+                }
+            }.also {
                 checkData(input.read() == -1)
             }
         }
@@ -34,10 +47,13 @@ internal class MeasurementStorage(private val directory: File) {
         // A damaged or newer workspace remains available for recovery.
         readWorkspace()
         writeAtomically(draft) { output ->
-            output.writeInt(SCHEMA)
+            output.writeInt(WORKSPACE_SCHEMA)
             traces.forEach { trace ->
                 output.writeBoolean(trace != null)
-                if (trace != null) output.writeTrace(trace)
+                if (trace != null) {
+                    output.writeTrace(trace)
+                    output.writeContext(trace.context)
+                }
             }
         }
     }
@@ -49,7 +65,7 @@ internal class MeasurementStorage(private val directory: File) {
         var used = (attachments.listFiles() ?: throw IOException()).sumOf { it.length() }
         return traces.map { trace ->
             val bytes = java.io.ByteArrayOutputStream().also { buffer ->
-                DataOutputStream(buffer).use { output -> output.writeInt(SCHEMA); output.writeTrace(trace) }
+                DataOutputStream(buffer).use { output -> output.writeInt(ATTACHMENT_SCHEMA); output.writeTrace(trace) }
             }.toByteArray()
             val id = contentId(bytes)
             val file = File(attachments, "$id.bin")
@@ -59,7 +75,7 @@ internal class MeasurementStorage(private val directory: File) {
                 used += bytes.size
             }
             SweepAttachment(id, trace.name, trace.plane.name, trace.sweep.referenceOhms,
-                trace.sweep.points.size, trace.sweep.points.first().hertz, trace.sweep.points.last().hertz)
+                trace.sweep.points.size, trace.sweep.points.first().hertz, trace.sweep.points.last().hertz, trace.context)
         }
     }
 
@@ -70,8 +86,12 @@ internal class MeasurementStorage(private val directory: File) {
         val bytes = file.readBytes()
         checkData(contentId(bytes) == ref.id)
         return DataInputStream(bytes.inputStream()).use { input ->
-            checkData(input.readInt() == SCHEMA)
-            input.readTrace().also { checkData(input.read() == -1) }
+            checkData(input.readInt() == ATTACHMENT_SCHEMA)
+            val trace = input.readTrace()
+            checkData(input.read() == -1 && trace.name == ref.name && trace.plane.name == ref.plane &&
+                trace.sweep.referenceOhms == ref.referenceOhms && trace.sweep.points.size == ref.points &&
+                trace.sweep.points.first().hertz == ref.firstHz && trace.sweep.points.last().hertz == ref.lastHz)
+            trace.copy(context = ref.context)
         }
     }
 
@@ -127,11 +147,37 @@ internal class MeasurementStorage(private val directory: File) {
         return MeasurementTrace(name, S11Sweep(reference, points), plane)
     }
 
+    private fun DataOutputStream.writeContext(context: SweepContext) {
+        writeUTF(context.feedline.name)
+        writeUTF(context.cable)
+        writeOptionalDouble(context.lengthMeters)
+        writeOptionalDouble(context.velocityFactor)
+        writeUTF(context.installation)
+        writeUTF(context.note)
+    }
+
+    private fun DataOutputStream.writeOptionalDouble(value: Double?) {
+        writeBoolean(value != null)
+        if (value != null) writeDouble(value)
+    }
+
+    private fun DataInputStream.readOptionalDouble(): Double? = if (readBoolean()) readDouble() else null
+
+    private fun DataInputStream.readContext(): SweepContext = try {
+        SweepContext(SweepFeedline.valueOf(readUTF()), readUTF(), readOptionalDouble(), readOptionalDouble(),
+            readUTF(), readUTF())
+    } catch (error: IllegalArgumentException) {
+        throw IOException(error)
+    }
+
     private fun checkData(valid: Boolean) {
         if (!valid) throw IOException()
     }
 
-    private companion object { const val SCHEMA = 1 }
+    private companion object {
+        const val ATTACHMENT_SCHEMA = 1
+        const val WORKSPACE_SCHEMA = 2
+    }
 }
 
 internal class AttachmentLimitException : IOException()

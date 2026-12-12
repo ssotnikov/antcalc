@@ -34,6 +34,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.text.NumberFormat
 
+internal const val HB9CV_ROTHAMMEL_MODEL = "hb9cv_rothammel_2m"
+
 private class Hb9cvProfile(val number: Int, val data: JSONObject, val russian: Boolean) {
     fun local(ru: String, en: String) = if (russian) ru else en
     fun text(key: String) = data.getString(if (russian) key else key + "En")
@@ -48,7 +50,8 @@ private class Hb9cvProfile(val number: Int, val data: JSONObject, val russian: B
 
     val id get() = data.getString("id")
     val boom get() = size("boom") ?: listOf(780, 260, 800, 1350, 1286, 300, 300, 111).getOrNull(number)?.toDouble()
-    val extension get() = number >= 14
+    val model get() = if (id == "rothammel-2m") HB9CV_ROTHAMMEL_MODEL else "hb9cv_$number"
+    val extension get() = number >= 14 && model != HB9CV_ROTHAMMEL_MODEL
 }
 
 @Composable
@@ -56,6 +59,7 @@ internal fun Hb9cvScreen(
     onSave: ((CalculationSnapshot, String) -> Unit)?,
     onCopied: () -> Unit,
     onMeasurements: (() -> Unit)?,
+    openPublishedProfile: Boolean = false,
 ) {
     val context = LocalContext.current
     val locale = LocalResources.current.configuration.locales[0]
@@ -66,7 +70,15 @@ internal fun Hb9cvScreen(
         }
     }
     val record = LocalCalculatorRecord.current
-    var selected by rememberSaveable { mutableIntStateOf(if (record != null && (record.snapshot == null || record.snapshot.model == local.antenna.calculator.core.Hb9cvAerial.MODEL)) -1 else record?.snapshot?.model?.removePrefix("hb9cv_")?.toIntOrNull() ?: 0) }
+    var selected by rememberSaveable {
+        val model = record?.snapshot?.model
+        val initial = when {
+            record != null -> profiles.firstOrNull { it.model == model }?.number ?: -1
+            openPublishedProfile -> profiles.first { it.model == HB9CV_ROTHAMMEL_MODEL }.number
+            else -> 0
+        }
+        mutableIntStateOf(initial)
+    }
     var expanded by remember { mutableStateOf(false) }
     val profile = profiles.getOrNull(selected)
     val name = profile?.text("name") ?: stringResource(R.string.hb9cv_aerial_name)
@@ -77,7 +89,9 @@ internal fun Hb9cvScreen(
     Column(Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberPageScrollState())
         .padding(20.dp).testTag("hb9cv-screen"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         val geometry = remember(selected) { profile?.takeIf { it.extension }?.let(::hb9cvExtensionVector) }
-        RotatingAntenna(if (profile == null) "hb-aerial" else "hb-$selected", name, geometry = geometry)
+        if (profile?.model != HB9CV_ROTHAMMEL_MODEL) {
+            RotatingAntenna(if (profile == null) "hb-aerial" else "hb-$selected", name, geometry = geometry)
+        }
         if (profile != null) Text(profile.text("description"), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.yagi_profile), style = MaterialTheme.typography.titleMedium)
         Box {
@@ -147,6 +161,13 @@ private fun Hb9cvDetails(profile: Hb9cvProfile, mm: (Double) -> String,
         }
     }
     if (profile.id == "pd0ddr") dimensions += "h" to profile.local("15–20 мм", "15–20 mm")
+    val rothammel = profile.model == HB9CV_ROTHAMMEL_MODEL
+    if (rothammel) {
+        val pf = checkNotNull(profile.size("adjustedCapacitance"))
+        dimensions += stringResource(R.string.model_hb9cv_adjusted_capacitance) to
+            stringResource(R.string.model_hb9cv_capacity_value, pf.toInt(), stringResource(R.string.hb9cv_aerial_pf))
+        outputs += SnapshotValue("hb9cv_adjusted_capacitance", pf, SnapshotUnit.PICOFARADS)
+    }
     dimensions += profile.rows("dimensions")
     dimensions.forEach { (label,value) -> SelectableText("$label  $value") }
     val target = profile.size("f") ?: profile.size("suggestedFrequency")
@@ -354,19 +375,25 @@ private fun Hb9cvDetails(profile: Hb9cvProfile, mm: (Double) -> String,
         else -> R.string.blank_dimensions
     })
     val link = profile.data.getString("url")
+    val setup = if (rothammel) stringResource(R.string.model_hb9cv_setup) else null
     val report = buildString {
         appendLine(name)
         targetText?.let { appendLine(it) }
         dimensions.forEach { (label,value) -> appendLine("$label  $value") }
         rows.forEach { (label,value) -> appendLine("$label  $value") }
+        setup?.let { appendLine(it) }
         if (missing.isNotEmpty()) appendLine(missing.joinToString())
         append(link)
     }
-    Text(cuts, style = MaterialTheme.typography.titleMedium)
-    rows.forEach { (label,value) -> SelectableText("$label  $value") }
+    if (setup != null) {
+        HelpText(R.string.model_hb9cv_setup)
+    } else {
+        Text(cuts, style = MaterialTheme.typography.titleMedium)
+        rows.forEach { (label,value) -> SelectableText("$label  $value") }
+    }
     if (missing.isNotEmpty()) Text(stringResource(R.string.hb9cv_missing, missing.joinToString()), color = MaterialTheme.colorScheme.error)
     if (onSave != null) Button(onClick = {
-        onSave(CalculationSnapshot("hb9cv_${profile.number}", 1, inputs.toList(), outputs.toList()), report)
+        onSave(CalculationSnapshot(profile.model, 1, inputs.toList(), outputs.toList()), report)
     }, enabled = missing.isEmpty() && outputs.isNotEmpty(), modifier = Modifier.fillMaxWidth().testTag("hb9cv-save-profile")) {
         Text(stringResource(R.string.jpole_copyProject))
     }
@@ -379,7 +406,7 @@ private fun Hb9cvDetails(profile: Hb9cvProfile, mm: (Double) -> String,
         Text(stringResource(R.string.hb9cv_formulas))
     }
     if (formulasOpen) {
-        SelectableText(stringResource(R.string.hb9cv_wavelength))
+        if (!rothammel) SelectableText(stringResource(R.string.hb9cv_wavelength))
         when {
             uw -> SelectableText(stringResource(R.string.hb9cv_uw_formula))
             profile.id == "radio" -> SelectableText(stringResource(R.string.hb9cv_radio_formula))
@@ -451,6 +478,7 @@ private fun Hb9cvDiagram(profile: Hb9cvProfile, sectional: Boolean) {
     val metal = MaterialTheme.colorScheme.secondary
     val phase = MaterialTheme.colorScheme.tertiary
     val rails = profile.id.startsWith("dow")
+    val rothammel = profile.model == HB9CV_ROTHAMMEL_MODEL
     Canvas(Modifier.fillMaxWidth().height(175.dp).semantics { contentDescription = description }) {
         val x = center.x
         val yR = size.height * .25f
@@ -480,8 +508,27 @@ private fun Hb9cvDiagram(profile: Hb9cvProfile, sectional: Boolean) {
                 Offset(x+offset,yS-offset),Offset(x+tapS,yS-offset),Offset(x+tapS,yS))
             wire.zipWithNext { a,b -> line(a,b,true,2.dp.toPx()) }
         }
-        drawCircle(phase,4.dp.toPx(),Offset(x+offset,yS-offset))
-        mark("X", Offset(x+offset*2,yS-offset*3),true)
+        val junction = Offset(x + offset, yS - offset)
+        drawCircle(phase, 4.dp.toPx(), junction)
+        if (rothammel) {
+            val end = Offset(x + half * .85f, junction.y - offset * 3)
+            val capacitor = Offset((end.x + junction.x) / 2, end.y)
+            val plateGap = offset / 3
+            line(junction, Offset(junction.x, end.y), true)
+            line(Offset(junction.x, end.y), capacitor.copy(x = capacitor.x - plateGap), true)
+            line(capacitor.copy(x = capacitor.x + plateGap), end, true)
+            for (shift in listOf(-plateGap, plateGap)) {
+                val plateX = capacitor.x + shift
+                line(Offset(plateX, end.y - offset), Offset(plateX, end.y + offset), true)
+            }
+            val shield = Offset(x, yR + (yS - yR) * .28f)
+            line(shield, Offset(end.x, shield.y))
+            drawCircle(metal, 3.dp.toPx(), shield)
+            mark("X₁", Offset(end.x - offset, end.y + offset / 2), true)
+            mark("X₂", Offset(end.x - offset, shield.y - 2 * offset))
+        } else {
+            mark("X", Offset(x+offset*2,yS-offset*3),true)
+        }
         mark("R", Offset(x-5.dp.toPx(),yR-25.dp.toPx()))
         mark("S", Offset(x-5.dp.toPx(),yS+8.dp.toPx()))
         mark("A", Offset(x+half+7.dp.toPx(),(yR+yS)/2-8.dp.toPx()))

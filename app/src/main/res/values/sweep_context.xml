@@ -1,0 +1,23 @@
+<resources>
+    <string name="sweep_context_title">Measurement conditions</string>
+    <string name="sweep_context_direct">Direct connection</string>
+    <string name="sweep_context_cable">Through a feedline</string>
+    <string name="sweep_context_summary">Feedline · %1$s · Installation · %2$s</string>
+    <string name="sweep_context_cable_model">Cable model</string>
+    <string name="sweep_context_length">Feedline length, m</string>
+    <string name="sweep_context_installation">Installation</string>
+    <string name="sweep_context_note">Measurement note</string>
+    <string name="sweep_context_save">Save conditions</string>
+    <string name="sweep_context_invalid">Enter a positive length up to 10000 m and a VF above zero and up to 1.</string>
+    <string name="sweep_context_feedline_incomplete">Feedline conditions are incomplete.</string>
+    <string name="sweep_context_feedline_change">Feedline conditions differ.</string>
+    <string name="sweep_context_radio_feedline_change">At the instrument reference plane the difference includes the feedline.</string>
+    <string name="sweep_context_installation_incomplete">Installation is unspecified for one trace.</string>
+    <string name="sweep_context_installation_change">Installation conditions differ.</string>
+    <string name="sweep_context_smith_reference">Each curve is normalized to its own Z₀. Read impedance in ohms from the selected point.</string>
+    <string name="sweep_context_quarter_wave">A quarter wavelength toward the generator</string>
+    <string name="sweep_context_quarter_wave_example">On an ideal 50 Ω line, moving λ/4 from a 25 + j25 Ω load toward the generator reverses Γ from −0.2 + j0.4 to +0.2 − j0.4. The impedance becomes 50 − j50 Ω. SWR stays about 2.618. Here λ is the wavelength in the line, so the physical distance depends on VF.</string>
+    <string name="sweep_context_delta">B − A at %1$s · ΔR %2$s · ΔX %3$s · ΔSWR %4$s</string>
+    <string name="sweep_context_manual_feedline">Manual record feedline · %1$s</string>
+    <string name="sweep_context_manual_installation">Manual record installation · %1$s</string>
+</resources>

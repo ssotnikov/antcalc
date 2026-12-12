@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -146,6 +150,15 @@ private fun ResultPanel(group: ResultGroup) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+                if (group.title == R.string.physical_sizes) {
+                    var modelOpen by rememberSaveable { mutableStateOf(false) }
+                    DisableSelection {
+                        PanelButton(modelOpen, onClick = { modelOpen = !modelOpen }) {
+                            Text(stringResource(R.string.model_limits))
+                        }
+                    }
+                    if (modelOpen) HelpText(R.string.model_dipole_example)
                 }
                 group.tuningDirection?.let { DisableSelection { TuningDiagram(it) } }
             }

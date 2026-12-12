@@ -50,7 +50,7 @@ fun matchingFromMagnitude(magnitude: Double): MatchingResult {
     return result(magnitude, (1 - magnitude) * (1 + magnitude))
 }
 fun matchingFromSwr(swr: Double): MatchingResult {
-    require(swr.isFinite() && swr in 1.0..1e6)
+    require(swr.isFinite() && swr in MatchingField.SWR.minimum..MatchingField.SWR.maximum)
     return matchingFromMagnitude((swr - 1) / (swr + 1))
 }
 fun matchingFromReturnLoss(decibels: Double): MatchingResult {

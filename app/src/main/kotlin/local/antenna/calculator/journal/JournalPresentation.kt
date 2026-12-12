@@ -5,6 +5,7 @@ import local.antenna.calculator.core.layout.YagiMatchingCable
 import local.antenna.calculator.core.Hb9cvAerial
 import local.antenna.calculator.ui.HB9CV_AERIAL_CAPACITANCE
 import local.antenna.calculator.ui.HB9CV_AERIAL_WAVE
+import local.antenna.calculator.ui.HB9CV_ROTHAMMEL_MODEL
 import local.antenna.calculator.ui.Hb9cvSource
 import local.antenna.calculator.ui.CantennaDesign
 import local.antenna.calculator.ui.CantennaSource
@@ -169,6 +170,7 @@ internal class JournalPresentation(private val context: Context) {
             "inverted_v" -> text(R.string.inverted_v_title)
             MoxonEstimate.MODEL -> text(R.string.moxon_estimate)
             Hb9cvAerial.MODEL -> text(R.string.hb9cv_aerial_name)
+            HB9CV_ROTHAMMEL_MODEL -> text(R.string.model_hb9cv_name)
             "cantenna_calculated" -> text(R.string.cantenna_title)
             HALO_CB_MODEL -> text(R.string.halo_estimate)
             TRAP_DIPOLE_MODEL -> text(R.string.trap_title)
@@ -284,6 +286,9 @@ internal class JournalPresentation(private val context: Context) {
         if (s.model == Hb9cvAerial.MODEL) {
             add(text(R.string.hb9cv_source) to Hb9cvSource.AERIAL.url)
         }
+        if (s.model == HB9CV_ROTHAMMEL_MODEL) {
+            add(text(R.string.hb9cv_source) to Hb9cvSource.ROTH_2M.url)
+        }
         if (profile != null) {
             add(text(R.string.slim_jim_construction) to text(profile.material))
             add(text(R.string.slim_jim_diagram) to text(profile.connectionText()))
@@ -373,6 +378,7 @@ internal class JournalPresentation(private val context: Context) {
         HB9CV_AERIAL_CAPACITANCE -> text(R.string.hb9cv_aerial_capacitance)
         "hb9cv_aerial_position_rear" -> text(R.string.hb9cv_aerial_position_rear)
         "hb9cv_aerial_position_front" -> text(R.string.hb9cv_aerial_position_front)
+        "hb9cv_adjusted_capacitance" -> text(R.string.model_hb9cv_adjusted_capacitance)
         "hb9cv_r" -> "R"
         "hb9cv_s" -> "S"
         "hb9cv_spacing" -> "A"

@@ -58,7 +58,8 @@ fun presentResults(context: Context, state: CalculatorUiState): ResultPresentati
                 ResultRow(R.string.radiator_length, length(result.monopoleMeters), "monopole-result"),
                 ResultRow(R.string.dipole_total, length(result.dipoleTotalMeters), "dipole-total"),
                 ResultRow(R.string.dipole_arm, length(result.dipoleArmMeters), "dipole-arm"),
-            ), listOf(R.string.approximate, R.string.conductor_note, R.string.sizing_note), diagrams = true)
+            ), listOf(R.string.approximate, R.string.conductor_note, R.string.sizing_note,
+                R.string.model_dipole_result), diagrams = true)
         }
         val measuredMonopole = state.measuredLength(AntennaType.MONOPOLE)
         val measuredDipole = state.measuredLength(AntennaType.SYMMETRIC_DIPOLE)

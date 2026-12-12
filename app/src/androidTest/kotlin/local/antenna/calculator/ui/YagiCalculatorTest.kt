@@ -205,7 +205,8 @@ class YagiCalculatorTest : CalculatorUiFixture() {
     }
 
     @Test fun scalingCanCheckBothModelsAndRejectsAGapWithoutLosingTheResult() {
-        start()
+        val fontScale = InstrumentationRegistry.getArguments().getString("yagiFontScale")?.toFloatOrNull() ?: 1f
+        start(fontScale = fontScale)
         compose.onNodeWithTag("nav-TOOLS").performClick()
         compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
         compose.onNodeWithTag("open-yagi-scaling").performScrollTo().performClick()
@@ -217,12 +218,16 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.waitUntil(15_000) { compose.onAllNodesWithTag("opennec-result").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("После переноса частоты, до поправки на диаметр").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Пересчитанная геометрия").performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithTag("opennec-axial-value").onFirst().performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Разность усилений в направлениях 0° и 180°", substring = true)
+            .performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("opennec-pattern-details").performScrollTo().performClick()
         compose.onNodeWithTag("opennec-smith-plot").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Желтый пунктир", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("opennec-low").performScrollTo().performTextReplacement("174")
         compose.onNodeWithTag("opennec-result").assertDoesNotExist()
         compose.onNodeWithTag("ys-gap").performScrollTo().performTextReplacement("10")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithText("Модель питания для вибратора с физическим зазором еще не проверена.",
             substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("ys-result-diagram").assertExists()

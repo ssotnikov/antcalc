@@ -3,6 +3,7 @@ package local.antenna.calculator.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +52,7 @@ import local.antenna.calculator.nec.NecImpedanceShift
 import local.antenna.calculator.nec.maximumNecShift
 import local.antenna.calculator.nec.necDirectionRange
 import local.antenna.calculator.nec.worstNecSwr
+import local.antenna.calculator.nec.necSwrSampleRanges
 import local.antenna.calculator.state.boundedNumericText
 import kotlin.math.PI
 import kotlin.math.abs
@@ -137,9 +140,22 @@ internal fun YagiNecPanel(
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.opennec_panel_title), style = MaterialTheme.typography.titleMedium)
             HelpText(R.string.opennec_conditions, OpenNec.VERSION)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                NecInput(lower, R.string.opennec_low, "opennec-low", Modifier.weight(1f)) { lower = it }
-                NecInput(upper, R.string.opennec_high, "opennec-high", Modifier.weight(1f)) { upper = it }
+            ScalingDetails(R.string.opennec_model_title, Modifier.testTag("opennec-assumptions")) {
+                HelpText(R.string.opennec_model_geometry)
+                HelpText(R.string.opennec_model_mount)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth < 235.dp * LocalDensity.current.fontScale) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        NecInput(lower, R.string.opennec_low, "opennec-low", Modifier.fillMaxWidth()) { lower = it }
+                        NecInput(upper, R.string.opennec_high, "opennec-high", Modifier.fillMaxWidth()) { upper = it }
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        NecInput(lower, R.string.opennec_low, "opennec-low", Modifier.weight(1f)) { lower = it }
+                        NecInput(upper, R.string.opennec_high, "opennec-high", Modifier.weight(1f)) { upper = it }
+                    }
+                }
             }
             NecInput(limit, R.string.opennec_swr_limit, "opennec-limit", Modifier.fillMaxWidth()) { limit = it }
             if (grid == null || swrLimit == null) HelpText(R.string.opennec_invalid_band)
@@ -173,6 +189,7 @@ internal fun YagiNecPanel(
                         onSegmentation(segmentationSeed(elements, lowHz, highHz, 1))
                     }, Modifier.testTag("opennec-open-segmentation")) { Text(stringResource(R.string.seg_open)) }
                     if (finer == null) HelpText(R.string.seg_no_finer)
+                    HelpText(R.string.opennec_mesh_help)
                 }
             }
             if (job == null) {
@@ -310,8 +327,8 @@ internal fun YagiNecPanel(
                 Text(stringResource(R.string.opennec_at_frequency, matchingNumber(context, selected.frequencyHz / 1e6, 6)),
                     Modifier.testTag("opennec-result"))
                 HelpText(R.string.ys_experimental_result)
-                if (base != null) NecMetrics(referenceTitle, base, closest, threshold)
                 NecMetrics(R.string.opennec_adjusted, adjusted, closest, threshold)
+                if (base != null) NecMetrics(referenceTitle, base, closest, threshold, explain = false)
                 NecPlots(selected, refPoint, adjusted, base, threshold, referenceLegend)
             }
             optimization?.let { outcome ->
@@ -321,8 +338,10 @@ internal fun YagiNecPanel(
                 HelpText(R.string.ys_experimental_result)
                 Text(stringResource(if (outcome.reachedGoal) R.string.opennec_goal_reached else R.string.opennec_goal_missed,
                     matchingNumber(context, outcome.best.worstSwr, 3)), Modifier.testTag("opennec-optimization"))
-                NecMetrics(R.string.opennec_adjusted, base, selected, outcome.goal)
+                HelpText(R.string.opennec_optimization_help)
+                Text(stringResource(R.string.opennec_at_frequency, matchingNumber(context, best[selected].frequencyHz / 1e6, 6)))
                 NecMetrics(R.string.opennec_proposed, best, selected, outcome.goal)
+                NecMetrics(R.string.opennec_adjusted, base, selected, outcome.goal, explain = false)
                 outcome.best.elements.forEachIndexed { index, element ->
                     val previous = outcome.initial.elements[index].length
                     if (element.length != previous) {
@@ -355,34 +374,35 @@ private fun NecInput(value: String, label: Int, tag: String, modifier: Modifier,
 private fun mhzInput(hertz: Long): String = java.math.BigDecimal.valueOf(hertz, 6).stripTrailingZeros().toPlainString()
 
 @Composable
-private fun NecMetrics(title: Int, points: List<OpenNec.Point>, selected: Int, limit: Double) {
+private fun NecMetrics(
+    title: Int, points: List<OpenNec.Point>, selected: Int, limit: Double, explain: Boolean = true,
+) {
     val context = LocalContext.current
     val point = points[selected]
     fun number(value: Double) = matchingNumber(context, value, 3)
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
         SelectableText(stringResource(R.string.opennec_impedance, number(point.resistance), number(point.reactance)))
-        SelectableText(stringResource(R.string.opennec_metrics, number(point.swr),
-            number(point.forwardDbi), number(point.frontToBackDb)))
+        if (explain) HelpText(R.string.opennec_impedance_help)
+        SelectableText(stringResource(R.string.opennec_swr_value, number(point.swr)))
+        if (explain) HelpText(R.string.opennec_swr_help)
+        SelectableText(stringResource(R.string.opennec_forward_value, number(point.forwardDbi)))
+        if (explain) HelpText(R.string.opennec_forward_help)
+        SelectableText(stringResource(R.string.opennec_axial_value, number(point.frontToBackDb)),
+            modifier = Modifier.testTag("opennec-axial-value"))
+        if (explain) HelpText(R.string.opennec_axial_help)
         val worst = worstNecSwr(points)
         val stepKHz = (points.last().frequencyHz - points.first().frequencyHz) / (1000.0 * points.lastIndex)
         SelectableText(stringResource(R.string.opennec_worst_grid, number(worst.swr),
             matchingNumber(context, worst.frequencyHz / 1e6, 6), points.size,
             matchingNumber(context, stepKHz, 3)))
-        val bands = buildList {
-            points.forEachIndexed { index, current ->
-                if (current.swr <= limit) {
-                    if (index == 0 || points[index - 1].swr > limit) add(current.frequencyHz to current.frequencyHz)
-                    else this[lastIndex] = last().first to current.frequencyHz
-                }
-            }
-        }
-        val ranges = bands.joinToString { (first, last) ->
-            val start = matchingNumber(context, first / 1e6, 6)
-            if (first == last) start else "$start–" + matchingNumber(context, last / 1e6, 6)
+        val ranges = necSwrSampleRanges(points, limit).joinToString { range ->
+            val start = matchingNumber(context, range.first / 1e6, 6)
+            if (range.first == range.last) start else "$start–" + matchingNumber(context, range.last / 1e6, 6)
         }
         SelectableText(if (ranges.isEmpty()) stringResource(R.string.opennec_no_band)
             else stringResource(R.string.opennec_band_result, number(limit), ranges))
+        if (explain) HelpText(R.string.opennec_grid_help)
     }
 }
 
@@ -416,7 +436,8 @@ private fun NecPlots(
     }
     ScalingDetails(R.string.opennec_pattern_details, Modifier.testTag("opennec-pattern-details")) {
         NecSmithPlot(selected.frequencyHz, adjusted, reference, limit, legend)
-        val azimuthTitle = stringResource(R.string.opennec_azimuth_plot)
+        val azimuthTitle = stringResource(R.string.opennec_azimuth_plot, OpenNec.AZIMUTH_STEP)
+        HelpText(R.string.opennec_azimuth_help)
         Text(azimuthTitle, style = MaterialTheme.typography.titleSmall)
         Canvas(Modifier.fillMaxWidth().height(170.dp).semantics { contentDescription = azimuthTitle }) {
             val radius = size.minDimension * .46f

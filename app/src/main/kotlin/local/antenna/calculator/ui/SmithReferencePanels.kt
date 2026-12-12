@@ -45,6 +45,13 @@ internal fun SmithReferencePanels(palette: SmithPalette, format: (Double) -> Str
         SmithHint(R.string.smith_grid_details_note)
     }
     SmithPanel {
+        var quarterWaveOpen by rememberSaveable { mutableStateOf(false) }
+        PanelButton(quarterWaveOpen, onClick = { quarterWaveOpen = !quarterWaveOpen }) {
+            Text(stringResource(R.string.sweep_context_quarter_wave))
+        }
+        if (quarterWaveOpen) SmithHint(R.string.sweep_context_quarter_wave_example)
+    }
+    SmithPanel {
         val state = stringResource(if (expanded) R.string.smith_expanded else R.string.smith_collapsed)
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { expanded = !expanded }
             .testTag("smith-tables").semantics { stateDescription = state }.padding(vertical = 10.dp),

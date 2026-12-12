@@ -97,6 +97,30 @@ data class JournalRecord(
     }
 }
 
+enum class SweepFeedline { UNKNOWN, DIRECT, CABLE }
+
+data class SweepContext(
+    val feedline: SweepFeedline = SweepFeedline.UNKNOWN,
+    val cable: String = "",
+    val lengthMeters: Double? = null,
+    val velocityFactor: Double? = null,
+    val installation: String = "",
+    val note: String = "",
+) {
+    init {
+        require(listOf(cable, installation, note).all {
+            it.length <= JournalLimits.NOTE && Charsets.UTF_8.newEncoder().canEncode(it)
+        })
+        require(lengthMeters == null || lengthMeters in Double.MIN_VALUE..MAX_LENGTH_METERS)
+        require(velocityFactor == null || velocityFactor in Double.MIN_VALUE..1.0)
+        require(feedline == SweepFeedline.CABLE || (cable.isEmpty() && lengthMeters == null && velocityFactor == null))
+    }
+
+    companion object {
+        val MAX_LENGTH_METERS = local.antenna.calculator.core.feedline.CableField.LENGTH.maximum / 1e9
+    }
+}
+
 data class SweepAttachment(
     val id: String,
     val name: String,
@@ -105,6 +129,7 @@ data class SweepAttachment(
     val points: Int,
     val firstHz: Double,
     val lastHz: Double,
+    val context: SweepContext = SweepContext(),
 ) {
     init {
         require(id.matches(Regex("[a-f0-9]{64}")) && name.isNotBlank() && name.length <= JournalLimits.TITLE)

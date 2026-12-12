@@ -66,8 +66,8 @@ class RecordCalculatorRequestTest {
         for (profile in CantennaDesign.entries) {
             assertEquals(Page.CANTENNA, RecordCalculatorRequest.from(record(AntennaType.CANTENNA, snapshot(profile.model)))?.page)
         }
-        for (index in 0 until 22) {
-            assertEquals(Page.HB9CV, RecordCalculatorRequest.from(record(AntennaType.HB9CV, snapshot("hb9cv_$index")))?.page)
+        for (model in (0 until 22).map { "hb9cv_$it" } + HB9CV_ROTHAMMEL_MODEL) {
+            assertEquals(Page.HB9CV, RecordCalculatorRequest.from(record(AntennaType.HB9CV, snapshot(model)))?.page)
         }
     }
 

@@ -5,6 +5,15 @@ import kotlin.math.hypot
 internal fun worstNecSwr(points: List<OpenNec.Point>): OpenNec.Point =
     points.minWith(compareByDescending<OpenNec.Point> { it.swr }.thenBy { it.frequencyHz })
 
+internal fun necSwrSampleRanges(points: List<OpenNec.Point>, limit: Double): List<LongRange> = buildList {
+    points.forEachIndexed { index, point ->
+        if (point.swr <= limit) {
+            if (index == 0 || points[index - 1].swr > limit) add(point.frequencyHz..point.frequencyHz)
+            else this[lastIndex] = last().first..point.frequencyHz
+        }
+    }
+}
+
 internal data class NecImpedanceShift(val ohms: Double, val frequencyHz: Long)
 
 internal fun maximumNecShift(

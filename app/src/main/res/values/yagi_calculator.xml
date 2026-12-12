@@ -130,4 +130,5 @@
     <string name="yagi_nt1k_open_drawing">Open NT1K’s assembly drawing</string>
     <string name="yagi_nt1k_measure_result">SWR 1.12 at 147.054 MHz</string>
     <string name="yagi_nt1k_open_measurement">Open NT1K’s measurement plot</string>
+    <string name="yagi_dg_mounted_lengths">The installed lengths already include the correction for mounting above a 20 × 20 mm aluminium boom with standard insulators and an M3 screw. DG7YBN lists model half-lengths and full installed lengths in separate columns.</string>
 </resources>

@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.util.UUID
 import local.antenna.calculator.R
+import local.antenna.calculator.measurements.SweepContextSummary
+import local.antenna.calculator.measurements.SweepPlane
+import local.antenna.calculator.measurements.label
 import local.antenna.calculator.ui.BindPageScrollToTop
 import local.antenna.calculator.ui.rememberPageLazyListState
 import local.antenna.calculator.ui.rememberPageScrollState
@@ -446,7 +449,18 @@ internal fun JournalScreen(
     }
 }
 
-private fun SweepComparison.selectionKey() = traces.joinToString(separator = ":", prefix = "sweep:") { it.id }
+private fun SweepComparison.selectionKey() = traces.joinToString(separator = ":", prefix = "sweep:") { trace ->
+    val context = trace.context
+    // Include the context so two records can share one binary attachment.
+    val fields = listOf(context.feedline.name, context.cable, context.lengthMeters?.toString().orEmpty(),
+        context.velocityFactor?.toString().orEmpty(), context.installation, context.note)
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+    fields.forEach { field ->
+        digest.update((field.length.toString() + ":").encodeToByteArray())
+        digest.update(field.encodeToByteArray())
+    }
+    trace.id + "/" + digest.digest().joinToString("") { "%02x".format(it) }
+}
 
 private fun AntennaProject.selectedCantennaPair(keys: List<String>): SweepComparison? {
     if (antennaType != AntennaType.CANTENNA || keys.size != 2) return null
@@ -623,7 +637,14 @@ private fun ProjectHistory(
                             JournalSelectionCheckbox(key in picked, rejectedKey == key, enabled, description, "journal-select-sweep") {
                                 onPick(key)
                             }
-                            Column(Modifier.weight(1f)) { sweep.traces.forEach { Text(it.name) } }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                sweep.traces.forEach { trace ->
+                                    Text(trace.name)
+                                    val plane = stringResource(SweepPlane.valueOf(trace.plane).label())
+                                    Text("Z₀ · " + trace.referenceOhms + " Ω · " + plane)
+                                    SweepContextSummary(trace.context)
+                                }
+                            }
                         }
                         Row {
                             if (onOpenSweeps != null) TextButton(enabled = enabled, onClick = { onOpenSweeps(sweep) }) {

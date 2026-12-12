@@ -828,5 +828,27 @@
         "up to 150 pF"
       ]
     ]
+  },
+  {
+    "id": "rothammel-2m",
+    "name": "Ротхаммель · 2 м · рис. 23.2",
+    "nameEn": "Rothammel · 2 m · fig. 23.2",
+    "description": "Размеры опубликованной конструкции на 2 м.",
+    "descriptionEn": "Dimensions of the published 2 m design.",
+    "r": 1030,
+    "s": 950,
+    "spacing": 251,
+    "rTap": 197,
+    "sTap": 197,
+    "adjustedCapacitance": 12,
+    "dimensions": [
+      [
+        "Триммер на схеме",
+        "6–30 пФ",
+        "Trimmer in the drawing",
+        "6–30 pF"
+      ]
+    ],
+    "url": "https://djvu.online/file/pG9SqyiSgSRPN"
   }
 ]
