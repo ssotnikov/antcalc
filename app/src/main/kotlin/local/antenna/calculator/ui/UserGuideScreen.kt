@@ -75,6 +75,7 @@ internal enum class GuideDestination(
     CABLE("cable", Page.CABLE),
     FEEDLINE("feedline", Page.FEEDLINE),
     ADDITIONAL_TOOLS("additional-tools", Page.ADDITIONAL_TOOLS),
+    RC_CHAIN("rc-chain", Page.RC_CHAIN),
     UNIT_CONVERTER("unit-converter", Page.UNIT_CONVERTER),
     VNA("vna", Page.MEASUREMENTS),
     BANDWIDTH("bandwidth", Page.SWR_BANDWIDTH),
@@ -116,6 +117,7 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     Page.YAGI_SEGMENTATION -> GuideDestination.YAGI_SEGMENTATION
     Page.MEASUREMENTS -> GuideDestination.VNA
     Page.SWR_BANDWIDTH -> GuideDestination.BANDWIDTH
+    Page.RC_CHAIN -> GuideDestination.RC_CHAIN
     Page.UNIT_CONVERTER -> GuideDestination.UNIT_CONVERTER
     Page.JOURNAL -> GuideDestination.PROJECTS.takeIf { projectsList }
     else -> null

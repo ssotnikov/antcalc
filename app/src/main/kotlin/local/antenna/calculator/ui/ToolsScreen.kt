@@ -126,6 +126,7 @@ internal fun AdditionalToolsScreen(
     onOpenBandwidth: (() -> Unit)?,
     onOpenSegmentation: (() -> Unit)? = null,
     onOpenYagiScaling: (() -> Unit)? = null,
+    onOpenRcChain: () -> Unit,
     onOpenUnitConverter: () -> Unit,
 ) {
     val scroll = rememberPageScrollState()
@@ -149,6 +150,7 @@ internal fun AdditionalToolsScreen(
             ToolCard(R.string.bandwidth_title, R.string.bandwidth_description, "open-bandwidth",
                 onOpenBandwidth)
         }
+        ToolCard(R.string.rc_title, R.string.rc_intro, "open-rc-chain", onOpenRcChain)
         ToolCard(R.string.unit_converter_title, R.string.unit_converter_intro, "open-unit-converter", onOpenUnitConverter)
     }
 }

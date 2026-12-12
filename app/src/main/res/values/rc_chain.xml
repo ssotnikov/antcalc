@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_title">RC circuit: charge and discharge</string>
+    <string name="rc_intro">Capacitor voltage and time to a target voltage.</string>
+    <string name="rc_charge">Charge</string>
+    <string name="rc_discharge">Discharge</string>
+    <string name="rc_resistance">Resistance</string>
+    <string name="rc_capacitance">Capacitance</string>
+    <string name="rc_supply">Supply voltage</string>
+    <string name="rc_initial">Initial voltage</string>
+    <string name="rc_find">Find</string>
+    <string name="rc_find_voltage">Voltage</string>
+    <string name="rc_find_time">Time to target</string>
+    <string name="rc_time">Time, s</string>
+    <string name="rc_target">Target voltage, V</string>
+    <string name="rc_time_result">Time to target</string>
+    <string name="rc_voltage_result">Capacitor voltage</string>
+    <string name="rc_share_supply">%1$s · %2$s of the supply voltage</string>
+    <string name="rc_share_initial">%1$s · %2$s of the initial voltage</string>
+    <string name="rc_invalid_inputs">Enter positive resistance and capacitance and a non-negative voltage within the calculation range.</string>
+    <string name="rc_bad_point">Enter a non-negative value within the calculation range.</string>
+    <string name="rc_outside">Target is outside the range for this mode.</string>
+    <string name="rc_asymptotic">Not reached in finite time.</string>
+    <string name="rc_graph_axis_voltage">Voltage</string>
+    <string name="rc_graph_caption">Capacitor voltage over time</string>
+    <string name="rc_graph_range">Time from 0 to %1$s</string>
+    <string name="rc_pick_time">Select time on the graph</string>
+    <string name="rc_show_points">Show reference points</string>
+    <string name="rc_hide_points">Hide reference points</string>
+    <string name="rc_show_formula">Formula and assumptions</string>
+    <string name="rc_hide_formula">Hide formula</string>
+    <string name="rc_charge_formula">τ = R × C\nU(t) = U × [1 − exp(−t / τ)]</string>
+    <string name="rc_discharge_formula">τ = R × C\nU(t) = U × exp(−t / τ)</string>
+    <string name="rc_assumptions">Ideal RC circuit. Charging starts at 0 V. During discharge the source is disconnected. Voltage approaches the final value asymptotically.</string>
+    <string name="rc_ohm">Ω</string>
+    <string name="rc_kohm">kΩ</string>
+    <string name="rc_megohm">MΩ</string>
+    <string name="rc_gohm">GΩ</string>
+    <string name="rc_farad">F</string>
+    <string name="rc_mfarad">mF</string>
+    <string name="rc_ufarad">µF</string>
+    <string name="rc_nfarad">nF</string>
+    <string name="rc_volt">V</string>
+    <string name="rc_mvolt">mV</string>
+    <string name="rc_second">s</string>
+</resources>

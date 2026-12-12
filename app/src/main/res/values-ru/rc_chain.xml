@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rc_title">RC-цепь: заряд и разряд</string>
+    <string name="rc_intro">Напряжение на конденсаторе и время до заданного значения.</string>
+    <string name="rc_charge">Заряд</string>
+    <string name="rc_discharge">Разряд</string>
+    <string name="rc_resistance">Сопротивление</string>
+    <string name="rc_capacitance">Емкость</string>
+    <string name="rc_supply">Напряжение источника</string>
+    <string name="rc_initial">Начальное напряжение</string>
+    <string name="rc_find">Найти</string>
+    <string name="rc_find_voltage">Напряжение</string>
+    <string name="rc_find_time">Время до цели</string>
+    <string name="rc_time">Время, с</string>
+    <string name="rc_target">Целевое напряжение, В</string>
+    <string name="rc_time_result">Время до напряжения</string>
+    <string name="rc_voltage_result">Напряжение на конденсаторе</string>
+    <string name="rc_share_supply">%1$s · %2$s от напряжения источника</string>
+    <string name="rc_share_initial">%1$s · %2$s от начального напряжения</string>
+    <string name="rc_invalid_inputs">Укажите положительные сопротивление и емкость и неотрицательное напряжение в пределах расчета.</string>
+    <string name="rc_bad_point">Введите неотрицательное значение в пределах расчета.</string>
+    <string name="rc_outside">Цель вне диапазона выбранного режима.</string>
+    <string name="rc_asymptotic">Не достигается за конечное время.</string>
+    <string name="rc_graph_axis_voltage">Напряжение</string>
+    <string name="rc_graph_caption">График напряжения на конденсаторе по времени</string>
+    <string name="rc_graph_range">Время от 0 до %1$s</string>
+    <string name="rc_pick_time">Выбрать время на графике</string>
+    <string name="rc_show_points">Таблица контрольных точек</string>
+    <string name="rc_hide_points">Скрыть контрольные точки</string>
+    <string name="rc_show_formula">Формула и условия расчета</string>
+    <string name="rc_hide_formula">Скрыть формулу</string>
+    <string name="rc_charge_formula">τ = R × C\nU(t) = U × [1 − exp(−t / τ)]</string>
+    <string name="rc_discharge_formula">τ = R × C\nU(t) = U × exp(−t / τ)</string>
+    <string name="rc_assumptions">Модель идеальной RC-цепи. Заряд начинается с 0 В. При разряде источник отключен. Напряжение приближается к конечному значению асимптотически.</string>
+    <string name="rc_ohm">Ом</string>
+    <string name="rc_kohm">кОм</string>
+    <string name="rc_megohm">МОм</string>
+    <string name="rc_gohm">ГОм</string>
+    <string name="rc_farad">Ф</string>
+    <string name="rc_mfarad">мФ</string>
+    <string name="rc_ufarad">мкФ</string>
+    <string name="rc_nfarad">нФ</string>
+    <string name="rc_volt">В</string>
+    <string name="rc_mvolt">мВ</string>
+    <string name="rc_second">с</string>
+</resources>
