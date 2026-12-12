@@ -87,7 +87,14 @@ internal fun CalculationScreen(
                             .forEach { (_, label) -> Text(stringResource(label), style = MaterialTheme.typography.bodyMedium) }
                     } else HelpText(R.string.result_pending)
                 }
-                presentation.groups.forEach { ResultPanel(it) }
+                presentation.groups.forEach { group ->
+                    ResultPanel(group)
+                    if (settings.section == Section.SIZING && group.title == R.string.physical_sizes) {
+                        state.sizing.result?.let { sizing ->
+                            DipoleNecPanel(sizing.dipoleTotalMeters, sizing.input.frequency.hertz, onLeaveInput)
+                        }
+                    }
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     if (onSaveToProject != null) {
                         Button(

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dipnec_open">Check in OpenNEC</string>
+    <string name="dipnec_conditions">OpenNEC %1$s · free space · Z₀ = 50 Ω. The source is in the center of the straight wire. The model omits the feed line, mast, ground and physical feed gap.</string>
+    <string name="dipnec_length">Full wire length, mm</string>
+    <string name="dipnec_diameter">Wire diameter, mm</string>
+    <string name="dipnec_from">From, MHz</string>
+    <string name="dipnec_to">To, MHz</string>
+    <string name="dipnec_run">Calculate</string>
+    <string name="dipnec_cancel">Cancel calculation</string>
+    <string name="dipnec_close">Collapse check</string>
+    <string name="dipnec_unavailable">OpenNEC is unavailable on this device.</string>
+    <string name="dipnec_bad_range">Enter an increasing range from 0.1 to 6000 MHz with a span of at least 20 Hz.</string>
+    <string name="dipnec_bad_wire">Check the length and diameter. The dimensions must allow segmentation at the highest frequency.</string>
+    <string name="dipnec_failed">The selected model could not be calculated.</string>
+    <string name="dipnec_no_refinement">The refined mesh is unavailable. Showing the base mesh.</string>
+    <string name="dipnec_r">R, Ω</string>
+    <string name="dipnec_x">X, Ω</string>
+    <string name="dipnec_swr">SWR</string>
+    <string name="dipnec_frequency">Frequency %1$s MHz</string>
+    <string name="dipnec_frequency_picker">Select a calculated frequency</string>
+    <string name="dipnec_graph">OpenNEC plot · %1$s</string>
+    <string name="dipnec_y_range">Scale %1$s … %2$s</string>
+    <string name="dipnec_count_value">%1$d segments · %2$s · %3$s</string>
+    <string name="dipnec_delta">Mesh difference · %1$s · %2$s</string>
+</resources>

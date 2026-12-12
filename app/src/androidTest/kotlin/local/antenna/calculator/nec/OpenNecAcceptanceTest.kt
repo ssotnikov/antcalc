@@ -95,6 +95,29 @@ class OpenNecAcceptanceTest {
         Unit
     }
 
+    @Test fun straightDipoleTwoGridsMatchDesktopOpenNec() = runBlocking {
+        val frequencies = listOf(140_500_000L, 145_000_000L, 149_500_000L)
+        val coarse = checkNotNull(OpenNec.segmentCounts(dipole, frequencies.last()))
+        val fine = checkNotNull(OpenNec.finerSegments(dipole, coarse))
+        assertEquals(listOf(11), coarse)
+        assertEquals(listOf(21), fine)
+        val rows = listOf(
+            listOf(70.915493, -2.771108, 78.070825, 21.918796, 85.917858, 46.448696),
+            listOf(71.315289, -1.767157, 79.036122, 22.846487, 87.596709, 47.430020),
+        )
+        for ((mesh, expected) in listOf(coarse, fine).zip(rows)) {
+            val sweep = checkNotNull(OpenNec.sweep(dipole, mesh, 0, frequencies))
+            sweep.forEachIndexed { index, point ->
+                assertEquals(frequencies[index], point.frequencyHz)
+                assertEquals(expected[2 * index], point.resistance, .01)
+                assertEquals(expected[2 * index + 1], point.reactance, .01)
+                val matching = matchingFromImpedance(expected[2 * index], expected[2 * index + 1], 50.0)
+                assertEquals((matching.swr as MatchingMeasure.Finite).value, point.swr, .001)
+            }
+        }
+        assertNull(OpenNec.segmentCounts(listOf(Element(0.0, 1.0, .1)), frequencies.last()))
+    }
+
     @Test fun dk7zbMeshRefinementMatchesTheDesktopReference() = runBlocking {
         val geometry = listOf(Element(0.0, 1.010, .010), Element(.210, .920, .010))
         val grid = (0..20).map { 144_000_000L + 100_000L * it }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dipnec_open">Проверить в OpenNEC</string>
+    <string name="dipnec_conditions">OpenNEC %1$s · свободное пространство · Z₀ = 50 Ом. Источник в центре прямого проводника. Фидер, мачта, земля и физический зазор питания не учтены.</string>
+    <string name="dipnec_length">Полная длина проводника, мм</string>
+    <string name="dipnec_diameter">Диаметр проводника, мм</string>
+    <string name="dipnec_from">От, МГц</string>
+    <string name="dipnec_to">До, МГц</string>
+    <string name="dipnec_run">Рассчитать</string>
+    <string name="dipnec_cancel">Отменить расчет</string>
+    <string name="dipnec_close">Свернуть проверку</string>
+    <string name="dipnec_unavailable">OpenNEC недоступен на этом устройстве.</string>
+    <string name="dipnec_bad_range">Укажите возрастающий диапазон от 0,1 до 6000 МГц с разницей не менее 20 Гц.</string>
+    <string name="dipnec_bad_wire">Проверьте длину и диаметр. Размеры должны допускать сегментацию на верхней частоте.</string>
+    <string name="dipnec_failed">Не удалось рассчитать выбранную модель.</string>
+    <string name="dipnec_no_refinement">Уточненная сетка недоступна. Показан результат базовой сетки.</string>
+    <string name="dipnec_r">R, Ом</string>
+    <string name="dipnec_x">X, Ом</string>
+    <string name="dipnec_swr">КСВ</string>
+    <string name="dipnec_frequency">Частота %1$s МГц</string>
+    <string name="dipnec_frequency_picker">Выбрать рассчитанную частоту</string>
+    <string name="dipnec_graph">График OpenNEC · %1$s</string>
+    <string name="dipnec_y_range">Шкала %1$s … %2$s</string>
+    <string name="dipnec_count_value">Сегментов %1$d · %2$s · %3$s</string>
+    <string name="dipnec_delta">Разница сеток · %1$s · %2$s</string>
+</resources>
