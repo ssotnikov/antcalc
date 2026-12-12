@@ -29,8 +29,8 @@ android {
         applicationId = "local.antenna.calculator"
         minSdk = 26
         targetSdk = 37
-        versionCode = 171
-        versionName = "2.16.0-beta.3"
+        versionCode = 172
+        versionName = "2.16.0"
         buildConfigField("boolean", "COUNT_ANDROID_LAUNCH", githubDirect.toString())
         buildConfigField("boolean", "RUSTORE_BUILD", ruStore.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
