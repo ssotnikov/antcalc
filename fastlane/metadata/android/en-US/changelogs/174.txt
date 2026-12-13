@@ -1,0 +1,1 @@
+Compare vehicle antenna mounting locations using NIJ patterns at 150 and 460 MHz. Keep your own measurements at 145 and 430 MHz. The vehicle diagram and mounting dropdown stay in sync.
