@@ -1,0 +1,3 @@
+- The Larsen tab in the vehicle antenna tool now explains mount selection and installation on a nonmetallic roof.
+- The tool links to a handbook comparison of quarter-wave whip and collinear antenna radiation patterns.
+- RC circuit results and times selected on the graph display up to three decimal places.
