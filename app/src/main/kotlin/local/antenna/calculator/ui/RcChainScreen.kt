@@ -27,8 +27,6 @@ import local.antenna.calculator.core.rc.RcMode
 import local.antenna.calculator.core.rc.RcTargetTime
 import local.antenna.calculator.core.rc.RcTransient
 import local.antenna.calculator.state.boundedNumericText
-import java.math.BigDecimal
-import java.math.MathContext
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -91,7 +89,8 @@ internal fun RcChainScreen() {
     val volts = stringResource(R.string.rc_volt)
     val roomy = LocalConfiguration.current.let { it.screenWidthDp / it.fontScale >= 560 }
     val pickTime: (Double) -> Unit = { time ->
-        t = BigDecimal.valueOf(time).round(MathContext(14)).stripTrailingZeros().toString()
+        val decimalSeparator = if (locale.language == "ru") ',' else '.'
+        t = formatRc(time, Locale.ROOT).replace('.', decimalSeparator)
     }
     val voltageLabel = if (mode == RcMode.CHARGE) R.string.rc_supply else R.string.rc_initial
 
@@ -318,6 +317,6 @@ private fun RcError(message: Int) {
 private fun rcQuantity(value: Double, unit: String, locale: Locale) = formatRc(value, locale) + " " + unit
 
 private fun formatRc(value: Double, locale: Locale): String {
-    val pattern = if (value != 0.0 && (value < 0.001 || value >= 1e7)) "0.####E0" else "0.####"
+    val pattern = if (value != 0.0 && (value < 0.001 || value >= 1e7)) "0.###E0" else "0.###"
     return DecimalFormat(pattern, DecimalFormatSymbols.getInstance(locale)).format(value)
 }
