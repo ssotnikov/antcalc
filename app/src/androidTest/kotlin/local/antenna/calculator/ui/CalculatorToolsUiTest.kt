@@ -9,6 +9,26 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 
 @RunWith(AndroidJUnit4::class)
 class CalculatorToolsUiTest : CalculatorUiFixture() {
+    @Test fun larsenGuidesOpenAndReturnToCatalog() {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)))
+        openToolsSection()
+        compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
+        compose.onNodeWithTag("open-mobile-antenna-placement").performScrollTo().performClick()
+        compose.onNodeWithTag("mount-guide-mounting").assertDoesNotExist()
+        compose.onNodeWithTag("mount-band-800").performClick()
+        compose.onNodeWithTag("mount-guide-mounting").performScrollTo().performClick()
+        compose.onNodeWithText("Mirror bracket").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("mount-guide-roof").performScrollTo().performClick()
+        compose.onNodeWithText("107 cm", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("mount-open-radiation-guide").performScrollTo().performClick()
+        compose.onNodeWithTag("handbook-vehicle-radiation-guide").assertExists()
+        compose.onNodeWithText("Quarter-wave whip").performScrollTo().assertIsDisplayed()
+        back()
+        compose.onNodeWithTag("mount-band-800").assertIsSelected()
+        compose.onNodeWithTag("mount-guide-roof").assertExists()
+    }
+
     @Test fun haloOpensWithRussianPercentHint() {
         assertHaloPercentHint(AppLanguage.RUSSIAN, "2% больше")
     }

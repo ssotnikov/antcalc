@@ -51,6 +51,8 @@ internal const val DK7ZB_DUOBAND_ARTICLE_URL = "https://www.worldradiohistory.co
 internal const val NUXCOM_DK7ZB_URL = "https://web.archive.org/web/20241110203403id_/http://www.nuxcom.de/pdf/nuxcom_bauanweisungen_144_430_50hm.pdf"
 
 private val additionalSourceAddresses = setOf(
+    LARSEN_PATTERN_SOURCE,
+    local.antenna.calculator.core.placement.LarsenVehicleMounts.SOURCE_URL,
     FEEDLINE_LOSS_METHOD_URL,
     "https://practicalantennas.com/designs/verticals/5eights/",
     "https://practicalantennas.com/theory/loop/full-wave/",

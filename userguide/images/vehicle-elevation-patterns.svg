@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="120" viewBox="0 0 460 120">
+  <title>Quarter-wave whip and collinear antenna elevation sketches</title>
+  <rect width="460" height="120" rx="8" fill="#eaf4f5"/>
+  <g transform="translate(8,0)">
+    <path d="M12 101H207 M110 101V17" stroke="#647d88" fill="none"/>
+    <path d="M110,101 C82,103 41,96 24,83 C15,72 26,61 47,59 C78,58 99,78 110,101 C121,78 142,58 173,59 C194,61 205,72 196,83 C179,96 138,103 110,101 Z" fill="#91d2c8" stroke="#216d67" stroke-width="2"/>
+  </g>
+  <g transform="translate(232,0)">
+    <path d="M12 101H207 M110 101V17" stroke="#647d88" fill="none"/>
+    <path d="M110,101 C80,103 33,100 19,93 C14,88 38,81 63,84 C89,87 101,95 110,101 C119,95 131,87 157,84 C182,81 206,88 201,93 C187,100 140,103 110,101 Z" fill="#91d2c8" stroke="#216d67" stroke-width="2"/>
+  </g>
+</svg>

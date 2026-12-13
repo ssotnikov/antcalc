@@ -45,7 +45,7 @@ private val mountFrequencies = listOf(145, 430, LarsenVehicleMounts.FREQUENCY_MH
 private val mountOptions = LarsenVehicleMounts.options
 
 @Composable
-internal fun MobileAntennaPlacementScreen() {
+internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
     var band by rememberSaveable { mutableIntStateOf(0) }
     var selectedByBand by rememberSaveable { mutableStateOf(IntArray(mountFrequencies.size)) }
     var levels by rememberSaveable {
@@ -117,7 +117,6 @@ internal fun MobileAntennaPlacementScreen() {
                 }
             }
         }
-        Text(stringResource(R.string.mount_photo_credit), style = MaterialTheme.typography.bodySmall)
         if (markerMenu in mountMarkers.indices) {
             OutlinedCard(Modifier.fillMaxWidth()) {
                 mountMarkers[markerMenu].options.forEach { index ->
@@ -169,12 +168,13 @@ internal fun MobileAntennaPlacementScreen() {
                 Text(stringResource(R.string.mount_reference_note), style = MaterialTheme.typography.bodySmall)
             }
         }
+        if (catalog) LarsenInstallationGuides(onOpenRadiationGuide)
         TextButton(onClick = { showSource = !showSource }) {
             Text(stringResource(if (showSource) R.string.mount_hide_source else R.string.mount_show_source))
         }
         if (showSource) {
             Text(stringResource(if (catalog) R.string.mount_catalog_limits else R.string.mount_measurement_limits))
-            Text(stringResource(R.string.mount_ground_plane))
+            if (!catalog) Text(stringResource(R.string.mount_ground_plane))
             WebLinkButton(onClick = { openSourceWithFeedback(context, LarsenVehicleMounts.SOURCE_URL) }) {
                 Text(stringResource(R.string.mount_catalog_link))
             }

@@ -6,7 +6,6 @@
     <string name="mount_catalog_intro">Choose a mounting position and method.</string>
     <string name="mount_manual_intro">Compare mounting positions using your signal-level measurements.</string>
     <string name="mount_photo_alt">Top view of the vehicle with antenna mounting points</string>
-    <string name="mount_photo_credit">Larsen photograph, p. 49</string>
     <string name="mount_options">Mounting options</string>
     <string name="mount_catalog_source">Larsen · 800 MHz</string>
     <string name="mount_measurement_source">Your measurements · %1$d MHz</string>
@@ -21,8 +20,8 @@
     <string name="mount_catalog_limits">The catalog gives level differences at 800 MHz. It does not specify the vehicle, antenna or measurement method.</string>
     <string name="mount_measurement_limits">Keep the frequency, antenna, feed line, vehicle position and receiver settings the same. Use signal levels in dBm.</string>
     <string name="mount_ground_plane">For a 5/8-wavelength antenna, Larsen lists minimum ground-plane diameters of 107 cm at 150 MHz, 38 cm at 450 MHz, and 20 cm at 800 MHz.</string>
-    <string name="mount_catalog_link">Larsen · Mobile Antennas · pp. 48–49</string>
-    <string name="mount_credit">Photograph and reference data from the Larsen catalog. The photograph remains the property of its rights holder.</string>
+    <string name="mount_catalog_link">Larsen · Mobile Antennas · pp. 48–53</string>
+    <string name="mount_credit">Photograph and reference data from the Larsen catalog, 9th edition, pp. 48–53. The photograph remains the property of its rights holder. The placement guidance is summarized and the example patterns are original illustrations.</string>
     <string name="mount_level_error">Enter a number from −200 to 0 dBm. Use a period or comma.</string>
     <string name="mount_roof_center">Roof center</string>
     <string name="mount_roof_corner">Roof corner</string>
@@ -41,4 +40,26 @@
     <string name="mount_option_label">%1$s · %2$s</string>
     <string name="mount_percent">%1$s%%</string>
     <string name="mount_db">%1$s dB</string>
+    <string name="mount_guide_mounting">How to choose a mount</string>
+    <string name="mount_guide_roof">If the roof is nonmetallic</string>
+    <string name="mount_guide_permanent">Permanent mount</string>
+    <string name="mount_guide_permanent_body">For permanent installation. The catalog lists NMO and LM mounts, and PO mounts with an SO-239 socket.</string>
+    <string name="mount_guide_magnetic">Magnetic mount</string>
+    <string name="mount_guide_magnetic_body">A removable mount for a steel panel. Match the antenna base to the mount model.</string>
+    <string name="mount_guide_trunk">Trunk lip or gutter</string>
+    <string name="mount_guide_trunk_body">TLP fits the lid edge and is offered for NMO and LM. TMB attaches inside the gutter and also supports PO and MHW.</string>
+    <string name="mount_guide_mirror">Mirror bracket</string>
+    <string name="mount_guide_mirror_body">A side-mount option. Larsen lists the MB bracket with an NMOHF mount.</string>
+    <string name="mount_guide_glass">On-glass mount</string>
+    <string name="mount_guide_glass_body">The Larsen KG kit requires no hole in the body panel. Check glass compatibility in the kit instructions.</string>
+    <string name="mount_guide_roof_body">For a fiberglass roof, choose a model whose manufacturer permits operation without a conductive ground plane. Larsen examples include the directly fed OM half-wave antenna and the MHW half-wave antenna with a PL-259 plug for an SO-239 socket.</string>
+    <string name="mount_pattern_title">How the antenna type affects radiation</string>
+    <string name="mount_pattern_intro">Side view. These sketches illustrate elevation patterns without a gain scale.</string>
+    <string name="mount_pattern_whip">Quarter-wave whip</string>
+    <string name="mount_pattern_whip_body">Radiation is distributed over a wider range of angles above the horizon.</string>
+    <string name="mount_pattern_collinear">Collinear antenna</string>
+    <string name="mount_pattern_collinear_body">In this example, the collinear design concentrates radiation closer to the horizon.</string>
+    <string name="mount_pattern_limits">On a vehicle, the pattern depends on the antenna, frequency, body and mounting position.</string>
+    <string name="mount_pattern_source">Larsen · Mobile Antennas · p. 48</string>
+    <string name="mount_pattern_horizon">Horizon</string>
 </resources>

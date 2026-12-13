@@ -3791,6 +3791,7 @@ internal fun HandbookCardScreen(
     onOpenCalculator: (() -> Unit)? = null,
     onOpenRelated: (() -> Unit)? = null,
     onOpenHb9cvPublished: (() -> Unit)? = null,
+    showVehicleGuideFirst: Boolean = false,
 ) {
     val variants = initialAntenna.catalogVariants
     var selectedId by rememberSaveable(initialAntenna.id) { mutableStateOf(initialAntenna.id) }
@@ -3851,6 +3852,7 @@ internal fun HandbookCardScreen(
                 }
             }
         }
+        if (antenna == HandbookAntenna.MOBILE_UHF_COLLINEAR && showVehicleGuideFirst) VehicleRadiationGuide()
         if (antenna == HandbookAntenna.RHOMBIC) {
             Text(
                 stringResource(R.string.handbook_open_rhombic_terminated_title),
@@ -4157,7 +4159,10 @@ internal fun HandbookCardScreen(
                             HandbookAntenna.ADCOCK_H_DIRECTION_FINDER -> SharedHandbookSections(R.array.handbook_adcock_h_direction_finder_sections)
                             HandbookAntenna.MARINE_CROSSED_LOOP_DF -> SharedHandbookSections(R.array.handbook_marine_crossed_loop_df_sections)
                             HandbookAntenna.MARINE_HF_WHIP -> SharedHandbookSections(R.array.handbook_marine_hf_whip_sections)
-                            HandbookAntenna.MOBILE_UHF_COLLINEAR -> SharedHandbookSections(R.array.handbook_mobile_uhf_collinear_sections)
+                            HandbookAntenna.MOBILE_UHF_COLLINEAR -> {
+                                if (!showVehicleGuideFirst) VehicleRadiationGuide()
+                                SharedHandbookSections(R.array.handbook_mobile_uhf_collinear_sections)
+                            }
                             HandbookAntenna.PASSIVE_MICROWAVE_REFLECTOR -> SharedHandbookSections(R.array.handbook_passive_microwave_reflector_sections)
                             HandbookAntenna.HORN_REFLECTOR_RELAY -> SharedHandbookSections(R.array.handbook_horn_reflector_relay_sections)
                             HandbookAntenna.UHF_FOUR_FACE_BROADCAST_ARRAY -> SharedHandbookSections(R.array.handbook_uhf_four_face_broadcast_array_sections)

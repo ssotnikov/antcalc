@@ -5,6 +5,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebSourcesTest {
+    @Test fun larsenCatalogOpensOnlyItsApprovedPages() {
+        val catalog = "https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf"
+        assertEquals("$catalog#page=1", validatedSourceAddress("$catalog#page=1"))
+        assertEquals("$catalog#page=2", validatedSourceAddress("$catalog#page=2"))
+        assertNull(validatedSourceAddress("$catalog#page=3"))
+    }
+
     @Test fun handbookSourcesRequireTheExactHttpsAddress() {
         assertTrue("https://en.wikipedia.org/wiki/Curtain_array" in handbookSourceAddresses)
         assertTrue("https://www.worldradiohistory.com/Archive-DX/QST/80s/QST-1984-12.pdf#page=191" in handbookSourceAddresses)

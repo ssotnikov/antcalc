@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mount_title">Потери сигнала при размещении антенны УКВ</string>
+    <string name="mount_title">Потери сигнала при размещении антенны УКВ на автомобиле</string>
     <string name="mount_intro">Сравните места установки автомобильной антенны по своим замерам или по каталогу Larsen.</string>
     <string name="mount_frequency">%1$d МГц</string>
     <string name="mount_catalog_intro">Выберите место и способ крепления автомобильной антенны.</string>
     <string name="mount_manual_intro">Сравните места крепления по своим замерам уровня сигнала.</string>
     <string name="mount_photo_alt">Автомобиль сверху с точками крепления антенны</string>
-    <string name="mount_photo_credit">Фото Larsen, с. 49</string>
     <string name="mount_options">Варианты крепления</string>
     <string name="mount_catalog_source">Larsen · 800 МГц</string>
     <string name="mount_measurement_source">Ваши замеры · %1$d МГц</string>
@@ -21,8 +20,8 @@
     <string name="mount_catalog_limits">Каталог приводит разницу уровня на 800 МГц. Модель автомобиля, антенна и методика измерения не указаны.</string>
     <string name="mount_measurement_limits">При замерах сохраняйте одинаковыми частоту, антенну, фидер, положение автомобиля и настройки приемника. Используйте уровень сигнала в dBm.</string>
     <string name="mount_ground_plane">Для антенны 5/8 λ Larsen указывает минимальный диаметр проводящей поверхности 107 см на 150 МГц, 38 см на 450 МГц и 20 см на 800 МГц.</string>
-    <string name="mount_catalog_link">Larsen · Mobile Antennas · с. 48–49</string>
-    <string name="mount_credit">Фото и справочные данные из каталога Larsen. Права на фотографию принадлежат правообладателю.</string>
+    <string name="mount_catalog_link">Larsen · Mobile Antennas · с. 48–53</string>
+    <string name="mount_credit">Фото и справочные данные из каталога Larsen, 9-е издание, с. 48–53. Права на фотографию принадлежат правообладателю. Рекомендации изложены своими словами, условные диаграммы нарисованы для приложения.</string>
     <string name="mount_level_error">Введите число от −200 до 0 dBm. Допустимы точка и запятая.</string>
     <string name="mount_roof_center">Центр крыши</string>
     <string name="mount_roof_corner">Угол крыши</string>
@@ -41,4 +40,26 @@
     <string name="mount_option_label">%1$s · %2$s</string>
     <string name="mount_percent">%1$s%%</string>
     <string name="mount_db">%1$s дБ</string>
+    <string name="mount_guide_mounting">Как выбрать крепление</string>
+    <string name="mount_guide_roof">Если крыша неметаллическая</string>
+    <string name="mount_guide_permanent">Врезное крепление</string>
+    <string name="mount_guide_permanent_body">Для постоянной установки. В каталоге есть основания NMO, LM и PO с гнездом SO-239.</string>
+    <string name="mount_guide_magnetic">Магнитное крепление</string>
+    <string name="mount_guide_magnetic_body">Съемное основание для стальной панели. Совместимость зависит от модели основания и антенны.</string>
+    <string name="mount_guide_trunk">Кромка или желоб багажника</string>
+    <string name="mount_guide_trunk_body">TLP ставится на кромку крышки и выпускается для NMO и LM. TMB крепится внутри желоба и также подходит для PO и MHW.</string>
+    <string name="mount_guide_mirror">Кронштейн зеркала</string>
+    <string name="mount_guide_mirror_body">Вариант для установки сбоку. В каталоге кронштейн MB комплектуется основанием NMOHF.</string>
+    <string name="mount_guide_glass">Крепление на стекло</string>
+    <string name="mount_guide_glass_body">Комплект Larsen KG позволяет установить антенну без отверстия в панели кузова. Совместимость со стеклом уточняйте в инструкции к комплекту.</string>
+    <string name="mount_guide_roof_body">Для крыши из стеклопластика рассмотрите антенну, для которой изготовитель допускает работу без проводящей опорной поверхности. Примеры Larsen — полуволновая OM с прямым подводом кабеля и полуволновая MHW с разъемом PL-259 для гнезда SO-239.</string>
+    <string name="mount_pattern_title">Как тип антенны меняет направление излучения</string>
+    <string name="mount_pattern_intro">Вид сбоку. Условные диаграммы показывают распределение излучения по углам над горизонтом без шкалы усиления.</string>
+    <string name="mount_pattern_whip">Четвертьволновой штырь</string>
+    <string name="mount_pattern_whip_body">Излучение распределяется по более широкому диапазону углов над горизонтом.</string>
+    <string name="mount_pattern_collinear">Коллинеарная антенна</string>
+    <string name="mount_pattern_collinear_body">В этом примере коллинеарная конструкция сосредотачивает излучение ближе к горизонту.</string>
+    <string name="mount_pattern_limits">На автомобиле форма диаграммы зависит от антенны, частоты, кузова и места крепления.</string>
+    <string name="mount_pattern_source">Larsen · Mobile Antennas · с. 48</string>
+    <string name="mount_pattern_horizon">Горизонт</string>
 </resources>

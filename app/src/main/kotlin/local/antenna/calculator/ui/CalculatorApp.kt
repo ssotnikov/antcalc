@@ -2214,8 +2214,12 @@ private fun LocalizedCalculatorApp(
                     Page.HANDBOOK_MARINE_HF_WHIP -> screenStates.SaveableStateProvider("handbook-marine-hf-whip") {
                         HandbookCardScreen(HandbookAntenna.MARINE_HF_WHIP)
                     }
-                    Page.HANDBOOK_MOBILE_UHF_COLLINEAR -> screenStates.SaveableStateProvider("handbook-mobile-uhf-collinear") {
-                        HandbookCardScreen(HandbookAntenna.MOBILE_UHF_COLLINEAR)
+                    Page.HANDBOOK_MOBILE_UHF_COLLINEAR -> {
+                        val fromVehicleTool = returnToGuide?.returnPage == Page.MOBILE_ANTENNA_PLACEMENT
+                        val stateKey = if (fromVehicleTool) "handbook-vehicle-radiation-guide" else "handbook-mobile-uhf-collinear"
+                        screenStates.SaveableStateProvider(stateKey) {
+                            HandbookCardScreen(HandbookAntenna.MOBILE_UHF_COLLINEAR, showVehicleGuideFirst = fromVehicleTool)
+                        }
                     }
                     Page.HANDBOOK_PASSIVE_MICROWAVE_REFLECTOR -> screenStates.SaveableStateProvider("handbook-passive-microwave-reflector") {
                         HandbookCardScreen(HandbookAntenna.PASSIVE_MICROWAVE_REFLECTOR)
@@ -2541,7 +2545,15 @@ private fun LocalizedCalculatorApp(
                     }
                     Page.RC_CHAIN -> screenStates.SaveableStateProvider("rc-chain") { RcChainScreen() }
                     Page.MOBILE_ANTENNA_PLACEMENT -> screenStates.SaveableStateProvider("mobile-antenna-placement") {
-                        MobileAntennaPlacementScreen()
+                        MobileAntennaPlacementScreen(onOpenRadiationGuide = {
+                            leaveInput()
+                            guideVisits = guideVisits + GuideVisit(
+                                Page.HANDBOOK_MOBILE_UHF_COLLINEAR, menuParents.size, null,
+                                Page.MOBILE_ANTENNA_PLACEMENT,
+                            )
+                            screenStates.removeState("handbook-vehicle-radiation-guide")
+                            page = Page.HANDBOOK_MOBILE_UHF_COLLINEAR
+                        })
                     }
                     Page.UNIT_CONVERTER -> UnitConverterScreen { message ->
                         scope.launch { snackbar.showSnackbar(message) }
