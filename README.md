@@ -44,6 +44,7 @@
 ### Лицензии
 
 - **Larsen, Mobile Antennas, 9-е издание, с. 48–53.** Фото автомобиля, справочные данные на 800 МГц и рекомендации по выбору автомобильных антенн и креплений. Права на фотографию принадлежат правообладателю. [Оригинал каталога](https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf#page=2)
+- **NIJ Report 201-85, Measured Vehicular Antenna Performance.** Измеренные диапазоны усиления на 150 и 460 МГц, таблицы 3–5, с. 28–29. Диаграммы для AntCalc построены по числовым данным. [Отчет NIJ](https://www.ojp.gov/pdffiles1/Digitization/101789NCJRS.pdf#page=19)
 
 - **RuStore In-app Updates SDK 10.5.2, RuStore, MIT.** Используется в редакции RuStore для проверки, скачивания и установки обновлений. [Документация SDK](https://www.rustore.ru/help/sdk/updates/kotlin-java/10-5-2) · [Уведомление и лицензия](app/src/rustore/assets/rustore-license.txt)
 - **OpenNEC 2.5.1, Мори Марковиц (Maury Markowitz), MIT.** Реализация NEC-2 для электромагнитного моделирования антенн. Приложение использует встроенное ядро на экране «Масштабирование Яги — Уда» для офлайн-расчета входного импеданса, КСВ, усиления, отношения вперед/назад (F/B) и диаграммы направленности. При подборе длин элементов приложение сравнивает максимальный КСВ на частотной сетке в заданной полосе. [Репозиторий OpenNEC](https://github.com/maurymarkowitz/OpenNEC) · [Исходники версии 2.5.1](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.1) · [Уведомление и лицензия](THIRD_PARTY_NOTICES.md#opennec)
@@ -215,6 +216,7 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 ### Licenses
 
 - **Larsen, Mobile Antennas, 9th edition, pp. 48–53.** Vehicle photograph, 800 MHz reference data, and guidance on vehicle antennas and mounts. The photograph remains the property of its rights holder. [Original catalog](https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf#page=2)
+- **NIJ Report 201-85, Measured Vehicular Antenna Performance.** Measured gain ranges at 150 and 460 MHz from tables 3–5 (pp. 28–29). AntCalc draws its own charts using the numerical data. [NIJ report](https://www.ojp.gov/pdffiles1/Digitization/101789NCJRS.pdf#page=19)
 
 - **RuStore In-app Updates SDK 10.5.2, RuStore, MIT.** The RuStore edition uses it to check, download, and install updates. [SDK documentation](https://www.rustore.ru/help/sdk/updates/kotlin-java/10-5-2) · [Notice and license](app/src/rustore/assets/rustore-license.txt)
 - **OpenNEC 2.5.1, Maury Markowitz, MIT.** A NEC-2 implementation for electromagnetic antenna simulation. The application uses the embedded engine on the Yagi–Uda scaling screen to calculate input impedance, SWR, gain, front-to-back ratio (F/B) and radiation patterns offline. When optimizing element lengths, the app compares the worst SWR across sampled frequencies in the selected band. [OpenNEC repository](https://github.com/maurymarkowitz/OpenNEC) · [Version 2.5.1 source](https://github.com/maurymarkowitz/OpenNEC/tree/v.2.5.1) · [Notice and license](THIRD_PARTY_NOTICES.md#opennec)

@@ -52,6 +52,7 @@ internal const val NUXCOM_DK7ZB_URL = "https://web.archive.org/web/2024111020340
 
 private val additionalSourceAddresses = setOf(
     LARSEN_PATTERN_SOURCE,
+    NIJ_VEHICLE_SOURCE,
     local.antenna.calculator.core.placement.LarsenVehicleMounts.SOURCE_URL,
     FEEDLINE_LOSS_METHOD_URL,
     "https://practicalantennas.com/designs/verticals/5eights/",

@@ -5,6 +5,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebSourcesTest {
+    @Test fun nijVehicleReportRequiresItsExactAddress() {
+        assertEquals(NIJ_VEHICLE_SOURCE, validatedSourceAddress(NIJ_VEHICLE_SOURCE))
+        assertNull(validatedSourceAddress(NIJ_VEHICLE_SOURCE.replace("https:", "http:")))
+        assertNull(validatedSourceAddress(NIJ_VEHICLE_SOURCE.replace("page=19", "page=20")))
+    }
+
     @Test fun larsenCatalogOpensOnlyItsApprovedPages() {
         val catalog = "https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf"
         assertEquals("$catalog#page=1", validatedSourceAddress("$catalog#page=1"))

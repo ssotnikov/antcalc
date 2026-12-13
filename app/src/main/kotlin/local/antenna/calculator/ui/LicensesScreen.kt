@@ -265,6 +265,11 @@ internal fun LicensesScreen() {
             onClick = { openSourceWithFeedback(context, local.antenna.calculator.core.placement.LarsenVehicleMounts.SOURCE_URL) },
             showGlobe = false,
         ) { Text(stringResource(R.string.mount_catalog_link)) }
+        LicenseHelpText(R.string.nij_license)
+        WebLinkButton(
+            onClick = { openSourceWithFeedback(context, NIJ_VEHICLE_SOURCE) },
+            showGlobe = false,
+        ) { Text(stringResource(R.string.nij_license_link)) }
         CantennaSourceLinks(showGlobe = false)
         Text(
             stringResource(R.string.licenses_halo_sources),

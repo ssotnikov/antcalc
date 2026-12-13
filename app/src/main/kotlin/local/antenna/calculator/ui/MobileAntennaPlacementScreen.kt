@@ -4,14 +4,13 @@ package local.antenna.calculator.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,10 +18,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import local.antenna.calculator.R
 import local.antenna.calculator.core.placement.LarsenVehicleMounts
 import local.antenna.calculator.core.placement.VehicleAntennaMount
@@ -46,15 +47,21 @@ private val mountOptions = LarsenVehicleMounts.options
 
 @Composable
 internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
-    var band by rememberSaveable { mutableIntStateOf(0) }
+    var manualBand by rememberSaveable { mutableIntStateOf(0) }
+    var section by rememberSaveable { mutableIntStateOf(0) }
+    val sectionStates = rememberSaveableStateHolder()
+    val scroll = rememberPageScrollState()
+    val scope = rememberCoroutineScope()
     var selectedByBand by rememberSaveable { mutableStateOf(IntArray(mountFrequencies.size)) }
     var levels by rememberSaveable {
         mutableStateOf(ArrayList(List(2 * mountOptions.size) { "" }))
     }
-    var markerMenu by rememberSaveable { mutableIntStateOf(-1) }
+    var expanded by remember { mutableStateOf(false) }
+    var markerFilter by remember { mutableStateOf<MountMarker?>(null) }
     var showSource by rememberSaveable { mutableStateOf(false) }
+    val catalog = section == 1
+    val band = if (catalog) 2 else manualBand.coerceIn(0, 1)
     val selected = selectedByBand[band]
-    val catalog = mountFrequencies[band] == LarsenVehicleMounts.FREQUENCY_MHZ
     val currentOffset = band * mountOptions.size
     val referenceText = if (catalog) "" else levels[currentOffset]
     val selectedText = if (catalog) "" else levels[currentOffset + selected]
@@ -66,7 +73,8 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
     }
     fun select(index: Int) {
         selectedByBand = selectedByBand.copyOf().apply { set(band, index) }
-        markerMenu = -1
+        expanded = false
+        markerFilter = null
     }
     fun enter(index: Int, value: String) {
         levels = ArrayList(levels).apply { set(currentOffset + index, value.take(16)) }
@@ -74,19 +82,48 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
 
     val context = LocalContext.current
     Column(
-        Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberPageScrollState())
+        Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(scroll)
             .padding(16.dp).testTag("mobile-antenna-placement"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            mountFrequencies.forEachIndexed { index, frequency ->
-                SegmentedButton(
-                    selected = band == index,
-                    onClick = { band = index; markerMenu = -1 },
-                    shape = SegmentedButtonDefaults.itemShape(index, mountFrequencies.size),
-                    icon = {},
-                    modifier = Modifier.testTag("mount-band-$frequency"),
-                ) { Text(stringResource(R.string.mount_frequency, frequency)) }
+        PrimaryTabRow(selectedTabIndex = section) {
+            listOf(R.string.mount_tab_manual, R.string.mount_tab_catalog, R.string.mount_tab_nij)
+                .forEachIndexed { index, label ->
+                    Tab(
+                        selected = section == index,
+                        onClick = {
+                            if (section != index) {
+                                section = index
+                                expanded = false
+                                markerFilter = null
+                                showSource = false
+                                scope.launch { scroll.scrollTo(0) }
+                            }
+                        },
+                        text = { Text(stringResource(label), textAlign = TextAlign.Center) },
+                        modifier = Modifier.testTag(listOf("mount-tab-manual", "mount-band-800", "mount-tab-nij")[index]),
+                    )
+                }
+        }
+        if (section == 2) {
+            sectionStates.SaveableStateProvider("nij") { NijVehiclePatterns() }
+            return@Column
+        }
+        if (!catalog) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                mountFrequencies.take(2).forEachIndexed { index, frequency ->
+                    SegmentedButton(
+                        selected = band == index,
+                        onClick = {
+                            manualBand = index
+                            expanded = false
+                            markerFilter = null
+                        },
+                        shape = SegmentedButtonDefaults.itemShape(index, 2),
+                        icon = {},
+                        modifier = Modifier.testTag("mount-band-$frequency"),
+                    ) { Text(stringResource(R.string.mount_frequency, frequency)) }
+                }
             }
         }
         Text(stringResource(if (catalog) R.string.mount_catalog_intro else R.string.mount_manual_intro))
@@ -101,13 +138,19 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 val active = selected in marker.options
                 Surface(
                     modifier = Modifier.offset(width * marker.x - markerSize / 2, height * marker.y - markerSize / 2)
-                        .size(markerSize).testTag("mount-marker-$index").semantics { contentDescription = label },
+                        .size(markerSize).testTag("mount-marker-$index").semantics {
+                            contentDescription = label
+                            this.selected = active
+                        },
                     shape = CircleShape,
                     color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
                     contentColor = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                     onClick = {
-                        if (marker.options.size == 1) select(marker.options.first())
-                        else markerMenu = if (markerMenu == index) -1 else index
+                        if (!active) select(marker.options.first())
+                        if (marker.options.size > 1) {
+                            markerFilter = marker
+                            expanded = true
+                        }
                     },
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -117,29 +160,39 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 }
             }
         }
-        if (markerMenu in mountMarkers.indices) {
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                mountMarkers[markerMenu].options.forEach { index ->
-                    TextButton(onClick = { select(index) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(mountLabel(mountOptions[index]))
-                    }
-                }
-            }
-        }
-        Text(stringResource(R.string.mount_options), style = MaterialTheme.typography.titleMedium)
-        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            mountOptions.forEachIndexed { index, option ->
-                val active = index == selected
-                Surface(
-                    color = if (active) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
-                    contentColor = if (active) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
-                    shape = RoundedCornerShape(8.dp),
-                ) {
-                    Column(Modifier.fillMaxWidth().selectable(active, role = Role.RadioButton, onClick = { select(index) })
-                        .testTag("mount-option-$index").padding(horizontal = 12.dp, vertical = 10.dp)) {
-                        Text(mountLabel(option))
-                        Text(mountDeltaText(delta(index)), style = MaterialTheme.typography.bodySmall)
-                    }
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = {
+                markerFilter = null
+                expanded = it
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            OutlinedTextField(
+                value = mountLabel(mountOptions[selected]),
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.mount_options)) },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+                modifier = Modifier.fillMaxWidth()
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                    .testTag("mount-dropdown"),
+            )
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = {
+                    expanded = false
+                    markerFilter = null
+                },
+            ) {
+                for (index in markerFilter?.options ?: mountOptions.indices.toList()) {
+                    DropdownMenuItem(
+                        text = { Text(mountLabel(mountOptions[index])) },
+                        onClick = { select(index) },
+                        modifier = Modifier.testTag("mount-option-$index").semantics {
+                            this.selected = index == selected
+                        },
+                    )
                 }
             }
         }
@@ -158,13 +211,16 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                     }
                 }
                 val result = delta(selected)
-                Text(stringResource(R.string.mount_delta_result, mountDeltaText(result)))
-                val relativePower = result?.let { if (catalog) mountOptions[selected].relativePowerPercent else 100.0 * 10.0.pow(it / 10.0) }
-                val percent = relativePower?.let {
-                    stringResource(R.string.mount_percent, matchingNumber(context, it, 1))
-                } ?: "—"
-                Text(stringResource(R.string.mount_power_result, percent))
-                if (result == null) Text(stringResource(R.string.mount_missing_input))
+                if (result != null) {
+                    Text(stringResource(R.string.mount_delta_result, mountDeltaText(result)))
+                    val relativePower = if (catalog) mountOptions[selected].relativePowerPercent
+                        else 100.0 * 10.0.pow(result / 10.0)
+                    val percent = stringResource(R.string.mount_percent, matchingNumber(context, relativePower, 1))
+                    Text(stringResource(R.string.mount_power_result, percent))
+                } else {
+                    val message = if (selected == 0) R.string.mount_missing_reference else R.string.mount_missing_input
+                    Text(stringResource(message))
+                }
                 Text(stringResource(R.string.mount_reference_note), style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -227,8 +283,7 @@ private fun mountLabel(option: VehicleAntennaMount): String {
 }
 
 @Composable
-private fun mountDeltaText(delta: Double?): String {
-    if (delta == null) return "—"
+private fun mountDeltaText(delta: Double): String {
     val unsigned = matchingNumber(LocalContext.current, kotlin.math.abs(delta), 2)
     val prefix = when {
         delta < 0 -> "−"
