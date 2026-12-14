@@ -65,7 +65,8 @@ COPY = {
 }
 FEEDBACK_EMAIL = "ssotnikov@gmail.com"
 ICONS = json.loads((WEB / "icons.json").read_text(encoding="utf-8"))
-ASSETS = ("handbook.css", "handbook.js", "handbook-theme.js", "app-icon.png")
+APPLE_TOUCH_ICON = "apple-touch-icon.png"
+ASSETS = ("handbook.css", "handbook.js", "handbook-theme.js", "app-icon.png", APPLE_TOUCH_ICON)
 FAVICON = "favicon.ico"
 ASSET_VERSIONS = {name: hashlib.sha256((WEB / name).read_bytes()).hexdigest()[:12] for name in (*ASSETS, FAVICON)}
 
@@ -334,6 +335,7 @@ def page(language, prefix, path, title, body, *, canonical_page=True, public=Fal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{escape(title)}</title>
 <link rel="icon" href="{prefix}{FAVICON}?v={ASSET_VERSIONS[FAVICON]}" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="apple-touch-icon" href="/handbook-assets/{APPLE_TOUCH_ICON}?v={ASSET_VERSIONS[APPLE_TOUCH_ICON]}" sizes="180x180">
 <script src="{prefix}handbook-assets/handbook-theme.js?v={ASSET_VERSIONS["handbook-theme.js"]}"></script>
 {metadata}<link rel="stylesheet" href="{prefix}handbook-assets/handbook.css?v={ASSET_VERSIONS["handbook.css"]}">
 <script src="{prefix}handbook-assets/handbook.js?v={ASSET_VERSIONS["handbook.js"]}" defer></script>
