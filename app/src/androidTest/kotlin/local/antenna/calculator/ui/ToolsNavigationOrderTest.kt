@@ -23,7 +23,7 @@ class ToolsNavigationOrderTest {
         val segmentation = compose.onNodeWithTag("open-yagi-segmentation")
         assertTrue(scaling.getUnclippedBoundsInRoot().top < segmentation.getUnclippedBoundsInRoot().top)
         scaling.performClick()
-        compose.onNodeWithTag("ys-example").assertExists()
+        compose.onNodeWithTag("ys-examples").assertExists()
         compose.onNodeWithTag("back").performClick()
         scaling.assertIsDisplayed()
         segmentation.assertExists()

@@ -61,6 +61,7 @@ class YagiNecInterruptionsTest {
                 YagiScalingScreen(initial = null, onSave = null, necAvailable = { false }, onCopied = {})
             }
         }
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         click("ys-example")
         status(R.string.opennec_unavailable)
         compose.onNodeWithTag("ys-result-diagram").performScrollTo().assertIsDisplayed()

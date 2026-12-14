@@ -190,6 +190,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 <tr id="trap-dipole"><th scope="row"><span class="web-label">Trap Dipole</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/trap-dipole">Trap Dipole</a></span></th><td>Select R2AUK, VK2EVB or AA4LR and the 20, 40 or 80 m band. Check sections A, B and C and traps T20 and T40. Use the separate LC and coil calculations as needed.</td></tr>
 </tbody></table>
 <h3 id="yagi-scaling">Yagi–Uda scaling</h3>
+<p>The geometry selector explains whether NEC is available. When the result is ready, use <strong>Go to new dimensions</strong> to jump to the output.</p>
 <p>Experimental feature</p>
 <div class="app-links"><a href="https://appassets.androidplatform.net/open/yagi-scaling">Yagi–Uda scaling</a></div>
 <p>Open <strong>Tools → Additional tools → Yagi–Uda scaling</strong> when you already have antenna dimensions and want to move the design to another frequency, use tubing of a different diameter, or do both.</p>
@@ -244,6 +245,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 </div>
 <p>Use the calculated lengths as a starting point. Before cutting the tubes, account for the metal boom and mounting method, and check stiffness if the tubes are long. After a trial assembly, measure SWR across the operating band and adjust the matching network if needed.</p>
 <h4 id="yagi-segmentation">Plan the mesh and check sensitivity</h4>
+<p>Select the driven element once above the geometry rows. If you enter a range, the mesh is calculated at its upper frequency.</p>
 <div class="app-links"><a href="https://appassets.androidplatform.net/open/yagi-segmentation">Yagi–Uda Segmentation</a></div>
 <p>Open <strong>Tools → Additional tools → Yagi–Uda Segmentation Calculator</strong>. Enter a frequency or band, then set the position, length and diameter of each straight round element and select the driven element. For the DK7ZB example, the upper band edge is 146 MHz and the default is 11 segments on each element. The highlighted source is segment 6 of the driven element.</p>
 <figure><img src="images/yagi-segmentation.svg" width="560" height="190" alt="DK7ZB driven element and director. The source is on the middle segment of the longer wire, and the arrow points towards the director." loading="lazy"><figcaption>Wire mesh and centre source in the DK7ZB free-space example</figcaption></figure>
@@ -380,6 +382,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     </section>
     <section class="chapter" id="vna" aria-labelledby="vna-title">
       <h2 id="vna-title">VNA measurements and SWR bandwidth</h2>
+<p>Each trace shows its name, frequency range, impedance, and calibration plane. Open <strong>Measurement conditions</strong> to edit calibration and setup. The SWR bandwidth screen shows the band summary above the graph.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/additional-tools">Additional tools</a><a href="https://appassets.androidplatform.net/open/vna">Import VNA measurements</a><a href="https://appassets.androidplatform.net/open/bandwidth">Open SWR bandwidth</a></div>
       <div class="with-images">
         <div class="prose">
@@ -395,6 +398,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     </section>
     <section class="chapter" id="mobile-antenna-placement" aria-labelledby="mobile-antenna-placement-title">
       <h2 id="mobile-antenna-placement-title">Signal loss by mobile antenna placement</h2>
+<p>The measurement tab shows what is missing for the selected mount. The Larsen tab labels its 800 MHz reference above the car. The NIJ sector values are shown beside the graph.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/mobile-antenna-placement">Open mounting comparison</a></div>
       <p>Open Tools, then Additional tools, and select My measurements to choose a frequency. Select a mount from the drop-down list or tap a point on the photograph. If a point has several mounts, its first mount is selected and the available choices open.</p>
       <p>At 145 and 430 MHz, enter measured signal levels in dBm for the center of the metal roof and the selected position. Each frequency has one reference measurement and a separate measurement for each mount. The result shows the level difference in dB and power relative to the reference.</p>
@@ -408,12 +412,14 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     <section class="chapter" id="rc-chain" aria-labelledby="rc-chain-title">
       <h2 id="rc-chain-title">RC circuit: charge and discharge</h2>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/rc-chain">Open RC circuit</a></div>
+      <p>The graph labels voltage and time and shows the coordinates of the selected point. A long time can extend the graph. Use <strong>Reset scale</strong> to return to the first 5τ with the calculation preserved. Times picked on the graph or slider retain their precision. Short intervals display in milliseconds or microseconds.</p>
       <p>In <strong>Tools → Additional tools</strong>, select the RC circuit. Choose Charge or Discharge and enter resistance, capacitance and the supply or initial voltage.</p>
       <p>Under <strong>Find</strong>, select Voltage and enter a time, or select Time to target and enter a target voltage. In Voltage mode, you can also select a point on the graph, move the slider or tap 1τ, 3τ or 5τ.</p>
       <p>The result includes τ = R × C. Expand the reference points for the numerical values. In this ideal model charging starts at 0 V, and discharge approaches 0 V.</p>
     </section>
     <section class="chapter" id="unit-converter" aria-labelledby="unit-converter-title">
       <h2 id="unit-converter-title">Unit converter</h2>
+<p>The result list displays up to six significant digits. Copy keeps the more precise value used by the converter.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/unit-converter">Open unit converter</a></div>
       <p>Open the last card in <strong>Tools → Additional tools</strong>. Select a conversion, enter a value and choose its unit. The converter shows the corresponding frequency or wavelength, dimensions, power, antenna gain or cable attenuation. Use the copy button next to a result to copy it with its unit.</p>
       <p>For frequency and wavelength, select the conversion direction. At 145 MHz the free-space wavelength is about 2.068 m. For cable attenuation, enter the value and the unit given in the datasheet, such as dB/100 ft. The converter shows the calculation in steps.</p>

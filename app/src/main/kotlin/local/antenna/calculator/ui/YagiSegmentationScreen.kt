@@ -34,6 +34,7 @@ internal val dk7zbSegmentationElements = listOf(Element(0.0, 1.010, 0.010), Elem
 internal fun dk7zbSegmentationSeed() =
     segmentationSeed(dk7zbSegmentationElements, 144_000_000, 146_000_000, 0)
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun YagiSegmentationScreen(seed: ArrayList<String>?) {
     val context = LocalContext.current
@@ -44,6 +45,7 @@ internal fun YagiSegmentationScreen(seed: ArrayList<String>?) {
         fields = ArrayList(fields).apply { this[index] = value }
     }
     val feed = fields[2].toInt()
+    var feedOpen by remember { mutableStateOf(false) }
     val rows = fields.drop(3).chunked(3)
     val low = scalingFrequency(fields[0])
     val high = if (fields[1].isBlank()) low else scalingFrequency(fields[1])
@@ -60,19 +62,40 @@ internal fun YagiSegmentationScreen(seed: ArrayList<String>?) {
         .testTag("yagi-segmentation"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         HelpText(R.string.seg_intro)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ScalingField(fields[0], R.string.seg_frequency, "seg-low", Modifier.weight(1f)) { update(0, it) }
-            ScalingField(fields[1], R.string.seg_optional_end, "seg-high", Modifier.weight(1f)) { update(1, it) }
+            ScalingField(fields[0], R.string.seg_frequency, "seg-low", Modifier.weight(1f),
+                invalid = low == null, errorText = R.string.seg_invalid_frequency) { update(0, it) }
+            ScalingField(fields[1], R.string.seg_optional_end, "seg-high", Modifier.weight(1f),
+                invalid = fields[1].isNotBlank() && (high == null || low != null && high < low),
+                errorText = if (high == null) R.string.seg_invalid_frequency else R.string.seg_end_too_low) { update(1, it) }
         }
         TextButton({ fields = dk7zbSegmentationSeed() }, Modifier.testTag("seg-example")) {
             Text(stringResource(R.string.seg_example))
         }
+        HelpText(R.string.seg_high_frequency_hint)
+        ExposedDropdownMenuBox(feedOpen, { feedOpen = it }, Modifier.fillMaxWidth()) {
+            OutlinedTextField(
+                stringResource(R.string.seg_element, feed + 1), {}, readOnly = true, singleLine = true,
+                label = { Text(stringResource(R.string.seg_driven)) },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(feedOpen) },
+                modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                    .testTag("seg-feed"),
+            )
+            ExposedDropdownMenu(feedOpen, { feedOpen = false }) {
+                rows.indices.forEach { index ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.seg_element, index + 1)) },
+                        onClick = { update(2, index.toString()); feedOpen = false },
+                        modifier = Modifier.testTag("seg-feed-option-$index"),
+                    )
+                }
+            }
+        }
         rows.forEachIndexed { index, row ->
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.seg_element, index + 1), style = MaterialTheme.typography.titleSmall)
-                    Row {
-                        FilterChip(selected = feed == index, onClick = { update(2, index.toString()) },
-                            label = { Text(stringResource(R.string.seg_driven)) })
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text(stringResource(R.string.seg_element, index + 1), Modifier.weight(1f),
+                            style = MaterialTheme.typography.titleSmall)
                         if (index == rows.lastIndex && rows.size > 2) TextButton({
                             if (feed == index) update(2, "0")
                             fields = ArrayList(fields.dropLast(3))
@@ -82,10 +105,12 @@ internal fun YagiSegmentationScreen(seed: ArrayList<String>?) {
                         update(3 + 3 * index, it)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ScalingField(row[1], R.string.seg_length, "seg-length-$index", Modifier.weight(1f)) {
+                        ScalingField(row[1], R.string.seg_length, "seg-length-$index", Modifier.weight(1f),
+                            invalid = scalingDecimal(row[1])?.let { it <= 0.0 } == true) {
                             update(4 + 3 * index, it)
                         }
-                        ScalingField(row[2], R.string.seg_diameter, "seg-diameter-$index", Modifier.weight(1f)) {
+                        ScalingField(row[2], R.string.seg_diameter, "seg-diameter-$index", Modifier.weight(1f),
+                            invalid = scalingDecimal(row[2])?.let { it <= 0.0 } == true) {
                             update(5 + 3 * index, it)
                         }
                     }

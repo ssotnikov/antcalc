@@ -161,20 +161,69 @@ internal fun MeasurementScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(stringResource(R.string.sweep_files), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
-        displayedTraces.forEachIndexed { slotIndex, trace ->
-            if (trace != null) {
+        if (displayedTraces[0] == null) {
+            val enabled = !state.busy && state.error?.problem != MeasurementProblem.WORKSPACE
+            Button(onClick = { open(0) }, enabled = enabled,
+                modifier = Modifier.fillMaxWidth().testTag("open-sweep-0")) {
+                Text(stringResource(R.string.sweep_import_a))
+            }
+        }
+        if (entries.isNotEmpty()) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (displayedTraces[1] == null) {
+                    OutlinedButton(onClick = { open(1) },
+                        enabled = !state.busy && state.error?.problem != MeasurementProblem.WORKSPACE,
+                        modifier = Modifier.testTag("open-sweep-1")) {
+                        Text(stringResource(R.string.sweep_import_b))
+                    }
+                }
+                if (onOpenBandwidth != null) {
+                    OutlinedButton(onClick = { onOpenBandwidth(activeSlot) }, enabled = !state.busy,
+                        modifier = Modifier.testTag("sweep-open-bandwidth")) {
+                        Text(stringResource(R.string.bandwidth_title))
+                    }
+                }
+            }
+        }
+        entries.forEach { (slotIndex, trace) ->
+            key(slotIndex) {
+                var expanded by rememberSaveable { mutableStateOf(false) }
+                var editing by rememberSaveable { mutableStateOf(false) }
                 OutlinedCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(stringResource(traceLabel(slotIndex)), color = MaterialTheme.colorScheme.secondary)
-                        Text(trace.name, style = MaterialTheme.typography.titleMedium)
-                        Text("Z₀ · ${number(trace.sweep.referenceOhms)} Ω")
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(stringResource(traceLabel(slotIndex)),
+                                style = MaterialTheme.typography.titleSmall, color = measurementTraceColor(slotIndex))
+                            Text(trace.name, style = MaterialTheme.typography.titleSmall, maxLines = 2,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        }
                         Text(stringResource(R.string.sweep_range, frequencyText(trace.sweep.points.first().hertz),
-                            frequencyText(trace.sweep.points.last().hertz), trace.sweep.points.size))
-                        PlanePicker(trace.plane, !state.busy) { model.setPlane(slotIndex, it) }
-                        SweepContextSummary(trace.context)
-                        var editing by rememberSaveable { mutableStateOf(false) }
-                        TextButton(onClick = { editing = true }, enabled = !state.busy) {
-                            Text(stringResource(R.string.sweep_context_title))
+                            frequencyText(trace.sweep.points.last().hertz), trace.sweep.points.size),
+                            style = MaterialTheme.typography.bodySmall)
+                        Text("Z₀ ${number(trace.sweep.referenceOhms)} Ω · ${stringResource(trace.plane.label())}",
+                            style = MaterialTheme.typography.bodySmall)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            PanelButton(expanded, onClick = { expanded = !expanded },
+                                modifier = Modifier.testTag("sweep-conditions-$slotIndex")) {
+                                Text(stringResource(R.string.sweep_context_title))
+                            }
+                            TextButton(onClick = { open(slotIndex) }, enabled = !state.busy,
+                                modifier = Modifier.testTag("open-sweep-$slotIndex")) {
+                                Text(stringResource(R.string.sweep_replace))
+                            }
+                        }
+                        if (expanded) {
+                            PlanePicker(trace.plane, !state.busy) { model.setPlane(slotIndex, it) }
+                            SweepContextSummary(trace.context)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                TextButton(onClick = { editing = true }, enabled = !state.busy) {
+                                    Text(stringResource(R.string.sweep_edit_context))
+                                }
+                                TextButton(onClick = { model.remove(slotIndex) }, enabled = !state.busy,
+                                    modifier = Modifier.testTag("sweep-remove-$slotIndex")) {
+                                    Text(stringResource(R.string.sweep_remove))
+                                }
+                            }
                         }
                         if (editing) {
                             SweepContextEditor(trace, onDismiss = { editing = false }) { plane, updated ->
@@ -182,24 +231,11 @@ internal fun MeasurementScreen(
                                 editing = false
                             }
                         }
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(onClick = { open(slotIndex) }, enabled = !state.busy,
-                                modifier = Modifier.testTag("open-sweep-$slotIndex")) { Text(stringResource(R.string.sweep_replace)) }
-                            TextButton(onClick = { model.remove(slotIndex) }, enabled = !state.busy) { Text(stringResource(R.string.sweep_remove)) }
-                        }
                     }
-                }
-            } else if (slotIndex == 0 || displayedTraces[0] != null) {
-                val enabled = !state.busy && state.error?.problem != MeasurementProblem.WORKSPACE
-                val modifier = Modifier.testTag("open-sweep-$slotIndex")
-                if (slotIndex == 0) Button(onClick = { open(0) }, enabled = enabled, modifier = modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.sweep_import_a))
-                } else OutlinedButton(onClick = { open(slotIndex) }, enabled = enabled, modifier = modifier) {
-                    Text(stringResource(R.string.sweep_import_b))
                 }
             }
         }
-        HelpText(R.string.sweep_plane_short)
+        if (entries.size < 2) HelpText(R.string.sweep_plane_short)
         if (state.busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
             if (state.importing) TextButton(onClick = model::cancelImport) { Text(stringResource(R.string.sweep_cancel)) }
@@ -223,6 +259,14 @@ internal fun MeasurementScreen(
                 cursor = sweep.nearestIndex(frequency.coerceIn(sweep.points.first().hertz, sweep.points.last().hertz)) ?: 0
             }
             Text(stringResource(R.string.sweep_graph), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
+            comparisonNotes.forEach { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+            if (entries.size > 1) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                entries.forEach { (slotIndex, trace) ->
+                    FilterChip(selected = slotIndex == activeSlot, onClick = { activateTrace(slotIndex, trace) },
+                        modifier = Modifier.testTag("sweep-smith-trace-$slotIndex"),
+                        label = { Text(stringResource(traceLabel(slotIndex)), color = measurementTraceColor(slotIndex)) })
+                }
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SweepMetric.entries.forEach { option ->
                     FilterChip(selected = !showSmith && metric == option, onClick = { metric = option; showSmith = false },
@@ -232,13 +276,6 @@ internal fun MeasurementScreen(
                     modifier = Modifier.testTag("sweep-mode-smith"), label = { Text(stringResource(R.string.smith_title)) })
             }
             if (showSmith) {
-                if (entries.size > 1) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    entries.forEach { (slotIndex, trace) ->
-                        FilterChip(selected = slotIndex == activeSlot, onClick = { activateTrace(slotIndex, trace) },
-                            modifier = Modifier.testTag("sweep-smith-trace-$slotIndex"),
-                            label = { Text(stringResource(traceLabel(slotIndex)), color = measurementTraceColor(slotIndex)) })
-                    }
-                }
                 val sweeps = remember(entries) { entries.map { it.second.sweep } }
                 val hasOutsidePoints = remember(sweeps) { sweeps.any { sweep -> sweep.points.any { it.magnitude > 1.0 } } }
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -283,12 +320,6 @@ internal fun MeasurementScreen(
                 FrequencyStep(forward = false, enabled = index > 0) { selectPoint(index - 1) }
                 Text(frequencyText(frequency), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 FrequencyStep(forward = true, enabled = index < points.lastIndex) { selectPoint(index + 1) }
-            }
-            comparisonNotes.forEach { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-            if (onOpenBandwidth != null) {
-                OutlinedButton(onClick = { onOpenBandwidth(activeSlot) }, modifier = Modifier.testTag("sweep-open-bandwidth")) {
-                    Text(stringResource(R.string.bandwidth_title))
-                }
             }
             if (onMatchPoint != null) {
                 val point = points[index]

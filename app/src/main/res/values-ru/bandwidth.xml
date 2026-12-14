@@ -44,4 +44,5 @@
     <string name="bandwidth_cursor_no_data">Нет данных</string>
     <string name="bandwidth_cursor_in_band">В интервале №%1$d</string>
     <string name="bandwidth_cursor_above">Выше порога</string>
+    <string name="bandwidth_found_bands">Найдено интервалов по КСВ: %1$d</string>
 </resources>

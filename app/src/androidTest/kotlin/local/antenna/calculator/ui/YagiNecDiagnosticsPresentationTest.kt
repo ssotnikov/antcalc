@@ -29,6 +29,7 @@ class YagiNecDiagnosticsPresentationTest {
                 YagiScalingScreen(initial = null, onSave = null, necAvailable = { true }, onCopied = {})
             }
         }
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         click("ys-example")
         compose.onNodeWithTag("ys-gap").performScrollTo().performTextReplacement("10")
         compose.onNodeWithTag("ys-copy").performScrollTo().assertIsEnabled()

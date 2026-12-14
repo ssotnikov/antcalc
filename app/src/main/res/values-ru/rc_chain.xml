@@ -8,9 +8,9 @@
     <string name="rc_capacitance">Емкость</string>
     <string name="rc_supply">Напряжение источника</string>
     <string name="rc_initial">Начальное напряжение</string>
-    <string name="rc_find">Найти</string>
-    <string name="rc_find_voltage">Напряжение</string>
-    <string name="rc_find_time">Время до цели</string>
+    <string name="rc_find">Что найти</string>
+    <string name="rc_find_voltage">Напряжение через время</string>
+    <string name="rc_find_time">Время до напряжения</string>
     <string name="rc_time">Время, с</string>
     <string name="rc_target">Целевое напряжение, В</string>
     <string name="rc_time_result">Время до напряжения</string>
@@ -43,4 +43,23 @@
     <string name="rc_volt">В</string>
     <string name="rc_mvolt">мВ</string>
     <string name="rc_second">с</string>
+    <string name="rc_time_unit">Время, %1$s</string>
+    <string name="rc_result_at">%2$s через %1$s</string>
+    <string name="rc_result_until">%1$s до %2$s</string>
+    <string name="rc_time_constant">Постоянная времени τ = %1$s</string>
+    <string name="rc_reset_scale">Сбросить масштаб</string>
+    <string name="rc_graph_point">%1$s · %2$s</string>
+    <string name="rc_graph_outside">Выбранная точка за пределами графика.</string>
+    <string name="rc_only_zero">Возможное напряжение — %1$s.</string>
+    <string name="rc_charge_limit">Для конечного времени введите от 0 В до %1$s, исключая верхнюю границу.</string>
+    <string name="rc_discharge_limit">Для конечного времени введите больше 0 В и не больше %1$s.</string>
+    <string name="rc_bad_resistance">Сопротивление должно быть больше нуля.</string>
+    <string name="rc_bad_capacitance">Емкость должна быть больше нуля.</string>
+    <string name="rc_bad_voltage">Введите неотрицательное напряжение.</string>
+    <string name="rc_millisecond">мс</string>
+    <string name="rc_microsecond">мкс</string>
+    <string name="rc_table_point">Момент</string>
+    <string name="rc_table_time">Время</string>
+    <string name="rc_table_share">Доля</string>
+    <string name="rc_change_unit">Единица для поля «%1$s»: %2$s</string>
 </resources>

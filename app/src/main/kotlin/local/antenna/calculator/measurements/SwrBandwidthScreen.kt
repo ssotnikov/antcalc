@@ -122,12 +122,18 @@ internal fun SwrBandwidthScreen(
             } else if (!state.busy) {
                 Text(stringResource(if (state.error == null) R.string.bandwidth_no_trace else R.string.bandwidth_unreadable))
             }
-            OutlinedButton(onOpenMeasurements, enabled = !state.busy, modifier = Modifier.testTag("bandwidth-open-measurements")) {
-                Text(stringResource(R.string.bandwidth_open_measurements))
+            if (trace == null) {
+                Button(onOpenMeasurements, enabled = !state.busy, modifier = Modifier.testTag("bandwidth-open-measurements")) {
+                    Text(stringResource(R.string.bandwidth_open_measurements))
+                }
+            } else {
+                TextButton(onOpenMeasurements, modifier = Modifier.testTag("bandwidth-open-measurements")) {
+                    Text(stringResource(R.string.bandwidth_open_measurements))
+                }
             }
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         }
-        item {
+        if (trace != null) item {
             AppTextField(
                 value = rawThreshold,
                 onValueChange = { value ->
@@ -158,6 +164,26 @@ internal fun SwrBandwidthScreen(
             }
         }
         if (active != null && trace != null && plotTrace != null && result != null && threshold != null) {
+            item {
+                val soleBand = result.bands.singleOrNull()
+                if (soleBand != null) {
+                    val lines = formatter.bandLines(soleBand)
+                    OutlinedCard(Modifier.fillMaxWidth().testTag("bandwidth-summary")) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(lines[2], style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary)
+                            SelectableText(lines[0])
+                            SelectableText(lines[1])
+                        }
+                    }
+                } else if (result.bands.size > 1) {
+                    Text(stringResource(R.string.bandwidth_found_bands, result.bands.size),
+                        style = MaterialTheme.typography.titleMedium)
+                }
+                if (result.bands.isEmpty()) {
+                    Text(stringResource(R.string.bandwidth_no_bands), Modifier.testTag("bandwidth-empty"))
+                }
+            }
             item {
                 val points = plotTrace.sweep.points
                 val requested = cursor.takeIf { it.isFinite() } ?: result.minimum?.hertz ?: points.first().hertz
@@ -197,7 +223,6 @@ internal fun SwrBandwidthScreen(
             item {
                 BandwidthHeading(R.string.bandwidth_intervals)
                 result.minimum?.let { SelectableText(formatter.minimum(R.string.bandwidth_sweep_minimum, it)) }
-                if (result.bands.isEmpty()) Text(stringResource(R.string.bandwidth_no_bands), Modifier.testTag("bandwidth-empty"))
                 if (result.excludedPoints > 0) Text(stringResource(R.string.bandwidth_excluded, result.excludedPoints))
             }
             itemsIndexed(result.bands) { index, band ->
@@ -205,7 +230,9 @@ internal fun SwrBandwidthScreen(
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(R.string.bandwidth_interval, index + 1), style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.secondary)
-                        formatter.bandLines(band).forEach { SelectableText(it) }
+                        val lines = formatter.bandLines(band)
+                        Text(lines[2], style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        listOf(lines[0], lines[1], lines[3]).forEach { SelectableText(it) }
                     }
                 }
             }

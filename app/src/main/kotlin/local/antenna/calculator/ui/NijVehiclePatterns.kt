@@ -98,10 +98,6 @@ internal fun NijVehiclePatterns() {
     NijVehicleSketch(first, second, firstColor, secondColor)
     NijChoice(R.string.nij_mount_a, "nij-mount-a", locations, first) { first = it }
     NijChoice(R.string.nij_mount_b, "nij-mount-b", locations, second) { second = it }
-    NijPolarChart(
-        rows.map { it[first] }, rows.map { it[second] }, uhf, sector,
-        firstColor, secondColor, onSector = { sector = it },
-    )
     NijChoice(R.string.nij_sector, "nij-sector", sectors, sector) { sector = it }
     OutlinedCard(Modifier.fillMaxWidth().testTag("nij-readout")) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -119,6 +115,10 @@ internal fun NijVehiclePatterns() {
             }
         }
     }
+    NijPolarChart(
+        rows.map { it[first] }, rows.map { it[second] }, uhf, sector,
+        firstColor, secondColor, onSector = { sector = it },
+    )
     Text(stringResource(R.string.nij_plot_help), style = MaterialTheme.typography.bodyMedium)
     PanelButton(sourceOpen, { sourceOpen = !sourceOpen }) {
         Text(stringResource(R.string.mount_show_source))

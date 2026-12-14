@@ -26,6 +26,7 @@ class YagiNecGuideCaptureTest : CalculatorUiFixture() {
         compose.onNodeWithTag("nav-TOOLS").performClick()
         click("open-additional-tools")
         click("open-yagi-scaling")
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         click("ys-example")
         click("ys-mode-BOTH")
         edit("ys-source", "144.1")

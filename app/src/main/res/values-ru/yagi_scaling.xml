@@ -107,4 +107,11 @@
     <string name="ys_gap_invalid">Зазор должен быть неотрицательным и меньше габарита вибратора.</string>
     <string name="ys_position_invalid">Позиция должна быть больше предыдущей.</string>
     <string name="ys_diameter_invalid">Диаметр должен быть больше нуля и меньше габарита элемента.</string>
+    <string name="ys_nec_pending">Проверка NEC доступна после ввода размеров модели.</string>
+    <string name="ys_nec_ready">Для этой модели доступна проверка NEC.</string>
+    <string name="ys_jump_result">К новым размерам</string>
+    <string name="ys_examples">Загрузить пример</string>
+    <string name="ys_nec_mounted_status">Для NEC нужны модельные размеры.</string>
+    <string name="ys_nec_gap_status">Проверка NEC недоступна с физическим зазором питания.</string>
+    <string name="ys_nec_engine_status">На этом устройстве расчет NEC недоступен.</string>
 </resources>

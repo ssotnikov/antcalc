@@ -70,4 +70,6 @@
     <string name="seg_ground_example">Compare the DK7ZB Yagi at 145 MHz</string>
     <string name="seg_ground_table_key">R is resistance, X is reactance and G is peak gain. Elevation is measured from the horizon to the direction of peak gain.</string>
     <string name="seg_tool_hint">Choose a mesh for straight round elements</string>
+    <string name="seg_end_too_low">Enter an upper frequency at or above the starting frequency.</string>
+    <string name="seg_high_frequency_hint">For a frequency range, the mesh is calculated at the upper frequency.</string>
 </resources>

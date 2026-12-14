@@ -5,7 +5,7 @@
     <string name="sweep_smith_legend">Tap the chart or drag along the active trace to select a measured frequency. Each trace uses its own reference impedance Z₀.</string>
     <string name="sweep_smith_outside">Samples with |S11| greater than 1 fall outside the chart. Their values are available in the measurement table.</string>
     <string name="additional_tools">Additional tools</string>
-    <string name="additional_tools_description">Yagi–Uda scaling and segmentation, VNA measurement import, SWR bandwidth, and unit conversion</string>
+    <string name="additional_tools_description">Yagi–Uda scaling and segmentation, VNA measurements, SWR bandwidth, RC circuit, vehicle antenna placement, and unit conversion</string>
     <string name="sweep_tool_title">Import VNA measurements</string>
     <string name="sweep_tool_description">Import S1P files and plot SWR and impedance. Compare two measurements.</string>
     <string name="sweep_title">S1P measurements</string>
@@ -72,4 +72,5 @@
     <string name="antenna_parameter_tools_hint">Calculate dimensions and choose published antenna designs.</string>
     <string name="sweep_plane_short">Use the same reference plane when comparing traces.</string>
     <string name="sweep_format_title">File format and measurement conditions</string>
+    <string name="sweep_edit_context">Edit conditions</string>
 </resources>

@@ -126,6 +126,18 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 }
             }
         }
+        if (catalog) {
+            Text(stringResource(R.string.mount_catalog_source), style = MaterialTheme.typography.titleSmall)
+        } else {
+            Text(
+                stringResource(when {
+                    reference == null -> R.string.mount_missing_reference
+                    selected != 0 && parseMountLevel(selectedText) == null -> R.string.mount_missing_selected
+                    else -> R.string.mount_reference_ready
+                }),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
         Text(stringResource(if (catalog) R.string.mount_catalog_intro else R.string.mount_manual_intro))
         BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1822f / 761f).clip(RoundedCornerShape(10.dp))) {
             Image(painterResource(R.drawable.larsen_vehicle_placement), stringResource(R.string.mount_photo_alt),
@@ -218,7 +230,7 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                     val percent = stringResource(R.string.mount_percent, matchingNumber(context, relativePower, 1))
                     Text(stringResource(R.string.mount_power_result, percent))
                 } else {
-                    val message = if (selected == 0) R.string.mount_missing_reference else R.string.mount_missing_input
+                    val message = if (reference == null) R.string.mount_missing_reference else R.string.mount_missing_selected
                     Text(stringResource(message))
                 }
                 Text(stringResource(R.string.mount_reference_note), style = MaterialTheme.typography.bodySmall)

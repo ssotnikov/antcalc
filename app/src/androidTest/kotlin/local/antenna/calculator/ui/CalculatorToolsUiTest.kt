@@ -1,6 +1,7 @@
 package local.antenna.calculator.ui
 
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsActions
 import local.antenna.calculator.state.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -85,6 +86,28 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("mount-band-800").assertIsSelected()
         compose.onNodeWithTag("mount-guide-roof").assertExists()
+    }
+
+    @Test fun rcGraphScaleReturnsWhenTimeShrinksAndPreservesShortTimePrecision() {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)))
+        openToolsSection()
+        compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
+        compose.onNodeWithTag("open-rc-chain").performScrollTo().performClick()
+        val time = compose.onNodeWithTag("rc-time")
+        time.performScrollTo().performTextReplacement("600")
+        compose.onNodeWithTag("rc-range").assertTextContains("Time from 0 to 600 s")
+        compose.onNodeWithTag("rc-reset-scale").performScrollTo().performClick()
+        compose.onNodeWithTag("rc-answer").assertTextContains("5 V after 600 s")
+        compose.onNodeWithTag("rc-range").assertTextContains("Time from 0 to 5 s")
+        time.performScrollTo().performTextReplacement("1")
+        compose.onNodeWithTag("rc-range").assertTextContains("Time from 0 to 5 s")
+        compose.onNodeWithContentDescription("Resistance").performScrollTo().performTextReplacement("0.01")
+        compose.onNodeWithTag("rc-sample-1").performScrollTo().performClick()
+        compose.onNodeWithTag("rc-slider").performScrollTo().performSemanticsAction(SemanticsActions.SetProgress) {
+            it(0.25f)
+        }
+        compose.onNodeWithTag("rc-answer").assertTextContains("3.567 V after 1.25 ms")
     }
 
     @Test fun haloOpensWithRussianPercentHint() {
@@ -189,7 +212,7 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
         val draft = CalculatorDraft.defaults()
         start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)), fontScale = 2f)
         openToolsSection()
-        compose.onNodeWithTag("open-matching").performClick()
+        compose.onNodeWithTag("open-matching").performScrollTo().performClick()
         compose.onNodeWithTag("matching-copy").performScrollTo().assertIsEnabled()
         compose.onNodeWithTag("matching-details").performScrollTo().performClick()
         compose.onNodeWithText("Mismatch loss (ML)").performScrollTo().assertIsDisplayed()

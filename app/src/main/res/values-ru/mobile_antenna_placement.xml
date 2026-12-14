@@ -94,4 +94,6 @@
     <string name="nij_db_unit">дБ</string>
     <string name="nij_license">National Institute of Justice, Measured Vehicular Antenna Performance, отчет 201-85. Числовые данные взяты из таблиц 3–5 (с. 28–29). Диаграмма и схема автомобиля выполнены для AntCalc.</string>
     <string name="nij_license_link">Отчет NIJ 201-85 · таблицы 3–5</string>
+    <string name="mount_missing_selected">Введите уровень сигнала в выбранном месте крепления.</string>
+    <string name="mount_reference_ready">Опорный замер в центре крыши введен.</string>
 </resources>

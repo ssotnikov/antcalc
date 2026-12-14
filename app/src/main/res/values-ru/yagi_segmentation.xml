@@ -70,4 +70,6 @@
     <string name="seg_ground_example">Сравнение для Яги DK7ZB на 145 МГц</string>
     <string name="seg_ground_table_key">R — активное сопротивление, X — реактивное сопротивление, G — максимум усиления. Угол места отсчитывается от горизонта до направления максимума.</string>
     <string name="seg_tool_hint">Подбор сетки для прямых круглых элементов</string>
+    <string name="seg_end_too_low">Укажите верхнюю частоту не ниже начальной.</string>
+    <string name="seg_high_frequency_hint">Для диапазона сетка рассчитывается на верхней частоте.</string>
 </resources>

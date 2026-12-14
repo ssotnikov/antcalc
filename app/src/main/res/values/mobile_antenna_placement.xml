@@ -94,4 +94,6 @@
     <string name="nij_db_unit">dB</string>
     <string name="nij_license">National Institute of Justice, Measured Vehicular Antenna Performance, Report 201-85. The numerical data are from tables 3–5 (pp. 28–29). AntCalc draws its own diagram and vehicle sketch.</string>
     <string name="nij_license_link">NIJ Report 201-85 · Tables 3–5</string>
+    <string name="mount_missing_selected">Enter the signal level at the selected mounting position.</string>
+    <string name="mount_reference_ready">Roof reference measurement entered.</string>
 </resources>

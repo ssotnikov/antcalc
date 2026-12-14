@@ -26,7 +26,14 @@ class YagiSegmentationUiTest {
         compose.onNodeWithTag("seg-result").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.seg_feed_caption, 6, 1))
             .performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("seg-diameter-0").performScrollTo().performTextReplacement("60")
+        click("seg-feed")
+        compose.onNodeWithTag("seg-feed-option-1").performClick()
+        compose.onNodeWithText(compose.activity.getString(R.string.seg_feed_caption, 6, 2))
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("seg-diameter-0").performScrollTo().performTextReplacement("0")
+        compose.onNodeWithText(compose.activity.getString(R.string.ys_positive_invalid))
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("seg-diameter-0").performTextReplacement("60")
         compose.onNodeWithText(compose.activity.getString(R.string.seg_invalid_step, 1))
             .performScrollTo().assertIsDisplayed()
     }
@@ -118,6 +125,7 @@ class YagiSegmentationUiTest {
                 YagiScalingScreen(initial = null, onSave = null, necAvailable = { true }, onCopied = {})
             }
         }
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         click("ys-example")
         compose.onNodeWithTag("opennec-expand").assertExists()
         compose.onNodeWithTag("ys-gap").performScrollTo().performTextReplacement("40")

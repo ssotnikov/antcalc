@@ -9,8 +9,8 @@
     <string name="rc_supply">Supply voltage</string>
     <string name="rc_initial">Initial voltage</string>
     <string name="rc_find">Find</string>
-    <string name="rc_find_voltage">Voltage</string>
-    <string name="rc_find_time">Time to target</string>
+    <string name="rc_find_voltage">Voltage after a time</string>
+    <string name="rc_find_time">Time to a voltage</string>
     <string name="rc_time">Time, s</string>
     <string name="rc_target">Target voltage, V</string>
     <string name="rc_time_result">Time to target</string>
@@ -43,4 +43,23 @@
     <string name="rc_volt">V</string>
     <string name="rc_mvolt">mV</string>
     <string name="rc_second">s</string>
+    <string name="rc_time_unit">Time, %1$s</string>
+    <string name="rc_result_at">%2$s after %1$s</string>
+    <string name="rc_result_until">%1$s to %2$s</string>
+    <string name="rc_time_constant">Time constant τ = %1$s</string>
+    <string name="rc_reset_scale">Reset scale</string>
+    <string name="rc_graph_point">%1$s · %2$s</string>
+    <string name="rc_graph_outside">Selected point is outside the graph.</string>
+    <string name="rc_only_zero">Only %1$s is possible.</string>
+    <string name="rc_charge_limit">For a finite time, enter at least 0 V and less than %1$s.</string>
+    <string name="rc_discharge_limit">For a finite time, enter more than 0 V and up to %1$s.</string>
+    <string name="rc_bad_resistance">Resistance must be positive.</string>
+    <string name="rc_bad_capacitance">Capacitance must be positive.</string>
+    <string name="rc_bad_voltage">Enter a nonnegative voltage.</string>
+    <string name="rc_millisecond">ms</string>
+    <string name="rc_microsecond">µs</string>
+    <string name="rc_table_point">Point</string>
+    <string name="rc_table_time">Time</string>
+    <string name="rc_table_share">Share</string>
+    <string name="rc_change_unit">%1$s unit: %2$s</string>
 </resources>

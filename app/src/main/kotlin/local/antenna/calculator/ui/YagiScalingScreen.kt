@@ -9,6 +9,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -56,6 +59,7 @@ internal fun Geometry.scalingLabel() = when (this) {
     Geometry.MOUNTED -> R.string.ys_mounted
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun YagiScalingScreen(
     initial: CalculationSnapshot?,
@@ -113,6 +117,15 @@ internal fun YagiScalingScreen(
     }
     val source = stringResource(if (draft.mode == Mode.FREQUENCY) R.string.ys_frequency_source else R.string.ys_formula_source)
 
+    var examplesOpen by rememberSaveable { mutableStateOf(false) }
+    val dimensionsLocation = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
+    val blockedNec = when {
+        draft.geometry == Geometry.MOUNTED -> R.string.opennec_mounted
+        draft.split -> R.string.opennec_split
+        !necAvailable() -> R.string.opennec_unavailable
+        else -> null
+    }
     Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(rememberPageScrollState())
         .padding(20.dp).testTag("yagi-scaling"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (initial != null && loaded == null) {
@@ -140,13 +153,35 @@ internal fun YagiScalingScreen(
             }
         }
         HelpText(if (mounted) R.string.ys_mounted_error else R.string.ys_model_hint)
-        TextButton({
-            draft = YagiScalingDraft.example().copy(mode = draft.mode, target = "435", targetDiameter = "8").inUnit(draft.unit)
-        }, Modifier.testTag("ys-example")) { Text(stringResource(R.string.ys_example)) }
-        TextButton({
-            draft = YagiScalingDraft.r3udkExample(draft.unit)
-        }, Modifier.testTag("ys-example-r3udk")) { Text(stringResource(R.string.ys_example_r3udk)) }
-        if (mounted) HelpText(R.string.ys_example_r3udk_scope)
+        Text(
+            stringResource(when (blockedNec) {
+                R.string.opennec_mounted -> R.string.ys_nec_mounted_status
+                R.string.opennec_split -> R.string.ys_nec_gap_status
+                R.string.opennec_unavailable -> R.string.ys_nec_engine_status
+                else -> if (result == null) R.string.ys_nec_pending else R.string.ys_nec_ready
+            }),
+            modifier = Modifier.testTag("ys-nec-status"), style = MaterialTheme.typography.labelLarge,
+            color = if (blockedNec == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        PanelButton(examplesOpen, { examplesOpen = !examplesOpen }, Modifier.testTag("ys-examples")) {
+            Text(stringResource(R.string.ys_examples))
+        }
+        if (examplesOpen) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton({
+                    draft = YagiScalingDraft.example().copy(mode = draft.mode, target = "435", targetDiameter = "8").inUnit(draft.unit)
+                    examplesOpen = false
+                }, Modifier.testTag("ys-example")) { Text(stringResource(R.string.ys_example)) }
+                TextButton({
+                    draft = YagiScalingDraft.r3udkExample(draft.unit)
+                    examplesOpen = false
+                }, Modifier.testTag("ys-example-r3udk")) { Text(stringResource(R.string.ys_example_r3udk)) }
+            }
+            HelpText(R.string.ys_example_r3udk_scope)
+        }
+        if (result != null) OutlinedButton(onClick = { scope.launch { dimensionsLocation.bringIntoView() } }) {
+            Text(stringResource(R.string.ys_jump_result))
+        }
 
         Text(stringResource(R.string.ys_mode), style = MaterialTheme.typography.titleMedium)
         Mode.entries.forEach { mode ->
@@ -265,7 +300,8 @@ internal fun YagiScalingScreen(
         }
         if (result != null) {
             HorizontalDivider()
-            Text(stringResource(R.string.ys_result), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.ys_result), Modifier.bringIntoViewRequester(dimensionsLocation),
+                style = MaterialTheme.typography.titleMedium)
             val factor = matchingNumber(context, result.factor, 6)
             val frequencyLengths = if (draft.mode == Mode.BOTH) before.map { it.length * result.factor } else null
             val rows = result.elements.mapIndexed { index, element ->
@@ -346,7 +382,9 @@ internal fun YagiScalingScreen(
                 HelpText(R.string.ys_estimate)
                 WebLinkButton({ openSourceWithFeedback(context, YAGI_SCALING_URL) }) { Text(stringResource(R.string.ys_article)) }
             }
-            if (draft.geometry == Geometry.MOUNTED) HelpText(R.string.ys_similarity)
+            if (draft.geometry == Geometry.MOUNTED) {
+                HelpText(R.string.ys_similarity)
+            }
             val necReference = when (draft.mode) {
                 Mode.FREQUENCY -> null
                 Mode.DIAMETER -> before
@@ -359,12 +397,6 @@ internal fun YagiScalingScreen(
                 Text(stringResource(R.string.opennec_applied, necVersion(appliedVersion)),
                     Modifier.testTag("opennec-applied"), color = MaterialTheme.colorScheme.primary)
                 TextButton({ appliedLengths = null }) { Text(stringResource(R.string.opennec_reset_applied)) }
-            }
-            val blockedNec = when {
-                draft.geometry == Geometry.MOUNTED -> R.string.opennec_mounted
-                draft.split -> R.string.opennec_split
-                !necAvailable() -> R.string.opennec_unavailable
-                else -> null
             }
             YagiNecPanel(
                 reference = necReference,

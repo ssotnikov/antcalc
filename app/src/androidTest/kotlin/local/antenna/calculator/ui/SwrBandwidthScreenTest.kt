@@ -102,6 +102,37 @@ class SwrBandwidthScreenTest {
         }
     }
 
+    @Test fun removingTraceAFromCollapsedFileCardsKeepsTraceBAndAllowsImportingA() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as CalculatorApplication
+        val storage = app.measurementStorage
+        val previous = storage.readWorkspace()
+        val sweep = Touchstone.read("# MHz S RI R 50\n145 0.1 0\n146 0.2 0".byteInputStream())
+        val traceB = MeasurementTrace("keep-this-trace.s1p", sweep)
+        try {
+            storage.writeWorkspace(listOf(MeasurementTrace("remove-this-trace.s1p", sweep), traceB))
+            ActivityScenario.launch(MainActivity::class.java).use {
+                click("nav-TOOLS")
+                compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
+                compose.onNodeWithTag("open-measurements").performScrollTo().performClick()
+                compose.waitUntil(15_000) {
+                    compose.onAllNodesWithTag("sweep-conditions-0").fetchSemanticsNodes().isNotEmpty()
+                }
+                compose.onNodeWithTag("sweep-remove-0").assertDoesNotExist()
+                compose.onNodeWithTag("sweep-conditions-0").performScrollTo().performClick()
+                compose.onNodeWithTag("sweep-remove-0").performScrollTo().performClick()
+                compose.waitUntil(15_000) {
+                    compose.onAllNodesWithTag("open-sweep-0").fetchSemanticsNodes().isNotEmpty() &&
+                        compose.onAllNodesWithText("remove-this-trace.s1p").fetchSemanticsNodes().isEmpty()
+                }
+                compose.onNodeWithTag("open-sweep-0").performScrollTo().assertIsEnabled()
+                compose.onNodeWithText("keep-this-trace.s1p").assertExists()
+                assertEquals(listOf(null, traceB), storage.readWorkspace())
+            }
+        } finally {
+            storage.writeWorkspace(previous)
+        }
+    }
+
     private fun openBandwidth() {
         click("nav-TOOLS")
         compose.onNodeWithTag("open-additional-tools").performScrollTo()

@@ -18,6 +18,7 @@ import local.antenna.calculator.core.layout.YagiDesign
 import local.antenna.calculator.core.trimming.AntennaType
 import local.antenna.calculator.core.units.LengthUnit
 import local.antenna.calculator.journal.JournalJson
+import local.antenna.calculator.nec.OpenNec
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.Assert.assertTrue
@@ -89,7 +90,8 @@ class YagiCalculatorTest : CalculatorUiFixture() {
     @Test fun guideSelectsR3udkAndRelatedLinksReturnToTheirEntryPoint() {
         val prefs = compose.activity.getSharedPreferences("yagi_calculator", Context.MODE_PRIVATE)
         val previous = prefs.getString("profile", null)
-        prefs.edit().putString("profile", YagiProfile.GTV.id).commit()
+        val alternate = YagiProfile.DK28
+        prefs.edit().putString("profile", alternate.id).commit()
         try {
             start()
             compose.onNodeWithTag("nav-TOOLS").performClick()
@@ -103,7 +105,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
             val guideLink = compose.onNodeWithTag("yagi-open-guide")
             profile.assertIsDisplayed().assertTextContains(YagiProfile.R3.label, substring = true)
             profile.performClick()
-            compose.onNodeWithTag("yagi-profile-${YagiProfile.GTV.id}").performClick()
+            compose.onNodeWithTag("yagi-profile-${alternate.id}").performScrollTo().performClick()
             guideLink.assertDoesNotExist()
             compose.onNodeWithText("Открыть руководство R3UDK").assertDoesNotExist()
             back()
@@ -131,6 +133,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         val diagramElement = compose.onNodeWithTag("ys-diagram-selection-1")
         diagramElement.assertDoesNotExist()
 
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performScrollTo().performClick()
         compose.onNodeWithTag("ys-missing-data").assertDoesNotExist()
         diagramElement.performScrollTo().assertIsDisplayed()
@@ -140,6 +143,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.setContent {
             MaterialTheme { YagiScalingScreen(initial = null, onSave = null, onCopied = {}) }
         }
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performClick()
         compose.onNodeWithTag("ys-mode-BOTH").performScrollTo().performClick()
         compose.onNodeWithTag("ys-geometry-MOUNTED").performScrollTo().performClick()
@@ -154,6 +158,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
             MaterialTheme { YagiScalingScreen(initial = null, onSave = null, onCopied = {}) }
         }
 
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performScrollTo().performClick()
         compose.onNodeWithTag("ys-target").performScrollTo().performTextReplacement("290")
         val diagram = compose.onNodeWithTag("ys-result-diagram").performScrollTo()
@@ -175,6 +180,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithTag("nav-TOOLS").performClick()
         compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
         compose.onNodeWithTag("open-yagi-scaling").performScrollTo().performClick()
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performScrollTo().performClick()
         compose.onNodeWithTag("ys-mode-BOTH").performScrollTo().performClick()
         fun edit(tag: String, value: String) {
@@ -190,7 +196,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithTag("ys-comparison").performScrollTo().performClick()
         for (line in listOf("Длина после переноса частоты", "Поправка на диаметр", "Полное изменение длины",
             "2656,5", "2588,6", "+67,9", "+1756,5")) {
-            compose.onNodeWithText(line).performScrollTo().assertIsDisplayed()
+            compose.onAllNodesWithText(line).onFirst().performScrollTo().assertIsDisplayed()
         }
         compose.onNodeWithTag("ys-copy").performScrollTo().performClick()
         compose.runOnIdle {
@@ -210,6 +216,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithTag("nav-TOOLS").performClick()
         compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
         compose.onNodeWithTag("open-yagi-scaling").performScrollTo().performClick()
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performScrollTo().performClick()
         compose.onNodeWithTag("ys-mode-BOTH").performScrollTo().performClick()
         compose.onNodeWithTag("opennec-expand").performScrollTo().performClick()
@@ -242,7 +249,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("settings-scroll").assertExists()
         compose.onNodeWithTag("language-ENGLISH").performScrollTo().performClick()
-        compose.onNodeWithTag("settings-opennec-license").assertTextContains("OpenNEC license")
+        compose.onNodeWithTag("settings-opennec-license").assertTextContains("OpenNEC ${OpenNec.VERSION} license")
             .performScrollTo().performClick()
         compose.onNodeWithText("Original NEC-2 source licence:", substring = true).assertExists()
     }
@@ -340,18 +347,18 @@ class YagiCalculatorTest : CalculatorUiFixture() {
                     assertEquals(if (design.restricted) emptyList() else project.records, restored.records)
                     val snapshot = checkNotNull(project.records.single().calculation)
                     assertEquals(design.model, snapshot.model)
-                    val expectedHalf = design.drivenCut?.halfBlankMm
+                    val expectedCut = design.drivenCut
                     val half = snapshot.outputs.singleOrNull { it.key == "yagi_driven_half_blank" }
                     val gap = snapshot.outputs.singleOrNull { it.key == "yagi_driven_gap" }
-                    if (expectedHalf == null) {
+                    if (expectedCut == null) {
                         assertEquals(listOf("YAGI_PARTIAL_CUT_LIST"), snapshot.warnings)
                         assertEquals(null, half)
                         assertEquals(null, gap)
                     } else {
-                        assertEquals(2, snapshot.revision)
+                        assertEquals(design.revision, snapshot.revision)
                         assertEquals(emptyList<String>(), snapshot.warnings)
-                        assertEquals(expectedHalf, checkNotNull(half).value * 1000, 1e-9)
-                        assertEquals(10.0, checkNotNull(gap).value * 1000, 1e-9)
+                        assertEquals(expectedCut.halfBlankMm, checkNotNull(half).value * 1000, 1e-9)
+                        assertEquals(expectedCut.gapMm, checkNotNull(gap).value * 1000, 1e-9)
                     }
                     assertEquals(false, snapshot.outputs.any { it.key == "yagi_de_blank" })
                     if (design == YagiDesign.DK28) {

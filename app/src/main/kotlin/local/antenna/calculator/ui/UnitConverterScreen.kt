@@ -24,6 +24,8 @@ import local.antenna.calculator.core.units.RadioUnit.*
 import local.antenna.calculator.core.units.RadioUnitConversions
 import local.antenna.calculator.core.units.WireGauge
 import local.antenna.calculator.state.boundedNumericText
+import java.math.BigDecimal
+import java.math.MathContext
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -72,6 +74,12 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
     val resistance = if (conversion == Conversion.SIGNAL) {
         parseConverterNumber(resistanceText, WATT)?.takeIf { it > 0 }
     } else null
+    val inputHint = when {
+        conversion == Conversion.WIRE && value.isNotBlank() && numeric == null -> R.string.unit_converter_wire_range
+        source == FEET_INCHES -> R.string.unit_converter_mixed_hint
+        value.isNotBlank() && numeric == null -> R.string.unit_converter_invalid
+        else -> null
+    }
     val outputs = numeric?.let { converted(conversion, source, it, reverse, resistance) }.orEmpty()
     val unitLabels = stringArrayResource(R.array.unit_converter_units)
     val locale = LocalConfiguration.current.locales[0]
@@ -115,6 +123,7 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                 label = { Text(stringResource(label)) },
                 singleLine = true,
                 isError = value.isNotBlank() && numeric == null,
+                supportingText = inputHint?.let { hint -> { Text(stringResource(hint)) } },
                 keyboardOptions = KeyboardOptions(keyboardType = if (source in listOf(FOOT, INCH, FEET_INCHES, DBM, DBW, DBI, DBD, DB_MICROVOLT, AWG))
                     KeyboardType.Text else KeyboardType.Decimal),
             )
@@ -131,26 +140,23 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                 label = { Text(stringResource(R.string.unit_converter_resistance)) },
                 singleLine = true,
                 isError = resistance == null,
+                supportingText = if (resistance == null) {
+                    { Text(stringResource(R.string.unit_converter_resistance_error)) }
+                } else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             )
         }
-        val hint = when {
-            conversion == Conversion.SIGNAL && resistance == null -> R.string.unit_converter_resistance_error
-            conversion == Conversion.WIRE && value.isNotBlank() && outputs.isEmpty() -> R.string.unit_converter_wire_range
-            value.isNotBlank() && numeric == null -> if (source == FEET_INCHES) R.string.unit_converter_mixed_hint else R.string.unit_converter_invalid
-            source == FEET_INCHES -> R.string.unit_converter_mixed_hint
-            conversion == Conversion.LOSS -> R.string.unit_converter_loss_hint
-            else -> null
+        if (conversion == Conversion.WIRE && value.isNotBlank() && numeric != null && outputs.isEmpty()) {
+            HelpText(R.string.unit_converter_wire_range)
         }
-        if (hint != null) Text(stringResource(hint), style = MaterialTheme.typography.bodySmall)
-
+        if (conversion == Conversion.LOSS) HelpText(R.string.unit_converter_loss_hint)
         if (outputs.isNotEmpty()) OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Text(stringResource(R.string.unit_converter_result), style = MaterialTheme.typography.titleMedium)
                 outputs.forEachIndexed { index, result ->
                     if (index > 0) HorizontalDivider()
                     val unit = unitLabels[result.unit.ordinal]
-                    val display = when {
+                    val copyValue = when {
                         result.value.isFinite() && result.unit == FEET_INCHES -> formatMixedLength(result.value, locale)
                         result.unit == AWG -> "${formatGauge(result.value.toInt())} $unit"
                         result.value.isFinite() -> "${formatUnitNumber(result.value, locale)} $unit"
@@ -159,18 +165,22 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                             stringResource(R.string.unit_converter_no_finite)
                         else -> stringResource(R.string.unit_converter_out_of_range)
                     }
+                    val compactValue = if (result.value.isFinite() && result.unit != FEET_INCHES && result.unit != AWG) {
+                        val rounded = BigDecimal.valueOf(result.value).round(MathContext(6)).toDouble()
+                        if (rounded.isFinite()) "${formatUnitNumber(rounded, locale)} $unit" else copyValue
+                    } else copyValue
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(result.label?.let { stringResource(it) } ?: unit, style = MaterialTheme.typography.bodySmall)
-                            Text(display, style = MaterialTheme.typography.bodyLarge)
+                            result.label?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
+                            Text(compactValue, style = MaterialTheme.typography.bodyLarge)
                         }
                         if (result.value.isFinite()) IconButton(onClick = {
                             context.getSystemService(ClipboardManager::class.java)?.let {
-                                it.setPrimaryClip(ClipData.newPlainText(title, display))
+                                it.setPrimaryClip(ClipData.newPlainText(title, copyValue))
                                 onMessage(copied)
                             }
                         }) {
-                            Icon(painterResource(R.drawable.ic_copy_conversion), stringResource(R.string.unit_converter_copy, display))
+                            Icon(painterResource(R.drawable.ic_copy_conversion), stringResource(R.string.unit_converter_copy, copyValue))
                         }
                     }
                 }

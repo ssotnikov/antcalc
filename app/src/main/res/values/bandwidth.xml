@@ -44,4 +44,5 @@
     <string name="bandwidth_cursor_no_data">No data</string>
     <string name="bandwidth_cursor_in_band">In interval %1$d</string>
     <string name="bandwidth_cursor_above">Above threshold</string>
+    <string name="bandwidth_found_bands">SWR bands found: %1$d</string>
 </resources>

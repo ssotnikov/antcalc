@@ -109,4 +109,11 @@
     <string name="ys_gap_invalid">Enter a nonnegative gap shorter than the driven element span.</string>
     <string name="ys_position_invalid">The position must increase from the previous element.</string>
     <string name="ys_diameter_invalid">The diameter must be greater than zero and smaller than the element span.</string>
+    <string name="ys_nec_pending">NEC check is available after you enter the model dimensions.</string>
+    <string name="ys_nec_ready">NEC check is available for this model.</string>
+    <string name="ys_jump_result">Go to new dimensions</string>
+    <string name="ys_examples">Load an example</string>
+    <string name="ys_nec_mounted_status">NEC needs dimensions from a model.</string>
+    <string name="ys_nec_gap_status">NEC cannot check a physical feed gap.</string>
+    <string name="ys_nec_engine_status">The NEC solver is unavailable on this device.</string>
 </resources>
