@@ -225,7 +225,7 @@ class MeasurementAcceptanceTest {
         waitFor("nav-TOOLS")
         compose.onNodeWithTag("nav-TOOLS").performClick()
         compose.onNodeWithTag("open-additional-tools").performScrollTo().performClick()
-        compose.onNodeWithTag("open-measurements").performClick()
+        compose.onNodeWithTag("open-measurements").performScrollTo().performClick()
         waitFor("measurement-screen")
     }
 

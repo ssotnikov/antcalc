@@ -50,6 +50,7 @@ class SwrBandwidthScreenTest {
                 list.performScrollToNode(hasTestTag("bandwidth-previous"))
                 compose.onNodeWithTag("bandwidth-previous").performClick().assertIsNotEnabled()
                 verifyPoint("100.000 MHz")
+                list.performScrollToNode(hasTestTag("bandwidth-next"))
                 compose.onNodeWithTag("bandwidth-next").performClick()
                 verifyPoint("110.000 MHz")
                 list.performScrollToNode(hasTestTag("sweep-chart"))
