@@ -1,0 +1,1 @@
+Improved the RC calculator, S1P import, SWR bandwidth, Yagi–Uda tools, unit conversion, and vehicle measurement comparison. Added a Safari Home Screen icon for the web handbook.
