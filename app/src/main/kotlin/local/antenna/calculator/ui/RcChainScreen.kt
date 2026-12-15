@@ -514,7 +514,7 @@ private fun RcSchematic(charge: Boolean, r: String, c: String, u: String, uc: St
     val colors = MaterialTheme.colorScheme
     val style = MaterialTheme.typography.labelMedium.copy(color = colors.onSurface)
     val measure = rememberTextMeasurer()
-    Card(Modifier.fillMaxWidth()) {
+    Surface(Modifier.fillMaxWidth().testTag("rc-schematic"), shape = MaterialTheme.shapes.large, color = colors.surfaceContainerLow) {
         Canvas(Modifier.fillMaxWidth().height(144.dp).padding(8.dp)) {
             fun pt(x: Int, y: Int) = Offset(size.width * x / 340, size.height * y / 128)
             fun wire(x: Int, y: Int, a: Int, b: Int, color: androidx.compose.ui.graphics.Color = colors.secondary) =

@@ -92,7 +92,7 @@ class CalculatorViewModelTest {
         assertEquals(FrequencyUnit.KILOHERTZ.name, cold.state.value.trimming.target.unit)
     }
 
-    @Test fun tuningAutomaticallyUsesTheEstimateAndKeepsMeasurementsByAntenna() = runTest {
+    @Test fun tuningPreviewsOnlyOnRequestAndKeepsMeasurementsByAntenna() = runTest {
         val repo = FakeRepository()
         val vm = model(repo); runCurrent()
         fun select(section: Section, type: AntennaType) = vm.onEvent(
@@ -100,14 +100,18 @@ class CalculatorViewModelTest {
         )
         vm.edit(FieldKey.SIZING_FREQUENCY, "146")
         select(Section.TRIMMING, AntennaType.MONOPOLE)
-        assertEquals(0.4876760875, vm.state.value.trimming.actualLength.length().validValue()!!.nanometers / 1e9, 1e-9)
+        assertEquals(0.4876760875, vm.state.value.estimatedPreview().trimming.actualLength.length().validValue()!!.nanometers / 1e9, 1e-9)
         assertEquals("", vm.state.value.draft[FieldKey.ACTUAL_LENGTH].text)
+        vm.edit(FieldKey.MEASURED, "142")
         vm.edit(FieldKey.ACTUAL_LENGTH, "475")
 
         select(Section.TRIMMING, AntennaType.SYMMETRIC_DIPOLE)
         vm.onEvent(CalculatorEvent.ChangeUnit(FieldKey.ACTUAL_LENGTH, LengthUnit.CENTIMETERS.name))
         val expected = vm.state.value.sizing.result!!.dipoleTotalMeters
-        assertEquals(expected, vm.state.value.trimming.result!!.input.actualLength.nanometers / 1e9, 1e-9)
+        assertEquals("", vm.state.value.trimming.measured.text)
+        vm.edit(FieldKey.MEASURED, "144")
+        assertNull(vm.state.value.trimming.result)
+        assertEquals(expected, vm.state.value.estimatedPreview().trimming.result!!.input.actualLength.nanometers / 1e9, 1e-9)
         vm.edit(FieldKey.ACTUAL_LENGTH, "97,5")
         vm.edit(FieldKey.TARGET, "147")
         select(Section.SIZING, AntennaType.SYMMETRIC_DIPOLE)
@@ -118,6 +122,8 @@ class CalculatorViewModelTest {
 
         vm.onEvent(CalculatorEvent.Background); runCurrent()
         val stored = PreferencesStateCodec.decode(PreferencesStateCodec.encode(repo.stored)).toDraft()
+        assertEquals("142", stored[FieldKey.OTHER_RESONANCE].text)
+        assertEquals("144", stored[FieldKey.MEASURED].text)
         assertEquals("97,5", stored[FieldKey.ACTUAL_LENGTH].text)
         assertEquals("475", stored[FieldKey.OTHER_ANTENNA_LENGTH].text)
         select(Section.TRIMMING, AntennaType.MONOPOLE)
@@ -132,7 +138,7 @@ class CalculatorViewModelTest {
         assertEquals(0.491039370862069, vm.state.value.sizing.result!!.monopoleMeters, 1e-12)
         assertEquals("", vm.state.value.trimming.actualLength.text)
         assertNull(vm.state.value.trimming.result)
-        assertEquals(6, vm.state.value.draft.fields.size)
+        assertEquals(7, vm.state.value.draft.fields.size)
         vm.edit(FieldKey.SIZING_FREQUENCY, "433")
         assertEquals(0.164435817032333, vm.state.value.sizing.result!!.monopoleMeters, 1e-12)
     }
@@ -162,6 +168,8 @@ class CalculatorViewModelTest {
     @Test fun invalidTargetHidesOldTrimImmediately() = runTest {
         val vm = model(); runCurrent()
         vm.edit(FieldKey.ACTUAL_LENGTH, "500")
+        vm.edit(FieldKey.MEASURED, "145")
+        vm.edit(FieldKey.TARGET, "155")
         assertEquals(0.467741935483871, vm.state.value.trimming.result!!.newLengthMeters, 1e-12)
         vm.edit(FieldKey.TARGET, "")
         assertNull(vm.state.value.trimming.result)
@@ -196,8 +204,10 @@ class CalculatorViewModelTest {
         val vm = model(); runCurrent()
         vm.onEvent(CalculatorEvent.Settings(vm.state.value.draft.settings.copy(antennaType = AntennaType.SYMMETRIC_DIPOLE)))
         vm.edit(FieldKey.ACTUAL_LENGTH, "1000")
+        vm.edit(FieldKey.MEASURED, "145")
+        vm.edit(FieldKey.TARGET, "155")
         assertEquals(0.467741935483871, vm.state.value.trimming.result!!.dipoleArmAdjustment!!.newLengthMeters, 1e-12)
-        assertEquals("145", vm.state.value.sizing.frequency.text)
+        assertEquals("155", vm.state.value.sizing.frequency.text)
     }
 
     @Test fun loadingBlocksEditingAndLateDiskLoadCannotReplaceRestoredDraft() = runTest {
@@ -249,9 +259,9 @@ class CalculatorViewModelTest {
         advanceTimeBy(250); runCurrent()
         assertEquals(500_000_000L, repo.stored.values[FieldKey.ACTUAL_LENGTH])
         assertEquals(433_000_000L, repo.stored.values[FieldKey.MEASURED])
-        assertEquals(155_000_000L, repo.stored.values[FieldKey.TARGET])
+        assertEquals(145_000_000L, repo.stored.values[FieldKey.TARGET])
         val cold = model(repo); runCurrent()
-        assertEquals("155", cold.state.value.trimming.target.text)
+        assertEquals("145", cold.state.value.trimming.target.text)
         assertEquals("433", cold.state.value.trimming.measured.text)
     }
 
@@ -436,7 +446,7 @@ class CalculatorViewModelTest {
         repo.stored = PersistedCalculatorState.defaults().advance(draft)
         val previousValues = repo.stored.values
         val vm = model(repo); runCurrent()
-        assertEquals(6, vm.state.value.draft.fields.size)
+        assertEquals(7, vm.state.value.draft.fields.size)
         assertEquals(AppTheme.DARK, vm.state.value.draft.settings.theme)
         assertEquals("0,9539", vm.state.value.sizing.factor.text)
         advanceTimeBy(250); runCurrent()
@@ -448,7 +458,7 @@ class CalculatorViewModelTest {
         val repo = FakeRepository().apply { readError = IOException("disk") }
         val vm = model(repo, SavedStateHandle(mapOf(DraftCodec.KEY to saved)))
         runCurrent()
-        assertEquals(6, vm.state.value.draft.fields.size)
+        assertEquals(7, vm.state.value.draft.fields.size)
         assertEquals("145,", vm.state.value.sizing.frequency.text)
         assertTrue(vm.state.value.sizing.frequency.checked)
         assertNull(vm.state.value.sizing.result)

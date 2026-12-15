@@ -20,7 +20,7 @@ enum class AppLanguage(val tag: String) {
     }
 }
 enum class FieldKey {
-    SIZING_FREQUENCY, FACTOR, ACTUAL_LENGTH, MEASURED, TARGET, OTHER_ANTENNA_LENGTH;
+    SIZING_FREQUENCY, FACTOR, ACTUAL_LENGTH, MEASURED, TARGET, OTHER_ANTENNA_LENGTH, OTHER_RESONANCE;
 
     val isLength: Boolean get() = this == ACTUAL_LENGTH || this == OTHER_ANTENNA_LENGTH
 }
@@ -95,6 +95,8 @@ data class CalculatorDraft(
         val other = get(FieldKey.OTHER_ANTENNA_LENGTH)
         return copy(settings = next).update(FieldKey.ACTUAL_LENGTH, other.copy(focused = false))
             .update(FieldKey.OTHER_ANTENNA_LENGTH, active.copy(focused = false))
+            .update(FieldKey.MEASURED, get(FieldKey.OTHER_RESONANCE).copy(focused = false))
+            .update(FieldKey.OTHER_RESONANCE, get(FieldKey.MEASURED).copy(focused = false))
     }
 
     fun edit(key: FieldKey, text: String): CalculatorDraft {
@@ -117,7 +119,7 @@ data class CalculatorDraft(
             when (key) {
                 FieldKey.FACTOR -> NumericDraft("0,95", "FACTOR")
                 FieldKey.ACTUAL_LENGTH, FieldKey.OTHER_ANTENNA_LENGTH -> NumericDraft("", LengthUnit.MILLIMETERS.name)
-                FieldKey.TARGET -> NumericDraft("155", FrequencyUnit.MEGAHERTZ.name)
+                FieldKey.MEASURED, FieldKey.OTHER_RESONANCE -> NumericDraft("", FrequencyUnit.MEGAHERTZ.name)
                 else -> NumericDraft("145", FrequencyUnit.MEGAHERTZ.name)
             }
         })
@@ -152,7 +154,7 @@ data class CalculatorUiState(
         measuredLength(type)?.let { calculateProjection(type, it) }
 
     private fun calculateProjection(type: AntennaType, length: PhysicalLength): TrimmingResult? {
-        val measured = draft[FieldKey.MEASURED].frequency().validValue() ?: return null
+        val measured = draft[if (type == draft.settings.antennaType) FieldKey.MEASURED else FieldKey.OTHER_RESONANCE].frequency().validValue() ?: return null
         val target = draft[FieldKey.TARGET].frequency().validValue() ?: return null
         return calculateTrimming(TrimmingInput(length, measured, target, type))
     }
@@ -165,15 +167,14 @@ data class CalculatorUiState(
         return nanometers.takeIf { it in PhysicalLength.MIN_NANOMETERS..PhysicalLength.MAX_NANOMETERS }
             ?.let(PhysicalLength::ofNanometers)
     }
-    val suggestedTrimmingLength: NumericDraft? get() {
+    // A preview never overwrites the measured conductor or enters a journal record.
+    fun estimatedPreview(): CalculatorUiState {
         val field = draft[FieldKey.ACTUAL_LENGTH]
-        if (draft.settings.section != Section.TRIMMING || field.text.isNotBlank() || (field.focused && field.checked)) return null
-        val estimate = transferableSizingLength() ?: return null
-        return field.edit(estimate.inUnit(LengthUnit.valueOf(field.unit)).inputText())
+        val estimate = transferableSizingLength()?.inUnit(LengthUnit.valueOf(field.unit))?.inputText().orEmpty()
+        return copy(draft = draft.update(FieldKey.ACTUAL_LENGTH, field.edit(estimate).copy(focused = false)))
     }
-
     val trimming: TrimmingUiState get() {
-        val length = suggestedTrimmingLength ?: draft[FieldKey.ACTUAL_LENGTH]
+        val length = draft[FieldKey.ACTUAL_LENGTH]
         val measured = draft[FieldKey.MEASURED]
         val target = draft[FieldKey.TARGET]
         val result = length.length().validValue()?.let { calculateProjection(draft.settings.antennaType, it) }

@@ -1,0 +1,37 @@
+<resources>
+    <string name="mc_measured">Measured</string>
+    <string name="mc_estimate">Calculated</string>
+    <string name="mc_estimate_note">Length is estimated from frequency and k. Measure the antenna before adjustment or saving to a project.</string>
+    <string name="mc_custom">Custom</string>
+    <string name="mc_factor">Choosing k</string>
+    <string name="mc_short">Shortening</string>
+    <string name="mc_target">Target</string>
+    <string name="mc_res">Resonance</string>
+    <string name="mc_shared">The target frequency is shared with Dimensions.</string>
+    <string name="mc_vna">From VNA</string>
+    <string name="mc_load">Open S1P measurements</string>
+    <string name="mc_minimum">Minimum SWR (approximate)</string>
+    <string name="mc_zero">Reactance zero crossing</string>
+    <string name="mc_point">Trace point</string>
+    <string name="mc_select">Apply</string>
+    <string name="mc_curve">Length and frequency</string>
+    <string name="mc_whip">Whip λ/4</string>
+    <string name="mc_dipole">Dipole λ/2</string>
+    <string name="mc_tune_whip">Tune whip</string>
+    <string name="mc_tune_dipole">Tune dipole</string>
+    <string name="mc_before">Before</string>
+    <string name="mc_after">Estimate</string>
+    <string name="mc_each">Each arm</string>
+    <string name="mc_cut">Shorten</string>
+    <string name="mc_add">Lengthen</string>
+    <string name="mc_steps">Tuning steps</string>
+    <string name="mc_log">Record reading</string>
+    <string name="mc_next">Next reading</string>
+    <string name="mc_history">Last 20 readings in this session. Copy a calculation to a project for permanent storage.</string>
+    <string name="mc_ideal">Ideal</string>
+    <string name="mc_formula">Formulas and limits</string>
+    <string name="mc_cross">Crossings are linearly interpolated. Check the band and measurement plane.</string>
+    <string name="mc_equal">Resonance matches target</string>
+    <string name="mc_measured_hint">Measuring resonance</string>
+    <string name="mc_source">Frequency source</string>
+</resources>

@@ -68,8 +68,8 @@ fun presentResults(context: Context, state: CalculatorUiState): ResultPresentati
         val dipoleArm = dipole?.dipoleArmAdjustment
         val projection = monopole ?: dipole
         val tuningRows = listOfNotNull(
-            projection?.let { ResultRow(R.string.measured_frequency,
-                context.frequencyWithUnit(it.input.measuredFrequency.hertz, FrequencyUnit.valueOf(draft[FieldKey.MEASURED].unit)),
+            monopole?.let { ResultRow(R.string.mc_whip,
+                context.frequencyWithUnit(it.input.measuredFrequency.hertz, FrequencyUnit.MEGAHERTZ),
                 "sizing-tuned-measured") },
             projection?.let { ResultRow(R.string.target_frequency,
                 context.frequencyWithUnit(it.input.targetFrequency.hertz, FrequencyUnit.valueOf(draft[FieldKey.TARGET].unit)),
@@ -78,6 +78,8 @@ fun presentResults(context: Context, state: CalculatorUiState): ResultPresentati
             monopole?.let { ResultRow(R.string.new_length, length(it.newLengthMeters), "sizing-tuned-monopole") },
             monopole?.let { ResultRow(R.string.adjustment,
                 formatAdjustment(context, it.direction, abs(it.deltaMeters), unit), "sizing-tuned-monopole-delta") },
+            dipole?.let { ResultRow(R.string.mc_dipole,
+                context.frequencyWithUnit(it.input.measuredFrequency.hertz, FrequencyUnit.MEGAHERTZ), "dipole-resonance") },
             measuredDipole?.let { ResultRow(R.string.dipole_actual_length, length(it.nanometers / 1e9), "sizing-actual-dipole") },
             measuredDipole?.let { ResultRow(R.string.actual_dipole_arm, length(it.nanometers / 2e9), "sizing-actual-arm") },
             dipole?.let { ResultRow(R.string.new_total, length(it.newLengthMeters), "sizing-tuned-dipole") },
@@ -121,7 +123,7 @@ fun presentResults(context: Context, state: CalculatorUiState): ResultPresentati
             if (TrimmingWarning.LARGE_FREQUENCY_CHANGE in result.warnings) notes += R.string.large_change_note
             if (TrimmingWarning.RESULT_OUTSIDE_INPUT_LENGTH_RANGE in result.warnings) notes += R.string.outside_length_note
             val warning = if (TrimmingWarning.LENGTH_DIFFERS_FROM_MODEL in result.warnings) R.string.trimming_model_warning else null
-            groups += ResultGroup(R.string.trimming, rows, notes, warning = warning,
+            groups += ResultGroup(R.string.trimming, if (dipole) rows.drop(2) + rows.take(2) else rows, notes, warning = warning,
                 tuningDirection = result.direction.takeUnless { it == AdjustmentDirection.UNCHANGED || warning != null })
         }
     }

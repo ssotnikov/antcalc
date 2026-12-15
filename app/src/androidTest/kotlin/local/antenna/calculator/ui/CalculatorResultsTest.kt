@@ -1,6 +1,8 @@
 package local.antenna.calculator.ui
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.*
 import androidx.compose.ui.unit.dp
@@ -27,12 +29,42 @@ class CalculatorResultsTest : CalculatorUiFixture() {
         return text
     }
 
+    @Test fun openDipoleTuningAndRecordOnlyRealMeasurements() {
+        start()
+        compose.onNodeWithTag("dipole-total").performScrollTo().performClick()
+        compose.onNodeWithTag("tune-selected").performScrollTo().performClick()
+        assertSelectedSection(Section.TRIMMING)
+        compose.onNodeWithTag("antenna-SYMMETRIC_DIPOLE").assertIsSelected()
+        edit(FieldKey.MEASURED, "140")
+        compose.onNodeWithTag("length-source-1").performScrollTo().performClick()
+        compose.onNodeWithText("Подстройка по шагам").performScrollTo().performClick()
+        compose.onNodeWithTag("record-step").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("length-source-0").performScrollTo().performClick()
+        edit(FieldKey.ACTUAL_LENGTH, "980")
+        compose.onNodeWithTag("record-step").performScrollTo().assertIsEnabled().performClick()
+        compose.onNodeWithText("Следующий замер").performScrollTo().performClick()
+        field(FieldKey.MEASURED).assertTextContains("")
+        compose.onNodeWithTag("arm-adjustment").assertDoesNotExist()
+    }
+
+    @Test fun rcSchematicUsesTheAppSurfaceInBothThemes() {
+        val theme = androidx.compose.runtime.mutableStateOf(AppTheme.DARK)
+        compose.setContent { CalculatorTheme(theme.value) { RcChainScreen() } }
+        for ((mode, color) in listOf(AppTheme.DARK to 0xFF172932.toInt(), AppTheme.LIGHT to 0xFFFFFFFF.toInt())) {
+            compose.runOnIdle { theme.value = mode }
+            val image = compose.onNodeWithTag("rc-schematic").performScrollTo().captureToImage().toPixelMap()
+            assertEquals(color, image[image.width / 2, image.height / 30].toArgb())
+        }
+    }
+
     @Test fun initialSizingShowsPhysicalAndIdealDimensions() {
         start()
         compose.onNodeWithTag("monopole-result").assertTextContains("491 мм")
         compose.onNodeWithTag("dipole-total").assertTextContains("Полная длина диполя").assertTextContains("982 мм")
         compose.onNodeWithTag("dipole-arm").assertTextContains("Длина одного плеча").assertTextContains("491 мм")
+        compose.onNodeWithText("Идеальные геометрические размеры").performScrollTo().performClick()
         compose.onNodeWithTag("wavelength").assertTextContains("2068 мм")
+        compose.onNodeWithTag("dipole-total").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Lₐ — длина каждого из двух равных плеч. Полная длина Lᵈ равна 2Lₐ и исключает зазор питания.").assertExists()
     }
 
@@ -56,8 +88,10 @@ class CalculatorResultsTest : CalculatorUiFixture() {
 
     @Test fun frequencyAndLengthUnitsPreservePhysicalSize() {
         start()
-        compose.onNodeWithTag("unit-SIZING_FREQUENCY-KILOHERTZ").performScrollTo().performClick()
+        compose.onNodeWithTag("unit-SIZING_FREQUENCY").performScrollTo().performClick()
+        compose.onNodeWithTag("unit-SIZING_FREQUENCY-KILOHERTZ").performClick()
         field(FieldKey.SIZING_FREQUENCY).assertTextContains("145000")
+        compose.onNodeWithTag("unit-SIZING_FREQUENCY").performScrollTo().performClick()
         compose.onNodeWithTag("unit-SIZING_FREQUENCY-GIGAHERTZ").performClick()
         field(FieldKey.SIZING_FREQUENCY).assertTextContains("0,145")
         compose.onNodeWithTag("output-unit-CENTIMETERS").performScrollTo().performClick()
@@ -71,6 +105,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
         edit(FieldKey.FACTOR, "1,01")
         error(FieldKey.FACTOR).assertExists()
         compose.onNodeWithTag("monopole-result").assertDoesNotExist()
+        compose.onNodeWithText("Идеальные геометрические размеры").performScrollTo().performClick()
         compose.onNodeWithTag("wavelength").assertExists()
         compose.onNodeWithTag("copy-result").performScrollTo().assertIsNotEnabled()
         edit(FieldKey.SIZING_FREQUENCY, "0")
@@ -79,7 +114,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun practicalTrimCoversShortenLengthenAndEqualFrequencies() {
-        start(); trimming()
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.TARGET, "155")
         edit(FieldKey.ACTUAL_LENGTH, "500")
         compose.onNodeWithTag("adjustment").assertTextContains("Уменьшение на 32 мм")
         compose.onNodeWithTag("new-length").assertTextContains("468 мм")
@@ -89,17 +124,25 @@ class CalculatorResultsTest : CalculatorUiFixture() {
         compose.onNodeWithTag("adjustment").assertTextContains("Изменение не требуется")
     }
 
-    @Test fun openingTuningFillsTheLengthAndSizingUpdatesBothProjections() {
+    @Test fun tuningKeepsSeparateMeasurementsAndSizingUpdatesBothProjections() {
         start()
         edit(FieldKey.SIZING_FREQUENCY, "146")
         trimming()
-        field(FieldKey.ACTUAL_LENGTH).performScrollTo().assertTextContains("488")
+        compose.onNodeWithTag("length-source-1").performScrollTo().performClick()
+        compose.onNodeWithText("488 мм", substring = true).assertExists()
+        compose.onNodeWithTag("length-source-0").performScrollTo().performClick()
+        field(FieldKey.MEASURED).assertTextContains("")
+        edit(FieldKey.MEASURED, "145")
         edit(FieldKey.ACTUAL_LENGTH, "475")
         compose.onNodeWithTag("antenna-SYMMETRIC_DIPOLE").performScrollTo().performClick()
-        field(FieldKey.ACTUAL_LENGTH).performScrollTo().assertTextContains("975")
+        compose.onNodeWithTag("length-source-1").performScrollTo().performClick()
+        compose.onNodeWithText("975 мм", substring = true).assertExists()
+        compose.onNodeWithTag("length-source-0").performScrollTo().performClick()
+        field(FieldKey.MEASURED).assertTextContains("")
         edit(FieldKey.ACTUAL_LENGTH, "960")
         edit(FieldKey.MEASURED, "145")
         compose.onNodeWithTag("nav-SIZING").performClick()
+        compose.onNodeWithText("Прогноз по данным подстройки").performScrollTo().performClick()
         compose.onNodeWithTag("sizing-actual-monopole").performScrollTo().assertTextContains("475 мм")
         compose.onNodeWithTag("sizing-actual-dipole").performScrollTo().assertTextContains("960 мм")
         compose.onNodeWithTag("sizing-tuned-monopole").performScrollTo().assertTextContains("472 мм")
@@ -122,7 +165,8 @@ class CalculatorResultsTest : CalculatorUiFixture() {
         )) {
             edit(FieldKey.ACTUAL_LENGTH, (actualCm * 10).toString())
             compose.onNodeWithTag("nav-SIZING").performClick()
-            compose.onNodeWithText("Прогноз по данным подстройки").performScrollTo().assertIsDisplayed()
+            if (compose.onAllNodesWithTag("sizing-actual-dipole").fetchSemanticsNodes().isEmpty())
+                compose.onNodeWithText("Прогноз по данным подстройки").performScrollTo().performClick()
             compose.onNodeWithTag("sizing-actual-dipole").assertTextContains("$actualCm,00 см")
             compose.onNodeWithTag("sizing-actual-arm").assertTextContains("${actualCm / 2},00 см")
             compose.onNodeWithTag("sizing-tuned-dipole").assertTextContains(projectedTotal)
@@ -134,8 +178,9 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun dipoleShowsSeparateArmChangeAndCompleteClipboard() {
-        start(); trimming()
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.TARGET, "155")
         compose.onNodeWithTag("antenna-SYMMETRIC_DIPOLE").performScrollTo().performClick()
+        edit(FieldKey.MEASURED, "145")
         edit(FieldKey.ACTUAL_LENGTH, "1000")
         compose.onNodeWithTag("adjustment").assertTextContains("Уменьшение на 65 мм")
         compose.onNodeWithTag("arm-adjustment").assertTextContains("Уменьшение на 32 мм")
@@ -148,7 +193,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun unusualAntennaLengthShowsWarningWithTheEstimate() {
-        start(); trimming(); edit(FieldKey.ACTUAL_LENGTH, "1900")
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.TARGET, "155"); edit(FieldKey.ACTUAL_LENGTH, "1900")
         val warning = "Введенная длина отличается более чем на 25 %"
         compose.onNodeWithText(warning, substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("new-length").performScrollTo().assertTextContains("1777 мм")
@@ -157,13 +202,13 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun smallNonzeroTrimRetainsDirection() {
-        start(); trimming(); edit(FieldKey.ACTUAL_LENGTH, "500"); edit(FieldKey.TARGET, "145,000001")
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.TARGET, "155"); edit(FieldKey.ACTUAL_LENGTH, "500"); edit(FieldKey.TARGET, "145,000001")
         compose.onNodeWithTag("adjustment").assertTextContains("Уменьшение менее чем на 1 мм")
         compose.onNodeWithTag("new-length").assertTextContains("500 мм")
     }
 
     @Test fun deletingTargetImmediatelyHidesCommandAndDisablesCopyWithDelayedError() {
-        start(); trimming(); edit(FieldKey.ACTUAL_LENGTH, "500"); edit(FieldKey.TARGET, "")
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.ACTUAL_LENGTH, "500"); edit(FieldKey.TARGET, "")
         compose.onNodeWithTag("adjustment").assertDoesNotExist()
         error(FieldKey.TARGET).assertDoesNotExist()
         field(FieldKey.MEASURED).performScrollTo().performClick()
@@ -205,7 +250,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun monopoleClipboardContainsActualLengthBothFrequenciesAndNewLength() {
-        start(); trimming(); edit(FieldKey.ACTUAL_LENGTH, "500")
+        start(); trimming(); edit(FieldKey.MEASURED, "145"); edit(FieldKey.TARGET, "155"); edit(FieldKey.ACTUAL_LENGTH, "500")
         val text = copy()
         listOf("Фактическая длина штыря: 500 мм", "Измеренная резонансная частота: 145,000 МГц", "Целевая частота: 155,000 МГц",
             "Уменьшение на 32 мм", "Оценка новой длины штыря: 468 мм", "Приближенный расчет")

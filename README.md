@@ -22,7 +22,8 @@
 
 ### Возможности
 
-- **Размеры и подстройка.** Рассчитывайте начальную длину штыря и диполя и оценивайте изменение длины по измеренному резонансу.
+- **Размеры антенны.** Выберите частоту и коэффициент укорочения. Сравните размеры штыря и диполя на схеме и посмотрите на графике, как меняется длина с частотой.
+- **Подстройка антенны.** Введите измеренный резонанс или выберите частоту по трассе S1P. Сравните текущую и расчетную длину, проверьте поправку для каждого плеча диполя и запишите замеры по шагам.
 - **Калькуляторы антенн.** «Перевёрнутая V», Ground Plane, полно-волновая рамка (Quad и Delta Loop), J-антенна, Slim Jim и каталоги конструкций Яги — Уда, Моксон и HB9CV. Для Моксона доступен расчёт по частоте и диаметру, для HB9CV — по частоте 100–1500 МГц. Общий вид можно вращать пальцем и открывать на весь экран двойным касанием.
 - **Справочник антенн.** 342 иллюстрированные карточки с описаниями конструкций, схемами питания, настройкой и источниками. Ищите по названию или синониму, пользуйтесь фильтрами и закладками, открывайте иллюстрации на весь экран. Из карточки можно перейти к доступному расчету.
 - **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и коаксиального диполя R3UDK «Бомж-Диполь» на 145 и 433 МГц. Для R3UDK приведены размеры, порядок сборки и области КСВ на диаграмме Смита.
@@ -196,7 +197,8 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 
 ### Features
 
-- **Antenna sizing and tuning.** Estimate monopole and dipole lengths and work out how much to adjust an antenna using its measured resonance.
+- **Antenna sizing.** Choose a frequency and shortening factor. Compare monopole and dipole dimensions on the diagram and explore how length changes with frequency.
+- **Antenna tuning.** Enter the measured resonance or select a frequency from an S1P trace. Compare current and predicted lengths, check the adjustment for each dipole arm and record successive measurements.
 - **Antenna calculators.** Inverted-V dipole, ground plane, full-wave loop (Quad and Delta Loop), J-pole, Slim Jim, and Yagi–Uda, Moxon and HB9CV design catalogs. Calculate Moxon dimensions by frequency and conductor diameter, and HB9CV dimensions from 100 to 1500 MHz. Drag to rotate the antenna model and double-tap to view it full-screen.
 - **Antenna handbook.** Browse 342 illustrated entries with construction details, feed diagrams, tuning notes and sources. Search by name or alias, use filters and bookmarks, and open illustrations full-screen. Open a calculator directly from the entry where one is available.
 - **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK coaxial dipole for 145 and 433 MHz. The R3UDK guide includes dimensions, assembly steps and SWR regions on the Smith chart.

@@ -42,6 +42,8 @@ data class PersistedCalculatorState(
             when (key) {
                 FieldKey.ACTUAL_LENGTH -> FieldKey.OTHER_ANTENNA_LENGTH
                 FieldKey.OTHER_ANTENNA_LENGTH -> FieldKey.ACTUAL_LENGTH
+                FieldKey.MEASURED -> FieldKey.OTHER_RESONANCE
+                FieldKey.OTHER_RESONANCE -> FieldKey.MEASURED
                 else -> key
             }
         }

@@ -1,0 +1,37 @@
+<resources>
+    <string name="mc_measured">Измеренная</string>
+    <string name="mc_estimate">Из расчета</string>
+    <string name="mc_estimate_note">Длина рассчитана по частоте и k. Измерьте антенну перед изменением длины. Для записи в проект нужна измеренная длина.</string>
+    <string name="mc_custom">Свой</string>
+    <string name="mc_factor">Как выбрать k</string>
+    <string name="mc_short">Укорочение</string>
+    <string name="mc_target">Цель</string>
+    <string name="mc_res">Резонанс</string>
+    <string name="mc_shared">Целевая частота общая с расчетом размеров.</string>
+    <string name="mc_vna">Из VNA</string>
+    <string name="mc_load">Открыть измерения S1P</string>
+    <string name="mc_minimum">Минимум КСВ (приближенно)</string>
+    <string name="mc_zero">Переход X через ноль</string>
+    <string name="mc_point">Точка трассы</string>
+    <string name="mc_select">Применить</string>
+    <string name="mc_curve">Длина и частота</string>
+    <string name="mc_whip">Штырь λ/4</string>
+    <string name="mc_dipole">Диполь λ/2</string>
+    <string name="mc_tune_whip">Подстроить штырь</string>
+    <string name="mc_tune_dipole">Подстроить диполь</string>
+    <string name="mc_before">Было</string>
+    <string name="mc_after">Прогноз</string>
+    <string name="mc_each">Каждое плечо</string>
+    <string name="mc_cut">Укоротить</string>
+    <string name="mc_add">Удлинить</string>
+    <string name="mc_steps">Подстройка по шагам</string>
+    <string name="mc_log">Записать замер</string>
+    <string name="mc_next">Следующий замер</string>
+    <string name="mc_history">Последние 20 замеров этого сеанса. Для постоянного хранения скопируйте расчет в проект.</string>
+    <string name="mc_ideal">Без поправки</string>
+    <string name="mc_formula">Формулы и ограничения</string>
+    <string name="mc_cross">Частоты переходов оценены линейно между точками. Проверьте диапазон и плоскость измерения.</string>
+    <string name="mc_equal">Резонанс совпадает с целью</string>
+    <string name="mc_measured_hint">Как измерить резонанс</string>
+    <string name="mc_source">Источник частоты</string>
+</resources>

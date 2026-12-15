@@ -762,7 +762,7 @@ private fun LocalizedCalculatorApp(
             Page.HANDBOOK_CQPA -> R.string.handbook_cqpa_title
             Page.HANDBOOK_W4NNQ -> R.string.handbook_w4nnq_title
             Page.HANDBOOK_VK2ABQ -> R.string.handbook_vk2abq_title
-            Page.HANDBOOK_SIZING -> R.string.sizes
+            Page.HANDBOOK_SIZING -> if (settings.section == Section.TRIMMING) R.string.trimming else R.string.sizes
             Page.REFERENCES -> R.string.references_title
             Page.LICENSES -> R.string.licenses_title
             Page.MATCHING -> R.string.matching_title
@@ -2445,7 +2445,13 @@ private fun LocalizedCalculatorApp(
                     }
                     Page.HANDBOOK_SIZING -> screenStates.SaveableStateProvider("handbook-sizing") {
                         CalculationScreen(state, onEvent, currentState, ::leaveInput,
-                            if (journal != null) ::openTransfer else null) {
+                            if (journal != null) ::openTransfer else null,
+                            traces = sweepTraces, openMeasurements = {
+                                leaveInput()
+                                measurementsParent = page
+                                measurements?.showWorkspace()
+                                page = Page.MEASUREMENTS
+                            }) {
                             scope.launch { snackbar.showSnackbar(copiedMessage) }
                         }
                     }
@@ -2972,7 +2978,13 @@ private fun LocalizedCalculatorApp(
                         } else {
                             screenStates.SaveableStateProvider(recordKey("calculator-results-${settings.section.name}")) {
                                 CalculationScreen(state, onEvent, currentState, ::leaveInput,
-                                    if (journal != null) ::openTransfer else null) {
+                                    if (journal != null) ::openTransfer else null,
+                                    traces = sweepTraces, openMeasurements = {
+                                        leaveInput()
+                                        measurementsParent = page
+                                        measurements?.showWorkspace()
+                                        page = Page.MEASUREMENTS
+                                    }) {
                                     scope.launch { snackbar.showSnackbar(copiedMessage) }
                                 }
                             }

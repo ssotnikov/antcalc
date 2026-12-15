@@ -3,28 +3,24 @@ package local.antenna.calculator.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.Image
+import androidx.compose.runtime.*
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onSizeChanged
+import kotlinx.coroutines.launch
+import local.antenna.calculator.measurements.MeasurementTrace
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import local.antenna.calculator.R
@@ -42,34 +38,43 @@ internal fun CalculationScreen(
     currentState: () -> CalculatorUiState,
     onLeaveInput: () -> Unit,
     onSaveToProject: (() -> Unit)? = null,
+    traces: List<MeasurementTrace> = emptyList(),
+    openMeasurements: () -> Unit = {},
     onCopied: () -> Unit,
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val appName = stringResource(R.string.app_name)
-    val presentation = remember(state, configuration, context) { presentResults(context, state) }
+    val settings = state.draft.settings
+    val sizing = settings.section == Section.SIZING
+    var useEstimate by rememberSaveable(settings.antennaType, sizing) { mutableStateOf(false) }
+    val estimated = !sizing && useEstimate
+    val displayed = if (estimated) state.estimatedPreview() else state
+    val presentation = remember(displayed, configuration, context) { presentResults(context, displayed) }
     fun copyResult() {
         onLeaveInput()
         // Re-check the live state even if a click arrives before the next rendered frame.
-        val text = presentResults(context, currentState()).copyText ?: return
+        val live = currentState()
+        val report = presentResults(context, if (estimated) live.estimatedPreview() else live).copyText ?: return
+        val text = if (estimated) context.getString(R.string.mc_estimate_note) + "\n" + report else report
         (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
             .setPrimaryClip(ClipData.newPlainText(appName, text))
         onCopied()
     }
-    val settings = state.draft.settings
     val scroll = rememberPageScrollState()
+    val scope = rememberCoroutineScope()
+    var offset by remember { mutableIntStateOf(0) }
+    var viewport by remember { mutableIntStateOf(0) }
+    var extent by remember { mutableIntStateOf(0) }
     BoxWithConstraints(Modifier.widthIn(max = 1100.dp).fillMaxSize()) {
         val wide = maxWidth >= 840.dp
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(20.dp).testTag("calculator-scroll"), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        Column(Modifier.fillMaxSize().onSizeChanged { viewport = it.height }.verticalScroll(scroll)
+            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 78.dp).testTag("calculator-scroll"),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
             StorageNotice(state, onEvent)
-            if (settings.section == Section.SIZING) {
-                Image(
-                    painterResource(R.drawable.sizing_antennas),
-                    contentDescription = stringResource(R.string.sizing_antennas_description),
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(MaterialTheme.shapes.large),
-                )
+            val inputs: @Composable ColumnScope.() -> Unit = {
+                CalculatorInputs(state, onEvent, estimated, { onLeaveInput(); useEstimate = it }, traces, openMeasurements)
             }
-            val inputs: @Composable ColumnScope.() -> Unit = { CalculatorInputs(state, onEvent) }
             val results: @Composable ColumnScope.() -> Unit = {
                 if (presentation.groups.isEmpty()) {
                     if (settings.section == Section.TRIMMING) {
@@ -81,25 +86,38 @@ internal fun CalculationScreen(
                         )
                         HelpText(R.string.trimming_pending_fields)
                         required.filter { (key, _) ->
-                            val field = if (key == FieldKey.ACTUAL_LENGTH) state.trimming.actualLength else state.draft[key]
+                            val field = if (key == FieldKey.ACTUAL_LENGTH) displayed.trimming.actualLength else displayed.draft[key]
                             field.state(key).validValue() == null
                         }
                             .forEach { (_, label) -> Text(stringResource(label), style = MaterialTheme.typography.bodyMedium) }
                     } else HelpText(R.string.result_pending)
                 }
-                presentation.groups.forEach { group ->
-                    ResultPanel(group)
-                    if (settings.section == Section.SIZING && group.title == R.string.physical_sizes) {
-                        state.sizing.result?.let { sizing ->
-                            DipoleNecPanel(sizing.dipoleTotalMeters, sizing.input.frequency.hertz, onLeaveInput)
-                        }
+                val main = presentation.groups.firstOrNull { it.title == R.string.physical_sizes || it.title == R.string.trimming }
+                if (main != null) {
+                    Column(Modifier.fillMaxWidth().onGloballyPositioned {
+                        extent = it.size.height
+                    }) {
+                        MainResult(displayed, main, onEvent, onLeaveInput, estimated)
                     }
+                }
+                if (sizing && main != null) {
+                    LengthCurve(state, onEvent)
+                    state.sizing.result?.let { sizingResult ->
+                        DipoleNecPanel(sizingResult.dipoleTotalMeters, sizingResult.input.frequency.hertz, onLeaveInput)
+                    }
+                }
+                if (!sizing) TuningSteps(state, onEvent, estimated) {
+                    onLeaveInput()
+                    scope.launch { scroll.animateScrollTo(0) }
+                }
+                presentation.groups.filterNot { it == main }.forEach { group ->
+                    ScalingDetails(group.title) { ResultPanel(group) }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     if (onSaveToProject != null) {
                         Button(
                             onClick = onSaveToProject,
-                            enabled = state.editingEnabled && presentation.copyText != null,
+                            enabled = !estimated && state.editingEnabled && presentation.copyText != null,
                             modifier = Modifier.fillMaxWidth().testTag("copy-to-project"),
                         ) { Text(stringResource(R.string.project_transfer_title)) }
                     }
@@ -117,7 +135,21 @@ internal fun CalculationScreen(
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), content = inputs)
-                Column(verticalArrangement = Arrangement.spacedBy(20.dp), content = results)
+                Column(Modifier.onGloballyPositioned { offset = it.positionInParent().y.toInt() },
+                    verticalArrangement = Arrangement.spacedBy(14.dp), content = results)
+            }
+        }
+        val compact by remember { derivedStateOf {
+            viewport > 0 && extent > 0 && (offset > scroll.value + viewport - 64 || offset + extent < scroll.value)
+        } }
+        if (!wide && compact && presentation.copyText != null && presentation.groups.firstOrNull()?.warning == null) {
+            val main = presentation.groups.first()
+            val summary = main.rows.take(if (sizing) 2 else 1).joinToString(" · ") {
+                context.getString(it.label) + " " + it.value
+            }
+            FilledTonalButton(onClick = { onLeaveInput(); scope.launch { scroll.animateScrollTo(offset) } },
+                modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth().padding(6.dp)) {
+                Text(summary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             }
         }
     }
@@ -133,17 +165,10 @@ private fun ResultPanel(group: ResultGroup) {
         modifier = Modifier.fillMaxWidth()) {
         SelectionContainer {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(stringResource(group.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 group.warning?.let {
                     Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 }
                 group.rows.forEachIndexed { index, row ->
-                    if (group.diagrams && row.label == R.string.radiator_length) {
-                        DisableSelection { AntennaDiagram(dipole = false) }
-                    }
-                    if (group.diagrams && row.label == R.string.dipole_total) {
-                        DisableSelection { AntennaDiagram(dipole = true) }
-                    }
                     Column(Modifier.fillMaxWidth().testTag(row.tag).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(row.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(row.value, style = if (index == 0) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
@@ -158,16 +183,6 @@ private fun ResultPanel(group: ResultGroup) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (group.title == R.string.physical_sizes) {
-                    var modelOpen by rememberSaveable { mutableStateOf(false) }
-                    DisableSelection {
-                        PanelButton(modelOpen, onClick = { modelOpen = !modelOpen }) {
-                            Text(stringResource(R.string.model_limits))
-                        }
-                    }
-                    if (modelOpen) HelpText(R.string.model_dipole_example)
-                }
-                group.tuningDirection?.let { DisableSelection { TuningDiagram(it) } }
             }
         }
     }

@@ -22,7 +22,10 @@ object PreferencesStateCodec {
                 state.values[key]?.let { this[valueKey] = it } ?: remove(valueKey)
                 val unitKey = stringPreferencesKey("unit.${key.name}")
                 val unit = state.units.getValue(key)
-                if (key == FieldKey.OTHER_ANTENNA_LENGTH && state.values[key] == null && unit == LengthUnit.MILLIMETERS.name)
+                if (state.values[key] == null && (
+                    key == FieldKey.OTHER_ANTENNA_LENGTH && unit == LengthUnit.MILLIMETERS.name ||
+                    key == FieldKey.OTHER_RESONANCE && unit == local.antenna.calculator.core.units.FrequencyUnit.MEGAHERTZ.name
+                ))
                     remove(unitKey)
                 else this[unitKey] = unit
             }
@@ -52,12 +55,13 @@ object PreferencesStateCodec {
             fun string(key: String) = requireNotNull(preferences[stringPreferencesKey(key)])
             val values = FieldKey.entries.mapNotNull { key ->
                 val value = preferences[longPreferencesKey("value.${key.name}")]
-                require(value != null || key.isLength)
+                require(value != null || key.isLength || key == FieldKey.MEASURED || key == FieldKey.OTHER_RESONANCE)
                 value?.let { key to it }
             }.toMap()
             val units = FieldKey.entries.associateWith { key ->
                 val unit = preferences[stringPreferencesKey("unit.${key.name}")]
                 if (key == FieldKey.OTHER_ANTENNA_LENGTH && key !in values) unit ?: LengthUnit.MILLIMETERS.name
+                else if (key == FieldKey.OTHER_RESONANCE && key !in values) unit ?: local.antenna.calculator.core.units.FrequencyUnit.MEGAHERTZ.name
                 else requireNotNull(unit)
             }
             val settings = CalculatorSettings(
@@ -74,7 +78,7 @@ object PreferencesStateCodec {
             val draft = state.toDraft()
             for (key in FieldKey.entries) {
                 if (key == FieldKey.FACTOR) require(units[key] == "FACTOR")
-                require(draft[key].state(key) is FieldState.Valid || key.isLength && key !in values)
+                require(draft[key].state(key) is FieldState.Valid || (key.isLength || key == FieldKey.MEASURED || key == FieldKey.OTHER_RESONANCE) && key !in values)
             }
             return state
         } catch (error: UnsupportedSchemaException) {

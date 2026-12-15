@@ -24,15 +24,19 @@ object DraftCodec {
         addAll(listOf(s.section.name, s.theme.name, "false", s.antennaType.name,
             s.sizingLengthUnit.name, s.trimmingLengthUnit.name, "95", "95", s.language.name))
         val other = draft[FieldKey.OTHER_ANTENNA_LENGTH]
-        if (other != NumericDraft("", LengthUnit.MILLIMETERS.name)) {
+        val resonance = draft[FieldKey.OTHER_RESONANCE]
+        val extra = resonance != NumericDraft("", FrequencyUnit.MEGAHERTZ.name)
+        if (extra || other != NumericDraft("", LengthUnit.MILLIMETERS.name)) {
             addAll(listOf(other.text.boundedNumericText(), other.unit, other.validationUnit, other.checked.toString(), "false"))
         }
+        if (extra) addAll(listOf(resonance.text.boundedNumericText(), resonance.unit,
+            resonance.validationUnit, resonance.checked.toString(), "false"))
     }
 
     fun decode(values: ArrayList<String>?): CalculatorDraft? {
         if (values == null) return null
         return try {
-            require(values.size in setOf(fieldsV1.size * 5 + 8, fieldsV1.size * 5 + 9, fieldsV1.size * 5 + 14))
+            require(values.size in setOf(fieldsV1.size * 5 + 8, fieldsV1.size * 5 + 9, fieldsV1.size * 5 + 14, fieldsV1.size * 5 + 19))
             var index = 0
             fun next() = values[index++]
             val fields = fieldsV1.associateWith { name ->
@@ -60,7 +64,19 @@ object DraftCodec {
                 LengthUnit.valueOf(field.validationUnit)
                 field
             } else NumericDraft("", LengthUnit.MILLIMETERS.name)
-            CalculatorDraft(FieldKey.entries.associateWith { if (it == FieldKey.OTHER_ANTENNA_LENGTH) other else fields.getValue(it.name) },
+            val resonance = if (index < values.size) {
+                val field = NumericDraft(next().boundedNumericText(), next(), next(), next().toBooleanStrict(), next().toBooleanStrict())
+                FrequencyUnit.valueOf(field.unit)
+                FrequencyUnit.valueOf(field.validationUnit)
+                field
+            } else NumericDraft("", FrequencyUnit.MEGAHERTZ.name)
+            CalculatorDraft(FieldKey.entries.associateWith {
+                when (it) {
+                    FieldKey.OTHER_ANTENNA_LENGTH -> other
+                    FieldKey.OTHER_RESONANCE -> resonance
+                    else -> fields.getValue(it.name)
+                }
+            },
                 CalculatorSettings(section, theme, antenna, sizingUnit, trimmingUnit, language))
         } catch (_: IllegalArgumentException) {
             null

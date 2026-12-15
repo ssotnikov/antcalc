@@ -30,61 +30,79 @@ import local.antenna.calculator.core.units.*
 import local.antenna.calculator.state.*
 
 @Composable
-fun CalculatorInputs(state: CalculatorUiState, onEvent: (CalculatorEvent) -> Unit) {
+internal fun CalculatorInputs(
+    state: CalculatorUiState, onEvent: (CalculatorEvent) -> Unit, estimated: Boolean,
+    chooseSource: (Boolean) -> Unit, traces: List<local.antenna.calculator.measurements.MeasurementTrace>,
+    openMeasurements: () -> Unit,
+) {
     val draft = state.draft
     val settings = draft.settings
     val sizing = settings.section == Section.SIZING
     val context = LocalContext.current
-    Text(stringResource(R.string.input_data), style = MaterialTheme.typography.titleMedium)
     if (sizing) {
         NumericInput(FieldKey.SIZING_FREQUENCY, R.string.frequency, state, onEvent)
+        val unit = FrequencyUnit.valueOf(draft[FieldKey.SIZING_FREQUENCY].unit)
+        val hz = draft[FieldKey.SIZING_FREQUENCY].frequency().validValue()?.hertz
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf(3500000L, 7000000L, 14000000L, 28000000L, 145000000L, 430000000L).forEach { value ->
+                val text = Frequency.ofHertz(value).inUnit(unit).inputText()
+                FilterChip(hz == value, { onEvent(CalculatorEvent.Edit(FieldKey.SIZING_FREQUENCY, text)) },
+                    label = { Text(localizedNumber(context, text)) })
+            }
+        }
         NumericInput(FieldKey.FACTOR, R.string.factor, state, onEvent)
         val factor = draft[FieldKey.FACTOR].factor().validValue()
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ShorteningFactor.PRESETS.forEach { preset ->
                 val value = java.math.BigDecimal.valueOf(preset.tenThousandths.toLong(), 4).inputText()
                 val number = localizedNumber(context, coefficientText(preset.tenThousandths / 100))
-                val correction = 100 - preset.tenThousandths / 100
                 FilterChip(selected = factor == preset, onClick = { onEvent(CalculatorEvent.Edit(FieldKey.FACTOR, value)) },
-                    label = { Text(if (correction == 0) stringResource(R.string.factor_ideal_preset, number)
-                        else stringResource(R.string.factor_correction_preset, number, correction)) },
-                    modifier = Modifier.testTag("factor-${preset.tenThousandths}"))
+                    label = { Text(number) }, modifier = Modifier.testTag("factor-${preset.tenThousandths}"))
             }
         }
-        if (factor != null && factor !in ShorteningFactor.PRESETS) Text(stringResource(R.string.custom_factor), style = MaterialTheme.typography.labelLarge)
-        HelpText(R.string.factor_note)
-        HelpText(R.string.model_dipole_factor)
+        if (factor != null) {
+            if (factor.tenThousandths >= 8000) Slider(factor.tenThousandths.toFloat(), {
+                onEvent(CalculatorEvent.Edit(FieldKey.FACTOR, java.math.BigDecimal.valueOf(it.toLong(), 4).inputText()))
+            }, valueRange = 8000f..10000f, modifier = Modifier.semantics { contentDescription = context.getString(R.string.factor) })
+            Text(stringResource(R.string.mc_short) + " · " + matchingNumber(context, (10000 - factor.tenThousandths) / 100.0, 2) + " %",
+                style = MaterialTheme.typography.bodyMedium)
+        }
+        ScalingDetails(R.string.mc_factor) {
+            HelpText(R.string.factor_note)
+            HelpText(R.string.model_dipole_factor)
+        }
         if (factor != null && factor.tenThousandths < 9000) HelpText(R.string.factor_low_note)
     } else {
-        ChoicePicker(stringResource(R.string.antenna_type), AntennaType.straightConductors, settings.antennaType,
-            { stringResource(if (it == AntennaType.MONOPOLE) R.string.monopole else R.string.dipole) },
-            { onEvent(CalculatorEvent.Settings(settings.copy(antennaType = it))) }, "antenna")
-        AntennaDiagram(dipole = settings.antennaType == AntennaType.SYMMETRIC_DIPOLE)
-        val lengthLabel = when {
-            state.suggestedTrimmingLength != null && settings.antennaType == AntennaType.MONOPOLE -> R.string.estimated_monopole_input
-            state.suggestedTrimmingLength != null -> R.string.estimated_dipole_input
-            settings.antennaType == AntennaType.MONOPOLE -> R.string.actual_length
-            else -> R.string.dipole_actual_length
+        val dipole = settings.antennaType == AntennaType.SYMMETRIC_DIPOLE
+        val types = listOf(AntennaType.MONOPOLE, AntennaType.SYMMETRIC_DIPOLE)
+        ToolTabs(listOf(stringResource(R.string.mc_whip), stringResource(R.string.mc_dipole)),
+            if (dipole) 1 else 0, modifierForTab = { Modifier.testTag("antenna-${types[it]}") }) {
+            onEvent(CalculatorEvent.Settings(settings.copy(antennaType = types[it])))
         }
-        NumericInput(FieldKey.ACTUAL_LENGTH, lengthLabel, state, onEvent)
-        val estimate = state.sizing.result
-        if (estimate != null) {
-            val length = if (settings.antennaType == AntennaType.MONOPOLE) estimate.monopoleMeters else estimate.dipoleTotalMeters
+        ToolTabs(listOf(stringResource(R.string.mc_measured), stringResource(R.string.mc_estimate)),
+            if (estimated) 1 else 0, modifierForTab = { Modifier.testTag("length-source-$it") }) { chooseSource(it == 1) }
+        val label = if (dipole) R.string.dipole_actual_length else R.string.actual_length
+        if (estimated) {
+            val length = state.transferableSizingLength()
             val unit = LengthUnit.valueOf(draft[FieldKey.ACTUAL_LENGTH].unit)
-            val formatted = formatLength(context, length, unit)
-            val frequency = context.frequencyWithUnit(estimate.input.frequency.hertz,
-                FrequencyUnit.valueOf(draft[FieldKey.TARGET].unit))
-            Text(stringResource(R.string.trimming_initial_estimate, formatted, frequency), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(if (dipole) R.string.dipole_total else R.string.mc_whip) + " · " + (length?.let { formatLength(context, it.nanometers / 1e9, unit) } ?: "—"))
+            HelpText(R.string.mc_estimate_note)
+        } else NumericInput(FieldKey.ACTUAL_LENGTH, label, state, onEvent)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth >= 332.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.1f) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.weight(1f)) { NumericInput(FieldKey.MEASURED, R.string.mc_res, state, onEvent) }
+                    Box(Modifier.weight(1f)) { NumericInput(FieldKey.TARGET, R.string.mc_target, state, onEvent) }
+                }
+            } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                NumericInput(FieldKey.MEASURED, R.string.measured_frequency, state, onEvent)
+                NumericInput(FieldKey.TARGET, R.string.target_frequency, state, onEvent)
+            }
         }
-        NumericInput(FieldKey.MEASURED, R.string.measured_frequency, state, onEvent)
-        HelpText(R.string.resonance_note)
-        NumericInput(FieldKey.TARGET, R.string.target_frequency, state, onEvent)
-        if (state.trimming.actualLength.text.isEmpty()) HelpText(R.string.measured_length_required)
+        VnaFrequencyPicker(traces, state, onEvent, openMeasurements)
+        ScalingDetails(R.string.mc_measured_hint) { HelpText(R.string.resonance_note); HelpText(R.string.mc_shared) }
+        FrequencyShift(state)
     }
-    ChoicePicker(stringResource(R.string.result_units), LengthUnit.entries,
-        if (sizing) settings.sizingLengthUnit else settings.trimmingLengthUnit, { stringResource(it.labelResource()) },
-        { onEvent(CalculatorEvent.Settings(if (sizing) settings.copy(sizingLengthUnit = it) else settings.copy(trimmingLengthUnit = it))) }, "output-unit")
 }
 
 @Composable
@@ -113,7 +131,27 @@ private fun NumericInput(key: FieldKey, label: Int, state: CalculatorUiState, on
             })
         }
     }
-    AppTextField(value = field.text, onValueChange = { if (it.acceptsDecimalEdit()) onEvent(CalculatorEvent.Edit(key, it)) },
+    var menu by androidx.compose.runtime.saveable.rememberSaveable(key) { mutableStateOf(false) }
+    AppTextField(value = field.text,
+        trailingIcon = if (key == FieldKey.FACTOR) null else ({
+            val units = if (key.isLength) LengthUnit.entries.map { it.name to it.labelResource() }
+                else FrequencyUnit.entries.map { it.name to it.labelResource() }
+            Box {
+                TextButton(onClick = { menu = true }, modifier = Modifier.testTag("unit-${key.name}"),
+                    contentPadding = PaddingValues(horizontal = 5.dp)) {
+                    Text(stringResource(units.first { it.first == field.unit }.second) + " ▾")
+                }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    units.forEach { (name, resource) ->
+                        DropdownMenuItem(text = { Text(stringResource(resource)) },
+                            modifier = Modifier.testTag("unit-${key.name}-$name"), onClick = {
+                                menu = false
+                                onEvent(CalculatorEvent.ChangeUnit(key, name))
+                            })
+                    }
+                }
+            }
+        }), onValueChange = { if (it.acceptsDecimalEdit()) onEvent(CalculatorEvent.Edit(key, it)) },
         visualTransformation = lengthTransformation ?: frequencyTransformation,
         modifier = frequencyModifier.fillMaxWidth().testTag("field-${key.name}").semantics {
             if (errorMessage != null) error(errorMessage)
@@ -127,15 +165,7 @@ private fun NumericInput(key: FieldKey, label: Int, state: CalculatorUiState, on
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
     )
-    if (key != FieldKey.FACTOR) {
-        if (key == FieldKey.ACTUAL_LENGTH) {
-            ChoicePicker(stringResource(R.string.length_units), LengthUnit.entries, LengthUnit.valueOf(field.unit),
-                { stringResource(it.labelResource()) }, { onEvent(CalculatorEvent.ChangeUnit(key, it.name)) }, "unit-${key.name}")
-        } else {
-            ChoicePicker(stringResource(R.string.frequency_units), FrequencyUnit.entries, FrequencyUnit.valueOf(field.unit),
-                { stringResource(it.labelResource()) }, { onEvent(CalculatorEvent.ChangeUnit(key, it.name)) }, "unit-${key.name}")
-        }
-    }
+
 }
 
 fun inputErrorResource(key: FieldKey, field: NumericDraft): Int? {
