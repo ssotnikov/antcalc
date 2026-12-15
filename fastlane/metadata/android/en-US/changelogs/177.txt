@@ -1,0 +1,1 @@
+Explore antenna length versus frequency and open tuning directly from the sizing diagram. Keep separate monopole and dipole measurements, select a frequency from an S1P trace and compare lengths before and after tuning. The RC schematic now follows the app theme.
