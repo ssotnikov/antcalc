@@ -18,8 +18,8 @@
     <string name="lab_amp">mA</string>
     <string name="lab_mw">mW</string>
     <string name="lab_mj">mJ</string>
-    <string name="lab_threshold">To 99% charge</string>
-    <string name="lab_residual">To 1% remaining</string>
+    <string name="lab_threshold" formatted="false">Time to 99%</string>
+    <string name="lab_residual" formatted="false">Time to 1%</string>
     <string name="lab_mount">Vehicle antenna</string>
     <string name="lab_compare">Compare mounting positions and signal loss</string>
     <string name="lab_ranking">Measured %1$d of %2$d mounts</string>

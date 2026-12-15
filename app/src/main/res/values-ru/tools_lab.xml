@@ -18,8 +18,8 @@
     <string name="lab_amp">мА</string>
     <string name="lab_mw">мВт</string>
     <string name="lab_mj">мДж</string>
-    <string name="lab_threshold">До 99% заряда</string>
-    <string name="lab_residual">До 1% остатка</string>
+    <string name="lab_threshold" formatted="false">До 99% заряда</string>
+    <string name="lab_residual" formatted="false">До 1% остатка</string>
     <string name="lab_mount">Антенна на автомобиле</string>
     <string name="lab_compare">Сравнение мест установки и потерь сигнала</string>
     <string name="lab_ranking">Измерено %1$d из %2$d вариантов</string>
