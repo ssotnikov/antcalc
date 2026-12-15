@@ -43,6 +43,7 @@ internal fun CalculationScreen(
     onCopied: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val configuration = LocalConfiguration.current
     val appName = stringResource(R.string.app_name)
     val settings = state.draft.settings
@@ -56,7 +57,7 @@ internal fun CalculationScreen(
         // Re-check the live state even if a click arrives before the next rendered frame.
         val live = currentState()
         val report = presentResults(context, if (estimated) live.estimatedPreview() else live).copyText ?: return
-        val text = if (estimated) context.getString(R.string.mc_estimate_note) + "\n" + report else report
+        val text = if (estimated) resources.getString(R.string.mc_estimate_note) + "\n" + report else report
         (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
             .setPrimaryClip(ClipData.newPlainText(appName, text))
         onCopied()
@@ -145,7 +146,7 @@ internal fun CalculationScreen(
         if (!wide && compact && presentation.copyText != null && presentation.groups.firstOrNull()?.warning == null) {
             val main = presentation.groups.first()
             val summary = main.rows.take(if (sizing) 2 else 1).joinToString(" · ") {
-                context.getString(it.label) + " " + it.value
+                resources.getString(it.label) + " " + it.value
             }
             FilledTonalButton(onClick = { onLeaveInput(); scope.launch { scroll.animateScrollTo(offset) } },
                 modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth().padding(6.dp)) {

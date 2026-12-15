@@ -39,6 +39,7 @@ internal fun CalculatorInputs(
     val settings = draft.settings
     val sizing = settings.section == Section.SIZING
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     if (sizing) {
         NumericInput(FieldKey.SIZING_FREQUENCY, R.string.frequency, state, onEvent)
         val unit = FrequencyUnit.valueOf(draft[FieldKey.SIZING_FREQUENCY].unit)
@@ -63,7 +64,7 @@ internal fun CalculatorInputs(
         if (factor != null) {
             if (factor.tenThousandths >= 8000) Slider(factor.tenThousandths.toFloat(), {
                 onEvent(CalculatorEvent.Edit(FieldKey.FACTOR, java.math.BigDecimal.valueOf(it.toLong(), 4).inputText()))
-            }, valueRange = 8000f..10000f, modifier = Modifier.semantics { contentDescription = context.getString(R.string.factor) })
+            }, valueRange = 8000f..10000f, modifier = Modifier.semantics { contentDescription = resources.getString(R.string.factor) })
             Text(stringResource(R.string.mc_short) + " · " + matchingNumber(context, (10000 - factor.tenThousandths) / 100.0, 2) + " %",
                 style = MaterialTheme.typography.bodyMedium)
         }

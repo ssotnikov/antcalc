@@ -37,6 +37,7 @@ internal fun MainResult(
     val unit = if (sizing) settings.sizingLengthUnit else settings.trimmingLengthUnit
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     var dipole by rememberSaveable { mutableStateOf(true) }
     Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -45,7 +46,7 @@ internal fun MainResult(
                 modifierForTab = { i ->
                     val choice = LengthUnit.entries[i]
                     Modifier.testTag("output-unit-$choice").semantics {
-                        contentDescription = context.getString(R.string.result_units) + ": " + context.getString(choice.labelResource())
+                        contentDescription = resources.getString(R.string.result_units) + ": " + resources.getString(choice.labelResource())
                     }
                 }) {
                 val next = LengthUnit.entries[it]
