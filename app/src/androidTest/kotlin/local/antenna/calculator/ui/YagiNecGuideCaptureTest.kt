@@ -32,6 +32,7 @@ class YagiNecGuideCaptureTest : CalculatorUiFixture() {
         edit("ys-source", "144.1")
         edit("ys-target", "50.1")
         edit("ys-diameter", "10")
+        compose.onNodeWithTag("ys-fields").performScrollTo().performClick()
         edit("ys-length-2", "900")
         click("ys-element-diameters-2")
         edit("ys-target-d-2", "12")

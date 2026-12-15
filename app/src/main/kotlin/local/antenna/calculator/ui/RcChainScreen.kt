@@ -5,6 +5,9 @@ package local.antenna.calculator.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.graphics.PathEffect
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -48,7 +51,7 @@ private enum class RcUnit(val label: Int, val exponent: Int) {
 private val resistanceUnits = listOf(RcUnit.OHM, RcUnit.KOHM, RcUnit.MOHM, RcUnit.GOHM)
 private val capacitanceUnits = listOf(RcUnit.FARAD, RcUnit.MFARAD, RcUnit.UFARAD, RcUnit.NFARAD)
 private val voltageUnits = listOf(RcUnit.VOLT, RcUnit.MVOLT)
-private val rcSamples = listOf(1, 3, 5)
+private val rcSamples = (1..5).toList()
 private val rcNumber = Regex("""(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d{1,3})?""")
 
 private fun rcValue(text: String, unit: RcUnit? = null): Double? {
@@ -100,10 +103,28 @@ internal fun RcChainScreen() {
     val timeUnitLabel = stringResource(timeUnit.label)
     val resistanceError = R.string.rc_bad_resistance.takeIf { r.isNotBlank() && (resistance == null || resistance <= 0) }
     val capacitanceError = R.string.rc_bad_capacitance.takeIf { c.isNotBlank() && (capacitance == null || capacitance <= 0) }
+    var running by remember { mutableStateOf(false) }
     val pickTime: (Double) -> Unit = { time ->
         pickedTime = time
         timeUnit = RcTimeUnit.forSeconds(time)
         t = formatRc(time * timeUnit.factor, locale)
+    }
+    LaunchedEffect(running, circuit, mode, reverse) {
+        if (!running || circuit == null || reverse) return@LaunchedEffect
+        val start = (selectedTime ?: 0.0).takeIf { it < circuit.defaultDuration } ?: 0.0
+        val clock = android.os.SystemClock.elapsedRealtime()
+        while (running) {
+            val elapsed = android.os.SystemClock.elapsedRealtime() - clock
+            val time = (start + circuit.tau * (elapsed / 2000.0)).coerceAtMost(circuit.defaultDuration)
+            pickTime(time)
+            if (time >= circuit.defaultDuration) running = false else delay(40)
+        }
+    }
+    val lifecycle = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(lifecycle) {
+        val listener = android.view.ViewTreeObserver.OnWindowFocusChangeListener { if (!it) running = false }
+        lifecycle.viewTreeObserver.addOnWindowFocusChangeListener(listener)
+        onDispose { lifecycle.viewTreeObserver.removeOnWindowFocusChangeListener(listener) }
     }
     val voltageLabel = if (mode == RcMode.CHARGE) R.string.rc_supply else R.string.rc_initial
 
@@ -111,41 +132,46 @@ internal fun RcChainScreen() {
         Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberPageScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        Text(stringResource(R.string.lab_dc), style = MaterialTheme.typography.bodyMedium)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             RcMode.entries.forEachIndexed { index, candidate ->
                 SegmentedButton(
                     selected = mode == candidate,
-                    onClick = { mode = candidate },
+                    onClick = { running = false; mode = candidate },
                     shape = SegmentedButtonDefaults.itemShape(index, RcMode.entries.size),
                     icon = {},
                 ) { Text(stringResource(if (candidate == RcMode.CHARGE) R.string.rc_charge else R.string.rc_discharge)) }
             }
         }
 
+        RcSchematic(mode == RcMode.CHARGE, r + " " + stringResource(rUnit.label),
+            c + " " + stringResource(cUnit.label), u + " " + stringResource(uUnit.label),
+            selectedVoltage?.let { rcQuantity(it, volts, locale) } ?: "—",
+            circuit?.let { model -> selectedTime?.let { model.fraction(mode, it) } })
         if (roomy) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RcInput(r, { r = it; standardScale = false }, R.string.rc_resistance, Modifier.weight(1f), rUnit, resistanceUnits,
+                RcInput(r, { r = it; running = false; standardScale = false }, R.string.rc_resistance, Modifier.weight(1f), rUnit, resistanceUnits,
                     error = resistanceError) {
-                    rUnit = it; standardScale = false
+                    rUnit = it; running = false; standardScale = false
                 }
-                RcInput(c, { c = it; standardScale = false }, R.string.rc_capacitance, Modifier.weight(1f), cUnit, capacitanceUnits,
+                RcInput(c, { c = it; running = false; standardScale = false }, R.string.rc_capacitance, Modifier.weight(1f), cUnit, capacitanceUnits,
                     error = capacitanceError) {
-                    cUnit = it; standardScale = false
+                    cUnit = it; running = false; standardScale = false
                 }
             }
         } else {
-            RcInput(r, { r = it; standardScale = false }, R.string.rc_resistance, Modifier.fillMaxWidth(), rUnit, resistanceUnits,
+            RcInput(r, { r = it; running = false; standardScale = false }, R.string.rc_resistance, Modifier.fillMaxWidth(), rUnit, resistanceUnits,
                     error = resistanceError) {
-                rUnit = it; standardScale = false
+                rUnit = it; running = false; standardScale = false
             }
-            RcInput(c, { c = it; standardScale = false }, R.string.rc_capacitance, Modifier.fillMaxWidth(), cUnit, capacitanceUnits,
+            RcInput(c, { c = it; running = false; standardScale = false }, R.string.rc_capacitance, Modifier.fillMaxWidth(), cUnit, capacitanceUnits,
                     error = capacitanceError) {
-                cUnit = it; standardScale = false
+                cUnit = it; running = false; standardScale = false
             }
         }
-        RcInput(u, { u = it; standardScale = false }, voltageLabel, Modifier.fillMaxWidth(), uUnit, voltageUnits,
+        RcInput(u, { u = it; running = false; standardScale = false }, voltageLabel, Modifier.fillMaxWidth(), uUnit, voltageUnits,
             error = R.string.rc_bad_voltage.takeIf { u.isNotBlank() && reference == null }) {
-            uUnit = it; standardScale = false
+            uUnit = it; running = false; standardScale = false
         }
         if (circuit == null && resistance != null && resistance > 0 &&
             capacitance != null && capacitance > 0 && reference != null
@@ -153,29 +179,19 @@ internal fun RcChainScreen() {
             RcError(R.string.rc_invalid_inputs)
         }
 
-        val choice: @Composable (Modifier) -> Unit = { modifier ->
-            RcChoice(
-                stringResource(R.string.rc_find), reverse,
-                listOf(false to stringResource(R.string.rc_find_voltage), true to stringResource(R.string.rc_find_time)),
-                { reverse = it; standardScale = false }, modifier,
-            )
+        ToolTabs(listOf(stringResource(R.string.lab_volts), stringResource(R.string.lab_time)), if (reverse) 1 else 0) {
+            running = false
+            reverse = it == 1
+            standardScale = false
         }
         val point: @Composable (Modifier) -> Unit = { modifier ->
-            if (reverse) RcInput(target, { target = it; standardScale = false }, R.string.rc_target, modifier, tag = "rc-target")
+            if (reverse) RcInput(target, { target = it; running = false; standardScale = false }, R.string.rc_target, modifier, tag = "rc-target")
             else RcInput(
-                t, { t = it; pickedTime = null; standardScale = false }, R.string.rc_time, modifier,
+                t, { t = it; pickedTime = null; running = false; standardScale = false }, R.string.rc_time, modifier,
                 tag = "rc-time", labelOverride = stringResource(R.string.rc_time_unit, timeUnitLabel),
             )
         }
-        if (roomy) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-                choice(Modifier.weight(1.35f))
-                point(Modifier.weight(1f))
-            }
-        } else {
-            choice(Modifier.fillMaxWidth())
-            point(Modifier.fillMaxWidth())
-        }
+        point(Modifier.fillMaxWidth())
         val queryError = when {
             inverse is RcTargetTime.Asymptotic -> R.string.rc_asymptotic
             inverse is RcTargetTime.OutsideRange -> R.string.rc_outside
@@ -203,6 +219,13 @@ internal fun RcChainScreen() {
                 Text(answer, Modifier.testTag("rc-answer"), style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.primary)
                 if (circuit != null) {
+                    if (selectedTime != null && circuit.referenceVolts > 0) {
+                        circuit.fraction(mode, selectedTime)?.let { fraction ->
+                            val title = stringResource(if (mode == RcMode.CHARGE) R.string.lab_supply else R.string.lab_remaining)
+                            Text("$title · " + formatRc(fraction * 100, locale) + "%")
+                            LinearProgressIndicator(progress = { fraction.toFloat() }, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
                     Text(stringResource(R.string.rc_time_constant, rcTimeQuantity(circuit.tau, locale)),
                         style = MaterialTheme.typography.bodyMedium)
                 }
@@ -225,29 +248,58 @@ internal fun RcChainScreen() {
                     }
                 }
             }
+            ToolPanel { large ->
             RcPlot(
                 circuit, mode, extent, mark, axisUnit.factor, axisLabel, volts, locale, readout,
-                if (reverse) null else pickTime,
+                if (reverse) null else { seconds -> running = false; pickTime(seconds) }, large,
             )
+            }
             Text(
                 stringResource(R.string.rc_graph_range, rcTimeQuantity(extent, locale)),
                 Modifier.testTag("rc-range"), style = MaterialTheme.typography.labelMedium,
             )
             if (readout != null) Text(readout, style = MaterialTheme.typography.bodySmall)
             if (!reverse) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FilledTonalButton({ running = !running }) {
+                        Text(stringResource(if (running) R.string.lab_pause else R.string.lab_play))
+                    }
+                    TextButton({ running = false; pickTime(0.0) }) { Text(stringResource(R.string.lab_reset)) }
+                    Text(stringResource(R.string.lab_speed), style = MaterialTheme.typography.labelSmall)
+                }
                 val timeLabel = stringResource(R.string.rc_pick_time)
                 Slider(
                     value = ((selectedTime ?: 0.0) / extent).toFloat().coerceIn(0f, 1f),
-                    onValueChange = { pickTime(extent * it) },
+                    onValueChange = { running = false; pickTime(extent * it) },
                     modifier = Modifier.fillMaxWidth().testTag("rc-slider").semantics { contentDescription = timeLabel },
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     rcSamples.forEach { factor ->
-                        TextButton(onClick = { pickTime(factor * circuit.tau) }, modifier = Modifier.weight(1f).testTag("rc-sample-$factor")) {
+                        TextButton(onClick = { running = false; pickTime(factor * circuit.tau) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.weight(1f).testTag("rc-sample-$factor")) {
                             Text("${factor}τ")
                         }
                     }
                 }
+            }
+        }
+        if (circuit != null && selectedTime != null && selectedVoltage != null && resistance != null && capacitance != null) {
+            var extra by rememberSaveable { mutableStateOf(false) }
+            TextButton({ extra = !extra }) { Text(stringResource(R.string.lab_extra) + if (extra) "  ⌃" else "  ⌄") }
+            if (extra) {
+                val ur = circuit.referenceVolts * kotlin.math.exp(-selectedTime / circuit.tau)
+                val current = ur / resistance
+                listOf(
+                    R.string.lab_current to (1000 * (circuit.referenceVolts / resistance) to R.string.lab_amp),
+                    R.string.lab_now to (1000 * current to R.string.lab_amp),
+                    R.string.lab_power to (1000 * (ur * current) to R.string.lab_mw),
+                    R.string.lab_energy to (500 * (capacitance * selectedVoltage * selectedVoltage) to R.string.lab_mj),
+                ).forEach { (label, quantity) ->
+                    val (number, unit) = quantity
+                    Text(stringResource(label) + " · " + if (number.isFinite()) rcQuantity(number, stringResource(unit), locale) else "—")
+                }
+                Text("Uᵣ · " + rcQuantity(ur, volts, locale))
+                if (circuit.referenceVolts > 0) Text(stringResource(if (mode == RcMode.CHARGE)
+                    R.string.lab_threshold else R.string.lab_residual) + " · " + rcTimeQuantity(circuit.tau * kotlin.math.ln(100.0), locale))
             }
         }
         TextButton(onClick = { showTable = !showTable }, enabled = circuit != null) {
@@ -295,12 +347,10 @@ private fun RcInput(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 isError = error != null,
                 label = null,
+                trailingIcon = if (unit == null) null else {{ RcUnitChoice(unit, units, fieldLabel, selectUnit) }},
                 modifier = Modifier.weight(1f).then(if (tag == null) Modifier else Modifier.testTag(tag))
                     .semantics { contentDescription = fieldLabel },
             )
-            if (unit != null) {
-                RcUnitChoice(unit, units, fieldLabel, selectUnit)
-            }
         }
         if (error != null) RcError(error)
     }
@@ -316,7 +366,7 @@ private fun RcUnitChoice(unit: RcUnit, units: List<RcUnit>, fieldLabel: String, 
             modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 56.dp)
                 .semantics { contentDescription = description },
             shape = OutlinedTextFieldDefaults.shape,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            border = null,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             contentPadding = PaddingValues(horizontal = 10.dp),
         ) {
@@ -326,27 +376,6 @@ private fun RcUnitChoice(unit: RcUnit, units: List<RcUnit>, fieldLabel: String, 
         DropdownMenu(expanded, { expanded = false }) {
             units.forEach { option ->
                 DropdownMenuItem(text = { Text(stringResource(option.label)) }, onClick = { select(option); expanded = false })
-            }
-        }
-    }
-}
-
-@Composable
-private fun <T> RcChoice(
-    label: String, value: T, options: List<Pair<T, String>>, select: (T) -> Unit, modifier: Modifier,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded, { expanded = it }, modifier) {
-        OutlinedTextField(
-            options.first { it.first == value }.second, {}, readOnly = true, maxLines = 2,
-            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                .semantics { contentDescription = label },
-            label = { Text(label) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
-        )
-        ExposedDropdownMenu(expanded, { expanded = false }) {
-            options.forEach { (key, title) ->
-                DropdownMenuItem(text = { Text(title) }, onClick = { select(key); expanded = false })
             }
         }
     }
@@ -383,7 +412,7 @@ private fun rcTimeQuantity(seconds: Double, locale: Locale): String {
 private fun RcPlot(
     circuit: RcTransient, mode: RcMode, extent: Double, mark: Double?,
     timeFactor: Double, axisUnit: String, volts: String, locale: Locale,
-    readout: String?, pick: ((Double) -> Unit)?,
+    readout: String?, pick: ((Double) -> Unit)?, large: Boolean,
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val grid = MaterialTheme.colorScheme.outlineVariant
@@ -404,7 +433,14 @@ private fun RcPlot(
             }
         }
     }
-    Canvas(Modifier.fillMaxWidth().height(174.dp).semantics { contentDescription = caption }.then(touch)) {
+    val drag = if (pick == null) Modifier else Modifier.pointerInput(extent, leftInset) {
+        detectHorizontalDragGestures { change, _ ->
+            val start = leftInset + 7.dp.toPx()
+            val width = size.width - 4.dp.toPx() - start
+            if (width > 0) latestPick?.invoke(extent * ((change.position.x - start) / width).coerceIn(0f, 1f))
+        }
+    }
+    Canvas(Modifier.fillMaxWidth().height(if (large) 340.dp else 196.dp).then(drag).semantics { contentDescription = caption }.then(touch)) {
         val left = leftInset + 7.dp.toPx()
         val right = size.width - 4.dp.toPx()
         val top = 18.dp.toPx()
@@ -440,10 +476,22 @@ private fun RcPlot(
             moveTo(left, y(0.0))
             samples.forEach { lineTo(x(it / extent), y(it)) }
         }
+        val area = Path().apply {
+            addPath(path)
+            lineTo(right, bottom)
+            lineTo(left, bottom)
+            close()
+        }
+        drawPath(area, primary.copy(alpha = .09f))
+        val tx = x(circuit.tau / extent)
+        drawLine(primary.copy(alpha = .65f), Offset(tx, top), Offset(tx, bottom),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(7f, 7f)))
+        drawText(measurer.measure("τ", style), topLeft = Offset(tx + 3, top))
         drawPath(path, primary, style = Stroke(2.dp.toPx()))
         if (mark != null) {
             val point = Offset(x(mark / extent), y(mark))
             drawLine(primary, point, Offset(point.x, bottom))
+            drawLine(primary, Offset(left, point.y), point)
             drawCircle(primary, 4.dp.toPx(), point)
         }
     }
@@ -459,4 +507,36 @@ private fun rcQuantity(value: Double, unit: String, locale: Locale) = formatRc(v
 private fun formatRc(value: Double, locale: Locale): String {
     val pattern = if (value != 0.0 && (value < 0.001 || value >= 1e7)) "0.###E0" else "0.###"
     return DecimalFormat(pattern, DecimalFormatSymbols.getInstance(locale)).format(value)
+}
+
+@Composable
+private fun RcSchematic(charge: Boolean, r: String, c: String, u: String, uc: String, share: Double?) {
+    val colors = MaterialTheme.colorScheme
+    val style = MaterialTheme.typography.labelMedium.copy(color = colors.onSurface)
+    val measure = rememberTextMeasurer()
+    Card(Modifier.fillMaxWidth()) {
+        Canvas(Modifier.fillMaxWidth().height(144.dp).padding(8.dp)) {
+            fun pt(x: Int, y: Int) = Offset(size.width * x / 340, size.height * y / 128)
+            fun wire(x: Int, y: Int, a: Int, b: Int, color: androidx.compose.ui.graphics.Color = colors.secondary) =
+                drawLine(color, pt(x,y), pt(a,b), 1.8.dp.toPx())
+            fun label(x: Int, y: Int, value: String) {
+                val layout = measure.measure(value, style)
+                drawText(layout, topLeft = pt(x,y) - Offset(layout.size.width / 2f, layout.size.height / 2f))
+            }
+            wire(25,65,25,32); wire(25,32,87,32); wire(25,74,25,112)
+            wire(12,65,38,65); wire(18,74,32,74); wire(25,112,248,112)
+            wire(87,58,87,112); wire(87,if (charge) 32 else 58,118,32,colors.primary)
+            for (p in listOf(pt(87,32),pt(87,58),pt(118,32))) drawCircle(colors.secondary,3.dp.toPx(),p)
+            wire(118,32,147,32); wire(147,24,147,40); wire(147,24,210,24)
+            wire(147,40,210,40); wire(210,24,210,40); wire(210,32,248,32)
+            wire(248,32,248,66); wire(248,78,248,112)
+            for (y in listOf(66,78)) wire(228,y,268,y,colors.primary)
+            val end = if (charge) 200 else 155
+            wire(155,57,200,57,colors.tertiary)
+            for (y in listOf(52,62)) wire(end,57,if (charge) 193 else 162,y,colors.tertiary)
+            label(178,10,"R · $r"); label(56,85,u); label(292,47,c); label(297,75,uc)
+            label(219,61,"+"); label(219,84,"−"); label(12,49,"+"); label(179,75,"I")
+            if (share != null) wire(271,94,271+(52*share).toInt(),94,colors.primary)
+        }
+    }
 }

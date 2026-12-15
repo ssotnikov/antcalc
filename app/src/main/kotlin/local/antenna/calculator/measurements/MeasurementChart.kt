@@ -1,6 +1,8 @@
 package local.antenna.calculator.measurements
 
 import android.graphics.Paint
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -21,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -50,6 +53,8 @@ internal fun MeasurementChart(
     activeSlot: Int,
     bandwidth: SwrBandwidth? = null,
     frequencyWindow: ClosedFloatingPointRange<Double>? = null,
+    large: Boolean = false,
+    onThreshold: ((Double) -> Unit)? = null,
     select: (Double) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -87,7 +92,35 @@ internal fun MeasurementChart(
     val selectFrequency by rememberUpdatedState(select)
     var dragY by remember(first, last, activeSlot) { mutableStateOf<Float?>(null) }
 
-    Canvas(Modifier.fillMaxWidth().height(230.dp).testTag("sweep-chart")
+    val limit by rememberUpdatedState(bandwidth?.threshold)
+    val adjust by rememberUpdatedState(onThreshold)
+    val dragThreshold = if (onThreshold == null) Modifier else Modifier.pointerInput(bounds, large) {
+        val top = maxOf(12.dp.toPx(), axisFont.toPx())
+        val bottom = size.height - maxOf(30.dp.toPx(), axisFont.toPx() * 2.2f)
+        val pad = if (bounds.minimum == bounds.maximum) 0.10 else (bounds.maximum - bounds.minimum) * 0.05
+        val low = bounds.minimum - pad
+        val high = bounds.maximum + pad
+        if (bottom > top) awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            val threshold = limit ?: return@awaitEachGesture
+            val line = bottom - (threshold / bounds.scale - low) / (high - low) * (bottom - top)
+            if (abs(down.position.y - line) <= 16.dp.toPx()) {
+                var lastValue = threshold
+                do {
+                    val event = awaitPointerEvent()
+                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                    if (!change.pressed) break
+                    if (abs(change.position.y - down.position.y) > 3.dp.toPx()) {
+                        change.consume()
+                        val value = (low + (bottom - change.position.y) / (bottom - top) * (high - low)) * bounds.scale
+                        val next = kotlin.math.round(value.coerceIn(1.0, 1000.0) * 100) / 100
+                        if (next != lastValue) { adjust?.invoke(next); lastValue = next }
+                    }
+                } while (true)
+            }
+        }
+    }
+    Canvas(Modifier.fillMaxWidth().height(if (large) 370.dp else 230.dp).then(dragThreshold).testTag("sweep-chart")
         .semantics {
             contentDescription = label
             stateDescription = selectedFrequency
@@ -126,8 +159,9 @@ internal fun MeasurementChart(
         fun x(hz: Double) = if (last == first) (left + right) / 2 else left + ((hz - first) / (last - first)).toFloat() * (right - left)
         fun y(value: Double) = bottom - (((value / bounds.scale - low) / (high - low)).coerceIn(0.0, 1.0).toFloat()) * (bottom - top)
         bandwidth?.bands?.forEach { band ->
-            val start = x(band.lower.hertz)
-            val end = x(band.upper.hertz)
+            if (band.upper.hertz < first || band.lower.hertz > last) return@forEach
+            val start = x(band.lower.hertz.coerceAtLeast(first))
+            val end = x(band.upper.hertz.coerceAtMost(last))
             if (end > start) {
                 drawRect(colors.primary.copy(alpha = BandwidthFillAlpha), Offset(start, top), Size(end - start, bottom - top))
             }
@@ -139,7 +173,17 @@ internal fun MeasurementChart(
         }
         bandwidth?.threshold?.takeIf { it / bounds.scale in low..high }?.let {
             val thresholdY = y(it)
-            drawLine(colors.primary, Offset(left, thresholdY), Offset(right, thresholdY),
+            bandwidth.bands.forEach { band ->
+                listOf(band.lower, band.upper).filter { edge -> edge.hertz in first..last &&
+                    edge.kind.name in setOf("MEASURED", "ESTIMATED") }.forEach { edge ->
+                    val center = Offset(x(edge.hertz), thresholdY)
+                    drawCircle(colors.tertiary, 5.dp.toPx(), center)
+                    if (edge.kind.name == "ESTIMATED") drawCircle(colors.surface, 3.dp.toPx(), center)
+                }
+                if (band.minimum.hertz in first..last)
+                    drawCircle(colors.secondary, 4.dp.toPx(), Offset(x(band.minimum.hertz), y(band.minimum.swr)))
+            }
+            drawLine(colors.tertiary, Offset(left, thresholdY), Offset(right, thresholdY),
                 strokeWidth = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
         }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -200,7 +244,9 @@ internal fun MeasurementChart(
                 } else started = false
             }
             val effect = if (data.reactance) PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())) else null
-            drawPath(path, color, style = Stroke(width = 2.dp.toPx(), pathEffect = effect))
+            clipRect(left, top, right, bottom) {
+                drawPath(path, color, style = Stroke(width = 2.dp.toPx(), pathEffect = effect))
+            }
             val sweep = traces.first { it.first == data.slot }.second.sweep
             val index = sweep.nearestIndex(selectedHz)
             if (index != null) {

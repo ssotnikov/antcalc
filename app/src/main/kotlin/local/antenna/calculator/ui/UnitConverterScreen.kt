@@ -3,6 +3,15 @@ package local.antenna.calculator.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -99,11 +108,35 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
         Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(scroll).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ConverterDropdown(
-            stringResource(R.string.unit_converter_pick), stringResource(conversion.nameId),
-            Conversion.entries.map { it to stringResource(it.nameId) }, { conversion = it }, Modifier.fillMaxWidth(),
-        )
-        if (conversion == Conversion.WAVE) {
+        var choosing by rememberSaveable { mutableStateOf(false) }
+        var preferred by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+        val names = listOf(R.string.lab_wave, R.string.lab_length, R.string.lab_watts,
+            R.string.lab_gain, R.string.lab_loss, R.string.lab_signal, R.string.lab_wire)
+        val symbols = listOf("∿", "↔", "ϟ", "↗", "↘", "∿", "◎")
+        FilledTonalButton({ choosing = true }, Modifier.fillMaxWidth()) {
+            Text(symbols[conversion.ordinal] + "   " + stringResource(names[conversion.ordinal]) + "   ⌄")
+        }
+        if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false }) {
+            Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.lab_pick), style = MaterialTheme.typography.titleLarge)
+                Conversion.entries.chunked(2).forEach { pair ->
+                    Row(Modifier.padding(vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        pair.forEach { option ->
+                            OutlinedCard(onClick = { conversion = option; choosing = false }, modifier = Modifier.weight(1f)) {
+                                Column(Modifier.padding(12.dp)) {
+                                    Text(symbols[option.ordinal], color = MaterialTheme.colorScheme.primary,
+                                        style = MaterialTheme.typography.headlineSmall)
+                                    Text(stringResource(names[option.ordinal]))
+                                    Text(option.fields.take(3).joinToString(" · ") { unitLabels[it.ordinal] },
+                                        style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (conversion == Conversion.WAVE)        if (conversion == Conversion.WAVE) {
             Text(stringResource(R.string.unit_converter_direction), style = MaterialTheme.typography.bodyMedium)
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 listOf(R.string.unit_converter_forward, R.string.unit_converter_reverse).forEachIndexed { index, text ->
@@ -133,7 +166,25 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                 Modifier.weight(if (conversion == Conversion.LOSS) 0.95f else 0.65f),
             )
         }
+        val quick = when (source) {
+            MHZ -> listOf("3.5", "7", "14", "28", "145", "430")
+            WATT -> listOf("0.1", "1", "5", "10", "50", "100")
+            DBM -> listOf("-120", "-100", "-73", "-50", "0")
+            else -> emptyList()
+        }
+        if (quick.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState())) {
+            quick.forEach { sample ->
+                TextButton({ values = values.writeEntry(form, sample) }) {
+                    Text(formatUnitNumber(sample.toDouble(), locale))
+                }
+            }
+        }
         if (conversion == Conversion.SIGNAL) {
+            val presets = listOf("50", "75", "600")
+            ToolTabs(presets.map { it + " " + stringResource(R.string.lab_ohm) } + stringResource(R.string.lab_other),
+                presets.indexOf(resistanceText).let { if (it < 0) 3 else it }) {
+                resistanceText = presets.getOrNull(it).orEmpty()
+            }
             OutlinedTextField(
                 resistanceText, { resistanceText = it.boundedNumericText() },
                 modifier = Modifier.fillMaxWidth(),
@@ -153,7 +204,10 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
         if (outputs.isNotEmpty()) OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Text(stringResource(R.string.unit_converter_result), style = MaterialTheme.typography.titleMedium)
-                outputs.forEachIndexed { index, result ->
+                Text(stringResource(R.string.lab_main), style = MaterialTheme.typography.bodySmall)
+                fun identity(v: ConvertedValue) = v.unit.name + (v.label ?: 0)
+                val primary = preferred.readEntry(form) ?: outputs.firstOrNull { it.unit == DBM && conversion == Conversion.POWER }?.let(::identity)
+                outputs.sortedByDescending { identity(it) == primary }.forEachIndexed { index, result ->
                     if (index > 0) HorizontalDivider()
                     val unit = unitLabels[result.unit.ordinal]
                     val copyValue = when {
@@ -170,9 +224,10 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                         if (rounded.isFinite()) "${formatUnitNumber(rounded, locale)} $unit" else copyValue
                     } else copyValue
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f).clickable { preferred = preferred.writeEntry(form, identity(result)) }) {
                             result.label?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
-                            Text(compactValue, style = MaterialTheme.typography.bodyLarge)
+                            Text(compactValue, style = if (index == 0) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyLarge,
+                                color = if (index == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                         }
                         if (result.value.isFinite()) IconButton(onClick = {
                             context.getSystemService(ClipboardManager::class.java)?.let {
@@ -182,6 +237,9 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
                         }) {
                             Icon(painterResource(R.drawable.ic_copy_conversion), stringResource(R.string.unit_converter_copy, copyValue))
                         }
+                    }
+                    if (index == 0 && numeric != null) {
+                        ConversionDiagram(conversion, source, numeric, outputs, unitLabels.toList(), locale)
                     }
                 }
             }
@@ -339,4 +397,86 @@ private fun formatMixedLength(totalInches: Double, locale: Locale): String {
     }
     val format = DecimalFormat("0.######", DecimalFormatSymbols.getInstance(locale))
     return stringResource(R.string.unit_converter_mixed_format, format.format(feet), format.format(inches))
+}
+
+@Composable
+private fun ConversionDiagram(kind: Conversion, source: RadioUnit, input: Double,
+    outputs: List<ConvertedValue>, labels: List<String>, locale: Locale) {
+    val colors = MaterialTheme.colorScheme
+    val style = MaterialTheme.typography.labelMedium.copy(color = colors.onSurface)
+    val measure = rememberTextMeasurer()
+    val db = stringResource(R.string.lab_db)
+    fun value(unit: RadioUnit) = if (unit == source) input else outputs.firstOrNull { it.unit == unit }?.value
+    fun label(unit: RadioUnit) = value(unit)?.takeIf { it.isFinite() }?.let {
+        formatUnitNumber(it, locale) + " " + labels[unit.ordinal]
+    } ?: "—"
+    Canvas(Modifier.fillMaxWidth().height(126.dp).padding(horizontal = 10.dp)) {
+        fun pt(x: Double, y: Double) = Offset((size.width * x).toFloat(), (size.height * y).toFloat())
+        fun line(x: Double, y: Double, end: Double, bottom: Double, width: Float = 2f) =
+            drawLine(colors.secondary, pt(x,y), pt(end,bottom), width.dp.toPx())
+        fun text(x: Double, y: Double, s: String) {
+            val layout = measure.measure(s, style)
+            drawText(layout, topLeft = pt(x,y) - Offset(layout.size.width/2f, layout.size.height/2f))
+        }
+        when (kind) {
+            Conversion.WAVE -> {
+                val path = Path()
+                for (i in 0..120) {
+                    val point = pt(i/120.0, .44 - .22 * kotlin.math.sin(i * Math.PI / 60))
+                    if (i == 0) path.moveTo(point.x,point.y) else path.lineTo(point.x,point.y)
+                }
+                line(.0,.44,1.0,.44,1f)
+                drawPath(path, colors.primary, style = Stroke(2.dp.toPx()))
+                listOf(1.0, .5, .25).forEachIndexed { i, width ->
+                    val y = listOf(.15,.92,.72)[i]
+                    line(.0,y,width,y,1f)
+                    for (x in listOf(.0,width)) line(x,y-.025,x,y+.025)
+                    text(width/2,y-.08,listOf("λ","λ/2","λ/4")[i])
+                }
+            }
+            Conversion.WIRE -> {
+                val diameter = value(MM) ?: return@Canvas
+                val radius = size.minDimension * (.25f + .07f * kotlin.math.log10(diameter).toFloat()).coerceIn(.08f,.36f)
+                val center = pt(.23,.5)
+                drawCircle(colors.tertiary, radius, center)
+                drawLine(colors.onTertiary, center - Offset(radius,0f),center + Offset(radius,0f), 2.dp.toPx())
+                text(.7,.36,"Ø " + label(MM))
+                text(.7,.64,label(SQUARE_MM))
+            }
+            Conversion.LENGTH -> {
+                line(.0,.5,1.0,.5)
+                for (i in 0..40) line(i/40.0,.5,i/40.0,if (i%5==0) .28 else .4,1f)
+                for (i in 0..31) line(i*.03175,.5,i*.03175,if (i%4==0) .72 else .6,1f)
+                text(.5,.14,label(CM)); text(.5,.86,label(INCH))
+            }
+            Conversion.POWER, Conversion.SIGNAL -> {
+                val power = value(DBM)?.takeIf { it.isFinite() } ?: return@Canvas
+                val base = floor(power/10)*10-20
+                line(.05,.5,.95,.5)
+                for (i in 0..5) {
+                    val x = .05+i*.18
+                    line(x,.43,x,.57)
+                    text(x,.32,formatUnitNumber(base+i*10,locale))
+                }
+                drawCircle(colors.tertiary,5.dp.toPx(),pt(.05+.9*(power-base)/50,.5))
+                text(.5,.1,label(DBM))
+                text(.5,.8,label(if (kind == Conversion.SIGNAL) MILLIVOLT else WATT))
+            }
+            Conversion.GAIN -> {
+                text(.5,.12,label(DBD)); line(.1,.3,.9,.3); line(.1,.7,.9,.7)
+                drawCircle(colors.primary,5.dp.toPx(),pt(.38,.3))
+                drawCircle(colors.primary,5.dp.toPx(),pt(.62,.7))
+                text(.5,.5,"+ " + formatUnitNumber(2.15,locale) + " " + db)
+                text(.5,.88,label(DBI))
+            }
+            Conversion.LOSS -> {
+                val loss = value(DB_PER_100_M) ?: return@Canvas
+                line(.06,.5,.94,.5,8f)
+                text(.5,.2,label(DB_PER_100_M))
+                text(.5,.8,"1 " + labels[WATT.ordinal] + " → " +
+                    formatUnitNumber(Math.pow(10.0,-loss/10),locale) + " " + labels[WATT.ordinal])
+            }
+        }
+    }
+    Text(stringResource(R.string.lab_scale), style = MaterialTheme.typography.labelSmall)
 }

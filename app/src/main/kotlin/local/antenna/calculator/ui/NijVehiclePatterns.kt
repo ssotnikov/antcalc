@@ -115,10 +115,29 @@ internal fun NijVehiclePatterns() {
             }
         }
     }
-    NijPolarChart(
-        rows.map { it[first] }, rows.map { it[second] }, uhf, sector,
-        firstColor, secondColor, onSector = { sector = it },
-    )
+    val a = rows[sector][first]
+    val b = rows[sector][second]
+    Text("B − A · " + signedGain(b.minimum - a.minimum) + " / " + signedGain(b.maximum - a.maximum) + " dB")
+    var series by rememberSaveable { mutableIntStateOf(0) }
+    ToolPanel {
+        ToolTabs(listOf("A + B", "A", "B"), series) { series = it }
+        NijPolarChart(
+            rows.map { it[first] }, rows.map { it[second] }, uhf, sector,
+            if (series == 2) androidx.compose.ui.graphics.Color.Transparent else firstColor,
+            if (series == 1) androidx.compose.ui.graphics.Color.Transparent else secondColor,
+            onSector = { sector = it },
+        )
+        Text(sectors[sector] + " · A " + signedGain(a.minimum) + " / " + signedGain(a.maximum) +
+            " · B " + signedGain(b.minimum) + " / " + signedGain(b.maximum) + " dB")
+    }
+    var tableOpen by rememberSaveable { mutableStateOf(false) }
+    PanelButton(tableOpen, { tableOpen = !tableOpen }) { Text(stringResource(R.string.lab_all)) }
+    if (tableOpen) rows.forEachIndexed { index, row ->
+        TextButton({ sector = index }) {
+            Text(sectors[index] + "   A " + signedGain(row[first].minimum) + " / " + signedGain(row[first].maximum) +
+                "   B " + signedGain(row[second].minimum) + " / " + signedGain(row[second].maximum))
+        }
+    }
     Text(stringResource(R.string.nij_plot_help), style = MaterialTheme.typography.bodyMedium)
     PanelButton(sourceOpen, { sourceOpen = !sourceOpen }) {
         Text(stringResource(R.string.mount_show_source))
@@ -230,6 +249,8 @@ private fun NijPolarChart(
     val measurer = rememberTextMeasurer()
     val description = stringResource(R.string.nij_chart_description)
     val front = stringResource(R.string.nij_chart_front)
+    val leftLabel = stringResource(R.string.lab_left)
+    val rightLabel = stringResource(R.string.lab_right)
     val rear = stringResource(R.string.nij_chart_rear)
     val db = stringResource(R.string.nij_db_unit)
     val onSectorChange by rememberUpdatedState(onSector)
@@ -257,7 +278,8 @@ private fun NijPolarChart(
             val corner = center - Offset(r, r)
             val diameter = Size(2 * r, 2 * r)
             if (stroke == null) drawArc(color, angle, sweep, true, corner, diameter)
-            else drawArc(color, angle, sweep, false, corner, diameter, style = Stroke(stroke))
+            else drawArc(color, angle, sweep, false, corner, diameter, style = Stroke(stroke, pathEffect = if (color == secondColor)
+                androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 2.dp.toPx())) else null))
         }
         fun label(value: String, at: Offset) {
             val glyph = measurer.measure(value, labelStyle)
@@ -274,6 +296,7 @@ private fun NijPolarChart(
         }
         rings.forEach { value -> drawCircle(outline, radius(value.toFloat()), style = Stroke(if (value == 0) 1.6.dp.toPx() else 1.dp.toPx())) }
         for ((series, color) in listOf(first to firstColor, second to secondColor)) {
+            if (color.alpha == 0f) continue
             series.forEachIndexed { index, bounds ->
                 val start = index * STEP - 89.7f
                 val sweep = STEP - .6f
@@ -289,6 +312,8 @@ private fun NijPolarChart(
         label(rear, Offset(center.x, size.height * .945f))
         label("90°", Offset(size.width * .93f, center.y))
         label("270°", Offset(size.width * .065f, center.y))
+        label(leftLabel, Offset(size.width * .14f, size.height * .075f))
+        label(rightLabel, Offset(size.width * .86f, size.height * .075f))
         label(db, Offset(size.width * .9f, size.height * .11f))
     }
 }

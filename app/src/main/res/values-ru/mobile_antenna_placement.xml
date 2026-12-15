@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mount_title">Потери сигнала при размещении антенны УКВ на автомобиле</string>
+    <string name="mount_title">Антенна на автомобиле</string>
     <string name="mount_intro">Сравните места установки автомобильной антенны по своим замерам или по каталогу Larsen.</string>
     <string name="mount_frequency">%1$d МГц</string>
     <string name="mount_catalog_intro">Выберите место и способ крепления автомобильной антенны.</string>

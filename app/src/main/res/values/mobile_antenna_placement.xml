@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mount_title">Signal loss by mobile antenna placement</string>
+    <string name="mount_title">Vehicle antenna</string>
     <string name="mount_intro">Compare vehicle antenna mounting positions using your measurements or the Larsen catalog.</string>
     <string name="mount_frequency">%1$d MHz</string>
     <string name="mount_catalog_intro">Choose a mounting position and method.</string>

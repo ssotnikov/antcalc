@@ -382,15 +382,30 @@ private fun NecMetrics(
     fun number(value: Double) = matchingNumber(context, value, 3)
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
-        SelectableText(stringResource(R.string.opennec_impedance, number(point.resistance), number(point.reactance)))
-        if (explain) HelpText(R.string.opennec_impedance_help)
-        SelectableText(stringResource(R.string.opennec_swr_value, number(point.swr)))
-        if (explain) HelpText(R.string.opennec_swr_help)
-        SelectableText(stringResource(R.string.opennec_forward_value, number(point.forwardDbi)))
-        if (explain) HelpText(R.string.opennec_forward_help)
-        SelectableText(stringResource(R.string.opennec_axial_value, number(point.frontToBackDb)),
-            modifier = Modifier.testTag("opennec-axial-value"))
-        if (explain) HelpText(R.string.opennec_axial_help)
+        val readings = listOf(
+            stringResource(R.string.opennec_swr_value, number(point.swr)),
+            stringResource(R.string.opennec_forward_value, number(point.forwardDbi)),
+            stringResource(R.string.opennec_impedance, number(point.resistance), number(point.reactance)),
+            stringResource(R.string.opennec_axial_value, number(point.frontToBackDb)),
+        )
+        readings.chunked(2).forEachIndexed { row, values ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                values.forEachIndexed { col, value ->
+                    Surface(modifier = Modifier.weight(1f), shape = MaterialTheme.shapes.medium,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                        SelectableText(value, modifier = Modifier.padding(10.dp).then(
+                            if (row == 1 && col == 1) Modifier.testTag("opennec-axial-value") else Modifier),
+                            color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+        }
+        if (explain) ScalingDetails(R.string.lab_info) {
+            HelpText(R.string.opennec_impedance_help)
+            HelpText(R.string.opennec_swr_help)
+            HelpText(R.string.opennec_forward_help)
+            HelpText(R.string.opennec_axial_help)
+        }
         val worst = worstNecSwr(points)
         val stepKHz = (points.last().frequencyHz - points.first().frequencyHz) / (1000.0 * points.lastIndex)
         SelectableText(stringResource(R.string.opennec_worst_grid, number(worst.swr),
@@ -416,10 +431,28 @@ private fun NecPlots(
     legend: Int = R.string.opennec_plot_legend,
 ) {
     val colors = MaterialTheme.colorScheme
-    ScalingDetails(R.string.opennec_swr_plot, Modifier.testTag("opennec-swr-details")) {
+    var plot by rememberSaveable { mutableStateOf(0) }
+    var cursor by remember(adjusted, selected.frequencyHz) {
+        mutableStateOf(adjusted.indexOfFirst { it.frequencyHz == selected.frequencyHz }.coerceAtLeast(0))
+    }
+    val current = adjusted[cursor]
+    val baseline = reference?.getOrNull(cursor) ?: referencePoint?.takeIf { it.frequencyHz == current.frequencyHz }
+    val context = LocalContext.current
+    ToolPanel { large ->
+    Row(Modifier.fillMaxWidth()) {
+        listOf(R.string.lab_swr, R.string.lab_smith, R.string.lab_pattern).forEachIndexed { index, label ->
+            androidx.compose.material3.FilterChip(
+                selected = plot == index, onClick = { plot = index },
+                label = { Text(stringResource(label)) },
+                modifier = Modifier.weight(if (index == 2) 1.5f else 1f).testTag(
+                    listOf("opennec-swr-details", "opennec-pattern-details", "opennec-azimuth-details")[index]),
+            )
+        }
+    }
+    if (plot == 0) {
         val swrTitle = stringResource(R.string.opennec_swr_plot)
         Text(swrTitle, style = MaterialTheme.typography.titleSmall)
-        Canvas(Modifier.fillMaxWidth().height(135.dp).testTag("opennec-swr-plot")
+        Canvas(Modifier.fillMaxWidth().height(if (large) 300.dp else 156.dp).testTag("opennec-swr-plot")
             .semantics { contentDescription = swrTitle }) {
             val ceiling = maxOf(limit, adjusted.maxOf { it.swr }, reference?.maxOf { it.swr } ?: 1.0, 1.1)
             fun y(swr: Double) = size.height * (1.0 - (swr - 1.0) / (ceiling - 1.0)).toFloat()
@@ -432,16 +465,17 @@ private fun NecPlots(
             drawLine(colors.outline, Offset(0f, y(limit)), Offset(size.width, y(limit)))
             reference?.let { line(it, colors.onSurfaceVariant) }
             line(adjusted, colors.primary)
+            drawCircle(colors.tertiary, 5.dp.toPx(), Offset(size.width * cursor / adjusted.lastIndex, y(current.swr)))
         }
     }
-    ScalingDetails(R.string.opennec_pattern_details, Modifier.testTag("opennec-pattern-details")) {
-        NecSmithPlot(selected.frequencyHz, adjusted, reference, limit, legend)
+    if (plot == 1) NecSmithPlot(current.frequencyHz, adjusted, reference, limit, legend)
+    if (plot == 2) {
         val azimuthTitle = stringResource(R.string.opennec_azimuth_plot, OpenNec.AZIMUTH_STEP)
         HelpText(R.string.opennec_azimuth_help)
         Text(azimuthTitle, style = MaterialTheme.typography.titleSmall)
-        Canvas(Modifier.fillMaxWidth().height(170.dp).semantics { contentDescription = azimuthTitle }) {
+        Canvas(Modifier.fillMaxWidth().height(if (large) 350.dp else 200.dp).semantics { contentDescription = azimuthTitle }) {
             val radius = size.minDimension * .46f
-            val peak = maxOf(selected.azimuthDbi.max(), referencePoint?.azimuthDbi?.max() ?: -1000.0)
+            val peak = maxOf(current.azimuthDbi.max(), baseline?.azimuthDbi?.max() ?: -1000.0)
             drawCircle(colors.outline, radius, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
             drawLine(colors.outline, Offset(center.x - radius, center.y), Offset(center.x + radius, center.y))
             fun line(point: OpenNec.Point, color: Color) {
@@ -451,9 +485,15 @@ private fun NecPlots(
                     center + Offset((r * cos(angle)).toFloat(), (-r * sin(angle)).toFloat())
                 }.zipWithNext().forEach { (a, b) -> drawLine(color, a, b, 2.dp.toPx()) }
             }
-            referencePoint?.let { line(it, colors.onSurfaceVariant) }
-            line(selected, colors.primary)
+            baseline?.let { line(it, colors.onSurfaceVariant) }
+            line(current, colors.primary)
         }
+    }
+    Text(matchingNumber(context, current.frequencyHz / 1e6, 6) + " MHz · " +
+        stringResource(R.string.opennec_swr_value, matchingNumber(context, current.swr, 3)))
+    if (adjusted.size > 1) androidx.compose.material3.Slider(
+        value = cursor.toFloat(), onValueChange = { cursor = kotlin.math.round(it).toInt() },
+        valueRange = 0f..adjusted.lastIndex.toFloat(), steps = adjusted.size - 2)
     }
 }
 

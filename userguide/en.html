@@ -190,6 +190,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 <tr id="trap-dipole"><th scope="row"><span class="web-label">Trap Dipole</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/trap-dipole">Trap Dipole</a></span></th><td>Select R2AUK, VK2EVB or AA4LR and the 20, 40 or 80 m band. Check sections A, B and C and traps T20 and T40. Use the separate LC and coil calculations as needed.</td></tr>
 </tbody></table>
 <h3 id="yagi-scaling">Yagi–Uda scaling</h3>
+          <p>Jump between Yagi–Uda scaling sections, edit elements and compare the two geometries. The OpenNEC SWR plot, Smith chart and radiation pattern share a frequency selector.</p>
 <p>The geometry selector explains whether NEC is available. When the result is ready, use <strong>Go to new dimensions</strong> to jump to the output.</p>
 <p>Experimental feature</p>
 <div class="app-links"><a href="https://appassets.androidplatform.net/open/yagi-scaling">Yagi–Uda scaling</a></div>
@@ -382,6 +383,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     </section>
     <section class="chapter" id="vna" aria-labelledby="vna-title">
       <h2 id="vna-title">VNA measurements and SWR bandwidth</h2>
+          <p>Drag the SWR threshold and zoom in on a passband. Enter the frequency range you need to check coverage and margins.</p>
 <p>Each trace shows its name, frequency range, impedance, and calibration plane. Open <strong>Measurement conditions</strong> to edit calibration and setup. The SWR bandwidth screen shows the band summary above the graph.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/additional-tools">Additional tools</a><a href="https://appassets.androidplatform.net/open/vna">Import VNA measurements</a><a href="https://appassets.androidplatform.net/open/bandwidth">Open SWR bandwidth</a></div>
       <div class="with-images">
@@ -398,6 +400,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     </section>
     <section class="chapter" id="mobile-antenna-placement" aria-labelledby="mobile-antenna-placement-title">
       <h2 id="mobile-antenna-placement-title">Signal loss by mobile antenna placement</h2>
+          <p>Compare vehicle antenna measurements at 145 and 430 MHz. Try sample readings and switch back to your own. The 150 and 460 MHz NIJ charts now offer a sector table and independent trace visibility.</p>
 <p>The measurement tab shows what is missing for the selected mount. The Larsen tab labels its 800 MHz reference above the car. The NIJ sector values are shown beside the graph.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/mobile-antenna-placement">Open mounting comparison</a></div>
       <p>Open Tools, then Additional tools, and select My measurements to choose a frequency. Select a mount from the drop-down list or tap a point on the photograph. If a point has several mounts, its first mount is selected and the available choices open.</p>
@@ -411,14 +414,16 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
     </section>
     <section class="chapter" id="rc-chain" aria-labelledby="rc-chain-title">
       <h2 id="rc-chain-title">RC circuit: charge and discharge</h2>
+          <p>The calculation is for a DC circuit. The animation covers five time constants in 10 seconds. Expand the additional parameters to see current, resistor power and capacitor energy.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/rc-chain">Open RC circuit</a></div>
       <p>The graph labels voltage and time and shows the coordinates of the selected point. A long time can extend the graph. Use <strong>Reset scale</strong> to return to the first 5τ with the calculation preserved. Times picked on the graph or slider retain their precision. Short intervals display in milliseconds or microseconds.</p>
       <p>In <strong>Tools → Additional tools</strong>, select the RC circuit. Choose Charge or Discharge and enter resistance, capacitance and the supply or initial voltage.</p>
-      <p>Under <strong>Find</strong>, select Voltage and enter a time, or select Time to target and enter a target voltage. In Voltage mode, you can also select a point on the graph, move the slider or tap 1τ, 3τ or 5τ.</p>
+      <p>Select the voltage calculation and enter a time, or select the time calculation and enter a target voltage. Use the graph, slider or buttons from 1τ to 5τ to set the time.</p>
       <p>The result includes τ = R × C. Expand the reference points for the numerical values. In this ideal model charging starts at 0 V, and discharge approaches 0 V.</p>
     </section>
     <section class="chapter" id="unit-converter" aria-labelledby="unit-converter-title">
       <h2 id="unit-converter-title">Unit converter</h2>
+          <p>Choose a conversion category and a preset, then tap a result to enlarge it.</p>
 <p>The result list displays up to six significant digits. Copy keeps the more precise value used by the converter.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/unit-converter">Open unit converter</a></div>
       <p>Open the last card in <strong>Tools → Additional tools</strong>. Select a conversion, enter a value and choose its unit. The converter shows the corresponding frequency or wavelength, dimensions, power, antenna gain or cable attenuation. Use the copy button next to a result to copy it with its unit.</p>

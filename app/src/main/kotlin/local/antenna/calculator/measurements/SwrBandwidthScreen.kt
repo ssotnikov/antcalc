@@ -1,5 +1,6 @@
 package local.antenna.calculator.measurements
 
+import kotlinx.coroutines.launch
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -97,6 +98,14 @@ internal fun SwrBandwidthScreen(
     val failed = stringResource(R.string.bandwidth_copy_failed)
     val title = stringResource(R.string.bandwidth_title)
 
+    var requestedLow by rememberSaveable { mutableStateOf("") }
+    var requestedHigh by rememberSaveable { mutableStateOf("") }
+    var zoomBand by remember(trace, threshold, window) { mutableIntStateOf(-1) }
+    fun setThreshold(value: Double) {
+        rawThreshold = BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()
+        storeBandwidthThreshold(preferences, BigDecimal.valueOf(value))
+    }
+    val bandScope = rememberCoroutineScope()
     val listState = rememberPageLazyListState()
     LazyColumn(
         Modifier.widthIn(max = 680.dp).fillMaxSize().cardListBounce(listState.isScrollInProgress).testTag("bandwidth-screen"),
@@ -149,6 +158,9 @@ internal fun SwrBandwidthScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth().testTag("bandwidth-threshold"),
             )
+            val presets = listOf(1.5, 2.0, 2.5, 3.0)
+            local.antenna.calculator.ui.ToolTabs(presets.map { String.format(locale, "%.1f", it) },
+                presets.indexOfFirst { it == threshold?.toDouble() }) { setThreshold(presets[it]) }
         }
         if (initialBand != null) item {
             BandwidthHeading(R.string.trap_window)
@@ -191,9 +203,19 @@ internal fun SwrBandwidthScreen(
                 val selected = points[index]
                 val frequency = selected.hertz
                 BandwidthHeading(R.string.bandwidth_chart)
-                MeasurementChart(listOf(active.first to plotTrace), SweepMetric.SWR, frequency, active.first,
-                    bandwidth = result, frequencyWindow = window) {
-                    cursor = it.coerceIn(points.first().hertz, points.last().hertz)
+                val zoom = result.bands.getOrNull(zoomBand)
+                val chartWindow = zoom?.let {
+                    val margin = maxOf(1.0, it.widthHertz * .12)
+                    maxOf(points.first().hertz, it.lower.hertz - margin)..minOf(points.last().hertz, it.upper.hertz + margin)
+                } ?: window
+                if (zoom != null) TextButton({ zoomBand = -1 }) { Text(stringResource(R.string.lab_whole)) }
+                local.antenna.calculator.ui.ToolPanel { large ->
+                    MeasurementChart(listOf(active.first to plotTrace), SweepMetric.SWR, frequency, active.first,
+                        bandwidth = result, frequencyWindow = chartWindow, large = large, onThreshold = ::setThreshold) {
+                        cursor = it.coerceIn(points.first().hertz, points.last().hertz)
+                    }
+                    Text(stringResource(R.string.lab_drag), style = MaterialTheme.typography.bodySmall)
+                    if (large) Text(formatter.selectedPoint(selected.hertz, selected.swr, stringResource(R.string.bandwidth_threshold_report, rawThreshold)))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
                     val bandColor = MaterialTheme.colorScheme.primary
@@ -210,11 +232,11 @@ internal fun SwrBandwidthScreen(
                 }
                 SelectableText(formatter.selectedPoint(selected.hertz, swr, status), Modifier.testTag("bandwidth-selected-point"))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { cursor = points[index - 1].hertz }, enabled = index > 0,
+                    OutlinedButton(onClick = { zoomBand = -1; cursor = points[index - 1].hertz }, enabled = index > 0,
                         modifier = Modifier.testTag("bandwidth-previous")) {
                         Text(stringResource(R.string.sweep_previous_frequency))
                     }
-                    OutlinedButton(onClick = { cursor = points[index + 1].hertz }, enabled = index < points.lastIndex,
+                    OutlinedButton(onClick = { zoomBand = -1; cursor = points[index + 1].hertz }, enabled = index < points.lastIndex,
                         modifier = Modifier.testTag("bandwidth-next")) {
                         Text(stringResource(R.string.sweep_next_frequency))
                     }
@@ -225,11 +247,49 @@ internal fun SwrBandwidthScreen(
                 result.minimum?.let { SelectableText(formatter.minimum(R.string.bandwidth_sweep_minimum, it)) }
                 if (result.excludedPoints > 0) Text(stringResource(R.string.bandwidth_excluded, result.excludedPoints))
             }
+            item {
+                val sweep = plotTrace.sweep.points
+                Text(stringResource(R.string.lab_needed), style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppTextField(value = requestedLow, onValueChange = { if (it.acceptsDecimalEdit()) requestedLow = it },
+                        label = stringResource(R.string.lab_from), modifier = Modifier.weight(1f), singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    AppTextField(value = requestedHigh, onValueChange = { if (it.acceptsDecimalEdit()) requestedHigh = it },
+                        label = stringResource(R.string.lab_to), modifier = Modifier.weight(1f), singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                }
+                val start = requestedLow.replace(',', '.').toDoubleOrNull()?.times(1e6)
+                val end = requestedHigh.replace(',', '.').toDoubleOrNull()?.times(1e6)
+                if (start != null && end != null) {
+                    val covering = result.bands.find { it.lower.hertz <= start && it.upper.hertz >= end }
+                    val message = when {
+                        start <= 0 || end <= start -> stringResource(R.string.trap_window_invalid)
+                        start < sweep.first().hertz || end > sweep.last().hertz ||
+                            sweep.indices.any { i -> sweep[i].swr == null &&
+                                sweep[maxOf(0,i-1)].hertz < end && sweep[minOf(sweep.lastIndex,i+1)].hertz > start } ->
+                            stringResource(R.string.lab_missing)
+                        covering != null -> stringResource(R.string.lab_inside) + " · " +
+                            String.format(locale, "%.4f / %.4f", (start - covering.lower.hertz)/1e6, (covering.upper.hertz - end)/1e6)
+                        result.bands.any { it.upper.hertz >= start && it.lower.hertz <= end } -> stringResource(R.string.lab_partial)
+                        else -> stringResource(R.string.lab_outside)
+                    }
+                    Text(message, color = MaterialTheme.colorScheme.primary)
+                }
+            }
             itemsIndexed(result.bands) { index, band ->
                 OutlinedCard(Modifier.fillMaxWidth().testTag("bandwidth-interval-$index")) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(R.string.bandwidth_interval, index + 1), style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.secondary)
+                        val complete = listOf(band.lower, band.upper).all { it.kind.name in setOf("MEASURED", "ESTIMATED") }
+                        if (complete && band.widthHertz > 0) Text(stringResource(R.string.lab_relative) +
+                            String.format(locale, " · %.3f%%", 200 * band.widthHertz / (band.upper.hertz + band.lower.hertz)))
+                        TextButton({
+                            zoomBand = index
+                            cursor = band.minimum.hertz
+                            val chartIndex = if (initialBand == null) 3 else 4
+                            bandScope.launch { listState.scrollToItem(chartIndex) }
+                        }) { Text(stringResource(R.string.lab_zoom)) }
                         val lines = formatter.bandLines(band)
                         Text(lines[2], style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                         listOf(lines[0], lines[1], lines[3]).forEach { SelectableText(it) }

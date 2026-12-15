@@ -57,7 +57,8 @@ class CalculatorToolsUiTest : CalculatorUiFixture() {
         compose.onNodeWithText("+5.9 / +6.1 dB", substring = true).assertExists()
         compose.onNodeWithTag("nij-mount-b").performScrollTo().performClick()
         compose.onNodeWithTag("nij-mount-b-0").performClick()
-        compose.onAllNodesWithText("+5.9 / +6.1 dB", substring = true).assertCountEquals(2)
+        compose.onAllNodes(hasText("+5.9 / +6.1 dB", substring = true) and
+            hasAnyAncestor(hasTestTag("nij-readout"))).assertCountEquals(2)
         compose.onNodeWithTag("mount-tab-manual").performScrollTo().performClick()
         compose.onNodeWithTag("mount-band-145").assertIsSelected()
         compose.onNodeWithTag("mount-reference").performScrollTo().assertTextContains("-85")

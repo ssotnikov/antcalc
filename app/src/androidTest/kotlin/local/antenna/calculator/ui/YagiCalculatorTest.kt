@@ -128,6 +128,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         }
 
         compose.onNodeWithTag("ys-position-0").assertDoesNotExist()
+        compose.onNodeWithTag("ys-fields").performScrollTo().performClick()
         compose.onNodeWithTag("ys-position-1").performScrollTo().assertIsEnabled()
         compose.onNodeWithTag("ys-missing-data").performScrollTo().assertIsDisplayed()
         val diagramElement = compose.onNodeWithTag("ys-diagram-selection-1")
@@ -161,6 +162,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
         compose.onNodeWithTag("ys-example").performScrollTo().performClick()
         compose.onNodeWithTag("ys-target").performScrollTo().performTextReplacement("290")
+        compose.onNode(hasText("Сравнение") or hasText("Compare")).performScrollTo().performClick()
         val diagram = compose.onNodeWithTag("ys-result-diagram").performScrollTo()
         fun tapElement(positionMm: Double) {
             diagram.performTouchInput {
@@ -189,6 +191,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         edit("ys-source", "144,1")
         edit("ys-target", "50,1")
         edit("ys-diameter", "10")
+        compose.onNodeWithTag("ys-fields").performScrollTo().performClick()
         edit("ys-length-2", "900")
         compose.onNodeWithTag("ys-element-diameters-2").performScrollTo().performClick()
         edit("ys-target-d-2", "12")
@@ -226,6 +229,7 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithText("После переноса частоты, до поправки на диаметр").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Пересчитанная геометрия").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithTag("opennec-axial-value").onFirst().performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("О показателях").performScrollTo().performClick()
         compose.onNodeWithText("Разность усилений в направлениях 0° и 180°", substring = true)
             .performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("opennec-pattern-details").performScrollTo().performClick()

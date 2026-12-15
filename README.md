@@ -28,10 +28,12 @@
 - **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и коаксиального диполя R3UDK «Бомж-Диполь» на 145 и 433 МГц. Для R3UDK приведены размеры, порядок сборки и области КСВ на диаграмме Смита.
 - **КСВ и диаграмма Смита.** Пересчитывайте КСВ, отражение и возвратные потери. Изучайте влияние нагрузки на мощность передатчика и перемещайте маркеры на интерактивной диаграмме.
 - **Г-образное согласование.** Подбирайте номиналы компонентов для согласования нагрузки на выбранной частоте. Введите импеданс или перенесите точку из измерения Touchstone S1P, затем посмотрите номиналы и схему каждого решения.
-- **Конвертер величин.** Пересчитывайте частоту и длину волны, метры и футы, мощность, усиление, затухание кабеля, уровни сигнала и калибр AWG. Копируйте результаты вместе с единицами.
-- **Масштабирование Яги — Уда.** Переносите геометрию на новую частоту, оценивайте длины при смене диаметра и сохраняйте расчёт в проект.
+- **RC-цепь постоянного тока.** Изучайте заряд и разряд по схеме и графику. Рассчитывайте напряжение, время, ток, мощность и энергию.
+- **Антенна на автомобиле.** Сравнивайте свои замеры на 145 и 430 МГц, диаграммы NIJ на 150 и 460 МГц и данные Larsen на 800 МГц.
+- **Конвертер величин.** Пересчитывайте частоту и длину волны, метры и футы, мощность, усиление, затухание кабеля, уровни сигнала и калибр AWG. Копируйте результаты вместе с единицами. Нажмите на результат, чтобы увеличить его.
+- **Масштабирование Яги — Уда.** Переносите геометрию на новую частоту, оценивайте длины при смене диаметра и сохраняйте расчёт в проект. Сравнивайте исходную и новую геометрию, выбирайте общую частоту для графиков OpenNEC.
 - **Фидер.** Рассчитывайте электрическую длину, задержку и затухание кабеля по встроенному каталогу или своим данным.
-- **Измерения VNA.** Импортируйте и сравнивайте две трассы Touchstone S1P. Просматривайте КСВ, импеданс и диаграмму Смита, определяйте рабочую полосу по порогу КСВ.
+- **Измерения VNA.** Импортируйте и сравнивайте две трассы Touchstone S1P. Просматривайте КСВ, импеданс и диаграмму Смита, определяйте рабочую полосу по порогу КСВ. Перемещайте порог на графике и проверяйте, входит ли нужный диапазон в рабочую полосу.
 - **Проекты и журналы подстройки.** Храните расчеты, замеры, трассы и фото с комментариями. Сравнивайте записи, переносите проекты в JSON и экспортируйте фото в ZIP. [Демо-проект](examples/demo-dipole-journal-145mhz-ru.json) · [S1P до подстройки](examples/demo-dipole-145mhz-before.s1p) · [S1P после подстройки](examples/demo-dipole-145mhz-after.s1p).
 
 - Расчеты, формулы, схемы и справочник в приложении доступны офлайн. В настройках можно выбрать русский или английский язык, светлую, темную или системную тему. В версии GitHub Direct проверка и установка обновлений доступны из меню приложения.
@@ -200,10 +202,12 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 - **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK coaxial dipole for 145 and 433 MHz. The R3UDK guide includes dimensions, assembly steps and SWR regions on the Smith chart.
 - **SWR and Smith chart.** Convert between SWR, reflection and return loss. Explore how the load affects transmitter power and drag markers on the interactive chart.
 - **L-network matching.** Find inductor and capacitor values for matching a load at a chosen frequency. Enter the impedance or transfer a point from a Touchstone S1P measurement, then view the component values and circuit for each solution.
-- **Unit converter.** Convert frequency and wavelength, metres and feet, power, gain, cable attenuation, signal levels and AWG wire gauges. Copy results with their units.
-- **Yagi–Uda scaling.** Move a design to a new frequency, estimate element lengths for new tubing diameters and save the calculation to a project.
+- **DC circuits.** Explore RC charging and discharging on a schematic and graph. Calculate voltage, time, current, power and energy.
+- **Vehicle antennas.** Compare your measurements at 145 and 430 MHz, NIJ patterns at 150 and 460 MHz and Larsen data at 800 MHz.
+- **Unit converter.** Convert frequency and wavelength, metres and feet, power, gain, cable attenuation, signal levels and AWG wire gauges. Copy results with their units. Tap a result to enlarge it.
+- **Yagi–Uda scaling.** Move a design to a new frequency, estimate element lengths for new tubing diameters and save the calculation to a project. Compare both geometries and select a shared frequency for OpenNEC plots.
 - **Feedlines.** Calculate cable electrical length, delay and attenuation using the built-in cable catalog or your own data.
-- **VNA measurements.** Import and compare two Touchstone S1P traces. View SWR, impedance and Smith chart plots, and find the bandwidth for a given SWR threshold.
+- **VNA measurements.** Import and compare two Touchstone S1P traces. View SWR, impedance and Smith chart plots, and find the bandwidth for a given SWR threshold. Drag the threshold and check whether the passband covers your target range.
 - **Projects and tuning journals.** Keep calculations, measurements, traces and annotated photos. Compare entries, transfer projects as JSON, and export photos as ZIP. [Demo project](examples/demo-dipole-journal-145mhz-en.json) · [Before tuning (S1P)](examples/demo-dipole-145mhz-before.s1p) · [After tuning (S1P)](examples/demo-dipole-145mhz-after.s1p).
 
 - Calculations, formulas, diagrams and the in-app handbook are available offline. Choose English or Russian and a light, dark or system theme in Settings. GitHub Direct can check for and install updates from the app menu.

@@ -61,6 +61,8 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
     var showSource by rememberSaveable { mutableStateOf(false) }
     val catalog = section == 1
     val band = if (catalog) 2 else manualBand.coerceIn(0, 1)
+    var backup by rememberSaveable { mutableStateOf(ArrayList<String>()) }
+    var demoBands by rememberSaveable { mutableStateOf(BooleanArray(2)) }
     val selected = selectedByBand[band]
     val currentOffset = band * mountOptions.size
     val referenceText = if (catalog) "" else levels[currentOffset]
@@ -86,6 +88,7 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
             .padding(16.dp).testTag("mobile-antenna-placement"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        Text(stringResource(R.string.lab_compare), style = MaterialTheme.typography.bodyMedium)
         PrimaryTabRow(selectedTabIndex = section) {
             listOf(R.string.mount_tab_manual, R.string.mount_tab_catalog, R.string.mount_tab_nij)
                 .forEachIndexed { index, label ->
@@ -144,7 +147,7 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 Modifier.fillMaxSize())
             val width = maxWidth
             val height = maxHeight
-            val markerSize = 26.dp
+            val markerSize = minOf(32.dp, width * .10f)
             mountMarkers.forEachIndexed { index, marker ->
                 val label = stringResource(marker.label)
                 val active = selected in marker.options
@@ -166,11 +169,17 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                     },
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text((index + 1).toString(), style = MaterialTheme.typography.labelSmall,
+                        val measured = !catalog && marker.options.any { parseMountLevel(levels[currentOffset + it]) != null }
+                        Text((index + 1).toString() + if (measured) "✓" else if (marker.options.size > 1) "⌄" else "", style = MaterialTheme.typography.labelSmall,
                             maxLines = 1)
                     }
                 }
             }
+        }
+        val group = mountMarkers.first { selected in it.options }
+        if (group.options.size > 1) {
+            ToolTabs(group.options.map { if (it in 4..6) mountLabel(mountOptions[it]).substringBefore(" · ") else mountLabel(mountOptions[it]).substringAfter(" · ") },
+                group.options.indexOf(selected)) { select(group.options[it]) }
         }
         ExposedDropdownMenuBox(
             expanded = expanded,
@@ -217,6 +226,23 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 )
                 Text(mountLabel(mountOptions[selected]), style = MaterialTheme.typography.titleMedium)
                 if (!catalog) {
+                    TextButton({
+                        if (backup.isEmpty()) backup = ArrayList(levels)
+                        val copy = ArrayList(levels)
+                        val original = ArrayList(backup)
+                        for (i in mountOptions.indices) {
+                            val key = currentOffset + i
+                            if (demoBands[band]) copy[key] = original[key] else {
+                                original[key] = levels[key]
+                                val sample = mapOf(0 to -85, 2 to -86, 7 to -87, 10 to -88)[i]
+                                copy[key] = sample?.let { (it + band * 4).toString() }.orEmpty()
+                            }
+                        }
+                        if (!demoBands[band]) select(10)
+                        backup = original
+                        levels = copy
+                        demoBands = demoBands.copyOf().apply { set(band, !get(band)) }
+                    }) { Text(stringResource(if (demoBands[band]) R.string.lab_restore else R.string.lab_example)) }
                     MountLevelField(referenceText, R.string.mount_reference_level, "mount-reference") { enter(0, it) }
                     if (selected != 0) {
                         MountLevelField(selectedText, R.string.mount_selected_level, "mount-measured") { enter(selected, it) }
@@ -224,17 +250,41 @@ internal fun MobileAntennaPlacementScreen(onOpenRadiationGuide: () -> Unit) {
                 }
                 val result = delta(selected)
                 if (result != null) {
-                    Text(stringResource(R.string.mount_delta_result, mountDeltaText(result)))
+                    Text(stringResource(R.string.mount_delta_result, mountDeltaText(result)), style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary)
                     val relativePower = if (catalog) mountOptions[selected].relativePowerPercent
                         else 100.0 * 10.0.pow(result / 10.0)
                     val percent = stringResource(R.string.mount_percent, matchingNumber(context, relativePower, 1))
+                    val scale = maxOf(100.0, relativePower)
+                    Text(stringResource(R.string.mount_roof_center) + " · 100%")
+                    LinearProgressIndicator(progress = { (100 / scale).toFloat() }, modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.secondary)
                     Text(stringResource(R.string.mount_power_result, percent))
+                    LinearProgressIndicator(progress = { (relativePower / scale).toFloat() }, modifier = Modifier.fillMaxWidth())
                 } else {
                     val message = if (reference == null) R.string.mount_missing_reference else R.string.mount_missing_selected
                     Text(stringResource(message))
                 }
                 Text(stringResource(R.string.mount_reference_note), style = MaterialTheme.typography.bodySmall)
             }
+        }
+        val ranked = mountOptions.indices.mapNotNull { i ->
+            (if (catalog) delta(i) else parseMountLevel(levels[currentOffset + i]))?.let { i to it }
+        }.sortedByDescending { it.second }
+        if (!catalog) Text(stringResource(R.string.lab_ranking, ranked.size, mountOptions.size))
+        for ((i, value) in ranked) {
+            TextButton({ select(i) }, Modifier.fillMaxWidth()) {
+                Text(mountLabel(mountOptions[i]), Modifier.weight(1f))
+                Column(horizontalAlignment = Alignment.End) {
+                    if (!catalog) Text(matchingNumber(context, value, 1) + " dBm")
+                    delta(i)?.let { Text(mountDeltaText(it)) }
+                }
+            }
+        }
+        if (!catalog) {
+            var method by rememberSaveable { mutableStateOf(false) }
+            PanelButton(method, { method = !method }) { Text(stringResource(R.string.lab_method)) }
+            if (method) Text(stringResource(R.string.lab_guide))
         }
         if (catalog) LarsenInstallationGuides(onOpenRadiationGuide)
         TextButton(onClick = { showSource = !showSource }) {
