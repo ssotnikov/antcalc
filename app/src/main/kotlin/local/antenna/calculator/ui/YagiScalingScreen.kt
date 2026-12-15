@@ -7,6 +7,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.stateDescription
@@ -134,8 +135,10 @@ internal fun YagiScalingScreen(
     }
     val page = rememberPageScrollState()
     val anchors = remember { mutableStateListOf(0, 0, 0, 0) }
-    val activeSection by remember { derivedStateOf {
-        anchors.indices.lastOrNull { anchors[it] > 0 && page.value + 8 >= anchors[it] } ?: 0
+    val hasResult = result != null
+    val activeSection by remember(hasResult) { derivedStateOf {
+        val last = if (hasResult) 3 else 2
+        (last downTo 1).firstOrNull { anchors[it] > 0 && page.value + 1 >= anchors[it] } ?: 0
     } }
     fun anchor(index: Int) = Modifier.onGloballyPositioned { position ->
         val y = position.positionInParent().y.toInt().coerceAtLeast(0)
@@ -148,17 +151,28 @@ internal fun YagiScalingScreen(
                 val destination = if (index >= 2 && result == null) 2 else index
                 scope.launch { page.animateScrollTo(anchors[destination]) }
             }
-            Text(listOfNotNull(stringResource(R.string.ys_elements, draft.rows.size),
-                draft.targetHz?.let { matchingNumber(context, it / 1e6, 4) + " " + stringResource(R.string.mhz) },
-                stringResource(when {
-                    blockedNec != null -> R.string.lab_no_nec
-                    result == null -> R.string.ys_nec_pending
-                    else -> R.string.ys_nec_ready
-                })).joinToString(" · "), style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                stringResource(when (blockedNec) {
+                    R.string.opennec_mounted -> R.string.ys_nec_mounted_status
+                    R.string.opennec_split -> R.string.ys_nec_gap_status
+                    R.string.opennec_unavailable -> R.string.ys_nec_engine_status
+                    else -> if (result == null) R.string.ys_nec_pending else R.string.ys_nec_ready
+                }),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp).testTag("ys-nec-status"), style = MaterialTheme.typography.labelLarge,
+                color = if (blockedNec == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
-    Column(Modifier.fillMaxWidth().verticalScroll(page)
-        .padding(20.dp).testTag("yagi-scaling"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Column(Modifier.fillMaxWidth().weight(1f).clipToBounds().verticalScroll(page)
+        // Let even the shortest geometry section reach the top on tall phones.
+        .layout { measurable, constraints ->
+            val content = measurable.measure(constraints)
+            val lastSection = if (hasResult) 3 else 1
+            val height = maxOf(content.height, page.viewportSize + anchors[lastSection])
+            layout(content.width, height) { content.placeRelative(0, 0) }
+        }
+        .padding(horizontal = 20.dp, vertical = 12.dp).testTag("yagi-scaling"),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (initial != null && loaded == null) {
             HelpText(R.string.ys_invalid_saved)
             return@Column
@@ -193,16 +207,6 @@ internal fun YagiScalingScreen(
             }
         }
         HelpText(if (mounted) R.string.ys_mounted_error else R.string.ys_model_hint)
-        Text(
-            stringResource(when (blockedNec) {
-                R.string.opennec_mounted -> R.string.ys_nec_mounted_status
-                R.string.opennec_split -> R.string.ys_nec_gap_status
-                R.string.opennec_unavailable -> R.string.ys_nec_engine_status
-                else -> if (result == null) R.string.ys_nec_pending else R.string.ys_nec_ready
-            }),
-            modifier = Modifier.testTag("ys-nec-status"), style = MaterialTheme.typography.labelLarge,
-            color = if (blockedNec == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
         PanelButton(examplesOpen, { examplesOpen = !examplesOpen }, Modifier.testTag("ys-examples")) {
             Text(stringResource(R.string.ys_examples))
         }
@@ -275,7 +279,7 @@ internal fun YagiScalingScreen(
                 }
             }
         }
-        Text(stringResource(R.string.ys_elements, draft.rows.size), modifier = anchor(1), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ys_elements, draft.rows.size), modifier = anchor(1).testTag("ys-geometry-heading"), style = MaterialTheme.typography.titleMedium)
         val gap = scalingDecimal(draft.gap)
         val drivenSpan = scalingDecimal(draft.rows[1].length)
         val invalidGap = draft.gap.isNotBlank() &&
@@ -285,14 +289,16 @@ internal fun YagiScalingScreen(
         HelpText(R.string.ys_gap_help)
         var editing by rememberSaveable { mutableIntStateOf(-1) }
         var expandedRows by rememberSaveable { mutableStateOf(false) }
-        ScalingTableRow(listOf(stringResource(R.string.ys_element), stringResource(R.string.ys_position_short, unitLabel),
-            stringResource(R.string.ys_length_short, unitLabel), stringResource(R.string.ys_diameter_short, unitLabel)))
-        draft.rows.forEachIndexed { i, element ->
-            ScalingTableRow(listOf(scalingElementName(i), if (i == 0) "0" else element.position,
-                element.length, element.diameter.ifBlank { draft.diameter }),
-                Modifier.fillMaxWidth().testTag("ys-edit-$i")
-                    .background(if (selected == i) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)
-                    .selectable(selected == i) { selected = i; editing = i }.heightIn(min = 48.dp).padding(6.dp))
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
+            ScalingTableRow(listOf(stringResource(R.string.ys_element), stringResource(R.string.ys_position_short, unitLabel),
+                stringResource(R.string.ys_length_short, unitLabel), stringResource(R.string.ys_diameter_short, unitLabel)))
+            draft.rows.forEachIndexed { i, element ->
+                ScalingTableRow(listOf(scalingElementName(i), if (i == 0) "0" else element.position.ifBlank { "—" },
+                    element.length.ifBlank { "—" }, element.diameter.ifBlank { draft.diameter }.ifBlank { "—" }),
+                    Modifier.fillMaxWidth().testTag("ys-edit-$i")
+                        .background(if (selected == i) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)
+                        .selectable(selected == i) { selected = i; editing = i }.heightIn(min = 48.dp))
+            }
         }
         TextButton({ expandedRows = !expandedRows }, Modifier.testTag("ys-fields")) {
             Text(stringResource(R.string.lab_elements) + if (expandedRows) "  ⌃" else "  ⌄")
@@ -440,7 +446,7 @@ internal fun YagiScalingScreen(
                             Modifier.fillMaxWidth().testTag("ys-diagram-selection-$index")
                                 .background(if (active) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)
                                 .selectable(active, role = Role.RadioButton) { selected = index }
-                                .heightIn(min = 48.dp).padding(horizontal = 4.dp, vertical = 8.dp),
+                                .heightIn(min = 48.dp),
                         )
                     }
                 }
@@ -559,7 +565,7 @@ internal fun ScalingField(
 
 @Composable
 internal fun ScalingTableRow(cells: List<String>, modifier: Modifier = Modifier.fillMaxWidth()) {
-    Row(modifier) {
+    Row(modifier.padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         cells.forEachIndexed { index, value ->
             Text(value, Modifier.weight(if (index == 0) 1.4f else 1f).padding(end = 4.dp),
                 style = MaterialTheme.typography.bodySmall,

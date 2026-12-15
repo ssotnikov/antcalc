@@ -154,6 +154,26 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         compose.onNodeWithTag("opennec-expand").assertDoesNotExist()
     }
 
+    @Test fun scalingGeometryStartsBelowFixedStatus() {
+        compose.setContent {
+            MaterialTheme { YagiScalingScreen(initial = null, onSave = null, onCopied = {}) }
+        }
+        val status = compose.onNodeWithTag("ys-nec-status")
+        val statusText = status.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text
+        compose.onAllNodesWithText(statusText, substring = true).assertCountEquals(1)
+        compose.onNodeWithTag("ys-tab-1").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("ys-tab-1").assertIsSelected()
+        val heading = compose.onNodeWithTag("ys-geometry-heading").assertIsDisplayed()
+        assertTrue(heading.fetchSemanticsNode().boundsInRoot.top > status.fetchSemanticsNode().boundsInRoot.bottom)
+        compose.onNodeWithTag("ys-edit-1").performScrollTo().performClick()
+        compose.onNodeWithTag("ys-position-1").performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag("ys-tab-0").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("ys-tab-0").assertIsSelected()
+        compose.onNodeWithTag("ys-examples").assertIsDisplayed()
+    }
+
     @Test fun scalingDiagramSelectsAnElementFromEitherGeometry() {
         compose.setContent {
             MaterialTheme { YagiScalingScreen(initial = null, onSave = null, onCopied = {}) }

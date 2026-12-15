@@ -1,0 +1,1 @@
+Fixed scrolling to Geometry on the Yagi–Uda scaling screen. Table headers now align with values, dashes mark empty cells and the NEC status appears only once.
