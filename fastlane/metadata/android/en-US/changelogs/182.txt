@@ -1,0 +1,1 @@
+- Removed the Expand button below the antenna diagram on the sizing screen. The diagram and dimensions remain visible in the results card.

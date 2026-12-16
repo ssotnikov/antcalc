@@ -30,7 +30,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
     }
 
     @Test fun openDipoleTuningAndRecordOnlyRealMeasurements() {
-        start()
+        start(withJournal = true)
         compose.onNodeWithTag("dipole-total").performScrollTo().performClick()
         compose.onNodeWithTag("tune-selected").performScrollTo().performClick()
         assertSelectedSection(Section.TRIMMING)
@@ -39,8 +39,10 @@ class CalculatorResultsTest : CalculatorUiFixture() {
         compose.onNodeWithTag("length-source-1").performScrollTo().performClick()
         compose.onNodeWithText("Подстройка по шагам").performScrollTo().performClick()
         compose.onNodeWithTag("record-step").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("copy-to-project").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithTag("length-source-0").performScrollTo().performClick()
         edit(FieldKey.ACTUAL_LENGTH, "980")
+        compose.onNodeWithTag("copy-to-project").performScrollTo().assertIsEnabled()
         compose.onNodeWithTag("record-step").performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithText("Следующий замер").performScrollTo().performClick()
         field(FieldKey.MEASURED).assertTextContains("")
@@ -59,6 +61,7 @@ class CalculatorResultsTest : CalculatorUiFixture() {
 
     @Test fun initialSizingShowsPhysicalAndIdealDimensions() {
         start()
+        compose.onNodeWithText("Развернуть", substring = true).assertDoesNotExist()
         compose.onNodeWithTag("monopole-result").assertTextContains("491 мм")
         compose.onNodeWithTag("dipole-total").assertTextContains("Полная длина диполя").assertTextContains("982 мм")
         compose.onNodeWithTag("dipole-arm").assertTextContains("Длина одного плеча").assertTextContains("491 мм")

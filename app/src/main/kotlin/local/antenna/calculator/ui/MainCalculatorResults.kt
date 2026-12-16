@@ -70,13 +70,13 @@ internal fun MainResult(
                         }
                     }
                 }
-                ToolPanel { large ->
+                Column(Modifier.fillMaxWidth()) {
                     val ideal = checkNotNull(state.sizing.ideal)
                     Text(stringResource(R.string.mc_ideal) + " · " +
                         formatLength(context, if (dipole) ideal.dipoleTotalMeters else ideal.monopoleMeters, unit),
                         style = MaterialTheme.typography.bodySmall)
                     Conductor(dipole, model.monopoleMeters / ideal.monopoleMeters,
-                        group.rows[if (dipole) 2 else 0].value, large)
+                        group.rows[if (dipole) 2 else 0].value)
                 }
                 val arm = group.rows.last()
                 Column(Modifier.testTag(arm.tag).semantics(mergeDescendants = true) {}) {
@@ -129,12 +129,12 @@ internal fun MainResult(
 }
 
 @Composable
-private fun Conductor(dipole: Boolean, factor: Double, value: String, large: Boolean) {
+private fun Conductor(dipole: Boolean, factor: Double, value: String) {
     val c = MaterialTheme.colorScheme
     val measure = rememberTextMeasurer()
     val style = MaterialTheme.typography.labelLarge.copy(color = c.primary)
     val description = stringResource(if (dipole) R.string.diagram_dipole else R.string.diagram_monopole)
-    Canvas(Modifier.fillMaxWidth().height(if (large) 235.dp else 120.dp).semantics { contentDescription = description }) {
+    Canvas(Modifier.fillMaxWidth().height(120.dp).semantics { contentDescription = description }) {
         val x = center.x
         val h = size.height
         val dash = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))

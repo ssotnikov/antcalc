@@ -1,5 +1,7 @@
 package local.antenna.calculator.ui
 
+import local.antenna.calculator.journal.JournalViewModel
+import local.antenna.calculator.journal.ProjectsRepository
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.compose.foundation.layout.Box
@@ -28,7 +30,8 @@ abstract class CalculatorUiFixture {
     protected lateinit var model: CalculatorViewModel
     private val persistenceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    protected fun start(draft: CalculatorDraft = CalculatorDraft.defaults().let { it.copy(settings = it.settings.copy(language = AppLanguage.RUSSIAN)) }, fontScale: Float = 1f, layoutDirection: LayoutDirection = LayoutDirection.Ltr, maxWidth: Dp = Dp.Infinity) {
+    protected fun start(draft: CalculatorDraft = CalculatorDraft.defaults().let { it.copy(settings = it.settings.copy(language = AppLanguage.RUSSIAN)) }, fontScale: Float = 1f, layoutDirection: LayoutDirection = LayoutDirection.Ltr, maxWidth: Dp = Dp.Infinity, withJournal: Boolean = false) {
+        val journal = if (withJournal) JournalViewModel(ProjectsRepository(compose.activity.cacheDir.resolve("tuning-projects"))) else null
         compose.runOnUiThread {
             model = CalculatorViewModel(object : SettingsRepository {
                 var value = PersistedCalculatorState.defaults().advance(draft)
@@ -46,7 +49,7 @@ abstract class CalculatorUiFixture {
                 LocalActivityResultRegistryOwner provides compose.activity,
             ) {
                 Box(Modifier.widthIn(max = maxWidth).fillMaxHeight()) {
-                    CalculatorApp(state, model::onEvent) { model.state.value }
+                    CalculatorApp(state, model::onEvent, journal = journal) { model.state.value }
                 }
             }
         }
