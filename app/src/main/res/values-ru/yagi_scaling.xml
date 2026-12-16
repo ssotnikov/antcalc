@@ -31,6 +31,7 @@
     <string name="ys_mounted_error">Доступен пропорциональный перенос. Для поправки на диаметр и проверки NEC нужны модельные размеры.</string>
     <string name="ys_pending">Проверьте допустимость размеров и их сочетания. Для переноса и поправки на диаметр действуют ограничения модели.</string>
     <string name="ys_invalid_saved">Этот расчет нельзя восстановить в текущей версии. Сохраненные размеры доступны в записи проекта.</string>
+    <string name="ys_scale_label">Масштаб</string>
     <string name="ys_factor">Коэффициент масштаба %1$s</string>
     <string name="ys_element">Элемент</string>
     <string name="ys_delta">Изменение длины</string>

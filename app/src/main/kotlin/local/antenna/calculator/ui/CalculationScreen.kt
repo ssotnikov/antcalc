@@ -15,8 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -160,7 +158,7 @@ internal fun CalculationScreen(
 private fun ResultPanel(group: ResultGroup) {
     val colors = MaterialTheme.colorScheme
     val valueColor = if (group.title == R.string.ideal_sizes) {
-        if (colors.surface.luminance() < .5f) Color(0xFFF3BA80) else Color(0xFF824410)
+        colors.tertiary
     } else colors.primary
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth()) {

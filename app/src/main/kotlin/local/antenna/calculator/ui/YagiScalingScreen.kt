@@ -11,7 +11,10 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.foundation.background
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -214,10 +217,12 @@ internal fun YagiScalingScreen(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton({
                     draft = YagiScalingDraft.example().copy(mode = draft.mode, target = "435", targetDiameter = "8").inUnit(draft.unit)
+                    selected = 1
                     examplesOpen = false
                 }, Modifier.testTag("ys-example")) { Text(stringResource(R.string.ys_example)) }
                 TextButton({
                     draft = YagiScalingDraft.r3udkExample(draft.unit)
+                    selected = 1
                     examplesOpen = false
                 }, Modifier.testTag("ys-example-r3udk")) { Text(stringResource(R.string.ys_example_r3udk)) }
             }
@@ -271,11 +276,22 @@ internal fun YagiScalingScreen(
         }
         HelpText(R.string.ys_default_d_help)
         if (result != null) {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("× " + matchingNumber(context, result.factor, 6), color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.headlineMedium)
-                    Text(draft.source + " → " + (if (draft.mode == Mode.DIAMETER) draft.source else draft.target) + " " + stringResource(R.string.mhz))
+            val target = if (draft.mode == Mode.DIAMETER) draft.source else draft.target
+            Surface(Modifier.fillMaxWidth().testTag("ys-scale-summary"),
+                shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                FlowRow(Modifier.padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column {
+                        Text(stringResource(R.string.ys_scale_label), style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("× " + matchingNumber(context, result.factor, 6), color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.headlineSmall)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(stringResource(R.string.frequency) + ", " + stringResource(R.string.mhz),
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(draft.source + " → " + target, style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
         }
@@ -290,14 +306,13 @@ internal fun YagiScalingScreen(
         var editing by rememberSaveable { mutableIntStateOf(-1) }
         var expandedRows by rememberSaveable { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().selectableGroup()) {
-            ScalingTableRow(listOf(stringResource(R.string.ys_element), stringResource(R.string.ys_position_short, unitLabel),
-                stringResource(R.string.ys_length_short, unitLabel), stringResource(R.string.ys_diameter_short, unitLabel)))
+            ElementTableHeader(unitLabel)
             draft.rows.forEachIndexed { i, element ->
-                ScalingTableRow(listOf(scalingElementName(i), if (i == 0) "0" else element.position.ifBlank { "—" },
-                    element.length.ifBlank { "—" }, element.diameter.ifBlank { draft.diameter }.ifBlank { "—" }),
-                    Modifier.fillMaxWidth().testTag("ys-edit-$i")
-                        .background(if (selected == i) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)
-                        .selectable(selected == i) { selected = i; editing = i }.heightIn(min = 48.dp))
+                ElementTableRow(
+                    listOf(scalingElementName(i), if (i == 0) "0" else element.position.ifBlank { "—" },
+                        element.length.ifBlank { "—" }, element.diameter.ifBlank { draft.diameter }.ifBlank { "—" }),
+                    Modifier.testTag("ys-edit-$i"), selected == i,
+                ) { selected = i; editing = i }
             }
         }
         TextButton({ expandedRows = !expandedRows }, Modifier.testTag("ys-fields")) {
@@ -314,13 +329,15 @@ internal fun YagiScalingScreen(
                     draft = draft.copy(rows = draft.rows.toMutableList().also { it[index] = next })
                 }
                 val rowEditor: @Composable () -> Unit = {
-                OutlinedCard(Modifier.fillMaxWidth()) {
+                OutlinedCard(Modifier.fillMaxWidth(), colors = CardDefaults.outlinedCardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(scalingElementLabel(index), style = MaterialTheme.typography.titleMedium)
                             if (index > 1) TextButton({
                                 editing = -1
+                                if (selected >= index) selected--
                                 draft = draft.copy(rows = draft.rows.filterIndexed { i, _ -> i != index })
                             }) { Text(stringResource(R.string.ys_remove)) }
                         }
@@ -359,7 +376,7 @@ internal fun YagiScalingScreen(
                 }
                 if (editing == index) {
                     @OptIn(ExperimentalMaterial3Api::class)
-                    ModalBottomSheet(onDismissRequest = { editing = -1 }) {
+                    ModalBottomSheet(onDismissRequest = { editing = -1 }, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                         Column(Modifier.padding(14.dp).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                             rowEditor()
                             Button({ editing = -1 }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lab_done)) }
@@ -368,7 +385,7 @@ internal fun YagiScalingScreen(
                 } else if (expandedRows) rowEditor()
             }
         }
-        OutlinedButton({ editing = draft.rows.size; draft = draft.copy(rows = draft.rows + ScalingRow("", "")) },
+        OutlinedButton({ selected = draft.rows.size; editing = selected; draft = draft.copy(rows = draft.rows + ScalingRow("", "")) },
             enabled = draft.rows.size < YagiScaling.MAX_ELEMENTS) { Text(stringResource(R.string.ys_add)) }
         Spacer(anchor(2))
         if (result == null) {
@@ -434,20 +451,14 @@ internal fun YagiScalingScreen(
             }
             SelectionContainer {
                 Column(Modifier.selectableGroup().testTag("ys-dimensions-table")) {
-                    ScalingTableRow(listOf(stringResource(R.string.ys_element),
-                        stringResource(R.string.ys_position_short, unitLabel),
-                        stringResource(R.string.ys_length_short, unitLabel),
-                        stringResource(R.string.ys_diameter_short, unitLabel)))
+                    ElementTableHeader(unitLabel)
                     working.forEachIndexed { index, element ->
-                        val active = current == index
-                        ScalingTableRow(
-                            listOf("${scalingElementName(index)} · ${scalingElementLabel(index)}",
-                                resultNumber(element.position), resultNumber(element.length), diameterNumber(element.diameter)),
-                            Modifier.fillMaxWidth().testTag("ys-diagram-selection-$index")
-                                .background(if (active) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface)
-                                .selectable(active, role = Role.RadioButton) { selected = index }
-                                .heightIn(min = 48.dp),
-                        )
+                        ElementTableRow(
+                            listOf(scalingElementName(index), resultNumber(element.position),
+                                resultNumber(element.length), diameterNumber(element.diameter)),
+                            Modifier.testTag("ys-diagram-selection-$index"), current == index,
+                            subtitle = scalingElementLabel(index),
+                        ) { selected = index }
                     }
                 }
             }
@@ -564,6 +575,46 @@ internal fun ScalingField(
 }
 
 @Composable
+private fun ElementTableHeader(unit: String) {
+    ElementTableRow(listOf(stringResource(R.string.ys_element), stringResource(R.string.ys_position_short, unit),
+        stringResource(R.string.ys_length_short, unit), stringResource(R.string.ys_diameter_short, unit)))
+}
+
+@Composable
+private fun ElementTableRow(
+    cells: List<String>, modifier: Modifier = Modifier, selected: Boolean = false,
+    subtitle: String? = null, onSelect: (() -> Unit)? = null,
+) {
+    val colors = MaterialTheme.colorScheme
+    val interactive = if (onSelect == null) Modifier else Modifier
+        .selectable(selected, role = Role.RadioButton, onClick = onSelect).heightIn(min = 48.dp)
+    Row(modifier.fillMaxWidth().then(interactive).drawBehind {
+        if (selected) {
+            val x = 1.5.dp.toPx()
+            val half = 11.dp.toPx()
+            drawLine(colors.primary, Offset(x, center.y - half), Offset(x, center.y + half),
+                strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+        }
+    }.padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1.55f)) {
+            Text(cells.first(), style = MaterialTheme.typography.bodySmall,
+                color = if (selected) colors.primary else colors.onSurface,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant)
+        }
+        cells.drop(1).forEachIndexed { index, value ->
+            Text(value, Modifier.weight(if (index == 2) .8f else 1f).padding(start = 4.dp),
+                textAlign = TextAlign.End, style = MaterialTheme.typography.bodySmall,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                color = if (onSelect == null) colors.onSurfaceVariant else colors.onSurface)
+        }
+    }
+    HorizontalDivider()
+}
+
+@Composable
 internal fun ScalingTableRow(cells: List<String>, modifier: Modifier = Modifier.fillMaxWidth()) {
     Row(modifier.padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         cells.forEachIndexed { index, value ->
@@ -643,8 +694,8 @@ private fun ScalingDrawing(
                     val original = layer == 0 && layerChoice == 2
                     elements.forEachIndexed { index, element ->
                         val (top, bottom) = elementSegment(element, size)
-                        val color = if (original) colors.onSurfaceVariant else if (index == selected) colors.tertiary else colors.primary
-                        val width = (if (original) 2 else 3).dp.toPx()
+                        val color = if (index == selected) colors.primary else colors.onSurfaceVariant
+                        val width = (if (index == selected) 4 else 2).dp.toPx()
                         val path = if (original) dash else null
                         val gap = if (original) beforeGap else afterGap
                         if (index == 1 && gap != null && gap > 0.0) {
@@ -661,12 +712,13 @@ private fun ScalingDrawing(
                 val order = listOf(selected) + after.indices.filter { it != selected }
                 for (index in order) {
                     val (top, _) = elementSegment(shown[index], size)
-                    val text = measurer.measure(scalingElementName(index), markerStyle)
+                    val text = measurer.measure(scalingElementName(index),
+                        if (index == selected) markerStyle.copy(fontWeight = FontWeight.Bold) else markerStyle)
                     val from = (top.x - text.size.width / 2f).coerceIn(0f, (size.width - text.size.width).coerceAtLeast(0f))
                     val right = from + text.size.width + 4.dp.toPx()
                     if (occupied.any { (a, b) -> from < b && right > a }) continue
                     occupied += from to right
-                    drawText(text, color = if (index == selected) colors.tertiary else colors.onSurfaceVariant,
+                    drawText(text, color = if (index == selected) colors.primary else colors.onSurfaceVariant,
                         topLeft = Offset(from, (labelBottom - text.size.height).coerceAtLeast(0f)))
                 }
             }

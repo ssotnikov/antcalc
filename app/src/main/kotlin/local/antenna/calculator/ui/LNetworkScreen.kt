@@ -161,7 +161,7 @@ internal fun LNetworkScreen(
         HelpText(R.string.l_network_scope)
     }
     if (pending != null) {
-        AlertDialog(
+        AppAlertDialog(
             onDismissRequest = onResolveTransfer,
             title = { Text(stringResource(R.string.l_network_transfer_title)) },
             text = {

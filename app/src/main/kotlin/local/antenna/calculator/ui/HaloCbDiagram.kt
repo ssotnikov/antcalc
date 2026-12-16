@@ -12,7 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -61,7 +60,7 @@ internal enum class HaloDiagramType(val description: Int) {
 internal fun HaloDiagram(type: HaloDiagramType) {
     val colors = MaterialTheme.colorScheme
     val wire = colors.secondary
-    val amber = if (colors.surface.luminance() < .5f) Color(0xFFF7C879) else Color(0xFF805000)
+    val amber = colors.feedMarker
     val labelColor = colors.onSurface
     val description = stringResource(type.description)
     val feed = stringResource(R.string.halo_feed)

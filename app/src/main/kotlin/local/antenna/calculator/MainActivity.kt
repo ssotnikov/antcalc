@@ -13,7 +13,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.SideEffect
-import androidx.compose.foundation.isSystemInDarkTheme
+import android.app.UiModeManager
+import android.os.Build
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import local.antenna.calculator.ui.calculatorColors
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.createSavedStateHandle
@@ -43,19 +48,23 @@ class MainActivity : ComponentActivity() {
             initializer { MeasurementViewModel(container.measurementStorage) }
         })[MeasurementViewModel::class.java]
         splash.setKeepOnScreenCondition { calculator.state.value.loading }
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(0xFF101D26.toInt()),
-        )
         setContent {
             val state by calculator.state.collectAsState()
-            val dark = if (state.loading) true else when (state.draft.settings.theme) {
-                AppTheme.SYSTEM -> isSystemInDarkTheme()
-                AppTheme.LIGHT -> false
-                AppTheme.DARK -> true
+            val theme = if (state.loading) AppTheme.SYSTEM else state.draft.settings.theme
+            val surface = calculatorColors(theme).surface
+            val dark = surface.luminance() < 0.5f
+            LaunchedEffect(state.loading, theme) {
+                if (!state.loading && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    // Persist the splash mode for the next process start. AUTO clears the app override.
+                    getSystemService(UiModeManager::class.java)?.setApplicationNightMode(when (theme) {
+                        AppTheme.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+                        AppTheme.LIGHT -> UiModeManager.MODE_NIGHT_NO
+                        AppTheme.DARK -> UiModeManager.MODE_NIGHT_YES
+                    })
+                }
             }
             SideEffect {
-                if (!state.loading) window.setBackgroundDrawable(ColorDrawable(if (dark) 0xFF101D26.toInt() else 0xFFF4F7FA.toInt()))
+                window.setBackgroundDrawable(ColorDrawable(surface.toArgb()))
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { dark },
                     navigationBarStyle = SystemBarStyle.auto(0xE6FFFFFF.toInt(), 0x80101D26.toInt()) { dark },

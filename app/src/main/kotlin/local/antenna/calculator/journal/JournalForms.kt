@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -258,22 +259,24 @@ private fun JournalDateTime(time: OffsetDateTime, enabled: Boolean, onChange: (O
     val context = LocalContext.current
     val activity = LocalActivity.current
     val configuration = LocalConfiguration.current
-    val dialogContext = remember(activity, configuration) {
-        activity?.let { ContextThemeWrapper(it, 0).apply { applyOverrideConfiguration(configuration) } }
+    val pickerTheme = if (MaterialTheme.colorScheme.surface.luminance() < .5f)
+        R.style.CalculatorPickerDark else R.style.CalculatorPickerLight
+    val dialogContext = remember(activity, configuration, pickerTheme) {
+        activity?.let { ContextThemeWrapper(it, pickerTheme).apply { applyOverrideConfiguration(configuration) } }
     }
     Text(stringResource(R.string.journal_date), style = MaterialTheme.typography.labelLarge)
     Text(JournalPresentation(context).date(time))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(enabled = enabled, modifier = Modifier.weight(1f), onClick = {
             val host = dialogContext ?: return@OutlinedButton
-            DatePickerDialog(host, { _, year, month, day ->
+            DatePickerDialog(host, pickerTheme, { _, year, month, day ->
                 val date = java.time.LocalDate.of(year, month + 1, day)
                 onChange(date.atTime(time.toLocalTime()).atZone(ZoneId.systemDefault()).toOffsetDateTime())
             }, time.year, time.monthValue - 1, time.dayOfMonth).show()
         }) { Text(stringResource(R.string.journal_date_change)) }
         OutlinedButton(enabled = enabled, modifier = Modifier.weight(1f), onClick = {
             val host = dialogContext ?: return@OutlinedButton
-            TimePickerDialog(host, { _, hour, minute ->
+            TimePickerDialog(host, pickerTheme, { _, hour, minute ->
                 onChange(time.toLocalDate().atTime(hour, minute).atZone(ZoneId.systemDefault()).toOffsetDateTime())
             }, time.hour, time.minute, DateFormat.is24HourFormat(context)).show()
         }) { Text(stringResource(R.string.journal_time_change)) }

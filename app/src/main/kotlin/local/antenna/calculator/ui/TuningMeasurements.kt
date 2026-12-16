@@ -70,7 +70,7 @@ internal fun VnaFrequencyPicker(
         else -> points.getOrNull(index)?.hertz
     }?.roundToLong()
     val hz = selected?.takeIf { it in Frequency.MIN_HERTZ..Frequency.MAX_HERTZ }
-    AlertDialog(onDismissRequest = { show = false }, title = { Text(stringResource(R.string.mc_source)) },
+    AppAlertDialog(onDismissRequest = { show = false }, title = { Text(stringResource(R.string.mc_source)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (traces.size > 1) ToolTabs(traces.map { it.name }, slot) { slot = it }

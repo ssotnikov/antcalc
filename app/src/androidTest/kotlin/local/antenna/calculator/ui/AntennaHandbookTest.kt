@@ -9,6 +9,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import local.antenna.calculator.R
+import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -27,6 +30,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         openHandbook()
         val scrollbar = compose.onNodeWithTag("handbook-vertical-scrollbar")
         scrollbar.assertIsDisplayed()
+        // The initial composition must not inflate off-screen cards.
+        compose.onNodeWithTag("handbook-open-beverage").assertDoesNotExist()
         scrollbar.performTouchInput { swipeDown(startY = top + height * 0.02f, endY = height * 0.65f) }
         scrollbar.assert(SemanticsMatcher("scrolled beyond halfway") {
             it.config[SemanticsProperties.ProgressBarRangeInfo].current > 0.5f
@@ -36,8 +41,9 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         scrollbar.assert(SemanticsMatcher("returned to the top") {
             it.config[SemanticsProperties.ProgressBarRangeInfo].current == 0f
         })
-        compose.onNodeWithTag("handbook-search").performTextReplacement("нет такой антенны")
+        enterSearch("нет такой антенны")
         scrollbar.assertDoesNotExist()
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("empty")
         compose.onNodeWithTag("handbook-empty").assertExists()
     }
 
@@ -50,16 +56,20 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         compose.onNodeWithTag("open-antenna-handbook").assertDoesNotExist()
         pressBack()
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
         val clearSearch = compose.onNodeWithTag("journal-clear-search")
         clearSearch.assertDoesNotExist()
-        search.performTextReplacement("нет такой антенны")
+        enterSearch("нет такой антенны")
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("empty")
         compose.onNodeWithTag("handbook-empty").assertExists()
         compose.onNodeWithTag("handbook-open-dipole").assertDoesNotExist()
-        clearSearch.performClick()
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("filters")
+        clearSearch.performScrollTo().assertIsDisplayed().performClick()
         clearSearch.assertDoesNotExist()
+        revealEntry("dipole")
         compose.onNodeWithTag("handbook-open-dipole").assertExists()
-        search.performTextReplacement("диполь")
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("filters")
+        enterSearch("диполь")
+        revealEntry("dipole")
         compose.onNodeWithTag("handbook-open-dipole").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-dipole-illustration").assertIsDisplayed()
@@ -70,7 +80,7 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-dipole").assertExists()
         back()
-        search.assertTextContains("диполь")
+        assertRestoredSearch("диполь")
         back()
         assertSelectedSection(Section.TOOLS)
     }
@@ -78,15 +88,17 @@ class AntennaHandbookTest : CalculatorUiFixture() {
     @Test fun windomAndZeppDisplayAssemblyStepsAndOriginalSources() {
         start(maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
 
-        search.performTextReplacement("W8GZ")
+        enterSearch("W8GZ")
+        revealEntry("windom")
         compose.onNodeWithTag("handbook-open-windom").performScrollTo().performClick()
         compose.onNodeWithText("1. Выберите схему питания", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("handbook-windom-qst").performScrollTo().assertIsDisplayed()
         back()
 
-        search.performTextReplacement("zepp")
+        assertRestoredSearch("W8GZ")
+        enterSearch("zepp")
+        revealEntry("end-fed-zepp")
         compose.onNodeWithTag("handbook-open-end-fed-zepp").performScrollTo().performClick()
         compose.onNodeWithText("1. Разметьте полотно и линию", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("handbook-end-fed-zepp-arrl").performScrollTo().assertIsDisplayed()
@@ -95,9 +107,9 @@ class AntennaHandbookTest : CalculatorUiFixture() {
     @Test fun groundPlaneOpensIllustrationAndCalculatorFromItsCard() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("ground plane")
+        enterSearch("ground plane")
         compose.onNodeWithTag("handbook-open-dipole").assertDoesNotExist()
+        revealEntry("ground-plane")
         compose.onNodeWithTag("handbook-open-ground-plane").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-ground-plane-illustration").assertIsDisplayed().performClick()
@@ -109,15 +121,15 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-ground-plane").assertExists()
         back()
-        search.assertTextContains("ground plane")
+        assertRestoredSearch("ground plane")
     }
 
     @Test fun jPoleCalculatorReturnsToItsCardAndKeepsTheSearch() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("j-pole")
+        enterSearch("j-pole")
         compose.onNodeWithTag("handbook-open-ground-plane").assertDoesNotExist()
+        revealEntry("j-pole")
         compose.onNodeWithTag("handbook-open-j-pole").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-j-pole-illustration").assertIsDisplayed()
@@ -128,14 +140,14 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-j-pole").assertExists()
         back()
-        search.assertTextContains("j-pole")
+        assertRestoredSearch("j-pole")
     }
 
     @Test fun slimJimThumbnailOpensItsCardAndExistingCalculator() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("slim jim")
+        enterSearch("slim jim")
+        revealEntry("slim-jim")
         compose.onNodeWithTag("handbook-open-slim-jim").performScrollTo()
         compose.onNodeWithTag("handbook-thumbnail-slim-jim", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("handbook-open-slim-jim").performClick()
@@ -149,7 +161,7 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-slim-jim").assertExists()
         back()
-        search.assertTextContains("slim jim")
+        assertRestoredSearch("slim jim")
     }
 
     @Test fun quadCardOpensTheSquareCalculatorAndKeepsTheFrequency() {
@@ -163,7 +175,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
 
         openHandbook()
-        compose.onNodeWithTag("handbook-search").performTextReplacement("квадрат")
+        enterSearch("квадрат")
+        revealEntry("quad")
         compose.onNodeWithTag("handbook-open-quad").performScrollTo().performClick()
         compose.onNodeWithTag("handbook-quad-illustration").assertIsDisplayed()
         compose.onNodeWithTag("handbook-open-sizing").performScrollTo().performClick()
@@ -177,8 +190,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
     @Test fun deltaCardOpensTriangleAndReturnsToTheCorrectCard() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("delta loop")
+        enterSearch("delta loop")
+        revealEntry("delta")
         compose.onNodeWithTag("handbook-open-delta").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-delta-illustration").assertIsDisplayed()
@@ -188,14 +201,14 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-delta").assertExists()
         back()
-        search.assertTextContains("delta loop")
+        assertRestoredSearch("delta loop")
     }
 
     @Test fun hb9cvCardOpensTheCalculatorAndReturnsToTheCatalog() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("hb9cv")
+        enterSearch("hb9cv")
+        revealEntry("hb9cv")
         compose.onNodeWithTag("handbook-open-hb9cv").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-hb9cv-illustration").assertIsDisplayed()
@@ -206,14 +219,14 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-hb9cv").assertExists()
         back()
-        search.assertTextContains("hb9cv")
+        assertRestoredSearch("hb9cv")
     }
 
     @Test fun yagiCardReturnsFromItsCalculatorAndKeepsTheSearch() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("волновой канал")
+        enterSearch("волновой канал")
+        revealEntry("yagi")
         compose.onNodeWithTag("handbook-open-yagi").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-yagi-illustration").assertIsDisplayed()
@@ -223,14 +236,14 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-yagi").assertExists()
         back()
-        search.assertTextContains("волновой канал")
+        assertRestoredSearch("волновой канал")
     }
 
     @Test fun invertedVCardReturnsFromItsGeometryCalculator() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("наклонный диполь")
+        enterSearch("наклонный диполь")
+        revealEntry("inverted-v")
         compose.onNodeWithTag("handbook-open-inverted-v").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-inverted-v-illustration").assertIsDisplayed()
@@ -240,14 +253,14 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-inverted-v").assertExists()
         back()
-        search.assertTextContains("наклонный диполь")
+        assertRestoredSearch("наклонный диполь")
     }
 
     @Test fun moxonCardReturnsFromItsCalculator() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("моксон")
+        enterSearch("моксон")
+        revealEntry("moxon")
         compose.onNodeWithTag("handbook-open-moxon").performScrollTo().performClick()
 
         compose.onNodeWithTag("handbook-moxon-illustration").assertIsDisplayed()
@@ -257,7 +270,7 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-moxon").assertExists()
         back()
-        search.assertTextContains("моксон")
+        assertRestoredSearch("моксон")
     }
 
     @Test fun filteredHaloHasOneFamilyAndReturnsFromItsCalculator() {
@@ -265,14 +278,19 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         openHandbook()
         val wireHeading = compose.onNodeWithText("Диполи и проволочные (", substring = true)
         val verticalHeading = compose.onNodeWithText("Вертикальные и шлейфовые (", substring = true)
+        val list = compose.onNodeWithTag("antenna-handbook")
+        list.performScrollToKey(R.string.handbook_wire)
         wireHeading.assertExists()
+        list.performScrollToKey(R.string.handbook_vertical)
         verticalHeading.assertExists()
+        list.performScrollToKey("filters")
 
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("Halo CB")
+        enterSearch("Halo CB")
+        list.performScrollToKey(R.string.handbook_wire)
         wireHeading.assertExists()
         verticalHeading.assertDoesNotExist()
         compose.onNodeWithTag("handbook-open-dipole").assertDoesNotExist()
+        revealEntry("halo")
         compose.onNodeWithTag("handbook-open-halo").performScrollTo().performClick()
         compose.onNodeWithTag("handbook-halo-illustration").assertIsDisplayed()
         compose.onNodeWithTag("handbook-open-sizing").performScrollTo().performClick()
@@ -280,7 +298,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-halo").assertExists()
         back()
-        search.assertTextContains("Halo CB")
+        assertRestoredSearch("Halo CB")
+        list.performScrollToKey(R.string.handbook_wire)
         wireHeading.assertExists()
         verticalHeading.assertDoesNotExist()
     }
@@ -288,8 +307,8 @@ class AntennaHandbookTest : CalculatorUiFixture() {
     @Test fun w3dzzAliasOpensTheTrapCardAndReturnsFromItsCalculator() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        val search = compose.onNodeWithTag("handbook-search")
-        search.performTextReplacement("W3DZZ")
+        enterSearch("W3DZZ")
+        revealEntry("trap")
         compose.onNodeWithTag("handbook-open-trap").performScrollTo().performClick()
         compose.onNodeWithTag("handbook-trap-illustration").assertIsDisplayed()
         compose.onNodeWithTag("handbook-trap-original").performScrollTo().assertIsDisplayed()
@@ -298,26 +317,45 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         back()
         compose.onNodeWithTag("handbook-trap").assertExists()
         back()
-        search.assertTextContains("W3DZZ")
+        assertRestoredSearch("W3DZZ")
     }
 
     @Test fun beverageAppearsForReceptionAndIsExcludedForTransmission() {
         start(fontScale = 2f, maxWidth = 320.dp)
         openHandbook()
-        compose.onNodeWithTag("handbook-search").performTextReplacement("beverage")
+        enterSearch("beverage")
         val entry = compose.onNodeWithTag("handbook-open-beverage")
+        revealEntry("beverage")
         entry.assertExists()
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("filters")
 
         compose.onNodeWithText("Любое назначение").performScrollTo().performClick()
         compose.onNodeWithText("Передача").performClick()
         entry.assertDoesNotExist()
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("empty")
         compose.onNodeWithTag("handbook-empty").assertExists()
 
         compose.onNodeWithText("Передача").performScrollTo().performClick()
         compose.onNodeWithText("Прием").performClick()
+        revealEntry("beverage")
         entry.performScrollTo().performClick()
         compose.onNodeWithTag("handbook-beverage-illustration").assertIsDisplayed()
         compose.onNodeWithTag("handbook-open-sizing").assertDoesNotExist()
+    }
+
+    private fun enterSearch(query: String) {
+        val search = compose.onNodeWithTag("handbook-search")
+        search.performTextReplacement(query)
+        search.performImeAction()
+    }
+
+    private fun assertRestoredSearch(query: String) {
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("filters")
+        compose.onNodeWithTag("handbook-search").assertTextContains(query)
+    }
+
+    private fun revealEntry(id: String) {
+        compose.onNodeWithTag("antenna-handbook").performScrollToKey("antenna-$id")
     }
 
     private fun openHandbook() {

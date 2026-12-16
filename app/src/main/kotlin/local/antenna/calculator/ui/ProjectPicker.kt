@@ -16,8 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -168,9 +166,8 @@ internal fun ProjectSearchField(
 ) {
     val focus = LocalFocusManager.current
     val colors = MaterialTheme.colorScheme
-    val dark = colors.surface.luminance() < .5f
-    val background = if (dark) Color(0xFF243342) else Color(0xFFE8EDF2)
-    val muted = if (dark) Color(0xFFA5B1BD) else Color(0xFF626F7B)
+    val background = colors.surfaceContainer
+    val muted = colors.onSurfaceVariant
     val hint = stringResource(label)
     BasicTextField(
         value = query,

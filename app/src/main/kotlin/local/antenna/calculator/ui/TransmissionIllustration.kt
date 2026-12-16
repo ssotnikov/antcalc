@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -49,7 +48,7 @@ internal fun TransmissionDiagram(
     outputStatus: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    val warm = if (colors.surface.luminance() < .5f) Color(0xFFF3BA80) else Color(0xFF824410)
+    val warm = colors.tertiary
     val ratio = fraction?.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0)?.toFloat()
     val isReflection = style == TransmissionIllustration.REFLECTION
     val typography = MaterialTheme.typography

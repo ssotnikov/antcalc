@@ -15,8 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
@@ -309,7 +307,7 @@ private fun loopDrawing(shape: LoopShape, size: Size): LoopDrawing {
 private fun LoopDiagram(shape: LoopShape, feed: LoopFeed, description: String, onFeed: (LoopFeed) -> Unit) {
     val color = MaterialTheme.colorScheme
     val colorForLabel = color.secondary
-    val marker = if (color.surface.luminance() < .5f) Color(0xFFF6C487) else Color(0xFF8D4A12)
+    val marker = color.feedMarker
     val choose by rememberUpdatedState(onFeed)
     Canvas(Modifier.fillMaxWidth().height(168.dp).testTag("loop-diagram").semantics { contentDescription = description }
         .pointerInput(shape) {

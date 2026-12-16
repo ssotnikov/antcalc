@@ -305,13 +305,57 @@ class CalculatorNavigationTest : CalculatorUiFixture() {
         compose.onNodeWithTag("nav-SIZING").assertIsSelected()
     }
 
-    @Test fun loadingUsesStartupBackgroundBeforeSettingsAreRestored() {
-        val loading = CalculatorUiState(loading = true)
-        compose.setContent { CalculatorApp(loading, {}) { loading } }
+    @Test fun paletteKeepsSearchAndChartAccentsDistinct() {
+        val theme = mutableStateOf(AppTheme.LIGHT)
+        compose.setContent {
+            CalculatorTheme(theme.value) {
+                val colors = MaterialTheme.colorScheme
+                check(setOf(colors.primary, colors.secondary, colors.tertiary).size == 3)
+                ProjectSearchField("", {}, local.antenna.calculator.R.string.journal_project_search, androidx.compose.ui.Modifier.testTag("palette-search"))
+            }
+        }
+        for ((mode, expected) in listOf(AppTheme.LIGHT to Color(0xFFEAF0F4), AppTheme.DARK to Color(0xFF1B303C))) {
+            compose.runOnIdle { theme.value = mode }
+            val image = compose.onNodeWithTag("palette-search").captureToImage().toPixelMap()
+            assertEquals(expected, image[image.width / 2, 2])
+        }
+    }
+
+    @Test fun settingsBarChangesWithTheContentOnTheSameFrame() {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(theme = AppTheme.DARK)))
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("open-settings").performClick()
+        for ((mode, expected) in listOf(AppTheme.LIGHT to Color(0xFFF4F7FA), AppTheme.DARK to Color(0xFF101D26))) {
+            val control = compose.onNodeWithTag("theme-$mode").performScrollTo()
+            compose.waitForIdle()
+            compose.mainClock.autoAdvance = false
+            try {
+                control.performClick()
+                compose.mainClock.advanceTimeBy(48)
+                val header = compose.onNodeWithTag("screen-title").captureToImage().toPixelMap()
+                val body = compose.onNodeWithTag("settings-scroll").captureToImage().toPixelMap()
+                assertEquals(expected, body[1, 1])
+                assertEquals(expected, header[header.width - 2, 1])
+            } finally {
+                compose.mainClock.autoAdvance = true
+            }
+        }
+    }
+
+    @Test fun loadingFollowsTheResolvedPalette() {
+        val theme = mutableStateOf(AppTheme.LIGHT)
+        compose.setContent {
+            val state = CalculatorUiState(loading = true)
+            val loading = state.copy(draft = state.draft.copy(settings = state.draft.settings.copy(theme = theme.value)))
+            CalculatorApp(loading, {}) { loading }
+        }
         compose.waitUntil(timeoutMillis = 10000) { compose.activity.hasWindowFocus() }
-        val pixels = compose.onRoot().captureToImage().toPixelMap()
-        assertEquals("Loading must not draw a light frame before the saved theme is known",
-            Color(0xFF101D26), pixels[pixels.width / 4, pixels.height / 2])
+        for ((mode, color) in listOf(AppTheme.LIGHT to Color(0xFFF4F7FA), AppTheme.DARK to Color(0xFF101D26))) {
+            compose.runOnIdle { theme.value = mode }
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            assertEquals(color, pixels[pixels.width / 4, pixels.height / 2])
+        }
     }
 
     @Test fun navigationWithKeyboardPreservesIndependentInputsAndBack() {

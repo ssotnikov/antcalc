@@ -12,8 +12,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -326,7 +324,7 @@ private fun JPoleTableRow(cells: List<String>) {
 private fun JPoleDiagram(left: Int, right: Int, showDimensions: Boolean = false) {
     val label = stringResource(if (showDimensions) R.string.jpole_overview else R.string.jpole_theory)
     val colors = MaterialTheme.colorScheme
-    val gold = if (colors.surface.luminance() < 0.5f) Color(0xFFF7C879) else Color(0xFFA35400)
+    val gold = colors.feedMarker
     val metal = colors.secondary
     val matchingSection = if (showDimensions) metal else gold
     val guide = colors.outline

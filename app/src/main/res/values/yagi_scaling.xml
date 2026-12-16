@@ -31,6 +31,7 @@
     <string name="ys_mounted_error">Proportional scaling is available. Diameter correction and NEC checks require dimensions from a model.</string>
     <string name="ys_pending">Check the dimensions and their combination against the model limits.</string>
     <string name="ys_invalid_saved">This saved calculation cannot be reopened in this version. Its recorded dimensions remain in the project.</string>
+    <string name="ys_scale_label">Scale</string>
     <string name="ys_factor">Scale factor %1$s</string>
     <string name="ys_element">Element</string>
     <string name="ys_delta">Change in length</string>

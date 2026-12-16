@@ -19,12 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
@@ -177,13 +175,13 @@ internal fun MeasurementChart(
                 listOf(band.lower, band.upper).filter { edge -> edge.hertz in first..last &&
                     edge.kind.name in setOf("MEASURED", "ESTIMATED") }.forEach { edge ->
                     val center = Offset(x(edge.hertz), thresholdY)
-                    drawCircle(colors.tertiary, 5.dp.toPx(), center)
+                    drawCircle(colors.secondary, 5.dp.toPx(), center)
                     if (edge.kind.name == "ESTIMATED") drawCircle(colors.surface, 3.dp.toPx(), center)
                 }
                 if (band.minimum.hertz in first..last)
                     drawCircle(colors.secondary, 4.dp.toPx(), Offset(x(band.minimum.hertz), y(band.minimum.swr)))
             }
-            drawLine(colors.tertiary, Offset(left, thresholdY), Offset(right, thresholdY),
+            drawLine(colors.secondary, Offset(left, thresholdY), Offset(right, thresholdY),
                 strokeWidth = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
         }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -281,10 +279,8 @@ internal fun MeasurementChart(
 
 @Composable
 internal fun measurementTraceColor(slot: Int) =
-    when {
-        slot == 0 -> MaterialTheme.colorScheme.primary
-        MaterialTheme.colorScheme.surface.luminance() < 0.5f -> Color(0xFFF4C28F)
-        else -> Color(0xFF935114)
+    with(MaterialTheme.colorScheme) {
+        if (slot == 0) primary else tertiary
     }
 
 private data class Series(val slot: Int, val reactance: Boolean, val points: List<Pair<Double, Double?>>)

@@ -2,7 +2,8 @@ package local.antenna.calculator.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.MutatePriority
-import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -43,7 +44,7 @@ import local.antenna.calculator.R
 import kotlin.math.roundToInt
 
 @Composable
-internal fun HandbookCatalogScrollbar(scroll: ScrollState, modifier: Modifier) {
+internal fun HandbookCatalogScrollbar(scroll: LazyListState, modifier: Modifier) {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val thumbColor = if (dark) Color(0xFF6E899A) else Color(0xFF5C7587)
     val activeThumbColor = if (dark) Color(0xFFA0C3D7) else Color(0xFF2D526B)
@@ -64,7 +65,7 @@ internal fun HandbookCatalogScrollbar(scroll: ScrollState, modifier: Modifier) {
                     val top = thumbTop(scroll, rail - thumb)
                     if (point.y !in top..(top + thumb)) {
                         val target = scrollAt(scroll, rail - thumb, point.y - thumb / 2)
-                        scope.launch { scroll.scrollTo(target) }
+                        scroll.seek(target)
                     }
                 }
             }
@@ -88,22 +89,22 @@ internal fun HandbookCatalogScrollbar(scroll: ScrollState, modifier: Modifier) {
                     val travel = rail - scroll.scrollThumbLength(rail, minimumThumb)
                     if (travel > 0f) {
                         val target = scrollAt(scroll, travel, change.position.y - grabOffset)
-                        scroll.dispatchRawDelta((target - scroll.value).toFloat())
+                        scroll.seek(target)
                     }
                 }
             }
             .onKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
-                val target = when (event.key) {
-                    Key.DirectionUp -> scroll.value - arrowStep
-                    Key.DirectionDown -> scroll.value + arrowStep
-                    Key.PageUp -> scroll.value - scroll.viewportSize
-                    Key.PageDown -> scroll.value + scroll.viewportSize
-                    Key.MoveHome -> 0
-                    Key.MoveEnd -> scroll.maxValue
+                val page = scroll.layoutInfo.viewportSize.height
+                when (event.key) {
+                    Key.MoveHome -> scroll.seek(0f)
+                    Key.MoveEnd -> scroll.seek(1f)
+                    Key.DirectionUp -> scope.launch { scroll.scrollBy(-arrowStep.toFloat()) }
+                    Key.DirectionDown -> scope.launch { scroll.scrollBy(arrowStep.toFloat()) }
+                    Key.PageUp -> scope.launch { scroll.scrollBy(-page.toFloat()) }
+                    Key.PageDown -> scope.launch { scroll.scrollBy(page.toFloat()) }
                     else -> return@onKeyEvent false
                 }
-                scope.launch { scroll.scrollTo(target.coerceIn(0, scroll.maxValue)) }
                 true
             }
             .onFocusChanged { focused = it.isFocused }
@@ -112,8 +113,7 @@ internal fun HandbookCatalogScrollbar(scroll: ScrollState, modifier: Modifier) {
                 contentDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo(scroll.scrollFraction, 0f..1f)
                 setProgress { progress ->
-                    val target = (scroll.maxValue * progress.coerceIn(0f, 1f)).roundToInt()
-                    scope.launch { scroll.scrollTo(target) }
+                    scroll.seek(progress)
                     true
                 }
             }
@@ -134,7 +134,38 @@ internal fun HandbookCatalogScrollbar(scroll: ScrollState, modifier: Modifier) {
     }
 }
 
-private fun thumbTop(scroll: ScrollState, travel: Float): Float = travel * scroll.scrollFraction
+private fun thumbTop(scroll: LazyListState, travel: Float): Float = travel * scroll.scrollFraction
 
-private fun scrollAt(scroll: ScrollState, travel: Float, thumbTop: Float): Int =
-    if (travel > 0f) (scroll.maxValue * (thumbTop / travel).coerceIn(0f, 1f)).roundToInt() else scroll.value
+private fun scrollAt(scroll: LazyListState, travel: Float, thumbTop: Float): Float =
+    if (travel > 0f) (thumbTop / travel).coerceIn(0f, 1f) else scroll.scrollFraction
+
+// Work in item units so a drag can jump across the catalog without measuring skipped rows.
+private val LazyListState.visibleSpan: Float
+    get() = with(layoutInfo) {
+        val first = visibleItemsInfo.firstOrNull() ?: return 0f
+        val last = visibleItemsInfo.last()
+        val clippedStart = ((viewportStartOffset - first.offset).toFloat() / first.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+        val clippedEnd = ((last.offset + last.size - viewportEndOffset).toFloat() / last.size.coerceAtLeast(1)).coerceIn(0f, 1f)
+        (last.index - first.index + 1f - clippedStart - clippedEnd).coerceAtLeast(0f)
+    }
+
+private val LazyListState.scrollFraction: Float
+    get() {
+        if (!canScrollBackward) return 0f
+        if (!canScrollForward) return 1f
+        val first = layoutInfo.visibleItemsInfo.firstOrNull() ?: return 0f
+        val offset = (layoutInfo.viewportStartOffset - first.offset).toFloat() / first.size.coerceAtLeast(1)
+        return ((first.index + offset) / (layoutInfo.totalItemsCount - visibleSpan).coerceAtLeast(.01f)).coerceIn(0f, 1f)
+    }
+
+private fun LazyListState.scrollThumbLength(rail: Float, minimum: Float): Float =
+    (rail * visibleSpan / layoutInfo.totalItemsCount.coerceAtLeast(1)).coerceIn(minimum.coerceAtMost(rail), rail)
+
+private fun LazyListState.seek(progress: Float) {
+    val total = layoutInfo.totalItemsCount
+    if (total == 0) return
+    val position = progress.coerceIn(0f, 1f) * (total - visibleSpan)
+    val index = if (progress >= 1f) total - 1 else position.toInt().coerceIn(0, total - 1)
+    val height = layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.size ?: 0
+    requestScrollToItem(index, ((position - index).coerceAtLeast(0f) * height).roundToInt())
+}

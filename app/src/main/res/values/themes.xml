@@ -3,15 +3,23 @@
     <style name="Theme.AntennaCalculator" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/startup_background</item>
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/startup_light_bars</item>
     </style>
     <style name="Theme.AntennaCalculator.StartingBase" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/startup_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.AntennaCalculator</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/startup_light_bars</item>
         <item name="android:statusBarColor">@color/startup_background</item>
         <item name="android:navigationBarColor">@color/startup_background</item>
     </style>
     <style name="Theme.AntennaCalculator.Starting" parent="Theme.AntennaCalculator.StartingBase" />
+    <style name="CalculatorPickerLight" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#14645E</item>
+        <item name="android:colorBackground">#F4F7FA</item>
+    </style>
+    <style name="CalculatorPickerDark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#8DD3C6</item>
+        <item name="android:colorBackground">#101D26</item>
+    </style>
 </resources>

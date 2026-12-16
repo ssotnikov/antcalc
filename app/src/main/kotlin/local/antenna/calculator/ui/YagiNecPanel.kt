@@ -392,7 +392,7 @@ private fun NecMetrics(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 values.forEachIndexed { col, value ->
                     Surface(modifier = Modifier.weight(1f), shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                        color = MaterialTheme.colorScheme.surfaceContainer) {
                         SelectableText(value, modifier = Modifier.padding(10.dp).then(
                             if (row == 1 && col == 1) Modifier.testTag("opennec-axial-value") else Modifier),
                             color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)

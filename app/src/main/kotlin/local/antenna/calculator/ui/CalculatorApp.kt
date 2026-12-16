@@ -20,7 +20,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -79,7 +78,7 @@ internal fun CalculatorApp(
     currentState: () -> CalculatorUiState,
 ) {
     if (state.loading) {
-        Box(Modifier.fillMaxSize().background(Color(0xFF101D26)))
+        Box(Modifier.fillMaxSize().background(calculatorColors(state.draft.settings.theme).surface))
         return
     }
     val scrollToTop = remember { PageScrollToTop() }
@@ -805,7 +804,7 @@ private fun LocalizedCalculatorApp(
         Scaffold(
             modifier = Modifier.fillMaxSize().imePadding(),
             contentWindowInsets = WindowInsets.safeDrawing,
-            topBar = { Column {
+            topBar = { Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
                 val screenTitle: @Composable () -> Unit = {
                     val action = scrollToTop.action
                     val sweep = remember(page, title) { Animatable(1f) }
@@ -855,7 +854,12 @@ private fun LocalizedCalculatorApp(
                         )
                     }
                 }
+                // Keep the bar and its content on the same theme frame during a manual switch.
                 TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                        scrolledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    ),
                     title = { if (!separateTitle) screenTitle() },
                     expandedHeight = if (separateTitle) 52.dp else 64.dp * density.fontScale,
                     navigationIcon = {

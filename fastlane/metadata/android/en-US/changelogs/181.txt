@@ -1,0 +1,3 @@
+- The antenna handbook opens faster. Cards load as you scroll, and an empty search skips title and alias lookups.
+- Fixed the top bar flicker when switching themes. Updated the colors of search fields, dialogs, charts and the user guide in both themes.
+- In Yagi–Uda scaling, a thin line marks the selected element in both tables. The diagram highlights it in the same color. Fixed selection after removing a director.

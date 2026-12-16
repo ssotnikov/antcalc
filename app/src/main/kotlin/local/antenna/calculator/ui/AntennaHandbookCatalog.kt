@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
+import android.content.res.Resources
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -75,55 +75,53 @@ internal fun AntennaHandbookScreen(
     var band by rememberSaveable { mutableIntStateOf(0) }
     var use by rememberSaveable { mutableIntStateOf(0) }
 
-    HandbookCatalogScrollContainer {
-        HandbookBookmarksEntryCard(bookmarkCount, onOpenBookmarks)
-        ProjectSearchField(
-            query = query,
-            onQueryChange = { query = it },
-            label = R.string.handbook_search,
-            modifier = Modifier.fillMaxWidth().testTag("handbook-search"),
-            maxLength = 32,
-        )
-        HandbookFilter(R.string.handbook_family, R.string.handbook_reset_family, families, family) { family = it }
-        HandbookFilter(R.string.handbook_band, R.string.handbook_reset_band, bands, band) { band = it }
-        HandbookFilter(R.string.handbook_use, R.string.handbook_reset_use, uses, use) { use = it }
-        val matches = matchingCatalogAntennas(query.trim(), families[family], bands[band], uses[use])
-        if (matches.isEmpty()) {
-            Text(stringResource(R.string.handbook_no_results), modifier = Modifier.testTag("handbook-empty"))
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                for (familyTitle in families.drop(1)) {
-                    val members = matches[familyTitle] ?: continue
-                    Column {
-                        Text(
-                            stringResource(R.string.handbook_family_count, stringResource(familyTitle), members.size),
-                            style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.padding(bottom = 8.dp).semantics { heading() },
-                        )
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            for (antenna in members) {
-                                HandbookCatalogTile(antenna) { onOpenCard(antenna) }
-                            }
-                        }
-                    }
+    val resources = LocalResources.current
+    val matches = remember(resources, androidx.compose.ui.platform.LocalConfiguration.current, query, family, band, use) {
+        matchingCatalogAntennas(resources, query.trim(), families[family], bands[band], uses[use])
+    }
+    val scroll = rememberPageLazyListState()
+    Box(Modifier.widthIn(max = 680.dp).fillMaxSize()) {
+        LazyColumn(
+            state = scroll,
+            modifier = Modifier.fillMaxSize().testTag("antenna-handbook"),
+            contentPadding = PaddingValues(start = 20.dp, end = CatalogScrollbarWidth, top = 20.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "filters") {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    HandbookBookmarksEntryCard(bookmarkCount, onOpenBookmarks)
+                    ProjectSearchField(
+                        query = query,
+                        onQueryChange = { query = it },
+                        label = R.string.handbook_search,
+                        modifier = Modifier.fillMaxWidth().testTag("handbook-search"),
+                        maxLength = 32,
+                    )
+                    HandbookFilter(R.string.handbook_family, R.string.handbook_reset_family, families, family) { family = it }
+                    HandbookFilter(R.string.handbook_band, R.string.handbook_reset_band, bands, band) { band = it }
+                    HandbookFilter(R.string.handbook_use, R.string.handbook_reset_use, uses, use) { use = it }
+                }
+            }
+            if (matches.isEmpty()) {
+                item(key = "empty") {
+                    Text(stringResource(R.string.handbook_no_results), modifier = Modifier.testTag("handbook-empty"))
+                }
+            }
+            for (familyTitle in families.drop(1)) {
+                val members = matches[familyTitle] ?: continue
+                item(key = familyTitle, contentType = "family") {
+                    Text(
+                        stringResource(R.string.handbook_family_count, stringResource(familyTitle), members.size),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+                    )
+                }
+                items(members, key = { "antenna-${it.id}" }, contentType = { "antenna" }) { antenna ->
+                    HandbookCatalogTile(antenna) { onOpenCard(antenna) }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun HandbookCatalogScrollContainer(content: @Composable ColumnScope.() -> Unit) {
-    val scroll = rememberPageScrollState()
-    Box(Modifier.widthIn(max = 680.dp).fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(scroll)
-                .padding(start = 20.dp, end = CatalogScrollbarWidth, top = 20.dp, bottom = 20.dp)
-                .testTag("antenna-handbook"),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            content = content,
-        )
-        if (scroll.viewportSize > 0 && scroll.maxValue in 1 until Int.MAX_VALUE) {
+        if (scroll.canScrollForward || scroll.canScrollBackward) {
             HandbookCatalogScrollbar(
                 scroll, Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(CatalogScrollbarWidth),
             )
@@ -131,8 +129,8 @@ private fun HandbookCatalogScrollContainer(content: @Composable ColumnScope.() -
     }
 }
 
-@Composable
 private fun matchingCatalogAntennas(
+    resources: Resources,
     query: String,
     selectedFamily: Int,
     selectedBand: Int,
@@ -142,7 +140,7 @@ private fun matchingCatalogAntennas(
         (selectedFamily == R.string.handbook_all_families ||
             selectedFamily == antenna.family || selectedFamily == antenna.secondaryFamily) &&
             matchesCatalogBand(antenna, selectedBand) && matchesCatalogUse(antenna, selectedUse) &&
-            antenna.matchesCatalogQuery(query)
+            (query.isEmpty() || antenna.matchesCatalogQuery(resources, query))
     }.groupBy { it.catalogCard }.map { (card, variants) ->
         card.takeIf { it in variants } ?: variants.first()
     }.groupBy { variant ->
@@ -150,16 +148,10 @@ private fun matchingCatalogAntennas(
             ?: variant.catalogCard.family
     }
 
-@Composable
-private fun HandbookAntenna.matchesCatalogQuery(query: String): Boolean {
-    val titleText = stringResource(title)
-    val aliases = stringResource(search)
-    val catalogTitleText = stringResource(catalogTitle)
-    val variantSearch = catalogVariantSearch?.let { stringResource(it) }.orEmpty()
-    return titleText.contains(query, ignoreCase = true) ||
-        aliases.contains(query, ignoreCase = true) ||
-        catalogTitleText.contains(query, ignoreCase = true) ||
-        variantSearch.contains(query, ignoreCase = true)
+private fun HandbookAntenna.matchesCatalogQuery(resources: Resources, query: String): Boolean {
+    fun matches(id: Int) = resources.getString(id).contains(query, ignoreCase = true)
+    return matches(title) || matches(search) || (catalogTitle != title && matches(catalogTitle)) ||
+        catalogVariantSearch?.let(::matches) == true
 }
 
 private fun matchesCatalogUse(antenna: HandbookAntenna, selectedUse: Int): Boolean =

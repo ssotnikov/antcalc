@@ -7,9 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -67,7 +65,7 @@ internal fun PublishedVerticalDiagram(
     val colors = MaterialTheme.colorScheme
     val metal = colors.secondary
     val feed = if (highlightGapAndFeed) {
-        if (colors.surface.luminance() < .5f) Color(0xFFF7C879) else Color(0xFF805000)
+        colors.feedMarker
     } else {
         colors.tertiary
     }

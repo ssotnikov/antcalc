@@ -10,8 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalConfiguration
@@ -37,7 +35,7 @@ internal fun FeedlineLimitIllustration(
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val colors = MaterialTheme.colorScheme
-    val warm = if (colors.surface.luminance() < .5f) Color(0xFFF3BA80) else Color(0xFF824410)
+    val warm = colors.tertiary
     val finite = calculation?.limit as? FeedlineLengthLimit.Finite
     val value = when (calculation?.limit) {
         is FeedlineLengthLimit.Finite -> stringResource(R.string.feed_limit_no_more, feedlineLengthText(context, finite!!.metres, true))

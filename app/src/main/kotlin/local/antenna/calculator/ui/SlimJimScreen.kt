@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
@@ -311,7 +310,7 @@ private fun SlimJimDiagram(profile: SlimJimProfile) {
     val braid = stringResource(R.string.slim_jim_braid_lead)
     val colors = MaterialTheme.colorScheme
     val wire = colors.secondary
-    val amber = if (colors.surface.luminance() < .5f) Color(0xFFF7C879) else Color(0xFF805000)
+    val amber = colors.feedMarker
     val style = MaterialTheme.typography.labelMedium.copy(color = wire)
     val measurer = rememberTextMeasurer()
     Canvas(Modifier.fillMaxWidth().height(260.dp)
@@ -382,7 +381,7 @@ private fun SlimJimDiagram(profile: SlimJimProfile) {
 private fun SlimtennaDiagram() {
     val description = stringResource(R.string.slim_jim_slimtenna_connections)
     val colors = MaterialTheme.colorScheme
-    val amber = if (colors.surface.luminance() < .5f) Color(0xFFF7C879) else Color(0xFF805000)
+    val amber = colors.feedMarker
     val labelStyle = MaterialTheme.typography.labelMedium
     val measurer = rememberTextMeasurer()
     Canvas(Modifier.fillMaxWidth().height(246.dp)

@@ -13,6 +13,7 @@
         android:theme="@style/Theme.AntennaCalculator">
         <activity
             android:name=".MainActivity"
+            android:configChanges="uiMode"
             android:theme="@style/Theme.AntennaCalculator.Starting"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">

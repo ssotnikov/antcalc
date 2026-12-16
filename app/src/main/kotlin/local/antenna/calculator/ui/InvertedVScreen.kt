@@ -14,8 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
@@ -118,7 +116,7 @@ internal fun InvertedVScreen(
                                     color = when {
                                         label == R.string.inverted_v_end_height && result.endHeightMeters < 0 -> MaterialTheme.colorScheme.error
                                         label == R.string.antenna_fundamental_estimate ->
-                                            if (MaterialTheme.colorScheme.surface.luminance() < .5f) Color(0xFFF3BA80) else Color(0xFF824410)
+                                            MaterialTheme.colorScheme.tertiary
                                         else -> MaterialTheme.colorScheme.primary
                                     },
                                 )

@@ -7,6 +7,9 @@ import android.app.Activity
 import android.app.Instrumentation
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import local.antenna.calculator.state.AppTheme
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -120,6 +123,33 @@ class YagiCalculatorTest : CalculatorUiFixture() {
         } finally {
             prefs.edit().putString("profile", previous).commit()
         }
+    }
+
+    @Test fun scalingSelectionFollowsThemeAndGeometry() {
+        val theme = androidx.compose.runtime.mutableStateOf(AppTheme.DARK)
+        compose.setContent {
+            CalculatorTheme(theme.value) {
+                androidx.compose.material3.Surface {
+                    YagiScalingScreen(initial = null, onSave = null, onCopied = {})
+                }
+            }
+        }
+        compose.onNodeWithTag("ys-examples").performScrollTo().performClick()
+        compose.onNodeWithTag("ys-example").performScrollTo().performClick()
+        for (mode in listOf(AppTheme.DARK, AppTheme.LIGHT)) {
+            compose.runOnIdle { theme.value = mode }
+            val dark = mode == AppTheme.DARK
+            val panel = compose.onNodeWithTag("ys-scale-summary").performScrollTo().captureToImage().toPixelMap()
+            assertEquals((if (dark) 0xFF172932 else 0xFFFFFFFF).toInt(), panel[panel.width / 2, 1].toArgb())
+            for (tag in listOf("ys-edit-1", "ys-diagram-selection-1")) {
+                val row = compose.onNodeWithTag(tag).performScrollTo().assertIsSelected().captureToImage().toPixelMap()
+                assertEquals((if (dark) 0xFF8DD3C6 else 0xFF14645E).toInt(), row[1, row.height / 2].toArgb())
+                assertEquals((if (dark) 0xFF101D26 else 0xFFF4F7FA).toInt(), row[row.width / 2, 1].toArgb())
+            }
+        }
+        compose.onNodeWithTag("ys-diagram-selection-2").performScrollTo().performClick()
+        compose.onNodeWithTag("ys-edit-2").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("ys-edit-1").assertIsNotSelected()
     }
 
     @Test fun scalingShowsMissingDataAndOpensResultDiagramAutomatically() {

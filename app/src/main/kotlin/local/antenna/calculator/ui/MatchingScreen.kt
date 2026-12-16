@@ -15,8 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.*
@@ -225,7 +223,7 @@ private fun MatchingModePicker(mode: MatchingMode, onSelected: (MatchingMode) ->
 private fun MatchingMetric(label: Int, value: String, highlightReflection: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val valueColor = if (highlightReflection && label == R.string.matching_reflected) {
-        if (colors.surface.luminance() < .5f) Color(0xFFF3BA80) else Color(0xFF824410)
+        colors.tertiary
     } else colors.primary
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
         SelectionContainer {

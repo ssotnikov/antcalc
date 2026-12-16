@@ -116,7 +116,8 @@ internal fun UnitConverterScreen(onMessage: (String) -> Unit) {
         FilledTonalButton({ choosing = true }, Modifier.fillMaxWidth()) {
             Text(symbols[conversion.ordinal] + "   " + stringResource(names[conversion.ordinal]) + "   ⌄")
         }
-        if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false }) {
+        if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.lab_pick), style = MaterialTheme.typography.titleLarge)
                 Conversion.entries.chunked(2).forEach { pair ->
