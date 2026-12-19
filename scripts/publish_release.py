@@ -188,12 +188,21 @@ def publish(project, folder, plan, sdk, environ):
         prepare.checked(["gh", "api", "--method", "POST", f"{API}/git/refs",
                          "-f", f"ref=refs/tags/{tag}", "-f", f"sha={sha}"])
     if remote is None:
-        prepare.checked(["gh", "release", "create", tag, "--repo", prepare.REPOSITORY,
-                         "--verify-tag", "--draft", "--title", tag, "--notes-file", folder / "release-notes.md"])
-        remote = find_release(tag)
+        # A newly created draft may not yet be visible in the releases list.
+        # Bind verification to the ID returned by the create operation.
+        if tag_commit(tag) != sha:
+            raise ValueError("Release tag not ready for draft creation")
+        print(f"Creating draft for {tag}", flush=True)
+        remote = json.loads(prepare.checked([
+            "gh", "api", "--method", "POST", f"{API}/releases",
+            "-f", f"tag_name={tag}", "-f", f"name={tag}", "-f", f"target_commitish={sha}",
+            "-F", "draft=true", "-f", f"body={notes}",
+        ]))
     if not matches_notes(remote, tag, notes) or remote.get("draft") is not True:
         raise ValueError("Expected a matching draft before upload")
     release_id = remote["id"]
+    if type(release_id) is not int or release_id <= 0:
+        raise ValueError("Invalid draft ID")
     print(f"Uploading verified assets to draft {release_id}", flush=True)
     for name in reproduction.ASSETS:
         if name not in present:
@@ -208,7 +217,7 @@ def publish(project, folder, plan, sdk, environ):
         raise ValueError("Release tag changed during upload")
     print(f"Publishing verified draft {release_id}", flush=True)
     prepare.checked(["gh", "release", "edit", tag, "--repo", prepare.REPOSITORY, "--draft=false", "--latest"])
-    remote = optional_api(f"{API}/releases/tags/{tag}")
+    remote = optional_api(f"{API}/releases/{release_id}")
     if not matches_notes(remote, tag, notes) or remote.get("draft") is not False or remote.get("id") != release_id:
         raise ValueError("Publication status is uncertain; retry to inspect server state")
     return f"https://github.com/{prepare.REPOSITORY}/releases/tag/{tag}"
@@ -236,5 +245,9 @@ if __name__ == "__main__":
     try:
         main()
     except (ValueError, OSError, KeyError, TypeError):
-        print("Publication stopped; no conflicting files or tags will be replaced", file=sys.stderr)
+        # Log the failure location without printing API responses, credentials or command arguments.
+        import traceback
+        frame = traceback.extract_tb(sys.exc_info()[2])[-1]
+        print(f"Publication stopped at {Path(frame.filename).name}:{frame.lineno} ({frame.name}); "
+              "no conflicting files or tags will be replaced", file=sys.stderr)
         sys.exit(1)

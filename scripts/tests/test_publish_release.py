@@ -90,16 +90,19 @@ class PublicationTest(unittest.TestCase):
             self.assertEqual(f"{publication.API}/releases?per_page=100", args[4])
             return json.dumps([[dict(id=11, tag_name="unrelated", draft=True)],
                                [self.remote] if self.remote else []])
+        if args[:5] == ["gh", "api", "--method", "POST", f"{publication.API}/releases"]:
+            self.assertIn(f"tag_name={self.tag}", args)
+            self.assertIn("draft=true", args)
+            self.assertIn(f"target_commitish={self.tag_sha}", args)
+            self.mutations.append("create")
+            self.remote = dict(id=17, tag_name=self.tag, draft=True, assets=[],
+                               body=next(x[5:] for x in args if x.startswith("body=")))
+            return json.dumps(self.remote)
         if args[:4] == ["gh", "api", "--method", "POST"]:
             self.assertIn(f"ref=refs/tags/{self.tag}", args)
             self.mutations.append("tag"); self.tag_sha = args[-1].removeprefix("sha="); return ""
         operation = args[2]
-        if operation == "create":
-            self.mutations.append("create")
-            self.assertEqual(self.tag, args[3])
-            self.remote = dict(id=17, tag_name=self.tag, draft=True, assets=[],
-                               body=(self.bundle / "release-notes.md").read_text(encoding="utf-8"))
-        elif operation == "upload":
+        if operation == "upload":
             self.mutations.append("upload")
             file = Path(args[4]); data = file.read_bytes(); self.remote_bytes[file.name] = data
             self.remote["assets"].append(dict(name=file.name, size=len(data), state="uploaded"))
@@ -209,9 +212,23 @@ class PublicationTest(unittest.TestCase):
         self.assertTrue(publication.matches_notes(remote, self.tag, "Header\n\nDetails"))
         self.assertFalse(publication.matches_notes(remote, self.tag, "Header\n\nOther details"))
 
+    def test_creation_does_not_depend_on_immediate_visibility_in_listing(self):
+        original = self.command
+
+        def delayed(args, **kwargs):
+            if args[:4] == ["gh", "api", "--paginate", "--slurp"]:
+                return "[[]]"
+            return original(args, **kwargs)
+
+        with patch.object(self, "command", side_effect=delayed):
+            self.publish()
+        self.assertFalse(self.remote["draft"])
+        self.assertEqual(1, self.mutations.count("create"))
+
     def test_partial_draft_resumes_without_replacing_assets(self):
         self.tag_sha = self.plan["source_commit"]
-        self.command(["gh", "release", "create", self.tag])
+        self.remote = dict(id=17, tag_name=self.tag, draft=True, assets=[],
+                           body=(self.bundle / "release-notes.md").read_text(encoding="utf-8"))
         self.command(["gh", "release", "upload", self.tag, self.bundle / "antcalc.apk"])
         self.mutations.clear()
         self.publish()
