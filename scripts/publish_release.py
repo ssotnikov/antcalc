@@ -29,6 +29,29 @@ def optional_api(endpoint):
     return json.loads(response.partition("\n\n")[2])
 
 
+def find_release(tag):
+    # The by-tag endpoint excludes drafts, even with contents:write.
+    published = optional_api(f"{API}/releases/tags/{tag}")
+    if published is not None:
+        return published
+    pages = json.loads(prepare.checked(["gh", "api", "--paginate", "--slurp",
+                                        f"{API}/releases?per_page=100"]))
+    if not isinstance(pages, list) or not all(isinstance(page, list) for page in pages):
+        raise ValueError("Invalid release list")
+    matches = [item for page in pages for item in page if item["tag_name"] == tag]
+    if not matches:
+        return None
+    if len(matches) != 1 or not isinstance(matches[0]["id"], int):
+        raise ValueError("Ambiguous release identity")
+    return matches[0]
+
+
+def matches_notes(remote, tag, notes):
+    return (remote is not None and remote.get("tag_name") == tag
+            and not remote.get("prerelease")
+            and remote.get("body", "").replace("\r\n", "\n").strip() == notes)
+
+
 def resolve(project, sha, name, run_id, attempt, environ):
     identity = prepare.context(environ)
     if environ.get("RELEASE_MODE") != "publish":
@@ -148,10 +171,10 @@ def publish(project, folder, plan, sdk, environ):
     current = tag_commit(tag)
     if current is not None and current != sha:
         raise ValueError("Existing tag points to another commit; rewriting is forbidden")
-    remote = optional_api(f"{API}/releases/tags/{tag}")
+    remote = find_release(tag)
     notes = (folder / "release-notes.md").read_text(encoding="utf-8").strip()
     if remote is not None:
-        if current is None or remote.get("tag_name") != tag or remote.get("body", "").strip() != notes:
+        if current is None or not matches_notes(remote, tag, notes):
             raise ValueError("Existing release metadata conflicts with this candidate")
         present = verify_remote_assets(remote, tag, folder, complete=not remote["draft"])
         if not remote["draft"]:
@@ -167,19 +190,26 @@ def publish(project, folder, plan, sdk, environ):
     if remote is None:
         prepare.checked(["gh", "release", "create", tag, "--repo", prepare.REPOSITORY,
                          "--verify-tag", "--draft", "--title", tag, "--notes-file", folder / "release-notes.md"])
+        remote = find_release(tag)
+    if not matches_notes(remote, tag, notes) or remote.get("draft") is not True:
+        raise ValueError("Expected a matching draft before upload")
+    release_id = remote["id"]
+    print(f"Uploading verified assets to draft {release_id}", flush=True)
     for name in reproduction.ASSETS:
         if name not in present:
             prepare.checked(["gh", "release", "upload", tag, folder / name, "--repo", prepare.REPOSITORY])
-    remote = optional_api(f"{API}/releases/tags/{tag}")
-    if (remote is None or not remote.get("draft") or remote.get("tag_name") != tag
-            or remote.get("body", "").strip() != notes):
+    print(f"Checking uploaded assets for draft {release_id}", flush=True)
+    remote = optional_api(f"{API}/releases/{release_id}")
+    if (not matches_notes(remote, tag, notes) or remote.get("draft") is not True
+            or remote.get("id") != release_id):
         raise ValueError("Release state changed during upload; inspect before retrying")
     verify_remote_assets(remote, tag, folder, complete=True)
     if tag_commit(tag) != sha:
         raise ValueError("Release tag changed during upload")
+    print(f"Publishing verified draft {release_id}", flush=True)
     prepare.checked(["gh", "release", "edit", tag, "--repo", prepare.REPOSITORY, "--draft=false", "--latest"])
     remote = optional_api(f"{API}/releases/tags/{tag}")
-    if remote is None or remote.get("draft"):
+    if not matches_notes(remote, tag, notes) or remote.get("draft") is not False or remote.get("id") != release_id:
         raise ValueError("Publication status is uncertain; retry to inspect server state")
     return f"https://github.com/{prepare.REPOSITORY}/releases/tag/{tag}"
 

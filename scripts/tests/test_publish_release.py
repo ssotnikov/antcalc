@@ -75,12 +75,21 @@ class PublicationTest(unittest.TestCase):
         if "/git/ref/" in endpoint:
             return None if self.tag_sha is None else dict(object=dict(type="commit", sha=self.tag_sha))
         if "/releases/tags/" in endpoint:
+            # GitHub's by-tag endpoint only exposes published releases.
+            if self.remote is None or self.remote["draft"]:
+                return None
+            return copy.deepcopy(self.remote)
+        if endpoint == f"{publication.API}/releases/17":
             return copy.deepcopy(self.remote)
         raise AssertionError(endpoint)
 
     def command(self, args, **kwargs):
         if args[0] == "git":
             return self.git(args, **kwargs)
+        if args[:4] == ["gh", "api", "--paginate", "--slurp"]:
+            self.assertEqual(f"{publication.API}/releases?per_page=100", args[4])
+            return json.dumps([[dict(id=11, tag_name="unrelated", draft=True)],
+                               [self.remote] if self.remote else []])
         if args[:4] == ["gh", "api", "--method", "POST"]:
             self.assertIn(f"ref=refs/tags/{self.tag}", args)
             self.mutations.append("tag"); self.tag_sha = args[-1].removeprefix("sha="); return ""
@@ -88,7 +97,7 @@ class PublicationTest(unittest.TestCase):
         if operation == "create":
             self.mutations.append("create")
             self.assertEqual(self.tag, args[3])
-            self.remote = dict(tag_name=self.tag, draft=True, assets=[],
+            self.remote = dict(id=17, tag_name=self.tag, draft=True, assets=[],
                                body=(self.bundle / "release-notes.md").read_text(encoding="utf-8"))
         elif operation == "upload":
             self.mutations.append("upload")
@@ -175,6 +184,30 @@ class PublicationTest(unittest.TestCase):
         self.mutations.clear()
         self.publish()
         self.assertEqual([], self.mutations)
+
+    def test_ambiguous_drafts_are_rejected_before_mutating(self):
+        item = dict(id=17, tag_name=self.tag, draft=True)
+        with patch.object(prepare, "checked", return_value=json.dumps([[item], [dict(item, id=18)]])), \
+                patch.object(publication, "optional_api", return_value=None), self.assertRaises(ValueError):
+            publication.find_release(self.tag)
+
+    def test_replaced_draft_after_upload_is_not_published(self):
+        original = self.api
+
+        def replaced(endpoint):
+            remote = original(endpoint)
+            if endpoint == f"{publication.API}/releases/17":
+                remote["id"] = 18
+            return remote
+
+        with patch.object(self, "api", side_effect=replaced), self.assertRaisesRegex(ValueError, "state changed"):
+            self.publish()
+        self.assertNotIn("publish", self.mutations)
+
+    def test_notes_accept_crlf_but_reject_content_changes(self):
+        remote = dict(tag_name=self.tag, body="Header\r\n\r\nDetails\r\n")
+        self.assertTrue(publication.matches_notes(remote, self.tag, "Header\n\nDetails"))
+        self.assertFalse(publication.matches_notes(remote, self.tag, "Header\n\nOther details"))
 
     def test_partial_draft_resumes_without_replacing_assets(self):
         self.tag_sha = self.plan["source_commit"]
