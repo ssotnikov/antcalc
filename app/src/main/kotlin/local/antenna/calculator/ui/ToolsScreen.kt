@@ -174,7 +174,6 @@ private fun ProjectsToolCard(onClick: () -> Unit) {
         } else {
             ToolCardColors(0xFFEDF5F2, 0xFFDEEDE7, 0xFF83A89B, 0xFF23564D, 0xFF314D47, 0xFF3B786B)
         },
-        leadingIcon = R.drawable.ic_folder,
         background = {
             toolCardBackground(it, 0.45f, 178f, 0.83f) { art, fade -> drawJournalLines(art, fade) }
         },
@@ -248,8 +247,7 @@ private fun IllustratedToolCard(
     tag: String,
     onClick: () -> Unit,
     colors: ToolCardColors,
-    leadingIcon: Int? = null,
-    contentPadding: Dp = if (leadingIcon == null) 20.dp else 16.dp,
+    contentPadding: Dp = 20.dp,
     background: Modifier.(ToolCardColors) -> Modifier,
 ) {
     OutlinedCard(
@@ -264,12 +262,9 @@ private fun IllustratedToolCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            leadingIcon?.let {
-                Icon(painterResource(it), contentDescription = null, tint = Color(colors.title))
-            }
             Column(
                 Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(if (leadingIcon == null) 10.dp else 4.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(stringResource(title), style = MaterialTheme.typography.titleLarge, color = Color(colors.title))
                 Text(description, style = MaterialTheme.typography.bodyMedium, color = Color(colors.body))

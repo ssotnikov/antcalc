@@ -417,6 +417,7 @@ class JournalAcceptanceTest {
         compose.onNodeWithText(compose.activity.getString(R.string.journal_cancel)).performClick()
         compose.onNode(projectCard).assertExists().performClick()
         compose.onNodeWithTag("journal-history").assertExists()
+        compose.onNodeWithTag("journal-history").performScrollToNode(hasTestTag("journal-project-actions"))
         compose.onNodeWithTag("journal-project-actions").performClick()
         val historyPositions = actions.map { it.fetchSemanticsNode().boundsInRoot.top }
         assertTrue(historyPositions.zipWithNext().all { (a, b) -> a < b })
