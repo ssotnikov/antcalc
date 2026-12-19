@@ -1,0 +1,1 @@
+- Removed the icon from the antenna length table card so its title and description line up with the other tools.

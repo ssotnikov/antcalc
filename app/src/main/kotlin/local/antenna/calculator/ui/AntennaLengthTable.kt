@@ -15,7 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringArrayResource
@@ -41,20 +40,6 @@ private val bands = listOf(
     BandLengths("2", "144.0", listOf("0.49", "0.98", "1.96", "0.49")),
     BandLengths("70", "432.0", listOf("0.16", "0.32", "0.64", "0.16"), centimeters = true),
 )
-
-@Composable
-internal fun LengthTableIcon() {
-    val ink = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.size(32.dp, 24.dp)) {
-        drawRect(ink, style = Stroke(1.6.dp.toPx()))
-        for (i in 1..2) {
-            val x = size.width * i / 3
-            val y = size.height * i / 3
-            drawLine(ink, Offset(0f, y), Offset(size.width, y), 1.5.dp.toPx())
-            drawLine(ink, Offset(x, size.height / 3), Offset(x, size.height), 1.5.dp.toPx())
-        }
-    }
-}
 
 @Composable
 private fun HeaderDiagram(index: Int) {
