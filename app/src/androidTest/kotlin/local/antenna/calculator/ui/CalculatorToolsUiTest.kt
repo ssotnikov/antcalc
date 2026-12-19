@@ -10,6 +10,32 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 
 @RunWith(AndroidJUnit4::class)
 class CalculatorToolsUiTest : CalculatorUiFixture() {
+    @Test fun lengthTableOpensFromToolsAndShowsOneBandAtATime() {
+        start(maxWidth = androidx.compose.ui.unit.Dp(320f))
+        openToolsSection()
+        compose.onNodeWithTag("open-length-table").performScrollTo().performClick()
+        compose.onNodeWithTag("length-band-40").performScrollTo().performClick()
+        compose.onNodeWithText("40\u00a0м · 7,0\u00a0МГц").assertExists()
+        compose.onNodeWithText("Inverted V 90°, каждое плечо").assertExists()
+        compose.onNodeWithTag("length-band-70").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithText("40\u00a0м · 7,0\u00a0МГц").assertDoesNotExist()
+        compose.onNodeWithText("70\u00a0см · 432,0\u00a0МГц").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("length-band-70").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithTag("length-details").assertDoesNotExist()
+        back()
+        compose.onNodeWithTag("open-length-table").assertExists()
+    }
+
+    @Test fun lengthTableEnglishUnitsAndLargeText() {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)), fontScale = 1.5f)
+        openToolsSection()
+        compose.onNodeWithTag("open-length-table").performScrollTo().performClick()
+        compose.onNodeWithTag("length-band-20").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("20\u00a0m · 14.0\u00a0MHz").assertExists()
+        compose.onNodeWithText("90° inverted V, each leg").assertExists()
+    }
+
     @Test fun vehicleMarkersAndDropdownStayInSyncWithIncompleteMeasurements() {
         val draft = CalculatorDraft.defaults()
         start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH)))

@@ -29,6 +29,7 @@
 - **Конструирование.** Иллюстрированные руководства по сборке четырехэлементной Яги — Уда и коаксиального диполя R3UDK «Бомж-Диполь» на 145 и 433 МГц. Для R3UDK приведены размеры, порядок сборки и области КСВ на диаграмме Смита.
 - **КСВ и диаграмма Смита.** Пересчитывайте КСВ, отражение и возвратные потери. Изучайте влияние нагрузки на мощность передатчика и перемещайте маркеры на интерактивной диаграмме.
 - **Г-образное согласование.** Подбирайте номиналы компонентов для согласования нагрузки на выбранной частоте. Введите импеданс или перенесите точку из измерения Touchstone S1P, затем посмотрите номиналы и схему каждого решения.
+- **Таблица длин антенн.** Сравнивайте штырь, полуволновой и волновой диполи и Inverted V на девяти диапазонах от 160 м до 70 см в разделе «Инструменты». [Изменения после 2.15.3](CHANGELOG.md#русский)
 - **RC-цепь постоянного тока.** Изучайте заряд и разряд по схеме и графику. Рассчитывайте напряжение, время, ток, мощность и энергию.
 - **Антенна на автомобиле.** Сравнивайте свои замеры на 145 и 430 МГц, диаграммы NIJ на 150 и 460 МГц и данные Larsen на 800 МГц.
 - **Конвертер величин.** Пересчитывайте частоту и длину волны, метры и футы, мощность, усиление, затухание кабеля, уровни сигнала и калибр AWG. Копируйте результаты вместе с единицами. Нажмите на результат, чтобы увеличить его.
@@ -45,6 +46,8 @@
 - **Траповый диполь.** Три конструкции на 20, 40 и 80 м, вращаемые модели, длины отрезков провода, расчет LC-трапов, сохранение в проект и анализ S1P в выбранной полосе.
 
 ### Лицензии
+
+- **[Радио Эксперт](https://t.me/radio_expert_rfg) (R6AT, ex UA6AAM).** Числовые данные плаката «Таблица длин антенн». Схемы и оформление созданы для AntCalc. Лицензия на плакат не указана.
 
 - **Larsen, Mobile Antennas, 9-е издание, с. 48–53.** Фото автомобиля, справочные данные на 800 МГц и рекомендации по выбору автомобильных антенн и креплений. Права на фотографию принадлежат правообладателю. [Оригинал каталога](https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf#page=2)
 - **NIJ Report 201-85, Measured Vehicular Antenna Performance.** Измеренные диапазоны усиления на 150 и 460 МГц, таблицы 3–5, с. 28–29. Диаграммы для AntCalc построены по числовым данным. [Отчет NIJ](https://www.ojp.gov/pdffiles1/Digitization/101789NCJRS.pdf#page=19)
@@ -204,6 +207,7 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 - **Antenna construction.** Illustrated guides to building a four-element Yagi–Uda and the R3UDK coaxial dipole for 145 and 433 MHz. The R3UDK guide includes dimensions, assembly steps and SWR regions on the Smith chart.
 - **SWR and Smith chart.** Convert between SWR, reflection and return loss. Explore how the load affects transmitter power and drag markers on the interactive chart.
 - **L-network matching.** Find inductor and capacitor values for matching a load at a chosen frequency. Enter the impedance or transfer a point from a Touchstone S1P measurement, then view the component values and circuit for each solution.
+- **Antenna length table.** Compare a vertical, half-wave and full-wave dipoles and an inverted V across nine bands from 160 m to 70 cm in Tools. [Changes since 2.15.3](CHANGELOG.md#english)
 - **DC circuits.** Explore RC charging and discharging on a schematic and graph. Calculate voltage, time, current, power and energy.
 - **Vehicle antennas.** Compare your measurements at 145 and 430 MHz, NIJ patterns at 150 and 460 MHz and Larsen data at 800 MHz.
 - **Unit converter.** Convert frequency and wavelength, metres and feet, power, gain, cable attenuation, signal levels and AWG wire gauges. Copy results with their units. Tap a result to enlarge it.
@@ -220,6 +224,8 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 - **Trap dipole.** Three 20/40/80 m designs with rotatable models, wire cut lists, LC trap calculations, project saving, and band-limited S1P analysis.
 
 ### Licenses
+
+- **[Radio Expert](https://t.me/radio_expert_rfg) (R6AT, ex UA6AAM).** Numerical data from the Radio Expert antenna length chart. AntCalc uses its own diagrams and layout. The poster does not specify a license.
 
 - **Larsen, Mobile Antennas, 9th edition, pp. 48–53.** Vehicle photograph, 800 MHz reference data, and guidance on vehicle antennas and mounts. The photograph remains the property of its rights holder. [Original catalog](https://www.repeater-builder.com/antenna/pdf/larsen-mobile-antennas.pdf#page=2)
 - **NIJ Report 201-85, Measured Vehicular Antenna Performance.** Measured gain ranges at 150 and 460 MHz from tables 3–5 (pp. 28–29). AntCalc draws its own charts using the numerical data. [NIJ report](https://www.ojp.gov/pdffiles1/Digitization/101789NCJRS.pdf#page=19)

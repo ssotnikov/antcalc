@@ -260,6 +260,7 @@ internal fun LicensesScreen() {
                 sources.mapNotNull { it.terms }.distinct().forEach { LicenseHelpText(it) }
             }
         }
+        LicenseHelpText(R.string.length_table_credit)
         LicenseHelpText(R.string.mount_credit)
         WebLinkButton(
             onClick = { openSourceWithFeedback(context, local.antenna.calculator.core.placement.LarsenVehicleMounts.SOURCE_URL) },

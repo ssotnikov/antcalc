@@ -1,0 +1,29 @@
+<resources>
+    <string name="length_table_title">Таблица длин антенн</string>
+    <string name="length_table_hint">Сравните размеры штыря, двух диполей и Inverted V на девяти диапазонах.</string>
+    <string name="length_table_decimal">,</string>
+    <string name="length_table_m">%1$s м</string>
+    <string name="length_table_cm">%1$s см</string>
+    <string name="length_table_mhz">%1$s МГц</string>
+    <string name="length_table_intro">Длины указаны в метрах. Для диполей приведена полная длина, для Inverted V — длина каждого плеча.</string>
+    <string name="length_table_tip">Нажмите на диапазон, чтобы увидеть расшифровку.</string>
+    <string name="length_table_show">Показать размеры</string>
+    <string name="length_table_hide">Скрыть размеры</string>
+    <string name="length_table_help">Как пользоваться таблицей</string>
+    <string name="length_table_info">Частота под диапазоном — пример для сравнения. Размеры ориентировочные. Для своей частоты и коэффициента укорочения откройте «Расчет размеров». После установки проверьте КСВ.</string>
+    <string name="length_table_source">Источник данных — «Радио Эксперт», «Таблица длин антенн».</string>
+    <string name="length_table_credit">«Радио Эксперт» (R6AT, ранее UA6AAM). Числовые данные из плаката «Таблица длин антенн». Оформление и схемы созданы для AntCalc. Лицензия на плакат не указана. t.me/radio_expert_rfg</string>
+    <string-array name="length_table_columns">
+        <item>Диапазон\nЧастота</item>
+        <item>Штырь\nλ/4</item>
+        <item>Диполь\nλ/2</item>
+        <item>Диполь\n1 λ</item>
+        <item>V 90°\nплечо</item>
+    </string-array>
+    <string-array name="length_table_labels">
+        <item>Вертикальный штырь λ/4</item>
+        <item>Диполь λ/2 целиком</item>
+        <item>Диполь 1 λ целиком</item>
+        <item>Inverted V 90°, каждое плечо</item>
+    </string-array>
+</resources>

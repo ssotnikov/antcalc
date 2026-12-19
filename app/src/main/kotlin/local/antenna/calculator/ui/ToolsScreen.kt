@@ -39,6 +39,7 @@ internal fun ToolsScreen(
     onOpenConstruction: (() -> Unit)? = null,
     onOpenLNetwork: (() -> Unit)? = null,
     onOpenHandbook: (() -> Unit)? = null,
+    onOpenLengthTable: (() -> Unit)? = null,
 ) {
     val scroll = rememberPageScrollState()
     Box(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("tools-viewport")) {
@@ -47,6 +48,10 @@ internal fun ToolsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (onOpenJournal != null) ProjectsToolCard(onOpenJournal)
             if (onOpenHandbook != null) HandbookToolCard(onOpenHandbook)
+            if (onOpenLengthTable != null) ToolCard(
+                R.string.length_table_title, R.string.length_table_hint, "open-length-table", onOpenLengthTable,
+                leading = { LengthTableIcon() },
+            )
             ToolCard(R.string.antenna_parameter_tools, R.string.antenna_parameter_tools_hint,
                 "open-antenna-parameter-tools", onOpenAntennaCalculations, opensChildCards = true)
             if (onOpenConstruction != null) ToolCard(R.string.construction_title, R.string.construction_hint,
@@ -404,6 +409,7 @@ private fun ToolCard(
     title: Int, description: Int, tag: String, onClick: () -> Unit,
     opensChildCards: Boolean = false,
     modifier: Modifier = Modifier, lifted: Boolean = false, subtitle: Int? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     OutlinedCard(
@@ -415,6 +421,7 @@ private fun ToolCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            leading?.invoke()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(stringResource(title), style = MaterialTheme.typography.titleLarge, color = colors.secondary)

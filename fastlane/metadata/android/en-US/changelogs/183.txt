@@ -1,0 +1,1 @@
+- Open the antenna length table in Tools to compare nine bands from 160 m to 70 cm. Tap a band to see the quarter-wave vertical, both dipoles end to end and the length of each leg of a 90° inverted V.

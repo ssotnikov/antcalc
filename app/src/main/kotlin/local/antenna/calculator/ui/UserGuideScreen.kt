@@ -75,6 +75,7 @@ internal enum class GuideDestination(
     CABLE("cable", Page.CABLE),
     FEEDLINE("feedline", Page.FEEDLINE),
     ADDITIONAL_TOOLS("additional-tools", Page.ADDITIONAL_TOOLS),
+    LENGTH_TABLE("length-table", Page.LENGTH_TABLE),
     RC_CHAIN("rc-chain", Page.RC_CHAIN),
     MOBILE_ANTENNA_PLACEMENT("mobile-antenna-placement", Page.MOBILE_ANTENNA_PLACEMENT),
     UNIT_CONVERTER("unit-converter", Page.UNIT_CONVERTER),
@@ -118,6 +119,7 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     Page.YAGI_SEGMENTATION -> GuideDestination.YAGI_SEGMENTATION
     Page.MEASUREMENTS -> GuideDestination.VNA
     Page.SWR_BANDWIDTH -> GuideDestination.BANDWIDTH
+    Page.LENGTH_TABLE -> GuideDestination.LENGTH_TABLE
     Page.RC_CHAIN -> GuideDestination.RC_CHAIN
     Page.MOBILE_ANTENNA_PLACEMENT -> GuideDestination.MOBILE_ANTENNA_PLACEMENT
     Page.UNIT_CONVERTER -> GuideDestination.UNIT_CONVERTER

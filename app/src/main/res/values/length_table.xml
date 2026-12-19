@@ -1,0 +1,29 @@
+<resources>
+    <string name="length_table_title">Antenna length table</string>
+    <string name="length_table_hint">Compare a vertical, two dipoles and an inverted V across nine bands.</string>
+    <string name="length_table_decimal">.</string>
+    <string name="length_table_m">%1$s m</string>
+    <string name="length_table_cm">%1$s cm</string>
+    <string name="length_table_mhz">%1$s MHz</string>
+    <string name="length_table_intro">Lengths are in meters. Dipole lengths are end to end. For the inverted V, the length is for each leg.</string>
+    <string name="length_table_tip">Tap a band to see the details.</string>
+    <string name="length_table_show">Show dimensions</string>
+    <string name="length_table_hide">Hide dimensions</string>
+    <string name="length_table_help">How to use the table</string>
+    <string name="length_table_info">Each band shows one example frequency. Dimensions are approximate. Use the sizing screen for your frequency and shortening factor. Check SWR after installation.</string>
+    <string name="length_table_source">Data from the Radio Expert antenna length chart.</string>
+    <string name="length_table_credit">Radio Expert (R6AT, formerly UA6AAM). Numerical data from the antenna length chart. Layout and diagrams created for AntCalc. The poster does not specify a license. t.me/radio_expert_rfg</string>
+    <string-array name="length_table_columns">
+        <item>Band\nFrequency</item>
+        <item>Vertical\nλ/4</item>
+        <item>Dipole\nλ/2</item>
+        <item>Dipole\n1 λ</item>
+        <item>V 90°\neach leg</item>
+    </string-array>
+    <string-array name="length_table_labels">
+        <item>Quarter-wave vertical</item>
+        <item>Half-wave dipole, total</item>
+        <item>Full-wave dipole, total</item>
+        <item>90° inverted V, each leg</item>
+    </string-array>
+</resources>
