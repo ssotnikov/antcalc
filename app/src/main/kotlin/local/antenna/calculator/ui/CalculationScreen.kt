@@ -38,6 +38,7 @@ internal fun CalculationScreen(
     onSaveToProject: (() -> Unit)? = null,
     traces: List<MeasurementTrace> = emptyList(),
     openMeasurements: () -> Unit = {},
+    updateNotice: local.antenna.calculator.update.UpdateNotice? = null,
     onCopied: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -70,6 +71,10 @@ internal fun CalculationScreen(
         Column(Modifier.fillMaxSize().onSizeChanged { viewport = it.height }.verticalScroll(scroll)
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 78.dp).testTag("calculator-scroll"),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (sizing && updateNotice != null) {
+                val atTop by remember(scroll) { derivedStateOf { scroll.value == 0 && !scroll.isScrollInProgress } }
+                updateNotice.content(atTop)
+            }
             StorageNotice(state, onEvent)
             val inputs: @Composable ColumnScope.() -> Unit = {
                 CalculatorInputs(state, onEvent, estimated, { onLeaveInput(); useEstimate = it }, traces, openMeasurements)

@@ -182,7 +182,7 @@ internal fun rememberUpdateMenuActions(
     }
     val enabled = state == UpdateUiState.Idle || state is UpdateUiState.Offer || state is UpdateUiState.Message
     return listOf(
-        UpdateMenuAction("check-for-updates", stringResource(R.string.update_check), enabled, model::checkManually),
+        UpdateMenuAction("check-for-updates", stringResource(R.string.update_check), enabled, onClick = model::checkManually),
         UpdateMenuAction("open-github-releases", stringResource(R.string.update_open_releases)) {
             openSourceWithFeedback(context, GITHUB_RELEASES_URL)
         },

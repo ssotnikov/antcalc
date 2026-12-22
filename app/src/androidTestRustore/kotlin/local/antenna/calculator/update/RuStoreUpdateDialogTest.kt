@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.espresso.Espresso.pressBack
 import kotlinx.coroutines.CoroutineScope
@@ -43,44 +44,86 @@ class RuStoreUpdateDialogTest {
     }
 
     @Test
-    fun lightRussianDialogWaitsForMenuToCloseAndCanBePostponed() {
+    fun lightRussianCardCanBePostponedAndReopenedManually() {
         show(AppLanguage.RUSSIAN, AppTheme.LIGHT)
         compose.onNodeWithTag("menu").performClick()
         completeDownload()
-        compose.onNodeWithText("Обновление готово").assertDoesNotExist()
+        compose.onNodeWithTag("update-panel").assertDoesNotExist()
+        assertEquals(0, updates.installations)
         pressBack()
-        compose.onNodeWithText("Обновление готово").assertIsDisplayed()
-        compose.onNodeWithText("Установить").assertIsDisplayed().assertHasClickAction()
-        compose.onNodeWithText("Позже").assertIsDisplayed().assertHasClickAction().performClick()
+        compose.onNodeWithText("Обновление готово").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Установить").performScrollTo().assertIsDisplayed().assertHasClickAction()
+        compose.onNodeWithText("Позже").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
 
         compose.runOnIdle {
-            controller.background(changingConfiguration = true)
+            controller.background()
             controller.foreground()
         }
         compose.onNodeWithText("Обновление готово").assertDoesNotExist()
         assertEquals(0, updates.installations)
 
         compose.runOnIdle {
-            controller.background(changingConfiguration = false)
+            controller.background()
             controller.foreground()
         }
-        compose.onNodeWithText("Обновление готово").assertIsDisplayed()
+        compose.onNodeWithText("Обновление готово").assertDoesNotExist()
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("rustore-update").performScrollTo().performClick()
+        compose.onNodeWithTag("update-panel").assertIsDisplayed()
+        compose.onNodeWithText("Установить").performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun darkEnglishDialogWaitsForCalculatorAndInstallsOnlyAfterTap() {
+    fun darkEnglishCardWaitsForCalculatorAndInstallsOnlyAfterTap() {
         show(AppLanguage.ENGLISH, AppTheme.DARK)
         compose.onNodeWithTag("menu").performClick()
         compose.onNodeWithTag("open-settings").performClick()
         completeDownload()
         compose.onNodeWithText("Update ready").assertDoesNotExist()
+        compose.onNodeWithTag("update-dot", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("rustore-update").performScrollTo().performClick()
+        compose.onNodeWithTag("update-panel").assertIsDisplayed()
+        pressBack()
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithText("Update ready").assertIsDisplayed()
-        compose.onNodeWithText("Later").assertIsDisplayed().assertHasClickAction()
+        compose.onNodeWithText("Later").performScrollTo().assertIsDisplayed().assertHasClickAction()
         assertEquals(0, updates.installations)
-        compose.onNodeWithText("Install").assertIsDisplayed().assertHasClickAction().performClick()
+        compose.onNodeWithText("Install").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
         compose.waitUntil(5_000) { updates.installations == 1 }
         compose.onNodeWithText("Update ready").assertDoesNotExist()
+    }
+
+    @Test
+    fun trimmingShowsOnlyBadgeUntilUserOpensPanel() {
+        show(AppLanguage.RUSSIAN, AppTheme.DARK, trimming = true)
+        completeDownload()
+        compose.onNodeWithTag("update-card").assertDoesNotExist()
+        compose.onNodeWithTag("update-dot", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("rustore-update").performScrollTo().performClick()
+        compose.onNodeWithTag("update-panel").assertIsDisplayed()
+        pressBack()
+        compose.onNodeWithTag("update-panel").assertDoesNotExist()
+        compose.onNodeWithTag("update-dot", useUnmergedTree = true).assertIsDisplayed()
+        assertEquals(0, updates.installations)
+    }
+
+    @Test
+    fun downloadRequiresTapAndProgressCanBeHidden() {
+        updates.status = DownloadStatus.IDLE
+        show(AppLanguage.ENGLISH, AppTheme.LIGHT)
+        compose.onNodeWithText("Update available").assertIsDisplayed()
+        assertEquals(0, updates.downloads)
+        compose.onNodeWithText("Update").performScrollTo().performClick()
+        compose.waitUntil(5_000) { updates.downloads == 1 }
+        compose.runOnIdle { checkNotNull(updates.listener)(DownloadStatus.RUNNING, 42) }
+        compose.onNodeWithText("42%").assertIsDisplayed()
+        compose.onNodeWithText("Hide").performScrollTo().performClick()
+        compose.onNodeWithTag("update-card").assertDoesNotExist()
+        completeDownload()
+        compose.onNodeWithText("Update ready").assertIsDisplayed()
+        assertEquals(0, updates.installations)
     }
 
     private fun completeDownload() {
@@ -88,10 +131,11 @@ class RuStoreUpdateDialogTest {
         compose.runOnIdle { updates.completeDownload() }
     }
 
-    private fun show(language: AppLanguage, theme: AppTheme) {
+    private fun show(language: AppLanguage, theme: AppTheme, trimming: Boolean = false) {
         val draft = CalculatorDraft.defaults()
         val state = CalculatorUiState(
-            draft = draft.copy(settings = draft.settings.copy(language = language, theme = theme)),
+            draft = draft.copy(settings = draft.settings.copy(language = language, theme = theme,
+                section = if (trimming) local.antenna.calculator.state.Section.TRIMMING else draft.settings.section)),
             loading = false,
         )
         compose.setContent {
@@ -109,26 +153,33 @@ class RuStoreUpdateDialogTest {
     }
 
     private class DownloadedUpdate : RuStoreUpdates {
-        private var status = DownloadStatus.RUNNING
-        @Volatile var listener: ((DownloadStatus) -> Unit)? = null
+        var status = DownloadStatus.RUNNING
+        @Volatile var downloads = 0
+        @Volatile var listener: ((DownloadStatus, Int?) -> Unit)? = null
             private set
         @Volatile var installations = 0
             private set
 
-        override suspend fun check() = RuStoreUpdate(status)
+        override suspend fun check() = if (status == DownloadStatus.IDLE) {
+            RuStoreUpdate(status) {
+                downloads++
+                status = DownloadStatus.RUNNING
+                true
+            }
+        } else RuStoreUpdate(status)
 
         override suspend fun install() {
             installations++
         }
 
-        override fun observe(onStatus: (DownloadStatus) -> Unit): () -> Unit {
+        override fun observe(onStatus: (DownloadStatus, Int?) -> Unit): () -> Unit {
             listener = onStatus
             return { listener = null }
         }
 
         fun completeDownload() {
             status = DownloadStatus.READY
-            checkNotNull(listener)(status)
+            checkNotNull(listener)(status, null)
         }
     }
 }

@@ -1,6 +1,8 @@
 package local.antenna.calculator.update
 
 import android.app.Activity
+import ru.rustore.sdk.appupdate.errors.RuStoreInstallException
+import ru.vk.store.sdk.lib.errors.InstallErrorCode
 import android.content.Context
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -23,23 +25,29 @@ internal class RuStoreSdkUpdates(context: Context) : RuStoreUpdates {
     override suspend fun check(): RuStoreUpdate {
         val info = withTimeoutOrNull(15_000) { manager.getAppUpdateInfo().awaitResult() }
             ?: error("RuStore update check timed out")
-        if (info.packageName != packageName || info.availableVersionCode <= BuildConfig.VERSION_CODE) {
+        check(info.packageName == packageName)
+        if (info.updateAvailability == UpdateAvailability.UPDATE_NOT_AVAILABLE &&
+            info.installStatus !in setOf(InstallStatus.DOWNLOADED, InstallStatus.DOWNLOADING,
+                InstallStatus.PENDING, InstallStatus.INSTALLING)) return RuStoreUpdate(DownloadStatus.IDLE)
+        if (info.availableVersionCode <= BuildConfig.VERSION_CODE) {
+            check(info.updateAvailability != UpdateAvailability.UNKNOWN)
             return RuStoreUpdate(DownloadStatus.IDLE)
         }
         val status = downloadStatus(info.installStatus)
         if (status in setOf(DownloadStatus.READY, DownloadStatus.RUNNING, DownloadStatus.INSTALLING)) {
-            return RuStoreUpdate(status)
+            return RuStoreUpdate(status, info.availableVersionCode)
         }
         return when (info.updateAvailability) {
-            UpdateAvailability.UPDATE_AVAILABLE -> RuStoreUpdate(status) {
+            UpdateAvailability.UPDATE_AVAILABLE -> RuStoreUpdate(status, info.availableVersionCode) {
                 when (manager.startUpdateFlow(info, flexible).awaitResult()) {
                     Activity.RESULT_OK -> true
                     Activity.RESULT_CANCELED -> false
                     else -> error("RuStore did not start the download")
                 }
             }
-            UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS -> RuStoreUpdate(DownloadStatus.RUNNING)
-            else -> RuStoreUpdate(status)
+            UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS -> RuStoreUpdate(DownloadStatus.RUNNING, info.availableVersionCode)
+            UpdateAvailability.UNKNOWN -> error("RuStore update status unavailable")
+            else -> RuStoreUpdate(status, info.availableVersionCode)
         }
     }
 
@@ -47,9 +55,14 @@ internal class RuStoreSdkUpdates(context: Context) : RuStoreUpdates {
         manager.completeUpdate(flexible).awaitResult()
     }
 
-    override fun observe(onStatus: (DownloadStatus) -> Unit): () -> Unit {
+    override fun observe(onStatus: (DownloadStatus, Int?) -> Unit): () -> Unit {
         val listener = InstallStateUpdateListener { state ->
-            if (state.packageName == packageName) onStatus(downloadStatus(state.installStatus))
+            if (state.packageName == packageName) {
+                val percent = state.totalBytesToDownload.takeIf { it > 0 }?.let {
+                    (100.0 * state.bytesDownloaded / it).toInt().coerceIn(0, 100)
+                }
+                onStatus(downloadStatus(state.installStatus), percent)
+            }
         }
         manager.registerListener(listener)
         return { runCatching { manager.unregisterListener(listener) } }
@@ -66,7 +79,10 @@ internal class RuStoreSdkUpdates(context: Context) : RuStoreUpdates {
 
     private suspend fun <T> Task<T>.awaitResult(): T = suspendCancellableCoroutine { continuation ->
         addOnSuccessListener { continuation.resume(it) }
-        addOnFailureListener { continuation.resumeWithException(it) }
+        addOnFailureListener {
+            val aborted = it is RuStoreInstallException && it.code == InstallErrorCode.ERROR_ABORTED
+            continuation.resumeWithException(if (aborted) UpdateAborted() else it)
+        }
         continuation.invokeOnCancellation { cancel() }
     }
 }

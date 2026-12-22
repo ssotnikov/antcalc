@@ -40,6 +40,7 @@ import java.io.Serializable
 import java.util.UUID
 import kotlinx.coroutines.launch
 import local.antenna.calculator.CalculatorApplication
+import local.antenna.calculator.BuildConfig
 import local.antenna.calculator.R
 import local.antenna.calculator.update.rememberUpdateMenuActions
 import local.antenna.calculator.core.trimming.AntennaType
@@ -400,7 +401,11 @@ private fun LocalizedCalculatorApp(
     BackHandler(page != Page.CALCULATOR || returnToGuide != null || recordRestore?.page == page, onBack = ::goBack)
     CalculatorTheme(settings.theme) {
         val offerAllowed = !menu && !transferring && WindowInsets.ime.getBottom(LocalDensity.current) == 0
-        val updateActions = rememberUpdateMenuActions(offerAllowed, page == Page.CALCULATOR, snackbar)
+        val updateActions = rememberUpdateMenuActions(
+            offerAllowed && (!BuildConfig.RUSTORE_BUILD || (journalStatus?.busy != true && measurementState?.busy != true && !state.loading)),
+            page == Page.CALCULATOR, snackbar,
+        )
+        val noticeAction = updateActions.firstOrNull { it.notice != null }
         val guideUpdateAction = updateActions.firstOrNull { it.tag == "check-for-updates" }
         val toolGuide = toolGuideDestination(page, settings.section, journalPage == JournalPage.PROJECTS)
         val title = when (page) {
@@ -873,7 +878,18 @@ private fun LocalizedCalculatorApp(
                                 leaveInput()
                                 snackbar.currentSnackbarData?.dismiss()
                                 menu = true
-                            }, modifier = Modifier.testTag("menu")) { Icon(painterResource(R.drawable.ic_menu), stringResource(R.string.menu)) }
+                            }, modifier = Modifier.testTag("menu")) {
+                                val badge = noticeAction?.takeIf { it.notice?.badge == true }
+                                val label = stringResource(R.string.menu)
+                                Box {
+                                    Icon(painterResource(R.drawable.ic_menu), badge?.let { "$label, ${it.title}" } ?: label)
+                                    if (badge != null) {
+                                        Box(Modifier.align(Alignment.TopEnd).size(8.dp)
+                                            .background(MaterialTheme.colorScheme.primary, androidx.compose.foundation.shape.CircleShape)
+                                            .testTag("update-dot"))
+                                    }
+                                }
+                            }
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { openMenuPage(Page.SETTINGS) }, modifier = Modifier.testTag("open-settings"))
                                 DropdownMenuItem(text = { Text(stringResource(R.string.about)) }, onClick = { openMenuPage(Page.ABOUT) }, modifier = Modifier.testTag("open-about"))
@@ -2986,6 +3002,7 @@ private fun LocalizedCalculatorApp(
                             screenStates.SaveableStateProvider(recordKey("calculator-results-${settings.section.name}")) {
                                 CalculationScreen(state, onEvent, currentState, ::leaveInput,
                                     if (journal != null) ::openTransfer else null,
+                                    updateNotice = noticeAction?.notice,
                                     traces = sweepTraces, openMeasurements = {
                                         leaveInput()
                                         measurementsParent = page

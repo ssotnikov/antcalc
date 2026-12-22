@@ -5,4 +5,21 @@
     <string name="rustore_update_install">Установить</string>
     <string name="rustore_update_later">Позже</string>
     <string name="rustore_update_failed">Обновление не удалось продолжить. Повторите попытку позже.</string>
+    <string name="ru_check">Проверить обновления</string>
+    <string name="ru_offer">Доступно обновление</string>
+    <string name="ru_download">Загрузка обновления</string>
+    <string name="ru_installing">Установка обновления</string>
+    <string name="ru_current">Установлена актуальная версия</string>
+    <string name="ru_offline">Нет подключения к интернету</string>
+    <string name="ru_save">Не удалось сохранить расчет</string>
+    <string name="ru_busy">Завершите текущую операцию перед установкой</string>
+    <string name="ru_confirm">Подтвердите загрузку в RuStore</string>
+    <string name="ru_checking">Проверяем обновления…</string>
+    <string name="ru_update">Обновить</string>
+    <string name="ru_retry">Повторить</string>
+    <string name="ru_hide">Скрыть</string>
+    <string name="ru_close">Закрыть</string>
+    <string name="ru_offer_text">Скачайте новую версию из RuStore. Во время загрузки можно продолжать расчеты.</string>
+    <string name="ru_download_text">Можно продолжать работу в приложении.</string>
+    <string name="ru_offline_text">Проверка начнется, когда появится связь.</string>
 </resources>
