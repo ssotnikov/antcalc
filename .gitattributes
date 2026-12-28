@@ -1,2 +1,4 @@
 app/src/main/cpp/opennec/** -text -whitespace
 app/src/main/res/raw/opennec_license.txt -text
+app/src/rustore/maven/**/*.aar binary
+app/src/rustore/maven/**/*.pom -text

@@ -391,13 +391,20 @@ The default Gradle and release-script route builds the store APK for F-Droid.
 F-Droid uses `v<versionName>` tags. The direct variant uses
 `-PdistributionChannel=github-direct` and `github-direct-v<versionName>` tags.
 
-Только `-PdistributionChannel=rustore` подключает AppUpdate 10.5.2 и официальный
-HTTPS Maven RuStore для группы `ru.rustore.sdk`. Обычный CI проверяет все три
-варианта и сохраняет раздельные APK и реестры зависимостей.
+Только `-PdistributionChannel=rustore` подключает AppUpdate 10.5.2. Для группы
+`ru.rustore.sdk` Gradle сначала проверяет SHA-256 и использует копию шести
+модулей из [официального Maven RuStore](https://nexus-external.rustore.ru/repository/maven-rustore-exposed/).
+Она хранится в [app/src/rustore/maven](app/src/rustore/maven) с лицензией MIT.
+За другими версиями Gradle обращается к тому же официальному репозиторию.
+CI проверяет все три варианта и сохраняет раздельные APK и реестры зависимостей.
 
-Only `-PdistributionChannel=rustore` enables AppUpdate 10.5.2 and the official
-RuStore HTTPS Maven repository for the `ru.rustore.sdk` group. CI checks all
-three variants and uploads separate unsigned APKs and dependency inventories.
+Only `-PdistributionChannel=rustore` enables AppUpdate 10.5.2. For the
+`ru.rustore.sdk` group, Gradle verifies the SHA-256 inventory and uses the six
+original Maven modules in [app/src/rustore/maven](app/src/rustore/maven).
+The [official RuStore repository](https://nexus-external.rustore.ru/repository/maven-rustore-exposed/)
+supplies other versions. On upgrade, refresh the original AAR and POM files,
+their MIT notice and `SHA256SUMS` together. CI checks all three variants
+and uploads separate unsigned APKs and dependency inventories.
 
 Для разрешённой некоммерческой сборки AntCalc с двумя профилями DG7YBN
 можно указать локальный каталог материалов в `ANTCALC_DG7YBN_DIR`.
