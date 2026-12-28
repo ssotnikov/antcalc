@@ -36,7 +36,7 @@ COPY = {
         "not_found": "Страница справочника не найдена",
         "not_found_hint": "Возможно, адрес изменился. Откройте каталог и найдите антенну по названию.",
         "back_to_catalog": "К списку антенн",
-        "variants": "Варианты конструкции",
+        "variants": "Варианты конструкции", "top": "Вид сверху", "side": "Вид сбоку",
         "frequencies": "Основные рабочие частоты", "sources": "Материалы и источники",
         "feedback": "Отправить отзыв", "subject": "Отзыв: ", "app": "Расчет доступен в приложении",
         "theme": "Сменить тему", "bookmark": "Добавить в закладки", "saved": "Удалить из закладок",
@@ -54,7 +54,7 @@ COPY = {
         "not_found": "Handbook page not found",
         "not_found_hint": "The address may have changed. Open the catalog to find the antenna by name.",
         "back_to_catalog": "Back to the antenna list",
-        "variants": "Antenna variants",
+        "variants": "Antenna variants", "top": "Top view", "side": "Side view",
         "frequencies": "Operating frequencies", "sources": "Materials and sources",
         "feedback": "Send feedback", "subject": "Feedback: ", "app": "Calculator available in the app",
         "theme": "Switch theme", "bookmark": "Add bookmark", "saved": "Remove bookmark",
@@ -87,6 +87,7 @@ class Card:
     calculator: bool = False
     summary: str | None = None
     artwork_caption: str | None = None
+    side_artwork: str | None = None
     group: str | None = None
     group_title: str | None = None
     variant_label: str | None = None
@@ -334,7 +335,7 @@ def page(language, prefix, path, title, body, *, canonical_page=True, public=Fal
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{escape(title)}</title>
-<link rel="icon" href="{prefix}{FAVICON}?v={ASSET_VERSIONS[FAVICON]}" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="icon" href="/{FAVICON}?v={ASSET_VERSIONS[FAVICON]}" sizes="16x16 32x32 48x48" type="image/x-icon">
 <link rel="apple-touch-icon" href="/handbook-assets/{APPLE_TOUCH_ICON}?v={ASSET_VERSIONS[APPLE_TOUCH_ICON]}" sizes="180x180">
 <script src="{prefix}handbook-assets/handbook-theme.js?v={ASSET_VERSIONS["handbook-theme.js"]}"></script>
 {metadata}<link rel="stylesheet" href="{prefix}handbook-assets/handbook.css?v={ASSET_VERSIONS["handbook.css"]}">
@@ -636,6 +637,67 @@ def illustration(path, alt, caption=""):
             f'<img src="{path}" alt="{alt}" decoding="async"></a>{caption}</figure>')
 
 
+def artwork_pair(path, alt, side_path, side_alt, caption, copy):
+    buttons = "".join(
+        f'<button type="button" data-photo="{key}"><img width="60" height="40" alt="" src="{url}">{copy[key]}</button>'
+        for key, url in (("top", path), ("side", side_path))
+    )
+    return (f'<figure class="artwork gallery"><a href="{path}" data-view-image><img src="{path}" alt="{alt}"></a>'
+            f'<a href="{side_path}" data-view-image><img src="{side_path}" alt="{side_alt}"></a>'
+            f'<div class="view-options" hidden>{buttons}</div>{caption}</figure>')
+
+
+def hexbeam_diagrams(language, copy):
+    # Schematic coordinates for the five nested arrays, not construction dimensions.
+    bands = [(20, 1, 154, 24, 21), (17, .78, 131, 93, 92), (15, .66, 115, 121, 113),
+             (12, .56, 101, 139, 131), (10, .49, 90, 150, 152)]
+    if language == "ru":
+        heading, front, unit = "Схема по диапазонам", "Вперед", "м"
+        labels = ("Вибратор", "Рефлектор", "Зазор")
+        plan_hint = "Стрелка показывает направление вперед. Пунктиром отмечены два промежутка с изолирующим шнуром."
+        side_hint = "Точки на стойке отмечают клеммы вибраторов. Высоты показаны условно."
+    else:
+        heading, front, unit = "Band diagram", "Front", "m"
+        labels = ("Driver", "Reflector", "Gap")
+        plan_hint = "The arrow points forward. Dashed lines mark the two gaps bridged by insulating cord."
+        side_hint = "Dots on the center post mark driver terminals. Heights are not to scale."
+
+    controls = "".join(f'<button type="button" data-band-choice="{band}">{band} {unit}</button>'
+                       for band, *_ in bands)
+    angles = "".join(f'<button type="button" data-angle="{key}">{copy[key]}</button>' for key in ("top", "side"))
+    frame = "".join(f'<path d="M0 0H107" transform="rotate({turn})"/>' for turn in range(0, 360, 60))
+    plan, profile = [], []
+    for band, scale, x, y, terminal in bands:
+        active = ' class="selected"' if band == 20 else ""
+        plan.append(f"""<g data-wire="{band}"{active} transform="scale({scale})">
+<path class="driver" d="M-87 -22.5L-50 -86.6 0 0 50 -86.6 87 -22.5"/>
+<path class="gap" d="M-87 -22.5L-94 -10.4M87 -22.5L94 -10.4" stroke-dasharray="3 3"/>
+<path class="reflector" d="M-94 -10.4L-100 0 -50 86.6 50 86.6 100 0 94 -10.4"/>
+</g>""")
+        profile.append(f"""<g data-wire="{band}"{active}>
+<path d="M{170-x} {y}L170 {terminal} {170+x} {y}"/>
+<circle cx="170" cy="{terminal}" r="3" fill="currentColor" stroke="none"/>
+<text x="179" y="{terminal-4}" fill="currentColor" stroke="none">{band} {unit}</text>
+</g>""")
+    svg = ('<svg class="hexbeam" aria-hidden="true" viewBox="0 0 340 210" font-size="16" fill="none" '
+           'stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="var(--steel)">')
+    top = f"""{svg}<g transform="translate(170 111)">{frame}{"".join(plan)}
+<circle r="5" stroke="var(--text)" fill="var(--surface)"/></g>
+<path d="M170 58V8m-6 7 6-7 6 7" stroke="var(--accent)" stroke-width="2"/>
+<text x="195" y="16" stroke="none" fill="var(--accent)">{front}</text></svg>"""
+    side = f"""{svg}<path d="M16 24Q52 182 170 182Q288 182 324 24M170 9V198"/>
+<path d="M16 24L170 9 324 24" stroke-dasharray="4 4" stroke-width="1"/>
+{"".join(profile)}</svg>"""
+    legend = "".join(f'<span class="{key}">{label}</span>'
+                     for key, label in zip(("driver", "reflector", "gap"), labels))
+    return f"""<section data-hexbeam><h2>{heading}</h2>
+<div class="view-options" hidden>{controls}</div><div class="view-options" hidden>{angles}</div>
+<div data-diagram="top">{scheme_figure(top, copy["enlarge_scheme"])}
+<div class="wire-legend">{legend}</div><p>{plan_hint}</p></div>
+<div data-diagram="side">{scheme_figure(side, copy["enlarge_scheme"])}<p>{side_hint}</p></div>
+</section>"""
+
+
 def localized_tables(language):
     directory = RES / ("values" if language == "en" else "values-ru")
     return {element.attrib["name"]: ["".join(item.itertext()).strip() for item in element.findall("item")]
@@ -653,12 +715,20 @@ def render_table(keys, tables, label):
             f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
-def image_viewer_toolbar(language):
+def image_viewer_toolbar(language, gallery=False):
     copy = COPY[language]
     magnifier = ICONS["magnifier"]
     minus = magnifier.replace("M8 5.5v5", "")
     back = ICONS["back_to_catalog"].replace(" data-bookmarks-back", "")
-    return f"""<div class="viewer-toolbar">
+    photo_controls = ""
+    if gallery:
+        labels = ("Предыдущая иллюстрация", "Следующая иллюстрация") if language == "ru" else (
+            "Previous illustration", "Next illustration")
+        photo_controls = "".join(
+            f'<button type="button" class="viewer-icon" hidden data-switch-photo="{index}" aria-label="{label}" '
+            f'title="{label}">{back}</button>' for index, label in enumerate(labels)
+        )
+    return f"""<div class="viewer-toolbar">{photo_controls}
 <button type="button" class="viewer-icon" data-zoom="-0.5" aria-label="{copy["zoom_out"]}" title="{copy["zoom_out"]}" disabled>{minus}</button>
 <button type="button" class="viewer-icon" data-zoom="0.5" aria-label="{copy["zoom_in"]}" title="{copy["zoom_in"]}">{magnifier}</button>
 <form method="dialog" class="viewer-dismiss"><button type="submit" class="viewer-icon" aria-label="{copy["close"]}" title="{copy["close"]}" autofocus>{back}</button></form>
@@ -742,6 +812,12 @@ def render_card(language, strings, card, base, sections, vectors, cards, tables,
             label = escape(strings[variant.variant_label or variant.title])
             links.append(f'<a class="button" href="../{variant.id}/" data-catalog-link{current}>{label}</a>')
         variants = f'<nav class="actions card-variants" aria-label="{copy["variants"]}">{"".join(links)}</nav>'
+    reference = text["pages"] if card.id == "hexbeam" else strings["handbook_rothammel"] + " " + text["pages"]
+    artwork_html = illustration(card_prefix + artwork, alt, artwork_caption)
+    if card.side_artwork:
+        side_alt = escape(strings[f"{card.strings}_side_illustration_description"])
+        side_path = f"{card_prefix}handbook-assets/{card.id}-side.webp"
+        artwork_html = artwork_pair(card_prefix + artwork, alt, side_path, side_alt, artwork_caption, copy)
     detail = f"""<article>
 <a class="back" href="../" data-catalog-link data-catalog-back>← {copy["back"]}</a>
 <h1>{title}</h1><p class="family">{family}</p>
@@ -750,16 +826,17 @@ def render_card(language, strings, card, base, sections, vectors, cards, tables,
 <a class="button action-icon" href="mailto:{FEEDBACK_EMAIL}?subject={subject}">{ICONS["feedback"]}<span>{copy["feedback"]}</span></a>
 </div>
 {variants}
-{illustration(card_prefix + artwork, alt, artwork_caption)}
+{artwork_html}
 <p class="intro">{escape(text["intro"])}</p>
+{hexbeam_diagrams(language, copy) if card.id == "hexbeam" else ""}
 {contents}
 <section><p>{escape(text["scenarios"])}</p><h2{heading_id.get(1, "")}>{copy["frequencies"]}</h2>
 <p>{escape(text["frequencies"])}</p><p>{escape(text["advantages"])}</p><p>{escape(text["drawbacks"])}</p></section>
 {"".join(sections_html)}
 {app_link}
-<section><h2{heading_id.get(len(headings), "")}>{copy["sources"]}</h2><p>{escape(strings["handbook_rothammel"] + " " + text["pages"])}</p>
+<section><h2{heading_id.get(len(headings), "")}>{copy["sources"]}</h2><p>{escape(reference)}</p>
 <ul class="source-links" role="list">{"".join(source_links)}</ul></section>
-<dialog id="image-viewer" aria-label="{alt}">{image_viewer_toolbar(language)}
+<dialog id="image-viewer" aria-label="{alt}">{image_viewer_toolbar(language, bool(card.side_artwork))}
 <div class="zoom" tabindex="0"></div></dialog>
 </article>"""
     return f"{card_path}index.html", page(
@@ -843,6 +920,8 @@ def build(output, *, public=False):
     section_artworks = {f"section-{key[0]}": RES / "drawable-nodpi" / f"{key[0]}.webp"
                         for body in sections.values() for kind, key in walk_blocks(body)
                         if kind == "section_artwork"}
+    section_artworks.update({f"{card.id}-side": RES / "drawable-nodpi" / card.side_artwork
+                             for card in cards if card.side_artwork})
     for artwork in (artworks | section_artworks).values():
         digest.update(artwork.read_bytes())
     for filename in (*ASSETS, FAVICON):

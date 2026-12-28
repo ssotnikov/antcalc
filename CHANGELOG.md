@@ -2,6 +2,9 @@
 
 ## Русский
 
+- В «Таблице длин антенн» появилась вкладка Hexbeam для диапазонов 20, 17, 15, 12 и 10 м. Выберите медный провод без изоляции или в ПВХ, чтобы узнать длины элементов и общий расход провода. В разделе сборки есть разметка распорок и стойки. В справочнике доступны две иллюстрации и интерактивная схема.
+- В версии для RuStore доступны карточка обновления и ручная проверка в меню. Загрузку можно отложить на сутки.
+
 - В разделе «Инструменты» появилась таблица длин антенн для девяти диапазонов от 160 м до 70 см. Нажмите на диапазон, чтобы сравнить длину штыря, полную длину двух типов диполей и длину каждого плеча Inverted V с углом 90°.
 - Справочник антенн открывается быстрее. 
 - При масштабировании Яги — Уда выбранный элемент отмечен тонкой линией слева в таблицах и выделен тем же цветом на схеме. Исправили выбор элемента при удалении директора.
@@ -25,6 +28,9 @@
 - **Размещение автомобильной антенны.** Сравнение 11 способов крепления на 800 МГц по каталогу Larsen и расчет по собственным замерам на 145 и 430 МГц.
 
 ## English
+
+- The antenna length table now includes Hexbeam for 20, 17, 15, 12 and 10 m. Choose bare or PVC-insulated copper wire to see element lengths and total wire requirements. The construction guide shows spreader and post markings. The handbook includes two illustrations and an interactive diagram.
+- The RuStore edition offers an update card and manual checks in the menu. You can postpone the update for 24 hours.
 
 - Tools now includes an antenna length table for nine bands from 160 m to 70 cm. Tap a band to compare the length of a vertical whip, the overall lengths of half-wave and full-wave dipoles, and the length of each leg of a 90° inverted V.
 - The antenna handbook opens faster.

@@ -1,0 +1,1 @@
+The antenna length table now includes Hexbeam for 20, 17, 15, 12 and 10 m. Choose bare or PVC-insulated copper wire to see element lengths and total wire requirements. The construction guide shows spreader and post markings. The handbook includes two illustrations and an interactive diagram.

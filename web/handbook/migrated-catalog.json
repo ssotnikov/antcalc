@@ -10,6 +10,7 @@
     "yagi",
     "inverted-v",
     "moxon",
+    "hexbeam",
     "halo",
     "trap",
     "cantenna",
@@ -7739,6 +7740,34 @@
         "transmit"
       ],
       "summary": "handbook_moxon_summary",
+      "calculator": true
+    },
+    {
+      "id": "hexbeam",
+      "title": "handbook_hexbeam_title",
+      "family": "handbook_directional",
+      "strings": "handbook_hexbeam",
+      "sections": "handbook_hexbeam_sections",
+      "artwork": "handbook_hexbeam_illustration.webp",
+      "side_artwork": "handbook_hexbeam_side_illustration.webp",
+      "artwork_caption": "handbook_hexbeam_caption",
+      "sources": {
+        "handbook_hexbeam_g3txq": "https://www.karinya.net/g3txq/hexbeam/broadband/",
+        "handbook_hexbeam_specs": "https://www.hex-beam.com/specs/",
+        "handbook_hexbeam_frame": "https://hex-beam.com/wp-content/uploads/2014/08/HEXBeam_by_K4KIO.pdf#page=12",
+        "handbook_hexbeam_wires": "https://hex-beam.com/wp-content/uploads/2014/08/HEXBeam_by_K4KIO.pdf#page=17",
+        "handbook_hexbeam_assembly": "https://www.hex-beam.com/assembly/",
+        "handbook_hexbeam_bands": "https://g3txq-hexbeam.com/index.php/what-is-a-hex-beam/swr-gain-figures.html"
+      },
+      "search": "handbook_hexbeam_search",
+      "bands": [
+        "hf"
+      ],
+      "uses": [
+        "receive",
+        "transmit"
+      ],
+      "summary": "handbook_hexbeam_summary",
       "calculator": true
     },
     {

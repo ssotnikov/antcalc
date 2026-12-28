@@ -37,6 +37,17 @@ private data class PublicationCredit(
 )
 
 private val publicationCredits = listOf(
+    PublicationCredit(R.string.hx_k4kio, listOf(
+        CreditedPublication(R.string.hx_specs, HEXBEAM_SPECS_URL),
+        CreditedPublication(R.string.hx_framework, "$HEXBEAM_MANUAL_URL#page=12"),
+        CreditedPublication(R.string.hx_elements, "$HEXBEAM_MANUAL_URL#page=17"),
+    ), callout = { LicenseHelpText(R.string.hx_credits) }),
+    PublicationCredit(R.string.hx_g3txq, listOf(
+        CreditedPublication(R.string.hx_broadband, HEXBEAM_BROADBAND_URL),
+    )),
+    PublicationCredit(R.string.hx_mw0jze, listOf(
+        CreditedPublication(R.string.hx_frequencies, HEXBEAM_FREQUENCIES_URL),
+    )),
     PublicationCredit(R.string.coax_guide_dl2kq_author, listOf(
         CreditedPublication(R.string.coax_guide_dl2kq_link, COAX_DL2KQ_URL),
         CreditedPublication(R.string.coax_guide_radioalert_link, COAX_RADIOALERT_URL),

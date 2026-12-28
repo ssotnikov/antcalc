@@ -68,12 +68,13 @@ internal fun ToolsScreen(
 }
 
 @Composable
-internal fun AntennaConstructionScreen(onOpenYagi: () -> Unit, onOpenCoaxDipole: () -> Unit) {
+internal fun AntennaConstructionScreen(onOpenYagi: () -> Unit, onOpenCoaxDipole: () -> Unit, onOpenHexbeam: () -> Unit) {
     AntennaToolsList("antenna-construction-tools", listOf(
         AntennaTool(R.string.construction_yagi_card_title, R.string.construction_yagi_intro,
             "open-construction-yagi", onOpenYagi),
         AntennaTool(R.string.coax_guide_title, R.string.coax_guide_card,
             "open-construction-coax-dipole", onOpenCoaxDipole, subtitle = R.string.coax_guide_alias),
+        AntennaTool(R.string.hx_build_title, R.string.hx_build_intro, "open-construction-hexbeam", onOpenHexbeam),
     ))
 }
 

@@ -93,6 +93,38 @@ article section :is(h2, p) + :is(h2, p) { margin-top: .55em; }
 .scheme svg { display: block; width: 100%; height: auto; }
 .vee-star .scheme { max-width: 290px; }
 .vee-star [data-vee-pair][aria-pressed="true"] { color: var(--accent); background: var(--matte); }
+.view-options { display: flex; justify-content: center; gap: .4rem; margin-block: .6rem; }
+.view-options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .3rem;
+  min-height: 44px;
+  max-width: 11rem;
+  flex: 1;
+  font-size: .95rem;
+  line-height: 1.2;
+}
+.view-options button[aria-pressed="true"] { color: var(--accent); background: var(--matte); border-color: var(--accent); }
+.gallery a { aspect-ratio: 3/2; width: min(100%, 780px); cursor: zoom-in; }
+.gallery a img { width: 100%; }
+.gallery button img { width: clamp(42px, 14vw, 60px); border-radius: 6px; }
+.gallery figcaption { color: var(--steel); font-size: .92rem; text-align: center; }
+[data-switch-photo="1"] svg { transform: rotate(180deg); }
+[data-hexbeam] .view-options { max-width: 460px; margin-inline: auto; }
+[data-hexbeam] [data-band-choice] { padding-inline: 1px; white-space: nowrap; }
+.hexbeam [data-wire] { stroke: currentColor; color: var(--steel); stroke-width: 1.6; }
+.hexbeam [data-wire]:not(.selected) path { opacity: .44; }
+.hexbeam [data-wire] path { vector-effect: non-scaling-stroke; }
+.hexbeam [data-wire] text { paint-order: stroke; stroke: var(--surface); stroke-width: 3; }
+.hexbeam .selected[data-wire] { color: var(--accent); stroke-width: 3.5; }
+.hexbeam .selected .reflector, .wire-legend .reflector { color: var(--text); stroke: currentColor; }
+.hexbeam .selected .gap, .wire-legend .gap { color: light-dark(#994800, #f8b77c); stroke: currentColor; }
+.wire-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem .8rem; font-size: .9rem; }
+.wire-legend .driver { color: var(--accent); }
+.wire-legend span::before { content: ""; display: inline-block; vertical-align: middle; margin-right: .25em; width: 1.2em; border-top: 3px solid; }
+.wire-legend .gap::before { border-top-style: dashed; }
 dialog { max-width: min(100% - 24px, 1000px); max-height: 94vh; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
 dialog::backdrop { background: #000a; }
 #image-viewer { width: min(1000px, calc(100% - 24px)); }

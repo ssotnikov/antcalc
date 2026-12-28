@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hexbeam_title">Пятидиапазонная Hexbeam</string>
+    <string name="handbook_hexbeam_search">hex beam hex-beam гексбим гекс бим хексбим хекс бим шестиугольная направленная антенна broadband g3txq k4kio 20 м 17 м 15 м 12 м 10 м</string>
+    <string name="handbook_hexbeam_summary">Пять КВ-диапазонов на шести распорках с одним фидером</string>
+    <string name="handbook_hexbeam_illustration_description">Вид сверху на Hexbeam с шестью радиальными распорками и пятью комплектами проводов</string>
+    <string name="handbook_hexbeam_side_illustration_description">Вид сбоку на изогнутые распорки, центральную стойку и провода на разной высоте</string>
+    <string name="handbook_hexbeam_top_view">Вид сверху</string>
+    <string name="handbook_hexbeam_side_view">Вид сбоку</string>
+    <string name="handbook_hexbeam_caption">Иллюстрации показывают общий вид. Расположение проводов и зазоров смотрите на схеме.</string>
+    <string name="handbook_hexbeam_intro">На каждом диапазоне работают два элемента. Два плеча вибратора подключены к клеммам на центральной стойке. Позади вибратора расположен пассивный рефлектор. Вместе они формируют направленное излучение.</string>
+    <string name="handbook_hexbeam_scenarios">Для направленной КВ-связи на нескольких диапазонах с одной мачты. Поворотное устройство позволяет наводить антенну на корреспондента.</string>
+    <string name="handbook_hexbeam_frequencies">20, 17, 15, 12 и 10 м. У каждого диапазона своя пара элементов. Снаружи расположены самые длинные провода для 20 м, ближе всего к центру — самые короткие для 10 м.</string>
+    <string name="handbook_hexbeam_advantages">Для всех пяти диапазонов достаточно одного фидера. При смене диапазона не нужно переключать провода на антенне.</string>
+    <string name="handbook_hexbeam_drawbacks">Для поворота нужно свободное пространство вокруг мачты. Провисание проводов может изменить расстояние между элементами соседних диапазонов и повлиять на настройку.</string>
+    <string name="handbook_hexbeam_classic_title">Что отличает Broadband</string>
+    <string name="handbook_hexbeam_classic">У классической Hexbeam на виде сверху элементы напоминают буквы M и W. В версии Broadband рефлектор проходит по задней части периметра. Это расширяет рабочую полосу. Размеры двух вариантов нельзя смешивать.</string>
+    <string name="handbook_hexbeam_feed_title">Питание и настройка</string>
+    <string name="handbook_hexbeam_feed">Фидер 50 Ом подключают вверху центральной стойки. Пары клемм разных диапазонов соединены коаксиальными перемычками. Шнуры между концами вибратора и рефлектора удерживают зазоры и электрически изолируют элементы.</string>
+    <string name="handbook_hexbeam_tuning">Измерьте КСВ на каждом диапазоне после сборки и повторите измерения на рабочей высоте. Минимум КСВ сам по себе не показывает, насколько хорошо антенна подавляет сигнал сзади.</string>
+    <string name="handbook_hexbeam_pages">Использована конструкция Broadband G3TXQ в исполнении K4KIO. Из шестидиапазонного руководства взяты пять комплектов проводов без диапазона 6 м.</string>
+    <string name="handbook_hexbeam_g3txq">Steve Hunt, G3TXQ. Конструкция Broadband Hexbeam</string>
+    <string name="handbook_hexbeam_specs">Leo Shoemaker, K4KIO. Размеры проводников и зазоров</string>
+    <string name="handbook_hexbeam_frame">K4KIO. Распорки и центральная стойка, с. 12–14 (PDF)</string>
+    <string name="handbook_hexbeam_wires">K4KIO. Элементы и сборка, с. 17–22 (PDF)</string>
+    <string name="handbook_hexbeam_assembly">K4KIO. Сборка и настройка</string>
+    <string name="handbook_hexbeam_bands">MW0JZE. Частотные интервалы на графиках КСВ и усиления</string>
+</resources>

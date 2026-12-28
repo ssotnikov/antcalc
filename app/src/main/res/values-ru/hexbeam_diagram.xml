@@ -1,0 +1,18 @@
+<resources>
+    <string name="hx_build_title">Сборка Hexbeam</string>
+    <string name="hx_build_intro">Разметка распорок и стойки, длины проводов и порядок сборки на пять диапазонов.</string>
+    <string name="hx_scheme">Схема по диапазонам</string>
+    <string name="hx_plan">Вид сверху</string>
+    <string name="hx_profile">Вид сбоку</string>
+    <string name="hx_front">Вперед</string>
+    <string name="hx_rear">Тыл</string>
+    <string name="hx_terminal_note">Точки на стойке обозначают клеммы вибраторов. Профиль показан без масштаба.</string>
+    <string name="hx_radiator">Вибратор</string>
+    <string name="hx_mirror">Рефлектор</string>
+    <string name="hx_break">Зазор</string>
+    <string name="hx_diagram_reading">Выбран диапазон %1$s. Стрелка показывает направление вперед. Пунктиром отмечены изолирующие шнуры между вибратором и рефлектором. На виде сбоку можно сравнить высоту проводов.</string>
+    <string name="hx_k4kio">Лео Шумейкер, K4KIO</string>
+    <string name="hx_g3txq">Стив Хант, G3TXQ</string>
+    <string name="hx_mw0jze">Энтони Дэвид, MW0JZE</string>
+    <string name="hx_credits">Размеры и интервалы частот приведены по публикациям авторов. Иллюстрации и схемы созданы для AntCalc. На оригинальные публикации распространяются условия их авторов.</string>
+</resources>

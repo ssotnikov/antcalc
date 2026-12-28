@@ -10,7 +10,11 @@ the same artwork. Section arrays can reference Android vector diagrams in theme
 colors or original colors, supplementary artwork, tables, nested examples and
 ordered instructions. A drawing ID maps to the native Compose diagram on
 Android and its matching SVG on the web. Both platforms provide the five-pair
-selector for the horizontal Vee star.
+selector for the horizontal Vee star. The five-band Hexbeam card has two
+zoomable illustrations and an independent top/side diagram selector. To check
+the card, search for K4KIO, switch both views, and select each of the five
+bands. Switching languages keeps those choices. With a photo open, the left
+and right arrows switch views at the initial scale and pan when zoomed in.
 
 From the repository root, build and serve a fresh local directory:
 

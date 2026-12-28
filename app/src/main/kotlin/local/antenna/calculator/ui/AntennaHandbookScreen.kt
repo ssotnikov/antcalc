@@ -1260,6 +1260,13 @@ internal enum class HandbookAntenna(
         R.string.handbook_moxon_scenarios, R.string.handbook_moxon_frequencies,
         R.string.handbook_moxon_advantages, R.string.handbook_moxon_drawbacks,
         R.string.handbook_moxon_pages, R.string.handbook_moxon_wikipedia, MOXON_WIKIPEDIA),
+    HEXBEAM("hexbeam", R.string.handbook_hexbeam_title, R.string.handbook_directional,
+        R.string.handbook_hexbeam_search, R.string.handbook_hexbeam_summary,
+        R.drawable.handbook_thumbnail_hexbeam, R.drawable.handbook_hexbeam_illustration,
+        R.string.handbook_hexbeam_illustration_description, R.string.handbook_hexbeam_intro,
+        R.string.handbook_hexbeam_scenarios, R.string.handbook_hexbeam_frequencies,
+        R.string.handbook_hexbeam_advantages, R.string.handbook_hexbeam_drawbacks,
+        R.string.handbook_hexbeam_pages, R.string.handbook_hexbeam_g3txq, HEXBEAM_BROADBAND_URL),
     HALO("halo", R.string.halo_title, R.string.handbook_wire,
         R.string.handbook_halo_search, R.string.handbook_halo_summary,
         R.drawable.handbook_thumbnail_halo, R.drawable.handbook_halo_illustration,
@@ -3860,7 +3867,9 @@ internal fun HandbookCardScreen(
                 modifier = Modifier.semantics { heading() },
             )
         }
-        Image(
+        if (antenna == HandbookAntenna.HEXBEAM) {
+            HexbeamGallery()
+        } else Image(
             painter = painterResource(antenna.artwork),
             contentDescription = description,
             contentScale = if (dipole) ContentScale.Crop else ContentScale.Fit,
@@ -3875,6 +3884,7 @@ internal fun HandbookCardScreen(
         SelectionContainer {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(stringResource(antenna.intro))
+                if (antenna == HandbookAntenna.HEXBEAM) HexbeamHandbookPanel()
                 if (antenna == HandbookAntenna.YAGI) {
                     TextButton(
                         onClick = { scope.launch { constructionExampleAnchor.bringIntoView() } },
@@ -3916,6 +3926,7 @@ internal fun HandbookCardScreen(
                             HandbookAntenna.YAGI -> SharedHandbookSections(R.array.handbook_yagi_sections, R.string.handbook_yagi_2m_title, Modifier.bringIntoViewRequester(constructionExampleAnchor).testTag("handbook-yagi-2m-example"))
                             HandbookAntenna.INVERTED_V -> SharedHandbookSections(R.array.handbook_inverted_sections)
                             HandbookAntenna.MOXON -> SharedHandbookSections(R.array.handbook_moxon_sections)
+                            HandbookAntenna.HEXBEAM -> SharedHandbookSections(R.array.handbook_hexbeam_sections)
                             HandbookAntenna.HALO -> SharedHandbookSections(R.array.handbook_halo_sections)
                             HandbookAntenna.TRAP -> SharedHandbookSections(R.array.handbook_trap_sections)
                             HandbookAntenna.CANTENNA -> SharedHandbookSections(R.array.handbook_cantenna_sections)
@@ -4271,8 +4282,12 @@ internal fun HandbookCardScreen(
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(stringResource(R.string.references_title), style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.semantics { heading() })
-                    Text(stringResource(R.string.handbook_rothammel) + "\n" + stringResource(antenna.pages),
-                        modifier = Modifier.testTag("handbook-book-source"))
+                    if (antenna == HandbookAntenna.HEXBEAM) {
+                        Text(stringResource(antenna.pages))
+                    } else {
+                        Text(stringResource(R.string.handbook_rothammel) + "\n" + stringResource(antenna.pages),
+                            modifier = Modifier.testTag("handbook-book-source"))
+                    }
                     if (antenna == HandbookAntenna.YAGI) {
                         Text(stringResource(R.string.handbook_yagi_2m_pages))
                     }
@@ -4282,7 +4297,8 @@ internal fun HandbookCardScreen(
                     if (antenna == HandbookAntenna.V_MEANDER_LPA) {
                         Text(stringResource(R.string.handbook_v_meander_broadcast_book))
                     }
-                    HandbookSourceLink(antenna.wikipediaLabel, antenna.wikipediaUrl, "handbook-wikipedia")
+                    HandbookSourceLink(antenna.wikipediaLabel, antenna.wikipediaUrl,
+                        if (antenna == HandbookAntenna.HEXBEAM) "handbook-hexbeam-g3txq" else "handbook-wikipedia")
                     when (antenna) {
                         HandbookAntenna.ISOPOLE -> HandbookSourceLink(
                             R.string.handbook_isopole_manual, ISOPOLE_MANUAL, "handbook-isopole-manual"
@@ -5263,6 +5279,13 @@ internal fun HandbookCardScreen(
                         HandbookAntenna.INVERTED_V -> {
                             HandbookSourceLink(R.string.handbook_inverted_cebik_slope, INVERTED_CEBIK_SLOPE, "handbook-inverted-slope")
                             HandbookSourceLink(R.string.handbook_inverted_cebik_patterns, INVERTED_CEBIK_PATTERNS, "handbook-inverted-patterns")
+                        }
+                        HandbookAntenna.HEXBEAM -> {
+                            HandbookSourceLink(R.string.handbook_hexbeam_specs, HEXBEAM_SPECS_URL, "handbook-hexbeam-specs")
+                            HandbookSourceLink(R.string.handbook_hexbeam_frame, "$HEXBEAM_MANUAL_URL#page=12", "handbook-hexbeam-frame")
+                            HandbookSourceLink(R.string.handbook_hexbeam_wires, "$HEXBEAM_MANUAL_URL#page=17", "handbook-hexbeam-wires")
+                            HandbookSourceLink(R.string.handbook_hexbeam_assembly, HEXBEAM_ASSEMBLY_URL, "handbook-hexbeam-assembly")
+                            HandbookSourceLink(R.string.handbook_hexbeam_bands, HEXBEAM_FREQUENCIES_URL, "handbook-hexbeam-bands")
                         }
                         HandbookAntenna.MOXON -> {
                             HandbookSourceLink(R.string.handbook_moxon_cebik_review, MOXON_CEBIK_REVIEW, "handbook-moxon-review")

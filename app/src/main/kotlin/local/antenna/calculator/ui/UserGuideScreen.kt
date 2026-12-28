@@ -119,7 +119,7 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     Page.YAGI_SEGMENTATION -> GuideDestination.YAGI_SEGMENTATION
     Page.MEASUREMENTS -> GuideDestination.VNA
     Page.SWR_BANDWIDTH -> GuideDestination.BANDWIDTH
-    Page.LENGTH_TABLE -> GuideDestination.LENGTH_TABLE
+    Page.LENGTH_TABLE, Page.CONSTRUCTION_HEXBEAM -> GuideDestination.LENGTH_TABLE
     Page.RC_CHAIN -> GuideDestination.RC_CHAIN
     Page.MOBILE_ANTENNA_PLACEMENT -> GuideDestination.MOBILE_ANTENNA_PLACEMENT
     Page.UNIT_CONVERTER -> GuideDestination.UNIT_CONVERTER

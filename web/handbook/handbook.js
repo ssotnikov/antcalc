@@ -29,6 +29,35 @@ function readCatalogParams() {
     return new URLSearchParams(stateKeys.filter(key => params.has(key)).map(key => [key, params.get(key)]));
 }
 
+// Keep the chosen views when the language switch replaces the article.
+const hexbeam = {angle: "top", band: "20", photo: "top"};
+
+function initializeHexbeam(panel) {
+    const bands = panel.querySelectorAll("[data-band-choice]");
+    const angles = panel.querySelectorAll("[data-angle]");
+    const diagrams = panel.querySelectorAll("[data-diagram]");
+    function update() {
+        for (const button of bands) button.setAttribute("aria-pressed", button.dataset.bandChoice === hexbeam.band);
+        for (const button of angles) button.setAttribute("aria-pressed", button.dataset.angle === hexbeam.angle);
+        for (const diagram of diagrams) {
+            diagram.hidden = diagram.dataset.diagram !== hexbeam.angle;
+            for (const wire of diagram.querySelectorAll("[data-wire]")) {
+                wire.classList.toggle("selected", wire.dataset.wire === hexbeam.band);
+            }
+        }
+    }
+    for (const button of bands) button.addEventListener("click", () => {
+        hexbeam.band = button.dataset.bandChoice;
+        update();
+    });
+    for (const button of angles) button.addEventListener("click", () => {
+        hexbeam.angle = button.dataset.angle;
+        update();
+    });
+    for (const controls of panel.querySelectorAll(".view-options")) controls.hidden = false;
+    update();
+}
+
 function initializeHandbookPage(signal) {
     const themeButton = document.querySelector("#theme");
     themeButton.inert = false;
@@ -298,6 +327,24 @@ function initializeHandbookPage(signal) {
         if (event.key === bookmarkKey || event.key === null) refreshBookmarks();
     }, {signal});
 
+    const panel = document.querySelector("[data-hexbeam]");
+    if (panel) initializeHexbeam(panel);
+    const photos = document.querySelectorAll(".gallery [data-view-image]");
+    const choices = document.querySelectorAll("[data-photo]");
+    function selectPhoto(view) {
+        hexbeam.photo = view;
+        choices.forEach((button, index) => {
+            const active = button.dataset.photo === view;
+            button.setAttribute("aria-pressed", active);
+            photos[index].hidden = !active;
+        });
+    }
+    if (choices.length) {
+        selectPhoto(hexbeam.photo);
+        for (const button of choices) button.addEventListener("click", () => selectPhoto(button.dataset.photo));
+        document.querySelector(".gallery .view-options").hidden = false;
+    }
+
     const viewer = document.querySelector("#image-viewer");
     if (viewer && typeof viewer.showModal === "function") {
         const viewport = viewer.querySelector(".zoom");
@@ -321,22 +368,32 @@ function initializeHandbookPage(signal) {
             zoomIn.disabled = zoom === maxZoom;
         }
 
-        function openViewer(content, label, isScheme) {
+        let galleryActive = false;
+        const photoButtons = viewer.querySelectorAll("[data-switch-photo]");
+        function openViewer(content, label, isScheme, gallery = false) {
+            galleryActive = gallery;
+            for (const button of photoButtons) button.hidden = !gallery;
             subject = content;
             viewport.replaceChildren(subject);
             setZoom(minZoom);
             viewer.classList.toggle("diagram-viewer", isScheme);
             viewer.setAttribute("aria-label", label);
-            viewer.showModal();
+            if (!viewer.open) viewer.showModal();
             viewport.scrollTo(0, 0);
         }
 
+        function switchPhoto() {
+            selectPhoto(hexbeam.photo === "top" ? "side" : "top");
+            const image = document.querySelector(".gallery a:not([hidden]) img").cloneNode(true);
+            openViewer(image, image.alt, false, true);
+        }
+        for (const button of photoButtons) button.addEventListener("click", switchPhoto);
         for (const link of document.querySelectorAll("[data-view-image]")) {
             link.addEventListener("click", event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 const image = link.querySelector("img").cloneNode(true);
-                openViewer(image, image.alt, false);
+                openViewer(image, image.alt, false, Boolean(link.closest(".gallery")));
             });
         }
         for (const button of document.querySelectorAll("[data-view-scheme]")) {
@@ -352,7 +409,14 @@ function initializeHandbookPage(signal) {
         const arrowSteps = {ArrowLeft: [-48, 0], ArrowRight: [48, 0], ArrowUp: [0, -48], ArrowDown: [0, 48]};
         viewer.addEventListener("keydown", event => {
             const step = arrowSteps[event.key];
-            if (!Array.isArray(step) || zoom === minZoom || event.altKey || event.ctrlKey || event.metaKey) return;
+            if (!Array.isArray(step) || event.altKey || event.ctrlKey || event.metaKey) return;
+            if (zoom === minZoom) {
+                if (galleryActive && step[0]) {
+                    event.preventDefault();
+                    switchPhoto();
+                }
+                return;
+            }
             event.preventDefault();
             viewport.scrollBy(...step);
         });

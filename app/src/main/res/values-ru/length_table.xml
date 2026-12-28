@@ -1,6 +1,6 @@
 <resources>
     <string name="length_table_title">Таблица длин антенн</string>
-    <string name="length_table_hint">Сравните размеры штыря, двух диполей и Inverted V на девяти диапазонах.</string>
+    <string name="length_table_hint">Размеры штыря, диполей и Inverted V на девяти диапазонах и пятидиапазонная Hexbeam.</string>
     <string name="length_table_decimal">,</string>
     <string name="length_table_m">%1$s м</string>
     <string name="length_table_cm">%1$s см</string>

@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -102,6 +103,26 @@ class AntennaHandbookTest : CalculatorUiFixture() {
         compose.onNodeWithTag("handbook-open-end-fed-zepp").performScrollTo().performClick()
         compose.onNodeWithText("1. Разметьте полотно и линию", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("handbook-end-fed-zepp-arrl").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun hexbeamViewsStayInSyncWithTheFullScreenImageAndUseOriginalSources() {
+        start(maxWidth = 320.dp)
+        openHandbook()
+        enterSearch("G3TXQ")
+        revealEntry("hexbeam")
+        compose.onNodeWithTag("handbook-open-hexbeam").performScrollTo().performClick()
+        compose.onNodeWithTag("handbook-hexbeam-top").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("handbook-hexbeam-side").performClick()
+        compose.onNodeWithTag("handbook-hexbeam-illustration").performScrollTo().performClick()
+        compose.onNodeWithTag("fullscreen-hexbeam-side").assertIsSelected()
+        compose.onNodeWithTag("fullscreen-hexbeam-top").performClick()
+        compose.onNodeWithTag("yagi-illustration-fullscreen-close").performClick()
+        compose.onNodeWithTag("handbook-hexbeam-top").assertIsSelected()
+        compose.onNodeWithTag("handbook-book-source").assertDoesNotExist()
+        compose.onNodeWithTag("handbook-hexbeam-g3txq").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("handbook-hexbeam-specs").performScrollTo().assertIsDisplayed()
+        back()
+        assertRestoredSearch("G3TXQ")
     }
 
     @Test fun groundPlaneOpensIllustrationAndCalculatorFromItsCard() {

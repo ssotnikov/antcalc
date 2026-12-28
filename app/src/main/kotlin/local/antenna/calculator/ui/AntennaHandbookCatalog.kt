@@ -388,7 +388,7 @@ private fun matchesCatalogBand(antenna: HandbookAntenna, selectedBand: Int): Boo
         HandbookAntenna.HF_WIRE_LAZY_H -> allBands || selectedBand == R.string.handbook_hf
         HandbookAntenna.HF_WIRE_BIDIRECTIONAL_BISQUARE -> allBands || selectedBand == R.string.handbook_hf
         HandbookAntenna.HF_WIRE_STACKED_BENT_DIPOLE -> allBands || selectedBand == R.string.handbook_hf
-        HandbookAntenna.HF_WIRE_SIX_SHOOTER -> allBands || selectedBand == R.string.handbook_hf
+        HandbookAntenna.HEXBEAM, HandbookAntenna.HF_WIRE_SIX_SHOOTER -> allBands || selectedBand == R.string.handbook_hf
         HandbookAntenna.HF_MATCHED_THREE_BAND_DIPOLE -> allBands || selectedBand == R.string.handbook_hf
         HandbookAntenna.HF_MATCHED_FOUR_BAND_DIPOLE -> allBands || selectedBand == R.string.handbook_hf
         HandbookAntenna.HF_HB9KL_NESTED_DIPOLE -> allBands || selectedBand == R.string.handbook_hf

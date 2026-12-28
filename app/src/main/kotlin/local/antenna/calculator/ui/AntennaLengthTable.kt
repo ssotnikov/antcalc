@@ -60,7 +60,21 @@ private fun HeaderDiagram(index: Int) {
 }
 
 @Composable
-internal fun AntennaLengthTable() {
+internal fun AntennaLengthTable(showHexbeam: Boolean, onSelect: (Boolean) -> Unit) {
+    val scroll = key(showHexbeam) { rememberPageScrollState() }
+    Column(Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(scroll)
+        .padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        HexbeamTabs(showHexbeam, onSelect)
+        if (showHexbeam) {
+            val state = LocalHexbeam.current
+            HexbeamTable(state.band, state.pvc, state.onBand, state.onPvc,
+                { state.open(Page.HANDBOOK_HEXBEAM) }, { state.open(Page.CONSTRUCTION_HEXBEAM) })
+        } else ClassicLengths()
+    }
+}
+
+@Composable
+private fun ClassicLengths() {
     val colors = MaterialTheme.colorScheme
     val style = MaterialTheme.typography
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -69,8 +83,7 @@ internal fun AntennaLengthTable() {
     val labels = stringArrayResource(R.array.length_table_labels)
     val separator = stringResource(R.string.length_table_decimal)
     fun format(value: String) = value.replace(".", separator)
-    Column(Modifier.widthIn(max = 680.dp).fillMaxSize().verticalScroll(rememberPageScrollState())
-        .padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.length_table_intro), style = style.bodyMedium, color = colors.onSurfaceVariant)
         Surface(shape = RoundedCornerShape(16.dp), color = colors.surfaceContainerLow) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {

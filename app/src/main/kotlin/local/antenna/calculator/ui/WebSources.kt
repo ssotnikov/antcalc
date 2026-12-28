@@ -185,6 +185,7 @@ internal fun validatedSourceAddress(address: String): String? {
     if (!uri.scheme.equals("https", ignoreCase = true) || uri.isOpaque || uri.rawUserInfo != null ||
         uri.port !in setOf(-1, 443)) return null
     val url = uri.toASCIIString()
+    if (url in hexbeamSourceAddresses) return url
     if (url == authorSupportPaymentUrl) return url
     if (url == PRIVACY_POLICY_URL) return url
     if (url == "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-WET-2007-PDF-R.pdf#page=115") return url

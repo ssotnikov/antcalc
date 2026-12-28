@@ -58,6 +58,7 @@ internal fun FullscreenImage(
     description: String?,
     onClose: () -> Unit,
     title: String? = null,
+    viewSelector: (@Composable () -> Unit)? = null,
 ) {
     val zoomState = remember { mutableFloatStateOf(1f) }
     val offsetState = remember { mutableStateOf(Offset.Zero) }
@@ -99,6 +100,7 @@ internal fun FullscreenImage(
                         Modifier.align(Alignment.BottomEnd).padding(4.dp).testTag("$tag-exit"),
                         expanded = true)
                 }
+                viewSelector?.invoke()
                 Row(Modifier.fillMaxWidth().background(colors.surfaceContainer).padding(start = 12.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.image_zoom_hint), Modifier.weight(1f),

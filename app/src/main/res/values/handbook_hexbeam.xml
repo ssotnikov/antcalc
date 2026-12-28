@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="handbook_hexbeam_title">Five-band Hexbeam</string>
+    <string name="handbook_hexbeam_search">hex beam hex-beam hexagonal beam broadband g3txq k4kio multiband hf 20 m 17 m 15 m 12 m 10 m</string>
+    <string name="handbook_hexbeam_summary">Five HF bands on six spreaders with one feed line</string>
+    <string name="handbook_hexbeam_illustration_description">Hexbeam viewed from above with six radial spreaders carrying five wire sets</string>
+    <string name="handbook_hexbeam_side_illustration_description">Side view of the curved spreaders, center post and wires at different heights</string>
+    <string name="handbook_hexbeam_top_view">Top view</string>
+    <string name="handbook_hexbeam_side_view">Side view</string>
+    <string name="handbook_hexbeam_caption">The illustrations show the overall shape. See the diagram for wire routing and gaps.</string>
+    <string name="handbook_hexbeam_intro">Each band has two elements. Two legs of the driven element connect to terminals on the center post. A passive reflector behind the driven element shapes the directional pattern.</string>
+    <string name="handbook_hexbeam_scenarios">For directional communication on several HF bands from one mast. A rotator lets you aim the beam toward the other station.</string>
+    <string name="handbook_hexbeam_frequencies">20, 17, 15, 12 and 10 m. Each band has its own pair of elements. The longest wires for 20 m sit on the outside and the shortest for 10 m sit nearest the center.</string>
+    <string name="handbook_hexbeam_advantages">One feed line serves all five bands. Changing bands requires no switching at the antenna.</string>
+    <string name="handbook_hexbeam_drawbacks">The antenna needs room to turn around the mast. Sag can change the spacing between wires on adjacent bands and affect tuning.</string>
+    <string name="handbook_hexbeam_classic_title">Broadband versus Classic</string>
+    <string name="handbook_hexbeam_classic">Viewed from above, the two Classic Hexbeam elements resemble an M and a W. In the Broadband design the reflector follows the rear perimeter for wider bandwidth. Use dimensions from a single design throughout.</string>
+    <string name="handbook_hexbeam_feed_title">Feed and tuning</string>
+    <string name="handbook_hexbeam_feed">The 50 Ω feed line connects at the top of the center post. Short coaxial links join the terminal pairs for the different bands. Insulating cords maintain the gaps between the tips of the driven element and reflector.</string>
+    <string name="handbook_hexbeam_tuning">Check SWR on each band after assembly and repeat at operating height. The SWR minimum alone does not tell you how well the antenna rejects signals from behind.</string>
+    <string name="handbook_hexbeam_pages">This card covers the K4KIO implementation of the G3TXQ Broadband design. It uses five wire sets from the six-band manual, omitting 6 m.</string>
+    <string name="handbook_hexbeam_g3txq">Steve Hunt, G3TXQ. Broadband Hexbeam design</string>
+    <string name="handbook_hexbeam_specs">Leo Shoemaker, K4KIO. Wire lengths and tip spacing</string>
+    <string name="handbook_hexbeam_frame">K4KIO. Spreaders and center post, pp. 12–14 (PDF)</string>
+    <string name="handbook_hexbeam_wires">K4KIO. Wire sets and assembly, pp. 17–22 (PDF)</string>
+    <string name="handbook_hexbeam_assembly">K4KIO. Assembly and tuning</string>
+    <string name="handbook_hexbeam_bands">MW0JZE. Frequency ranges in the SWR and gain plots</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="hx_build_title">Hexbeam construction</string>
+    <string name="hx_build_intro">Mark the spreaders and feed post and plan wire for five bands.</string>
+    <string name="hx_scheme">Band diagram</string>
+    <string name="hx_plan">Top view</string>
+    <string name="hx_profile">Side view</string>
+    <string name="hx_front">Front</string>
+    <string name="hx_rear">Rear</string>
+    <string name="hx_terminal_note">Dots on the post mark driver terminals. The profile is not to scale.</string>
+    <string name="hx_radiator">Driver</string>
+    <string name="hx_mirror">Reflector</string>
+    <string name="hx_break">Gap</string>
+    <string name="hx_diagram_reading">Selected band: %1$s. The arrow points forward. Dashed lines mark the insulating cords between driver and reflector. Switch to the side view to compare wire heights.</string>
+    <string name="hx_k4kio">Leo Shoemaker, K4KIO</string>
+    <string name="hx_g3txq">Steve Hunt, G3TXQ</string>
+    <string name="hx_mw0jze">Anthony David, MW0JZE</string>
+    <string name="hx_credits">Published dimensions and frequency intervals are credited to the authors. Illustrations and diagrams were created for AntCalc. Original publications remain subject to their authors’ terms.</string>
+</resources>

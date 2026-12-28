@@ -11361,6 +11361,19 @@
     <item>@string/handbook_hb9cv_limits</item>
     <item>@string/handbook_hb9cv_practical</item>
   </array>
+    <array name="handbook_hexbeam_sections">
+        <item>@array/handbook_hexbeam_classic_section</item>
+        <item>@array/handbook_hexbeam_feed_section</item>
+    </array>
+    <array name="handbook_hexbeam_classic_section">
+        <item>@string/handbook_hexbeam_classic_title</item>
+        <item>@string/handbook_hexbeam_classic</item>
+    </array>
+    <array name="handbook_hexbeam_feed_section">
+        <item>@string/handbook_hexbeam_feed_title</item>
+        <item>@string/handbook_hexbeam_feed</item>
+        <item>@string/handbook_hexbeam_tuning</item>
+    </array>
     <array name="handbook_moxon_sections">
     <item>@array/handbook_moxon_section_1</item>
     <item>@array/handbook_moxon_section_2</item>
