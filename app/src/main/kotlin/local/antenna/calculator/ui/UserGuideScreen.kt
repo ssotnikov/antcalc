@@ -103,7 +103,8 @@ internal fun toolGuideDestination(page: Page, section: Section, projectsList: Bo
     Page.CABLE -> GuideDestination.CABLE
     Page.FEEDLINE -> GuideDestination.FEEDLINE
     Page.INVERTED_V -> GuideDestination.INVERTED_V
-    Page.GROUND_PLANE -> GuideDestination.GROUND_PLANE
+    Page.GROUND_PLANE, Page.GP_NEC -> GuideDestination.GROUND_PLANE
+    Page.WHIP_NEC -> GuideDestination.SIZING
     Page.FULL_WAVE_LOOP -> GuideDestination.FULL_WAVE_LOOP
     Page.J_POLE -> GuideDestination.J_POLE
     Page.SLIM_JIM -> GuideDestination.SLIM_JIM

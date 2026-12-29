@@ -132,6 +132,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
   </aside>
   <main id="guide">
     <section class="chapter" id="start" aria-label="Getting started">
+      <p>Tap the open book next to the ⋮ menu in the top bar to read about the current tool. To open the guide from the beginning, choose <strong>User guide</strong> in that menu.</p>
       <div class="app-links"><a href="https://appassets.androidplatform.net/open/settings">Settings</a><a href="https://appassets.androidplatform.net/open/sizing">Antenna dimensions</a><a href="https://appassets.androidplatform.net/open/tuning">Antenna tuning</a><a href="https://appassets.androidplatform.net/open/tools">Tools</a></div>
       <div class="with-images">
         <div class="prose">
@@ -147,6 +148,20 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
         <div class="prose">
 <h3 id="starting-dimensions">Starting dimensions</h3><ol><li>Open <strong>Antenna dimensions</strong> and enter a frequency in the selected units. For a dipole at 145.5 MHz, enter <strong>145.5</strong> with MHz selected.</li><li>Find the monopole or dipole length in the results. For a symmetric dipole, check the total length and the length per arm.</li><li>Allow room for tuning when cutting the elements. Use the copy button to save the calculation to a project.</li></ol>
 <p>For a symmetric half-wave dipole, k changes the physical lengths of the conducting arms. The ideal half wavelength depends on frequency. Add the feed gap to the sum of the arm lengths to obtain the overall span. At 145 MHz and k = 0.95 the arms total about 982 mm. See Model limits for an example of choosing k for tubular arms.</p>
+<h3 id="whip-opennec">Check a whip in OpenNEC</h3>
+<p>In <strong>Antenna dimensions</strong>, select <strong>Whip λ/4</strong>, enter the frequency and shortening factor, then tap <strong>Check whip in OpenNEC</strong> below the result. The model uses the unrounded length with the shortening factor already applied.</p>
+<p>The model uses a straight whip over an infinite, perfectly conducting plane. The voltage source is on the first segment at the base. The model omits the vehicle body, soil, mast and feed line. For a whip with four radials, use the <a href="#gp-opennec">Ground Plane check</a>.</p>
+<h4 id="vertical-opennec-results">Reading whip and Ground Plane results</h4>
+<p>On the <strong>Inputs</strong> tab, set the conductor diameter and sweep limits. The default diameter is 8 mm. The initial sweep spans ±5% of the starting frequency within the supported range. Tap <strong>Run OpenNEC</strong>. OpenNEC checks the same antenna at 21 frequencies, including both endpoints, using two segment grids.</p>
+<p>On the <strong>SWR &amp; Z</strong> tab, choose SWR, R or X. Tap or drag on the graph or use the arrows to step through the frequencies. The graph and the radiation pattern share the selected frequency.</p>
+<ul>
+  <li><strong>R and X</strong> are the resistance and reactance at the feedpoint. Positive X indicates an inductive load and negative X a capacitive load.</li>
+  <li><strong>Resonance</strong> occurs at X = 0. The ≈ symbol marks an estimate between adjacent points where X changes sign. Widen the sweep if there is no crossing. Narrow it around a crossing and run the calculation again to refine the estimate.</li>
+  <li><strong>Minimum SWR</strong> relative to 50 Ω is taken from the calculated points on the base grid. Tap the minimum to jump to it. Its frequency can differ from the resonant frequency. If the minimum lies at an endpoint, check beyond that limit.</li>
+  <li><strong>The solid line</strong> shows the base grid and the dashed line the refined grid. Compare their values at the same frequency in the segmentation check. Larger differences indicate greater sensitivity to how the conductors are divided into segments.</li>
+</ul>
+<p>The <strong>Pattern</strong> tab shows a vertical cut. The horizon is at 0°. Select an elevation in 5° steps to read gain in dBi. The outer ring represents the peak in this cut. The center represents levels 40 dB or more below that peak. The axis of the whip is marked as a pattern null. Gain is relative to the power accepted by the antenna and excludes mismatch loss.</p>
+<p>The whip pattern covers only the upper hemisphere. The Ground Plane cut runs along two opposite radials and covers both hemispheres. Before tuning, check the antenna with an analyzer using the same geometry and the same reference plane at the feedpoint.</p>
 <h3 id="dipole-opennec">Check a straight dipole in OpenNEC</h3>
 <p>In <strong>Antenna dimensions</strong>, open <strong>Check in OpenNEC</strong> below the dipole dimensions. Review the full wire length, diameter and frequency range. Run the calculation and select R, X or SWR. Tap the graph or use the slider to read both segment grids at the same frequency.</p>
 <p>The model is a straight, center-fed conductor in free space with a 50 Ω reference. It omits the physical feed gap, feed line, mast and ground. The difference between the grids shows sensitivity to segmentation. Comparison with a VNA measurement requires the same geometry and reference plane.</p>
@@ -176,7 +191,7 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 </tr>
 <tr id="ground-plane">
   <th scope="row"><span class="web-label">Ground Plane Antenna</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/ground-plane">Ground Plane Antenna</a></span></th>
-  <td>Calculate by frequency or enter the measured lengths. Enter the feedpoint height and the angle of the four radials. Check the installation diameter and the height of the tips.</td>
+  <td>Calculate by frequency or enter the measured lengths. Enter the feedpoint height and the angle of the four radials. Check the installation diameter and the height of the tips. <a href="#gp-opennec">Check in OpenNEC</a></td>
 </tr>
 <tr id="full-wave-loop"><th scope="row"><span class="web-label">Full-wave loop</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/full-wave-loop">Full-wave loop</a><a href="https://appassets.androidplatform.net/open/quad-loop">Quad Loop</a><a href="https://appassets.androidplatform.net/open/delta-loop">Delta Loop</a></span></th><td>Choose Quad or Delta Loop. Calculate perimeter and sides from frequency, or frequency from a known perimeter. Choose the perimeter model and feedpoint. To size a quarter-wave matching section, use resistance measured at the feedpoint with reactance close to zero.</td></tr>
 <tr id="j-pole">
@@ -194,6 +209,11 @@ mark.guide-current{background:#edba55;color:#2b2006;outline:1px solid #855a12}
 <tr id="halo"><th scope="row"><span class="web-label">Halo CB</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/halo">Halo CB</a></span></th><td>Choose a circular or square loop and enter frequency, <var>k</var> and the gap. Check the conductor length on the diagram. The gamma match has a separate group of fields. Open Tuning and measurements to access the S1P importer.</td></tr>
 <tr id="trap-dipole"><th scope="row"><span class="web-label">Trap Dipole</span><span class="app-links"><a href="https://appassets.androidplatform.net/open/trap-dipole">Trap Dipole</a></span></th><td>Select R2AUK, VK2EVB or AA4LR and the 20, 40 or 80 m band. Check sections A, B and C and traps T20 and T40. Use the separate LC and coil calculations as needed.</td></tr>
 </tbody></table>
+<h3 id="gp-opennec">Check a Ground Plane antenna in OpenNEC</h3>
+<p>In the <a href="#ground-plane">Ground Plane</a> calculator, set the whip length, the length of each of the four identical radials and their downward angle from horizontal. The radials are spaced 90° apart around the base of the whip. Tap <strong>Check in OpenNEC</strong>.</p>
+<p><strong>From frequency</strong> uses separate shortening factors to calculate the whip and radial lengths. In <strong>Actual lengths</strong> mode, OpenNEC uses the dimensions you enter. The whip factor helps set the initial sweep. Changing the sweep limits preserves the antenna dimensions.</p>
+<p>All five conductors have the same diameter. The source is on the first segment at the base of the whip. The model uses free space and omits the ground, mast and feed line. Feedpoint height is used to check radial clearance. The model does not account for contact with the ground.</p>
+<p>Check the <a href="#vertical-opennec-results">curves and radiation pattern</a>. At 11 segments per conductor, the whip and four radials have 55 segments in total. Compare the grids at the same frequency.</p>
 <h3 id="yagi-scaling">Yagi–Uda scaling</h3>
           <p>Jump between Yagi–Uda scaling sections, edit elements and compare the two geometries. The OpenNEC SWR plot, Smith chart and radiation pattern share a frequency selector.</p>
 <p>The geometry selector explains whether NEC is available. When the result is ready, use <strong>Go to new dimensions</strong> to jump to the output.</p>

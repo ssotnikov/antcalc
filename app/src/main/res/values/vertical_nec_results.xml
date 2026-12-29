@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vnr_swr_reference">SWR · 50 Ω</string>
+    <string name="vnr_previous">Previous frequency</string>
+    <string name="vnr_next">Next frequency</string>
+    <string name="vnr_below">The input frequency of %1$s MHz is below the sweep. The first point was selected initially.</string>
+    <string name="vnr_above">The input frequency of %1$s MHz is above the sweep. The last point was selected initially.</string>
+    <string name="vnr_axis">MHz</string>
+    <string name="vnr_mhz">%1$s MHz</string>
+    <string name="vnr_range">%1$s – %2$s MHz</string>
+    <string name="vnr_cursor">%1$s. %2$s. Base mesh %3$s. Refined mesh %4$s.</string>
+    <string name="vnr_infinite">SWR tends to infinity at the gaps in the curve.</string>
+    <string name="vnr_resonance">Resonance · X = 0</string>
+    <string name="vnr_not_found">Not found</string>
+    <string name="vnr_others">Other resonances · %1$d</string>
+    <string name="vnr_go_minimum">Go to minimum SWR</string>
+    <string name="vnr_minimum">Min. SWR %1$s</string>
+    <string name="vnr_no_crossing">No zero crossing of X was found in this range. Try widening the sweep.</string>
+    <string name="vnr_edit_range">Edit range</string>
+    <string name="vnr_grid_minimum">Minimum SWR comes from the sampled points on the base mesh.</string>
+    <string name="vnr_interpolation">≈ marks an interpolated resonance. Minimum SWR comes from the sampled points on the base mesh.</string>
+    <string name="vnr_ties">%1$d points share the minimum SWR. The point closest to the input frequency is shown.</string>
+    <string name="vnr_edge">Minimum SWR is at a boundary. SWR may be lower outside the sweep.</string>
+    <string name="vnr_segments">Segmentation check</string>
+    <string name="vnr_count">%1$d seg.</string>
+    <string name="vnr_mixed">Whip %1$d · each radial %2$d</string>
+    <string name="vnr_comparison">R %1$s · X %2$s Ω\nSWR %3$s</string>
+    <string name="vnr_per_wire">Segments per wire</string>
+    <string name="vnr_all_segments">Total segments in the antenna</string>
+    <string name="vnr_base">Base calculation</string>
+    <string name="vnr_fine">Refined calculation</string>
+    <string name="vnr_gp_mesh">The whip and four radials make five wires. OpenNEC divides each wire into segments.</string>
+    <string name="vnr_whip_mesh">The whip is the only wire in this model. OpenNEC divides it into segments.</string>
+    <string name="vnr_mesh_note">Antenna dimensions stay the same. Comparing the results shows how much segmentation affects SWR and input impedance. Verify the built antenna by measurement.</string>
+    <string name="vnr_elevation">Elevation</string>
+    <string name="vnr_null">Radiation null</string>
+    <string name="vnr_cut">Elevation · φ = 0°/180° · 5° step</string>
+    <string name="vnr_pattern">Elevation pattern</string>
+    <string name="vnr_maximum">Cut maximum</string>
+    <string name="vnr_pattern_note">0° is the horizon. The outer arc is the peak of this cut. The center is −40 dB or lower. Gain excludes line mismatch.</string>
+    <string name="vnr_gp_cut">The cut follows two opposite radials. Negative angles are below the horizon.</string>
+    <string name="vnr_whip_cut">The pattern stops at the perfectly conducting plane.</string>
+</resources>

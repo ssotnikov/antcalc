@@ -34,11 +34,13 @@ internal fun GroundPlaneScreen(
     onEvent: (CalculatorEvent) -> Unit,
     currentState: () -> CalculatorUiState,
     onChooseProject: (() -> Unit)?,
+    openGroundPlaneCheck: () -> Unit,
     onCopied: () -> Unit,
 ) {
     val draft = state.draft.groundPlane
     val result = remember(draft) { draft.result() }
     val layout = result as? GroundPlaneResult.Layout
+    val canCheck = remember(draft) { draft.verticalModel() != null }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val title = stringResource(R.string.ground_plane_title)
@@ -112,6 +114,14 @@ internal fun GroundPlaneScreen(
                 if (result.endHeightMeters == 0.0) GroundPlaneNotice(R.string.ground_plane_contact, isError = false)
             }
         }
+        OutlinedButton(
+            onClick = {
+                focus.clearFocus()
+                if (canCheck && currentState().draft.groundPlane == draft) openGroundPlaneCheck()
+            },
+            enabled = canCheck,
+            modifier = Modifier.fillMaxWidth().testTag("vnec-gp-open"),
+        ) { Text(stringResource(R.string.vnec_gp_open)) }
         if (onChooseProject != null) {
             Button(onClick = onChooseProject, enabled = state.editingEnabled && layout != null,
                 modifier = Modifier.fillMaxWidth().testTag("ground-plane-save")) {

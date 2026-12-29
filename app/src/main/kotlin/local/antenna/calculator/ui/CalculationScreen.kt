@@ -39,6 +39,7 @@ internal fun CalculationScreen(
     traces: List<MeasurementTrace> = emptyList(),
     openMeasurements: () -> Unit = {},
     updateNotice: local.antenna.calculator.update.UpdateNotice? = null,
+    openWhipCheck: () -> Unit,
     onCopied: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -47,6 +48,7 @@ internal fun CalculationScreen(
     val appName = stringResource(R.string.app_name)
     val settings = state.draft.settings
     val sizing = settings.section == Section.SIZING
+    var dipole by rememberSaveable { mutableStateOf(true) }
     var useEstimate by rememberSaveable(settings.antennaType, sizing) { mutableStateOf(false) }
     val estimated = !sizing && useEstimate
     val displayed = if (estimated) state.estimatedPreview() else state
@@ -101,14 +103,24 @@ internal fun CalculationScreen(
                     Column(Modifier.fillMaxWidth().onGloballyPositioned {
                         extent = it.size.height
                     }) {
-                        MainResult(displayed, main, onEvent, onLeaveInput, estimated)
+                        MainResult(displayed, main, onEvent, onLeaveInput, estimated, dipole, { dipole = it }) {
+                            val result = checkNotNull(state.sizing.result)
+                            if (dipole) {
+                                DipoleNecPanel(result.dipoleTotalMeters, result.input.frequency.hertz, onLeaveInput)
+                            } else {
+                                OutlinedButton(
+                                    onClick = {
+                                        onLeaveInput()
+                                        if (currentState().sizing.result == result) openWhipCheck()
+                                    },
+                                    modifier = Modifier.fillMaxWidth().testTag("vnec-whip-open"),
+                                ) { Text(stringResource(R.string.vnec_whip_open)) }
+                            }
+                        }
                     }
                 }
                 if (sizing && main != null) {
                     LengthCurve(state, onEvent)
-                    state.sizing.result?.let { sizingResult ->
-                        DipoleNecPanel(sizingResult.dipoleTotalMeters, sizingResult.input.frequency.hertz, onLeaveInput)
-                    }
                 }
                 if (!sizing) TuningSteps(state, onEvent, estimated) {
                     onLeaveInput()

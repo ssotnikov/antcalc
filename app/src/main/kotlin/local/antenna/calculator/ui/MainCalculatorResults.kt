@@ -31,6 +31,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 internal fun MainResult(
     state: CalculatorUiState, group: ResultGroup, event: (CalculatorEvent) -> Unit,
     leave: () -> Unit, estimated: Boolean,
+    dipole: Boolean, selectDipole: (Boolean) -> Unit, checkAntenna: @Composable () -> Unit,
 ) {
     val settings = state.draft.settings
     val sizing = group.diagrams
@@ -38,7 +39,6 @@ internal fun MainResult(
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val resources = androidx.compose.ui.platform.LocalResources.current
-    var dipole by rememberSaveable { mutableStateOf(true) }
     Surface(shape = MaterialTheme.shapes.large, color = colors.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(group.title), style = MaterialTheme.typography.titleMedium)
@@ -59,7 +59,7 @@ internal fun MainResult(
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     group.rows.take(2).forEachIndexed { index, row ->
                         val active = dipole == (index == 1)
-                        Surface(selected = active, onClick = { dipole = index == 1 },
+                        Surface(selected = active, onClick = { selectDipole(index == 1) },
                             modifier = Modifier.weight(1f).testTag(row.tag), shape = MaterialTheme.shapes.medium,
                             color = if (active) colors.secondaryContainer else colors.surfaceContainer) {
                             Column(Modifier.padding(10.dp)) {
@@ -78,10 +78,12 @@ internal fun MainResult(
                     Conductor(dipole, model.monopoleMeters / ideal.monopoleMeters,
                         group.rows[if (dipole) 2 else 0].value)
                 }
-                val arm = group.rows.last()
-                Column(Modifier.testTag(arm.tag).semantics(mergeDescendants = true) {}) {
-                    Text(stringResource(arm.label))
-                    Text(arm.value)
+                if (dipole) {
+                    val arm = group.rows.last()
+                    Column(Modifier.testTag(arm.tag).semantics(mergeDescendants = true) {}) {
+                        Text(stringResource(arm.label))
+                        Text(arm.value)
+                    }
                 }
                 Text(stringResource(R.string.wavelength) + " · " + formatLength(context, checkNotNull(state.sizing.ideal).wavelengthMeters, unit))
                 Button(onClick = {
@@ -91,6 +93,7 @@ internal fun MainResult(
                 }, modifier = Modifier.fillMaxWidth().testTag("tune-selected")) {
                     Text(stringResource(if (dipole) R.string.mc_tune_dipole else R.string.mc_tune_whip))
                 }
+                checkAntenna()
             } else {
                 val result = checkNotNull(state.trimming.result)
                 val symmetric = result.dipoleArmAdjustment != null

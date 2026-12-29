@@ -27,3 +27,22 @@ JNIEXPORT jdoubleArray JNICALL Java_local_antenna_calculator_nec_OpenNec_solvePo
     if (array) (*env)->SetDoubleArrayRegion(env, array, 0, NEC_RESULT_SIZE, result);
     return array;
 }
+
+JNIEXPORT jdoubleArray JNICALL Java_local_antenna_calculator_nec_VerticalNative_solve(
+    JNIEnv *env, jobject instance, jboolean ground_plane, jdouble whip_m, jdouble radial_m,
+    jint angle_tenths, jdouble diameter_m, jint whip_segments, jint radial_segments, jlong frequency_hz
+) {
+    (void) instance;
+    if (ground_plane != JNI_FALSE && ground_plane != JNI_TRUE) return NULL;
+    const nec_vertical_t model = {
+        .ground_plane = ground_plane == JNI_TRUE,
+        .whip_m = whip_m, .radial_m = radial_m, .angle_tenths = angle_tenths,
+        .diameter_m = diameter_m, .whip_segments = whip_segments, .radial_segments = radial_segments
+    };
+    double result[NEC_VERTICAL_RESULT_SIZE];
+    int count = antcalc_nec_solve_vertical(&model, frequency_hz, result);
+    if (count != 2 + (model.ground_plane ? NEC_GP_POINTS : NEC_WHIP_POINTS)) return NULL;
+    jdoubleArray array = (*env)->NewDoubleArray(env, count);
+    if (array) (*env)->SetDoubleArrayRegion(env, array, 0, count, result);
+    return array;
+}

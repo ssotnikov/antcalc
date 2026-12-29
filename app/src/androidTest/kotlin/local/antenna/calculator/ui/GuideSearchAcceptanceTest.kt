@@ -7,6 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.webkit.WebView
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
@@ -25,7 +28,12 @@ class GuideSearchAcceptanceTest : CalculatorUiFixture() {
 
     @Test fun sizingGuideOpensAtItsSectionAndBackReturnsToTheTool() {
         start()
-        compose.onNodeWithTag("open-tool-guide").performClick()
+        val guide = compose.onNodeWithTag("open-tool-guide")
+            .assertIsDisplayed().assertContentDescriptionEquals("Руководство пользователя")
+        val book = guide.getUnclippedBoundsInRoot()
+        val menu = compose.onNodeWithTag("menu").getUnclippedBoundsInRoot()
+        assertTrue(book.right <= menu.left && book.top == menu.top)
+        guide.performClick()
         compose.waitUntil(15_000) {
             compose.runOnIdle {
                 val view = compose.activity.window.decorView.guideWebView()
@@ -36,6 +44,19 @@ class GuideSearchAcceptanceTest : CalculatorUiFixture() {
         compose.onNodeWithTag("open-tool-guide").assertExists()
         compose.onNodeWithTag("nav-TOOLS").performClick()
         compose.onNodeWithTag("open-tool-guide").assertDoesNotExist()
+    }
+
+    @Test fun tuningGuideHasAnEnglishLabelAndStaysSeparateFromTheMenu() {
+        val draft = CalculatorDraft.defaults()
+        start(draft.copy(settings = draft.settings.copy(language = AppLanguage.ENGLISH, theme = AppTheme.LIGHT)))
+        trimming()
+        compose.onNodeWithTag("open-tool-guide").assertIsDisplayed()
+            .assertContentDescriptionEquals("User guide").performClick()
+        compose.onNodeWithTag("open-tool-guide").assertDoesNotExist()
+        back()
+        compose.onNodeWithTag("open-tool-guide").assertIsDisplayed()
+        compose.onNodeWithTag("menu").performClick()
+        compose.onNodeWithTag("open-user-guide").assertIsDisplayed()
     }
 
     private fun exercise(russian: Boolean, theme: AppTheme = if (russian) AppTheme.DARK else AppTheme.LIGHT) {

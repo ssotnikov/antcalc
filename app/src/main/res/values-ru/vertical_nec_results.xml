@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vnr_swr_reference">КСВ · 50 Ом</string>
+    <string name="vnr_previous">Частотой ниже</string>
+    <string name="vnr_next">Частотой выше</string>
+    <string name="vnr_below">Исходная частота %1$s МГц ниже диапазона. Начальная точка выбрана на нижней границе.</string>
+    <string name="vnr_above">Исходная частота %1$s МГц выше диапазона. Начальная точка выбрана на верхней границе.</string>
+    <string name="vnr_axis">МГц</string>
+    <string name="vnr_mhz">%1$s МГц</string>
+    <string name="vnr_range">%1$s – %2$s МГц</string>
+    <string name="vnr_cursor">%1$s. %2$s. Основная сетка %3$s. Уточненная сетка %4$s.</string>
+    <string name="vnr_infinite">КСВ стремится к бесконечности. В этих точках линия графика прерывается.</string>
+    <string name="vnr_resonance">Резонанс · X = 0</string>
+    <string name="vnr_not_found">Не найден</string>
+    <string name="vnr_others">Другие резонансы · %1$d</string>
+    <string name="vnr_go_minimum">Перейти к минимуму КСВ</string>
+    <string name="vnr_minimum">Мин. КСВ %1$s</string>
+    <string name="vnr_no_crossing">В этом диапазоне переход X через ноль не найден. Попробуйте расширить диапазон.</string>
+    <string name="vnr_edit_range">Изменить диапазон</string>
+    <string name="vnr_grid_minimum">Минимум КСВ выбран по рассчитанным точкам основной сетки.</string>
+    <string name="vnr_interpolation">Знак ≈ означает оценку резонанса между точками. Минимум КСВ выбран по точкам основной сетки.</string>
+    <string name="vnr_ties">Число точек с одинаковым минимумом КСВ — %1$d. Показана ближайшая к исходной частоте.</string>
+    <string name="vnr_edge">Минимум на границе. За ней КСВ может быть ниже.</string>
+    <string name="vnr_segments">Проверка сегментации</string>
+    <string name="vnr_count">%1$d сегм.</string>
+    <string name="vnr_mixed">Штырь %1$d · каждый противовес %2$d</string>
+    <string name="vnr_comparison">R %1$s · X %2$s Ом\nКСВ %3$s</string>
+    <string name="vnr_per_wire">Сегментов на каждый проводник</string>
+    <string name="vnr_all_segments">Сегментов во всей антенне</string>
+    <string name="vnr_base">Основной расчет</string>
+    <string name="vnr_fine">Уточненный расчет</string>
+    <string name="vnr_gp_mesh">Штырь и четыре противовеса образуют пять проводников. OpenNEC делит каждый на расчетные участки.</string>
+    <string name="vnr_whip_mesh">В модели один проводник — штырь. OpenNEC делит его на расчетные участки.</string>
+    <string name="vnr_mesh_note">Размеры антенны остаются прежними. Сравнение показывает, насколько от разбиения зависят КСВ и входной импеданс. Для проверки готовой антенны нужны измерения.</string>
+    <string name="vnr_elevation">Угол места</string>
+    <string name="vnr_null">Нуль диаграммы</string>
+    <string name="vnr_cut">Угол места · φ = 0°/180° · шаг 5°</string>
+    <string name="vnr_pattern">Вертикальное сечение диаграммы направленности</string>
+    <string name="vnr_maximum">Максимум сечения</string>
+    <string name="vnr_pattern_note">0° — горизонт. Внешняя дуга — максимум сечения, центр — −40 дБ или ниже. Усиление без учета рассогласования линии.</string>
+    <string name="vnr_gp_cut">Сечение проходит вдоль двух противоположных противовесов. Отрицательные углы направлены ниже горизонта.</string>
+    <string name="vnr_whip_cut">Ниже идеальной проводящей плоскости диаграмма не строится.</string>
+</resources>
