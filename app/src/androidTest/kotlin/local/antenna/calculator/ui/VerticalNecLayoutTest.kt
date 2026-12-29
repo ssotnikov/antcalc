@@ -67,7 +67,8 @@ class VerticalNecLayoutTest {
                     val name = "$model-$width-$scale-$theme-$language"
                     val snapshot = width == 360 && scale == 1f && theme != AppTheme.SYSTEM ||
                         width == 320 && scale == 2f && theme == AppTheme.SYSTEM
-                    node("frequency").assertTextContains("145", substring = true)
+                    val expected = if (language == AppLanguage.RUSSIAN) "145,000" else "145.000"
+                    node("frequency").assertTextContains(expected, substring = true)
                     node("chart").performScrollTo().assertIsDisplayed()
                     if (snapshot) capture("$name-chart")
                     node("tab-2").performScrollTo().performClick()
