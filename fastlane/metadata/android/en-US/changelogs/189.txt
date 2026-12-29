@@ -1,0 +1,1 @@
+Check a quarter-wave monopole or a Ground Plane antenna with four radials in OpenNEC. Explore SWR, resistance and reactance plots, view the vertical radiation pattern and compare two segmentation settings. Resonance and minimum SWR are shown separately. All calculations run offline. Updated the user guide in Russian and English.

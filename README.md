@@ -23,6 +23,7 @@
 ### Возможности
 
 - **Размеры антенны.** Выберите частоту и коэффициент укорочения. Сравните размеры штыря и диполя на схеме и посмотрите на графике, как меняется длина с частотой.
+- **Проверка в OpenNEC.** В «Расчете размеров» выберите штырь λ/4 для модели над идеальной проводящей плоскостью. В Ground Plane задайте длины и наклон четырех противовесов для модели в свободном пространстве. Сравните частоты резонанса и минимума КСВ, изучите графики R и X и выберите угол на диаграмме направленности. Расчет работает без интернета.
 - **Подстройка антенны.** Введите измеренный резонанс или выберите частоту по трассе S1P. Сравните текущую и расчетную длину, проверьте поправку для каждого плеча диполя и запишите замеры по шагам.
 - **Калькуляторы антенн.** «Перевёрнутая V», Ground Plane, полно-волновая рамка (Quad и Delta Loop), J-антенна, Slim Jim и каталоги конструкций Яги — Уда, Моксон и HB9CV. Для Моксона доступен расчёт по частоте и диаметру, для HB9CV — по частоте 100–1500 МГц. Общий вид можно вращать пальцем и открывать на весь экран двойным касанием.
 - **Справочник антенн.** 343 иллюстрированные карточки с описаниями конструкций, схемами питания, настройкой и источниками. Ищите по названию или синониму, пользуйтесь фильтрами и закладками, открывайте иллюстрации на весь экран. Из карточки можно перейти к доступному расчету.
@@ -203,6 +204,7 @@ Antenna Calculator helps you estimate antenna dimensions, adjust an antenna usin
 ### Features
 
 - **Antenna sizing.** Choose a frequency and shortening factor. Compare monopole and dipole dimensions on the diagram and explore how length changes with frequency.
+- **OpenNEC checks.** Select the quarter-wave monopole in the sizing calculator to model it over a perfectly conducting plane. In Ground Plane, set the length and slope of four radials for a free-space model. Compare resonance with minimum SWR, explore resistance and reactance plots, and select an elevation angle to read the gain. All calculations run offline.
 - **Antenna tuning.** Enter the measured resonance or select a frequency from an S1P trace. Compare current and predicted lengths, check the adjustment for each dipole arm and record successive measurements.
 - **Antenna calculators.** Inverted-V dipole, ground plane, full-wave loop (Quad and Delta Loop), J-pole, Slim Jim, and Yagi–Uda, Moxon and HB9CV design catalogs. Calculate Moxon dimensions by frequency and conductor diameter, and HB9CV dimensions from 100 to 1500 MHz. Drag to rotate the antenna model and double-tap to view it full-screen.
 - **Antenna handbook.** Browse 343 illustrated entries with construction details, feed diagrams, tuning notes and sources. Search by name or alias, use filters and bookmarks, and open illustrations full-screen. Open a calculator directly from the entry where one is available.

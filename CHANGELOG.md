@@ -2,6 +2,7 @@
 
 ## Русский
 
+- В «Расчете размеров» и Ground Plane появилась проверка штыря и антенны с четырьмя противовесами в OpenNEC. Сравнивайте графики КСВ, R и X на двух сетках, частоту резонанса и частоту минимума КСВ. Выберите угол на вертикальной диаграмме направленности, чтобы узнать усиление. Дополнено руководство пользователя на русском и английском языках.
 - В «Таблице длин антенн» появилась вкладка Hexbeam для диапазонов 20, 17, 15, 12 и 10 м. Выберите медный провод без изоляции или в ПВХ, чтобы узнать длины элементов и общий расход провода. В разделе сборки есть разметка распорок и стойки. В справочнике доступны две иллюстрации и интерактивная схема.
 - В версии для RuStore доступны карточка обновления и ручная проверка в меню. Загрузку можно отложить на сутки.
 
@@ -29,6 +30,7 @@
 
 ## English
 
+- Check a quarter-wave monopole and a Ground Plane antenna with four radials in OpenNEC. Compare the SWR, resistance and reactance plots for two segmentation settings. See resonance and minimum SWR separately, and select an elevation angle to read the gain. Updated the user guide in Russian and English.
 - The antenna length table now includes Hexbeam for 20, 17, 15, 12 and 10 m. Choose bare or PVC-insulated copper wire to see element lengths and total wire requirements. The construction guide shows spreader and post markings. The handbook includes two illustrations and an interactive diagram.
 - The RuStore edition offers an update card and manual checks in the menu. You can postpone the update for 24 hours.
 
