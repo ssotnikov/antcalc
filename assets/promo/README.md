@@ -1,11 +1,18 @@
-# Промоскриншоты AntCalc
+# Промоскриншоты AntCalc 2.22.0
 
-Для телефонов подготовлены две серии по 10 кадров с чередованием темной и светлой темы. Кадры 5 и 10 сняты на эмуляторе Android 8 из отладочной сборки 2.17.0, остальные сохранены из серии 2.15.2. Коллажи повторяют порядок файлов для загрузки. В примерах VNA и журнала показаны демонстрационные данные.
+В каждой серии 10 вертикальных PNG в порядке загрузки. Нечетные кадры сняты в темной теме, четные — в светлой. Коллажи лежат отдельно в `preview`.
 
-| Папка | Язык | Формат | Размер | Обзор |
+| Устройство | Язык | Формат PNG | Кадры | Коллаж |
 | --- | --- | --- | --- | --- |
-| `ru/phone` | Русский | Телефон, вертикально | 1080 × 1920 | [10 карточек](preview/ru-phone.png) |
-| `en/phone` | English | Телефон, вертикально | 1080 × 1920 | [10 карточек](preview/en-phone.png) |
-| `ru/tablet-portrait` | Русский | Планшет, вертикально | 1620 × 2880 | [10 карточек](preview/ru-tablet-portrait.png) |
+| Телефон | Русский | 1080 × 1920 | [10 кадров](ru/phone/) | [Обзор](preview/ru-phone.png) |
+| Телефон | English | 1080 × 1920 | [10 кадров](en/phone/) | [Preview](preview/en-phone.png) |
+| Планшет | Русский | 1620 × 2880 | [10 кадров](ru/tablet-portrait/) | [Обзор](preview/ru-tablet-portrait.png) |
+| Планшет | English | 1620 × 2880 | [10 кадров](en/tablet-portrait/) | [Preview](preview/en-tablet-portrait.png) |
 
-Серия для планшетов хранится как архив версии 2.7.1. Для публикации на телефонах используйте только папки phone.
+Интерфейс снят в отладочной сборке 2.22.0 (189) из исходников `9a8b9be66` на эмуляторе Android 8. Для телефона и планшета использованы отдельные конфигурации шириной 432 и 720 dp. Графики VNA и журнал подстройки показывают демонстрационные данные из [примеров](../../examples/). В карточке Hexbeam на телефоне показан вид сверху, на планшете — вид сбоку.
+
+## AntCalc 2.22.0 promotional screenshots
+
+Each set contains ten portrait PNGs in upload order. Odd numbers use the dark theme and even numbers use the light theme. The four contact sheets are in `preview`.
+
+The screenshots show debug build 2.22.0 (189) on an Android 8 emulator, captured separately at 432 dp for phones and 720 dp for tablets. The VNA traces and tuning journal use sample data. The Hexbeam page shows the top view on phones and the side view on tablets.

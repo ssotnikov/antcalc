@@ -12,7 +12,9 @@
 
 ## Русский
 
-![Десять экранов Антенного калькулятора с чередованием темной и светлой темы](assets/promo/preview/ru-phone.png)
+![Десять экранов AntCalc 2.22.0 на телефоне в темной и светлой темах, включая Hexbeam, диаграмму Смита и расчеты OpenNEC](assets/promo/preview/ru-phone.png)
+
+[Коллаж для планшета](assets/promo/preview/ru-tablet-portrait.png) · Отдельные скриншоты [для телефона](assets/promo/ru/phone/) и [для планшета](assets/promo/ru/tablet-portrait/)
 
 Антенный калькулятор помогает подобрать начальные размеры антенны, подстроить её по измеренной резонансной частоте и рассчитать параметры согласования и кабеля. Работает на Android 8.0 и новее.
 
@@ -193,7 +195,9 @@
 
 ## English
 
-![Ten Antenna Calculator screens in alternating dark and light themes](assets/promo/preview/en-phone.png)
+![Ten AntCalc 2.22.0 phone screens in dark and light themes, including the Hexbeam, Smith chart and OpenNEC results](assets/promo/preview/en-phone.png)
+
+[Tablet preview](assets/promo/preview/en-tablet-portrait.png) · Individual screenshots for [phones](assets/promo/en/phone/) and [tablets](assets/promo/en/tablet-portrait/)
 
 Antenna Calculator helps you estimate antenna dimensions, adjust an antenna using its measured resonant frequency, and calculate matching and cable parameters. It runs on Android 8.0 or later.
 
