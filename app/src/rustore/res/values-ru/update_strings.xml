@@ -8,7 +8,13 @@
     <string name="ru_check">Проверить обновления</string>
     <string name="ru_offer">Доступно обновление</string>
     <string name="ru_download">Загрузка обновления</string>
+    <string name="ru_preparing">Подготовка к установке</string>
+    <string name="ru_waiting">Ожидаем ответа RuStore</string>
     <string name="ru_installing">Установка обновления</string>
+    <string name="ru_recovery">Установка не подтверждена</string>
+    <string name="ru_recovery_text">Проверьте статус установки или откройте страницу приложения в RuStore.</string>
+    <string name="ru_check_status">Проверить статус</string>
+    <string name="ru_open_store">Открыть RuStore</string>
     <string name="ru_current">Установлена актуальная версия</string>
     <string name="ru_offline">Нет подключения к интернету</string>
     <string name="ru_save">Не удалось сохранить расчет</string>

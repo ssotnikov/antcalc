@@ -92,6 +92,35 @@ class RuStoreUpdateDialogTest {
         compose.onNodeWithText("Install").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
         compose.waitUntil(5_000) { updates.installations == 1 }
         compose.onNodeWithText("Update ready").assertDoesNotExist()
+        compose.onNodeWithText("Installing update").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("install-progress").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun lightRussianRecoveryChecksOnlyStatus() {
+        checkRecovery(AppLanguage.RUSSIAN, AppTheme.LIGHT, "Установить", "Проверить статус", "Открыть RuStore")
+    }
+
+    @Test
+    fun darkEnglishRecoveryChecksOnlyStatus() {
+        checkRecovery(AppLanguage.ENGLISH, AppTheme.DARK, "Install", "Check status", "Open RuStore")
+    }
+
+    private fun checkRecovery(
+        language: AppLanguage, theme: AppTheme, install: String, checkStatus: String, store: String,
+    ) {
+        updates.loseStatus = true
+        show(language, theme)
+        completeDownload()
+        compose.onNodeWithText(install).performScrollTo().performClick()
+        compose.onNodeWithText(store).performScrollTo().assertIsDisplayed().assertHasClickAction()
+        compose.onNodeWithText(install).assertDoesNotExist()
+        compose.runOnIdle { updates.status = DownloadStatus.READY }
+        compose.onNodeWithText(checkStatus).performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithTag("update-panel").assertIsDisplayed()
+        compose.onNodeWithText(install).performScrollTo().assertIsDisplayed()
+        assertEquals(1, updates.installations)
+        assertEquals(null, history.declinedAt)
     }
 
     @Test
@@ -154,6 +183,7 @@ class RuStoreUpdateDialogTest {
 
     private class DownloadedUpdate : RuStoreUpdates {
         var status = DownloadStatus.RUNNING
+        var loseStatus = false
         @Volatile var downloads = 0
         @Volatile var listener: ((DownloadStatus, Int?) -> Unit)? = null
             private set
@@ -170,6 +200,8 @@ class RuStoreUpdateDialogTest {
 
         override suspend fun install() {
             installations++
+            if (loseStatus) error("No reply from the store")
+            status = DownloadStatus.INSTALLING
         }
 
         override fun observe(onStatus: (DownloadStatus, Int?) -> Unit): () -> Unit {

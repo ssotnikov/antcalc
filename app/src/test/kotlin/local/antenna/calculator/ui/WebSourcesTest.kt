@@ -5,6 +5,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebSourcesTest {
+    @Test fun ruStoreRecoveryOpensOnlyTheAntCalcListing() {
+        assertEquals(RUSTORE_APP_URL, validatedSourceAddress(RUSTORE_APP_URL))
+        assertNull(validatedSourceAddress(RUSTORE_APP_URL.replace("https:", "http:")))
+        assertNull(validatedSourceAddress(RUSTORE_APP_URL.replace("local.antenna.calculator", "other.app")))
+        assertNull(validatedSourceAddress("$RUSTORE_APP_URL?redirect=other"))
+    }
+
     @Test fun nijVehicleReportRequiresItsExactAddress() {
         assertEquals(NIJ_VEHICLE_SOURCE, validatedSourceAddress(NIJ_VEHICLE_SOURCE))
         assertNull(validatedSourceAddress(NIJ_VEHICLE_SOURCE.replace("https:", "http:")))

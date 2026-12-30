@@ -21,6 +21,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import local.antenna.calculator.BuildConfig
 import local.antenna.calculator.R
+import local.antenna.calculator.ui.RUSTORE_APP_URL
+import local.antenna.calculator.ui.openSourceWithFeedback
 import local.antenna.calculator.update.RuStoreUpdateController.State
 
 internal val LocalRuStoreUpdateController = staticCompositionLocalOf<RuStoreUpdateController?> { null }
@@ -66,7 +68,7 @@ internal fun rememberUpdateMenuActions(
         }
     }
 
-    val actionable = state in setOf(State.OFFER, State.READY, State.SAVE_FAILED, State.BLOCKED, State.FAILED)
+    val actionable = state in setOf(State.OFFER, State.READY, State.SAVE_FAILED, State.BLOCKED, State.FAILED, State.RECOVERY)
     val install = state in setOf(State.READY, State.SAVE_FAILED, State.BLOCKED)
     val showPanel = panel && state != State.IDLE
     LaunchedEffect(state) { if (state == State.IDLE) panel = false }
@@ -81,6 +83,8 @@ internal fun rememberUpdateMenuActions(
                     controller.manual()
                 }
             }
+        }, onOpenStore = {
+            openSourceWithFeedback(activity, RUSTORE_APP_URL)
         }, onDismiss = {
             if (install || state == State.OFFER || !sheet) controller.postpone()
             close()
@@ -94,7 +98,9 @@ internal fun rememberUpdateMenuActions(
     }
     val notice = UpdateNotice(actionable && !inlineVisible) { atTop ->
         var inserted by remember { mutableStateOf(false) }
-        val visible = actionable || state in setOf(State.DOWNLOADING, State.ASKING, State.INSTALLING)
+        val visible = actionable || state in setOf(
+            State.DOWNLOADING, State.ASKING, State.PREPARING, State.WAITING, State.INSTALLING,
+        )
         LaunchedEffect(atTop, eligible, visible, showPanel) {
             if (!visible) inserted = false
             else if (atTop && eligible && !showPanel) inserted = true
@@ -106,7 +112,8 @@ internal fun rememberUpdateMenuActions(
         if (inserted && visible && !showPanel) card(false)
     }
     val label = when (state) {
-        State.READY, State.OFFER, State.DOWNLOADING, State.INSTALLING, State.CHECKING -> state.title()
+        State.READY, State.OFFER, State.DOWNLOADING, State.PREPARING, State.CHECKING, State.RECHECKING -> state.title()
+        State.WAITING, State.INSTALLING, State.RECOVERY -> R.string.ru_check_status
         else -> R.string.ru_check
     }
     return listOf(UpdateMenuAction("rustore-update", stringResource(label), notice = notice) {
@@ -151,11 +158,12 @@ private class RuStoreUpdateModel(context: Context) : ViewModel() {
         updates = RuStoreSdkUpdates(context),
         now = System::currentTimeMillis,
         history = {
+            val sameBuild = preferences.getInt("installed_version", -1) == version
             RuStoreUpdateHistory(
                 version = preferences.getLong("target_version", -1L),
-                declinedAt = preferences.getLong("declined_at", -1L).takeIf { it >= 0 && preferences.getInt("installed_version", -1) == version },
-                active = preferences.getInt("installed_version", -1) == version &&
-                    preferences.getBoolean("active", false),
+                declinedAt = preferences.getLong("declined_at", -1L).takeIf { it >= 0 && sameBuild },
+                active = sameBuild && preferences.getBoolean("active", false),
+                installPending = sameBuild && preferences.getBoolean("install_pending", false),
             )
         },
         save = {
@@ -164,6 +172,7 @@ private class RuStoreUpdateModel(context: Context) : ViewModel() {
                 .putLong("target_version", it.version)
                 .putLong("declined_at", it.declinedAt ?: -1L)
                 .putBoolean("active", it.active)
+                .putBoolean("install_pending", it.installPending)
                 .apply()
         },
     )

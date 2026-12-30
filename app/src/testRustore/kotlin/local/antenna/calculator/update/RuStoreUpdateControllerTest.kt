@@ -1,6 +1,7 @@
 package local.antenna.calculator.update
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -85,7 +86,8 @@ class RuStoreUpdateControllerTest {
         restarted.install(prepare = { true }, stillEligible = { true })
         runCurrent()
         assertEquals(1, fixture.sdk.installations)
-        assertEquals(State.IDLE, restarted.state.value)
+        assertEquals(State.READY, restarted.state.value)
+        assertEquals(null, fixture.history.declinedAt)
         assertTrue(fixture.history.active)
     }
 
@@ -224,6 +226,258 @@ class RuStoreUpdateControllerTest {
         assertEquals(1, fixture.sdk.checks)
     }
 
+    @Test
+    fun missingInstallCallbackRechecksWithoutRetryingInstallation() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.READY
+        f.sdk.onInstall = { awaitCancellation() }
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.install({ true }, { true })
+        runCurrent()
+        assertEquals(1, f.sdk.installations)
+        testScheduler.advanceTimeBy(30_001)
+        assertEquals(State.READY, c.state.value)
+        assertEquals(null, f.history.declinedAt)
+        assertEquals(1, f.sdk.installations)
+    }
+
+    @Test
+    fun resumeOrManualCheckCanRecoverWhileInstallCallbackIsPending() = runTest {
+        for (manual in listOf(false, true)) {
+            val f = Fixture(backgroundScope)
+            f.sdk.status = DownloadStatus.READY
+            f.sdk.onInstall = { awaitCancellation() }
+            val c = f.controller()
+            c.foreground()
+            runCurrent()
+            c.install({ true }, { true })
+            runCurrent()
+            if (manual) c.manual() else {
+                c.background()
+                c.foreground()
+            }
+            runCurrent()
+            assertEquals(State.READY, c.state.value)
+            assertEquals(1, f.sdk.installations)
+            assertEquals(null, f.history.declinedAt)
+            c.close()
+        }
+    }
+
+    @Test
+    fun coldStartReconcilesAChangedStatusEvenIfListenerIsSilent() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.READY
+        f.sdk.onInstall = { f.sdk.status = DownloadStatus.INSTALLING }
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.install({ true }, { true })
+        runCurrent()
+        assertEquals(State.INSTALLING, c.state.value)
+        c.close()
+        val restarted = f.controller()
+        restarted.foreground()
+        runCurrent()
+        assertEquals(State.INSTALLING, restarted.state.value)
+        f.sdk.status = DownloadStatus.READY
+        testScheduler.advanceTimeBy(10_001)
+        assertEquals(State.READY, restarted.state.value)
+        assertEquals(null, f.history.declinedAt)
+        assertEquals(1, f.sdk.installations)
+    }
+
+    @Test
+    fun cancelledInstallationDoesNotDeferTheDownloadedPackage() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.READY
+        f.sdk.onInstall = { throw UpdateAborted() }
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.install({ true }, { true })
+        runCurrent()
+        assertEquals(State.READY, c.state.value)
+        c.close()
+        val restarted = f.controller()
+        restarted.foreground()
+        runCurrent()
+        assertEquals(State.READY, restarted.state.value)
+        assertEquals(1, f.sdk.installations)
+    }
+
+    @Test
+    fun persistentInstallingStopsPollingAndRetainsManualRecovery() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.INSTALLING
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        testScheduler.advanceTimeBy(29_999)
+        assertEquals(State.INSTALLING, c.state.value)
+        testScheduler.advanceTimeBy(300_000)
+        assertEquals(State.RECOVERY, c.state.value)
+        assertEquals(4, f.sdk.checks)
+        c.manual()
+        runCurrent()
+        assertEquals(State.RECOVERY, c.state.value)
+        f.sdk.report(DownloadStatus.READY)
+        runCurrent()
+        assertEquals(State.READY, c.state.value)
+        assertEquals(0, f.sdk.installations)
+    }
+
+    @Test
+    fun offlineAndBackgroundSuspendPollingAndResumeReconciles() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.INSTALLING
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.background()
+        testScheduler.advanceTimeBy(60_000)
+        assertEquals(1, f.sdk.checks)
+        c.foreground(false)
+        c.manual()
+        runCurrent()
+        assertEquals(State.OFFLINE, c.state.value)
+        f.sdk.status = DownloadStatus.READY
+        c.networkChanged(true)
+        runCurrent()
+        assertEquals(State.READY, c.state.value)
+        assertEquals(0, f.sdk.installations)
+    }
+
+    @Test
+    fun installationDoesNotRegressOnLateProgressOrAnAmbiguousStatusCheck() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.INSTALLING
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        f.sdk.report(DownloadStatus.RUNNING)
+        runCurrent()
+        assertEquals(State.INSTALLING, c.state.value)
+        testScheduler.advanceTimeBy(30_001)
+        assertEquals(State.RECOVERY, c.state.value)
+        f.sdk.status = DownloadStatus.IDLE
+        f.sdk.available = false
+        c.manual()
+        runCurrent()
+        assertEquals(State.CURRENT, c.state.value)
+    }
+
+    @Test
+    fun replayedDownloadedEventDoesNotInterruptTheInstallRequest() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.READY
+        f.sdk.onInstall = { awaitCancellation() }
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.install({ true }, { true })
+        runCurrent()
+        f.sdk.report(DownloadStatus.READY)
+        runCurrent()
+        assertEquals(State.WAITING, c.state.value)
+        f.sdk.report(DownloadStatus.INSTALLING)
+        runCurrent()
+        assertEquals(State.INSTALLING, c.state.value)
+        assertEquals(1, f.sdk.installations)
+    }
+
+    @Test
+    fun readyEventSupersedesLostDownloadConsentCallback() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.onDownload = { awaitCancellation() }
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.offerDownload()
+        runCurrent()
+        f.sdk.report(DownloadStatus.READY)
+        runCurrent()
+        assertEquals(State.READY, c.state.value)
+        c.install({ true }, { true })
+        runCurrent()
+        assertEquals(1, f.sdk.installations)
+    }
+
+    @Test
+    fun failedRecheckExposesRecoveryAndManualCheckRestoresReady() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.INSTALLING
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        f.sdk.unavailable = true
+        testScheduler.advanceTimeBy(10_001)
+        assertEquals(State.RECOVERY, c.state.value)
+        f.sdk.unavailable = false
+        f.sdk.status = DownloadStatus.READY
+        c.manual()
+        runCurrent()
+        assertEquals(State.READY, c.state.value)
+        assertEquals(0, f.sdk.installations)
+    }
+
+    @Test
+    fun coldStartWithIncompleteStoreInformationNeverRetriesInstallation() = runTest {
+        for (unavailable in listOf(false, true)) {
+            val f = Fixture(backgroundScope)
+            f.sdk.status = DownloadStatus.READY
+            f.sdk.onInstall = { awaitCancellation() }
+            val first = f.controller()
+            first.foreground()
+            runCurrent()
+            first.install({ true }, { true })
+            runCurrent()
+            first.close()
+            f.sdk.unavailable = unavailable
+            f.sdk.status = DownloadStatus.RUNNING
+            val restarted = f.controller()
+            restarted.foreground()
+            runCurrent()
+            assertEquals(State.RECOVERY, restarted.state.value)
+            f.sdk.unavailable = false
+            f.sdk.status = DownloadStatus.READY
+            restarted.manual()
+            runCurrent()
+            assertEquals(State.READY, restarted.state.value)
+            assertEquals(1, f.sdk.installations)
+            restarted.close()
+        }
+    }
+
+    @Test
+    fun freshConsentOverridesLaterEvenWhenKilledBeforeTheCallback() = runTest {
+        val f = Fixture(backgroundScope)
+        f.sdk.status = DownloadStatus.READY
+        val c = f.controller()
+        c.foreground()
+        runCurrent()
+        c.postpone()
+        c.manual()
+        runCurrent()
+        f.sdk.onInstall = { awaitCancellation() }
+        c.install({ true }, { true })
+        runCurrent()
+        c.close()
+        val restarted = f.controller()
+        restarted.foreground()
+        runCurrent()
+        assertEquals(State.READY, restarted.state.value)
+        assertEquals(1, f.sdk.installations)
+        f.sdk.available = false
+        f.sdk.status = DownloadStatus.IDLE
+        restarted.manual()
+        runCurrent()
+        assertEquals(State.CURRENT, restarted.state.value)
+        assertFalse(f.history.active)
+    }
+
     private class Fixture(private val scope: CoroutineScope) {
         val sdk = FakeUpdates()
         var time = 100L
@@ -241,6 +495,8 @@ class RuStoreUpdateControllerTest {
         var checks = 0
         var downloads = 0
         var installations = 0
+        var onInstall: suspend () -> Unit = {}
+        var onDownload: suspend () -> Unit = {}
         var removals = 0
         private var listener: ((DownloadStatus, Int?) -> Unit)? = null
 
@@ -253,12 +509,14 @@ class RuStoreUpdateControllerTest {
                 check(!used)
                 used = true
                 downloads++
+                onDownload()
                 acceptDownload
             }
         }
 
         override suspend fun install() {
             installations++
+            onInstall()
         }
 
         override fun observe(onStatus: (DownloadStatus, Int?) -> Unit): () -> Unit {

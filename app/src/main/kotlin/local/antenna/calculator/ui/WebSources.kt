@@ -13,6 +13,8 @@ import java.util.Locale
 
 enum class SourceOpenResult { OPENED, NO_BROWSER, BLOCKED }
 
+internal const val RUSTORE_APP_URL = "https://www.rustore.ru/catalog/app/local.antenna.calculator"
+
 internal const val NGSOLVE_PML_SOURCE = "https://docu.ngsolve.org/latest/how_to/pml.html"
 internal val archivedOpenNecSources = setOf(
     "https://github.com/maurymarkowitz/OpenNEC/tree/v.2.4.2",
@@ -187,7 +189,7 @@ internal fun validatedSourceAddress(address: String): String? {
     val url = uri.toASCIIString()
     if (url in hexbeamSourceAddresses) return url
     if (url == authorSupportPaymentUrl) return url
-    if (url == PRIVACY_POLICY_URL) return url
+    if (url == PRIVACY_POLICY_URL || url == RUSTORE_APP_URL) return url
     if (url == "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-WET-2007-PDF-R.pdf#page=115") return url
     if (url == NEC2_URL || url == OpenNec.SOURCE || url in archivedOpenNecSources ||
         url == NGSOLVE_PML_SOURCE || url in licenseSourceAddresses) return url

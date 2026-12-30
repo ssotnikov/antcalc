@@ -8,7 +8,13 @@
     <string name="ru_check">Check for updates</string>
     <string name="ru_offer">Update available</string>
     <string name="ru_download">Downloading update</string>
+    <string name="ru_preparing">Preparing to install</string>
+    <string name="ru_waiting">Waiting for RuStore</string>
     <string name="ru_installing">Installing update</string>
+    <string name="ru_recovery">Installation not confirmed</string>
+    <string name="ru_recovery_text">Check the installation status or open the app page in RuStore.</string>
+    <string name="ru_check_status">Check status</string>
+    <string name="ru_open_store">Open RuStore</string>
     <string name="ru_current">Your app is up to date</string>
     <string name="ru_offline">No internet connection</string>
     <string name="ru_save">Could not save your calculation</string>
