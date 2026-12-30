@@ -4,8 +4,8 @@
 
 | Устройство | Язык | Формат PNG | Кадры | Коллаж |
 | --- | --- | --- | --- | --- |
-| Телефон | Русский | 1080 × 1920 | [10 кадров](ru/phone/) | [Обзор](preview/ru-phone.png) |
-| Телефон | English | 1080 × 1920 | [10 кадров](en/phone/) | [Preview](preview/en-phone.png) |
+| Телефон | Русский | 1080 × 1920 | [10 кадров](ru/phone/) | [Обзор](preview/ru-phone-2.22.0.png) |
+| Телефон | English | 1080 × 1920 | [10 кадров](en/phone/) | [Preview](preview/en-phone-2.22.0.png) |
 | Планшет | Русский | 1620 × 2880 | [10 кадров](ru/tablet-portrait/) | [Обзор](preview/ru-tablet-portrait.png) |
 | Планшет | English | 1620 × 2880 | [10 кадров](en/tablet-portrait/) | [Preview](preview/en-tablet-portrait.png) |
 
